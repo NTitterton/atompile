@@ -368,3 +368,49 @@ do
     python scripts/workshop/rebuild.py "$panel" --seal "$FINAL" --verify
 done
 ```
+
+## Did a single retry improve the installed gear?
+
+**Yes for a second attempt. The [results](../reports/rebuild.json) leave the benefit of self-play over supervision unresolved.** At 5 fs on the 384 new installations, self-play gained 0.03120 over leaving the draft in place, with a paired 90% interval of +0.02110 to +0.04178. Its gain over supervised learning was 0.00304, with an interval of −0.00152 to +0.00803. Even picking one of the six replacements at random and applying the same screen gave a similar score.
+
+A rule using only the 32 nearest training installations led the four planned deterministic rules. It improved on the draft at 64 installations and made 11 worse. It gained 30 complete passes and lost none. The table counts each installation once per seed. The uniform choice reports expected counts.
+
+| Method | Mean score | All eight starts passed, out of 384 |
+| --- | ---: | ---: |
+| Stay with the draft | 0.40674 | 31 |
+| Original GPT-OSS | 0.44271 | 52 |
+| Supervision | 0.43490 | 45, 46, 46 |
+| Uniform opponent | 0.43701 | 47, 47, 49 |
+| Self-play | 0.43793 | 47, 50, 48 |
+| Uniform random retry | 0.43894 | 50 on average |
+| Always A | 0.44124 | 51 |
+| Always D, chosen on training sites | 0.43766 | 48 |
+| Nearest by installation | 0.45703 | 61 |
+| Nearest including feedback | 0.45036 | 56 |
+| Best allowed by the screen, in hindsight | 0.52132 | 95 |
+| Best of all seven, in hindsight | 0.54622 | 105 |
+
+Trying B wherever possible would have scored 0.45882 with 64 complete passes. We know this only after seeing all six results. It was absent from the four prespecified controls. The expected score of a random retry and the hindsight limits also require the results for every option.
+
+### Did the model use the measurements?
+
+Swapping the reported directions changed 265 self-play proposals and 98 installations over the three seeds. The true feedback gained just 0.00033 over those swapped reports, with a paired 90% interval from −0.00515 to +0.00602. Randomly reassigning self-play proposals among retry sites gave an expected 0.43901. Sensitivity to the order of the bits did not translate into a clear benefit from their correct assignment.
+
+Each tester always chose reverse from rest on steady torque. This found a failed start 67.01% of the time on its partner’s final installs. Uniform choices found 25.00%. A fixed choice of that difficult start therefore reproduced the greedy tester exactly.
+
+### What happened at the other settings?
+
+The same proposals and retention decisions apply throughout. The smaller panels measure different samples, so compare each to its own 5 fs result. The difference below is self-play minus supervision.
+
+| Installations | Standard 16 pitches, 5 fs | Changed setting | New difference | 90% interval on the shift |
+| --- | ---: | --- | ---: | ---: |
+| 32 | −0.00065 | 16 pitches, 1.25 fs | −0.00781 | −0.01758 to +0.00130 |
+| 48 | −0.00043 | 48 pitches, 5 fs | −0.00651 | −0.02214 to +0.00564 |
+
+Both shifts were negative. Both intervals on the shift include zero. On the main sample the self-play seeds installed 88, 86 and 88 replacements. At 5 fs, 11, 9 and 9 of these replacements scored worse than the draft. Keeping an apparent improvement at the screening step could therefore hurt.
+
+The Spark checked 21,440 distinct launches on the main grid, 1,760 on the finer grid and 2,656 in endurance. The [score reconstruction](../scripts/workshop/rebuild_report.py) reproduced the same report in two passes over the saved simulations.
+
+### When did cutting a tooth help?
+
+Comparing the physical pairs before applying the decision rule isolates the driver tooth changes at each mounting. At 5 fs the D cut beat C at 98 sites, lost at 94 and tied at 192. Both gave 29 complete passes. F beat E at 181 sites, lost at 54 and tied at 149. Its score gain was 0.05697 with a paired 90% interval of +0.04053 to +0.07299. It increased complete passes from 21 to 36. But on steady torque from rest, the same cut gained 22.14 percentage points forward and **lost 11.72 points in reverse**. Reporting both directions matters even when the average improves.

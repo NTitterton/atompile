@@ -1,0 +1,6592 @@
+{
+  "protocol": "0b3961b4289fb8e8c6c3c180bf7fd66f1222dddf551afbeb645fe1e115e0b086",
+  "schedule": {
+    "protocol": "0b3961b4289fb8e8c6c3c180bf7fd66f1222dddf551afbeb645fe1e115e0b086",
+    "module": "602e18fc141cbb58cb24fc441ec56fd2d023ec371290f911b8fdb29285064a87",
+    "shims": "a535c4c70757920c33fa7017e0052b1efb96c69119dbcf7e432523573f323117",
+    "panel": "test",
+    "mode": {
+      "dt": 0.005,
+      "pitches": 16
+    },
+    "count": 384,
+    "installations": "4754fa67d3031bbac0b3ced3eb45716c14a142efb0bd0c08837d86a1b6103765",
+    "menus": "25b57e0a1c8e590d849e08556539db59369be8d63299cb760242b8e929e30ab2",
+    "assignments": 2688,
+    "physical": 2680,
+    "launches": 21440
+  },
+  "training": "c89ab2de395772a1dbb91c777a86ff04676f89d77510eaf20ff00e1caffaea23",
+  "fit": "858e72b243031a01e1ecc44d82d329f6736fc4a473816fbedd1d56514bbbd218",
+  "opening": "1db8e9d3b24172604a4e087582b249a5cc8384043567925de202e1762b483e12",
+  "choices": "9b36a66205466f8f5c3ff5e8436fd8bc764b77747dcf10666951bbb77d1db899",
+  "screen": "742c4f63f52ea191f51ea52d423016f9ba28059b9ed22710060967bf0fc2c2f6",
+  "retention": "df6c1d55a0208df5894b6f679c7487a5eda6e0aeded64a9bebfb0328ee0a231f",
+  "sources": {
+    "nanollm.workshop.rebuild": "602e18fc141cbb58cb24fc441ec56fd2d023ec371290f911b8fdb29285064a87",
+    "nanollm.workshop.rebuild_inputs": "4a727bd7d4f0588555ea6f766740179cf9ea324648f65d55408dc23d993b85d0",
+    "atompile.rebuild_game": "6e06de33133ee6bd1605d66445c54d5f6d38179a3bb795de4c370926ff0d1743",
+    "atompile.rebuild_results": "e1d47d433415691d998122b7842eb3333dc3a0c0f0dfc9c672f59914c8bd3f5d",
+    "atompile.shim_game": "0d8f43729450784dd7f9e884c59fc90e8c14b5f2dcbd2caf16cd4b0401e00883",
+    "atompile.shim_results": "a0979dc93e9a39a97493cdcae136f062509bf5212f72196a2dd461020f08e5bf",
+    "nanollm.workshop.rebuild_report": "be0b1f4fff3aba9681f25db379e13d6f610c13cbe95afb54a56fd442ebb79262"
+  },
+  "grades": {
+    "test": {
+      "protocol": "0b3961b4289fb8e8c6c3c180bf7fd66f1222dddf551afbeb645fe1e115e0b086",
+      "schedule": {
+        "protocol": "0b3961b4289fb8e8c6c3c180bf7fd66f1222dddf551afbeb645fe1e115e0b086",
+        "module": "602e18fc141cbb58cb24fc441ec56fd2d023ec371290f911b8fdb29285064a87",
+        "shims": "a535c4c70757920c33fa7017e0052b1efb96c69119dbcf7e432523573f323117",
+        "panel": "test",
+        "mode": {
+          "dt": 0.005,
+          "pitches": 16
+        },
+        "count": 384,
+        "installations": "4754fa67d3031bbac0b3ced3eb45716c14a142efb0bd0c08837d86a1b6103765",
+        "menus": "25b57e0a1c8e590d849e08556539db59369be8d63299cb760242b8e929e30ab2",
+        "assignments": 2688,
+        "physical": 2680,
+        "launches": 21440
+      },
+      "seal": "df6c1d55a0208df5894b6f679c7487a5eda6e0aeded64a9bebfb0328ee0a231f",
+      "host": {
+        "league": {
+          "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+          "source": {
+            "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+            "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+            "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+            "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+            "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+            "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+            "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+            "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+            "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+          },
+          "mechanics": {
+            "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+            "source": {
+              "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+              "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+              "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+              "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+              "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+              "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+              "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+              "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+              "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+              "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+              "_contact.so": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2",
+              "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+            },
+            "numpy": "2.4.6"
+          },
+          "machine": "aarch64",
+          "system": "Linux",
+          "torch": "2.12.1+cu130",
+          "python": "3.12.3"
+        },
+        "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+        "code": {
+          "gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+          "transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+          "atompile/torque.py": "d4f60672dba5702f46112e2570a4b2eb60319c49a9e1d0d3c7d0b4df4955a0d7",
+          "workshop/permanent.py": "e49b6562c9c9caf6677e7595b5ecbf83f9ec5965c0f426563a71301a99a8d9b0",
+          "workshop/constant_motor.py": "59750da4ecea2ad320f976db8e08faee30c79ae17d3437ad481c8971a3f01a7a",
+          "transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+          "transmission/chain.c": "db91ddeb197da8a6045ea151f9184a7b6478a28c52963f2a2ea212eab748589a",
+          "workshop/tooth_rows.py": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+          "workshop/two_drives.py": "4f660629c2f86cf3e931e6ed597afb6f1d793f9d2bf4e56c91a4ba00a27993e4",
+          "workshop/motor_panels.py": "293d92d61e48957b8ebd0b9c86180f91f87ea64940dd95f1ecda5dcb4194c244"
+        },
+        "numpy": "2.4.6",
+        "host": "aarch64"
+      },
+      "count": 384,
+      "receipts": "78a8046cb4af43588ccf991f798179c29b32debb65b47d1ae5819cb01b3de0a4",
+      "launches": 21440,
+      "steps": 2888512656,
+      "labels": "aaf76935cb0d862d55ef3e4df59ca011df2b5032917e59d905080a755f43b7d8"
+    },
+    "refine": {
+      "protocol": "0b3961b4289fb8e8c6c3c180bf7fd66f1222dddf551afbeb645fe1e115e0b086",
+      "schedule": {
+        "protocol": "0b3961b4289fb8e8c6c3c180bf7fd66f1222dddf551afbeb645fe1e115e0b086",
+        "module": "602e18fc141cbb58cb24fc441ec56fd2d023ec371290f911b8fdb29285064a87",
+        "shims": "a535c4c70757920c33fa7017e0052b1efb96c69119dbcf7e432523573f323117",
+        "panel": "refine",
+        "mode": {
+          "dt": 0.00125,
+          "pitches": 16
+        },
+        "count": 32,
+        "installations": "dd1c80c1f850213d28d5ba102926d0213a7d013061e13af732b80cdf0df1f729",
+        "menus": "0a98a61fe2b0db7023a7a2fa6935f0381e7af757a4bbe2e4d75f3cfc26ca086c",
+        "assignments": 224,
+        "physical": 220,
+        "launches": 1760
+      },
+      "seal": "df6c1d55a0208df5894b6f679c7487a5eda6e0aeded64a9bebfb0328ee0a231f",
+      "host": {
+        "league": {
+          "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+          "source": {
+            "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+            "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+            "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+            "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+            "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+            "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+            "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+            "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+            "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+          },
+          "mechanics": {
+            "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+            "source": {
+              "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+              "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+              "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+              "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+              "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+              "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+              "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+              "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+              "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+              "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+              "_contact.so": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2",
+              "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+            },
+            "numpy": "2.4.6"
+          },
+          "machine": "aarch64",
+          "system": "Linux",
+          "torch": "2.12.1+cu130",
+          "python": "3.12.3"
+        },
+        "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+        "code": {
+          "gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+          "transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+          "atompile/torque.py": "d4f60672dba5702f46112e2570a4b2eb60319c49a9e1d0d3c7d0b4df4955a0d7",
+          "workshop/permanent.py": "e49b6562c9c9caf6677e7595b5ecbf83f9ec5965c0f426563a71301a99a8d9b0",
+          "workshop/constant_motor.py": "59750da4ecea2ad320f976db8e08faee30c79ae17d3437ad481c8971a3f01a7a",
+          "transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+          "transmission/chain.c": "db91ddeb197da8a6045ea151f9184a7b6478a28c52963f2a2ea212eab748589a",
+          "workshop/tooth_rows.py": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+          "workshop/two_drives.py": "4f660629c2f86cf3e931e6ed597afb6f1d793f9d2bf4e56c91a4ba00a27993e4",
+          "workshop/motor_panels.py": "293d92d61e48957b8ebd0b9c86180f91f87ea64940dd95f1ecda5dcb4194c244"
+        },
+        "numpy": "2.4.6",
+        "host": "aarch64"
+      },
+      "count": 32,
+      "receipts": "82ebfd1bd899b4a07296c36dad85d661e303e7565b9f6aa5b6e5c1ed0a610e03",
+      "launches": 1760,
+      "steps": 967004298,
+      "labels": "104202db3cb0c98c3af3fcca055d396f2bf1bee84fd820f53c78ae61659c519a"
+    },
+    "endurance": {
+      "protocol": "0b3961b4289fb8e8c6c3c180bf7fd66f1222dddf551afbeb645fe1e115e0b086",
+      "schedule": {
+        "protocol": "0b3961b4289fb8e8c6c3c180bf7fd66f1222dddf551afbeb645fe1e115e0b086",
+        "module": "602e18fc141cbb58cb24fc441ec56fd2d023ec371290f911b8fdb29285064a87",
+        "shims": "a535c4c70757920c33fa7017e0052b1efb96c69119dbcf7e432523573f323117",
+        "panel": "endurance",
+        "mode": {
+          "dt": 0.005,
+          "pitches": 48
+        },
+        "count": 48,
+        "installations": "07ec5da70a407ada0b2b441e4dbc31e1539257a14a0495aa9cf025c4d8ba9482",
+        "menus": "d4122044ea6f24e2f998b80b7968f6aa9517b0b2f67d6b9b45463eb061b0bf28",
+        "assignments": 336,
+        "physical": 332,
+        "launches": 2656
+      },
+      "seal": "df6c1d55a0208df5894b6f679c7487a5eda6e0aeded64a9bebfb0328ee0a231f",
+      "host": {
+        "league": {
+          "protocol": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+          "source": {
+            "game.py": "15c2e203598567c1f0fbd5968e33ea3e19013525cecf56b72e062215d621a90b",
+            "league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+            "features.py": "f4ec8d8f70cb819bc996046d682227a02a20e67c69ab79af243f52de614b7369",
+            "policy.py": "03ffa2f578c5fa4cd161adb7db7b0a580ffae3b62b6cb2953ce70889c9bcc8b1",
+            "joint.py": "200648496a7961b156e8689485dabd888d3e902bc4482d983d4c2c7bea6adff4",
+            "joint_trials.py": "32a7700da75668898118dd67cc8b14a3937c3e0de7c50c8697752022ce070de5",
+            "mount_report.py": "9aabdd587a16c2855d06690a7fbd3d6c5f6839e72f3ed5d6d0fcd7ee8ccf82bc",
+            "turn_live.py": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+            "contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866"
+          },
+          "mechanics": {
+            "plan": "393dc3ed6efa7cfc0f4e2cfbc2d448962d310bb4dd089f8a410c4b1d458defe3",
+            "source": {
+              "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+              "league.py": "6cdde09972b82acee2a5654385179a1e9ad3ba5f5c7fab37086ccf0ccde02fb2",
+              "tournament.py": "bcd874883fe11c307caaa5ba6dc5600ffe2f1803cf78e4ae4c37f6d4b8f57e34",
+              "beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+              "parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+              "kinetic.py": "f1a343de9c17151ee869570576b5321f80ee3e8ee83631ab3913c702588582c0",
+              "tandem.py": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+              "dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+              "contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+              "trajectory.c": "1186b8a9123e591e243b65009d47c4f9982c4789c336c1950ba51268bdb119b1",
+              "_contact.so": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2",
+              "_trajectory.so": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1"
+            },
+            "numpy": "2.4.6"
+          },
+          "machine": "aarch64",
+          "system": "Linux",
+          "torch": "2.12.1+cu130",
+          "python": "3.12.3"
+        },
+        "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+        "code": {
+          "gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+          "transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+          "atompile/torque.py": "d4f60672dba5702f46112e2570a4b2eb60319c49a9e1d0d3c7d0b4df4955a0d7",
+          "workshop/permanent.py": "e49b6562c9c9caf6677e7595b5ecbf83f9ec5965c0f426563a71301a99a8d9b0",
+          "workshop/constant_motor.py": "59750da4ecea2ad320f976db8e08faee30c79ae17d3437ad481c8971a3f01a7a",
+          "transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+          "transmission/chain.c": "db91ddeb197da8a6045ea151f9184a7b6478a28c52963f2a2ea212eab748589a",
+          "workshop/tooth_rows.py": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+          "workshop/two_drives.py": "4f660629c2f86cf3e931e6ed597afb6f1d793f9d2bf4e56c91a4ba00a27993e4",
+          "workshop/motor_panels.py": "293d92d61e48957b8ebd0b9c86180f91f87ea64940dd95f1ecda5dcb4194c244"
+        },
+        "numpy": "2.4.6",
+        "host": "aarch64"
+      },
+      "count": 48,
+      "receipts": "36b454ac6d59b23c8aa5d8e3ff20db8273db3f28b401a87ff06a1cab984d6033",
+      "launches": 2656,
+      "steps": 1083420952,
+      "labels": "9bc2096e2d7776a7b150e5cbe21402b8e080aba490d7081c5b9452a5b89903b0"
+    }
+  },
+  "ledger": {
+    "training": "5b875226650369b80a645244b2047c7ba89102317cc58b05ebc211b41d9678d4",
+    "games": "b088e02d529c37d2f6f2c1039e5fad46c6a9b18a0d78f01d85c8763096553ec5",
+    "decisions": "4c3d85707984f6ce4c04628a911ec66d82d795e9e0e5cce2c86b129368200fe9"
+  },
+  "primary": {
+    "mean": 0.003038194444444444,
+    "low": -0.0015190972222222227,
+    "high": 0.008029513888888888
+  },
+  "panels": {
+    "screen": {
+      "sites": 384,
+      "retries": 353,
+      "policy_starts": 5896,
+      "distinct_starts": 21440,
+      "policies": {
+        "draft": {
+          "installed": [
+            [
+              384,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            0
+          ],
+          "score": 0.40869140625,
+          "per_seed_score": [
+            0.40869140625
+          ],
+          "all_eight": [
+            31
+          ],
+          "fraction_all": 0.08072916666666667,
+          "speed": [
+            1487
+          ],
+          "torque": [
+            776
+          ],
+          "by_start": [
+            0.9817708333333334,
+            0.96875,
+            0.9895833333333334,
+            0.9322916666666666,
+            0.6666666666666666,
+            0.5885416666666666,
+            0.5104166666666666,
+            0.2552083333333333
+          ],
+          "improved": [
+            0
+          ],
+          "regressed": [
+            0
+          ],
+          "equal_after_switch": [
+            0
+          ],
+          "gained": [
+            0
+          ],
+          "lost": [
+            0
+          ]
+        },
+        "base": {
+          "installed": [
+            [
+              319,
+              64,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            65
+          ],
+          "score": 0.4557291666666667,
+          "per_seed_score": [
+            0.4557291666666667
+          ],
+          "all_eight": [
+            57
+          ],
+          "fraction_all": 0.1484375,
+          "speed": [
+            1483
+          ],
+          "torque": [
+            861
+          ],
+          "by_start": [
+            0.9817708333333334,
+            0.9713541666666666,
+            0.9765625,
+            0.9322916666666666,
+            0.7161458333333334,
+            0.6588541666666666,
+            0.5598958333333334,
+            0.3072916666666667
+          ],
+          "improved": [
+            65
+          ],
+          "regressed": [
+            0
+          ],
+          "equal_after_switch": [
+            0
+          ],
+          "gained": [
+            26
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              348,
+              0,
+              5,
+              0,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.047037760416666664,
+            "low": 0.034993489583333336,
+            "high": 0.059733072916666664
+          },
+          "all_eight_gain": {
+            "mean": 0.06770833333333333,
+            "low": 0.046875,
+            "high": 0.08854166666666667
+          }
+        },
+        "supervised": {
+          "installed": [
+            [
+              292,
+              0,
+              0,
+              47,
+              45,
+              0,
+              0
+            ],
+            [
+              292,
+              0,
+              0,
+              45,
+              46,
+              0,
+              1
+            ],
+            [
+              292,
+              0,
+              0,
+              46,
+              46,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            92,
+            92,
+            92
+          ],
+          "score": 0.4597439236111111,
+          "per_seed_score": [
+            0.458984375,
+            0.4601236979166667,
+            0.4601236979166667
+          ],
+          "all_eight": [
+            55,
+            56,
+            56
+          ],
+          "fraction_all": 0.1449652777777778,
+          "speed": [
+            1505,
+            1505,
+            1505
+          ],
+          "torque": [
+            875,
+            874,
+            874
+          ],
+          "by_start": [
+            0.9895833333333334,
+            0.9817708333333334,
+            0.9921875,
+            0.9557291666666666,
+            0.7144097222222222,
+            0.6458333333333334,
+            0.5564236111111112,
+            0.3602430555555556
+          ],
+          "improved": [
+            92,
+            92,
+            92
+          ],
+          "regressed": [
+            0,
+            0,
+            0
+          ],
+          "equal_after_switch": [
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            24,
+            25,
+            25
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "proposed": [
+            [
+              0,
+              0,
+              172,
+              181,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              162,
+              185,
+              0,
+              6
+            ],
+            [
+              1,
+              0,
+              156,
+              194,
+              0,
+              2
+            ]
+          ],
+          "gain": {
+            "mean": 0.05105251736111111,
+            "low": 0.039580620659722225,
+            "high": 0.0634765625
+          },
+          "all_eight_gain": {
+            "mean": 0.0642361111111111,
+            "low": 0.04513888888888889,
+            "high": 0.08506944444444443
+          }
+        },
+        "direct": {
+          "installed": [
+            [
+              288,
+              0,
+              0,
+              27,
+              69,
+              0,
+              0
+            ],
+            [
+              292,
+              3,
+              0,
+              34,
+              51,
+              0,
+              4
+            ],
+            [
+              299,
+              3,
+              0,
+              53,
+              28,
+              0,
+              1
+            ]
+          ],
+          "switched": [
+            96,
+            92,
+            85
+          ],
+          "score": 0.4627278645833333,
+          "per_seed_score": [
+            0.4637044270833333,
+            0.4635416666666667,
+            0.4609375
+          ],
+          "all_eight": [
+            58,
+            58,
+            57
+          ],
+          "fraction_all": 0.1501736111111111,
+          "speed": [
+            1506,
+            1507,
+            1502
+          ],
+          "torque": [
+            879,
+            877,
+            874
+          ],
+          "by_start": [
+            0.9895833333333334,
+            0.9817708333333334,
+            0.9913194444444444,
+            0.9565972222222222,
+            0.7126736111111112,
+            0.6536458333333334,
+            0.5590277777777778,
+            0.3576388888888889
+          ],
+          "improved": [
+            96,
+            92,
+            85
+          ],
+          "regressed": [
+            0,
+            0,
+            0
+          ],
+          "equal_after_switch": [
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            27,
+            27,
+            26
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "proposed": [
+            [
+              1,
+              0,
+              94,
+              258,
+              0,
+              0
+            ],
+            [
+              11,
+              0,
+              113,
+              215,
+              0,
+              14
+            ],
+            [
+              12,
+              0,
+              171,
+              162,
+              0,
+              8
+            ]
+          ],
+          "gain": {
+            "mean": 0.054036458333333336,
+            "low": 0.042317708333333336,
+            "high": 0.06646050347222222
+          },
+          "all_eight_gain": {
+            "mean": 0.06944444444444443,
+            "low": 0.049479166666666664,
+            "high": 0.09027777777777778
+          }
+        },
+        "league": {
+          "installed": [
+            [
+              296,
+              0,
+              0,
+              45,
+              43,
+              0,
+              0
+            ],
+            [
+              298,
+              3,
+              0,
+              46,
+              36,
+              0,
+              1
+            ],
+            [
+              296,
+              3,
+              0,
+              64,
+              21,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            88,
+            86,
+            88
+          ],
+          "score": 0.4582790798611111,
+          "per_seed_score": [
+            0.4568684895833333,
+            0.45947265625,
+            0.45849609375
+          ],
+          "all_eight": [
+            54,
+            56,
+            55
+          ],
+          "fraction_all": 0.14322916666666666,
+          "speed": [
+            1505,
+            1506,
+            1500
+          ],
+          "torque": [
+            870,
+            869,
+            877
+          ],
+          "by_start": [
+            0.9895833333333334,
+            0.9809027777777778,
+            0.9921875,
+            0.953125,
+            0.7196180555555556,
+            0.6527777777777778,
+            0.5520833333333334,
+            0.3463541666666667
+          ],
+          "improved": [
+            88,
+            86,
+            88
+          ],
+          "regressed": [
+            0,
+            0,
+            0
+          ],
+          "equal_after_switch": [
+            0,
+            0,
+            0
+          ],
+          "gained": [
+            23,
+            25,
+            24
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "proposed": [
+            [
+              1,
+              0,
+              156,
+              196,
+              0,
+              0
+            ],
+            [
+              19,
+              0,
+              149,
+              182,
+              0,
+              3
+            ],
+            [
+              12,
+              0,
+              203,
+              138,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.04958767361111111,
+            "low": 0.03857421875,
+            "high": 0.061686197916666664
+          },
+          "all_eight_gain": {
+            "mean": 0.0625,
+            "low": 0.04388020833333334,
+            "high": 0.08246527777777778
+          }
+        },
+        "always_a": {
+          "installed": [
+            [
+              320,
+              64,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            64
+          ],
+          "score": 0.4542643229166667,
+          "per_seed_score": [
+            0.4542643229166667
+          ],
+          "all_eight": [
+            56
+          ],
+          "fraction_all": 0.14583333333333334,
+          "speed": [
+            1483
+          ],
+          "torque": [
+            860
+          ],
+          "by_start": [
+            0.9817708333333334,
+            0.9713541666666666,
+            0.9765625,
+            0.9322916666666666,
+            0.7161458333333334,
+            0.6588541666666666,
+            0.5598958333333334,
+            0.3046875
+          ],
+          "improved": [
+            64
+          ],
+          "regressed": [
+            0
+          ],
+          "equal_after_switch": [
+            0
+          ],
+          "gained": [
+            25
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              353,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.045572916666666664,
+            "low": 0.03369140625,
+            "high": 0.05817871093749997
+          },
+          "all_eight_gain": {
+            "mean": 0.06510416666666667,
+            "low": 0.044270833333333336,
+            "high": 0.0859375
+          }
+        },
+        "fixed": {
+          "installed": [
+            [
+              284,
+              0,
+              0,
+              0,
+              100,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            100
+          ],
+          "score": 0.4656575520833333,
+          "per_seed_score": [
+            0.4656575520833333
+          ],
+          "all_eight": [
+            59
+          ],
+          "fraction_all": 0.15364583333333334,
+          "speed": [
+            1507
+          ],
+          "torque": [
+            882
+          ],
+          "by_start": [
+            0.9895833333333334,
+            0.9817708333333334,
+            0.9921875,
+            0.9609375,
+            0.7135416666666666,
+            0.6536458333333334,
+            0.5625,
+            0.3671875
+          ],
+          "improved": [
+            100
+          ],
+          "regressed": [
+            0
+          ],
+          "equal_after_switch": [
+            0
+          ],
+          "gained": [
+            28
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              0,
+              0,
+              0,
+              353,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.056966145833333336,
+            "low": 0.044596354166666664,
+            "high": 0.06998697916666667
+          },
+          "all_eight_gain": {
+            "mean": 0.07291666666666667,
+            "low": 0.052083333333333336,
+            "high": 0.09635416666666667
+          }
+        },
+        "neighbors": {
+          "installed": [
+            [
+              284,
+              21,
+              22,
+              25,
+              22,
+              1,
+              9
+            ]
+          ],
+          "switched": [
+            100
+          ],
+          "score": 0.4796549479166667,
+          "per_seed_score": [
+            0.4796549479166667
+          ],
+          "all_eight": [
+            69
+          ],
+          "fraction_all": 0.1796875,
+          "speed": [
+            1501
+          ],
+          "torque": [
+            894
+          ],
+          "by_start": [
+            0.9895833333333334,
+            0.9791666666666666,
+            0.9895833333333334,
+            0.9505208333333334,
+            0.7317708333333334,
+            0.6588541666666666,
+            0.59375,
+            0.34375
+          ],
+          "improved": [
+            100
+          ],
+          "regressed": [
+            0
+          ],
+          "equal_after_switch": [
+            0
+          ],
+          "gained": [
+            38
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              62,
+              49,
+              114,
+              105,
+              3,
+              20
+            ]
+          ],
+          "gain": {
+            "mean": 0.07096354166666667,
+            "low": 0.056315104166666664,
+            "high": 0.0859375
+          },
+          "all_eight_gain": {
+            "mean": 0.09895833333333333,
+            "low": 0.07291666666666667,
+            "high": 0.125
+          }
+        },
+        "feedback": {
+          "installed": [
+            [
+              288,
+              22,
+              6,
+              37,
+              19,
+              2,
+              10
+            ]
+          ],
+          "switched": [
+            96
+          ],
+          "score": 0.4715169270833333,
+          "per_seed_score": [
+            0.4715169270833333
+          ],
+          "all_eight": [
+            64
+          ],
+          "fraction_all": 0.16666666666666666,
+          "speed": [
+            1498
+          ],
+          "torque": [
+            887
+          ],
+          "by_start": [
+            0.9895833333333334,
+            0.9817708333333334,
+            0.984375,
+            0.9453125,
+            0.7265625,
+            0.6588541666666666,
+            0.5885416666666666,
+            0.3359375
+          ],
+          "improved": [
+            96
+          ],
+          "regressed": [
+            0
+          ],
+          "equal_after_switch": [
+            0
+          ],
+          "gained": [
+            33
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              74,
+              37,
+              137,
+              70,
+              5,
+              30
+            ]
+          ],
+          "gain": {
+            "mean": 0.06282552083333333,
+            "low": 0.049479166666666664,
+            "high": 0.07666015625
+          },
+          "all_eight_gain": {
+            "mean": 0.0859375,
+            "low": 0.0625,
+            "high": 0.109375
+          }
+        }
+      },
+      "differences": {
+        "league-draft": {
+          "score": {
+            "mean": 0.04958767361111111,
+            "low": 0.03857421875,
+            "high": 0.061686197916666664
+          },
+          "complete": {
+            "mean": 0.0625,
+            "low": 0.04388020833333334,
+            "high": 0.08246527777777778
+          }
+        },
+        "league-base": {
+          "score": {
+            "mean": 0.0025499131944444428,
+            "low": -0.01264105902777778,
+            "high": 0.0178738064236111
+          },
+          "complete": {
+            "mean": -0.005208333333333333,
+            "low": -0.03125000000000001,
+            "high": 0.020833333333333332
+          }
+        },
+        "league-supervised": {
+          "score": {
+            "mean": -0.00146484375,
+            "low": -0.005805121527777779,
+            "high": 0.0026041666666666665
+          },
+          "complete": {
+            "mean": -0.0017361111111111108,
+            "low": -0.008680555555555556,
+            "high": 0.005208333333333333
+          }
+        },
+        "league-direct": {
+          "score": {
+            "mean": -0.004448784722222222,
+            "low": -0.007975260416666666,
+            "high": -0.001247829861111111
+          },
+          "complete": {
+            "mean": -0.006944444444444445,
+            "low": -0.013020833333333334,
+            "high": -0.001736111111111111
+          }
+        },
+        "league-always_a": {
+          "score": {
+            "mean": 0.004014756944444443,
+            "low": -0.011338975694444446,
+            "high": 0.01958550347222222
+          },
+          "complete": {
+            "mean": -0.0026041666666666665,
+            "low": -0.029513888888888885,
+            "high": 0.024305555555555552
+          }
+        },
+        "league-fixed": {
+          "score": {
+            "mean": -0.007378472222222224,
+            "low": -0.015787760416666668,
+            "high": 0.0005967881944444449
+          },
+          "complete": {
+            "mean": -0.010416666666666666,
+            "low": -0.02517361111111111,
+            "high": 0.0034722222222222216
+          }
+        },
+        "league-neighbors": {
+          "score": {
+            "mean": -0.021375868055555556,
+            "low": -0.03523491753472222,
+            "high": -0.007625325520833344
+          },
+          "complete": {
+            "mean": -0.036458333333333336,
+            "low": -0.06076388888888889,
+            "high": -0.012152777777777776
+          }
+        },
+        "league-feedback": {
+          "score": {
+            "mean": -0.013237847222222224,
+            "low": -0.025933159722222224,
+            "high": -0.00037977430555555524
+          },
+          "complete": {
+            "mean": -0.0234375,
+            "low": -0.04513888888888889,
+            "high": -0.0008680555555555559
+          }
+        },
+        "league-uniform": {
+          "score": {
+            "mean": 0.0013563368055555549,
+            "low": -0.007405598958333335,
+            "high": 0.010606553819444446
+          },
+          "complete": {
+            "mean": -0.0034722222222222225,
+            "low": -0.018663194444444444,
+            "high": 0.012586805555555558
+          }
+        },
+        "direct-supervised": {
+          "score": {
+            "mean": 0.002983940972222222,
+            "low": -0.0007595486111111114,
+            "high": 0.006998697916666667
+          },
+          "complete": {
+            "mean": 0.005208333333333333,
+            "low": -0.0008680555555555556,
+            "high": 0.012152777777777776
+          }
+        },
+        "feedback-neighbors": {
+          "score": {
+            "mean": -0.008138020833333334,
+            "low": -0.020345052083333332,
+            "high": 0.003979492187499971
+          },
+          "complete": {
+            "mean": -0.013020833333333334,
+            "low": -0.033854166666666664,
+            "high": 0.0078125
+          }
+        },
+        "base-fixed": {
+          "score": {
+            "mean": -0.009928385416666666,
+            "low": -0.026204427083333332,
+            "high": 0.006184895833333333
+          },
+          "complete": {
+            "mean": -0.005208333333333333,
+            "low": -0.033854166666666664,
+            "high": 0.0234375
+          }
+        },
+        "fixed-always_a": {
+          "score": {
+            "mean": 0.011393229166666666,
+            "low": -0.004720052083333333,
+            "high": 0.027669270833333332
+          },
+          "complete": {
+            "mean": 0.0078125,
+            "low": -0.020833333333333332,
+            "high": 0.036458333333333336
+          }
+        }
+      },
+      "feedback": {
+        "base": {
+          "different_proposals": {
+            "per_seed": [
+              6
+            ],
+            "eligible": [
+              6
+            ],
+            "sites": 6,
+            "eligible_sites": 6
+          },
+          "different_proposed_machines": {
+            "per_seed": [
+              6
+            ],
+            "eligible": [
+              6
+            ],
+            "sites": 6,
+            "eligible_sites": 6
+          },
+          "different_deployments": {
+            "per_seed": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "sites": 1,
+            "eligible_sites": 1
+          },
+          "swapped_score": 0.4542643229166667,
+          "swapped_complete": [
+            56
+          ],
+          "observed_minus_swapped": {
+            "mean": 0.00146484375,
+            "low": 0.0,
+            "high": 0.00439453125
+          },
+          "observed_minus_swapped_all": {
+            "mean": 0.0026041666666666665,
+            "low": 0.0,
+            "high": 0.0078125
+          },
+          "reassigned_score": 0.4543703707802172,
+          "observed_minus_reassigned": 0.001358795886449488
+        },
+        "supervised": {
+          "different_proposals": {
+            "per_seed": [
+              107,
+              107,
+              105
+            ],
+            "eligible": [
+              107,
+              107,
+              105
+            ],
+            "sites": 133,
+            "eligible_sites": 133
+          },
+          "different_proposed_machines": {
+            "per_seed": [
+              107,
+              107,
+              105
+            ],
+            "eligible": [
+              107,
+              107,
+              105
+            ],
+            "sites": 133,
+            "eligible_sites": 133
+          },
+          "different_deployments": {
+            "per_seed": [
+              32,
+              35,
+              35
+            ],
+            "eligible": [
+              32,
+              35,
+              35
+            ],
+            "sites": 42,
+            "eligible_sites": 42
+          },
+          "swapped_score": 0.45947265625,
+          "swapped_complete": [
+            55,
+            55,
+            55
+          ],
+          "observed_minus_swapped": {
+            "mean": 0.00027126736111111074,
+            "low": -0.005696614583333333,
+            "high": 0.00637207031249999
+          },
+          "observed_minus_swapped_all": {
+            "mean": 0.0017361111111111108,
+            "low": -0.008680555555555554,
+            "high": 0.012152777777777776
+          },
+          "reassigned_score": 0.46376190809922885,
+          "observed_minus_reassigned": -0.004017984488117719
+        },
+        "direct": {
+          "different_proposals": {
+            "per_seed": [
+              74,
+              109,
+              110
+            ],
+            "eligible": [
+              74,
+              109,
+              110
+            ],
+            "sites": 159,
+            "eligible_sites": 159
+          },
+          "different_proposed_machines": {
+            "per_seed": [
+              74,
+              109,
+              110
+            ],
+            "eligible": [
+              74,
+              109,
+              110
+            ],
+            "sites": 159,
+            "eligible_sites": 159
+          },
+          "different_deployments": {
+            "per_seed": [
+              26,
+              40,
+              45
+            ],
+            "eligible": [
+              26,
+              40,
+              45
+            ],
+            "sites": 62,
+            "eligible_sites": 62
+          },
+          "swapped_score": 0.4578450520833333,
+          "swapped_complete": [
+            54,
+            56,
+            53
+          ],
+          "observed_minus_swapped": {
+            "mean": 0.0048828125,
+            "low": -0.00146484375,
+            "high": 0.011773003472222222
+          },
+          "observed_minus_swapped_all": {
+            "mean": 0.008680555555555558,
+            "low": -0.0026041666666666657,
+            "high": 0.01996527777777778
+          },
+          "reassigned_score": 0.4637920318401794,
+          "observed_minus_reassigned": -0.0010641672568460804
+        },
+        "league": {
+          "different_proposals": {
+            "per_seed": [
+              78,
+              101,
+              86
+            ],
+            "eligible": [
+              78,
+              101,
+              86
+            ],
+            "sites": 134,
+            "eligible_sites": 134
+          },
+          "different_proposed_machines": {
+            "per_seed": [
+              78,
+              101,
+              86
+            ],
+            "eligible": [
+              78,
+              101,
+              86
+            ],
+            "sites": 134,
+            "eligible_sites": 134
+          },
+          "different_deployments": {
+            "per_seed": [
+              30,
+              33,
+              35
+            ],
+            "eligible": [
+              30,
+              33,
+              35
+            ],
+            "sites": 50,
+            "eligible_sites": 50
+          },
+          "swapped_score": 0.4571940104166667,
+          "swapped_complete": [
+            54,
+            54,
+            54
+          ],
+          "observed_minus_swapped": {
+            "mean": 0.0010850694444444447,
+            "low": -0.004774305555555555,
+            "high": 0.007107204861111112
+          },
+          "observed_minus_swapped_all": {
+            "mean": 0.002604166666666666,
+            "low": -0.0078125,
+            "high": 0.013020833333333334
+          },
+          "reassigned_score": 0.4634104132239535,
+          "observed_minus_reassigned": -0.005131333362842315
+        }
+      },
+      "swapped_inputs": 287,
+      "raw_machines": {
+        "score": [
+          0.40869140625,
+          0.36572265625,
+          0.3982747395833333,
+          0.3997395833333333,
+          0.40625,
+          0.3245442708333333,
+          0.3922526041666667
+        ],
+        "complete": [
+          31,
+          29,
+          49,
+          32,
+          35,
+          16,
+          37
+        ]
+      },
+      "offer_by_letter": {
+        "score": [
+          0.4542643229166667,
+          0.47509765625,
+          0.4617513020833333,
+          0.4656575520833333,
+          0.4293619791666667,
+          0.4554036458333333
+        ],
+        "complete": [
+          56,
+          70,
+          57,
+          59,
+          40,
+          56
+        ]
+      },
+      "uniform": {
+        "score": 0.4569227430555555,
+        "fraction_all": 0.14670138888888887
+      },
+      "hindsight": {
+        "best_score": 0.5498046875,
+        "best_complete": 108,
+        "best_allowed_score": 0.5498046875,
+        "best_allowed_complete": 108
+      },
+      "cuts": {
+        "D-C": {
+          "score": {
+            "mean": 0.006510416666666667,
+            "low": -0.008138020833333334,
+            "high": 0.020833333333333332
+          },
+          "complete": {
+            "mean": 0.0078125,
+            "low": -0.015625,
+            "high": 0.03125
+          },
+          "better": 102,
+          "worse": 93,
+          "same": 189,
+          "start_pass_delta": [
+            0.013020833333333334,
+            0.010416666666666666,
+            0.0026041666666666665,
+            0.0026041666666666665,
+            -0.03125,
+            -0.0026041666666666665,
+            0.026041666666666668,
+            0.020833333333333332
+          ]
+        },
+        "F-E": {
+          "score": {
+            "mean": 0.06770833333333333,
+            "low": 0.050944010416666664,
+            "high": 0.083984375
+          },
+          "complete": {
+            "mean": 0.0546875,
+            "low": 0.028645833333333332,
+            "high": 0.08072916666666667
+          },
+          "better": 183,
+          "worse": 52,
+          "same": 149,
+          "start_pass_delta": [
+            0.07552083333333333,
+            0.12239583333333333,
+            0.15885416666666666,
+            0.06510416666666667,
+            0.049479166666666664,
+            0.0390625,
+            0.24739583333333334,
+            -0.11197916666666667
+          ]
+        }
+      },
+      "tester": {
+        "choices": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            384
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            384
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            384
+          ]
+        ],
+        "mean_mass": [
+          0.0015450980173057755,
+          0.0010846242013813339,
+          0.0024626660775372883,
+          0.0039052893258333895,
+          0.024061989163965587,
+          0.04937792909148725,
+          0.08999029322318597,
+          0.8275721108993018
+        ],
+        "greedy_failure": 0.6536458333333334,
+        "expected_failure": 0.6117119164017857,
+        "uniform_failure": 0.22667100694444445,
+        "seven_failure": 0.6536458333333334,
+        "swapped_choices": {
+          "per_seed": [
+            0,
+            0,
+            0
+          ],
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "sites": 0,
+          "eligible_sites": 0
+        }
+      }
+    },
+    "test": {
+      "sites": 384,
+      "retries": 353,
+      "policy_starts": 5896,
+      "distinct_starts": 21440,
+      "policies": {
+        "draft": {
+          "installed": [
+            [
+              384,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            0
+          ],
+          "score": 0.40673828125,
+          "per_seed_score": [
+            0.40673828125
+          ],
+          "all_eight": [
+            31
+          ],
+          "fraction_all": 0.08072916666666667,
+          "speed": [
+            1491
+          ],
+          "torque": [
+            760
+          ],
+          "by_start": [
+            0.9869791666666666,
+            0.96875,
+            0.9869791666666666,
+            0.9401041666666666,
+            0.6380208333333334,
+            0.5572916666666666,
+            0.5182291666666666,
+            0.265625
+          ],
+          "improved": [
+            0
+          ],
+          "regressed": [
+            0
+          ],
+          "equal_after_switch": [
+            0
+          ],
+          "gained": [
+            0
+          ],
+          "lost": [
+            0
+          ]
+        },
+        "base": {
+          "installed": [
+            [
+              319,
+              64,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            65
+          ],
+          "score": 0.4427083333333333,
+          "per_seed_score": [
+            0.4427083333333333
+          ],
+          "all_eight": [
+            52
+          ],
+          "fraction_all": 0.13541666666666666,
+          "speed": [
+            1486
+          ],
+          "torque": [
+            818
+          ],
+          "by_start": [
+            0.9869791666666666,
+            0.96875,
+            0.9765625,
+            0.9375,
+            0.6640625,
+            0.6015625,
+            0.5546875,
+            0.3098958333333333
+          ],
+          "improved": [
+            43
+          ],
+          "regressed": [
+            4
+          ],
+          "equal_after_switch": [
+            18
+          ],
+          "gained": [
+            21
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              348,
+              0,
+              5,
+              0,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.035970052083333336,
+            "low": 0.025065104166666668,
+            "high": 0.047200520833333336
+          },
+          "all_eight_gain": {
+            "mean": 0.0546875,
+            "low": 0.036458333333333336,
+            "high": 0.07552083333333333
+          }
+        },
+        "supervised": {
+          "installed": [
+            [
+              292,
+              0,
+              0,
+              47,
+              45,
+              0,
+              0
+            ],
+            [
+              292,
+              0,
+              0,
+              45,
+              46,
+              0,
+              1
+            ],
+            [
+              292,
+              0,
+              0,
+              46,
+              46,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            92,
+            92,
+            92
+          ],
+          "score": 0.4348958333333333,
+          "per_seed_score": [
+            0.43408203125,
+            0.4352213541666667,
+            0.4353841145833333
+          ],
+          "all_eight": [
+            45,
+            46,
+            46
+          ],
+          "fraction_all": 0.1189236111111111,
+          "speed": [
+            1505,
+            1505,
+            1505
+          ],
+          "torque": [
+            802,
+            801,
+            802
+          ],
+          "by_start": [
+            0.9921875,
+            0.9791666666666666,
+            0.9869791666666666,
+            0.9609375,
+            0.6501736111111112,
+            0.5642361111111112,
+            0.5381944444444444,
+            0.3350694444444444
+          ],
+          "improved": [
+            53,
+            53,
+            53
+          ],
+          "regressed": [
+            10,
+            11,
+            10
+          ],
+          "equal_after_switch": [
+            29,
+            28,
+            29
+          ],
+          "gained": [
+            15,
+            16,
+            16
+          ],
+          "lost": [
+            1,
+            1,
+            1
+          ],
+          "proposed": [
+            [
+              0,
+              0,
+              172,
+              181,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              162,
+              185,
+              0,
+              6
+            ],
+            [
+              1,
+              0,
+              156,
+              194,
+              0,
+              2
+            ]
+          ],
+          "gain": {
+            "mean": 0.028157552083333332,
+            "low": 0.018120659722222224,
+            "high": 0.038736979166666664
+          },
+          "all_eight_gain": {
+            "mean": 0.03819444444444444,
+            "low": 0.021701388888888885,
+            "high": 0.05555555555555555
+          }
+        },
+        "direct": {
+          "installed": [
+            [
+              288,
+              0,
+              0,
+              27,
+              69,
+              0,
+              0
+            ],
+            [
+              292,
+              3,
+              0,
+              34,
+              51,
+              0,
+              4
+            ],
+            [
+              299,
+              3,
+              0,
+              53,
+              28,
+              0,
+              1
+            ]
+          ],
+          "switched": [
+            96,
+            92,
+            85
+          ],
+          "score": 0.43701171875,
+          "per_seed_score": [
+            0.4363606770833333,
+            0.4366861979166667,
+            0.43798828125
+          ],
+          "all_eight": [
+            47,
+            47,
+            49
+          ],
+          "fraction_all": 0.12413194444444445,
+          "speed": [
+            1504,
+            1507,
+            1501
+          ],
+          "torque": [
+            801,
+            800,
+            798
+          ],
+          "by_start": [
+            0.9904513888888888,
+            0.9791666666666666,
+            0.9861111111111112,
+            0.9609375,
+            0.6475694444444444,
+            0.5659722222222222,
+            0.5390625,
+            0.3298611111111111
+          ],
+          "improved": [
+            55,
+            54,
+            51
+          ],
+          "regressed": [
+            11,
+            8,
+            11
+          ],
+          "equal_after_switch": [
+            30,
+            30,
+            23
+          ],
+          "gained": [
+            17,
+            17,
+            19
+          ],
+          "lost": [
+            1,
+            1,
+            1
+          ],
+          "proposed": [
+            [
+              1,
+              0,
+              94,
+              258,
+              0,
+              0
+            ],
+            [
+              11,
+              0,
+              113,
+              215,
+              0,
+              14
+            ],
+            [
+              12,
+              0,
+              171,
+              162,
+              0,
+              8
+            ]
+          ],
+          "gain": {
+            "mean": 0.0302734375,
+            "low": 0.020128038194444444,
+            "high": 0.04074435763888889
+          },
+          "all_eight_gain": {
+            "mean": 0.04340277777777777,
+            "low": 0.026041666666666668,
+            "high": 0.060763888888888895
+          }
+        },
+        "league": {
+          "installed": [
+            [
+              296,
+              0,
+              0,
+              45,
+              43,
+              0,
+              0
+            ],
+            [
+              298,
+              3,
+              0,
+              46,
+              36,
+              0,
+              1
+            ],
+            [
+              296,
+              3,
+              0,
+              64,
+              21,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            88,
+            86,
+            88
+          ],
+          "score": 0.4379340277777778,
+          "per_seed_score": [
+            0.4363606770833333,
+            0.4402669270833333,
+            0.4371744791666667
+          ],
+          "all_eight": [
+            47,
+            50,
+            48
+          ],
+          "fraction_all": 0.12586805555555555,
+          "speed": [
+            1505,
+            1506,
+            1500
+          ],
+          "torque": [
+            800,
+            799,
+            802
+          ],
+          "by_start": [
+            0.9913194444444444,
+            0.9774305555555556,
+            0.9878472222222222,
+            0.9592013888888888,
+            0.6510416666666666,
+            0.5677083333333334,
+            0.5355902777777778,
+            0.3298611111111111
+          ],
+          "improved": [
+            53,
+            53,
+            53
+          ],
+          "regressed": [
+            11,
+            9,
+            9
+          ],
+          "equal_after_switch": [
+            24,
+            24,
+            26
+          ],
+          "gained": [
+            17,
+            19,
+            18
+          ],
+          "lost": [
+            1,
+            0,
+            1
+          ],
+          "proposed": [
+            [
+              1,
+              0,
+              156,
+              196,
+              0,
+              0
+            ],
+            [
+              19,
+              0,
+              149,
+              182,
+              0,
+              3
+            ],
+            [
+              12,
+              0,
+              203,
+              138,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.031195746527777776,
+            "low": 0.021104600694444448,
+            "high": 0.041775173611111105
+          },
+          "all_eight_gain": {
+            "mean": 0.04513888888888889,
+            "low": 0.027777777777777776,
+            "high": 0.06336805555555554
+          }
+        },
+        "always_a": {
+          "installed": [
+            [
+              320,
+              64,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            64
+          ],
+          "score": 0.4412434895833333,
+          "per_seed_score": [
+            0.4412434895833333
+          ],
+          "all_eight": [
+            51
+          ],
+          "fraction_all": 0.1328125,
+          "speed": [
+            1486
+          ],
+          "torque": [
+            817
+          ],
+          "by_start": [
+            0.9869791666666666,
+            0.96875,
+            0.9765625,
+            0.9375,
+            0.6640625,
+            0.6015625,
+            0.5546875,
+            0.3072916666666667
+          ],
+          "improved": [
+            42
+          ],
+          "regressed": [
+            4
+          ],
+          "equal_after_switch": [
+            18
+          ],
+          "gained": [
+            20
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              353,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.034505208333333336,
+            "low": 0.02392578125,
+            "high": 0.045572916666666664
+          },
+          "all_eight_gain": {
+            "mean": 0.052083333333333336,
+            "low": 0.033854166666666664,
+            "high": 0.0703125
+          }
+        },
+        "fixed": {
+          "installed": [
+            [
+              284,
+              0,
+              0,
+              0,
+              100,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            100
+          ],
+          "score": 0.4376627604166667,
+          "per_seed_score": [
+            0.4376627604166667
+          ],
+          "all_eight": [
+            48
+          ],
+          "fraction_all": 0.125,
+          "speed": [
+            1505
+          ],
+          "torque": [
+            800
+          ],
+          "by_start": [
+            0.9921875,
+            0.9791666666666666,
+            0.984375,
+            0.9635416666666666,
+            0.6354166666666666,
+            0.5729166666666666,
+            0.5338541666666666,
+            0.3411458333333333
+          ],
+          "improved": [
+            51
+          ],
+          "regressed": [
+            12
+          ],
+          "equal_after_switch": [
+            37
+          ],
+          "gained": [
+            17
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              0,
+              0,
+              0,
+              353,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.030924479166666668,
+            "low": 0.02099609375,
+            "high": 0.04150390625
+          },
+          "all_eight_gain": {
+            "mean": 0.044270833333333336,
+            "low": 0.028645833333333332,
+            "high": 0.0625
+          }
+        },
+        "neighbors": {
+          "installed": [
+            [
+              284,
+              21,
+              22,
+              25,
+              22,
+              1,
+              9
+            ]
+          ],
+          "switched": [
+            100
+          ],
+          "score": 0.45703125,
+          "per_seed_score": [
+            0.45703125
+          ],
+          "all_eight": [
+            61
+          ],
+          "fraction_all": 0.15885416666666666,
+          "speed": [
+            1498
+          ],
+          "torque": [
+            822
+          ],
+          "by_start": [
+            0.9921875,
+            0.9739583333333334,
+            0.9817708333333334,
+            0.953125,
+            0.6614583333333334,
+            0.5989583333333334,
+            0.5651041666666666,
+            0.3151041666666667
+          ],
+          "improved": [
+            64
+          ],
+          "regressed": [
+            11
+          ],
+          "equal_after_switch": [
+            25
+          ],
+          "gained": [
+            30
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              62,
+              49,
+              114,
+              105,
+              3,
+              20
+            ]
+          ],
+          "gain": {
+            "mean": 0.05029296875,
+            "low": 0.037272135416666664,
+            "high": 0.06396484375
+          },
+          "all_eight_gain": {
+            "mean": 0.078125,
+            "low": 0.0546875,
+            "high": 0.1015625
+          }
+        },
+        "feedback": {
+          "installed": [
+            [
+              288,
+              22,
+              6,
+              37,
+              19,
+              2,
+              10
+            ]
+          ],
+          "switched": [
+            96
+          ],
+          "score": 0.4503580729166667,
+          "per_seed_score": [
+            0.4503580729166667
+          ],
+          "all_eight": [
+            56
+          ],
+          "fraction_all": 0.14583333333333334,
+          "speed": [
+            1496
+          ],
+          "torque": [
+            823
+          ],
+          "by_start": [
+            0.9895833333333334,
+            0.9765625,
+            0.9791666666666666,
+            0.9505208333333334,
+            0.6692708333333334,
+            0.5859375,
+            0.5598958333333334,
+            0.328125
+          ],
+          "improved": [
+            67
+          ],
+          "regressed": [
+            7
+          ],
+          "equal_after_switch": [
+            22
+          ],
+          "gained": [
+            25
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              74,
+              37,
+              137,
+              70,
+              5,
+              30
+            ]
+          ],
+          "gain": {
+            "mean": 0.043619791666666664,
+            "low": 0.03173828125,
+            "high": 0.0556640625
+          },
+          "all_eight_gain": {
+            "mean": 0.06510416666666667,
+            "low": 0.044270833333333336,
+            "high": 0.0859375
+          }
+        }
+      },
+      "differences": {
+        "league-draft": {
+          "score": {
+            "mean": 0.031195746527777776,
+            "low": 0.021104600694444448,
+            "high": 0.041775173611111105
+          },
+          "complete": {
+            "mean": 0.04513888888888889,
+            "low": 0.027777777777777776,
+            "high": 0.06336805555555554
+          }
+        },
+        "league-base": {
+          "score": {
+            "mean": -0.004774305555555556,
+            "low": -0.018608940972222224,
+            "high": 0.009223090277777778
+          },
+          "complete": {
+            "mean": -0.009548611111111112,
+            "low": -0.03298611111111111,
+            "high": 0.014756944444444442
+          }
+        },
+        "league-supervised": {
+          "score": {
+            "mean": 0.003038194444444444,
+            "low": -0.0015190972222222227,
+            "high": 0.008029513888888888
+          },
+          "complete": {
+            "mean": 0.006944444444444445,
+            "low": -0.0008680555555555555,
+            "high": 0.015625
+          }
+        },
+        "league-direct": {
+          "score": {
+            "mean": 0.0009223090277777776,
+            "low": -0.00244140625,
+            "high": 0.004448784722222222
+          },
+          "complete": {
+            "mean": 0.0017361111111111112,
+            "low": -0.004340277777777777,
+            "high": 0.0078125
+          }
+        },
+        "league-always_a": {
+          "score": {
+            "mean": -0.003309461805555556,
+            "low": -0.01730685763888889,
+            "high": 0.010603841145833326
+          },
+          "complete": {
+            "mean": -0.006944444444444445,
+            "low": -0.03125,
+            "high": 0.01736111111111111
+          }
+        },
+        "league-fixed": {
+          "score": {
+            "mean": 0.00027126736111111074,
+            "low": -0.007595486111111111,
+            "high": 0.008270941840277768
+          },
+          "complete": {
+            "mean": 0.0008680555555555559,
+            "low": -0.012152777777777778,
+            "high": 0.013888888888888888
+          }
+        },
+        "league-neighbors": {
+          "score": {
+            "mean": -0.01909722222222222,
+            "low": -0.03314887152777777,
+            "high": -0.005292426215277787
+          },
+          "complete": {
+            "mean": -0.03298611111111111,
+            "low": -0.057291666666666664,
+            "high": -0.00954861111111111
+          }
+        },
+        "league-feedback": {
+          "score": {
+            "mean": -0.012424045138888886,
+            "low": -0.025306532118055555,
+            "high": 0.0003797743055555558
+          },
+          "complete": {
+            "mean": -0.019965277777777776,
+            "low": -0.04253472222222222,
+            "high": 0.0026041666666666665
+          }
+        },
+        "league-uniform": {
+          "score": {
+            "mean": -0.0010036892361111108,
+            "low": -0.00949435763888889,
+            "high": 0.007676866319444444
+          },
+          "complete": {
+            "mean": -0.004340277777777776,
+            "low": -0.018663194444444444,
+            "high": 0.010416666666666666
+          }
+        },
+        "direct-supervised": {
+          "score": {
+            "mean": 0.0021158854166666665,
+            "low": -0.002007378472222222,
+            "high": 0.006347656249999999
+          },
+          "complete": {
+            "mean": 0.005208333333333333,
+            "low": -0.001736111111111111,
+            "high": 0.012152777777777776
+          }
+        },
+        "feedback-neighbors": {
+          "score": {
+            "mean": -0.006673177083333333,
+            "low": -0.017740885416666668,
+            "high": 0.004069010416666667
+          },
+          "complete": {
+            "mean": -0.013020833333333334,
+            "low": -0.03125,
+            "high": 0.005208333333333333
+          }
+        },
+        "base-fixed": {
+          "score": {
+            "mean": 0.005045572916666667,
+            "low": -0.00927734375,
+            "high": 0.019278971354166636
+          },
+          "complete": {
+            "mean": 0.010416666666666666,
+            "low": -0.013020833333333334,
+            "high": 0.033854166666666664
+          }
+        },
+        "fixed-always_a": {
+          "score": {
+            "mean": -0.0035807291666666665,
+            "low": -0.01806640625,
+            "high": 0.011067708333333334
+          },
+          "complete": {
+            "mean": -0.0078125,
+            "low": -0.033854166666666664,
+            "high": 0.015625
+          }
+        }
+      },
+      "feedback": {
+        "base": {
+          "different_proposals": {
+            "per_seed": [
+              6
+            ],
+            "eligible": [
+              6
+            ],
+            "sites": 6,
+            "eligible_sites": 6
+          },
+          "different_proposed_machines": {
+            "per_seed": [
+              6
+            ],
+            "eligible": [
+              6
+            ],
+            "sites": 6,
+            "eligible_sites": 6
+          },
+          "different_deployments": {
+            "per_seed": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "sites": 1,
+            "eligible_sites": 1
+          },
+          "swapped_score": 0.4412434895833333,
+          "swapped_complete": [
+            51
+          ],
+          "observed_minus_swapped": {
+            "mean": 0.00146484375,
+            "low": 0.0,
+            "high": 0.00439453125
+          },
+          "observed_minus_swapped_all": {
+            "mean": 0.0026041666666666665,
+            "low": 0.0,
+            "high": 0.0078125
+          },
+          "reassigned_score": 0.441229657253305,
+          "observed_minus_reassigned": 0.001478676080028338
+        },
+        "supervised": {
+          "different_proposals": {
+            "per_seed": [
+              107,
+              107,
+              105
+            ],
+            "eligible": [
+              107,
+              107,
+              105
+            ],
+            "sites": 133,
+            "eligible_sites": 133
+          },
+          "different_proposed_machines": {
+            "per_seed": [
+              107,
+              107,
+              105
+            ],
+            "eligible": [
+              107,
+              107,
+              105
+            ],
+            "sites": 133,
+            "eligible_sites": 133
+          },
+          "different_deployments": {
+            "per_seed": [
+              32,
+              35,
+              35
+            ],
+            "eligible": [
+              32,
+              35,
+              35
+            ],
+            "sites": 42,
+            "eligible_sites": 42
+          },
+          "swapped_score": 0.4347330729166667,
+          "swapped_complete": [
+            47,
+            45,
+            46
+          ],
+          "observed_minus_swapped": {
+            "mean": 0.00016276041666666682,
+            "low": -0.004177517361111111,
+            "high": 0.00439453125
+          },
+          "observed_minus_swapped_all": {
+            "mean": -0.0008680555555555554,
+            "low": -0.008680555555555554,
+            "high": 0.006076388888888889
+          },
+          "reassigned_score": 0.4388440414010859,
+          "observed_minus_reassigned": -0.003948208067752597
+        },
+        "direct": {
+          "different_proposals": {
+            "per_seed": [
+              74,
+              109,
+              110
+            ],
+            "eligible": [
+              74,
+              109,
+              110
+            ],
+            "sites": 159,
+            "eligible_sites": 159
+          },
+          "different_proposed_machines": {
+            "per_seed": [
+              74,
+              109,
+              110
+            ],
+            "eligible": [
+              74,
+              109,
+              110
+            ],
+            "sites": 159,
+            "eligible_sites": 159
+          },
+          "different_deployments": {
+            "per_seed": [
+              26,
+              40,
+              45
+            ],
+            "eligible": [
+              26,
+              40,
+              45
+            ],
+            "sites": 62,
+            "eligible_sites": 62
+          },
+          "swapped_score": 0.4333767361111111,
+          "swapped_complete": [
+            44,
+            45,
+            45
+          ],
+          "observed_minus_swapped": {
+            "mean": 0.0036349826388888894,
+            "low": -0.0013020833333333333,
+            "high": 0.0087890625
+          },
+          "observed_minus_swapped_all": {
+            "mean": 0.007812499999999997,
+            "low": -0.0008680555555555556,
+            "high": 0.016493055555555556
+          },
+          "reassigned_score": 0.43859905546702865,
+          "observed_minus_reassigned": -0.0015873367170286417
+        },
+        "league": {
+          "different_proposals": {
+            "per_seed": [
+              78,
+              101,
+              86
+            ],
+            "eligible": [
+              78,
+              101,
+              86
+            ],
+            "sites": 134,
+            "eligible_sites": 134
+          },
+          "different_proposed_machines": {
+            "per_seed": [
+              78,
+              101,
+              86
+            ],
+            "eligible": [
+              78,
+              101,
+              86
+            ],
+            "sites": 134,
+            "eligible_sites": 134
+          },
+          "different_deployments": {
+            "per_seed": [
+              30,
+              33,
+              35
+            ],
+            "eligible": [
+              30,
+              33,
+              35
+            ],
+            "sites": 50,
+            "eligible_sites": 50
+          },
+          "swapped_score": 0.4376085069444444,
+          "swapped_complete": [
+            47,
+            51,
+            46
+          ],
+          "observed_minus_swapped": {
+            "mean": 0.00032552083333333364,
+            "low": -0.005154079861111111,
+            "high": 0.006022135416666667
+          },
+          "observed_minus_swapped_all": {
+            "mean": 0.0008680555555555554,
+            "low": -0.008680555555555554,
+            "high": 0.010416666666666666
+          },
+          "reassigned_score": 0.4390100293614259,
+          "observed_minus_reassigned": -0.0010760015836481062
+        }
+      },
+      "swapped_inputs": 287,
+      "raw_machines": {
+        "score": [
+          0.40673828125,
+          0.3704427083333333,
+          0.3992513020833333,
+          0.39306640625,
+          0.3963216145833333,
+          0.3343098958333333,
+          0.3912760416666667
+        ],
+        "complete": [
+          31,
+          30,
+          49,
+          29,
+          29,
+          21,
+          36
+        ]
+      },
+      "offer_by_letter": {
+        "score": [
+          0.4412434895833333,
+          0.4588216145833333,
+          0.4402669270833333,
+          0.4376627604166667,
+          0.4215494791666667,
+          0.43408203125
+        ],
+        "complete": [
+          51,
+          64,
+          49,
+          48,
+          40,
+          48
+        ]
+      },
+      "uniform": {
+        "score": 0.43893771701388884,
+        "fraction_all": 0.13020833333333334
+      },
+      "hindsight": {
+        "best_score": 0.5462239583333334,
+        "best_complete": 105,
+        "best_allowed_score": 0.5213216145833334,
+        "best_allowed_complete": 95
+      },
+      "cuts": {
+        "D-C": {
+          "score": {
+            "mean": 0.0032552083333333335,
+            "low": -0.010579427083333334,
+            "high": 0.016927083333333332
+          },
+          "complete": {
+            "mean": 0.0,
+            "low": -0.020833333333333332,
+            "high": 0.020833333333333332
+          },
+          "better": 98,
+          "worse": 94,
+          "same": 192,
+          "start_pass_delta": [
+            0.0026041666666666665,
+            0.0078125,
+            -0.0026041666666666665,
+            0.010416666666666666,
+            -0.013020833333333334,
+            -0.013020833333333334,
+            0.033854166666666664,
+            0.026041666666666668
+          ]
+        },
+        "F-E": {
+          "score": {
+            "mean": 0.056966145833333336,
+            "low": 0.04052734375,
+            "high": 0.07298990885416663
+          },
+          "complete": {
+            "mean": 0.0390625,
+            "low": 0.013020833333333334,
+            "high": 0.06510416666666667
+          },
+          "better": 181,
+          "worse": 54,
+          "same": 149,
+          "start_pass_delta": [
+            0.078125,
+            0.13541666666666666,
+            0.15364583333333334,
+            0.059895833333333336,
+            0.0390625,
+            0.028645833333333332,
+            0.22135416666666666,
+            -0.1171875
+          ]
+        }
+      },
+      "tester": {
+        "choices": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            384
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            384
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            384
+          ]
+        ],
+        "mean_mass": [
+          0.0015450980173057755,
+          0.0010846242013813339,
+          0.0024626660775372883,
+          0.0039052893258333895,
+          0.024061989163965587,
+          0.04937792909148725,
+          0.08999029322318597,
+          0.8275721108993018
+        ],
+        "greedy_failure": 0.6701388888888888,
+        "expected_failure": 0.632706966804835,
+        "uniform_failure": 0.25,
+        "seven_failure": 0.6701388888888888,
+        "swapped_choices": {
+          "per_seed": [
+            0,
+            0,
+            0
+          ],
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "sites": 0,
+          "eligible_sites": 0
+        }
+      }
+    },
+    "refine": {
+      "sites": 32,
+      "retries": 30,
+      "policy_starts": 496,
+      "distinct_starts": 1760,
+      "policies": {
+        "draft": {
+          "installed": [
+            [
+              32,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            0
+          ],
+          "score": 0.431640625,
+          "per_seed_score": [
+            0.431640625
+          ],
+          "all_eight": [
+            3
+          ],
+          "fraction_all": 0.09375,
+          "speed": [
+            127
+          ],
+          "torque": [
+            70
+          ],
+          "by_start": [
+            1.0,
+            1.0,
+            1.0,
+            0.96875,
+            0.75,
+            0.71875,
+            0.5,
+            0.21875
+          ],
+          "improved": [
+            0
+          ],
+          "regressed": [
+            0
+          ],
+          "equal_after_switch": [
+            0
+          ],
+          "gained": [
+            0
+          ],
+          "lost": [
+            0
+          ]
+        },
+        "base": {
+          "installed": [
+            [
+              27,
+              4,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            5
+          ],
+          "score": 0.451171875,
+          "per_seed_score": [
+            0.451171875
+          ],
+          "all_eight": [
+            4
+          ],
+          "fraction_all": 0.125,
+          "speed": [
+            126
+          ],
+          "torque": [
+            73
+          ],
+          "by_start": [
+            1.0,
+            1.0,
+            0.96875,
+            0.96875,
+            0.71875,
+            0.78125,
+            0.5,
+            0.28125
+          ],
+          "improved": [
+            2
+          ],
+          "regressed": [
+            0
+          ],
+          "equal_after_switch": [
+            3
+          ],
+          "gained": [
+            1
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              27,
+              0,
+              3,
+              0,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.01953125,
+            "low": 0.0,
+            "high": 0.0546875
+          },
+          "all_eight_gain": {
+            "mean": 0.03125,
+            "low": 0.0,
+            "high": 0.09375
+          }
+        },
+        "supervised": {
+          "installed": [
+            [
+              20,
+              0,
+              0,
+              9,
+              3,
+              0,
+              0
+            ],
+            [
+              20,
+              0,
+              0,
+              8,
+              4,
+              0,
+              0
+            ],
+            [
+              20,
+              0,
+              0,
+              9,
+              3,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            12,
+            12,
+            12
+          ],
+          "score": 0.49609375,
+          "per_seed_score": [
+            0.49609375,
+            0.49609375,
+            0.49609375
+          ],
+          "all_eight": [
+            6,
+            6,
+            6
+          ],
+          "fraction_all": 0.1875,
+          "speed": [
+            128,
+            128,
+            128
+          ],
+          "torque": [
+            78,
+            78,
+            78
+          ],
+          "by_start": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.78125,
+            0.71875,
+            0.59375,
+            0.34375
+          ],
+          "improved": [
+            7,
+            7,
+            7
+          ],
+          "regressed": [
+            1,
+            1,
+            1
+          ],
+          "equal_after_switch": [
+            4,
+            4,
+            4
+          ],
+          "gained": [
+            3,
+            3,
+            3
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "proposed": [
+            [
+              0,
+              0,
+              19,
+              11,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              15,
+              15,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              16,
+              14,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.064453125,
+            "low": 0.021484375,
+            "high": 0.115234375
+          },
+          "all_eight_gain": {
+            "mean": 0.09375,
+            "low": 0.03125,
+            "high": 0.1875
+          }
+        },
+        "direct": {
+          "installed": [
+            [
+              20,
+              0,
+              0,
+              3,
+              9,
+              0,
+              0
+            ],
+            [
+              20,
+              0,
+              0,
+              4,
+              7,
+              0,
+              1
+            ],
+            [
+              20,
+              0,
+              0,
+              10,
+              2,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            12,
+            12,
+            12
+          ],
+          "score": 0.5026041666666666,
+          "per_seed_score": [
+            0.5078125,
+            0.5078125,
+            0.4921875
+          ],
+          "all_eight": [
+            7,
+            7,
+            6
+          ],
+          "fraction_all": 0.20833333333333334,
+          "speed": [
+            128,
+            128,
+            128
+          ],
+          "torque": [
+            76,
+            76,
+            76
+          ],
+          "by_start": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.7916666666666666,
+            0.6666666666666666,
+            0.5729166666666666,
+            0.34375
+          ],
+          "improved": [
+            7,
+            7,
+            6
+          ],
+          "regressed": [
+            1,
+            1,
+            1
+          ],
+          "equal_after_switch": [
+            4,
+            4,
+            5
+          ],
+          "gained": [
+            4,
+            4,
+            3
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "proposed": [
+            [
+              0,
+              0,
+              7,
+              23,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              8,
+              21,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              18,
+              12,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.07096354166666666,
+            "low": 0.024739583333333336,
+            "high": 0.12369791666666667
+          },
+          "all_eight_gain": {
+            "mean": 0.11458333333333333,
+            "low": 0.03125,
+            "high": 0.20833333333333331
+          }
+        },
+        "league": {
+          "installed": [
+            [
+              20,
+              0,
+              0,
+              8,
+              4,
+              0,
+              0
+            ],
+            [
+              22,
+              0,
+              0,
+              6,
+              4,
+              0,
+              0
+            ],
+            [
+              20,
+              0,
+              0,
+              10,
+              2,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            12,
+            10,
+            12
+          ],
+          "score": 0.48828125,
+          "per_seed_score": [
+            0.48828125,
+            0.486328125,
+            0.490234375
+          ],
+          "all_eight": [
+            6,
+            6,
+            6
+          ],
+          "fraction_all": 0.1875,
+          "speed": [
+            128,
+            128,
+            127
+          ],
+          "torque": [
+            74,
+            73,
+            76
+          ],
+          "by_start": [
+            1.0,
+            1.0,
+            0.9895833333333334,
+            1.0,
+            0.75,
+            0.6770833333333334,
+            0.5520833333333334,
+            0.34375
+          ],
+          "improved": [
+            5,
+            4,
+            6
+          ],
+          "regressed": [
+            1,
+            0,
+            2
+          ],
+          "equal_after_switch": [
+            6,
+            6,
+            4
+          ],
+          "gained": [
+            3,
+            3,
+            3
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "proposed": [
+            [
+              0,
+              0,
+              16,
+              14,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              13,
+              16,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              20,
+              10,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.056640625,
+            "low": 0.016276041666666668,
+            "high": 0.10807291666666667
+          },
+          "all_eight_gain": {
+            "mean": 0.09375,
+            "low": 0.03125,
+            "high": 0.1875
+          }
+        },
+        "always_a": {
+          "installed": [
+            [
+              28,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            4
+          ],
+          "score": 0.43359375,
+          "per_seed_score": [
+            0.43359375
+          ],
+          "all_eight": [
+            3
+          ],
+          "fraction_all": 0.09375,
+          "speed": [
+            126
+          ],
+          "torque": [
+            72
+          ],
+          "by_start": [
+            1.0,
+            1.0,
+            0.96875,
+            0.96875,
+            0.71875,
+            0.78125,
+            0.5,
+            0.25
+          ],
+          "improved": [
+            1
+          ],
+          "regressed": [
+            0
+          ],
+          "equal_after_switch": [
+            3
+          ],
+          "gained": [
+            0
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              30,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.001953125,
+            "low": 0.0,
+            "high": 0.005859375
+          },
+          "all_eight_gain": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        },
+        "fixed": {
+          "installed": [
+            [
+              21,
+              0,
+              0,
+              0,
+              11,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            11
+          ],
+          "score": 0.509765625,
+          "per_seed_score": [
+            0.509765625
+          ],
+          "all_eight": [
+            7
+          ],
+          "fraction_all": 0.21875,
+          "speed": [
+            128
+          ],
+          "torque": [
+            77
+          ],
+          "by_start": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.8125,
+            0.65625,
+            0.5625,
+            0.375
+          ],
+          "improved": [
+            7
+          ],
+          "regressed": [
+            0
+          ],
+          "equal_after_switch": [
+            4
+          ],
+          "gained": [
+            4
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              0,
+              0,
+              0,
+              30,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.078125,
+            "low": 0.02734375,
+            "high": 0.1328125
+          },
+          "all_eight_gain": {
+            "mean": 0.125,
+            "low": 0.03125,
+            "high": 0.21875
+          }
+        },
+        "neighbors": {
+          "installed": [
+            [
+              20,
+              0,
+              3,
+              6,
+              3,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            12
+          ],
+          "score": 0.529296875,
+          "per_seed_score": [
+            0.529296875
+          ],
+          "all_eight": [
+            8
+          ],
+          "fraction_all": 0.25,
+          "speed": [
+            128
+          ],
+          "torque": [
+            79
+          ],
+          "by_start": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.75,
+            0.71875,
+            0.59375,
+            0.40625
+          ],
+          "improved": [
+            7
+          ],
+          "regressed": [
+            0
+          ],
+          "equal_after_switch": [
+            5
+          ],
+          "gained": [
+            5
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              3,
+              7,
+              9,
+              11,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.09765625,
+            "low": 0.041015625,
+            "high": 0.162109375
+          },
+          "all_eight_gain": {
+            "mean": 0.15625,
+            "low": 0.0625,
+            "high": 0.25
+          }
+        },
+        "feedback": {
+          "installed": [
+            [
+              21,
+              2,
+              1,
+              5,
+              3,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            11
+          ],
+          "score": 0.498046875,
+          "per_seed_score": [
+            0.498046875
+          ],
+          "all_eight": [
+            6
+          ],
+          "fraction_all": 0.1875,
+          "speed": [
+            127
+          ],
+          "torque": [
+            80
+          ],
+          "by_start": [
+            1.0,
+            1.0,
+            0.96875,
+            1.0,
+            0.78125,
+            0.8125,
+            0.59375,
+            0.3125
+          ],
+          "improved": [
+            8
+          ],
+          "regressed": [
+            1
+          ],
+          "equal_after_switch": [
+            2
+          ],
+          "gained": [
+            3
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              6,
+              4,
+              13,
+              7,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.06640625,
+            "low": 0.0234375,
+            "high": 0.119140625
+          },
+          "all_eight_gain": {
+            "mean": 0.09375,
+            "low": 0.03125,
+            "high": 0.1875
+          }
+        }
+      },
+      "differences": {
+        "league-draft": {
+          "score": {
+            "mean": 0.056640625,
+            "low": 0.016276041666666668,
+            "high": 0.10807291666666667
+          },
+          "complete": {
+            "mean": 0.09375,
+            "low": 0.03125,
+            "high": 0.1875
+          }
+        },
+        "league-base": {
+          "score": {
+            "mean": 0.037109375,
+            "low": 0.0013020833333333333,
+            "high": 0.07682291666666667
+          },
+          "complete": {
+            "mean": 0.0625,
+            "low": 0.0,
+            "high": 0.125
+          }
+        },
+        "league-supervised": {
+          "score": {
+            "mean": -0.007812499999999999,
+            "low": -0.016276041666666664,
+            "high": -0.0006510416666666666
+          },
+          "complete": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        },
+        "league-direct": {
+          "score": {
+            "mean": -0.014322916666666668,
+            "low": -0.037109375,
+            "high": 0.0006510416666666667
+          },
+          "complete": {
+            "mean": -0.020833333333333332,
+            "low": -0.0625,
+            "high": 0.0
+          }
+        },
+        "league-always_a": {
+          "score": {
+            "mean": 0.0546875,
+            "low": 0.014973958333333334,
+            "high": 0.10611979166666667
+          },
+          "complete": {
+            "mean": 0.09375,
+            "low": 0.03125,
+            "high": 0.1875
+          }
+        },
+        "league-fixed": {
+          "score": {
+            "mean": -0.021484375,
+            "low": -0.05533854166666667,
+            "high": 0.0019531249999999998
+          },
+          "complete": {
+            "mean": -0.03125,
+            "low": -0.09375,
+            "high": 0.0
+          }
+        },
+        "league-neighbors": {
+          "score": {
+            "mean": -0.041015625,
+            "low": -0.08753255208333331,
+            "high": -0.00390625
+          },
+          "complete": {
+            "mean": -0.0625,
+            "low": -0.125,
+            "high": 0.0
+          }
+        },
+        "league-feedback": {
+          "score": {
+            "mean": -0.009765625,
+            "low": -0.052734375,
+            "high": 0.03255208333333333
+          },
+          "complete": {
+            "mean": 0.0,
+            "low": -0.0625,
+            "high": 0.0625
+          }
+        },
+        "league-uniform": {
+          "score": {
+            "mean": 0.015950520833333336,
+            "low": -0.017252604166666664,
+            "high": 0.0517578125
+          },
+          "complete": {
+            "mean": 0.026041666666666664,
+            "low": -0.03125,
+            "high": 0.08854166666666666
+          }
+        },
+        "direct-supervised": {
+          "score": {
+            "mean": 0.006510416666666668,
+            "low": -0.010416666666666666,
+            "high": 0.029947916666666668
+          },
+          "complete": {
+            "mean": 0.020833333333333332,
+            "low": 0.0,
+            "high": 0.0625
+          }
+        },
+        "feedback-neighbors": {
+          "score": {
+            "mean": -0.03125,
+            "low": -0.072265625,
+            "high": 0.005859375
+          },
+          "complete": {
+            "mean": -0.0625,
+            "low": -0.125,
+            "high": 0.0
+          }
+        },
+        "base-fixed": {
+          "score": {
+            "mean": -0.05859375,
+            "low": -0.109375,
+            "high": -0.017578125
+          },
+          "complete": {
+            "mean": -0.09375,
+            "low": -0.1875,
+            "high": -0.03125
+          }
+        },
+        "fixed-always_a": {
+          "score": {
+            "mean": 0.076171875,
+            "low": 0.025390625,
+            "high": 0.130859375
+          },
+          "complete": {
+            "mean": 0.125,
+            "low": 0.03125,
+            "high": 0.21875
+          }
+        }
+      },
+      "feedback": {
+        "base": {
+          "different_proposals": {
+            "per_seed": [
+              3
+            ],
+            "eligible": [
+              3
+            ],
+            "sites": 3,
+            "eligible_sites": 3
+          },
+          "different_proposed_machines": {
+            "per_seed": [
+              3
+            ],
+            "eligible": [
+              3
+            ],
+            "sites": 3,
+            "eligible_sites": 3
+          },
+          "different_deployments": {
+            "per_seed": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "sites": 1,
+            "eligible_sites": 1
+          },
+          "swapped_score": 0.43359375,
+          "swapped_complete": [
+            3
+          ],
+          "observed_minus_swapped": {
+            "mean": 0.017578125,
+            "low": 0.0,
+            "high": 0.052734375
+          },
+          "observed_minus_swapped_all": {
+            "mean": 0.03125,
+            "low": 0.0,
+            "high": 0.09375
+          },
+          "reassigned_score": 0.4392578125,
+          "observed_minus_reassigned": 0.011914062499999996
+        },
+        "supervised": {
+          "different_proposals": {
+            "per_seed": [
+              11,
+              9,
+              10
+            ],
+            "eligible": [
+              11,
+              9,
+              10
+            ],
+            "sites": 14,
+            "eligible_sites": 14
+          },
+          "different_proposed_machines": {
+            "per_seed": [
+              11,
+              9,
+              10
+            ],
+            "eligible": [
+              11,
+              9,
+              10
+            ],
+            "sites": 14,
+            "eligible_sites": 14
+          },
+          "different_deployments": {
+            "per_seed": [
+              6,
+              7,
+              7
+            ],
+            "eligible": [
+              6,
+              7,
+              7
+            ],
+            "sites": 8,
+            "eligible_sites": 8
+          },
+          "swapped_score": 0.5045572916666666,
+          "swapped_complete": [
+            7,
+            7,
+            7
+          ],
+          "observed_minus_swapped": {
+            "mean": -0.008463541666666668,
+            "low": -0.04361979166666667,
+            "high": 0.015625
+          },
+          "observed_minus_swapped_all": {
+            "mean": -0.03125,
+            "low": -0.09375,
+            "high": 0.0
+          },
+          "reassigned_score": 0.4989149305555555,
+          "observed_minus_reassigned": -0.0028211805555555546
+        },
+        "direct": {
+          "different_proposals": {
+            "per_seed": [
+              5,
+              7,
+              8
+            ],
+            "eligible": [
+              5,
+              7,
+              8
+            ],
+            "sites": 11,
+            "eligible_sites": 11
+          },
+          "different_proposed_machines": {
+            "per_seed": [
+              5,
+              7,
+              8
+            ],
+            "eligible": [
+              5,
+              7,
+              8
+            ],
+            "sites": 11,
+            "eligible_sites": 11
+          },
+          "different_deployments": {
+            "per_seed": [
+              3,
+              5,
+              6
+            ],
+            "eligible": [
+              3,
+              5,
+              6
+            ],
+            "sites": 8,
+            "eligible_sites": 8
+          },
+          "swapped_score": 0.5045572916666666,
+          "swapped_complete": [
+            7,
+            7,
+            7
+          ],
+          "observed_minus_swapped": {
+            "mean": -0.001953125,
+            "low": -0.013671875,
+            "high": 0.007812499999999999
+          },
+          "observed_minus_swapped_all": {
+            "mean": -0.010416666666666666,
+            "low": -0.03125,
+            "high": 0.0
+          },
+          "reassigned_score": 0.5018880208333333,
+          "observed_minus_reassigned": 0.0007161458333333443
+        },
+        "league": {
+          "different_proposals": {
+            "per_seed": [
+              7,
+              6,
+              7
+            ],
+            "eligible": [
+              7,
+              6,
+              7
+            ],
+            "sites": 9,
+            "eligible_sites": 9
+          },
+          "different_proposed_machines": {
+            "per_seed": [
+              7,
+              6,
+              7
+            ],
+            "eligible": [
+              7,
+              6,
+              7
+            ],
+            "sites": 9,
+            "eligible_sites": 9
+          },
+          "different_deployments": {
+            "per_seed": [
+              4,
+              4,
+              4
+            ],
+            "eligible": [
+              4,
+              4,
+              4
+            ],
+            "sites": 5,
+            "eligible_sites": 5
+          },
+          "swapped_score": 0.5032552083333334,
+          "swapped_complete": [
+            7,
+            7,
+            7
+          ],
+          "observed_minus_swapped": {
+            "mean": -0.014973958333333334,
+            "low": -0.050130208333333336,
+            "high": 0.005208333333333333
+          },
+          "observed_minus_swapped_all": {
+            "mean": -0.03125,
+            "low": -0.09375,
+            "high": 0.0
+          },
+          "reassigned_score": 0.4982855902777777,
+          "observed_minus_reassigned": -0.010004340277777768
+        }
+      },
+      "swapped_inputs": 26,
+      "raw_machines": {
+        "score": [
+          0.431640625,
+          0.375,
+          0.44921875,
+          0.4296875,
+          0.466796875,
+          0.341796875,
+          0.4375
+        ],
+        "complete": [
+          3,
+          2,
+          5,
+          3,
+          5,
+          1,
+          4
+        ]
+      },
+      "offer_by_letter": {
+        "score": [
+          0.43359375,
+          0.50390625,
+          0.490234375,
+          0.509765625,
+          0.451171875,
+          0.4453125
+        ],
+        "complete": [
+          3,
+          7,
+          6,
+          7,
+          4,
+          4
+        ]
+      },
+      "uniform": {
+        "score": 0.4723307291666667,
+        "fraction_all": 0.16145833333333331
+      },
+      "hindsight": {
+        "best_score": 0.583984375,
+        "best_complete": 10,
+        "best_allowed_score": 0.572265625,
+        "best_allowed_complete": 10
+      },
+      "cuts": {
+        "D-C": {
+          "score": {
+            "mean": 0.037109375,
+            "low": -0.00390625,
+            "high": 0.0859375
+          },
+          "complete": {
+            "mean": 0.0625,
+            "low": 0.0,
+            "high": 0.125
+          },
+          "better": 7,
+          "worse": 5,
+          "same": 20,
+          "start_pass_delta": [
+            0.0,
+            0.03125,
+            0.0,
+            0.0,
+            0.0,
+            -0.09375,
+            0.09375,
+            0.0625
+          ]
+        },
+        "F-E": {
+          "score": {
+            "mean": 0.095703125,
+            "low": 0.029296875,
+            "high": 0.162109375
+          },
+          "complete": {
+            "mean": 0.09375,
+            "low": -0.014062499999999645,
+            "high": 0.21875
+          },
+          "better": 17,
+          "worse": 5,
+          "same": 10,
+          "start_pass_delta": [
+            0.03125,
+            0.03125,
+            0.09375,
+            0.03125,
+            0.1875,
+            0.21875,
+            0.21875,
+            -0.03125
+          ]
+        }
+      },
+      "tester": {
+        "choices": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            32
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            32
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            32
+          ]
+        ],
+        "mean_mass": [
+          0.0014455403318386786,
+          0.0010400820022269006,
+          0.0024111902655395492,
+          0.0037879031054480167,
+          0.023504265975526958,
+          0.049520675553512444,
+          0.08898241672542438,
+          0.8293079260404831
+        ],
+        "greedy_failure": 0.65625,
+        "expected_failure": 0.6127198645075853,
+        "uniform_failure": 0.2109375,
+        "seven_failure": 0.65625,
+        "swapped_choices": {
+          "per_seed": [
+            0,
+            0,
+            0
+          ],
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "sites": 0,
+          "eligible_sites": 0
+        }
+      }
+    },
+    "endurance": {
+      "sites": 48,
+      "retries": 44,
+      "policy_starts": 736,
+      "distinct_starts": 2656,
+      "policies": {
+        "draft": {
+          "installed": [
+            [
+              48,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            0
+          ],
+          "score": 0.3997395833333333,
+          "per_seed_score": [
+            0.3997395833333333
+          ],
+          "all_eight": [
+            5
+          ],
+          "fraction_all": 0.10416666666666667,
+          "speed": [
+            178
+          ],
+          "torque": [
+            89
+          ],
+          "by_start": [
+            0.9583333333333334,
+            0.8541666666666666,
+            0.9583333333333334,
+            0.9375,
+            0.5833333333333334,
+            0.5625,
+            0.5,
+            0.20833333333333334
+          ],
+          "improved": [
+            0
+          ],
+          "regressed": [
+            0
+          ],
+          "equal_after_switch": [
+            0
+          ],
+          "gained": [
+            0
+          ],
+          "lost": [
+            0
+          ]
+        },
+        "base": {
+          "installed": [
+            [
+              42,
+              5,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            6
+          ],
+          "score": 0.4127604166666667,
+          "per_seed_score": [
+            0.4127604166666667
+          ],
+          "all_eight": [
+            6
+          ],
+          "fraction_all": 0.125,
+          "speed": [
+            177
+          ],
+          "torque": [
+            92
+          ],
+          "by_start": [
+            0.9583333333333334,
+            0.8541666666666666,
+            0.9375,
+            0.9375,
+            0.5833333333333334,
+            0.6041666666666666,
+            0.5,
+            0.22916666666666666
+          ],
+          "improved": [
+            2
+          ],
+          "regressed": [
+            1
+          ],
+          "equal_after_switch": [
+            3
+          ],
+          "gained": [
+            1
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              41,
+              0,
+              3,
+              0,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.013020833333333334,
+            "low": -0.0013020833333333333,
+            "high": 0.03515625
+          },
+          "all_eight_gain": {
+            "mean": 0.020833333333333332,
+            "low": 0.0,
+            "high": 0.0625
+          }
+        },
+        "supervised": {
+          "installed": [
+            [
+              32,
+              0,
+              0,
+              11,
+              5,
+              0,
+              0
+            ],
+            [
+              32,
+              0,
+              0,
+              10,
+              6,
+              0,
+              0
+            ],
+            [
+              32,
+              0,
+              0,
+              11,
+              5,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            16,
+            16,
+            16
+          ],
+          "score": 0.4388020833333333,
+          "per_seed_score": [
+            0.4375,
+            0.44140625,
+            0.4375
+          ],
+          "all_eight": [
+            9,
+            9,
+            9
+          ],
+          "fraction_all": 0.1875,
+          "speed": [
+            177,
+            177,
+            177
+          ],
+          "torque": [
+            87,
+            90,
+            87
+          ],
+          "by_start": [
+            0.9583333333333334,
+            0.8541666666666666,
+            0.9166666666666666,
+            0.9583333333333334,
+            0.5486111111111112,
+            0.5069444444444444,
+            0.5069444444444444,
+            0.2708333333333333
+          ],
+          "improved": [
+            6,
+            6,
+            6
+          ],
+          "regressed": [
+            6,
+            5,
+            6
+          ],
+          "equal_after_switch": [
+            4,
+            5,
+            4
+          ],
+          "gained": [
+            4,
+            4,
+            4
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "proposed": [
+            [
+              0,
+              0,
+              26,
+              18,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              22,
+              22,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              23,
+              21,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.0390625,
+            "low": 0.0026041666666666665,
+            "high": 0.07942708333333333
+          },
+          "all_eight_gain": {
+            "mean": 0.08333333333333333,
+            "low": 0.020833333333333332,
+            "high": 0.14583333333333334
+          }
+        },
+        "direct": {
+          "installed": [
+            [
+              31,
+              0,
+              0,
+              4,
+              13,
+              0,
+              0
+            ],
+            [
+              31,
+              0,
+              0,
+              6,
+              10,
+              0,
+              1
+            ],
+            [
+              32,
+              0,
+              0,
+              12,
+              4,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            17,
+            17,
+            16
+          ],
+          "score": 0.4466145833333333,
+          "per_seed_score": [
+            0.4505208333333333,
+            0.4505208333333333,
+            0.4388020833333333
+          ],
+          "all_eight": [
+            10,
+            10,
+            9
+          ],
+          "fraction_all": 0.2013888888888889,
+          "speed": [
+            176,
+            177,
+            177
+          ],
+          "torque": [
+            90,
+            89,
+            88
+          ],
+          "by_start": [
+            0.9583333333333334,
+            0.8402777777777778,
+            0.9236111111111112,
+            0.9583333333333334,
+            0.5486111111111112,
+            0.5138888888888888,
+            0.5138888888888888,
+            0.2777777777777778
+          ],
+          "improved": [
+            5,
+            6,
+            7
+          ],
+          "regressed": [
+            5,
+            6,
+            6
+          ],
+          "equal_after_switch": [
+            7,
+            5,
+            3
+          ],
+          "gained": [
+            5,
+            5,
+            4
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "proposed": [
+            [
+              0,
+              0,
+              10,
+              34,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              11,
+              30,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              25,
+              19,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.046875,
+            "low": 0.00998263888888889,
+            "high": 0.08984375
+          },
+          "all_eight_gain": {
+            "mean": 0.09722222222222221,
+            "low": 0.03472222222222222,
+            "high": 0.16666666666666666
+          }
+        },
+        "league": {
+          "installed": [
+            [
+              31,
+              0,
+              0,
+              9,
+              8,
+              0,
+              0
+            ],
+            [
+              33,
+              0,
+              0,
+              8,
+              7,
+              0,
+              0
+            ],
+            [
+              32,
+              0,
+              0,
+              12,
+              4,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            17,
+            15,
+            16
+          ],
+          "score": 0.4322916666666667,
+          "per_seed_score": [
+            0.4348958333333333,
+            0.4244791666666667,
+            0.4375
+          ],
+          "all_eight": [
+            9,
+            8,
+            9
+          ],
+          "fraction_all": 0.18055555555555555,
+          "speed": [
+            175,
+            176,
+            176
+          ],
+          "torque": [
+            87,
+            86,
+            88
+          ],
+          "by_start": [
+            0.9583333333333334,
+            0.8333333333333334,
+            0.9097222222222222,
+            0.9583333333333334,
+            0.5486111111111112,
+            0.4930555555555556,
+            0.5,
+            0.2708333333333333
+          ],
+          "improved": [
+            5,
+            5,
+            7
+          ],
+          "regressed": [
+            7,
+            7,
+            6
+          ],
+          "equal_after_switch": [
+            5,
+            3,
+            3
+          ],
+          "gained": [
+            4,
+            3,
+            4
+          ],
+          "lost": [
+            0,
+            0,
+            0
+          ],
+          "proposed": [
+            [
+              0,
+              0,
+              21,
+              23,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              17,
+              24,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              27,
+              17,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.032552083333333336,
+            "low": -0.001302083333333333,
+            "high": 0.07161458333333333
+          },
+          "all_eight_gain": {
+            "mean": 0.07638888888888888,
+            "low": 0.020833333333333332,
+            "high": 0.1388888888888889
+          }
+        },
+        "always_a": {
+          "installed": [
+            [
+              43,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            5
+          ],
+          "score": 0.4010416666666667,
+          "per_seed_score": [
+            0.4010416666666667
+          ],
+          "all_eight": [
+            5
+          ],
+          "fraction_all": 0.10416666666666667,
+          "speed": [
+            177
+          ],
+          "torque": [
+            91
+          ],
+          "by_start": [
+            0.9583333333333334,
+            0.8541666666666666,
+            0.9375,
+            0.9375,
+            0.5833333333333334,
+            0.6041666666666666,
+            0.5,
+            0.20833333333333334
+          ],
+          "improved": [
+            1
+          ],
+          "regressed": [
+            1
+          ],
+          "equal_after_switch": [
+            3
+          ],
+          "gained": [
+            0
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              44,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.0013020833333333333,
+            "low": -0.0026041666666666665,
+            "high": 0.006510416666666667
+          },
+          "all_eight_gain": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        },
+        "fixed": {
+          "installed": [
+            [
+              33,
+              0,
+              0,
+              0,
+              15,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            15
+          ],
+          "score": 0.44140625,
+          "per_seed_score": [
+            0.44140625
+          ],
+          "all_eight": [
+            9
+          ],
+          "fraction_all": 0.1875,
+          "speed": [
+            178
+          ],
+          "torque": [
+            89
+          ],
+          "by_start": [
+            0.9791666666666666,
+            0.8333333333333334,
+            0.9375,
+            0.9583333333333334,
+            0.5625,
+            0.5,
+            0.5208333333333334,
+            0.2708333333333333
+          ],
+          "improved": [
+            4
+          ],
+          "regressed": [
+            4
+          ],
+          "equal_after_switch": [
+            7
+          ],
+          "gained": [
+            4
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              0,
+              0,
+              0,
+              44,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.041666666666666664,
+            "low": 0.006510416666666667,
+            "high": 0.08072916666666667
+          },
+          "all_eight_gain": {
+            "mean": 0.08333333333333333,
+            "low": 0.020833333333333332,
+            "high": 0.14583333333333334
+          }
+        },
+        "neighbors": {
+          "installed": [
+            [
+              31,
+              0,
+              3,
+              8,
+              6,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            17
+          ],
+          "score": 0.4518229166666667,
+          "per_seed_score": [
+            0.4518229166666667
+          ],
+          "all_eight": [
+            10
+          ],
+          "fraction_all": 0.20833333333333334,
+          "speed": [
+            177
+          ],
+          "torque": [
+            90
+          ],
+          "by_start": [
+            0.9583333333333334,
+            0.8541666666666666,
+            0.9166666666666666,
+            0.9583333333333334,
+            0.5625,
+            0.5208333333333334,
+            0.5208333333333334,
+            0.2708333333333333
+          ],
+          "improved": [
+            8
+          ],
+          "regressed": [
+            7
+          ],
+          "equal_after_switch": [
+            2
+          ],
+          "gained": [
+            5
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              4,
+              7,
+              15,
+              18,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.052083333333333336,
+            "low": 0.013020833333333334,
+            "high": 0.09765625
+          },
+          "all_eight_gain": {
+            "mean": 0.10416666666666667,
+            "low": 0.041666666666666664,
+            "high": 0.1875
+          }
+        },
+        "feedback": {
+          "installed": [
+            [
+              34,
+              2,
+              1,
+              7,
+              4,
+              0,
+              0
+            ]
+          ],
+          "switched": [
+            14
+          ],
+          "score": 0.4192708333333333,
+          "per_seed_score": [
+            0.4192708333333333
+          ],
+          "all_eight": [
+            7
+          ],
+          "fraction_all": 0.14583333333333334,
+          "speed": [
+            177
+          ],
+          "torque": [
+            89
+          ],
+          "by_start": [
+            0.9583333333333334,
+            0.8333333333333334,
+            0.9375,
+            0.9583333333333334,
+            0.5625,
+            0.5416666666666666,
+            0.5,
+            0.25
+          ],
+          "improved": [
+            4
+          ],
+          "regressed": [
+            3
+          ],
+          "equal_after_switch": [
+            7
+          ],
+          "gained": [
+            2
+          ],
+          "lost": [
+            0
+          ],
+          "proposed": [
+            [
+              8,
+              6,
+              20,
+              10,
+              0,
+              0
+            ]
+          ],
+          "gain": {
+            "mean": 0.01953125,
+            "low": -0.005208333333333333,
+            "high": 0.049479166666666664
+          },
+          "all_eight_gain": {
+            "mean": 0.041666666666666664,
+            "low": 0.0,
+            "high": 0.08333333333333333
+          }
+        }
+      },
+      "differences": {
+        "league-draft": {
+          "score": {
+            "mean": 0.032552083333333336,
+            "low": -0.001302083333333333,
+            "high": 0.07161458333333333
+          },
+          "complete": {
+            "mean": 0.07638888888888888,
+            "low": 0.020833333333333332,
+            "high": 0.1388888888888889
+          }
+        },
+        "league-base": {
+          "score": {
+            "mean": 0.01953125,
+            "low": -0.009982638888888888,
+            "high": 0.05381944444444445
+          },
+          "complete": {
+            "mean": 0.05555555555555555,
+            "low": 0.013888888888888888,
+            "high": 0.1111111111111111
+          }
+        },
+        "league-supervised": {
+          "score": {
+            "mean": -0.006510416666666667,
+            "low": -0.014756944444444442,
+            "high": 0.0
+          },
+          "complete": {
+            "mean": -0.006944444444444444,
+            "low": -0.020833333333333332,
+            "high": 0.0
+          }
+        },
+        "league-direct": {
+          "score": {
+            "mean": -0.014322916666666666,
+            "low": -0.03081597222222222,
+            "high": -0.0017361111111111112
+          },
+          "complete": {
+            "mean": -0.020833333333333332,
+            "low": -0.048611111111111105,
+            "high": 0.0
+          }
+        },
+        "league-always_a": {
+          "score": {
+            "mean": 0.03125,
+            "low": -0.0030381944444444436,
+            "high": 0.07074652777777778
+          },
+          "complete": {
+            "mean": 0.07638888888888888,
+            "low": 0.020833333333333332,
+            "high": 0.1388888888888889
+          }
+        },
+        "league-fixed": {
+          "score": {
+            "mean": -0.009114583333333334,
+            "low": -0.03559027777777778,
+            "high": 0.01388888888888889
+          },
+          "complete": {
+            "mean": -0.006944444444444445,
+            "low": -0.04861111111111111,
+            "high": 0.027777777777777776
+          }
+        },
+        "league-neighbors": {
+          "score": {
+            "mean": -0.01953125,
+            "low": -0.04253472222222222,
+            "high": -0.003038194444444444
+          },
+          "complete": {
+            "mean": -0.027777777777777776,
+            "low": -0.06944444444444443,
+            "high": 0.0
+          }
+        },
+        "league-feedback": {
+          "score": {
+            "mean": 0.013020833333333334,
+            "low": -0.012586805555555558,
+            "high": 0.044270833333333336
+          },
+          "complete": {
+            "mean": 0.034722222222222224,
+            "low": -0.006944444444444444,
+            "high": 0.08333333333333333
+          }
+        },
+        "league-uniform": {
+          "score": {
+            "mean": 0.0032552083333333317,
+            "low": -0.019314236111111115,
+            "high": 0.028211805555555552
+          },
+          "complete": {
+            "mean": 0.02083333333333334,
+            "low": -0.01736111111111111,
+            "high": 0.0625
+          }
+        },
+        "direct-supervised": {
+          "score": {
+            "mean": 0.0078125,
+            "low": -0.0021701388888888886,
+            "high": 0.0234375
+          },
+          "complete": {
+            "mean": 0.013888888888888888,
+            "low": 0.0,
+            "high": 0.041666666666666664
+          }
+        },
+        "feedback-neighbors": {
+          "score": {
+            "mean": -0.032552083333333336,
+            "low": -0.06770833333333333,
+            "high": -0.00390625
+          },
+          "complete": {
+            "mean": -0.0625,
+            "low": -0.125,
+            "high": -0.020833333333333332
+          }
+        },
+        "base-fixed": {
+          "score": {
+            "mean": -0.028645833333333332,
+            "low": -0.06640625,
+            "high": 0.0026041666666666665
+          },
+          "complete": {
+            "mean": -0.0625,
+            "low": -0.125,
+            "high": -0.020833333333333332
+          }
+        },
+        "fixed-always_a": {
+          "score": {
+            "mean": 0.040364583333333336,
+            "low": 0.005208333333333333,
+            "high": 0.08072916666666667
+          },
+          "complete": {
+            "mean": 0.08333333333333333,
+            "low": 0.020833333333333332,
+            "high": 0.14583333333333334
+          }
+        }
+      },
+      "feedback": {
+        "base": {
+          "different_proposals": {
+            "per_seed": [
+              3
+            ],
+            "eligible": [
+              3
+            ],
+            "sites": 3,
+            "eligible_sites": 3
+          },
+          "different_proposed_machines": {
+            "per_seed": [
+              3
+            ],
+            "eligible": [
+              3
+            ],
+            "sites": 3,
+            "eligible_sites": 3
+          },
+          "different_deployments": {
+            "per_seed": [
+              1
+            ],
+            "eligible": [
+              1
+            ],
+            "sites": 1,
+            "eligible_sites": 1
+          },
+          "swapped_score": 0.4010416666666667,
+          "swapped_complete": [
+            5
+          ],
+          "observed_minus_swapped": {
+            "mean": 0.01171875,
+            "low": 0.0,
+            "high": 0.03515625
+          },
+          "observed_minus_swapped_all": {
+            "mean": 0.020833333333333332,
+            "low": 0.0,
+            "high": 0.0625
+          },
+          "reassigned_score": 0.40441524621212116,
+          "observed_minus_reassigned": 0.008345170454545458
+        },
+        "supervised": {
+          "different_proposals": {
+            "per_seed": [
+              15,
+              12,
+              13
+            ],
+            "eligible": [
+              15,
+              12,
+              13
+            ],
+            "sites": 18,
+            "eligible_sites": 18
+          },
+          "different_proposed_machines": {
+            "per_seed": [
+              15,
+              12,
+              13
+            ],
+            "eligible": [
+              15,
+              12,
+              13
+            ],
+            "sites": 18,
+            "eligible_sites": 18
+          },
+          "different_deployments": {
+            "per_seed": [
+              8,
+              9,
+              9
+            ],
+            "eligible": [
+              8,
+              9,
+              9
+            ],
+            "sites": 10,
+            "eligible_sites": 10
+          },
+          "swapped_score": 0.4500868055555556,
+          "swapped_complete": [
+            10,
+            10,
+            10
+          ],
+          "observed_minus_swapped": {
+            "mean": -0.011284722222222222,
+            "low": -0.03472222222222222,
+            "high": 0.0030381944444444445
+          },
+          "observed_minus_swapped_all": {
+            "mean": -0.020833333333333332,
+            "low": -0.0625,
+            "high": 0.0
+          },
+          "reassigned_score": 0.44630879103535354,
+          "observed_minus_reassigned": -0.007506707702020203
+        },
+        "direct": {
+          "different_proposals": {
+            "per_seed": [
+              10,
+              15,
+              12
+            ],
+            "eligible": [
+              10,
+              15,
+              12
+            ],
+            "sites": 19,
+            "eligible_sites": 19
+          },
+          "different_proposed_machines": {
+            "per_seed": [
+              10,
+              15,
+              12
+            ],
+            "eligible": [
+              10,
+              15,
+              12
+            ],
+            "sites": 19,
+            "eligible_sites": 19
+          },
+          "different_deployments": {
+            "per_seed": [
+              6,
+              10,
+              9
+            ],
+            "eligible": [
+              6,
+              10,
+              9
+            ],
+            "sites": 13,
+            "eligible_sites": 13
+          },
+          "swapped_score": 0.4535590277777778,
+          "swapped_complete": [
+            10,
+            10,
+            10
+          ],
+          "observed_minus_swapped": {
+            "mean": -0.006944444444444444,
+            "low": -0.015190972222222224,
+            "high": 0.0
+          },
+          "observed_minus_swapped_all": {
+            "mean": -0.006944444444444444,
+            "low": -0.020833333333333332,
+            "high": 0.0
+          },
+          "reassigned_score": 0.4438131313131313,
+          "observed_minus_reassigned": 0.0028014520202020257
+        },
+        "league": {
+          "different_proposals": {
+            "per_seed": [
+              10,
+              12,
+              11
+            ],
+            "eligible": [
+              10,
+              12,
+              11
+            ],
+            "sites": 15,
+            "eligible_sites": 15
+          },
+          "different_proposed_machines": {
+            "per_seed": [
+              10,
+              12,
+              11
+            ],
+            "eligible": [
+              10,
+              12,
+              11
+            ],
+            "sites": 15,
+            "eligible_sites": 15
+          },
+          "different_deployments": {
+            "per_seed": [
+              6,
+              8,
+              7
+            ],
+            "eligible": [
+              6,
+              8,
+              7
+            ],
+            "sites": 9,
+            "eligible_sites": 9
+          },
+          "swapped_score": 0.4435763888888889,
+          "swapped_complete": [
+            10,
+            9,
+            10
+          ],
+          "observed_minus_swapped": {
+            "mean": -0.011284722222222222,
+            "low": -0.03472222222222222,
+            "high": 0.0026041666666666665
+          },
+          "observed_minus_swapped_all": {
+            "mean": -0.020833333333333332,
+            "low": -0.0625,
+            "high": 0.0
+          },
+          "reassigned_score": 0.4449771148989899,
+          "observed_minus_reassigned": -0.012685448232323232
+        }
+      },
+      "swapped_inputs": 39,
+      "raw_machines": {
+        "score": [
+          0.3997395833333333,
+          0.3151041666666667,
+          0.3684895833333333,
+          0.3776041666666667,
+          0.3841145833333333,
+          0.3046875,
+          0.3763020833333333
+        ],
+        "complete": [
+          5,
+          1,
+          5,
+          5,
+          5,
+          3,
+          5
+        ]
+      },
+      "offer_by_letter": {
+        "score": [
+          0.4010416666666667,
+          0.4479166666666667,
+          0.4505208333333333,
+          0.44140625,
+          0.4127604166666667,
+          0.4205729166666667
+        ],
+        "complete": [
+          5,
+          9,
+          10,
+          9,
+          6,
+          7
+        ]
+      },
+      "uniform": {
+        "score": 0.4290364583333333,
+        "fraction_all": 0.1597222222222222
+      },
+      "hindsight": {
+        "best_score": 0.5182291666666666,
+        "best_complete": 13,
+        "best_allowed_score": 0.5013020833333334,
+        "best_allowed_complete": 13
+      },
+      "cuts": {
+        "D-C": {
+          "score": {
+            "mean": 0.006510416666666667,
+            "low": -0.03515625,
+            "high": 0.049479166666666664
+          },
+          "complete": {
+            "mean": 0.0,
+            "low": -0.0625,
+            "high": 0.0625
+          },
+          "better": 12,
+          "worse": 11,
+          "same": 25,
+          "start_pass_delta": [
+            0.0,
+            0.041666666666666664,
+            0.041666666666666664,
+            -0.020833333333333332,
+            -0.020833333333333332,
+            0.020833333333333332,
+            0.041666666666666664,
+            0.0
+          ]
+        },
+        "F-E": {
+          "score": {
+            "mean": 0.07161458333333333,
+            "low": 0.01953125,
+            "high": 0.12369791666666667
+          },
+          "complete": {
+            "mean": 0.041666666666666664,
+            "low": -0.041666666666666664,
+            "high": 0.125
+          },
+          "better": 27,
+          "worse": 5,
+          "same": 16,
+          "start_pass_delta": [
+            0.125,
+            0.16666666666666666,
+            0.14583333333333334,
+            0.14583333333333334,
+            0.041666666666666664,
+            0.0625,
+            0.1875,
+            -0.0625
+          ]
+        }
+      },
+      "tester": {
+        "choices": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            48
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            48
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            48
+          ]
+        ],
+        "mean_mass": [
+          0.0014708185194056726,
+          0.0010430559765692926,
+          0.0024091922423329615,
+          0.0038084266429274658,
+          0.023522070157894252,
+          0.04894982352852011,
+          0.08857943200164708,
+          0.8302171809307032
+        ],
+        "greedy_failure": 0.7291666666666666,
+        "expected_failure": 0.6936425004538015,
+        "uniform_failure": 0.3159722222222222,
+        "seven_failure": 0.7291666666666666,
+        "swapped_choices": {
+          "per_seed": [
+            0,
+            0,
+            0
+          ],
+          "eligible": [
+            0,
+            0,
+            0
+          ],
+          "sites": 0,
+          "eligible_sites": 0
+        }
+      }
+    }
+  },
+  "matched": {
+    "screen-test": {
+      "sites": 384,
+      "paired": {
+        "league-draft": {
+          "before": {
+            "mean": 0.04958767361111111,
+            "low": 0.03857421875,
+            "high": 0.061686197916666664
+          },
+          "after": {
+            "mean": 0.031195746527777776,
+            "low": 0.021104600694444448,
+            "high": 0.041775173611111105
+          },
+          "shift": {
+            "mean": -0.018391927083333332,
+            "low": -0.0263671875,
+            "high": -0.011176215277777778
+          }
+        },
+        "league-base": {
+          "before": {
+            "mean": 0.0025499131944444428,
+            "low": -0.01264105902777778,
+            "high": 0.0178738064236111
+          },
+          "after": {
+            "mean": -0.004774305555555556,
+            "low": -0.018608940972222224,
+            "high": 0.009223090277777778
+          },
+          "shift": {
+            "mean": -0.00732421875,
+            "low": -0.01584201388888889,
+            "high": 0.000813802083333334
+          }
+        },
+        "league-supervised": {
+          "before": {
+            "mean": -0.00146484375,
+            "low": -0.005805121527777779,
+            "high": 0.0026041666666666665
+          },
+          "after": {
+            "mean": 0.003038194444444444,
+            "low": -0.0015190972222222227,
+            "high": 0.008029513888888888
+          },
+          "shift": {
+            "mean": 0.004503038194444445,
+            "low": -0.00016276041666666641,
+            "high": 0.009874131944444446
+          }
+        },
+        "league-direct": {
+          "before": {
+            "mean": -0.004448784722222222,
+            "low": -0.007975260416666666,
+            "high": -0.001247829861111111
+          },
+          "after": {
+            "mean": 0.0009223090277777776,
+            "low": -0.00244140625,
+            "high": 0.004448784722222222
+          },
+          "shift": {
+            "mean": 0.00537109375,
+            "low": 0.0016276041666666667,
+            "high": 0.009494357638888888
+          }
+        },
+        "league-always_a": {
+          "before": {
+            "mean": 0.004014756944444443,
+            "low": -0.011338975694444446,
+            "high": 0.01958550347222222
+          },
+          "after": {
+            "mean": -0.003309461805555556,
+            "low": -0.01730685763888889,
+            "high": 0.010603841145833326
+          },
+          "shift": {
+            "mean": -0.00732421875,
+            "low": -0.01584201388888889,
+            "high": 0.000813802083333334
+          }
+        },
+        "league-fixed": {
+          "before": {
+            "mean": -0.007378472222222224,
+            "low": -0.015787760416666668,
+            "high": 0.0005967881944444449
+          },
+          "after": {
+            "mean": 0.00027126736111111074,
+            "low": -0.007595486111111111,
+            "high": 0.008270941840277768
+          },
+          "shift": {
+            "mean": 0.007649739583333333,
+            "low": -0.0003797743055555554,
+            "high": 0.015516493055555558
+          }
+        },
+        "league-neighbors": {
+          "before": {
+            "mean": -0.021375868055555556,
+            "low": -0.03523491753472222,
+            "high": -0.007625325520833344
+          },
+          "after": {
+            "mean": -0.01909722222222222,
+            "low": -0.03314887152777777,
+            "high": -0.005292426215277787
+          },
+          "shift": {
+            "mean": 0.002278645833333334,
+            "low": -0.005859375,
+            "high": 0.010386827256944436
+          }
+        },
+        "league-feedback": {
+          "before": {
+            "mean": -0.013237847222222224,
+            "low": -0.025933159722222224,
+            "high": -0.00037977430555555524
+          },
+          "after": {
+            "mean": -0.012424045138888886,
+            "low": -0.025306532118055555,
+            "high": 0.0003797743055555558
+          },
+          "shift": {
+            "mean": 0.0008138020833333339,
+            "low": -0.006944444444444445,
+            "high": 0.008517795138888886
+          }
+        },
+        "base-draft": {
+          "before": {
+            "mean": 0.047037760416666664,
+            "low": 0.034993489583333336,
+            "high": 0.059733072916666664
+          },
+          "after": {
+            "mean": 0.035970052083333336,
+            "low": 0.025065104166666668,
+            "high": 0.047200520833333336
+          },
+          "shift": {
+            "mean": -0.011067708333333334,
+            "low": -0.017415364583333332,
+            "high": -0.005696614583333333
+          }
+        },
+        "supervised-draft": {
+          "before": {
+            "mean": 0.05105251736111111,
+            "low": 0.039580620659722225,
+            "high": 0.0634765625
+          },
+          "after": {
+            "mean": 0.028157552083333332,
+            "low": 0.018120659722222224,
+            "high": 0.038736979166666664
+          },
+          "shift": {
+            "mean": -0.022894965277777776,
+            "low": -0.033148871527777776,
+            "high": -0.013617621527777778
+          }
+        },
+        "direct-draft": {
+          "before": {
+            "mean": 0.054036458333333336,
+            "low": 0.042317708333333336,
+            "high": 0.06646050347222222
+          },
+          "after": {
+            "mean": 0.0302734375,
+            "low": 0.020128038194444444,
+            "high": 0.04074435763888889
+          },
+          "shift": {
+            "mean": -0.023763020833333332,
+            "low": -0.03358289930555556,
+            "high": -0.014756944444444444
+          }
+        },
+        "always_a-draft": {
+          "before": {
+            "mean": 0.045572916666666664,
+            "low": 0.03369140625,
+            "high": 0.05817871093749997
+          },
+          "after": {
+            "mean": 0.034505208333333336,
+            "low": 0.02392578125,
+            "high": 0.045572916666666664
+          },
+          "shift": {
+            "mean": -0.011067708333333334,
+            "low": -0.017415364583333332,
+            "high": -0.005696614583333333
+          }
+        },
+        "fixed-draft": {
+          "before": {
+            "mean": 0.056966145833333336,
+            "low": 0.044596354166666664,
+            "high": 0.06998697916666667
+          },
+          "after": {
+            "mean": 0.030924479166666668,
+            "low": 0.02099609375,
+            "high": 0.04150390625
+          },
+          "shift": {
+            "mean": -0.026041666666666668,
+            "low": -0.035970052083333336,
+            "high": -0.016438802083333332
+          }
+        },
+        "neighbors-draft": {
+          "before": {
+            "mean": 0.07096354166666667,
+            "low": 0.056315104166666664,
+            "high": 0.0859375
+          },
+          "after": {
+            "mean": 0.05029296875,
+            "low": 0.037272135416666664,
+            "high": 0.06396484375
+          },
+          "shift": {
+            "mean": -0.020670572916666668,
+            "low": -0.029947916666666668,
+            "high": -0.01220703125
+          }
+        },
+        "feedback-draft": {
+          "before": {
+            "mean": 0.06282552083333333,
+            "low": 0.049479166666666664,
+            "high": 0.07666015625
+          },
+          "after": {
+            "mean": 0.043619791666666664,
+            "low": 0.03173828125,
+            "high": 0.0556640625
+          },
+          "shift": {
+            "mean": -0.019205729166666668,
+            "low": -0.026529947916666668,
+            "high": -0.012532552083333334
+          }
+        }
+      }
+    },
+    "test-refine": {
+      "sites": 32,
+      "paired": {
+        "league-draft": {
+          "before": {
+            "mean": 0.04361979166666667,
+            "low": -0.005859375,
+            "high": 0.09765625
+          },
+          "after": {
+            "mean": 0.056640625,
+            "low": 0.016276041666666668,
+            "high": 0.10807291666666667
+          },
+          "shift": {
+            "mean": 0.013020833333333332,
+            "low": -0.0006510416666666665,
+            "high": 0.033203125
+          }
+        },
+        "league-base": {
+          "before": {
+            "mean": 0.020182291666666664,
+            "low": -0.021484375,
+            "high": 0.06770833333333334
+          },
+          "after": {
+            "mean": 0.037109375,
+            "low": 0.0013020833333333333,
+            "high": 0.07682291666666667
+          },
+          "shift": {
+            "mean": 0.016927083333333332,
+            "low": 0.002604166666666667,
+            "high": 0.037109375
+          }
+        },
+        "league-supervised": {
+          "before": {
+            "mean": -0.0006510416666666661,
+            "low": -0.011067708333333332,
+            "high": 0.01171875
+          },
+          "after": {
+            "mean": -0.007812499999999999,
+            "low": -0.016276041666666664,
+            "high": -0.0006510416666666666
+          },
+          "shift": {
+            "mean": -0.007161458333333333,
+            "low": -0.017578125,
+            "high": 0.0013020833333333335
+          }
+        },
+        "league-direct": {
+          "before": {
+            "mean": -0.01171875,
+            "low": -0.035807291666666664,
+            "high": 0.009114583333333332
+          },
+          "after": {
+            "mean": -0.014322916666666668,
+            "low": -0.037109375,
+            "high": 0.0006510416666666667
+          },
+          "shift": {
+            "mean": -0.002604166666666667,
+            "low": -0.013671874999999998,
+            "high": 0.005859375
+          }
+        },
+        "league-always_a": {
+          "before": {
+            "mean": 0.037760416666666664,
+            "low": -0.012011718749999994,
+            "high": 0.091796875
+          },
+          "after": {
+            "mean": 0.0546875,
+            "low": 0.014973958333333334,
+            "high": 0.10611979166666667
+          },
+          "shift": {
+            "mean": 0.016927083333333332,
+            "low": 0.002604166666666667,
+            "high": 0.037109375
+          }
+        },
+        "league-fixed": {
+          "before": {
+            "mean": -0.034505208333333336,
+            "low": -0.07291666666666666,
+            "high": -0.002604166666666668
+          },
+          "after": {
+            "mean": -0.021484375,
+            "low": -0.05533854166666667,
+            "high": 0.0019531249999999998
+          },
+          "shift": {
+            "mean": 0.01302083333333333,
+            "low": -0.003255208333333334,
+            "high": 0.03450520833333333
+          }
+        },
+        "league-neighbors": {
+          "before": {
+            "mean": -0.03450520833333333,
+            "low": -0.07255859374999998,
+            "high": -0.00390625
+          },
+          "after": {
+            "mean": -0.041015625,
+            "low": -0.08753255208333331,
+            "high": -0.00390625
+          },
+          "shift": {
+            "mean": -0.006510416666666666,
+            "low": -0.020833333333333332,
+            "high": 0.00390625
+          }
+        },
+        "league-feedback": {
+          "before": {
+            "mean": 0.0026041666666666644,
+            "low": -0.03190104166666667,
+            "high": 0.041015625
+          },
+          "after": {
+            "mean": -0.009765625,
+            "low": -0.052734375,
+            "high": 0.03255208333333333
+          },
+          "shift": {
+            "mean": -0.012369791666666666,
+            "low": -0.02734375,
+            "high": 0.0
+          }
+        },
+        "base-draft": {
+          "before": {
+            "mean": 0.0234375,
+            "low": 0.001953125,
+            "high": 0.056640625
+          },
+          "after": {
+            "mean": 0.01953125,
+            "low": 0.0,
+            "high": 0.0546875
+          },
+          "shift": {
+            "mean": -0.00390625,
+            "low": -0.009765625,
+            "high": 0.0
+          }
+        },
+        "supervised-draft": {
+          "before": {
+            "mean": 0.04427083333333333,
+            "low": -0.01171875,
+            "high": 0.1015625
+          },
+          "after": {
+            "mean": 0.064453125,
+            "low": 0.021484375,
+            "high": 0.115234375
+          },
+          "shift": {
+            "mean": 0.020182291666666668,
+            "low": -2.168404344971009e-19,
+            "high": 0.05042317708333322
+          }
+        },
+        "direct-draft": {
+          "before": {
+            "mean": 0.055338541666666664,
+            "low": -0.003255208333333333,
+            "high": 0.115234375
+          },
+          "after": {
+            "mean": 0.07096354166666666,
+            "low": 0.024739583333333336,
+            "high": 0.12369791666666667
+          },
+          "shift": {
+            "mean": 0.015625,
+            "low": -0.004557291666666666,
+            "high": 0.04586588541666655
+          }
+        },
+        "always_a-draft": {
+          "before": {
+            "mean": 0.005859375,
+            "low": 0.001953125,
+            "high": 0.01171875
+          },
+          "after": {
+            "mean": 0.001953125,
+            "low": 0.0,
+            "high": 0.005859375
+          },
+          "shift": {
+            "mean": -0.00390625,
+            "low": -0.009765625,
+            "high": 0.0
+          }
+        },
+        "fixed-draft": {
+          "before": {
+            "mean": 0.078125,
+            "low": 0.02734375,
+            "high": 0.134765625
+          },
+          "after": {
+            "mean": 0.078125,
+            "low": 0.02734375,
+            "high": 0.1328125
+          },
+          "shift": {
+            "mean": 0.0,
+            "low": -0.01171875,
+            "high": 0.01171875
+          }
+        },
+        "neighbors-draft": {
+          "before": {
+            "mean": 0.078125,
+            "low": 0.025390625,
+            "high": 0.13671875
+          },
+          "after": {
+            "mean": 0.09765625,
+            "low": 0.041015625,
+            "high": 0.162109375
+          },
+          "shift": {
+            "mean": 0.01953125,
+            "low": -0.001953125,
+            "high": 0.0546875
+          }
+        },
+        "feedback-draft": {
+          "before": {
+            "mean": 0.041015625,
+            "low": 0.00390625,
+            "high": 0.0859375
+          },
+          "after": {
+            "mean": 0.06640625,
+            "low": 0.0234375,
+            "high": 0.119140625
+          },
+          "shift": {
+            "mean": 0.025390625,
+            "low": 0.00390625,
+            "high": 0.060546875
+          }
+        }
+      }
+    },
+    "test-endurance": {
+      "sites": 48,
+      "paired": {
+        "league-draft": {
+          "before": {
+            "mean": 0.03168402777777778,
+            "low": -0.0017361111111111108,
+            "high": 0.06814236111111112
+          },
+          "after": {
+            "mean": 0.032552083333333336,
+            "low": -0.001302083333333333,
+            "high": 0.07161458333333333
+          },
+          "shift": {
+            "mean": 0.0008680555555555571,
+            "low": -0.03515625,
+            "high": 0.03993055555555556
+          }
+        },
+        "league-base": {
+          "before": {
+            "mean": 0.013454861111111114,
+            "low": -0.01495225694444444,
+            "high": 0.04600694444444445
+          },
+          "after": {
+            "mean": 0.01953125,
+            "low": -0.009982638888888888,
+            "high": 0.05381944444444445
+          },
+          "shift": {
+            "mean": 0.006076388888888888,
+            "low": -0.030815972222222224,
+            "high": 0.04644097222222222
+          }
+        },
+        "league-supervised": {
+          "before": {
+            "mean": -0.0004340277777777774,
+            "low": -0.006944444444444445,
+            "high": 0.007812500000000002
+          },
+          "after": {
+            "mean": -0.006510416666666667,
+            "low": -0.014756944444444442,
+            "high": 0.0
+          },
+          "shift": {
+            "mean": -0.006076388888888888,
+            "low": -0.022135416666666668,
+            "high": 0.005642361111111112
+          }
+        },
+        "league-direct": {
+          "before": {
+            "mean": -0.0078125,
+            "low": -0.024305555555555552,
+            "high": 0.005642361111111111
+          },
+          "after": {
+            "mean": -0.014322916666666666,
+            "low": -0.03081597222222222,
+            "high": -0.0017361111111111112
+          },
+          "shift": {
+            "mean": -0.006510416666666665,
+            "low": -0.022569444444444448,
+            "high": 0.005208333333333333
+          }
+        },
+        "league-always_a": {
+          "before": {
+            "mean": 0.025173611111111115,
+            "low": -0.008680555555555558,
+            "high": 0.0625
+          },
+          "after": {
+            "mean": 0.03125,
+            "low": -0.0030381944444444436,
+            "high": 0.07074652777777778
+          },
+          "shift": {
+            "mean": 0.006076388888888888,
+            "low": -0.030815972222222224,
+            "high": 0.04644097222222222
+          }
+        },
+        "league-fixed": {
+          "before": {
+            "mean": -0.023003472222222224,
+            "low": -0.049240451388888884,
+            "high": -0.0017361111111111108
+          },
+          "after": {
+            "mean": -0.009114583333333334,
+            "low": -0.03559027777777778,
+            "high": 0.01388888888888889
+          },
+          "shift": {
+            "mean": 0.01388888888888889,
+            "low": -0.010416666666666666,
+            "high": 0.04513888888888889
+          }
+        },
+        "league-neighbors": {
+          "before": {
+            "mean": -0.02300347222222222,
+            "low": -0.04774305555555555,
+            "high": -0.0026041666666666665
+          },
+          "after": {
+            "mean": -0.01953125,
+            "low": -0.04253472222222222,
+            "high": -0.003038194444444444
+          },
+          "shift": {
+            "mean": 0.0034722222222222233,
+            "low": -0.024934895833333328,
+            "high": 0.03125
+          }
+        },
+        "league-feedback": {
+          "before": {
+            "mean": 0.0017361111111111095,
+            "low": -0.020833333333333332,
+            "high": 0.028211805555555552
+          },
+          "after": {
+            "mean": 0.013020833333333334,
+            "low": -0.012586805555555558,
+            "high": 0.044270833333333336
+          },
+          "shift": {
+            "mean": 0.011284722222222222,
+            "low": -0.007812500000000002,
+            "high": 0.03559027777777777
+          }
+        },
+        "base-draft": {
+          "before": {
+            "mean": 0.018229166666666668,
+            "low": 0.0026041666666666665,
+            "high": 0.040364583333333336
+          },
+          "after": {
+            "mean": 0.013020833333333334,
+            "low": -0.0013020833333333333,
+            "high": 0.03515625
+          },
+          "shift": {
+            "mean": -0.005208333333333333,
+            "low": -0.010416666666666666,
+            "high": -0.0013020833333333333
+          }
+        },
+        "supervised-draft": {
+          "before": {
+            "mean": 0.03211805555555555,
+            "low": -0.005208333333333333,
+            "high": 0.07118055555555557
+          },
+          "after": {
+            "mean": 0.0390625,
+            "low": 0.0026041666666666665,
+            "high": 0.07942708333333333
+          },
+          "shift": {
+            "mean": 0.006944444444444445,
+            "low": -0.03515625,
+            "high": 0.057486979166666584
+          }
+        },
+        "direct-draft": {
+          "before": {
+            "mean": 0.039496527777777776,
+            "low": 0.0013020833333333309,
+            "high": 0.0798611111111111
+          },
+          "after": {
+            "mean": 0.046875,
+            "low": 0.00998263888888889,
+            "high": 0.08984375
+          },
+          "shift": {
+            "mean": 0.007378472222222221,
+            "low": -0.03428819444444445,
+            "high": 0.05815972222222222
+          }
+        },
+        "always_a-draft": {
+          "before": {
+            "mean": 0.006510416666666667,
+            "low": 0.0013020833333333333,
+            "high": 0.013020833333333334
+          },
+          "after": {
+            "mean": 0.0013020833333333333,
+            "low": -0.0026041666666666665,
+            "high": 0.006510416666666667
+          },
+          "shift": {
+            "mean": -0.005208333333333333,
+            "low": -0.010416666666666666,
+            "high": -0.0013020833333333333
+          }
+        },
+        "fixed-draft": {
+          "before": {
+            "mean": 0.0546875,
+            "low": 0.020833333333333332,
+            "high": 0.09375
+          },
+          "after": {
+            "mean": 0.041666666666666664,
+            "low": 0.006510416666666667,
+            "high": 0.08072916666666667
+          },
+          "shift": {
+            "mean": -0.013020833333333334,
+            "low": -0.041666666666666664,
+            "high": 0.015625
+          }
+        },
+        "neighbors-draft": {
+          "before": {
+            "mean": 0.0546875,
+            "low": 0.01953125,
+            "high": 0.09635416666666667
+          },
+          "after": {
+            "mean": 0.052083333333333336,
+            "low": 0.013020833333333334,
+            "high": 0.09765625
+          },
+          "shift": {
+            "mean": -0.0026041666666666665,
+            "low": -0.020833333333333332,
+            "high": 0.022135416666666668
+          }
+        },
+        "feedback-draft": {
+          "before": {
+            "mean": 0.029947916666666668,
+            "low": 0.00390625,
+            "high": 0.059895833333333336
+          },
+          "after": {
+            "mean": 0.01953125,
+            "low": -0.005208333333333333,
+            "high": 0.049479166666666664
+          },
+          "shift": {
+            "mean": -0.010416666666666666,
+            "low": -0.037760416666666664,
+            "high": 0.016927083333333332
+          }
+        }
+      }
+    }
+  }
+}

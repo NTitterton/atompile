@@ -3559,3 +3559,7 @@ In [Small Rim](small-rim.md#how-small-could-a-compliant-follower-be) all 36 new 
 ## 2026-12-29 · Freeze the whole-pattern adapters before proposing test gears
 
 The Spark finished training [three sets of four players](whole-pattern.md#what-did-the-designers-learn-on-the-training-requests). The independent objective check covered all 3,072 optimization steps. Supervision matched more target digits than the original checkpoint but increased the worst-load cost. Direct training and self-play both lowered it. All model variants missed every full training target and trailed the register control. Keep the original protocols and include all three seeds in the test.
+
+## 2026-12-29 · Finish the three independent grades for Rebuild
+
+At 384 new installations [self-play with one retry](rebuild.md#did-a-single-retry-improve-the-installed-gear) gained 0.03120 over the draft. Against supervision it gained 0.00304 with a paired 90% interval of −0.00152 to +0.00803. A neighbor rule scored 0.45703 compared with 0.43793 for self-play. Each tester chose steady torque in reverse from rest throughout. The matched step-size and duration checks both reduced the relative self-play score. The independent Spark grade panels comprised 25,856 launches and 4,938,937,906 integration steps.
