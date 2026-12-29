@@ -192,3 +192,21 @@ done
 ```
 
 The verification pass reruns the optimizer for all three hindsight policies in reverse elimination order. The [tests](../tests/test_pattern_results.py) exercise rejected patterns, censored and missing readings, ties, fixed-period optima and totals exceeding the capacity of a signed 64-bit integer.
+
+## What did the designers learn on the training requests?
+
+The [training record](../reports/pattern-fit.json) fixes all 12 distinct adapters. Each has 331,776 trainable parameters. The Spark ran the frozen blocks once for 334,592 training tokens. Across the three seeds the CPU check replayed the objectives of 3,072 optimization steps from the saved readouts. The largest difference in a mean objective was below 5 × 10⁻¹⁶.
+
+The table covers the 1,024 **training** requests. A digit match means the same cut as the exact mean-cost winner at one tooth. Costs are mean squared torque errors in (pN nm)², with the largest of eight costs taken before averaging in the last column. Lower is better. Trained policies use equal weights for all three seeds.
+
+| Designer | Digit matches | Mean cost | Worst-load cost |
+| --- | ---: | ---: | ---: |
+| Original checkpoint | 40.02% | 31,220.48 | 34,871.94 |
+| Supervised | 45.84% | 32,298.04 | 35,664.17 |
+| Uniform opponent | 42.34% | 31,139.93 | 34,585.73 |
+| Self-play | 42.49% | 31,198.11 | 34,569.16 |
+| One optimized pattern per register | 66.71% | 30,125.17 | 32,772.29 |
+
+All model proposals met the balance requirement, but **none reproduced a complete training target**. Supervision increased the fraction of correct digits while making the gears worse on both costs. The reward-based branches reduced both costs below the base model. Neither reached the simple register control. Both stopped using cut 2 in every seed. The tester chose load 7, the negative load with the largest magnitude, on 3,065 of 3,072 requests.
+
+The 480 test requests are separate. Retain all policies, including the ones that struggled on training. The main comparison remains self-play against supervision on the maximum cost over all eight signed loads.

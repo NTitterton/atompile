@@ -3555,3 +3555,7 @@ The [batch comparison](ranking-batches.md) holds the token IDs and width constan
 ## 2026-12-29 · Reach the minimum catalog diameter in a static compliance test
 
 In [Small Rim](small-rim.md#how-small-could-a-compliant-follower-be) all 36 new followers returned within tolerance, but nine were too stiff and nine were too flexible under load. Both intermediate interiors passed all nine tooth profiles. The lightest qualifying pair under either mass limit had 13,624 atoms. The Spark repeated all 324 states and checked the saved forces and torques in a separate calculation. All 16 focused checks passed. This result covers isolated compliance only.
+
+## 2026-12-29 · Freeze the whole-pattern adapters before proposing test gears
+
+The Spark finished training [three sets of four players](whole-pattern.md#what-did-the-designers-learn-on-the-training-requests). The independent objective check covered all 3,072 optimization steps. Supervision matched more target digits than the original checkpoint but increased the worst-load cost. Direct training and self-play both lowered it. All model variants missed every full training target and trailed the register control. Keep the original protocols and include all three seeds in the test.
