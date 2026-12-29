@@ -3687,3 +3687,7 @@ The [Open Exchange plan](open-exchange.md) gives a designer all legal chain trad
 ## 2026-12-29 · Record the 28 GPT-OSS submissions
 
 Two independent processes on the same Spark produced identical [predictions](machine-practice.md#did-gpt-oss-follow-the-same-option) for all 112,896 letter scores on the 672 prompts. The ordering test showed large changes. For example, Sectors self-play followed the same listed exchange just 10 times out of 144. All 36 checks passed. The physics results for these decisions remain separate.
+
+## 2026-12-29 · Track each candidate trade
+
+The [geometry screen](open-exchange.md#build-the-chain-inventory) reproduces both endpoints, exact exclusions, membership in the earlier six and inverse trades on a training example. Thirty focused checks passed on the Spark. The last test requires both complete inventories.

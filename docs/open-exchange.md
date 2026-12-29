@@ -29,3 +29,18 @@ Start three runs of GPT-OSS-120B at the original weights. Teach the designer to 
 The main comparison is self-play against supervision on the weakest gain. Average the paired seed differences for each nonempty drawing, then average over drawings. Also compare the unmodified model, a uniform legal move, the first legal move, two engineering estimates and a linear fit. Repeat the decisions in reverse presentation order and test every choice under the shifted loads. Retain all seeds and both search histories. Ask separately whether **all eight** stiffness gains reach 0.2%. A gain is relative to each starting drawing. The task rewards stiffness and does not target a particular compliant range.
 
 Publish the legal moves before fitting. Commit predictions and controls before grading the evaluation games. Keep each numerical failure in view.
+
+## Build the chain inventory
+
+Use the source checkout with the [simulation dependencies](../AGENTS.md#checks). Start with a new output directory for your intermediate drawings. To build both files from scratch, also put aside the published `reports/exchange-parents.json` and `reports/exchange-parents.json.gz` if present. To check only the two files, run the final command.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python scripts/workshop/open_exchange.py record --workers 3
+python scripts/workshop/open_exchange.py repeat --workers 3
+python scripts/workshop/open_exchange.py check
+```
+
+The [screen](../src/nanollm/workshop/chain_pairs.py) checks every potential trade in physical order and then in reverse. It saves one character per candidate so rejected edits can be traced back to their exact paths. The first applicable reason wins. Exclusions for historical trades and drawings precede any geometry calculation. The second run must give the same inventory, including all features and rejections.
+
+Each row points back to a Sectors drawing by `id` and `parent`, its carbon digest. A chain records its sign (−1 to remove, +1 to restore), list of lattice sites, azimuth in degrees, mean position in tenths of an ångström (radius and z) and the estimated cost or gain in parts per million. A pair contains two zero-based chain indices in removal then restoration order. The [portable decoder](../src/atompile/open_exchange.py) checks the inventory and applies a trade to the original list of deleted carbons. All identities refer to the same numbered source lattice.
