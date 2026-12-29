@@ -3239,3 +3239,7 @@ The [local load comparison](sector-flex.md) fixes one parent from each of six re
 ## 2026-12-29 · Repeat all Sectors training measurements
 
 The 996 training menus gave [111,552 repeated load cases](sectors.md#how-hard-are-the-training-menus) on 6,971 distinct structures. Five initial work discrepancies needed a correction and all passed afterwards. The largest estimated net gain scored 0.72214, compared to 0.78903 with hindsight. The first 35 frozen GPT-OSS blocks took 2,324 seconds to encode 338,945 tokens on the Spark. A CPU check matched the saved features before fitting.
+
+## 2026-12-29 · Test a further 3,072 cuts for a lighter compliant gear
+
+The [best of twelve nominees](lighter-gears.md#how-light-was-the-best-passing-pair) weighed 115,154.128 Da including the driver. Seven passed two cycles, two deflected past 40 millidegrees and three reached a solver limit. We repeated all 108 states on the Spark, checked 1,046,205 atom records in local order and compared torque from force and energy. The largest derivative discrepancy was under 0.070 pN nm. Thirteen focused checks of the drawings and results passed, followed by eleven checks of the states, torque probes and rankings. The two suites overlap. The three unresolved designs are in the separate travel check.

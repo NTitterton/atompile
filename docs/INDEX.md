@@ -23,7 +23,7 @@
 | Study | What the new experiment checks |
 | --- | --- |
 | [Shaping the body without a template](body-topology.md#did-updating-the-map-help) | Updating the map retained 69–73% of the stiffness after cutting 10% of pair mass. [Follow each cut](../examples/assembly/evolution.html). |
-| [Where to push on the gear](sectors.md) | One player exchanges two chains of carbon. The other picks a sector of the rim where the edit might fail. |
+| [Where to push on the gear](sectors.md) | One player exchanges two chains of carbon. The other picks a sector of the rim where the edit might fail. [Check the spring assumptions](sector-flex.md). |
 | [Trading material at fixed mass](material-swaps.md) | What can a shape gain by putting back one chain of carbon and removing another of the same length? |
 | [How light can a stiff gear be?](body-limit.md) | At 85% of the starting mass, even the best allowed cut retains at most 75.12% of the spring score. Check the mathematical bound from integer data. |
 | [Resistance to twist](body-response.md#did-the-better-spring-score-predict-the-stiffer-gear) | The spring model found stiffer designs in both families but predicted the wrong winner. |
@@ -31,7 +31,7 @@
 | [Mounting changes](mounting-changes.md) | When the teeth stay the same, how much of the change comes from shaft spacing, axial offset and starting register? |
 | [Designer updates](controls.md#did-updating-gpt-oss-improve-the-machine) | Updating GPT-OSS passed all four starts on 144 installations, frozen GPT-OSS on 137. The score difference was inconclusive. [Repeat the comparison](controls.md#compare-the-designs-from-the-public-tables). |
 | [A steady torque](fixed-torque.md#what-happened-when-the-motor-could-slow-down) | Only 10 of 192 self-play installations passed all four starts. [Rebuild positions and velocities in ASE](fixed-torque.md#replay-a-launch-as-atoms). |
-| [A compliant gear](compliance.md) | [Five of eleven](compliance.md#which-designs-passed-both-cycles) passed two load and release cycles. The lightest weighs 10.28% less than the reference pair. [Continue cutting](lighter-gears.md). |
+| [A compliant gear](compliance.md) | [Five of eleven](compliance.md#which-designs-passed-both-cycles) passed two load and release cycles. The lightest weighs 10.28% less than the reference pair. [Continuing the cuts](lighter-gears.md#how-light-was-the-best-passing-pair) saved 15.54% at the same required load. |
 | [Five Loads](five-loads.md) | Which of twelve pairs can deliver the most torque within a common mass, space and energy budget? |
 | [Brake torque and power](brake.md) | Recover the mean resisting torque and the share of brake work due to changes in output speed. |
 | [Mounting Repeats](mounting-repeats.md#what-changed-at-a-smaller-step) | The change from 5 to 1.25 fs reversed 315 of 3,048 torque decisions and left 12 of 128 sites with no common winner. [Try the training labels](mounting-repeats.md#check-the-labels-without-a-model) or [combine training editions](installation-groups.md). |

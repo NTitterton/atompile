@@ -73,3 +73,39 @@ python scripts/workshop/lighter_response.py --check lighter.json
 ```
 
 The state directory has one subdirectory for each new drawing. For example, `240317-refresh-434/updated-240317.0.bin` holds the unloaded coordinates and forces for proposal 434. The folder identifies the new drawing and the filename identifies its parent from the earlier study and the load index. State files are optional. Their digests always appear in the measurements.
+
+## How light was the best passing pair?
+
+**115,154.128 Da, down 15.54% from the reference pair.** Proposal 296, found with the refreshed map on seed 240317, has 9,298 atoms in the follower. It deflected 37.537 to 37.550 millidegrees over four applications of ±1,000 pN nm. Its largest angular return error was 0.00081 millidegrees. The maximum shift of any atom on release was 0.000022 Å or less. This pair weighs 5.86% less than the [lightest previous pass](compliance.md#which-designs-passed-both-cycles).
+
+The [measurements](../reports/lighter-response.json) repeated in a separate process on the Spark. Seven passed. The only two lighter drawings both moved too far at all four loads. Three other designs hit the solver's +0.5° travel limit during the initial relaxation. Their constrained responses cannot tell us how much the rim would move. The [wider travel check](compliance.md#would-more-solver-travel-resolve-the-remaining-case) keeps its own results.
+
+| Nominee | Pair, Da | Saved | Deflection range, mdeg | Largest return, mdeg | Largest site shift on return, Å | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 240317-once-310 | 119,777.537 | 12.14% | 34.741 to 34.808 | 0.0009 | 0.000009 | passed |
+| 240317-once-074 | 120,350.118 | 11.72% | 31.229 to 31.234 | 0.0005 | 0.000010 | passed |
+| 240317-refresh-434 | 113,514.414 | 16.74% | 41.650 to 41.687 | 0.0002 | 0.000009 | failed |
+| 240317-refresh-296 | 115,154.128 | 15.54% | 37.537 to 37.550 | 0.0008 | 0.000021 | passed |
+| 240317-refresh-506 | 118,758.448 | 12.89% | 30.364 to 30.368 | 0.0004 | 0.000014 | passed |
+| 240318-once-411 | 113,986.875 | 16.39% | 45.291 to 45.410 | 0.0004 | 0.000011 | failed |
+| 240318-once-471 | 117,921.115 | 13.51% | 35.485 to 35.496 | 0.0005 | 0.000017 | passed |
+| 240318-once-456 | 121,004.590 | 11.24% | — | — | — | unresolved |
+| 240318-refresh-129 | 118,752.060 | 12.90% | — | — | — | unresolved |
+| 240318-refresh-490 | 120,223.790 | 11.82% | — | — | — | unresolved |
+| 240319-once-279 | 122,273.979 | 10.31% | 27.503 to 27.507 | 0.0004 | 0.000018 | passed |
+| 240319-refresh-160 | 122,348.061 | 10.26% | 27.290 to 27.301 | 0.0005 | 0.000014 | passed |
+
+On seed 240317 the refreshed map found a passing design 4,623.409 Da lighter than the one selected with a fixed map. On seed 240318 only the fixed map yielded a confirmed pass. On seed 240319 the fixed map won by just 74.082 Da. No method won on all three starting gears.
+
+The optimizer used 27,155 energy and force evaluations in one pass, excluding fresh verification calls. None of the 108 points lost an original bond or showed an additional contact inside the inner distance limit. The largest torque discrepancy on the nine resolved drawings was 0.067 pN nm. The largest on a blocked drawing exceeded 5,950 pN nm. These are static checks of an isolated follower. We have not measured how much torque this lightweight pair delivers in motion.
+
+## How did we check the load?
+
+A [second calculation](../reports/lighter-response-audit.json) put all 1,046,205 position and force records back in the follower’s local order. The largest change in potential energy was below $6 \times 10^{-10}$ eV and the largest change in a force component was below $5 \times 10^{-14}$ eV/Å. Both calculations used the same force field and host. Agreement verifies the bookkeeping even when a solver has reached its travel limit.
+
+The [energy derivative check](../reports/lighter-probes.json) compared holding torque from the forces with estimates from small rotations of the rim at fixed interior positions. Across all 108 points and all four pairs of step sizes, the maximum difference was 0.070 pN nm. With 40 and 20 µrad steps the median difference was 0.0064 and the maximum was 0.029 pN nm.
+
+```sh
+python scripts/workshop/check_compliance.py --lighter --states runs/lighter --verify reports/lighter-response-audit.json
+python scripts/workshop/torque_probes.py --lighter --states runs/lighter --verify reports/lighter-probes.json
+```

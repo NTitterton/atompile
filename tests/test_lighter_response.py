@@ -80,3 +80,50 @@ def test_invalid_measurement(testbench):
     results = testbench.report(cfg, doc, entries, rows)
     assert results["judgments"]["240317-refresh-434"]["status"] == "unresolved"
     assert results["ranking"]["240317"]["refresh"]["lightest"] == "240317-refresh-296"
+
+
+def test_measurements(testbench):
+    import json
+    from collections import Counter
+
+    from atompile.fetch import digest
+
+    cfg, _ = testbench.rig.inputs()
+    data = testbench.plan()
+    _, entries = testbench.drawings(data)
+    path = Path("reports/lighter-response.json")
+    assert digest(path) == "78d930c58a0e07c9015568e1d57ec429c6562f6eb0da97ded643408f1de8c1d9"
+    stored = json.loads(path.read_bytes())
+    q = testbench.report(cfg, data, entries, stored["readings"])
+    assert q == stored
+    grades = q["judgments"]
+    assert Counter(g["status"] for g in grades.values()) == {
+        "passed": 7,
+        "failed": 2,
+        "unresolved": 3,
+    }
+    passed = {k for k, v in grades.items() if v["status"] == "passed"}
+    best = min(passed, key=lambda k: entries[k]["pair_mDa"])
+    assert best == "240317-refresh-296"
+    assert entries[best]["pair_mDa"] == 115154128
+    assert entries[best]["atoms"] == 9298
+    assert max(grades[best]["return_site_A"]) < 0.000022
+    assert 37.536 < min(grades[best]["loaded_mdeg"]) <= max(grades[best]["loaded_mdeg"]) < 37.551
+    for k, v in grades.items():
+        assert (v["status"] == "unresolved") == any(tag == "angle bound" for _, tag in v["invalid"])
+        if v["status"] == "failed":
+            assert min(v["loaded_mdeg"]) > 40
+            assert entries[k]["pair_mDa"] < entries[best]["pair_mDa"]
+    assert [arm["lightest"] for pair in q["ranking"].values() for arm in pair.values()] == [
+        "240317-once-310",
+        best,
+        "240318-once-471",
+        None,
+        "240319-once-279",
+        "240319-refresh-160",
+    ]
+    assert all(
+        not r["contacts"]["lost_bonds"] and not r["contacts"]["inner"]
+        for rows in q["readings"].values()
+        for r in rows
+    )

@@ -108,6 +108,10 @@ python scripts/workshop/check_compliance.py --states runs/cycle --verify reports
 python scripts/workshop/torque_probes.py --states runs/cycle --verify reports/torque-probes.json
 ```
 
+## Can the follower lose more mass?
+
+In a [second search on the updated designs](lighter-gears.md#how-light-was-the-best-passing-pair) we found seven more passes and reduced the lightest pair to 115,154.128 Da. The two even lighter candidates deflected by more than the upper limit at every load. The same angle guard blocked three other measurements. The first cohort's results above are unchanged.
+
 ## Would more solver travel resolve the remaining case?
 
 The reverse loads on spring-ring stopped at exactly −0.5°. In a [separate diagnostic](../scripts/workshop/angle_guard.py) allow ±1.5° relative to the drawing. Use the same original coordinates, nine loads and settings. Repeat on ring, a passing design with regular openings. Compare the absolute unloaded angles, each deflection and the largest return error. Preserve both versions of the scores. A wider search can lead to a different equilibrium.

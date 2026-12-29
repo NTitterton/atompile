@@ -65,3 +65,33 @@ def test_differencing(probe):
     assert q["max_old_change_pN_nm"] == 0
     assert q["max_error_pN_nm"][1] < 0.020
     assert q["median_error_pN_nm"][1] < 0.007
+
+
+def test_lighter(probe):
+    from atompile import gear_states
+
+    a = Path("reports/lighter-response-audit.json")
+    path = Path("reports/lighter-probes.json")
+    recorded = Path("reports/lighter-response.json")
+    q = verify(probe, path, a)
+    doc = json.loads(a.read_bytes())
+    data = json.loads(recorded.read_bytes())
+    assert doc["atom_records"] == 1046205 == sum(9 * v["atoms"] for v in data["drawings"].values())
+    assert doc["observations"] == probe.c.digest(recorded)
+    assert doc["script"] == probe.c.digest(Path(probe.audit.__file__))
+    assert doc["state_reader"] == probe.c.digest(Path(gear_states.__file__))
+    assert q["count"] == len(doc["points"]) == 108
+    assert q["above_tenth"] == [0] * 4
+    assert q["max_old_change_pN_nm"] == 0
+    assert q["max_error_pN_nm"][1] < 0.029
+    assert q["median_error_pN_nm"][1] < 0.0064
+    assert q["max_error_pN_nm"][-1] == doc["max_fd_error_pN_nm"]
+    assert doc["max_energy_error_eV"] < 6e-10
+    assert doc["max_force_error_eV_A"] < 5e-14
+    for pnt in doc["points"]:
+        name, i = pnt["body"], pnt["index"]
+        assert pnt["sites"] == data["drawings"][name]["atoms"]
+        assert pnt["holding_pN_nm"] == pytest.approx(
+            data["readings"][name][i]["holding_pN_nm"], abs=1e-7
+        )
+        assert pnt["potential_drop_eV"] is None if not i else pnt["potential_drop_eV"] >= -1e-6
