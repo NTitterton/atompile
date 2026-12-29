@@ -46,6 +46,38 @@ We fixed these three geometries before running either comparison. Use all three 
 1. **Twist the body.** In the isolated H16 follower hold sites within 10 Å of the shaft fixed. Hold the rim from 40 Å out at the drawing and then at ±0.1° and ±0.2° about z. Let the other atoms relax using the pinned LAMMPS AIREBO model with free boundaries. Compare the resisting torque difference between the two signs per radian and the corresponding energy curvature. A larger slope indicates more stiffness in this fixture. Report convergence and close contacts. It does not establish strength, service life or elastic recovery in operation.
 2. **Drive the same load.** At the nominal Shims E mounting, try all eight starting teeth, both signs, at speed and from rest under both drives. Use 81.5 Å spacing, −5.75 Å axial offset, register 5, 42 ps per pitch and 925 pN nm nominal load with no installation errors. Use the [same pass checks](two-drives.md#what-counts-as-a-win) over 16 pitches at maximum steps of 5 and 1.25 fs. Compare the 64 decisions at each step for each machine. These are rigid simulations with the new moments of inertia. All edited atoms remain beyond the interaction range of the opposing rotor at this spacing. The shafts cannot flex or come loose.
 
+### What did the lighter body cost in stiffness?
+
+**Removing about 10% of pair mass reduced the follower’s torsional stiffness by 41% with regular openings and 55% with varied openings.** A graph score within 1% of the regular design concealed a much larger difference in how the follower carried twist. The direction of improvement depends on the brief. Extra flexibility might be useful for a part intended to deflect. We have not measured recovery after unloading.
+
+Hold 1,866 sites at the hub and 3,106 sites at the rim. The free region has 6,302 sites on the original body, 5,046 on the regular version and 5,118 on the varied version. Each of the five angles starts from its own copy of the drawing. The calculation uses the isolated follower, no motor, no heat bath and no moving contacts. The same AIREBO field acts across every group. No springs enter the energy.
+
+| H16 body | Stiffness from ±0.1° | Stiffness from ±0.2° | Energy check at ±0.1° | Energy check at ±0.2° |
+| --- | ---: | ---: | ---: | ---: |
+| Shims reference | 19,005 | 19,011 | 19,004 | 19,008 |
+| Regular openings | 11,172 | 11,173 | 11,173 | 11,156 |
+| Varied openings | 8,588 | 8,588 | 8,589 | 8,583 |
+
+All values are **eV per radian squared**. For half-width $a$ in radians and external holding torque $T$, use $[T(a)-T(-a)]/(2a)$. For the energy check use $[U(a)+U(-a)-2U(0)]/a^2$. The clamps keep even the zero-angle drawing under load. Differencing both signs removes a constant torque offset. The two estimates agreed to within 0.16% at each setting. Both use the same potential. These small-angle tests measure stiffness in this fixture. They cannot tell us the maximum torque before failure.
+
+### Why there are two twist reports
+
+The [first run](../reports/body-twist.json) used L-BFGS with a target of 0.0005 eV/Å for the norm of the full mobile force vector. Five of 15 minimizations stopped early. None of the three machines had all five accepted endpoints. The original results retain their failure flags.
+
+We [continued all 15](../scripts/workshop/body_settle.py) with a stricter target of 0.000025 eV/Å. Each continuation first reproduced the original result. It used a small probe along each conjugate direction to estimate the local force slope. This avoids choosing the last displacement by subtracting nearly equal total energies. The largest additional site displacement was 0.000283 Å or less.
+
+Every [refined endpoint](../reports/body-settled.json) met the stricter target. A new solver instance at each final position reproduced the force field and energy. Every original bond stayed within its outer reactive cutoff at the recorded endpoints. Extra close pairs remained, including two to five C–C pairs, 29 C–H pairs and 22 H–H pairs per endpoint. Distance alone cannot classify new chemical bonds. Each complete calculation repeated on the same Spark with the same serial LAMMPS build.
+
+To reproduce the saved results, use the [pinned serial build](bevel-flex.md#reproduce-the-comparison) and matching library. Set `NANOLLM_LMP` to the executable and `NANOLLM_CH` to the distribution’s `CH.airebo`. Supply `--library` if the shared library is elsewhere.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python scripts/workshop/body_twist.py --verify reports/body-twist.json
+python scripts/workshop/body_settle.py --verify reports/body-settled.json
+```
+
+The first command can use `--record local.json` on a different build. The continuation checks the recorded original library and forces exactly. A different build needs a fresh baseline and its own comparison.
+
 ## Reproduce the geometry
 
 From a checkout with the base package, the following command regenerates the entire search on one CPU. Omit `--history` to skip the per-proposal export.

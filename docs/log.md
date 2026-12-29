@@ -3109,3 +3109,9 @@ Two [private simulator builds](rotation-cost.md) matched every output word acros
 ## 2026-12-29 · Inspect the three H16 bodies
 
 The [aligned views](../examples/assembly/body.html) use the exact same drawings as the mechanical tests. All 12 checks on the Spark passed, covering geometry, contact counters, angles, pairings, and the displayed sites. An offline rendering check verified all four projections, the new cap marks and export in both color schemes. The [three designs](https://github.com/NTitterton/atompile/commit/ef3f648b09ea431f61393b51572bc47a9441ce76) were public before the mechanical runs began.
+
+## 2026-12-29 · Measure torsional stiffness through the lighter bodies
+
+Five of 15 static relaxations in the [first measurement](../reports/body-twist.json) stopped before the specified force tolerance. The [continuation](body-cuts.md#why-there-are-two-twist-reports) recovered every endpoint and used the force slopes to refine all 15 to a tolerance 20 times stricter. All reached it. Both complete reports matched a new calculation on the Spark.
+
+At ±0.1° the [holding torque measurements](body-cuts.md#what-did-the-lighter-body-cost-in-stiffness) put the regular follower 41% below the original in torsional stiffness and the varied one 55% below. Doubling the angle left the ordering intact. This measures one isolated, clamped rotor. It cannot establish a load limit or survival in motion. The preceding full suite passed 2,680 checks, with the prospective Rebuild viewer skipped. All 21 focused checks passed with the two static reports.
