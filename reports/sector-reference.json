@@ -1,0 +1,315 @@
+{
+  "version": "flex-reference-v1",
+  "engine": 20250722,
+  "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+  "potential": "5204da703cce106d3290221d016faa773608c61dd541a4e9efe22f892b0e4bcd",
+  "target_eV_A": 1e-06,
+  "solver": "7147368c61277630f3c6aa63cfdc4d801a2f55b9230785bd3c3a48f7ed417262",
+  "probe": "0fe7442441884b7d496e67c783ab71fb49b0473966c9ef10c250d02600b179c6",
+  "sources": {
+    "nanollm.gears.stationary": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+    "nanollm.workshop.sectors": "ec5d854a89fcb3165621a4487c324faa7c43f3dc0c0284ea460a1a1fae208b14",
+    "atompile.sector_flex": "342ae6d9bc719fdeb9035614569dd8425d4cc59a6dc702dcb4b34cd81eccf998",
+    "nanollm.workshop.flex_panel": "b0c85fced61e7a310b4226ea22ad916e1941086b820c685e13c4340e09c000a6"
+  },
+  "helpers": {
+    "compliance.py": "1e06195ff32624f64cf2c4b82a4ece98f6a79c30615faa052fc839757959a489",
+    "body_twist.py": "03b7aa88955513af80c5f97b01b3b6193cffe47ed9ed28176b7415fe4b43cbd7"
+  },
+  "reference": {
+    "count": 11274,
+    "zero": {
+      "nominal_pN_nm": 0,
+      "axial_pN_nm": 0.0,
+      "external_force_pN": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "energy_eV": -65808.25873561692,
+      "shift": 0.0,
+      "max_departure_A": 0.0,
+      "max_relaxation_A": 2.6950686901891574,
+      "free_norm_eV_A": 2.0112433554343464e-06,
+      "internal_net_eV_A": 1.0638888892355211e-13,
+      "internal_moment_eV": 1.3790806161099886e-12,
+      "balance_eV_A": 2.9204455119558494e-07,
+      "moment_error_pN_nm": 0.0011219131339988222,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 6,
+        "extra_ch": 97,
+        "extra_hh": 96,
+        "inner": 0,
+        "longest_bond_A": 1.6764482170748816
+      },
+      "fresh_eV": 0.0,
+      "fresh_force_eV_A": 1.1518563880486e-15,
+      "state_sha256": "e84ae122dc57cf723ebef894e92c874bd75e2072c54f497f9c4a4feabbd997af",
+      "solver": {
+        "coarse": {
+          "criterion": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "iterations": 775,
+          "evaluations": 915,
+          "energy_drop_ev": 270.2802726921218,
+          "initial_norm_ev_a": 160.8007832466587,
+          "residual_fnorm_ev_a": 0.0010790789178002495,
+          "target_fnorm_ev_a": 0.0004,
+          "converged": false
+        },
+        "refine": {
+          "evaluations": 1025,
+          "steps": 512,
+          "finish": "iteration limit",
+          "residual_eV_A": 2.0112433554328535e-06
+        }
+      }
+    },
+    "arcs": {
+      "0": {
+        "load": {
+          "hub": 1587,
+          "rim": 219,
+          "support": "4340d37f13d76033085c04e53b9263d51ca5b65e12ddf8d7551ed15b4af84daf",
+          "sites": "d84d3386dd20a7741b5fe992ecbc07a08a7008421252217ecd044ee75cd403c4",
+          "vectors": "42cefcca608445d2cb6ffa1afec547dbe9001d7e808fc9f72333afd085ea2369"
+        },
+        "rows": [
+          {
+            "nominal_pN_nm": 500,
+            "axial_pN_nm": 486.14391196150086,
+            "external_force_pN": [
+              -44.73179134818899,
+              99.75403335170023,
+              0.0
+            ],
+            "energy_eV": -65808.25817689138,
+            "shift": 0.00035805779566212197,
+            "max_departure_A": 0.02949414939647462,
+            "max_relaxation_A": 2.695153078781402,
+            "free_norm_eV_A": 1.4589463398873995e-05,
+            "internal_net_eV_A": 7.23412830802678e-14,
+            "internal_moment_eV": 6.359767062726138e-13,
+            "balance_eV_A": 3.822060110419741e-06,
+            "moment_error_pN_nm": 0.02816009538073867,
+            "contacts": {
+              "lost_bonds": 0,
+              "extra_cc": 6,
+              "extra_ch": 97,
+              "extra_hh": 96,
+              "inner": 0,
+              "longest_bond_A": 1.676428021984352
+            },
+            "fresh_eV": 0.0,
+            "fresh_force_eV_A": 5.551115123125783e-16,
+            "state_sha256": "11b42a84f34a46fc58dd182db73e89a7009d7102740cb035cd5e2d3461197945",
+            "solver": {
+              "coarse": {
+                "criterion": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                "iterations": 141,
+                "evaluations": 171,
+                "energy_drop_ev": 0.0005584931059274822,
+                "initial_norm_ev_a": 0.004771164434205057,
+                "residual_fnorm_ev_a": 0.0007708345677904299,
+                "target_fnorm_ev_a": 0.0004,
+                "converged": false
+              },
+              "refine": {
+                "evaluations": 1025,
+                "steps": 512,
+                "finish": "iteration limit",
+                "residual_eV_A": 1.45894633988541e-05
+              }
+            }
+          },
+          {
+            "nominal_pN_nm": -500,
+            "axial_pN_nm": -486.11866300070193,
+            "external_force_pN": [
+              44.73179134818899,
+              -99.75403335170023,
+              0.0
+            ],
+            "energy_eV": -65808.25817699154,
+            "shift": -0.00035800400982927155,
+            "max_departure_A": 0.029567022590987927,
+            "max_relaxation_A": 2.694991814583833,
+            "free_norm_eV_A": 2.1966843088168956e-05,
+            "internal_net_eV_A": 1.4328192035510252e-13,
+            "internal_moment_eV": 3.961593326994183e-13,
+            "balance_eV_A": 9.063390476521617e-06,
+            "moment_error_pN_nm": 0.02670866828052857,
+            "contacts": {
+              "lost_bonds": 0,
+              "extra_cc": 6,
+              "extra_ch": 97,
+              "extra_hh": 97,
+              "inner": 0,
+              "longest_bond_A": 1.6764671789234777
+            },
+            "fresh_eV": 0.0,
+            "fresh_force_eV_A": 2.220446049250313e-16,
+            "state_sha256": "6a292b10a698c121554355bab1b840bb1685c5ef6132d7df8a9f9747c70cf105",
+            "solver": {
+              "coarse": {
+                "criterion": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                "iterations": 121,
+                "evaluations": 163,
+                "energy_drop_ev": 0.0005581803125096485,
+                "initial_norm_ev_a": 0.004771176537173373,
+                "residual_fnorm_ev_a": 0.0011043855757292718,
+                "target_fnorm_ev_a": 0.0004,
+                "converged": false
+              },
+              "refine": {
+                "evaluations": 1025,
+                "steps": 512,
+                "finish": "iteration limit",
+                "residual_eV_A": 2.1966843088165778e-05
+              }
+            }
+          },
+          {
+            "nominal_pN_nm": 1000,
+            "axial_pN_nm": 972.3126616215036,
+            "external_force_pN": [
+              -89.46358269637798,
+              199.50806670340046,
+              0.0
+            ],
+            "energy_eV": -65808.25650038575,
+            "shift": 0.0007161943706666112,
+            "max_departure_A": 0.05892812843723049,
+            "max_relaxation_A": 2.69523973812175,
+            "free_norm_eV_A": 2.0783656645757802e-05,
+            "internal_net_eV_A": 7.349738414226692e-14,
+            "internal_moment_eV": 2.5321860492447208e-12,
+            "balance_eV_A": 1.2826373197254503e-05,
+            "moment_error_pN_nm": 0.007122054562215094,
+            "contacts": {
+              "lost_bonds": 0,
+              "extra_cc": 6,
+              "extra_ch": 97,
+              "extra_hh": 97,
+              "inner": 0,
+              "longest_bond_A": 1.6764065739887641
+            },
+            "fresh_eV": 0.0,
+            "fresh_force_eV_A": 1.0547118733938987e-14,
+            "state_sha256": "03a94958871d1ada5295a7d1edf93d6f2c2d64b327eb5785187e26e8fdde1b06",
+            "solver": {
+              "coarse": {
+                "criterion": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                "iterations": 160,
+                "evaluations": 171,
+                "energy_drop_ev": 0.00223450775956735,
+                "initial_norm_ev_a": 0.009542334284033649,
+                "residual_fnorm_ev_a": 0.0014870573618813523,
+                "target_fnorm_ev_a": 0.0004,
+                "converged": false
+              },
+              "refine": {
+                "evaluations": 1025,
+                "steps": 512,
+                "finish": "iteration limit",
+                "residual_eV_A": 2.0783656645798297e-05
+              }
+            }
+          },
+          {
+            "nominal_pN_nm": -1000,
+            "axial_pN_nm": -972.2106929440628,
+            "external_force_pN": [
+              89.46358269637798,
+              -199.50806670340046,
+              0.0
+            ],
+            "energy_eV": -65808.25649702226,
+            "shift": -0.0007168343306937609,
+            "max_departure_A": 0.059289077722509284,
+            "max_relaxation_A": 2.6949018959162907,
+            "free_norm_eV_A": 2.562315955708108e-05,
+            "internal_net_eV_A": 2.327983750247204e-14,
+            "internal_moment_eV": 2.132831861670106e-12,
+            "balance_eV_A": 6.004053061292684e-06,
+            "moment_error_pN_nm": 0.07536777600807068,
+            "contacts": {
+              "lost_bonds": 0,
+              "extra_cc": 6,
+              "extra_ch": 96,
+              "extra_hh": 97,
+              "inner": 0,
+              "longest_bond_A": 1.6764853410996392
+            },
+            "fresh_eV": 0.0,
+            "fresh_force_eV_A": 3.1086244689504383e-15,
+            "state_sha256": "bc70293d881b8902a63235bd7283c28d53f7273f2f21234985b7553791b1ceab",
+            "solver": {
+              "coarse": {
+                "criterion": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+                "iterations": 188,
+                "evaluations": 227,
+                "energy_drop_ev": 0.0022352957748807967,
+                "initial_norm_ev_a": 0.009542346387002772,
+                "residual_fnorm_ev_a": 0.0007368672711010886,
+                "target_fnorm_ev_a": 0.0004,
+                "converged": false
+              },
+              "refine": {
+                "evaluations": 1025,
+                "steps": 512,
+                "finish": "iteration limit",
+                "residual_eV_A": 2.562315955713072e-05
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "check": {
+    "status": "unresolved",
+    "invalid": [
+      [
+        0,
+        "solver"
+      ],
+      [
+        500,
+        "solver"
+      ],
+      [
+        -500,
+        "solver"
+      ],
+      [
+        1000,
+        "solver"
+      ],
+      [
+        -1000,
+        "solver"
+      ]
+    ],
+    "defects": [],
+    "pairs": {
+      "500": {
+        "secant_pN_nm": 1396527.49571492,
+        "work_eV": 0.002234653128424645,
+        "energy_eV": 0.001117350926506333,
+        "energy_error": 2.1804094515243122e-05,
+        "asymmetry": 7.5113394455537e-05,
+        "moment_fraction": 0.9722625749622027
+      },
+      "1000": {
+        "secant_pN_nm": 1395645.4592300928,
+        "work_eV": 0.008944261643503483,
+        "energy_eV": 0.004473825843888335,
+        "energy_error": 0.00037901890712777053,
+        "asymmetry": -0.0004465786529900952,
+        "moment_fraction": 0.9722616772827832
+      }
+    },
+    "amplitude_shift": -0.0006315926378347436
+  }
+}

@@ -3259,3 +3259,7 @@ We [retained the draft or a strict improvement](rebuild.md#which-machines-stayed
 ## 2026-12-29 · Separate the unloaded angle from the gear’s deflection
 
 The [wider travel check](compliance.md#what-changed-at-15) resolved all four blocked cases. Three of those gears needed more than half a degree to relax before loading. Spring-ring crossed the old limit on reverse loading. All four passed this diagnostic. On the control all nine states matched the original, byte for byte. We repeated all 45 states with state and torque audits and ran four focused tests. Both original rankings stand.
+
+## 2026-12-29 · Calibrate the free rim on the unthinned gear
+
+The [reference test](sector-flex.md#how-does-the-reference-respond) initially exhausted the refinement limit at all five loads. Changing the numerical metric brought every residual below the target without loosening it. The unloaded energies differed by 0.242 eV, so we will also check the sensitivity to the initial relaxation. Both calibrations repeated on the Spark. The 38 focused checks included the displacement field, work, retention of failed probes and both comparison denominators. The 42-drawing panel remains conditional on finishing the Sectors evaluation first.

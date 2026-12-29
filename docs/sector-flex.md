@@ -47,3 +47,49 @@ python scripts/workshop/select_flex.py --verify
 ```
 
 The [selection code](../src/nanollm/workshop/flex_panel.py) hashes the coordinates and normalized forces separately. It checks the composition and exact carbon indices after rebuilding every variant. The selection repeated on the Spark.
+
+## How does the reference respond?
+
+The unthinned tooth-edited H16 is outside the 42 drawings. We tried both numerical methods on this control with sector 0 loaded. We ran them twice each on the Spark.
+
+- With a [simple graph metric](../reports/sector-reference.json), all five final refinements stopped after 512 steps. Force norms ranged from 0.00000201 to 0.00002563 eV/Å. These results are unresolved.
+- With the [projected bond metric](../src/nanollm/workshop/sector_metric.py) all [five final refinements](../reports/sector-refined.json) reached the same $10^{-6}$ eV/Å target in 71 to 83 steps. The metric weights first-neighbor radial changes by 28 and second-neighbor changes by 4, with 0.01 times an isotropic term for conditioning. It includes hydrogens. It changes the optimizer's steps, leaving the same atoms, potential, applied forces and allowed motion.
+
+| Nominal magnitude, pN nm | Actual positive moment | Actual negative moment | Secant, pN nm | Relative energy discrepancy |
+| ---: | ---: | ---: | ---: | ---: |
+| 500 | 486.112 | −486.087 | 1,362,704 | 0.00000233 |
+| 1,000 | 972.250 | −972.147 | 1,362,641 | 0.00002834 |
+
+Actual moments use pN nm and the deformed positions. Each load produces about **97.22% of its nominal moment**. A fixed force stays aligned with the original tangent even when a tooth moves. The two secants differ by about 46 parts per million. The energy discrepancy is twice the summed energy change divided by the work difference, minus one.
+
+**The path to equilibrium matters.** The two unloaded calculations finished about 0.242 eV apart, with the projected metric lower. The lists of close pairs differed. The first result missed the convergence target, so it cannot serve as a second measurement of the stiffness. A small final force alone cannot establish that we found a unique minimum. We use the projected metric for the entire new panel and preserve both control runs.
+
+## When does an edit pass?
+
+The [measurement rules](../configs/sector-flex.json) require a final successful refinement at every point of both the parent and the edit for the arc being compared. The two arcs share the same zero for each drawing. We check the force residual, total force, moment, support balance, bond distances, inner contacts and sensitivity to a fresh force calculation. Keep failed calculations and damaged drawings as unavailable comparisons. Rebuild the work and forces from the coordinates in the original site order in a [separate check](../scripts/workshop/check_flex.py).
+
+Use the same **2,000 parts per million** target as Sectors. Count a pass only if the increase reaches this level at **both** magnitudes. Count a miss if neither reaches it and a mixed result if exactly one does. We keep all 72 edit and arc pairs in the denominator. For each designer we also ask whether its chosen edit passes on both arcs of a given parent. The learned policies use all three seeds equally. The random comparison uses all six edits equally.
+
+### Repeat the measurements
+
+The scripts take a serial [LAMMPS build and potential](bevel-flex.md#reproduce-the-comparison). Use the shared library from that build for `LIBRARY`. The calibration reports bind the exact library and source files. The first reference command is expected to reproduce an unresolved result.
+
+```sh
+python scripts/workshop/flex_reference.py --library "$LIBRARY" --verify
+python scripts/workshop/flex_conditioned.py --library "$LIBRARY" --verify
+```
+
+For the full panel use the SHA-256 digests of the original Sectors choices and spring report. The [measurement process](../scripts/workshop/sector_flex.py) receives all seven drawings in each group, with no indication of which a given player chose. Keep the state files until after both passes and the audit.
+
+```sh
+SPEC=3c77e2d4a4d52d2739e4e57e8c788fcc61c5498872781c82e3a79c5e402c4036
+CHOICES=$(shasum -a 256 reports/sector-choices.json | cut -d' ' -f1)
+SPRINGS=$(shasum -a 256 reports/sectors.json | cut -d' ' -f1)
+set -- --specification "$SPEC" --choices "$CHOICES" --springs "$SPRINGS"
+for op in --record --verify
+do
+    python scripts/workshop/sector_flex.py "$@" --library "$LIBRARY" --workers 2 "$op"
+done
+```
+
+The [grader](../scripts/workshop/flex_report.py) uses the recorded measurements, audit and original Sectors decisions. It needs no simulator or model. Use `--record` with new reports and `--verify` for existing ones.

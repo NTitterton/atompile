@@ -1,0 +1,32 @@
+{
+  "version": "sector-flex-1",
+  "question": "Does an improvement at a particular sector of the harmonic gear also appear under finite local forces in AIREBO?",
+  "selection": "4b560f9a50917ba5bf7c6ad920ea9302f02dac3fefa392edb1145e6a21957277",
+  "menus": "1f54b4e4a22b90416dc58cd20aa29c4bdc74d960e889f7f1c5734d1b96bbdc5c",
+  "measure": "1dfe391af8fce891f1b3f11e7a52518d6bf8ec74c8fb7cf20c7f725a215f15e7",
+  "plan": "b0c85fced61e7a310b4226ea22ad916e1941086b820c685e13c4340e09c000a6",
+  "calibration": "f68315ca5d94a6bd3f23af8a144fcffe4834c3c92d2220e97a1c090dfe33aa04",
+  "panel": "The public selection fixed six parents, one per search, all six edits and two opposite arcs per parent. Resolve all 42 shapes with no access to the player decision inside the force evaluation. Require the original Sectors proposal digest and the final spring report before launching the separate atomistic study.",
+  "loads": [
+    0,
+    500,
+    -500,
+    1000,
+    -1000
+  ],
+  "limits": {
+    "free_norm_eV_A": 0.0000011,
+    "internal_net_eV_A": 0.000001,
+    "internal_moment_eV": 0.00001,
+    "balance_eV_A": 0.00001,
+    "moment_error_pN_nm": 0.1,
+    "fresh_eV": 0.000002,
+    "fresh_force_eV_A": 0.000002
+  },
+  "target": 2000,
+  "measurement": "In isolation hold carbon at or within 10 angstrom of the original axis. Relax everything else including all hydrogen. Zero load once per shape. Restart each signed probe at the relaxed position. On the original carbon rim at radii of at least 40 angstrom apply the Sectors unit tangents scaled by nominal torque in pN nm. Keep forces constant in the lab frame. Report the true moment at each endpoint. Store positions and unmodified AIREBO forces in the local finished drawing order.",
+  "validity": "Repeat each calculation independently on the same serial Spark build with the bond metric. Demand identical readings and stored states. Re-evaluate in finished order. Flag any final refinement limit, residual above the stated bound, nonpositive response, lost bond, close contact inside the original inner cutoff or invalid force evaluation. Stop on an infrastructure or library error. Never replace failed cases. Check energy and slope at both amplitudes as diagnostics only.",
+  "labels": "For T of 500 and 1000, the stiffness is 2T divided by the difference in conjugate shift between positive and negative load. Compare the edit to its own parent. Both must improve by at least 2000 ppm for a pass at an arc. If exactly one meets the target mark mixed. If neither does, record a miss. Keep unavailable if either shape is unresolved or damaged. Check the spring prediction against each attempted arc, keeping unavailable and mixed entries in the denominator.",
+  "diagnostics": "Report nominal secants, load asymmetry, actual moment, changes with load, and a harmonic work check. Compare the 72 changes and the independently chosen actions of each player on the same two arcs. Equal weight per parent and equal weight per frozen seed. Do not substitute this exercise for the original eight-sector score, discard weak edits, or infer performance on other geometries.",
+  "pilot": "The panel was fixed before measuring the original test set. The first free-rim relaxation on the unthinned tooth-edited H16 reached the iteration limit. We tried a metric based on projected first and second neighbor changes on that control, then repeated all reference loads. The convergence target, energy, applied field and physical degrees of freedom are unchanged."
+}
