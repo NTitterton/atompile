@@ -1,0 +1,35 @@
+{
+  "version": "sectors-1",
+  "question": "Can a GPT-OSS-120B designer learn to trade paths of carbon at equal mass so that every sector of a freely deformable rim gets stiffer?",
+  "sources": {
+    "configs/shims.json": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15",
+    "configs/material-swaps.json": "dbe9e0a010b7a057968a7841618d5b75b10f1cb94c1f35b9e86b2acbe343b1a7",
+    "reports/body-programs.json.gz": "42bc65ba4969296fc7b9f905e130833b1f4681cc28351f056e86e2f91798cea3",
+    "reports/body-paths.json.gz": "6d2aa95c28c4326769e797662d07163b9946f208667e8ae2b291614ac8f517e6",
+    "reports/body-topology.json": "5b56c7df907c54c11a102dfdaeda36338bd2751bc624a31aa75db50a4dfa5f96",
+    "reports/body-search.json": "050e72ed3d8c20e2fa64ad77db7eec32d9c5752c01a9659b5300807b2693f1bc",
+    "reports/body-screen.json": "da65e909ef211090f22b3068f6712ed096b6df3a279049b3342e4d2cfd8b1d23"
+  },
+  "stage": "This is public practice on an existing family of H16 rotors. We tested the sector response and alternative sampling rules on 25 training rotors, and looked at existing full-rim estimates and move counts before fixing the study. Test sector responses must not be measured until all predictions and baselines have been published.",
+  "population": "Deduplicate all eligible proposal histories by retained drawing in log order. Exclude all ten selected finalists including any duplicates. Use every other distinct ellipse drawing for training and every other distinct site search result for evaluation, with one menu per drawing. Drop any parent with fewer than six permitted moves and account for it. No edited drawing can match any eligible parent. Exclude training actions in either direction and training child shapes from the evaluation menus.",
+  "pools": {
+    "train": 996,
+    "test": 440
+  },
+  "seed": 2731701,
+  "menus": "Keep reversible exchanges of 2 to 10 carbons subject to the same balance and rebuilding checks as Material Swaps. Try the best local estimate for each distinct fill path first, then all other moves in decreasing local estimate until three legal moves have been found. Try the remaining moves in a seeded random order until six legal moves have been found. Shuffle the six labels with a different deterministic key. No later change of mind.",
+  "spring": "Unit direct springs and quarter-strength second neighbors in the carbon graph. Fix the hub at radii up to 10 angstrom. Independently apply unit axial torque to each of eight 45-degree sectors of carbon at radii at least 40 angstrom. Within a sector the force on each site is its positive tangent vector divided by the sum of squared cylindrical radii in that sector. Measure inverse compliance from the work of the forces at equilibrium. No collective rim constraints or hydrogen springs. The sector response is a static linear proxy.",
+  "primary_ppm": 2000,
+  "other_ppm": [
+    500,
+    5000
+  ],
+  "uncertainty": "Unresolved spring equilibria, unequal site counts or compositions, differing supports, ambiguous measurements within 0.0001 parts per million of a cutoff or inconsistent repeats invalidate the analysis. Preserve the proposed moves and identify the problem before grading. Publish all attempts and failures.",
+  "reward": "An action passes a sector if its stiffness exceeds the parent there by at least 2,000 parts per million. Give the designer half the bit for the sector picked by the tester plus half the all-eight indicator. Tester reward is the negative. The deployment score is the expectation under a uniform tester. Keep worst- and mean-sector changes separately in parts per million.",
+  "training": "Use the base, method, labels A to F and 0 to 7, exact matrix game, final-layer rank-16 adapters, optimizer, penalties, batch size, three seeds and four plus six passes from Shims. Independently initialize each seed with the same pinned GPT-OSS-120B base. Never initialize from another adapter. Use the last epoch of every policy and all seeds. Single prompt through the frozen prefix and one per inference batch. No test input in training.",
+  "commit": "Before evaluating test designs publish the exact menus, verified training data, training traces by digest, twelve adapter digests, baseline selections, unmodified model scores and all player logits and decisions. Each designer chooses once. Recompute every equilibrium on the Spark in a second process. Do not grade until repeats agree.",
+  "primary": "Paired mean of self-play minus supervised score over all retained evaluation parents, averaging the three paired fitting seeds first. Describe this finite collection without treating close relatives as independent observations. Also report the change for each source arm and seed and for each training seed, and the difference after giving both arms equal weight within each source seed.",
+  "controls": "Expected uniform edit, first legal letter, maximum predicted gain, minimum predicted loss, maximum predicted gain minus loss, a ridge score from training on the same numerical features, the base model, direct reward updates with a uniform tester, and hindsight selection. Preserve first ties. Keeping the original would never pass the improvement requirement. Report continuous comparisons with the unchanged design.",
+  "diagnostics": "Without changing the locked choice, rotate the eight load sectors forward by 22.5 degrees. Grade both panels at two extra thresholds. For the model only, move the last three menu items to the front, relabel from A, query again, undo the permutation, and measure equivariance and score. Check how often a learned tester finds a failed sector of its partner's edit at the original threshold compared with a uniform tester. Neither perturbation is used for selection.",
+  "limits": "Selected edits may be new drawings but share a single H16 lattice and graph construction. Test data are close relatives from six past searches with substantial shared ancestry. There are no meshing loads, force field or thermal dynamics. Competitive options depend on a physics heuristic, and the model is a selector supplied with compact measurements. The task cannot show unrestricted geometry invention or generalization to new machine families."
+}

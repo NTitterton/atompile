@@ -3207,3 +3207,7 @@ After 3,072 opening launches the [Rebuild designers](rebuild.md#what-did-the-des
 ## 2026-12-29 · Measure the compliant gear exercise
 
 The [lightest passing pair](compliance.md#which-designs-passed-both-cycles) weighed 122,318.586 Da. Five passed, one was too stiff, four were too flexible and one reached the angle limit. All 99 points repeated. A [separate audit](compliance.md#check-the-torque-from-energies-alone) checked 1,010,187 positions and forces in their original order. The first energy-based torque cross-check missed a 0.1 pN nm threshold at one point. At 40 and 20 µrad the maximum disagreement was 0.0196 pN nm. We retained every step size and the original verdicts. All 33 focused tests passed on the Spark.
+
+## 2026-12-29 · Offer atom exchanges to a language model
+
+The [Sectors game](sectors.md) tests localized stiffness on legal trades of carbon paths at equal mass. We piloted the new response on 25 training drawings and checked the inventory on both sides. From 5,632 earlier proposals the [archive code](../src/nanollm/workshop/body_archive.py) identified 1,446 distinct eligible designs. Removing ten earlier finalists leaves pools of 996 for training and 440 for testing. The nine geometry and menu tests passed on the Spark. All 1,436 menus repeated. The full archive also needs the outstanding drive measurements. No evaluation sector responses have been measured.

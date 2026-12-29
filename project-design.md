@@ -20,6 +20,8 @@ The free search can always submit a conventional part. Give **no points for look
 
 A broken symmetry also breaks a shortcut in the simulation. Test the entire repeat of the two rotors, including different initial registers and reverse starts. Reject disconnected fragments, invalid bonding and interfering parts. Recompute masses, centers of mass and inertias after every edit. Measure imbalance and shaft loads. A rigid body can make a very thin support appear unbeatable because it cannot bend or break. Require flexible tests with the intended supports and loads before crediting thin structures, elastic mechanisms or durability. The present [tooth choices](docs/rebuild.md#what-can-change) cover only a small part of this search space.
 
+The first interior experiments now let the design [remove sites without an opening template](docs/body-topology.md), [put material back at identical mass](docs/material-swaps.md) and [test eight positions around a flexible rim](docs/sectors.md). A selection from six new exchanges gives the language model some control over the body. A later test should let it propose its own exchanges and follow the consequences over several rounds. A localized spring test still leaves contact, motion and material stability open.
+
 ## 1. AtomPile
 
 The [catalog](sources/catalog.json) records authorship, upstream location, version, license, format and role. The [object lock](sources/objects.csv) includes URLs, exact byte counts and source checksums. Refresh it in scratch with `python scripts/lock_sources.py`. Review changes before using a new version. Source objects and accepted frames are different units of accounting.

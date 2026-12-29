@@ -1,0 +1,75 @@
+{
+  "version": "sector-menus-1",
+  "protocol": "15f8040d7d5b95cde1384436198d25b71f91bd3de29600f441889b555554221c",
+  "payload": "eac70a205283f927e1a5c4279bf6daf4cbd9e32ac09cf26136e1c5118bc77596",
+  "sources": {
+    "sector_inputs.py": "536792abd94521f1b4c4dcbda77c54317cf43436a503c89156769a732b92fc14",
+    "body_archive.py": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "patches.py": "ea3978f18f921b1e66dc0d93903e603a415716753cf8e503f00201751d2c44a6",
+    "body_cuts.py": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "body_response.py": "a25a67e85c122068962a6fbbc21cba2e51413cd1fc2ebd79d28461718398d64e",
+    "body_limit.py": "69401874cc7cf3ab7c6c4d1b41ea14cb89fa9047e999ab1d126ac5ecf106cf5c",
+    "sector_menus.py": "2a78c1391c48d756aae3d6e4f0a45ddd8da89607b00b792763fc0e275a231d82"
+  },
+  "summary": {
+    "train": {
+      "rows": 996,
+      "skipped": [],
+      "parents": 996,
+      "children": 5975,
+      "exchanges": 4588,
+      "rejections": {
+        "cap clearance": 215,
+        "disconnected": 12,
+        "imbalance": 4486,
+        "known drawing": 2
+      },
+      "moves": 5976,
+      "available": 683962,
+      "groups": {
+        "graph-regular.240317": 205,
+        "graph-varied.240317": 310,
+        "grid.None": 93,
+        "spring-regular.240317": 124,
+        "spring-varied.240317": 264
+      },
+      "lengths": {
+        "2": 1886,
+        "3": 27,
+        "4": 21,
+        "6": 2,
+        "8": 4040
+      }
+    },
+    "test": {
+      "rows": 440,
+      "skipped": [],
+      "parents": 440,
+      "children": 2638,
+      "exchanges": 1389,
+      "rejections": {
+        "imbalance": 1692,
+        "training exchange": 32
+      },
+      "moves": 2640,
+      "available": 309393,
+      "groups": {
+        "fixed.240317": 98,
+        "fixed.240318": 87,
+        "fixed.240319": 53,
+        "updated.240317": 5,
+        "updated.240318": 75,
+        "updated.240319": 122
+      },
+      "lengths": {
+        "2": 661,
+        "3": 7,
+        "4": 38,
+        "5": 1,
+        "6": 66,
+        "7": 5,
+        "8": 1862
+      }
+    }
+  }
+}

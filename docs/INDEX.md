@@ -23,6 +23,7 @@
 | Study | What the new experiment checks |
 | --- | --- |
 | [Shaping the body without a template](body-topology.md#did-updating-the-map-help) | Updating the map retained 69–73% of the stiffness after cutting 10% of pair mass. [Follow each cut](../examples/assembly/evolution.html). |
+| [Where to push on the gear](sectors.md) | One player exchanges two chains of carbon. The other picks a sector of the rim where the edit might fail. |
 | [Trading material at fixed mass](material-swaps.md) | What can a shape gain by putting back one chain of carbon and removing another of the same length? |
 | [How light can a stiff gear be?](body-limit.md) | At 85% of the starting mass, even the best allowed cut retains at most 75.12% of the spring score. Check the mathematical bound from integer data. |
 | [Resistance to twist](body-response.md#did-the-better-spring-score-predict-the-stiffer-gear) | The spring model found stiffer designs in both families but predicted the wrong winner. |
