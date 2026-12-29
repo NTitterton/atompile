@@ -161,6 +161,10 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [two-drives](https://huggingface.co/datasets/nicktitterton/atompile/tree/two-drives) | [Compare the two drives](docs/two-drives.md#did-the-additional-tooth-choices-help), inspect 111,104 launches or [play a simultaneous game](docs/two-drives.md#play-against-an-installation-tester) |
 | [shims](https://huggingface.co/datasets/nicktitterton/atompile/tree/shims) | [Compare six mountings](docs/shims.md#did-self-play-improve-the-mounting) on 95,376 starts or [challenge a designer](docs/shims.md#play-a-simultaneous-game) without a GPU |
 | [mounting-repeats](https://huggingface.co/datasets/nicktitterton/atompile/tree/mounting-repeats) | [Check mounting stability](docs/mounting-repeats.md#what-changed-at-a-smaller-step) at 20, 5, 2.5 and 1.25 fs. All 128 installations are from Shims training |
+| [rebuild](https://huggingface.co/datasets/nicktitterton/atompile/tree/rebuild) | [Try one repair](docs/rebuild.md#try-the-repair-on-another-installation) or compare eight starts before and after changing the teeth and the mounting |
+| [gear-bodies](https://huggingface.co/datasets/nicktitterton/atompile/tree/gear-bodies) | [Rebuild a hollow gear](docs/gear-bodies.md#reconstruct-a-shape) and compare mass, stiffness and two drives at five loads |
+| [sectors](https://huggingface.co/datasets/nicktitterton/atompile/tree/sectors) | [Choose an exchange of carbon chains](docs/sectors.md#play-one-training-game) and look for the weakest of eight sectors |
+| [elastic-gears](https://huggingface.co/datasets/nicktitterton/atompile/tree/elastic-gears) | [Recover an atom’s force](docs/elastic-gears.md#read-one-complete-trial) in an isolated gear under load, including incomplete trials |
 | [screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) | Inspect contact fields and approximate motions for ten gear pairs, 7.56 MB |
 | [cold-starts](https://huggingface.co/datasets/nicktitterton/atompile/tree/cold-starts) | Compare [4:1 drives](docs/bidirectional.md#could-the-same-drive-start-in-either-direction) on paired launches from rest, 4.84 MB |
 | [governor](https://huggingface.co/datasets/nicktitterton/atompile/tree/governor) | Replay 691,200 feedback decisions or [try new ones](docs/starting-speed.md#try-a-new-controller) on a 198,230-site drive |
@@ -169,6 +173,10 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [matched](https://huggingface.co/datasets/nicktitterton/atompile/tree/matched) | Compare questions with the same element patterns and different correct answers |
 
 The [rival-policies branch](https://huggingface.co/nicktitterton/nanollm/tree/rival-policies) contains the CPU designers and testers. Use a [fixed load and speed](docs/rivals.md#stress-a-transmission-at-a-fixed-duty) to challenge your own installation. To train a language model on the game, [export just the worked repairs and preferences](docs/rivals.md#train-on-changes-that-worked-as-written) from Rivals.
+
+[Rebuild Players](https://huggingface.co/nicktitterton/nanollm/tree/rebuild-players) contains 12 GPT-OSS-120B adapters for a [second try at an installation](docs/rebuild.md#how-to-run-the-trained-player). The designer sees eight measured starts on a draft and can change both the mounting and the tooth cuts. The opponent chooses a difficult start. The first self-play designer is at the root.
+
+[Sector Players](https://huggingface.co/nicktitterton/nanollm/tree/sector-players) contains 12 GPT-OSS-120B adapters for [moving material at fixed mass](docs/sectors.md#what-goes-in-a-checkpoint). The designer chooses an exchange of carbon chains. The tester chooses a sector to load. Use each with the prompts from its own branch.
 
 [Shim Players](https://huggingface.co/nicktitterton/nanollm/tree/shim-players) contains 12 GPT-OSS-120B adapters, about 22 MB including training records. Three seeds have four policies each. The default chooses a mounting after self-play. The tester selects one of eight starts. [Use a recorded choice, run a new prediction](docs/shims.md#pick-a-mounting-with-a-trained-adapter) or [check the fixed training rule](docs/shims.md#choose-a-mounting-for-a-new-installation).
 
@@ -201,6 +209,9 @@ python scripts/download_experiments.py repairs repair
 python scripts/download_experiments.py motor-league motor-repair
 python scripts/download_experiments.py two-drives drive-selector
 python scripts/download_experiments.py shims shim-players
+python scripts/download_experiments.py rebuild rebuild-players
+python scripts/download_experiments.py gear-bodies elastic-gears
+python scripts/download_experiments.py sectors sector-players
 atompile verify artifacts/experiments/robust --index reports/experiments.json
 python scripts/download_experiments.py --all --check-hub artifacts/checked-supplements.json
 ```

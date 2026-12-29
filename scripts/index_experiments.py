@@ -786,7 +786,316 @@ def shim_adapter(folder, reports):
     return receipt
 
 
+def rebuild_adapter(folder, reports):
+    release = read(reports / "rebuild-players-export.json")
+    proof = read(reports / "rebuild-players-audit.json")
+    sources = {
+        "README.md": Path("cards/rebuild-players.md"),
+        "settings.json": Path("configs/rebuild.json"),
+        "shims.json": Path("configs/shims.json"),
+        "hardware.json": reports / "two-drives-selection.json",
+        "measurements.json": reports / "rebuild-train.json",
+        "training.json": reports / "rebuild-fit.json",
+        **{
+            k + ".json": reports / ("rebuild-" + k + ".json")
+            for k in ("opening", "choices", "screen", "final")
+        },
+        "results.json": reports / "rebuild.json",
+    }
+    pins = {name: digest(path) for name, path in sources.items()}
+    code = Path("src/nanollm/workshop")
+    catalog = read(reports / "rebuild-dataset.json")
+    plan = read(sources["settings.json"])
+    cfg = read(sources["shims.json"])
+    fit, answers, results = [read(sources[k + ".json"]) for k in ("training", "choices", "results")]
+    layout = read(folder / "architecture.json")
+    receipt = integrity.verify(folder, sha256=release["model"]["sha256"])
+    seeds = cfg["fit"]["seeds"]
+    roles = ("supervised", "direct", "league", "tester")
+    paths = {
+        f"{s}-{k}": (("." if k == "league" else k) if i == 0 else f"{s}/{k}")
+        for i, s in enumerate(seeds)
+        for k in roles
+    }
+    panels = {k: v["count"] for k, v in plan["panels"].items() if k not in ("train", "opening")}
+    n = panels["screen"]
+    recovered = dict(
+        dataset=catalog["sha256"],
+        examples=fit["rows"],
+        games=fit["checks"],
+        panels=panels,
+        predictions=2 * n * (1 + len(paths)),
+        decisions=30 * n,
+        choices=pins["choices.json"],
+        retention=pins["final.json"],
+        primary=results["primary"],
+    )
+    if (
+        receipt != release["model"]
+        or proof["model"] != receipt
+        or receipt["experiment"] != integrity.REBUILD_PLAYERS
+        or pins != release["sources"]
+        or len(seeds) != 3
+        or any(digest(folder / k) != v for k, v in pins.items())
+        or release["dataset"] != catalog["sha256"]
+        or proof["recovery"] != recovered
+        or proof["tokenizer"] != fit["run"]["prefix"]["plan"]["tokenizer"]
+        or release["package"] != digest(code / "rebuild_package.py")
+        or release["package"] != proof["package"]
+        or proof["targets"] != digest(code / "peft_check.py")
+        or proof["loader"] != digest(code / "drive_package.py")
+        or release["shared"] != digest(code / "role_io.py")
+        or proof["shared"] != release["shared"]
+        or release["analysis"] != digest(code / "rebuild_report.py")
+        or release["reader"] != digest(code / "rebuild_player.py")
+        or release["fit"] != digest(code / "rebuild_fit.py")
+        or release["common"] != digest(code / "shim_package.py")
+        or proof["script"] != digest(Path("scripts/workshop/export_rebuild.py"))
+        or proof["probe"] != digest(Path("scripts/workshop/hf_probe.py"))
+        or fit["rows"] != plan["panels"]["train"]["count"]
+        or pins["hardware.json"] != plan["selection"]
+        or release["adapters"].keys() != paths.keys()
+        or proof["operators"].keys() != paths.keys()
+        or len(set(release["adapters"].values())) != 12
+        or layout["paths"] != paths
+        or layout["parameters"] != 331776
+        or layout["adapter"] != cfg["adapter"]
+        or layout["dataset"] != release["dataset"]
+        or layout["revision"] != cfg["revision"]
+        or layout["prompt_module"] != digest(Path("src/atompile/rebuild_game.py"))
+        or layout["inference"] != release["reader"]
+        or layout["inference_batch"] != 1
+        or layout["width"] != 384
+        or layout["training_batch"] != cfg["fit"]["batch"]
+        or any(
+            len(ops) != 4 or any(m["rows"] != 6 for m in ops.values())
+            for ops in proof["operators"].values()
+        )
+    ):
+        raise ValueError("Changed Rebuild players, export sources or operator checks")
+    features = rebuild_digests("""
+    atompile.drive_choices atompile.rebuild_game atompile.shim_game
+    nanollm.posttrain.backbone nanollm.posttrain.decoder nanollm.posttrain.packed nanollm.posttrain.text
+    nanollm.rival.league nanollm.workshop.blocks nanollm.workshop.cache nanollm.workshop.drive_fit
+    nanollm.workshop.drive_selection nanollm.workshop.head nanollm.workshop.rebuild nanollm.workshop.rebuild_fit
+    nanollm.workshop.rebuild_inputs nanollm.workshop.shim_audit nanollm.workshop.shim_fit
+    nanollm.workshop.shim_prefix nanollm.workshop.shims nanollm.workshop.stream
+    """)
+    logits = folder / "logits"
+    modes = ("observed", "swapped")
+    if (
+        digest(logits / "base.safetensors") != fit["run"]["base"]
+        or answers["source"] != features
+        or fit["run"]["source"] != features
+    ):
+        raise ValueError("Changed Rebuild prefix code or scores")
+    checks = {}
+    for mode in modes:
+        m = answers[mode]
+        prefix = m["run"]["prefix"]
+        q = prefix["plan"]
+        if (
+            m["run"]["source"] != features
+            or m["run"]["fit"] != pins["training.json"]
+            or m["run"]["scores"] != digest(logits / (mode + ".safetensors"))
+            or q["microbatch"] != 1
+            or q["final_batch"] != 1
+            or q["mode"] != mode
+            or len(m["choices"]) != 13
+            or any(len(v) != n for v in m["choices"].values())
+        ):
+            raise ValueError("Different Rebuild deployment scores")
+        checks[mode] = dict(
+            policies=13,
+            decisions=13 * n,
+            logits=92 * n,
+            activations=prefix["sha256"],
+            inputs=q["tokens"]["inputs"],
+        )
+    for s in seeds:
+        files = fit["run"]["seeds"][str(s)]["files"]
+        for k in ("scores", "trace"):
+            if digest(logits / f"{s}-{k}.safetensors") != files[k + ".safetensors"]:
+                raise ValueError("Changed Rebuild training trace")
+        for k in roles:
+            name = f"{s}-{k}"
+            pin = release["adapters"][name]
+            if pin != files[k + ".safetensors"] or pin != digest(
+                folder / paths[name] / "adapter_model.safetensors"
+            ):
+                raise ValueError("Changed Rebuild adapter")
+    replay = read(reports / "rebuild-players-replay.json")
+    if replay != dict(
+        model=receipt["sha256"],
+        choices=pins["choices.json"],
+        script=digest(Path("scripts/workshop/replay_rebuild.py")),
+        loader=release["package"],
+        inference=release["reader"],
+        rows=n,
+        checks=checks,
+        example=digest(folder / "example.json"),
+    ):
+        raise ValueError("Different Rebuild prediction replay")
+    return receipt
+
+
+def sector_adapter(folder, reports):
+    release = read(reports / "sector-players-export.json")
+    proof = read(reports / "sector-players-audit.json")
+    sources = {
+        "README.md": Path("cards/sector-players.md"),
+        "settings.json": Path("configs/sectors.json"),
+        "shims.json": Path("configs/shims.json"),
+        "hardware.json": reports / "two-drives-selection.json",
+        "measurements.json": reports / "sector-train.json",
+        "training.json": reports / "sector-fit.json",
+        "menus.json": reports / "sector-menus.json",
+        "choices.json": reports / "sector-choices.json",
+        "evaluation.json": reports / "sector-test.json",
+        "results.json": reports / "sectors.json",
+    }
+    pins = {name: digest(path) for name, path in sources.items()}
+    code = Path("src/nanollm/workshop")
+    catalog = read(reports / "sectors-dataset.json")
+    plan = read(sources["settings.json"])
+    cfg = read(sources["shims.json"])
+    fit, answers, results = [read(sources[k + ".json"]) for k in ("training", "choices", "results")]
+    layout = read(folder / "architecture.json")
+    receipt = integrity.verify(folder, sha256=release["model"]["sha256"])
+    seeds = cfg["fit"]["seeds"]
+    roles = ("supervised", "direct", "league", "tester")
+    paths = {
+        f"{s}-{k}": (("." if k == "league" else k) if i == 0 else f"{s}/{k}")
+        for i, s in enumerate(seeds)
+        for k in roles
+    }
+    n = plan["pools"]["test"]
+    recovered = dict(
+        dataset=catalog["sha256"],
+        examples=fit["rows"],
+        games=fit["checks"],
+        predictions=2 * n * (1 + len(paths)),
+        decisions=31 * n,
+        choices=pins["choices.json"],
+        primary=results["primary"],
+    )
+    if (
+        receipt != release["model"]
+        or proof["model"] != receipt
+        or receipt["experiment"] != integrity.SECTOR_PLAYERS
+        or pins != release["sources"]
+        or len(seeds) != 3
+        or any(digest(folder / k) != v for k, v in pins.items())
+        or release["dataset"] != catalog["sha256"]
+        or proof["recovery"] != recovered
+        or proof["tokenizer"] != fit["run"]["prefix"]["plan"]["tokenizer"]
+        or release["package"] != digest(code / "sector_package.py")
+        or release["package"] != proof["package"]
+        or proof["targets"] != digest(code / "peft_check.py")
+        or proof["loader"] != digest(code / "drive_package.py")
+        or release["shared"] != digest(code / "role_io.py")
+        or proof["shared"] != release["shared"]
+        or release["analysis"] != digest(Path("src/atompile/sector_results.py"))
+        or release["reader"] != digest(code / "sector_player.py")
+        or release["fit"] != digest(code / "sector_fit.py")
+        or release["common"] != digest(code / "shim_package.py")
+        or proof["script"] != digest(Path("scripts/workshop/export_sectors.py"))
+        or proof["probe"] != digest(Path("scripts/workshop/hf_probe.py"))
+        or fit["rows"] != plan["pools"]["train"]
+        or pins["menus.json"] != catalog["menus"]
+        or layout["menus"] != catalog["menus"]
+        or release["adapters"].keys() != paths.keys()
+        or proof["operators"].keys() != paths.keys()
+        or len(set(release["adapters"].values())) != 12
+        or layout["paths"] != paths
+        or layout["parameters"] != 331776
+        or layout["adapter"] != cfg["adapter"]
+        or layout["dataset"] != release["dataset"]
+        or layout["revision"] != cfg["revision"]
+        or layout["prompt_module"] != digest(Path("src/atompile/sectors.py"))
+        or layout["inference"] != release["reader"]
+        or layout["inference_batch"] != 1
+        or layout["width"] != 384
+        or layout["training_batch"] != cfg["fit"]["batch"]
+        or any(
+            len(ops) != 4 or any(m["rows"] != 6 for m in ops.values())
+            for ops in proof["operators"].values()
+        )
+    ):
+        raise ValueError("Changed Sectors players, export sources or operator checks")
+    features = rebuild_digests("""
+    atompile.drive_choices atompile.sectors nanollm.posttrain.backbone nanollm.posttrain.decoder
+    nanollm.posttrain.packed nanollm.posttrain.text nanollm.rival.league nanollm.workshop.blocks nanollm.workshop.cache
+    nanollm.workshop.drive_fit nanollm.workshop.drive_selection nanollm.workshop.head nanollm.workshop.rebuild_fit
+    nanollm.workshop.sector_answers nanollm.workshop.sector_fit nanollm.workshop.sector_inputs nanollm.workshop.sector_prefix
+    nanollm.workshop.shim_audit nanollm.workshop.shim_fit nanollm.workshop.shim_prefix nanollm.workshop.stream
+    """)
+    for stem in ("shims", "blocks", "cache", "stream", "shim_prefix", "text", "backbone", "packed"):
+        area = "posttrain" if stem in ("text", "backbone", "packed") else "workshop"
+        features[stem + ".py"] = digest(Path("src/nanollm") / area / (stem + ".py"))
+    logits = folder / "logits"
+    modes = ("ordered", "relabelled")
+    if (
+        digest(logits / "base.safetensors") != fit["run"]["base"]
+        or answers["source"] != features
+        or fit["run"]["source"] != features
+    ):
+        raise ValueError("Changed Sectors prefix code or scores")
+    checks = {}
+    for mode in modes:
+        m = answers[mode]
+        prefix = m["run"]["prefix"]
+        q = prefix["plan"]
+        if (
+            m["run"]["source"] != features
+            or m["run"]["fit"] != pins["training.json"]
+            or m["run"]["scores"] != digest(logits / (mode + ".safetensors"))
+            or q["microbatch"] != 1
+            or q["final_batch"] != 1
+            or q["mode"] != mode
+            or len(m["choices"]) != 13
+            or any(len(v) != n for v in m["choices"].values())
+        ):
+            raise ValueError("Different Sectors deployment scores")
+        checks[mode] = dict(
+            policies=13,
+            decisions=13 * n,
+            logits=92 * n,
+            activations=prefix["sha256"],
+            inputs=q["tokens"]["inputs"],
+        )
+    for s in seeds:
+        files = fit["run"]["seeds"][str(s)]["files"]
+        for k in ("scores", "trace"):
+            if digest(logits / f"{s}-{k}.safetensors") != files[k + ".safetensors"]:
+                raise ValueError("Changed Sectors training trace")
+        for k in roles:
+            name = f"{s}-{k}"
+            pin = release["adapters"][name]
+            if pin != files[k + ".safetensors"] or pin != digest(
+                folder / paths[name] / "adapter_model.safetensors"
+            ):
+                raise ValueError("Changed Sectors adapter")
+    replay = read(reports / "sector-players-replay.json")
+    if replay != dict(
+        model=receipt["sha256"],
+        choices=pins["choices.json"],
+        script=digest(Path("scripts/workshop/replay_sectors.py")),
+        loader=release["package"],
+        inference=release["reader"],
+        rows=n,
+        checks=checks,
+        example=digest(folder / "example.json"),
+    ):
+        raise ValueError("Different Sectors prediction replay")
+    return receipt
+
+
 def adapter(folder, name, reports, machines, robust):
+    if name == "sector-players":
+        return sector_adapter(folder, reports)
+    if name == "rebuild-players":
+        return rebuild_adapter(folder, reports)
     if name == "shim-players":
         return shim_adapter(folder, reports)
     if name == "drive-selector":
@@ -2262,6 +2571,474 @@ def mounting_repeats(folder, reports, record, receipt):
         raise ValueError("Inconsistent paired training repeats")
 
 
+def rebuild_digests(names):
+    return {m: digest(Path("src") / Path(*m.split(".")).with_suffix(".py")) for m in names.split()}
+
+
+def rebuild_games(folder, reports, record, receipt):
+    paths = {
+        **{
+            k + ".json": Path("configs") / (k + ".json")
+            for k in (
+                "rivals",
+                "two-drives",
+                "two-drive-verifier",
+                "robust",
+                "joint-design",
+                "shims",
+            )
+        },
+        "plan.json": Path("configs/rebuild.json"),
+        "selection.json": reports / "two-drives-selection.json",
+        "training.json": reports / "rebuild-train.json",
+        **{
+            k + ".json": reports / ("rebuild-" + k + ".json")
+            for k in ("fit", "opening", "choices", "screen", "final")
+        },
+        "results.json": reports / "rebuild.json",
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    pins = {k: digest(v) for k, v in paths.items()}
+    plan = read(paths["plan.json"])
+    proof = read(reports / "rebuild-audit.json")
+    counts = read(folder / "manifest.json")["counts"]
+    scripts = rebuild_digests("""
+    atompile.rebuild_game atompile.rebuild_geometry atompile.rebuild_results
+    atompile.shim_game atompile.shim_lookup atompile.shim_results
+    nanollm.gears.carve nanollm.rival.archive nanollm.rival.package
+    nanollm.workshop.evidence nanollm.workshop.rebuild nanollm.workshop.rebuild_inputs
+    nanollm.workshop.rebuild_report nanollm.workshop.shim_archive nanollm.workshop.shims
+    nanollm.workshop.tooth_rows nanollm.workshop.two_archive nanollm.workshop.two_drives
+    """)
+    details = dict(
+        protocol=pins["plan.json"],
+        retention=pins["final.json"],
+        package=digest(Path("src/nanollm/workshop/rebuild_archive.py")),
+        counts=counts,
+        reused=33624,
+        sources=pins,
+        shims=read(reports / "shims-dataset.json")["sha256"],
+    )
+    expected = dict(
+        rotors=dict(geometry=5),
+        games=dict(train=1408, test=848),
+        decisions=dict(test=11520),
+        measurements=dict(train=78680, test=47296),
+        receipts=dict(train=1408, test=1232),
+    )
+    starts = proof["starts"]
+    if (
+        counts != expected
+        or any(digest(folder / "provenance" / k) != v for k, v in pins.items())
+        or record
+        != dict(**receipt, **details, card=digest(Path("cards/rebuild.md")), scripts=scripts)
+        or proof != dict(dataset=receipt["sha256"], starts=starts, **details)
+        or plan["manifest"] != details["shims"]
+        or plan["shims"] != pins["shims.json"]
+        or plan["selection"] != pins["selection.json"]
+        or set(starts) != {"train", "test"}
+    ):
+        raise ValueError("Changed Rebuild archive, provenance or parent")
+    for split, d in starts.items():
+        if (
+            d["games"] != counts["games"][split]
+            or d["measurements"] != counts["measurements"][split]
+            or 2 * d["torque"] != d["measurements"]
+            or not 0 <= d["unseated"] <= d["measurements"]
+            or not 0 <= d["phase_disagreements"] <= d["torque"]
+        ):
+            raise ValueError("Incomplete geometry check")
+    fit, proposal, final, result = [
+        read(paths[k + ".json"]) for k in ("fit", "choices", "final", "results")
+    ]
+    stages = dict(
+        train=read(paths["training.json"]),
+        opening=read(paths["opening.json"]),
+        screen=read(paths["screen.json"]),
+        **result["grades"],
+    )
+    if (
+        set(stages) != set(plan["panels"])
+        or set(result["panels"]) != {"test", "screen", "refine", "endurance"}
+        or result["primary"]
+        != result["panels"]["test"]["differences"]["league-supervised"]["score"]
+        or any(
+            m["protocol"] != pins["plan.json"]
+            or m["training"] != pins["training.json"]
+            or m["schedule"] != stages["test"]["schedule"]
+            for m in (fit, proposal, final, result)
+        )
+        or any(
+            m["fit"] != pins["fit.json"] or m["opening"] != pins["opening.json"]
+            for m in (proposal, final, result)
+        )
+        or any(
+            m["choices"] != pins["choices.json"] or m["screen"] != pins["screen.json"]
+            for m in (final, result)
+        )
+        or result["retention"] != pins["final.json"]
+        or result["ledger"]["training"] != fit["run"]["games"]
+        or final["launches"] != result["panels"]["screen"]["policy_starts"]
+        or result["sources"]
+        != {
+            k: scripts[k]
+            for k in (
+                "nanollm.workshop.rebuild",
+                "nanollm.workshop.rebuild_inputs",
+                "atompile.rebuild_game",
+                "atompile.rebuild_results",
+                "atompile.shim_game",
+                "atompile.shim_results",
+                "nanollm.workshop.rebuild_report",
+            )
+        }
+    ):
+        raise ValueError("Broken Rebuild measurement chain")
+    for name, m in stages.items():
+        q = m["schedule"]
+        spec = plan["panels"][name]
+        seal = {"train": None, "opening": pins["fit.json"], "screen": pins["choices.json"]}.get(
+            name, pins["final.json"]
+        )
+        if (
+            m["protocol"] != pins["plan.json"]
+            or m["seal"] != seal
+            or m["count"] != spec["count"]
+            or q["count"] != spec["count"]
+            or q["panel"] != name
+            or m["launches"] != q["launches"]
+            or m["launches"] != 8 * q["physical"]
+            or q["assignments"] != spec["count"] * len(spec["builds"])
+            or q["physical"] > q["assignments"]
+            or q["mode"] != {k: spec[k] for k in ("dt", "pitches")}
+            or q["module"] != scripts["nanollm.workshop.rebuild"]
+            or q["shims"] != scripts["nanollm.workshop.shims"]
+        ):
+            raise ValueError("Different Rebuild schedule or launch count")
+    if sum(v["launches"] for v in stages.values()) != 92352 or stages["train"]["launches"] != 45056:
+        raise ValueError("Missing physical measurements")
+
+
+def gear_bodies(folder, reports, record, receipt):
+    paths = {
+        "five-loads-rules.json": Path("configs/five-loads.json"),
+        "compliance-rules.json": Path("configs/compliance.json"),
+        **{
+            k + ".json": reports / (k + ".json")
+            for k in (
+                "five-loads-plan",
+                "compliance",
+                "compliance-audit",
+                "five-loads",
+                "body-search",
+                "body-screen",
+                "body-topology",
+                "body-drives",
+                "body-routes",
+                "body-twist",
+                "body-settled",
+                "body-endpoints",
+                "body-paths-twist",
+            )
+        },
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k + ".json.gz": digest(reports / (k + ".json.gz"))
+        for k in ("body-paths", "body-programs", "five-loads")
+    }
+    scripts = rebuild_digests("""
+        atompile.gear_states atompile.gear_bodies atompile.rebuild_geometry
+        atompile.compliance atompile.five_loads atompile.brake
+        nanollm.workshop.body_cuts nanollm.workshop.body_topology nanollm.workshop.five_loads
+        nanollm.workshop.tooth_rows nanollm.workshop.two_archive nanollm.rival.package
+        nanollm.gears.carve nanollm.gears.turn_live nanollm.gears.tandem
+    """)
+    proof = read(reports / "gear-bodies-audit.json")
+    counts = {
+        "rotors": {"geometry": 13},
+        **{
+            k: {"practice": n}
+            for k, n in dict(
+                pairs=12,
+                proposals=5632,
+                twists=55,
+                cycles=99,
+                states=99,
+                measurements=7680,
+                tasks=2,
+            ).items()
+        },
+    }
+    details = dict(
+        protocol=sources["five-loads-plan.json"],
+        counts=counts,
+        package=digest(Path("src/nanollm/workshop/body_archive.py")),
+        reused=384,
+        sources=sources,
+        raw=raw,
+        scripts=scripts,
+    )
+    loads = read(paths["five-loads.json"])
+    cycles = read(paths["compliance.json"])
+    audit = read(paths["compliance-audit.json"])
+    history = proof["proposal_summary"]
+    starts = proof["launches"]
+    if (
+        record != dict(**receipt, **details, card=digest(Path("cards/gear-bodies.md")))
+        or proof
+        != dict(
+            dataset=receipt["sha256"],
+            **details,
+            proposal_summary=history,
+            launches=starts,
+            atom_records=audit["atom_records"],
+        )
+        or read(folder / "manifest.json")["counts"] != counts
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+        or read(paths["five-loads-plan.json"])["plans"]["configs/five-loads.json"]
+        != sources["five-loads-rules.json"]
+        or {loads["plan"], cycles["plan"]} != {details["protocol"]}
+        or loads["previous"] != sources["body-drives.json"]
+        or loads["scorer"] != scripts["atompile.five_loads"]
+        or loads["launches"] != 7680
+        or loads["repeated"]["launches"] != 240
+        or starts["seated"] + starts["unseated"] != 7680
+        or history["constructed"] != 2929
+        or history["distinct"] != 2814
+        or sum(history["outcomes"].values()) != 5632
+        or cycles["config_sha256"] != sources["compliance-rules.json"]
+        or audit["observations"] != sources["compliance.json"]
+        or audit["state_reader"] != scripts["atompile.gear_states"]
+        or len(audit["points"]) != 99
+    ):
+        raise ValueError("Inconsistent gear body evidence")
+
+
+def sector_games(folder, reports, record, receipt):
+    import hashlib
+
+    sources = {
+        **{
+            k + ".json": Path("configs") / (k + ".json")
+            for k in ("sectors", "shims", "material-swaps")
+        },
+        **{
+            "sector-" + k + ".json": reports / ("sector-" + k + ".json")
+            for k in ("menus", "train", "fit", "choices", "test")
+        },
+        "results.json": reports / "sectors.json",
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    pins = {k: digest(path) for k, path in sources.items()}
+    scripts = rebuild_digests("""
+    atompile.gear_bodies atompile.rebuild_geometry atompile.sector_results atompile.sector_tables atompile.sectors
+    nanollm.gears.turn_live nanollm.rival.package nanollm.workshop.body_archive nanollm.workshop.body_cuts
+    nanollm.workshop.body_response nanollm.workshop.patches nanollm.workshop.sector_answers nanollm.workshop.sector_inputs
+    nanollm.workshop.sectors
+    """)
+    raw = {
+        p.name: digest(p)
+        for p in (reports / ("sector-" + k + ".json.gz") for k in ("menus", "train", "test"))
+    }
+    menus = read(sources["sector-menus.json"])
+    plan = read(sources["sectors.json"])
+    counts = dict(
+        rotors=dict(geometry=3),
+        games=plan["pools"],
+        measurements={k: 7 * v for k, v in plan["pools"].items()},
+        decisions=dict(test=31 * plan["pools"]["test"]),
+    )
+    info = dict(
+        protocol=pins["sectors.json"],
+        menus=pins["sector-menus.json"],
+        counts=counts,
+        package=digest(Path("src/nanollm/workshop/sector_archive.py")),
+        scripts=scripts,
+        sources=pins,
+        raw=raw,
+    )
+    proof = read(reports / "sectors-audit.json")
+    scores = read(sources["results.json"])
+    actual = {k: scores[k] for k in ("count", "groups", "panels", "primary")}
+    signature = hashlib.sha256(
+        json.dumps(actual, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    ).hexdigest()
+    if (
+        any(record[k] != v or proof[k] != v for k, v in info.items())
+        or any(record[k] != v for k, v in receipt.items())
+        or pins["shims.json"] != plan["sources"]["configs/shims.json"]
+        or record["card"] != digest(Path("cards/sectors.md"))
+        or any(digest(folder / "provenance" / k) != v for k, v in pins.items())
+        or read(folder / "manifest.json")["counts"] != counts
+        or scores["training"] != pins["sector-train.json"]
+        or scores["protocol"] != pins["sectors.json"]
+        or scores["menus"] != pins["sector-menus.json"]
+        or scores["fit"] != pins["sector-fit.json"]
+        or scores["choices"] != pins["sector-choices.json"]
+        or scores["test"] != pins["sector-test.json"]
+        or scores["grader"] != digest(Path("scripts/workshop/sector_report.py"))
+        or scores["analysis"] != scripts["atompile.sector_results"]
+        or scores["game"] != scripts["atompile.sectors"]
+        or scores["primary"] != actual["panels"]["main.2000"]["league_minus"]["supervised"]
+        or proof["groups"] != menus["summary"]
+        or proof["result"] != signature
+        or proof["dataset"] != receipt["sha256"]
+        or proof["drawings"] != sum(counts["measurements"].values())
+        or proof["unique"] != sum(r["children"] + r["parents"] for r in proof["groups"].values())
+    ):
+        raise ValueError("Changed Sectors package, scores or raw measurements")
+    for split, n in plan["pools"].items():
+        measure = read(sources["sector-" + split + ".json"])
+        expected = pins["sector-menus.json" if split == "train" else "sector-choices.json"]
+        if (
+            measure["seal"] != expected
+            or measure["rows"] != n
+            or measure["solves"] != 7 * n
+            or measure["loads"] != 112 * n
+            or measure["stage"] != split
+            or measure["menus"] != record["menus"]
+            or measure["protocol"] != record["protocol"]
+        ):
+            raise ValueError("Different Sectors measurement conditions")
+
+
+def elastic_gears(folder, reports, record, receipt):
+    rules = (
+        "compliance",
+        "lighter-gears",
+        "material-swaps",
+        "regrow",
+        "sector-flex",
+        "sector-restarts",
+    )
+    docs = (
+        "lighter-response",
+        "lighter-response-audit",
+        "lighter-gears",
+        "swap-choices",
+        "swap-twist",
+        "regrow-start",
+        "regrow-choices",
+        "regrow-replay",
+        "regrow",
+        "regrow-audit",
+        "regrow-results",
+        "sector-flex-plan",
+        "sector-reference",
+        "sector-refined",
+        "sector-minima",
+        "sector-flex",
+        "sector-flex-audit",
+        "sector-flex-repeat",
+        "sector-restarts-audit",
+        "sector-restarts",
+        "angle-guard",
+        "lighter-guard",
+        "torque-probes",
+        "lighter-probes",
+    )
+    paths = {
+        **{"rules-" + k + ".json": Path("configs") / (k + ".json") for k in rules},
+        **{k + ".json": reports / (k + ".json") for k in docs},
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k: digest(reports / k)
+        for k in (
+            "lighter-paths.json.gz",
+            "material-swaps.json.gz",
+            "regrow-paths.json.gz",
+            "sector-menus.json.gz",
+            "body-topology.json",
+            "compliance.json",
+        )
+    }
+    scripts = rebuild_digests("""
+        atompile.elastic_gears atompile.elastic_search nanollm.workshop.body_archive
+        nanollm.workshop.elastic_points nanollm.workshop.elastic_paths nanollm.workshop.elastic_diagnostics
+        atompile.gear_states atompile.free_states atompile.gear_bodies atompile.sector_tables
+        atompile.compliance atompile.sector_flex atompile.regrow atompile.regrow_paths
+        nanollm.workshop.regrow_sim nanollm.workshop.regrow nanollm.workshop.body_cuts
+        nanollm.workshop.flex_panel nanollm.rival.package nanollm.gears.turn_live
+    """)
+    proof = read(reports / "elastic-gears-audit.json")
+    choices = read(paths["regrow-choices.json"])
+    replay = read(paths["regrow-replay.json"])
+    repeat = read(paths["sector-flex-repeat.json"])
+    direct = read(paths["sector-flex-audit.json"])
+    trials = dict(lighter=12, regrow=len(choices["finalists"]), direct=42, restart=12, control=3)
+    states = {k: proof["findings"][k]["states"] for k in trials}
+    counts = dict(
+        rotors=dict(geometry=3),
+        trials=trials,
+        readings=states,
+        states=states,
+        rules=dict(cycle=1, arc=1, regrow=1),
+        wide=dict(original=18, lighter=27),
+        probes=dict(original=99, lighter=108),
+        **{
+            k: dict(practice=n)
+            for k, n in dict(
+                twists=30,
+                swaps=144,
+                thinning=3072,
+                paths=choices["cost"]["charged"]["selections"],
+                queries=choices["cost"]["computed"]["prompts"],
+            ).items()
+        },
+    )
+    details = dict(
+        package=digest(Path("src/nanollm/workshop/elastic_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+        counts=counts,
+    )
+    findings = proof["findings"]
+    if (
+        record != dict(**receipt, **details, card=digest(Path("cards/elastic-gears.md")))
+        or proof
+        != dict(
+            **details,
+            dataset=receipt["sha256"],
+            findings=findings,
+            states=sum(states.values()),
+            atom_records=sum(x["sites"] for x in findings.values()),
+            unique_endpoints=proof["unique_endpoints"],
+            repairs=len(choices["paths"]),
+        )
+        or read(folder / "manifest.json")["counts"] != counts
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+        or trials != {k: v["gears"] for k, v in findings.items()}
+        or len(choices["paths"]) != 30
+        or not 1 <= trials["regrow"] <= 30
+        or choices["history"] != replay["history"]
+        or choices["model"] != replay["model"]
+        or states["lighter"] != 108
+        or states["regrow"] > 9 * trials["regrow"]
+        or states["control"] != 16
+        or states["restart"] > 120
+        or states["direct"] != repeat["states"]
+        or findings["direct"]["sites"] * 48 != repeat["state_bytes"]
+        or direct["measurements"] != repeat["measurements"]
+        or direct["inputs"] != repeat["inputs"]
+        or any(v["checked"] > v["states"] for v in findings.values())
+        or not 1 <= proof["unique_endpoints"] <= sum(trials.values())
+    ):
+        raise ValueError("Inconsistent elastic responses and search records")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -2277,6 +3054,10 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "elastic-gears": read(reports / "elastic-gears-dataset.json"),
+        "sectors": read(reports / "sectors-dataset.json"),
+        "gear-bodies": read(reports / "gear-bodies-dataset.json"),
+        "rebuild": read(reports / "rebuild-dataset.json"),
         "mounting-repeats": read(reports / "mounting-repeats-dataset.json"),
         "shims": read(reports / "shims-dataset.json"),
         "two-drives": read(reports / "two-drives-dataset.json"),
@@ -2341,6 +3122,10 @@ def index(root, reports):
     mounting_repeats(
         root / "mounting-repeats", reports, records["mounting-repeats"], out["mounting-repeats"]
     )
+    rebuild_games(root / "rebuild", reports, records["rebuild"], out["rebuild"])
+    gear_bodies(root / "gear-bodies", reports, records["gear-bodies"], out["gear-bodies"])
+    sector_games(root / "sectors", reports, records["sectors"], out["sectors"])
+    elastic_gears(root / "elastic-gears", reports, records["elastic-gears"], out["elastic-gears"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

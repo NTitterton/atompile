@@ -1,0 +1,91 @@
+{
+  "format": "atompile-installations-v1",
+  "manifests": {
+    "mounting-repeats": "56798bb3d20317897c8b071003dec20313e74e6c87ba6fb7d194e1b42e7aa367",
+    "rebuild": "4fa8691689d428691438f10204df78dccbd956d598c20e1934986cbdd0e6bf38",
+    "shims": "9b3c1265cc9e5399cfe712ef12e6b0b1e74a983ab0a65738f24ef487f66dd787"
+  },
+  "start_order": [
+    "speed.warm_forward",
+    "speed.warm_reverse",
+    "speed.cold_forward",
+    "speed.cold_reverse",
+    "torque.warm_forward",
+    "torque.warm_reverse",
+    "torque.cold_forward",
+    "torque.cold_reverse"
+  ],
+  "sources": {
+    "shims": {
+      "games": 1664,
+      "actions": 9984,
+      "aliases": 75,
+      "reused": 0,
+      "added": 9909
+    },
+    "mounting-repeats": {
+      "games": 640,
+      "actions": 3840,
+      "aliases": 36,
+      "reused": 1524,
+      "added": 2280
+    },
+    "rebuild": {
+      "games": 1408,
+      "actions": 9856,
+      "aliases": 21,
+      "reused": 4203,
+      "added": 5632
+    }
+  },
+  "sites": 1536,
+  "sites_by_fold": [
+    273,
+    318,
+    326,
+    301,
+    318
+  ],
+  "actions": 23680,
+  "aliases": 132,
+  "reused": 5727,
+  "site_machine_pairs": 14779,
+  "settings": 17821,
+  "starts": 142568,
+  "modes": [
+    {
+      "maximum_step_fs": 1.25,
+      "pitches": 16,
+      "settings": 762
+    },
+    {
+      "maximum_step_fs": 1.25,
+      "pitches": 48,
+      "settings": 378
+    },
+    {
+      "maximum_step_fs": 2.5,
+      "pitches": 16,
+      "settings": 762
+    },
+    {
+      "maximum_step_fs": 5.0,
+      "pitches": 16,
+      "settings": 762
+    },
+    {
+      "maximum_step_fs": 5.0,
+      "pitches": 48,
+      "settings": 378
+    },
+    {
+      "maximum_step_fs": 20.0,
+      "pitches": 16,
+      "settings": 14779
+    }
+  ],
+  "test_sites": {
+    "shims": 256,
+    "rebuild": 384
+  }
+}

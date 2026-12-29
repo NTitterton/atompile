@@ -1,5 +1,7 @@
 # Gear Bodies
 
+[AtomPile tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/gear-bodies) · [Exact downloads](../RELEASE.md#download-the-follow-up-experiments)
+
 What happens to motion and stiffness if you carve material out from behind a gear's teeth? Start with a solid sixteen-tooth follower, cut the same rows off every tooth, then vary the interior. Every pair uses the same eight-tooth driver.
 
 The twelve machines include the intact follower, the common tooth-edited reference, two [opening patterns](body-cuts.md), two picked by a [spring calculation](body-response.md) and six [site-by-site cuts](body-topology.md). The dataset also preserves intermediate and rejected proposals. All of it is **public practice data**. The two tasks are [driving a brake](five-loads.md) and [flexing and recovering](compliance.md). Each uses its own solver and success criteria.

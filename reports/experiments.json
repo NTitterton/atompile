@@ -56,6 +56,30 @@
       "files": 15,
       "bytes": 117635911
     },
+    "elastic-gears": {
+      "kind": "dataset",
+      "sha256": "773249a4316838db7829c3118aea154d2a6e540a6505f30b3bb6672c6e7826a0",
+      "files": 151,
+      "bytes": 366292495
+    },
+    "sectors": {
+      "kind": "dataset",
+      "sha256": "2a215ebe99446458a2c0132cacb6a00b7a3c861aa8e57d7396d7c87987c6aeac",
+      "files": 20,
+      "bytes": 9607557
+    },
+    "gear-bodies": {
+      "kind": "dataset",
+      "sha256": "eef14ab2e5d222513c8cf432e29f8e03088832f3804bb226f878c719fea435c3",
+      "files": 38,
+      "bytes": 51929514
+    },
+    "rebuild": {
+      "kind": "dataset",
+      "sha256": "4fa8691689d428691438f10204df78dccbd956d598c20e1934986cbdd0e6bf38",
+      "files": 28,
+      "bytes": 51859220
+    },
     "mounting-repeats": {
       "kind": "dataset",
       "sha256": "56798bb3d20317897c8b071003dec20313e74e6c87ba6fb7d194e1b42e7aa367",
@@ -233,6 +257,20 @@
       "bytes": 5164176,
       "experiment": "gpt-oss-drive-selector-v1"
     },
+    "sector-players": {
+      "kind": "adapter",
+      "sha256": "45312ba2e0afb58a03e8ab9f45c0047a570bba70dd5fa7b1160cae2debaaa93a",
+      "files": 47,
+      "bytes": 22417367,
+      "experiment": "gpt-oss-sector-players-v1"
+    },
+    "rebuild-players": {
+      "kind": "adapter",
+      "sha256": "724fb52861bdaa9eeeb10255be52a9dfaa9c34314c538e827668fe1d5cbe4c28",
+      "files": 48,
+      "bytes": 22778106,
+      "experiment": "gpt-oss-rebuild-players-v1"
+    },
     "shim-players": {
       "kind": "adapter",
       "sha256": "ea39ee8cc8cbf2edd6bdaca160625976801647085544325a2fca78ef7b547b43",
@@ -290,6 +328,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 1718,
-  "bytes": 11908425233
+  "files": 2050,
+  "bytes": 12433309492
 }

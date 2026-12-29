@@ -1,8 +1,10 @@
 # From a carbon edit to a force measurement
 
-How did an optimizer arrive at the hollow interior? Which edits were rejected, what happened under load, and can we recover the force on each site? **Elastic Gears** connects the answers by carbon identity. The [checked release candidate](../reports/elastic-gears-dataset.json) includes 94 trials of 80 distinct drawings. We preserved 834 sets of positions and forces for 8,152,732 atom records. Five of the saved states belong to an incomplete trial without all scalar readings. We verified their force and position digests and kept them out of the completed-point statistics.
+[AtomPile tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/elastic-gears) · [Exact downloads](../RELEASE.md#download-the-follow-up-experiments)
 
-The [archive audit](../reports/elastic-gears-audit.json) reproduced each judgment from the saved readings and all 30 repair histories from the search tables. The manifest SHA-256 is `773249a4316838db7829c3118aea154d2a6e540a6505f30b3bb6672c6e7826a0`. Two separate checks on the same Spark used only the generated tables, provenance and public source records after packing. Download availability is tracked in the [release guide](../RELEASE.md).
+How did an optimizer arrive at the hollow interior? Which edits were rejected, what happened under load, and can we recover the force on each site? **Elastic Gears** connects the answers by carbon identity. The [public WIP release](../reports/elastic-gears-dataset.json) includes 94 trials of 80 distinct drawings. We preserved 834 sets of positions and forces for 8,152,732 atom records. Five of the saved states belong to an incomplete trial without all scalar readings. We verified their force and position digests and kept them out of the completed-point statistics.
+
+The [archive audit](../reports/elastic-gears-audit.json) reproduced each judgment from the saved readings and all 30 repair histories from the search tables. The manifest SHA-256 is `773249a4316838db7829c3118aea154d2a6e540a6505f30b3bb6672c6e7826a0`. Two separate checks on the same Spark used only the generated tables, provenance and public source records after packing. [Download the entire archive](../RELEASE.md#download-the-follow-up-experiments) to repeat both audits or use the smaller selection below.
 
 ## Choose a question
 
@@ -32,20 +34,29 @@ The alternative relaxation preserves an intermediate zero called `graph`. Its fo
 
 ## Read one complete trial
 
-Once a snapshot is available locally, the following code requires the manifest, three stock drawings, small metadata tables and the states for just the selected gear. Pass the SHA-256 digest from the matching release receipt.
+With the [Hub extra installed](data.md#install-just-the-reader), these two selections download the rules and nine successive atomic states for one complete trial. The Spark stored **5,326,136 bytes** for both selections together, including the shared metadata.
 
 ```python
-from atompile import elastic_gears as gears
+from pathlib import Path
+from atompile import elastic_gears as gears, tables
 
-def read_trial(directory, manifest_sha256, study="lighter"):
-    db = gears.evidence(directory, sha256=manifest_sha256)
-    q = next(gears.trials(db, study))
-    records = list(gears.subset(db, "readings", q))
-    scalar = gears.inspect_readings(q, records)
-    result = gears.grade(q, scalar, gears.conditions(db))
-    print(q["id"], q["pair_mDa"] / 1000, result)
-    return list(gears.points(db, q))
+root = Path("artifacts/tables")
+key = "elastic-gears"
+meta = [("rotors", "geometry"), ("trials", "lighter"), ("readings", "lighter"),
+        ("rules", "arc"), ("rules", "cycle")]
+info = tables.obtain(key, out=root, tables=meta, limit_mb=3)
+db = gears.evidence(root / key, sha256=info["manifest"])
+trial = next(gears.trials(db, "lighter"))
+part = tables.obtain(key, out=root, tables=[("states", "lighter")],
+                     offset=trial["offset"], take=trial["saved"], limit_mb=6)
+records = list(gears.subset(db, "readings", trial))
+scalar = gears.inspect_readings(trial, records)
+result = gears.grade(trial, scalar, gears.conditions(db))
+points = list(gears.points(db, trial))
+print(trial["id"], trial["pair_mDa"] / 1000, len(points), result["status"])
 ```
+
+This prints `240317-once-310 119777.537 9 passed`. Use `points[1].ase()` to inspect the first positive load with [ASE](https://ase-lib.org/) installed. The reported mass includes the driver. The positions and forces describe only the follower.
 
 Each point holds a read-only array with x, y and z in Å followed by three **bare AIREBO force components** in eV/Å. The digest protects all six float64 numbers per site. With ASE installed, call `point.ase()` to get a nonperiodic structure. Completed points have a single-point calculator. A sector probe also has an `external_eV_A` array. Add it to the calculated forces only when checking the loaded equilibrium. A rigid-rim torque is a generalized load and has no such array.
 

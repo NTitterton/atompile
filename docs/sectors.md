@@ -1,5 +1,7 @@
 # Can the same atoms carry torque better around the rim?
 
+[AtomPile tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/sectors) · [GPT-OSS-120B adapters](https://huggingface.co/nicktitterton/nanollm/tree/sector-players) · [Exact downloads](../RELEASE.md#download-the-follow-up-experiments)
+
 Imagine pushing on a tooth at one position, then trying the next one. A springy spoke may make one sector noticeably weaker than its neighbors. A change that helps the whole gear under a uniform twist could make that weak spot worse.
 
 **Sectors** asks a designer to trade material across the gear. A tester picks the place to push. An exchange has to improve local stiffness by at least **0.2%** to pass there. To earn full credit, it has to work all the way around. An edit can remove an internal strut, close part of a hole or add a connection on the opposite side. Neither side is told to favor straight spokes or organic shapes.
@@ -99,7 +101,7 @@ On the first training run, a drawing in the `opening.0476` training case failed 
 
 We stopped and added one residual correction for **every** solution. If $D$ maps free displacements to weighted extensions and $u$ is the first solution, solve $H\,\delta=f-D^T(Du)$ and add $\delta$ to $u$. This uses the original sparse factors. On the problem drawing the work discrepancy dropped below $3\times10^{-13}$. We restarted the training measurements using the original menus. The record retains both work discrepancies, the final checks and all sector stiffnesses. No limits or scoring thresholds changed.
 
-The [measurement script](../scripts/workshop/sectors.py) accepts a separate commitment per split. The training seal is the SHA-256 of `reports/sector-menus.json`. The evaluation seal will instead be the published hash of the complete choices. Use a clean worktree for `--record`. An existing record can be checked with `--check` or fully recomputed with `--verify`. The [prefix](../scripts/workshop/sector_prefix.py) requires the pinned GPT-OSS checkpoint. It can be computed before the training measurements finish.
+The [measurement script](../scripts/workshop/sectors.py) accepts a separate commitment per split. The training seal is the SHA-256 of `reports/sector-menus.json`. The evaluation seal is the published hash of the complete choices. Use a clean worktree for `--record`. An existing record can be checked with `--check` or fully recomputed with `--verify`. The [prefix](../scripts/workshop/sector_prefix.py) requires the pinned GPT-OSS checkpoint. It can be computed before the training measurements finish.
 
 ```sh
 SEAL=1f54b4e4a22b90416dc58cd20aa29c4bdc74d960e889f7f1c5734d1b96bbdc5c

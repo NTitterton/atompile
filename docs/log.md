@@ -3661,3 +3661,9 @@ The [export and replay tools](tooth-combinations.md#export-the-two-adapter-sets)
 ## 2026-12-29 · Bind both tooth experiments to the original component sources
 
 Added the source catalog, object list and original Diamond Machine Parts license to both pending archives. The [publication checks](../src/atompile/pattern_releases.py) compare the inventory, source hashes, optimizer traces, proposed drawings and replay results. The Spark passed 28 archive and player checks. Five that require complete releases or submissions remain pending.
+
+## 2026-12-29 · Publish repair decisions, carbon edits and elastic measurements
+
+The Spark verified the [public versions](../RELEASE.md#download-the-follow-up-experiments) of Rebuild, Gear Bodies, Sectors, Elastic Gears and both sets of twelve GPT-OSS adapters. Fresh anonymous downloads recovered all 125,976 Rebuild starts, 7,680 Gear Bodies launches, 1,436 sector menus and 834 elastic states. All 157 Rebuild tests passed. The offline table guide and the command line agreed on 1,321 transfer estimates across 605 splits.
+
+The [three training sets with common installations](installation-groups.md#add-the-second-attempt) give 17,821 distinct settings and 142,568 starts at 1,536 sites. The test panels have no exact site in common with training or each other. A [single elastic trial](elastic-gears.md#read-one-complete-trial) also passed a fresh selective download and grade.

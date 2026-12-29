@@ -49,6 +49,24 @@ A fresh anonymous download of these training inputs on the Spark took **1,688,94
 
 The three short repeats each have 762 distinct settings at 5, 2.5 and 1.25 fs. Each longer repeat has 378 at 5 or 1.25 fs. The optional identity check found no shared site with the 256 Shims test installations. The [repeat comparison](mounting-repeats.md#what-changed-at-a-smaller-step) measures changes in specific outcomes and decisions.
 
+### Add the second attempt
+
+```sh
+atompile installations --download --repeats --rebuild --limit-mb 3 --parquet runs/gear-repair.parquet
+```
+
+The three training downloads took **2,608,187 bytes** on the Spark. The reader checked all 9,856 Rebuild actions. It merged 21 duplicate choices and matched 4,203 settings to Shims. Rebuild adds 5,632 distinct settings, each measured on eight starts.
+
+| All three editions | Count |
+| --- | ---: |
+| Actions in the source games | 23,680 |
+| Distinct pairs of installation and machine | 14,779 |
+| Measured settings | 17,821 |
+| Starts across those settings | 142,568 |
+| Distinct installations | 1,536 |
+
+The [overlap report](../reports/installation-groups.json) also includes a separate check against the 256 Shims and 384 Rebuild test sites. No exact match crossed these three groups. The example command leaves test data on the Hub. Add `--check-tests` and allow a larger download to reproduce that check.
+
 ## Split by site
 
 For example, hold out fold 0 and fit on the other four. With Shims alone this holds out 273 sites and 1,725 rows. The other four folds have 318, 326, 301 and 318 sites.

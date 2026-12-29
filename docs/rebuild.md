@@ -1,5 +1,7 @@
 # Can a designer use one failed draft to improve the next build?
 
+[AtomPile tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/rebuild) · [GPT-OSS-120B adapters](https://huggingface.co/nicktitterton/nanollm/tree/rebuild-players) · [Exact downloads](../RELEASE.md#download-the-follow-up-experiments)
+
 In [Shims](shims.md#did-self-play-improve-the-mounting) a simple correction for two measured errors worked at least as well as the trained designers on the main score. In [Rebuild](../configs/rebuild.json) every player starts with that same correction. If the machine fails, it gets one chance to try a different mounting, possibly with different teeth. Does learning against an opponent make that chance more useful?
 
 **We set the design and scoring rules in advance.** We wrote the plan after seeing Shims, the initial [two-attempt control](mounting-repeats.md#is-a-second-try-still-useful-after-a-finer-check) and the first single-prompt replay. The 1.25 fs result for that control was still unknown when we chose the numerical check. The input to the language model is a description of an installation and a short menu. The six options use existing designs from [Two Drives](two-drives.md). The study tests selection among physical edits. It cannot establish that a model can invent an arbitrary new geometry.
@@ -76,7 +78,7 @@ A rule can look unusually good on the sample used to pick it. We will compare se
 
 For individual examples, use the first trained seed and the control with the highest **test score**, with ties broken in the order above. Count reverse starts from rest at steady torque where only self-play passes and those where only the rule passes. Show the first installation in each nonempty group. If there are no disagreements there, use the first installation with physically different deployed machines, if one exists. These outcome-selected examples illustrate what happened. Use the full panel for performance claims.
 
-After publication, the first command restores the comparison and writes the example requests. The second simulates each of those requests. The last checks both recorded work and pass decisions, the extrema, the step counts and the local trace digests. This exact replay check targets the original Spark build. Other hosts may give different numerical results.
+The first command restores the comparison and writes the example requests. The second simulates each of those requests. The last checks both recorded work and pass decisions, the extrema, the step counts and the local trace digests. This exact replay check targets the original Spark build. Other hosts may give different numerical results.
 
 ```sh
 python scripts/workshop/rebuild_controls.py --download --requests runs/inputs --verify reports/rebuild-controls.json
@@ -126,7 +128,7 @@ The first command measures the corrected draft at 20 fs. If it passes all eight 
 
 Use `--input installation.json` in place of `--demo` to specify your own [conditions](shims.md#choose-a-mounting-for-a-new-installation). An exported drives request is also valid. The command uses its operating conditions and constructs the same starting assembly for every policy. An existing machine in the input cannot change the starting design. Both commands use one simulator worker by default.
 
-Once Rebuild is available, the following commands use different parts of the release. The installed machine in the last command was selected at 20 fs. Its later verdicts can change. The recorded choice stays fixed.
+The following commands download different parts of Rebuild. The installed machine in the last command was selected at 20 fs. Its later verdicts can change. The recorded choice stays fixed.
 
 ```sh
 nanollm rebuild runs/try-rule --demo --policy feedback --download
