@@ -3715,3 +3715,7 @@ Three training drawings offered 296, 725 and 2,415 legal exchanges. The [Parquet
 ## 2026-12-29 · Preserve each role in the exchange game
 
 The [export tests](open-exchange.md#export-and-verify) cover the twelve adapter paths, both orders and the independent request interface. On an existing training drawing, the checkpoint tokenizer and the training encoder agreed at all 43 query positions and on all candidate continuation tokens. The Spark passed 73 checks. Seven remain pending on the complete inputs, fits, choices, measurements and exports.
+
+## 2026-12-29 · Match each exchange submission to the data inventory
+
+The [release checks](../src/atompile/exchange_release.py) compare the geometry sources, prompt positions, force rows, skipped drawings, raw role scores, grade and replay. Tests caught substitutions in both training and evaluation counts. Eighteen checks passed on the Spark. Three await exported weights or tables.
