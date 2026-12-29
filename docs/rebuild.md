@@ -63,6 +63,30 @@ Also check all-eight successes, unchanged designs, reversals on second measureme
 
 All measurements use the same rigid-rotor simulator. Refining the step and tripling the time are separate checks. Neither validates the force law or demonstrates that the machine could be manufactured.
 
+### Compare with the strongest simple rule
+
+A rule can look unusually good on the sample used to pick it. We will compare self-play with **all four** deterministic controls that have the same trial budget. This [supplementary comparison](../scripts/workshop/rebuild_controls.py) was specified before the Rebuild launches or fit. It leaves the primary test against supervision unchanged.
+
+- Use the same 384 installations at 5 fs and the installed machines. The four controls are always A, the best fixed letter from training, nearest training sites by conditions and nearest sites using both conditions and draft feedback.
+- Compute self-play minus each control for mean score and the probability of passing all eight. Pair at the installation, averaging the three trained seeds before drawing the same 8,192 bootstrap samples as the main comparison.
+- For these eight contrasts together, use Bonferroni percentile limits of 0.625% and 99.375%. That targets 90% simultaneous coverage, subject to bootstrap approximation. These intervals describe sampled installations for the fitted policies. They do not cover changes in model fitting or physical assumptions.
+- For each metric, the difference against the best rule is the smallest of the four differences. Take the smallest lower bound and the smallest upper bound separately. The rule with the best score can differ from the one that passes every start most often. A tie stays visible.
+
+For individual examples, use the first trained seed and the control with the highest **test score**, with ties broken in the order above. Count reverse starts from rest at steady torque where only self-play passes and those where only the rule passes. Show the first installation in each nonempty group. If there are no disagreements there, use the first installation with physically different deployed machines, if one exists. These outcome-selected examples illustrate what happened. Use the full panel for performance claims.
+
+After publication, the first command restores the comparison and writes the example requests. The second simulates each of those requests. The last checks both recorded work and pass decisions, the extrema, the step counts and the local trace digests. This exact replay check targets the original Spark build. Other hosts may give different numerical results.
+
+```sh
+python scripts/workshop/rebuild_controls.py --download --requests runs/inputs --verify reports/rebuild-controls.json
+for request in runs/inputs/*.json
+do
+  test -f "$request" || continue
+  name=$(basename "$request" .json)
+  nanollm drives "runs/pairs/$name" --request "$request"
+done
+python scripts/workshop/rebuild_controls.py --download --replays runs/pairs --verify reports/rebuild-controls.json
+```
+
 ## Try an observation without measuring alternatives
 
 The [game code](../src/atompile/rebuild_game.py) can build an input from the exact installation and eight draft bits. Positions use the error coordinates in [Rivals](../configs/rivals.json), each in the range −1 to 1. Use a zero-based starting tooth. Here the reported draft is an illustration.
