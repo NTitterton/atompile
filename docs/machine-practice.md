@@ -57,3 +57,17 @@ The [offline scorer](../src/atompile/practice.py) runs on Python’s standard li
 The rule chooses a **physical** option, so reordering a menu keeps the original move. The first-letter control always picks a different row on reordering. For the installations, two rows can have exactly the same corrected geometry. We count repeated rows and repeated physical choices separately. For a repair we also count whether the same machine was installed. The acceptance gate can keep the draft for two very different proposals.
 
 The scorer counts a missing, duplicated or invalid response as a miss. It cannot earn an exact choice, successful start or stable decision. An invalid forecast gets the maximum squared probability error of one. A forfeited repair scores zero against the original draft. Its unplayed starts are separate from measured regressions. The achieved physical averages use qualifying submissions only and can be absent. Primary regret on those submissions is the torque shortfall in pN nm, excess mass in Da or excess diameter in Å relative to the best feasible option in that question. Diameter ties can therefore have zero primary regret but different masses.
+
+## The 28 players
+
+Use [one driver](../scripts/workshop/practice_model.py) for the unmodified GPT-OSS-120B and the 27 designer adapters. Each input goes through the frozen first 35 blocks once. All 28 players see that same tensor and score the last position with their own final block. No tester, grade, prompt from a previous turn or explanation enters the request. Use a batch of one throughout. Log the six float32 letter scores before selecting the first maximum. Repeat the entire computation in a fresh process.
+
+The registered checks cover 18,816 decisions and 112,896 scores. Of these decisions, 1,920 pair directly with earlier runs on identical prompts and policies.
+
+| Earlier study | Presentations | Checks per presentation | Test |
+| --- | ---: | ---: | --- |
+| Shims | 48 | 10 | Measure any change from the original batched score and count changed letters. |
+| Rebuild | 48 | 10 | Require exact agreement on every letter score. |
+| Sectors | 96 | 10 | Require exact agreement in both orders. |
+
+Each overlap includes the untouched model and all nine designers from the corresponding study. Stored scores enter only after prediction. The [reader](../src/atompile/practice_scores.py) can recover the letters, the pass probabilities for Forecast and the two files for the standalone scorer without Torch. As a worked example we will use `sectors.2731503-league`, the first Sectors self-play seed, regardless of its results.

@@ -3351,3 +3351,7 @@ We published [384 design and prediction questions](machine-practice.md) across s
 ## 2026-12-29 · Rehearse a complete practice scorecard
 
 The [practice scorer](machine-practice.md#check-the-scoring-rules) passed 19 Spark checks. They include a new failure after a coarse improvement, a missing answer, a duplicate, a false “none”, a probability-only error and two letters for the same physical choice. All four controls ran on the full set with synthetic labels for the unfinished studies. No new measured launch or test response was read for this rehearsal.
+
+## 2026-12-29 · Check all 28 practice players
+
+Before the model run, we checked the 27 distinct designer weight digests and replayed the mapping of 1,920 earlier decisions onto these questions. The Spark passed 29 practice checks. A synthetic set of six-way scores tested the complete submission, receipt and replay path. The new practice predictions and measurements are still outstanding.
