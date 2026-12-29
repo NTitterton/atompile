@@ -3491,3 +3491,7 @@ The two closest [Regrow misses](regrow.md#how-close-did-the-repairs-come) start 
 ## 2026-12-29 · Resolve the torque error between the sampled angles
 
 All 42 rigid scans of 21 [Mixed Teeth](mixed-teeth.md#what-happened-between-the-sampled-angles) drawings repeated on the Spark. The 3.09% win reversed to a 5.24% loss at four times the angular resolution. Refining just the lag at the original angles retained the win. Halfway between those angles the indexed pattern performed 14.07% worse. We kept the original two selections. The [Loaded Mesh plan](loaded-mesh.md#which-starting-poses-were-frozen) fixed 1,024 signed starting poses and matched every field to the corresponding bisection result. Twenty-four checks passed ahead of the coupled flexible measurements.
+
+## 2026-12-29 · Keep large snapshots on separate disks
+
+[Multi-directory verification](data.md#store-experiments-on-more-than-one-drive) accepts complete snapshots across storage roots. No single snapshot can span roots. Tests split a complete fixture across two paths, compare it with a single copy and reject missing or duplicated directories. On the Spark, the 1,718 files of the 46 research packages then registered summed to 11,908,425,233 bytes. Supplying a second, initially empty directory reproduced the current index, public branch checks, table directory and offline page. The anonymous [Hub check](../reports/hub-research-check.json) changed only its program digest. The two focused test runs passed 91 and 44 checks, including overlapping cases.

@@ -545,6 +545,18 @@ atompile verify artifacts/experiments --all --index reports/experiments.json
 atompile verify artifacts/experiments/moving-contacts --index reports/experiments.json
 ```
 
+### Store experiments on more than one drive
+
+For an external SSD, give each complete snapshot its own original folder name on one drive. For example, keep `shims` on the internal drive and `mounting-repeats` on the SSD. Point the commands at their **parent directories**. Repeat `--also` for additional locations. With `EXTRA` set to the second directory, the same manifest hashes, file counts and parent checks apply across both.
+
+```sh
+atompile verify artifacts/experiments --also "$EXTRA" --all --index reports/experiments.json
+python scripts/index_experiments.py artifacts/experiments --also "$EXTRA" --out runs/check-index.json
+python scripts/table_guide.py --experiments artifacts/experiments --also "$EXTRA" --verify
+```
+
+The first command checks a full collection. To check the public versions too, use `python scripts/download_experiments.py --all --out artifacts/experiments --also "$EXTRA" --check-hub runs/public-check.json`. With `--also`, this tool checks existing packages and will stop on a missing snapshot. It still retrieves public metadata. The next two commands above are maintainer checks in the checkout. The last needs the [v1 datasets and public manifests](#find-a-table-before-downloading) as well. The [directory lookup](../src/atompile/storage.py) rejects duplicate, missing and linked snapshot directories. It never merges partial copies. Choose just one copy of an edition when keeping a separate backup. For one-off questions, [download only the required tables](../RELEASE.md#download-selected-tables) into a separate directory.
+
 ### Which repair examples can be combined?
 
 **Count a physical request once.** Several branches replay the same machine with different policies. A launch, a decision and a new request represent different amounts of evidence.

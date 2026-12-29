@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from atompile import integrity
+from atompile import integrity, storage
 from atompile.fetch import atomic_json, digest
 
 
@@ -2457,12 +2457,21 @@ def index(root, reports):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
+    p.add_argument(
+        "--also",
+        action="append",
+        default=[],
+        type=Path,
+        metavar="ROOT",
+        help="Additional roots with other complete experiments",
+    )
     p.add_argument("--reports", type=Path, default=Path("reports"))
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
-    if a.out.resolve().is_relative_to(a.root.resolve()):
+    if any(a.out.resolve().is_relative_to(r.resolve()) for r in (a.root, *a.also)):
         p.error("Keep the index outside the data")
-    result = index(a.root, a.reports)
+    root = storage.folders(a.root, a.also)
+    result = index(root, a.reports)
     atomic_json(a.out, result)
-    check = integrity.verify_all(a.root, index=a.out)
+    check = integrity.verify_all(root, index=a.out)
     print(check["files"], "files", check["bytes"], "bytes", digest(a.out))

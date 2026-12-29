@@ -10,7 +10,7 @@ import download_tables as tables
 import download_v1
 import pyarrow.parquet as pq
 
-from atompile import guide
+from atompile import guide, storage
 from atompile.atlas import referenced
 from atompile.fetch import digest
 from atompile.snapshot import Snapshot
@@ -136,6 +136,14 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--v1", type=Path, default=Path("artifacts/snapshots/v1"))
     p.add_argument("--experiments", type=Path, default=Path("artifacts/experiments"))
+    p.add_argument(
+        "--also",
+        action="append",
+        type=Path,
+        default=[],
+        metavar="ROOT",
+        help="Additional roots with other complete experiment snapshots",
+    )
     p.add_argument("--manifests", type=Path, default=tables.DEFAULT)
     p.add_argument("--out", type=Path, default=guide.INDEX)
     p.add_argument("--page", type=Path, help="Also write the offline browser to this new path")
@@ -157,7 +165,12 @@ def main():
     book = (
         guide.read(args.out)
         if args.from_index
-        else build(args.v1, args.experiments, args.manifests, fetch=args.fetch_manifests)
+        else build(
+            args.v1,
+            storage.folders(args.experiments, args.also),
+            args.manifests,
+            fetch=args.fetch_manifests,
+        )
     )
     text = render(book)
     if json.loads(text) != book:

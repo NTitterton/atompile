@@ -137,7 +137,22 @@ def test_all_products(tmp_path, monkeypatch, capsys):
     with pytest.raises(ValueError, match="linked"):
         integrity.verify_all(home, index=index)
     (home / "sft").unlink()
-    copy.rename(home / "sft")
+    disk = tmp_path / "extra"
+    disk.mkdir()
+    copy.rename(disk / "sft")
+    cli.run(
+        cli.parser().parse_args(
+            ["verify", str(home), "--all", "--index", str(index), "--also", str(disk)]
+        )
+    )
+    assert json.loads(capsys.readouterr().out) == checked
+    with pytest.raises(ValueError, match="requires --all"):
+        cli.run(
+            cli.parser().parse_args(
+                ["verify", str(home), "--index", str(index), "--also", str(disk)]
+            )
+        )
+    (disk / "sft").rename(home / "sft")
     summary["snapshots"]["carbon"]["parent"] = "bad"
     atomic_json(index, summary)
     with pytest.raises(ValueError, match="differs"):

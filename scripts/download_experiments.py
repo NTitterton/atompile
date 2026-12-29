@@ -10,7 +10,7 @@ from pathlib import Path
 import check_hub_v1
 import download_v1 as hub
 
-from atompile import integrity
+from atompile import integrity, storage
 from atompile.fetch import atomic_json, digest
 
 DEFAULT = Path("artifacts/experiments")
@@ -112,6 +112,14 @@ def main():
     p.add_argument("names", nargs="*", metavar="FOLDER")
     p.add_argument("--all", action="store_true", help="Fetch every registered experiment")
     p.add_argument("--out", type=Path, default=DEFAULT)
+    p.add_argument(
+        "--also",
+        action="append",
+        type=Path,
+        default=[],
+        metavar="ROOT",
+        help="Verify existing snapshots across --out and extra directories. Do not download missing snapshots.",
+    )
     p.add_argument("--workers", type=int, default=4, choices=range(1, 17))
     p.add_argument(
         "--check-hub",
@@ -130,7 +138,7 @@ def main():
         not selected
         or receipt.exists()
         or receipt.is_symlink()
-        or receipt.resolve().is_relative_to(args.out.resolve())
+        or any(receipt.resolve().is_relative_to(r.resolve()) for r in (args.out, *args.also))
     ):
         p.error("Choose at least one experiment and a fresh receipt path outside the data")
     if not selected:
@@ -138,6 +146,7 @@ def main():
             print(name, r["bytes"], "bytes", links[name]["archive"])
         return
 
+    roots = storage.folders(args.out, args.also)
     result = {}
     if receipt:
         from huggingface_hub import HfApi
@@ -146,14 +155,17 @@ def main():
     for name in selected:
         r, record = links[name], original[name]
         print(name, record["bytes"], "bytes", flush=True)
-        found = hub.restore(name, args.out, r, record, workers=args.workers)
+        if args.also:
+            found = integrity.verify(roots / name, sha256=record["sha256"])
+        else:
+            found = hub.restore(name, args.out, r, record, workers=args.workers)
         if found != record:
             raise ValueError("Archive differs from expected experiment")
         if receipt:
-            result[name] = check(args.out / name, r, found, api=api)
+            result[name] = check(roots / name, r, found, api=api)
         print("verified", name, found["sha256"], flush=True)
     if args.all:
-        print(integrity.verify_all(args.out, index=INDEX)["bytes"], "bytes checked")
+        print(integrity.verify_all(roots, index=INDEX)["bytes"], "bytes checked")
     if receipt:
         atomic_json(
             receipt, dict(registry=digest(HUB), script=digest(Path(__file__)), checks=result)

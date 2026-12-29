@@ -69,3 +69,33 @@ def test_verify_downloads_when_available(supplements):
             supplements.hub.restore(name, supplements.DEFAULT, r, original[name], workers=1)
             == original[name]
         )
+
+
+def test_separate_store_never_fetches(supplements, tmp_path, monkeypatch):
+    import sys
+
+    a, b = tmp_path / "first", tmp_path / "second"
+    a.mkdir()
+    (b / "gear").mkdir(parents=True)
+    record = {"sha256": "a" * 64, "bytes": 24}
+    monkeypatch.setattr(supplements, "inventory", lambda: ({"gear": {}}, {"gear": record}))
+    monkeypatch.setattr(
+        supplements.hub, "restore", lambda *args, **kw: pytest.fail("Unexpected download")
+    )
+    checked = []
+
+    def verify(folder, sha256):
+        checked.append((folder, sha256))
+        return record
+
+    monkeypatch.setattr(integrity, "verify", verify)
+    command = ["download_experiments.py", "gear", "--out", str(a), "--also", str(b)]
+    monkeypatch.setattr(sys, "argv", command + ["--check-hub", str(b / "receipt.json")])
+    with pytest.raises(SystemExit):
+        supplements.main()
+    monkeypatch.setattr(sys, "argv", command)
+    supplements.main()
+    assert checked == [(b / "gear", record["sha256"])]
+    (b / "gear").rename(b / "other")
+    with pytest.raises(ValueError, match="found 0"):
+        supplements.main()

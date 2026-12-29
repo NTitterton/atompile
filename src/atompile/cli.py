@@ -57,6 +57,14 @@ def parser():
     verify = sub.add_parser("verify", help="Hash an unpacked AtomPile dataset or nanoLLM adapter")
     verify.add_argument("snapshot", type=Path)
     verify.add_argument(
+        "--also",
+        action="append",
+        type=Path,
+        default=[],
+        metavar="ROOT",
+        help="Another directory of complete snapshots for --all. Repeat for more disks.",
+    )
+    verify.add_argument(
         "--all",
         action="store_true",
         help="Verify all twelve v1 snapshots or all items in the separate research index",
@@ -504,8 +512,12 @@ def run(args):
         if args.all:
             if args.index is None:
                 raise ValueError("Use --index or --v1 to verify every snapshot")
-            result = verify_all(args.snapshot, index=args.index)
+            from .storage import folders
+
+            result = verify_all(folders(args.snapshot, args.also), index=args.index)
         else:
+            if args.also:
+                raise ValueError("--also requires --all")
             result = verify(args.snapshot, sha256=args.sha256, index=args.index)
         print(json.dumps(result, indent=2))
         return
