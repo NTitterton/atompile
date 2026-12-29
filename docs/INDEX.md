@@ -36,6 +36,7 @@
 | [A compliant gear](compliance.md) | [Five of eleven](compliance.md#which-designs-passed-both-cycles) passed two load and release cycles. The lightest weighs 10.28% less than the reference pair. [Continuing the cuts](lighter-gears.md#how-light-was-the-best-passing-pair) saved 15.54% at the same required load. |
 | [From an edit to a force measurement](elastic-gears.md) | Follow the carbon IDs through each change, check the stored force on each atom and distinguish the two definitions of applied torque. |
 | [Minimum follower diameter](small-rim.md) | Can any of nine smaller tooth shapes meet the same deflection and recovery requirements? Do the gears engage when they return to the drive? |
+| [Individual tooth shapes](mixed-teeth.md) | Four choices on each of sixteen teeth give over four billion equal-mass patterns. Count them and verify the center-of-mass constraint. |
 | [Five Loads](five-loads.md) | Which of twelve pairs can deliver the most torque within a common mass, space and energy budget? |
 | [Brake torque and power](brake.md) | Recover the mean resisting torque and the share of brake work due to changes in output speed. |
 | [Mounting Repeats](mounting-repeats.md#what-changed-at-a-smaller-step) | The change from 5 to 1.25 fs reversed 315 of 3,048 torque decisions and left 12 of 128 sites with no common winner. [Try the training labels](mounting-repeats.md#check-the-labels-without-a-model) or [combine training editions](installation-groups.md). |

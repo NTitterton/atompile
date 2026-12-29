@@ -3367,3 +3367,7 @@ The Spark passed 45 checks of the [Edit Ranking reader](ranking-tables.md), deci
 ## 2026-12-29 · Fix the ranking export before training
 
 We fixed the root adapter and per-role paths for the [two ranking versions](edit-ranking.md#what-will-a-model-release-contain). The Spark tested the entire 79-file model layout with artificial weight tensors. Eighteen focused tests passed, including reload of both versions, nontrivial ties in canonical order, a tester whose largest raw logit is misleading and a changed logit that leaves the chosen action unchanged. Actual fitting and replay remain outstanding.
+
+## 2026-12-29 · Count equal-mass patterns with independently editable teeth
+
+[Four distinct cuts](mixed-teeth.md) combine on an H16 follower with the lightweight 296 interior. The Spark verified a shared connected graph and counted 4,294,949,677 assignments meeting the balance conditions. We reproduced all four repeated tooth variations against the original builder and restored the pattern with the greatest shift in lateral center of mass. Twelve focused tests passed. No torque or motion result entered this count.
