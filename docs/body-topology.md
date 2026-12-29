@@ -44,6 +44,36 @@ All six use less than the 122,701.6512 Da limit. At each seed the updated design
 
 There were 260 eligible designs on the fixed maps and 205 on the updated maps. Of 1,536 attempts per method, the lateral balance check rejected 298 and 581, respectively. The 240317 updated search reached the mass target on only six distinct proposals. Across both methods there were 767 intermediate designs still above the mass limit, 863 repeated proposals and 98 cuts that left the parent unchanged. All 1,232 accepted proposals had a spring solution. Different runs can reach the same drawing.
 
+## Where did the spokes go?
+
+All three fixed maps eventually cut two opposite spokes away from the hub. All three updated maps kept a direct connection through all six spokes. The distinction is visible in the carbon bonds even though the finished pair masses are similar.
+
+To measure this, look at the section from 3.2 to 3.6 nm from the shaft. These atoms are outside the editing region. The carbon graph there has six separate groups of 24 sites each. Temporarily omit carbons outside 3.6 nm and follow the remaining bonds from each group toward the hub. Count the groups that can still reach the hub. In the full drawing the outer rim still connects all the atoms, including branches that have lost the short path.
+
+| Seed | First cut that reduced six connections to four | Pair mass removed at that cut | Spring score just before | Just after |
+| --- | ---: | ---: | ---: | ---: |
+| 240317 | 8 of 9 | 1,781.830 Da | 67.99% | 54.85% |
+| 240318 | 7 of 10 | 1,771.325 Da | 81.58% | 58.10% |
+| 240319 | 7 of 9 | 2,498.203 Da | 78.96% | 57.23% |
+
+Each fixed map lost direct connections in the sectors centered on 30° and 210°, measured counterclockwise from +x. The three searches also shared many individual deletions. Between the three fixed choices, 89% to 96% of the union of each pair of deleted carbon sets was shared. The range among updated choices was 65% to 85%.
+
+### Does this pattern extend beyond the winners?
+
+The [bond analysis](../reports/body-routes.json) groups all 465 qualifying proposals by the exact carbon deletion set. There are **446 different drawings**. No qualifying shape appeared under both methods.
+
+| Source | Direct spokes | Distinct drawings | Median spring score | Range |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed map | 4 | 241 | 53.65% | 51.17–54.84% |
+| Updated map | 5 | 1 | 63.10% | 63.10% |
+| Updated map | 6 | 204 | 73.85% | 67.04–79.09% |
+
+This is an observation made after the selections. We did not require six direct spokes or optimize the count. The two methods also changed material elsewhere. Without restoring just the lost connections in a controlled comparison, we cannot assign the full stiffness difference to those spokes. The table gives calculated spring scores. Only the six chosen designs receive atomistic tests.
+
+```sh
+python scripts/workshop/body_routes.py --verify reports/body-routes.json
+```
+
 ## Reproduce the selected atom sets
 
 Use the base Python package from the checkout. `--check` checks parent choices, mass bands, edit histories and the six winners against the [public data](../reports/body-paths.json.gz). `--verify` repeats all 3,072 proposals including every spring solve.

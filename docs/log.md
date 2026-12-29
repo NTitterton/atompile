@@ -3141,3 +3141,7 @@ All [six searches](body-topology.md#six-designs-selected-for-the-twist-test) rep
 ## 2026-12-29 · Measure the new regular and varied openings
 
 The [full atomistic test](body-response.md#did-the-better-spring-score-predict-the-stiffer-gear) retained 61.53% and 58.07% of the original stiffness for the two new drawings. Both improved on their predecessors. Expecting the varied drawing to beat the regular one was wrong. The regular version was stiffer at both amplitudes. Neither met 80%. Two initial endpoints missed the first force criterion, all ten reached the stricter target after refinement and all records matched a new calculation on the same Spark. The 25 focused checks passed.
+
+## 2026-12-29 · Trace the six original spoke connections
+
+The [six protected sections](body-topology.md#where-did-the-spokes-go) each contain 24 carbon atoms. All 241 unique qualifying shapes from the fixed map retained direct paths from four of these sections to the hub. Of the 205 from the updated maps, 204 retained all six and one retained five. The outside rim kept all shapes connected. The calculation repeated from the six public proposal histories and all nine checks passed. This analysis followed selection and did not change any choice.

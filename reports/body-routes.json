@@ -1,0 +1,1120 @@
+{
+  "version": "body-routes-v1",
+  "designs": "5b56c7df907c54c11a102dfdaeda36338bd2751bc624a31aa75db50a4dfa5f96",
+  "paths": "2313f899ece7233ef208e5ea51bf52f0b88e33b042e7d0dad35a869fa7b71cf7",
+  "sources": {
+    "body_routes.py": "fd27b58012762e2dafd37e1618ee48d3de7ae0be7dadf55961b434b3700581c6"
+  },
+  "sectors_deg": [
+    30,
+    90,
+    150,
+    210,
+    270,
+    330
+  ],
+  "sites_per_section": 24,
+  "experiments": {
+    "fixed": {
+      "by_seed": {
+        "240317": {
+          "eligible": {
+            "4": {
+              "drawings": 99,
+              "minimum": 0.5138175860577395,
+              "median": 0.5365561141604558,
+              "maximum": 0.5484198284170475
+            }
+          },
+          "trajectory": [
+            {
+              "id": 0,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 134413408,
+              "count": 6,
+              "fraction": 0.9858445163348782
+            },
+            {
+              "id": 2,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 133954974,
+              "count": 6,
+              "fraction": 0.9815334916409018
+            },
+            {
+              "id": 3,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 131312384,
+              "count": 6,
+              "fraction": 0.9307061052547002
+            },
+            {
+              "id": 4,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 129803030,
+              "count": 6,
+              "fraction": 0.8800918437736617
+            },
+            {
+              "id": 5,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 128630154,
+              "count": 6,
+              "fraction": 0.8435043136383814
+            },
+            {
+              "id": 24,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 126441796,
+              "count": 6,
+              "fraction": 0.7952245407574156
+            },
+            {
+              "id": 33,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 124566064,
+              "count": 6,
+              "fraction": 0.6799214394503007
+            },
+            {
+              "id": 35,
+              "connected_centers_deg": [
+                90,
+                150,
+                270,
+                330
+              ],
+              "pair_mDa": 122784234,
+              "count": 4,
+              "fraction": 0.5484544975985504
+            },
+            {
+              "id": 244,
+              "connected_centers_deg": [
+                90,
+                150,
+                270,
+                330
+              ],
+              "pair_mDa": 122636070,
+              "count": 4,
+              "fraction": 0.5484198284170475
+            }
+          ]
+        },
+        "240318": {
+          "eligible": {
+            "4": {
+              "drawings": 95,
+              "minimum": 0.5116528031348573,
+              "median": 0.5365450857243922,
+              "maximum": 0.5413359528832827
+            }
+          },
+          "trajectory": [
+            {
+              "id": 2,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 134965914,
+              "count": 6,
+              "fraction": 0.9907424050385821
+            },
+            {
+              "id": 3,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 133928936,
+              "count": 6,
+              "fraction": 0.9815320167393824
+            },
+            {
+              "id": 9,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 132329372,
+              "count": 6,
+              "fraction": 0.948220850503928
+            },
+            {
+              "id": 11,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 129829068,
+              "count": 6,
+              "fraction": 0.8800932174724846
+            },
+            {
+              "id": 14,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 127887063,
+              "count": 6,
+              "fraction": 0.8294822153316211
+            },
+            {
+              "id": 69,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 126597684,
+              "count": 6,
+              "fraction": 0.8158289568966683
+            },
+            {
+              "id": 293,
+              "connected_centers_deg": [
+                90,
+                150,
+                270,
+                330
+              ],
+              "pair_mDa": 124826359,
+              "count": 4,
+              "fraction": 0.5809642858865494
+            },
+            {
+              "id": 295,
+              "connected_centers_deg": [
+                90,
+                150,
+                270,
+                330
+              ],
+              "pair_mDa": 123741167,
+              "count": 4,
+              "fraction": 0.5724052434573528
+            },
+            {
+              "id": 392,
+              "connected_centers_deg": [
+                90,
+                150,
+                270,
+                330
+              ],
+              "pair_mDa": 123162538,
+              "count": 4,
+              "fraction": 0.572131591979521
+            },
+            {
+              "id": 460,
+              "connected_centers_deg": [
+                90,
+                150,
+                270,
+                330
+              ],
+              "pair_mDa": 122451788,
+              "count": 4,
+              "fraction": 0.5413359528832827
+            }
+          ]
+        },
+        "240319": {
+          "eligible": {
+            "4": {
+              "drawings": 66,
+              "minimum": 0.5205523818017398,
+              "median": 0.536491299660206,
+              "maximum": 0.5468050657933409
+            }
+          },
+          "trajectory": [
+            {
+              "id": 0,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 134789696,
+              "count": 6,
+              "fraction": 0.9897633398946102
+            },
+            {
+              "id": 1,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 134020992,
+              "count": 6,
+              "fraction": 0.9833656176204784
+            },
+            {
+              "id": 2,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 131292394,
+              "count": 6,
+              "fraction": 0.9253249098871155
+            },
+            {
+              "id": 5,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 128685752,
+              "count": 6,
+              "fraction": 0.862534167931703
+            },
+            {
+              "id": 8,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 128399504,
+              "count": 6,
+              "fraction": 0.850567815944878
+            },
+            {
+              "id": 12,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 126069200,
+              "count": 6,
+              "fraction": 0.7896243431636282
+            },
+            {
+              "id": 55,
+              "connected_centers_deg": [
+                90,
+                150,
+                270,
+                330
+              ],
+              "pair_mDa": 123570997,
+              "count": 4,
+              "fraction": 0.5723366458163052
+            },
+            {
+              "id": 326,
+              "connected_centers_deg": [
+                90,
+                150,
+                270,
+                330
+              ],
+              "pair_mDa": 122738206,
+              "count": 4,
+              "fraction": 0.5468050657933409
+            },
+            {
+              "id": 382,
+              "connected_centers_deg": [
+                90,
+                150,
+                270,
+                330
+              ],
+              "pair_mDa": 122640102,
+              "count": 4,
+              "fraction": 0.5468050657933409
+            }
+          ]
+        }
+      },
+      "unique": {
+        "4": {
+          "drawings": 241,
+          "minimum": 0.5116528031348573,
+          "median": 0.5365382585291552,
+          "maximum": 0.5484198284170475
+        }
+      }
+    },
+    "updated": {
+      "by_seed": {
+        "240317": {
+          "eligible": {
+            "6": {
+              "drawings": 6,
+              "minimum": 0.7440617140470813,
+              "median": 0.744572478944781,
+              "maximum": 0.7867557326968664
+            }
+          },
+          "trajectory": [
+            {
+              "id": 0,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 134413408,
+              "count": 6,
+              "fraction": 0.9858445163348782
+            },
+            {
+              "id": 2,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 133947080,
+              "count": 6,
+              "fraction": 0.9821939655852244
+            },
+            {
+              "id": 3,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 131432579,
+              "count": 6,
+              "fraction": 0.9320794383168731
+            },
+            {
+              "id": 25,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 129571129,
+              "count": 6,
+              "fraction": 0.9176533083828791
+            },
+            {
+              "id": 27,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 128276042,
+              "count": 6,
+              "fraction": 0.8686103267136586
+            },
+            {
+              "id": 31,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 126215858,
+              "count": 6,
+              "fraction": 0.8469573706993501
+            },
+            {
+              "id": 385,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 123521192,
+              "count": 6,
+              "fraction": 0.803946460850766
+            },
+            {
+              "id": 480,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 123012698,
+              "count": 6,
+              "fraction": 0.7980656615050751
+            },
+            {
+              "id": 481,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 122698396,
+              "count": 6,
+              "fraction": 0.7867557326968664
+            }
+          ]
+        },
+        "240318": {
+          "eligible": {
+            "5": {
+              "drawings": 1,
+              "minimum": 0.6309504799578155,
+              "median": 0.6309504799578155,
+              "maximum": 0.6309504799578155
+            },
+            "6": {
+              "drawings": 75,
+              "minimum": 0.6703714606986145,
+              "median": 0.7332122495341417,
+              "maximum": 0.7908557830940918
+            }
+          },
+          "trajectory": [
+            {
+              "id": 0,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 135272152,
+              "count": 6,
+              "fraction": 0.9939889110762091
+            },
+            {
+              "id": 1,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 133070022,
+              "count": 6,
+              "fraction": 0.9659810893696388
+            },
+            {
+              "id": 2,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 131490958,
+              "count": 6,
+              "fraction": 0.9509775019609893
+            },
+            {
+              "id": 3,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 130005966,
+              "count": 6,
+              "fraction": 0.9418480794990418
+            },
+            {
+              "id": 5,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 128720704,
+              "count": 6,
+              "fraction": 0.9243663228532062
+            },
+            {
+              "id": 57,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 128434456,
+              "count": 6,
+              "fraction": 0.9201233149581349
+            },
+            {
+              "id": 73,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 128292340,
+              "count": 6,
+              "fraction": 0.9178229852326351
+            },
+            {
+              "id": 89,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 127135167,
+              "count": 6,
+              "fraction": 0.8496463050810478
+            },
+            {
+              "id": 153,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 125111016,
+              "count": 6,
+              "fraction": 0.8157246030140433
+            },
+            {
+              "id": 385,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 124007765,
+              "count": 6,
+              "fraction": 0.8084592023503926
+            },
+            {
+              "id": 434,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 123034789,
+              "count": 6,
+              "fraction": 0.7924687115978191
+            },
+            {
+              "id": 446,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 122668411,
+              "count": 6,
+              "fraction": 0.7908557830940918
+            }
+          ]
+        },
+        "240319": {
+          "eligible": {
+            "6": {
+              "drawings": 123,
+              "minimum": 0.719184891549465,
+              "median": 0.7383210581509255,
+              "maximum": 0.7851781034892085
+            }
+          },
+          "trajectory": [
+            {
+              "id": 0,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 134789696,
+              "count": 6,
+              "fraction": 0.9897633398946102
+            },
+            {
+              "id": 1,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 134503448,
+              "count": 6,
+              "fraction": 0.9882944706691957
+            },
+            {
+              "id": 2,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 131844900,
+              "count": 6,
+              "fraction": 0.9381942099142944
+            },
+            {
+              "id": 23,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 130938282,
+              "count": 6,
+              "fraction": 0.9328350017014239
+            },
+            {
+              "id": 61,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 129905336,
+              "count": 6,
+              "fraction": 0.9268031159301887
+            },
+            {
+              "id": 67,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 129040544,
+              "count": 6,
+              "fraction": 0.9176939268517835
+            },
+            {
+              "id": 101,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 128091760,
+              "count": 6,
+              "fraction": 0.8935124513165349
+            },
+            {
+              "id": 147,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 126672276,
+              "count": 6,
+              "fraction": 0.8625006886485705
+            },
+            {
+              "id": 191,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 126031576,
+              "count": 6,
+              "fraction": 0.8577778881743587
+            },
+            {
+              "id": 391,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 123577300,
+              "count": 6,
+              "fraction": 0.7973371556325554
+            },
+            {
+              "id": 416,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 122932653,
+              "count": 6,
+              "fraction": 0.787120783498829
+            },
+            {
+              "id": 434,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 122736445,
+              "count": 6,
+              "fraction": 0.7857144248278335
+            },
+            {
+              "id": 492,
+              "connected_centers_deg": [
+                30,
+                90,
+                150,
+                210,
+                270,
+                330
+              ],
+              "pair_mDa": 122662363,
+              "count": 6,
+              "fraction": 0.7851781034892085
+            }
+          ]
+        }
+      },
+      "unique": {
+        "5": {
+          "drawings": 1,
+          "minimum": 0.6309504799578155,
+          "median": 0.6309504799578155,
+          "maximum": 0.6309504799578155
+        },
+        "6": {
+          "drawings": 204,
+          "minimum": 0.6703714606986145,
+          "median": 0.7384562316280407,
+          "maximum": 0.7908557830940918
+        }
+      }
+    }
+  },
+  "all_eligible": {
+    "4": {
+      "drawings": 241,
+      "minimum": 0.5116528031348573,
+      "median": 0.5365382585291552,
+      "maximum": 0.5484198284170475
+    },
+    "5": {
+      "drawings": 1,
+      "minimum": 0.6309504799578155,
+      "median": 0.6309504799578155,
+      "maximum": 0.6309504799578155
+    },
+    "6": {
+      "drawings": 204,
+      "minimum": 0.6703714606986145,
+      "median": 0.7384562316280407,
+      "maximum": 0.7908557830940918
+    }
+  },
+  "common": 0,
+  "overlap": [
+    {
+      "left": "fixed.240317",
+      "right": "fixed.240318",
+      "both": 1086,
+      "left_only": 48,
+      "right_only": 62,
+      "intersection_over_union": 0.9080267558528428
+    },
+    {
+      "left": "fixed.240317",
+      "right": "fixed.240319",
+      "both": 1110,
+      "left_only": 24,
+      "right_only": 24,
+      "intersection_over_union": 0.9585492227979274
+    },
+    {
+      "left": "fixed.240317",
+      "right": "updated.240317",
+      "both": 872,
+      "left_only": 262,
+      "right_only": 260,
+      "intersection_over_union": 0.6255380200860832
+    },
+    {
+      "left": "fixed.240317",
+      "right": "updated.240318",
+      "both": 841,
+      "left_only": 293,
+      "right_only": 294,
+      "intersection_over_union": 0.5889355742296919
+    },
+    {
+      "left": "fixed.240317",
+      "right": "updated.240319",
+      "both": 901,
+      "left_only": 233,
+      "right_only": 234,
+      "intersection_over_union": 0.658625730994152
+    },
+    {
+      "left": "fixed.240318",
+      "right": "fixed.240319",
+      "both": 1072,
+      "left_only": 76,
+      "right_only": 62,
+      "intersection_over_union": 0.8859504132231405
+    },
+    {
+      "left": "fixed.240318",
+      "right": "updated.240317",
+      "both": 862,
+      "left_only": 286,
+      "right_only": 270,
+      "intersection_over_union": 0.607898448519041
+    },
+    {
+      "left": "fixed.240318",
+      "right": "updated.240318",
+      "both": 811,
+      "left_only": 337,
+      "right_only": 324,
+      "intersection_over_union": 0.5509510869565217
+    },
+    {
+      "left": "fixed.240318",
+      "right": "updated.240319",
+      "both": 867,
+      "left_only": 281,
+      "right_only": 268,
+      "intersection_over_union": 0.6122881355932204
+    },
+    {
+      "left": "fixed.240319",
+      "right": "updated.240317",
+      "both": 876,
+      "left_only": 258,
+      "right_only": 256,
+      "intersection_over_union": 0.6302158273381295
+    },
+    {
+      "left": "fixed.240319",
+      "right": "updated.240318",
+      "both": 849,
+      "left_only": 285,
+      "right_only": 286,
+      "intersection_over_union": 0.597887323943662
+    },
+    {
+      "left": "fixed.240319",
+      "right": "updated.240319",
+      "both": 905,
+      "left_only": 229,
+      "right_only": 230,
+      "intersection_over_union": 0.6634897360703812
+    },
+    {
+      "left": "updated.240317",
+      "right": "updated.240318",
+      "both": 889,
+      "left_only": 243,
+      "right_only": 246,
+      "intersection_over_union": 0.6451378809869376
+    },
+    {
+      "left": "updated.240317",
+      "right": "updated.240319",
+      "both": 1041,
+      "left_only": 91,
+      "right_only": 94,
+      "intersection_over_union": 0.8491027732463295
+    },
+    {
+      "left": "updated.240318",
+      "right": "updated.240319",
+      "both": 945,
+      "left_only": 190,
+      "right_only": 190,
+      "intersection_over_union": 0.7132075471698113
+    }
+  ]
+}
