@@ -3275,3 +3275,7 @@ The [bond graph check](bond-routes.md) gives 48, 40 and 37 bond-disjoint paths o
 ## 2026-12-29 · Ask for repeated repairs without extra mass
 
 We chose [the two lighter gears that bent too far](regrow.md) for a transfer exercise. Each Sectors designer or engineering rule can try 36 equal-composition edits. The spring calculation decides which drawing to keep. The original load and release test will decide the final result. We tried the menu generator on six starting shapes before fixing the rules. The original Sectors evaluation remains ungraded.
+
+## 2026-12-29 · Fix the Sectors choices and test for letter bias
+
+The [same six physical options](sectors.md#do-the-letters-change-the-design) in two orders led the self-play designers to make the same edit in only 206 of 1,320 comparisons. The base model changed every choice. The Spark recorded 11,440 model decisions across both orders. We preserved all seeds and both orders before using the spring solver for evaluation.

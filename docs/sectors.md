@@ -179,3 +179,18 @@ The [training record](../reports/sector-fit.json) covers all three fitting seeds
 | Self-play | 0.60404 | 0.60097 | 0.56783 | 0.59095 |
 
 A learned tester did little to separate the two reward-trained designers here. In every seed the tester put its most likely choice in sectors 1 and 2 on at least 984 of 996 prompts. We will keep all the seeds, including the weakest one. The next check uses fresh prompts and the shuffled versions of the same questions.
+
+## Do the letters change the design?
+
+**Often.** For [all 440 menus](../reports/sector-choices.json) we moved D, E and F to the front, reassigned A through F and asked the same players to choose again. We undid the change in lettering before comparing the actual edits. These counts were available before measuring a single test stiffness.
+
+| Designer | Same physical edit, seed 2731503 | Seed 2731504 | Seed 2731505 | Same edit overall |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen model | — | — | — | 0/440 |
+| Supervised | 57 | 38 | 51 | 146/1,320 |
+| Uniform opponent | 83 | 75 | 59 | 217/1,320 |
+| Self-play | 87 | 63 | 56 | 206/1,320 |
+
+A uniform independent choice in each ordering would agree one time in six on average. On the original prompts the self-play designers chose F **782** times and never chose B or D. The estimated net gain rule chose every letter at least 68 times in its 440 decisions. The strong effect of position on the model's decisions limits what any improvement in average score could establish about its understanding of the edits.
+
+The Spark read 149,040 prompt tokens per order. The [decision record](../reports/sector-choices.json) includes both sets of restricted logits, tester decisions and the engineering controls. We locked these choices before computing the sector responses of the evaluation drawings.
