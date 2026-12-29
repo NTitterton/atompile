@@ -3467,3 +3467,7 @@ Two Spark runs of the [42-drawing comparison](sector-flex.md#did-the-spring-winn
 ## 2026-12-29 · Lock the two GPT-OSS edit scorers
 
 Both [individual rating runs](edit-ranking.md#what-did-the-two-fits-learn-on-their-own-training-examples) finished on the Spark. All 24 parameter hashes are distinct. The joint CPU verification repeated the training checks, including 15,784 examples per view and seed. The two self-play means on the training tasks were 0.76531 and 0.76843. We will publish decisions on the 335 new menus before measuring those edits. No external service or paid compute was used.
+
+## 2026-12-29 · Check the optimal pattern teacher
+
+The [teacher and six fixed policies](whole-pattern.md#how-to-reproduce-the-training-labels) use only the training tables. All 30 focused checks passed on the Spark. They include a rejected unconstrained solution, missing poses, tied cuts, wraparound terms and an aggregate that needs more than a signed 64-bit integer. Training measurements are in progress.

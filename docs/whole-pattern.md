@@ -57,3 +57,16 @@ done
 ```
 
 The commands assume an existing summary and fresh raw storage. In a new experiment use `--pack` before `--check` to write a missing summary. Build the [native contact kernel](../AGENTS.md#checks) first. A different compiler or binary can change file hashes.
+
+## How to reproduce the training labels
+
+The [teacher](../src/atompile/pattern_teacher.py) adds the integer costs of all eight tester choices, then solves the ring for one pattern with the smallest sum. It visits tied solutions in increasing base-four order. If the optimum fails the center check it takes the next one. The [label builder](../src/nanollm/workshop/pattern_teacher.py) also adds all the training costs for each register with full-precision integers. The best single balanced pattern for each register is a useful control. A model has to use the extra information in the question to improve on a good fixed answer.
+
+Two checks go beyond solving in both directions around the ring. Every chosen pattern must have the same cost measured against the angular records and the fixed-width windows that the game uses. The period-four hindsight check separately enumerates all 256 strings.
+
+```sh
+TRAIN=$(shasum -a 256 reports/pattern-train.json | cut -d' ' -f1)
+python scripts/workshop/pattern_teacher.py --root runs/whole-pattern --training "$TRAIN" --workers 2 --verify
+```
+
+The verification step uses the reverse elimination order. To create a new set of labels, first run with `--record` in a checkout without an existing teacher file.
