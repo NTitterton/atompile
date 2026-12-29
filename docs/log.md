@@ -3243,3 +3243,7 @@ The 996 training menus gave [111,552 repeated load cases](sectors.md#how-hard-ar
 ## 2026-12-29 · Test a further 3,072 cuts for a lighter compliant gear
 
 The [best of twelve nominees](lighter-gears.md#how-light-was-the-best-passing-pair) weighed 115,154.128 Da including the driver. Seven passed two cycles, two deflected past 40 millidegrees and three reached a solver limit. We repeated all 108 states on the Spark, checked 1,046,205 atom records in local order and compared torque from force and energy. The largest derivative discrepancy was under 0.070 pN nm. Thirteen focused checks of the drawings and results passed, followed by eleven checks of the states, torque probes and rankings. The two suites overlap. The three unresolved designs are in the separate travel check.
+
+## 2026-12-29 · Keep all twelve Sectors adapters
+
+All [three seeds](sectors.md#what-did-the-players-learn-on-the-ellipse-drawings) cleared the training checks on the Spark. The designers averaged 0.53702 after supervision, 0.59233 against a uniform opponent and 0.59095 in self-play. The net estimate and ridge regression both scored higher on the same training cases. We fixed the fit before collecting the 440 evaluation decisions in both letter orders.

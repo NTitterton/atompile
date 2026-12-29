@@ -166,3 +166,16 @@ Of 996 menus, **958** had choices with different scores. One or more edits passe
 | Best edit after seeing the answers | 0.78903 |
 
 The regression only has 0.04035 points of headroom on its own training cases. Performance on the site-by-site drawings can be different. All the choices and scores in this section refer to the ellipse training set.
+
+## What did the players learn on the ellipse drawings?
+
+The [training record](../reports/sector-fit.json) covers all three fitting seeds and all twelve adapters. Each seed includes 11,952 games. CPU recovery from the recorded logits matched the training means to within $5 \times 10^{-8}$. Fitting from the cached features took 248 seconds in total on the Spark.
+
+| Designer | Seed 2731503 | Seed 2731504 | Seed 2731505 | Mean |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen model | 0.39295 | 0.39295 | 0.39295 | 0.39295 |
+| Supervised | 0.54449 | 0.53483 | 0.53175 | 0.53702 |
+| Uniform opponent | 0.60693 | 0.60009 | 0.56997 | 0.59233 |
+| Self-play | 0.60404 | 0.60097 | 0.56783 | 0.59095 |
+
+A learned tester did little to separate the two reward-trained designers here. In every seed the tester put its most likely choice in sectors 1 and 2 on at least 984 of 996 prompts. We will keep all the seeds, including the weakest one. The next check uses fresh prompts and the shuffled versions of the same questions.
