@@ -38,7 +38,7 @@
 | [Adding back material](reinforce.md) | Can local changes save mass against the lightest passing pair by filling one or two short carbon chains per step? |
 | [From an edit to a force measurement](elastic-gears.md) | Follow the carbon IDs through each change, check the stored force on each atom and distinguish the two definitions of applied torque. |
 | [Flexible teeth in contact](loaded-mesh.md) | Check whether a pattern that reduces torque variation on rigid bodies keeps the advantage after both gears deform together. |
-| [Minimum follower diameter](small-rim.md) | Can any of nine smaller tooth shapes meet the same deflection and recovery requirements? Do the gears engage when they return to the drive? |
+| [Minimum follower diameter](small-rim.md#how-small-could-a-compliant-follower-be) | At 10.4155 nm, 18 of 36 followers passed the isolated compliance test. The lightest passing pair was 16.45% lighter than the reference. Motion is a separate requirement. |
 | [Designing all sixteen teeth](whole-pattern.md) | Can a model choose an entire pattern at once and withstand a second model's choice of load? |
 | [Angular resolution](angular-resolution.md) | Can an irregular gear still win on unseen angles if we choose the teeth using a finer grid? |
 | [Individual tooth shapes](mixed-teeth.md) | An [irregular pattern](mixed-teeth.md#did-a-repeating-pattern-win) reduced stationary torque error by 3.09% against a uniform tooth on the search grid. [Quadrupling the angles](mixed-teeth.md#what-happened-between-the-sampled-angles) reversed that result to 5.24% more error. |

@@ -93,3 +93,20 @@ Use the hashes of the two-cycle record, independent audit and motion receipt for
 python scripts/workshop/small_rim_report.py --plan "$PLAN" \
   --cycles "$CYCLES" --audit "$AUDIT" --drives "$DRIVES" --verify
 ```
+
+## How small could a compliant follower be?
+
+**The minimum diameter in this catalog, 10.4155 nm, is feasible in the isolated elastic test.** Of 36 minimum-diameter pairs, 18 passed. Twelve also fit the 90% mass budget. Under either mass budget the lightest passing pair tested was `975.240317-refresh-296` at **113,904.304 Da**. Including caps, its 4,518-atom driver and 9,106-atom follower weigh 16.45% less than the reference pair. The follower diameter is 4.02% smaller. Other interiors could still reduce the mass further.
+
+The lightest passing follower moved 37.537 to 37.549 millidegrees on its four loaded steps. On return, the worst angular error was 0.00077 millidegrees. The greatest remaining displacement at any site was 0.0000210 Å. [Here are the original traces](../reports/small-rim-elastic.json.gz) and [per-gear verdicts](../reports/small-rim-elastic.json). The ranges below cover all four signed loading steps on all nine tooth profiles per interior.
+
+| Interior | Deflection, millidegrees | Passed | Limiting requirement |
+| --- | ---: | ---: | --- |
+| Reference | 18.815–18.816 | 0 / 9 | Too stiff |
+| Regular openings | 32.005–32.008 | 9 / 9 | Within range |
+| Search step 296, 1,744 interior carbons removed | 37.535–37.552 | 9 / 9 | Within range |
+| Search step 434, 1,878 interior carbons removed | 41.649–41.690 | 0 / 9 | Too flexible |
+
+All 36 returned within both tolerances. Changing the teeth had a very small effect on deflection compared with changing the interior. The fixture constrains the entire outer rim to move as one piece. This limits what we can learn about local tooth compliance. A narrow rim can also lose contact with the other gear. We test motion separately.
+
+The Spark repeated all 324 states. The [independent check](../reports/small-rim-audit.json) examined 3,214,188 atom records and found a maximum torque discrepancy of 0.149 pN nm rounded up. No original bonds failed the distance check. Each state had two to five additional close carbon pairs, so fixed bond connectivity remains an assumption when interpreting the shape. [Recompute the qualifications](../tests/test_small_rim_results.py) from the public files.

@@ -3551,3 +3551,7 @@ The Spark repeated all 37,520 spring measurements after we published the scores 
 ## 2026-12-29 · Separate the effects of grouping requests in the model
 
 The [batch comparison](ranking-batches.md) holds the token IDs and width constant while changing which questions run together. Work on the three menus with repeated requests and 29 additional menus. The Spark passed four checks on the schedules, original decisions, altered inputs and comparison code. These use synthetic alternatives for the new predictions.
+
+## 2026-12-29 · Reach the minimum catalog diameter in a static compliance test
+
+In [Small Rim](small-rim.md#how-small-could-a-compliant-follower-be) all 36 new followers returned within tolerance, but nine were too stiff and nine were too flexible under load. Both intermediate interiors passed all nine tooth profiles. The lightest qualifying pair under either mass limit had 13,624 atoms. The Spark repeated all 324 states and checked the saved forces and torques in a separate calculation. All 16 focused checks passed. This result covers isolated compliance only.
