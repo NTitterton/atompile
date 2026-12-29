@@ -90,3 +90,31 @@ done
 ```
 
 The signed values have the same [layout and units](whole-pattern.md#how-do-we-know-the-torque-tables-agree) as Whole Pattern. Use the new load list for every table. Interleave the phases to reconstruct 512 angles, then select the eight requested torques from the 36 available at each placement.
+
+## Can the two encodings use the same training run?
+
+The inputs are paired. The [training prompts](../reports/combination-tokens.json) each use 358–360 tokens in a row of width 384. Both encodings contain 367,296 tokens over 1,024 unique rows. Every digit continuation at each of the seventeen answer positions passed the tokenizer check. The two sets of token IDs differ. The positions of the answer markers match exactly. Passes through blocks 0–34 use groups of four. The final block sees groups of sixteen. Keep the order fixed because [batch neighbors can change a prediction](ranking-batches.md).
+
+Fit new weights for each encoding. Only the meanings of answer columns change. For example, if the order of cuts on one tooth is 3, 0, 1, 2 then columns **1, 2, 3, 0** hold the evidence for physical cuts 0, 1, 2, 3. The [trainer](../src/nanollm/workshop/combination_fit.py) reorders those four columns before computing either loss. A tie in the final scores goes to the lower physical index in both layouts. The tester’s eight columns keep their original order. The program checks the two arrays of targets and payoffs against the hashes from the earlier run without feedback.
+
+Use the pinned checkpoint and numerical stack from [Whole Pattern](whole-pattern.md). Check the existing tokenizer record once, then compute a separate frozen prefix for each encoding. The model and feature directories below must be new when starting from scratch.
+
+```sh
+FEEDBACK=$(shasum -a 256 reports/combination-controls.json | cut -d' ' -f1)
+TOKENS=$(shasum -a 256 reports/combination-tokens.json | cut -d' ' -f1)
+python scripts/workshop/combination_queries.py tokens --feedback "$FEEDBACK" --verify
+for order in physical ranked
+do
+  cache=runs/combination-prefix-$order
+  dir=runs/combination-models-$order
+  set -- --feedback "$FEEDBACK" --tokens "$TOKENS" --order "$order"
+  python scripts/workshop/combination_queries.py cache "$@" --cache "$cache" --record
+  python scripts/workshop/combination_queries.py cache "$@" --cache "$cache" --verify
+  set -- "$@" --root runs/whole-pattern --output "$dir"
+  python scripts/workshop/combination_fit.py "$@" --cache "$cache" --fit
+  python scripts/workshop/combination_fit.py "$@" --record
+  python scripts/workshop/combination_fit.py "$@" --verify
+done
+```
+
+Use `--record` for a fresh set of fit reports. Preserve previously published reports for comparison. The last two commands check the factors and replay the losses on CPU from the saved training scores, physical teacher and integer payoffs. Independent forward passes of the held-out questions are a separate test.

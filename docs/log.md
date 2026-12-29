@@ -3621,3 +3621,7 @@ Before applying a local force, the [three drawing inventories](rim-arcs.md) matc
 ## 2026-12-29 · Find how close a reverse start came to failing
 
 On one prescribed-speed reverse start, [spring-ring passed seven of nine brake settings](brake-margin.md#what-changed-when-we-eased-the-brake) at both timesteps. It missed at 924.075 pN nm after passing at 925. Spring-varied passed five settings and the reference all nine. Every inertia substitution reproduced the donor’s minimum frame and grade. Reversing the order of the 69 launches on the Spark reproduced the measurements. Retain the original Five Loads scores.
+
+## 2026-12-29 · Match both views of the single-edit feedback
+
+Both sets of [1,024 training prompts](tooth-combinations.md#can-the-two-encodings-use-the-same-training-run) fit the context and placed all 17 answer markers at the same positions. Token hashes reproduced on the Spark. The training targets and payoffs matched Whole Pattern. Synthetic tests exercised gradients, tied choices, shuffled batches and all three training branches in physical cut order. Freeze the training procedure before fitting either version.
