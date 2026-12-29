@@ -43,3 +43,11 @@ python "$script" measure "$@"
 python "$script" repeat "$@"
 python "$script" pack "$@" --verify
 ```
+
+## How to read the comparison
+
+The [score reader](../src/atompile/angle_transfer.py) retains one record per request. `frozen` maps all 19 original methods to the original drawings. `optima` records the selected design, the sum across eight loads and the number of rejected lower or tied candidates for each period constraint and design grid. See the [exact optimizer](../src/atompile/pattern_teacher.py). Another nine entries per request cover the three denser searches. They can coincide with each other or with previous submissions.
+
+For each distinct word, `scores` gives eight rows in order of phase. A row holds eight sums of squared ticks over 256 angles, followed by total failed and clipped counts. Use the eight torques in request order. Sum each column across the desired phases before taking the largest or the mean. Divide by the number of phases, by 256 and by 1,000 squared to recover cost in (pN nm)². Never take a new worst load at each phase. Relative change is the change in the **total** divided by the reference total.
+
+Before opening the seven new sets of measurements, we tested [the grader](../src/nanollm/workshop/angle_transfer.py) by repeating the original measurements at all eight phases. All 22 original summaries including three averages over seeds returned unchanged. On a real archived panel, both optimization directions also returned the same designs and scores for all 15 bands. These are software checks. They do not tell us which pattern will perform better on new angles.

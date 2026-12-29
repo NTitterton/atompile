@@ -3749,3 +3749,7 @@ The 480 hindsight winners at period sixteen beat both shorter-repeat optima stri
 ## 2026-12-29 · Bound the reach of an edit at 2,048 angles
 
 The [geometric calculation](angle-transfer.md#how-many-teeth-can-affect-an-angle) preserves the earlier bound of four consecutive variable groups. The closest possible approach permits at most three groups at 948 angles and four at 1,100. The restored original sample and the seven additions partition the new drawing positions exactly. Eleven focused tests passed. One waits for both complete measurement passes.
+
+## 2026-12-29 · Recover the whole-gear scores before changing the angle spacing
+
+The [new reader and grader](angle-transfer.md#how-to-read-the-comparison) recover all 480 published assignments and summaries under a synthetic copy of the original grid. Both directions of optimization on the first original test mounting also recovered all 15 answers. On the Spark 23 tests passed and two await complete files. The primary comparison excludes every original angle.
