@@ -3095,3 +3095,9 @@ The [design hypothesis](../project-design.md#would-an-optimized-machine-still-lo
 ## 2026-12-29 · Measure how far the current cuts can change size and mass
 
 The [mass and dimension check](shape-budget.md) rebuilt 374 rotors on the Spark. The 34,969 pairs have 438 different masses. The lightest weighs 131,865.376 Da, 6.83% below the two intact parts. Only 91 pairs fit within 94% of the original mass and none fits within 93%. The axial thicknesses never change. These are bounds on the current choices before any performance requirement. The second calculation matched the first and all nine tests passed.
+
+## 2026-12-29 · Put openings in the gear body
+
+A [geometry search](body-cuts.md) proposed 512 sets of round openings and made two independent continuations of 512 proposals each. Both final H16 drawings kept the original Shims contact surfaces and reduced the mass of the whole pair by at least 10%. The equally spaced circular design slightly outscored the varied design on a carbon network. The latter moved the center of mass less. A second search matched the recorded answers, and all 16 geometry and budget tests passed on the Spark.
+
+The search used no language model and no mechanical grades. We recorded both body designs, a twist test and a nominal drive comparison before attempting those measurements. The Mounting Repeats and Rebuild experiments use their original parts and protocols.

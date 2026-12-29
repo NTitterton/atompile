@@ -1,0 +1,352 @@
+{
+  "version": "body-cuts-v1",
+  "driver": "S8",
+  "follower": "H16",
+  "mask": 963,
+  "seeds": {
+    "S8": "f800fd56f92da72604dbe0fa81ac773b7160662d58791d28fe9d1ae96ae4c99f",
+    "H16": "7028ff1fc279b4c494dd320ed2275a59f9bb82c7d41a258ff9e9c9ff2f05d5d0"
+  },
+  "percentage_cap": 90,
+  "reference": {
+    "atoms": 11274,
+    "bonds": 17313,
+    "mass_mDa": 97011544,
+    "pair_mDa": 136335168,
+    "moment_Da_A2": 84611429.86158,
+    "conductance": 3.887653049,
+    "edge_disjoint_paths": 48
+  },
+  "seed": 240317,
+  "starts": 512,
+  "mutations": 512,
+  "history_sha256": "7d355abfa1bac35e1a7b91d084d329f35a3b2242597ac24b5c58c07905123c01",
+  "grid": {
+    "boundary cycle": 29,
+    "disconnected": 17,
+    "eligible": 93,
+    "imbalance": 291,
+    "over mass": 82
+  },
+  "updates": {
+    "boundary cycle": 4,
+    "duplicate": 4,
+    "eligible": 311,
+    "imbalance": 43,
+    "over mass": 150
+  },
+  "restricted": {
+    "boundary cycle": 30,
+    "duplicate": 9,
+    "eligible": 206,
+    "imbalance": 120,
+    "over mass": 147
+  },
+  "circular": {
+    "id": 12,
+    "parent": null,
+    "slots": [
+      [
+        3750,
+        2100,
+        700,
+        700,
+        0
+      ],
+      [
+        63750,
+        2100,
+        700,
+        700,
+        0
+      ],
+      [
+        123750,
+        2100,
+        700,
+        700,
+        0
+      ],
+      [
+        183750,
+        2100,
+        700,
+        700,
+        0
+      ],
+      [
+        243750,
+        2100,
+        700,
+        700,
+        0
+      ],
+      [
+        303750,
+        2100,
+        700,
+        700,
+        0
+      ]
+    ],
+    "carbon_sha256": "dac1e37aaddc7d85029691466d48d85cb036380a390e790d1145fe6f528cc071",
+    "pair_mDa": 121273374,
+    "result": "eligible",
+    "conductance": 3.166410133,
+    "atoms": 10020,
+    "bonds": 14805,
+    "mass_mDa": 81949750,
+    "moment_Da_A2": 77408462.33377,
+    "edge_disjoint_paths": 48,
+    "checks": {
+      "min_new_hh": 1.76162156,
+      "min_new_nonbond_hc": 2.13472688,
+      "mass_da": 81949.75,
+      "deleted_carbons": 1254,
+      "center_change_angstrom": 0.0382576,
+      "center_offset_angstrom": 0.05068526,
+      "smallest_edit_radius_A": 13.51664782,
+      "largest_edit_radius_A": 29.41418857
+    },
+    "removed_sites": 1642,
+    "new_caps": 388
+  },
+  "ring": {
+    "id": 1406,
+    "parent": 1208,
+    "slots": [
+      [
+        769,
+        2493,
+        772,
+        772,
+        0
+      ],
+      [
+        60769,
+        2493,
+        772,
+        772,
+        0
+      ],
+      [
+        120769,
+        2493,
+        772,
+        772,
+        0
+      ],
+      [
+        180769,
+        2493,
+        772,
+        772,
+        0
+      ],
+      [
+        240769,
+        2493,
+        772,
+        772,
+        0
+      ],
+      [
+        300769,
+        2493,
+        772,
+        772,
+        0
+      ]
+    ],
+    "carbon_sha256": "bdedc5eb9cc0f044094a70ffba6c68692ed2e4e3d93354416420ad8ca7066cdc",
+    "pair_mDa": 122569712,
+    "result": "eligible",
+    "conductance": 3.457367623,
+    "atoms": 10018,
+    "bonds": 14981,
+    "mass_mDa": 83246088,
+    "moment_Da_A2": 76708765.90886,
+    "edge_disjoint_paths": 48,
+    "checks": {
+      "min_new_hh": 1.76280772,
+      "min_new_nonbond_hc": 2.14847198,
+      "mass_da": 83246.088,
+      "deleted_carbons": 1136,
+      "center_change_angstrom": 0.04434329,
+      "center_offset_angstrom": 0.08399253,
+      "smallest_edit_radius_A": 16.8901805,
+      "largest_edit_radius_A": 29.89639732
+    },
+    "removed_sites": 1568,
+    "new_caps": 312
+  },
+  "selected": {
+    "id": 869,
+    "parent": 840,
+    "slots": [
+      [
+        672,
+        2178,
+        793,
+        515,
+        -12
+      ],
+      [
+        59862,
+        2254,
+        870,
+        677,
+        34
+      ],
+      [
+        124066,
+        2334,
+        938,
+        584,
+        10
+      ],
+      [
+        180672,
+        2178,
+        793,
+        515,
+        -12
+      ],
+      [
+        239862,
+        2254,
+        870,
+        677,
+        34
+      ],
+      [
+        304066,
+        2334,
+        938,
+        584,
+        10
+      ]
+    ],
+    "carbon_sha256": "1707c2838bb870529852b7f3b1f2dddf20cf892017b39fe9db9c012170f93335",
+    "pair_mDa": 122686300,
+    "result": "eligible",
+    "conductance": 3.42483756,
+    "atoms": 10090,
+    "bonds": 15023,
+    "mass_mDa": 83362676,
+    "moment_Da_A2": 77649193.45973,
+    "edge_disjoint_paths": 48,
+    "checks": {
+      "min_new_hh": 1.76280772,
+      "min_new_nonbond_hc": 2.13472688,
+      "mass_da": 83362.676,
+      "deleted_carbons": 1132,
+      "center_change_angstrom": 0.00561928,
+      "center_offset_angstrom": 0.04975147,
+      "smallest_edit_radius_A": 13.51664782,
+      "largest_edit_radius_A": 29.89639732
+    },
+    "removed_sites": 1524,
+    "new_caps": 340
+  },
+  "improvements": [
+    {
+      "id": 518,
+      "parent": 20,
+      "pair_mDa": 122614744,
+      "conductance": 3.168993202
+    },
+    {
+      "id": 528,
+      "parent": 12,
+      "pair_mDa": 121187026,
+      "conductance": 3.184216963
+    },
+    {
+      "id": 538,
+      "parent": 4,
+      "pair_mDa": 121651508,
+      "conductance": 3.210204482
+    },
+    {
+      "id": 542,
+      "parent": 541,
+      "pair_mDa": 122055850,
+      "conductance": 3.282630445
+    },
+    {
+      "id": 555,
+      "parent": 542,
+      "pair_mDa": 122610372,
+      "conductance": 3.346870293
+    },
+    {
+      "id": 733,
+      "parent": 680,
+      "pair_mDa": 122195780,
+      "conductance": 3.38099069
+    },
+    {
+      "id": 789,
+      "parent": 725,
+      "pair_mDa": 122612218,
+      "conductance": 3.411945734
+    },
+    {
+      "id": 869,
+      "parent": 840,
+      "pair_mDa": 122686300,
+      "conductance": 3.42483756
+    }
+  ],
+  "ring_improvements": [
+    {
+      "id": 1035,
+      "parent": 4,
+      "pair_mDa": 121967911,
+      "conductance": 3.263500453
+    },
+    {
+      "id": 1049,
+      "parent": 4,
+      "pair_mDa": 122186040,
+      "conductance": 3.268739711
+    },
+    {
+      "id": 1061,
+      "parent": 1035,
+      "pair_mDa": 122600462,
+      "conductance": 3.32271879
+    },
+    {
+      "id": 1143,
+      "parent": 1111,
+      "pair_mDa": 122369897,
+      "conductance": 3.345638168
+    },
+    {
+      "id": 1208,
+      "parent": 1206,
+      "pair_mDa": 121478642,
+      "conductance": 3.367287408
+    },
+    {
+      "id": 1230,
+      "parent": 1204,
+      "pair_mDa": 122027116,
+      "conductance": 3.36784101
+    },
+    {
+      "id": 1289,
+      "parent": 1238,
+      "pair_mDa": 122287496,
+      "conductance": 3.43530142
+    },
+    {
+      "id": 1406,
+      "parent": 1208,
+      "pair_mDa": 122569712,
+      "conductance": 3.457367623
+    }
+  ]
+}

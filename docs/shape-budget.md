@@ -48,3 +48,5 @@ python scripts/workshop/shape_budget.py --verify reports/shape-budget.json
 The [report](../reports/shape-budget.json) includes the 374 measurements, mask IDs, original menu flags and pair counts. The exact check includes rounded geometry and inertia. Floating-point libraries can differ in the last digits. The Spark produced the same report twice. No installation observations, test outcomes or model scores entered the calculation.
 
 For the [proposed benchmark](../project-design.md#what-belongs-in-the-benchmark), first test work and reliability on public practice cases at reachable mass budgets. A 90% budget would be an explicit challenge to go beyond the row library. For example, keep the contact faces and shaft interfaces fixed and vary the material that connects them. Compare with a regular cut at the same mass. Test flexibility before giving credit for removing load-bearing material.
+
+The [first follow-up on the body](body-cuts.md) kept the original tooth profiles of the Shims machine and changed the material connecting the shaft and the rim. Both searches reached a 10% mass saving before grading motion.
