@@ -63,3 +63,7 @@ python "$file" grade "$@" --audit "$(balance_digest reports/balanced-rim-audit.j
 ```
 
 Each proposed edit starts from the same full repair. The [reconstruction code](../src/nanollm/workshop/balanced_rim.py) applies cuts in the profile 963 numbering, maps the sites through the intact gear and rebuilds the profile 975 follower. Use `restore` with the plan digest to obtain all nominated parts in finished atom order. This protects the link between each measured state and its specific drawing.
+
+## Which changes come from the teeth?
+
+With the carbon deletions held fixed, 28 of the 32 controls have valid versions with **both** rim profiles. [Pair those versions](balanced-gears.md#how-to-compare-teeth-at-fixed-interior) using the carbon labels on profile 963. Check both decisions, then compare signed deflections among pairs with complete measurements.

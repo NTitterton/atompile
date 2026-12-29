@@ -3757,3 +3757,7 @@ The [new reader and grader](angle-transfer.md#how-to-read-the-comparison) recove
 ## 2026-12-29 · Test the flexible rim one sector at a time
 
 On [three bodies](rim-arcs.md#what-changed-when-we-released-the-rim) the first measurement and reverse-order repeat agreed on all 195 saved states. All 96 releases recovered. None of the 24 sectors met the deflection range. The five added chains increased stiffness against the parent in every sector. The reinforced follower still reached 118.02–165.23 millidegrees under the local force test. The benchmark plan now separates deflection and recovery. On the Spark 26 tests passed, with two additional checks waiting on a different recovery panel.
+
+## 2026-12-29 · Match the same carbon edits across different rims
+
+The [portable comparison](balanced-gears.md) reconstructed all 5,741 candidate deletion sets on the Spark. It traced 133 planned assignments back to 103 distinct H16 geometries and recovered all 63 archived AIREBO readings for the seven force controls. The 28 paired interiors each save 1,249.824 Da on changing the teeth. No new load measurements entered these checks. Twenty-five tests passed. Four await complete measurements.

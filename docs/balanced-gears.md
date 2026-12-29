@@ -1,0 +1,48 @@
+# From an interior edit to a deflection
+
+The same list of interior cuts can produce two different gears. [Five Chains](five-chains.md) uses tooth profile 963. [Balanced Rim](balanced-rim.md) fits the same edits to a smaller tooth, profile 975. The second gear has a smaller diameter, a different mass center and **1,249.824 Da less material**. [Force Choices](force-choices.md) holds the atoms fixed on the drawing and changes the interaction model instead. Each test loads the isolated H16 follower, clamping the hub and letting the outer rim rotate as one piece. S8 counts toward pair mass.
+
+## How to compare teeth at fixed interior
+
+Start with all 32 subsets of the five chains. Two failed the first balance check. Two more fail the combined shift limit with the compact teeth. Match all 28 remaining subsets by their deleted carbon IDs. The same number on two final drawings can refer to a different atom. Use the IDs **before** the second tooth profile is applied.
+
+For each matched pair report both decisions. Include unresolved cases as their own category. On pairs with both results resolved, subtract the original tooth’s absolute deflection from the compact tooth’s, in millidegrees. Keep each of the four signed load steps and the change in the largest absolute deflection. Report the median peak change and the largest absolute step change. This comparison uses the intersection of feasible drawings. It cannot credit a change in balance as an improvement in stiffness. This analysis is a secondary comparison of two existing experiments. It was specified while both were running.
+
+## Which files do I need?
+
+Use the [reader](../src/atompile/balanced_gears.py) and the trusted digest of the **archive** manifest. Each table is independent. Use `trials` to see decisions and saved counts, then select the other tables needed for the question. Splits are studies on related designs. Keep all loading steps and controls for a design together when splitting data for a model.
+
+| Tables | Split | Contents |
+| --- | --- | --- |
+| `rotors` and `edits` | `geometry` | Driver, intact H16, reference follower and two sets of 16 tooth edits |
+| `rules` and `plans` | `settings` and `selection` | Four rule sets and three selection records, including exclusions |
+| `attempts` | `compact` | All 5,741 proposed changes, including rejections, repetitions and spring estimates |
+| `trials`, `readings` and `states` | `chains` | 30 admissible subsets of five chains |
+| Same three tables | `compact` | 68 distinct smaller drawings covering the 28 controls and 24 composition groups |
+| Same three tables | `forces` | Seven shapes under five force settings |
+
+A proposal’s `cut` is a list of carbon chains to delete. Its `fill` restores a chain. Both use indices on the 963 reference. A subset mask such as `A--D-` restores the two named chains to the parent. The [inventory replay](../src/nanollm/workshop/balanced_drawings.py) checks every proposed set of deletions and repeats the selection using the saved spring scores. The 133 assignments cover **103 distinct follower geometries**. The hash in `carbon_sha256` identifies the interior deletion set only. Use `follower` for the whole drawing. Group by `field` as well when comparing equilibrium results.
+
+## Inspect a loaded state
+
+Set `folder` to the directory containing the checked manifest and the selected tables. This example uses only the two geometry tables and the three tables for the compact study.
+
+```python
+from atompile import balanced_gears as gears
+
+db = gears.evidence(folder, sha256=manifest_digest)
+stock = gears.Stock.read(db)
+trial = next(t for t in gears.trials(db, "compact") if t["saved"] >= 2)
+drawing = stock.drawing(trial)
+start, loaded, *_ = gears.points(db, trial, stock=stock)
+print(trial["pair_mDa"] / 1000, trial["diameter_A"] / 10)
+print(loaded.diagnostics["holding_pN_nm"])
+print(loaded.record["angle_mdeg"] - start.record["angle_mdeg"])
+print(loaded.data.shape, drawing.source[0])
+```
+
+`data` has one row per site. The first three columns give positions in Å and the last three give internal forces in eV/Å. The [source labels](gear-rims.md) give the original site or both ends of the bond that became a new hydrogen cap. With ASE installed, `loaded.ase()` returns a nonperiodic snapshot with the potential energy and these forces. Applied torque, support reactions and work are separate quantities. A clamped atom can carry a large force at equilibrium. The five force settings use different energy functions. Compare changes from the unloaded state under the **same** setting.
+
+With the rules, plans, trials and readings, `gears.summaries(db, "forces")` rebuilds the parameter comparison. For `gears.compare(db)` use the chains and compact splits. Neither calculation needs the atom arrays. Each scalar row also stores the endpoint audit and the digest of its array. The [builder](../scripts/workshop/pack_balanced.py) uses the original state files. Its audit independently reconstructs the drawings, loads and moments from the exported tables.
+
+The deflection band applies to static whole-rim rotation. [Pushing on a sector](rim-arcs.md#what-changed-when-we-released-the-rim) can give a much larger displacement. None of these files demonstrates that a pair runs reliably while meshing.
