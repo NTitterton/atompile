@@ -22,6 +22,10 @@ PIN = "79bf89a80c66246ee40d004b5a4b713a565f8310fbfff76952ce6c8f775a81d9"
 ORIGINAL = Path("reports/reinforce-results.json")
 OUT = Path("reports/reinforce-guard.json")
 ROOT = Path("runs/reinforce-guard")
+# Both integrations used this earlier script. Its final offline check
+# compared mass order with alphabetically sorted JSON object keys.
+ARCHIVED = "6ffc9d8b12dbe3c64fb732f98a0c1bae957c7197a6941b71ad8a55d17f7f2227"
+MEASURED_WITH = "f2701baac2bc44a99b0f53821e482b91099ee2e3eac21971fedf9393aca8c90d"
 rig, old, n = first.rig, first.old, first.n
 
 
@@ -76,6 +80,12 @@ def comparison(cfg, trial, previous, prior):
     )
 
 
+def ordered(frames, selection):
+    if set(frames) != set(selection) or len(selection) != len(frames):
+        raise ValueError("Changed guard inventory")
+    return {key: frames[key] for key in selection}
+
+
 def run(args):
     cfg, plan, original, previous = inputs()
     selected_ids = selected(previous)
@@ -104,7 +114,10 @@ def run(args):
         choices=original["choices"], loads=hashlib.sha256(first.r.c.encode(data)).hexdigest()
     )
     if args.check:
-        audit = first.metadata(task, data, stored["audit"]["comparison"]["drawings"])
+        # JSON preserves endpoint order in arrays. Object keys are sorted
+        # by carbon digest on disk. Restore the precommitted mass order.
+        frames = ordered(stored["audit"]["comparison"]["drawings"], selected_ids)
+        audit = first.metadata(task, data, frames)
     else:
         task.root = args.root
         task.library = args.library
@@ -112,7 +125,9 @@ def run(args):
     return dict(
         version="reinforce-guard-1",
         spec=PIN,
-        runner=digest(Path(__file__)),
+        runner=MEASURED_WITH
+        if OUT.is_file() and digest(OUT) == ARCHIVED
+        else digest(Path(__file__)),
         solver=digest(Path(ag.__file__)),
         guard_mdeg=ag.LIMIT_MDEG,
         trials=trials,

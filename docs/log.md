@@ -3679,3 +3679,7 @@ The [thermal scorer](warm-rim.md#check-the-readings) keeps a stopped attempt in 
 ## 2026-12-29 · Let the designer combine source and destination
 
 The [Open Exchange plan](open-exchange.md) gives a designer all legal chain trades on each body. The three training pilots passed construction on 807, 647 and 134 trades before historical checks. The solver agreed with full spring calculations on 39 comparisons. Fourteen checks passed on the Spark, including a cross spring requiring a removed site. The full inventory, fits and evaluation are pending.
+
+## 2026-12-29 · Distinguish the unloaded angle from the load response
+
+[Eight reinforced drawings](reinforce.md#what-did-a-wider-travel-limit-change) passed with more numerical travel. All eight were heavier than the lightest pass. Two lighter drawings stopped both times. Both integrations and force checks matched across 87 endpoints and 803,364 atom records. The offline check initially compared sorted JSON keys with ascending mass. Restoring the planned order fixed it. All twelve tests passed with the original measurement bytes.

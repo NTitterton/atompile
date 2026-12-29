@@ -61,3 +61,22 @@ def test_observed(driver):
     assert (
         driver.first.r.c.encode(driver.run(SimpleNamespace(check=True))) == driver.OUT.read_bytes()
     )
+
+
+def test_restore_mass_order(driver):
+    frames = {"a": [2, 4], "b": [1, 5]}
+    ordered = driver.ordered(frames, ["b", "a"])
+    assert list(ordered) == ["b", "a"] and ordered == frames
+    for bad in (["b"], ["b", "a", "a"], ["b", "x"]):
+        with pytest.raises(ValueError, match="inventory"):
+            driver.ordered(frames, bad)
+
+
+def test_record_identity(driver):
+    if not driver.OUT.exists():
+        pytest.skip("Waiting for the stored calculation")
+    raw = driver.first.r.read(driver.OUT)
+    if driver.digest(driver.OUT) == driver.ARCHIVED:
+        assert raw["runner"] == driver.MEASURED_WITH
+    else:
+        assert raw["runner"] == driver.digest(Path(driver.__file__))

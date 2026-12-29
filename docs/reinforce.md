@@ -97,3 +97,24 @@ done
 ```
 
 The [free-rim check](rim-arcs.md) uses the lightest pass, its parent and the previous lightest passing pair. It releases the outer constraint and applies load separately to all eight sectors.
+
+## What did a wider travel limit change?
+
+**Eight of the ten unresolved designs passed** with the 1.5° search range. All eight were heavier than the lightest pass. Its nine atomic states were identical to the original trial. The two lighter drawings stopped again at the beginning of the first negative load, with the same three states as before. They remain unresolved. The [full diagnostic](../reports/reinforce-guard.json) contains the stopping reasons and both grades.
+
+Consider the 115,004.033 Da pair. With no applied torque the rim settled at **621.19 millidegrees** from the drawing. The first search had stopped at its limit of 500. The extra rotation on loading was just **38.07–38.09 millidegrees** in the direction of the applied torque. A large offset from a drawing can coexist with a small change under load. In the 114,193.163 Da pair the unloaded value was below 500, but the positive load carried it past that limit.
+
+| Newly resolved pair, Da | Unloaded angle from drawing, millidegrees | Deflection under ±1,000 pN nm, millidegrees |
+| ---: | ---: | ---: |
+| 114,193.163 | 478.64 | 39.009–39.020 |
+| 114,195.179 | 500.63 | 39.123–39.124 |
+| 114,441.447 | 559.21 | 38.805–38.808 |
+| 114,475.464 | 566.57 | 38.497–38.502 |
+| 114,647.650 | 613.33 | 38.365–38.368 |
+| 114,735.759 | 520.36 | 38.498–38.500 |
+| 115,004.033 | 621.19 | 38.074–38.086 |
+| 115,006.049 | 586.60 | 38.112–38.113 |
+
+Across those eight pairs the largest residual angle was below 0.0012 millidegrees and the largest residual displacement below 0.000056 Å. Applying the old numerical limit to the wider calculations still left all eight ungraded. The Spark repeated all 87 states across the eleven drawings, including the partial results. The independent energy derivative agreed with the holding torque within 0.0724 pN nm.
+
+The original measurement and repeat used [this version of the driver](https://github.com/NTitterton/atompile/blob/86873187b7b012d55a61d44dc9b588a40985bf7e/scripts/workshop/reinforce_guard.py). JSON stores the drawings in hash order. The offline check now restores the planned mass order before comparing the forces. It retains the measured file and its original driver digest.
