@@ -3633,3 +3633,7 @@ The [combination scorer](tooth-combinations.md#compare-all-27-proposals) now che
 ## 2026-12-29 · Connect the reinforcement decisions to the atoms
 
 The [Rim Responses reader](rim-responses.md) reproduced 606 scored proposals in 56 menus, all 18 selected drawings and their original grades. With the Spark’s raw files it also reconstructed positions, forces and ASE snapshots for all 150 saved whole-rim points. Synthetic tests exercise the separate starts of signed loads and the link from each release to its immediate predecessor. The release of the full archive awaits the remaining measurements.
+
+## 2026-12-29 · Isolate five additions to the hollow gear
+
+Rebuilt all [32 subsets of the winning repair](five-chains.md) on the Spark. Only E alone and ABCD exceed the lateral balance allowance. The remaining 30 include four previous controls. The twice-built inventory and the rules for comparing each insertion are fixed before the new measurements. Twenty-four focused tests passed, with the final grade check pending.

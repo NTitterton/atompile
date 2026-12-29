@@ -40,6 +40,7 @@
 | [Adding back material](reinforce.md) | Can local changes save mass against the lightest passing pair by filling one or two short carbon chains per step? |
 | [From an edit to a force measurement](elastic-gears.md) | Follow the carbon IDs through each change, check the stored force on each atom and distinguish the two definitions of applied torque. |
 | [Flexible teeth in contact](loaded-mesh.md) | Check whether a pattern that reduces torque variation on rigid bodies keeps the advantage after both gears deform together. |
+| [Five carbon chains](five-chains.md) | Two of 32 combinations fail the balance check. How many of the five additions does the lightest repair need? |
 | [Minimum follower diameter](small-rim.md#how-small-could-a-compliant-follower-be) | At 10.4155 nm, 18 of 36 followers passed the isolated compliance test. The lightest passing pair was 16.45% lighter than the reference. Motion is a separate requirement. |
 | [Designing all sixteen teeth](whole-pattern.md) | Can a model choose an entire pattern at once and withstand a second model's choice of load? [Play a round on a CPU](pattern-tables.md). |
 | [Angular resolution](angular-resolution.md) | Can an irregular gear still win on unseen angles if we choose the teeth using a finer grid? |

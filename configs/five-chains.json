@@ -1,0 +1,68 @@
+{
+  "version": "five-chains-1",
+  "question": "Does the lightest measured reinforcement require all five chains? Which material can we take back out?",
+  "sources": {
+    "reports/reinforce.json": "273ec4a3d4f8fe92e617d0abeb22af4bb902c662e673b5fb5f9db4701d059ba7",
+    "reports/reinforce.json.gz": "140303877b89b8c600dfac050bbaf81ec1655e6ddcde534e9f1dcc5d57a85be8",
+    "reports/reinforce-loads.json": "f90d4fc03590504e2f3f97ff10a9af963e1f314a7091a23736d0636d8ee4ea71",
+    "reports/reinforce-audit.json": "d0433e616d1e885828f0f82cf1ee1c8da4c2c723ec6e29df98f83f7cff424bda",
+    "reports/reinforce-results.json": "5727845227812d20965688a116898e37ea0f196034a471a13c7cab92dc6e3b44"
+  },
+  "parent": "240317-refresh-434.gain",
+  "branch": "immediate",
+  "steps": 3,
+  "chains": {
+    "A": [
+      1456,
+      1457,
+      1460,
+      1463,
+      1464,
+      1467
+    ],
+    "B": [
+      448,
+      449,
+      456,
+      466,
+      469,
+      472
+    ],
+    "C": [
+      674,
+      675,
+      677,
+      678,
+      681,
+      682
+    ],
+    "D": [
+      640,
+      641,
+      648,
+      660,
+      663,
+      667
+    ],
+    "E": [
+      2557,
+      2558
+    ]
+  },
+  "known": [
+    "-----",
+    "A----",
+    "ABC--",
+    "ABCDE"
+  ],
+  "excluded": {
+    "ABCD-": "imbalance",
+    "----E": "imbalance"
+  },
+  "scope": "We inspected the growth history and geometric admissibility of all 32 subsets first. The initial gear, two prefixes and the full repair are measured controls. No policy evaluation or inference about a new family.",
+  "geometry": "Take every subset of whole chains, reset to the parent, fill precisely those carbon sites simultaneously and rebuild all hydrogens. Keep all earlier geometry checks, including at most 0.05 angstrom shift of the lateral center of mass. Balance only the finished design. Verify the fixed supports and composition including the driver. Disallow partial chains, new sites or other corrections.",
+  "measurement": "Evaluate every admissible drawing under the original whole-rim static test, at zero temperature with 0.5 degree travel in each direction. Require the two signed cycles and return limits. Keep unresolved trials out of the passes. Repeat the saved states and earlier controls exactly. Reconstruct every force and torque from the archived positions. Report failures and interrupted runs.",
+  "primary": "Find every lightest passing drawing by total moving mass including hydrogen. Report how much the original five-chain pass can spare. List counts and comparable masks by mass.",
+  "secondary": "Compare each single insertion across all pairs of admissible subsets for which both grades are resolved. Report paired worst absolute deflection changes, including gains, losses, ties, pass changes and omissions. Distinguish a contribution to balance from a measured effect on stiffness. Keep all unresolved outcomes visible.",
+  "limits": "Only 32 subsets of five chains from a single known search path. No conclusion about the global minimum, isolated-chain causality, room-temperature behavior, local actuation or rolling contact."
+}
