@@ -224,3 +224,49 @@ FIT=$(shasum -a 256 reports/pattern-fit.json | cut -d' ' -f1)
 python scripts/workshop/pattern_players.py --fit "$FIT" --models "$WORK/whole-models" \
   --output "$WORK/whole-choices" --checkpoints "$CHECKPOINTS" --verify
 ```
+
+## Did self-play improve the complete gear?
+
+**Yes against supervision, with a qualification.** On the 480 test requests, the three paired self-play seeds cut mean worst-load error by **3.42%** compared with their supervised starting points. Training against uniformly random loads did better than self-play, and the unchanged GPT-OSS-120B did better than either. One fixed repeated tooth gave almost the same score as the unchanged model.
+
+| Choice available before test measurements | Average cost | Worst-load cost | RMS error over all loads, pN nm |
+| --- | ---: | ---: | ---: |
+| GPT-OSS-120B | 29,988.31 | 33,284.54 | 173.17 |
+| Supervised | 32,862.27 | 35,734.17 | 181.28 |
+| Uniform opponent | 31,240.85 | 33,890.71 | 176.75 |
+| Self-play | 31,787.77 | 34,510.53 | 178.29 |
+| Repeated tooth chosen on the nominal mounting | 29,981.03 | 33,306.89 | 173.15 |
+| Irregular pattern chosen on the nominal mounting | 35,800.34 | 39,541.18 | 189.21 |
+| Nearest training winner | 35,586.72 | 38,889.91 | 188.64 |
+| Most common training choice at each tooth | 32,354.98 | 34,921.42 | 179.87 |
+| Most common choice at each tooth by register | 35,037.27 | 38,027.21 | 187.18 |
+| One optimized training pattern per register | 34,763.06 | 37,493.00 | 186.45 |
+
+Both cost columns are squared torque error in (pN nm)². The second takes the worst of the eight loads on each request before averaging. Average the three seeds equally. All 9,120 submissions including hindsight controls finished all eight loads with no balance penalty, missing pose or clipping. The same 480 questions recur across seeds and methods. The four offsets share many load conditions.
+
+Self-play improved on supervision for 401 requests and regressed for 79 after averaging the seeds within each request. At the three seeds separately, the differences in worst-load cost were −645.14, −1,332.69 and −1,693.11. The difference favored self-play at every offset and seven of eight registers. **The uniform-opponent branch beat self-play on all 480 requests** after averaging the seeds. Against the unchanged model, self-play won five.
+
+The trained tester almost always chose the negative load of greatest magnitude. Against its own designer it found a worst load **614 times in 1,440 plays**. Its average chosen cost was 32,949.66 against a uniform expectation of 31,787.77 and the maximum of 34,510.53. This gives the designer a narrower training opponent than the worst-case evaluation. The [paired results](../reports/whole-pattern.json) and [per-request choices and costs](../reports/pattern-grades.json.gz) keep each individual run.
+
+## Did the teeth need to repeat?
+
+With the test measurements available, choosing the teeth independently reduced mean squared error by **2.60%** against the best repeated tooth. Each row below optimizes the mean over eight loads. We also measured the resulting worst load.
+
+| Hindsight choice | Average cost | Worst-load cost | Distinct patterns |
+| --- | ---: | ---: | ---: |
+| One repeated tooth | 29,955.90 | 33,018.03 | 2 |
+| Repeating unit of up to four teeth | 29,907.37 | 32,988.10 | 8 |
+| All sixteen teeth | 29,176.57 | 31,866.03 | 60 |
+
+**All 480** full-pattern winners used a complete period of sixteen teeth. Each strictly improved the mean over both shorter-repeat controls. On worst-load cost the full-pattern mean winner beat the repeated tooth on 427 requests and lost on 53. When constrained to a repeated tooth the optimizer chose cut 1 on 375 requests and cut 0 on 105.
+
+The [direct check](../reports/pattern-checks.json) reproduced all 65,536 original rounded torque readings on 32 complete assemblies. Doubling the angle count, doubling the number of lag intervals and refining the roots gave the following results on eight requests from the first seed. The largest absolute residual after bisection was below 0.000000021 pN nm.
+
+| Drawing | Worst cost at 256 angles | Worst cost at 512 angles |
+| --- | ---: | ---: |
+| Supervised | 36,064.01 | 36,188.45 |
+| Self-play | 34,478.20 | 34,037.94 |
+| Nominal repeated | 33,309.16 | 32,218.69 |
+| Nominal irregular | 39,820.17 | 36,217.58 |
+
+This check covers four specified policies. The 60 hindsight patterns were outside its remit. The advantage of irregular patterns on the sampled grid needs a direct test between those angles, especially given the [earlier reversal](mixed-teeth.md#what-happened-between-the-sampled-angles). The next training test gives each player [measurements of individual edits](tooth-combinations.md).

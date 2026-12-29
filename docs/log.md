@@ -3737,3 +3737,7 @@ Two separate geometric and spring screens on the Spark gave the [same 68 nominat
 ## 2026-12-29 · Check the force comparison before running it
 
 Both [lineup checks](force-choices.md#reproduce-the-comparison) recovered the seven known AIREBO results, four passes and three failures. A one-molecule test left three settings indistinguishable. A two-molecule test exercises both the interatomic term and torsions. All five energies differed, the resultant force norms were below 10⁻⁸ eV/Å and the numerical energy differences matched the forces along the selected direction. Seven tests passed on the Spark. The eighth needs the new measurements.
+
+## 2026-12-29 · Compare 9,120 whole-gear submissions
+
+The [paired comparison](whole-pattern.md#did-self-play-improve-the-complete-gear) covers 480 requests across four new offset pairs. After averaging seeds, self-play had lower worst-load cost than supervision on 401 requests. It lost all 480 to training against uniform loads. In hindsight all 480 mean optima used a full sixteen-tooth period. Their mean error cost was 2.60% lower than the best repeated tooth. All 65,536 matched readings of 32 directly measured assemblies agreed exactly with the local calculation. The Spark verified the optimizer in both directions and passed 100 focused tests.
