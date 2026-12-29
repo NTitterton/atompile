@@ -99,3 +99,23 @@ python scripts/workshop/exchange_prefix.py tokens --verify --inventory "$INVENTO
 python scripts/workshop/exchange_prefix.py cache --record --inventory "$INVENTORY" \
     --tokens "$TOKENS" --cache "$CACHE" --checkpoints "$CHECKPOINTS"
 ```
+
+## Train both players
+
+For a removal `i` and restoration `j`, let `z` be the difference between the A and B logits at each chain. The designer’s weight on a legal trade is proportional to `exp(z[i] + z[j])`. Every other pair has weight zero. The mask couples the two decisions. A popular source with only one legal destination need not have a large marginal probability.
+
+Let `g` be the rounded gain in stiffness relative to the parent, in ppm. Use `g / (2000 + abs(g))` as the reward for the loaded sector. This gives ½ for a gain of 0.2% and −½ for a loss of 0.2%. Take the average of the lowest reward and the reward at the tester’s chosen sector. The [training loss](../src/nanollm/workshop/exchange_reward.py) averages over each legal trade and all eight attacks exactly. The designer maximizes this expectation. The tester minimizes it. Each update holds the opposing distribution fixed when taking the gradient. The forward KL penalties are 0.025 relative to the supervised policy and 0.05 relative to the uniform tester, respectively.
+
+The [fit](../src/nanollm/workshop/exchange_fit.py) uses four supervised epochs. It reloads the same supervised weights for each of two six-epoch runs with separate optimizers. One uses the uniform tester, the other learns the tester from a uniform initial policy. Scores for the tester are eight logits minus the unchanged checkpoint’s eight logits on the *same batch*. The [replay](../src/nanollm/workshop/exchange_audit.py) checks every training objective against [an independent NumPy calculation](../src/atompile/exchange_strategy.py), including the final short update. Its inputs include only the original eight training loads. Neither shifted gains nor evaluation outcomes enter training.
+
+After the training measurements are complete, hash `reports/exchange-train.json` into `TRAINING`. Use a separate directory for the fitted weights. Run the replay twice to write and then check the receipt.
+
+```sh
+python scripts/workshop/exchange_fit.py fit --inventory "$INVENTORY" --tokens "$TOKENS" \
+    --training "$TRAINING" --checkpoints "$CHECKPOINTS" --cache "$CACHE" --output "$WEIGHTS"
+for phase in record verify
+do
+    python scripts/workshop/exchange_fit.py "$phase" --inventory "$INVENTORY" --tokens "$TOKENS" \
+        --training "$TRAINING" --checkpoints "$CHECKPOINTS" --output "$WEIGHTS"
+done
+```

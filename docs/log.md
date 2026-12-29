@@ -3699,3 +3699,7 @@ On one previously measured [training gear](open-exchange.md#check-the-numerical-
 ## 2026-12-29 · Read a chain before combining it with another
 
 The [new prompts](open-exchange.md#what-does-the-model-see) fit 191 signed locations and the tester in 1,276 tokens. On the first 89 completed training inventories, both orders gave the same query positions for 81,895 possible trades. Of those, 536 duplicated another trade’s pair of rounded descriptions on the same drawing. These inventories were processed in descending order of candidate count. Twenty-nine tests passed. The test of the full token receipt remains pending.
+
+## 2026-12-29 · Verify the masked game before training
+
+On a [synthetic exercise](../tests/test_exchange_audit.py) with a short final batch, the replay covered all 32 updates and 340 examples. Mean losses agreed within 10⁻¹¹ per epoch. In a separate [test with two and three legal choices](../tests/test_exchange_reward.py), both gradients agreed with finite differences. On the Spark 36 checks passed. Two await complete inventories and fitted players.
