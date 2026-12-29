@@ -3203,3 +3203,7 @@ One [equal-mass design](material-swaps.md#did-either-ordering-reach-80-in-the-sp
 ## 2026-12-29 · Fix every Rebuild proposal before the first repair
 
 After 3,072 opening launches the [Rebuild designers](rebuild.md#what-did-the-designers-propose) chose repairs from the observed reports and from reports with directions swapped. Of the 861 changed inputs across three seeds, 265 changed the self-play choice. Every tester picked action 7. The predictions and control choices are fixed before measuring the alternative machines.
+
+## 2026-12-29 · Measure the compliant gear exercise
+
+The [lightest passing pair](compliance.md#which-designs-passed-both-cycles) weighed 122,318.586 Da. Five passed, one was too stiff, four were too flexible and one reached the angle limit. All 99 points repeated. A [separate audit](compliance.md#check-the-torque-from-energies-alone) checked 1,010,187 positions and forces in their original order. The first energy-based torque cross-check missed a 0.1 pN nm threshold at one point. At 40 and 20 µrad the maximum disagreement was 0.0196 pN nm. We retained every step size and the original verdicts. All 33 focused tests passed on the Spark.

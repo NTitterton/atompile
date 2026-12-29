@@ -30,7 +30,7 @@
 | [Mounting changes](mounting-changes.md) | When the teeth stay the same, how much of the change comes from shaft spacing, axial offset and starting register? |
 | [Designer updates](controls.md#did-updating-gpt-oss-improve-the-machine) | Updating GPT-OSS passed all four starts on 144 installations, frozen GPT-OSS on 137. The score difference was inconclusive. [Repeat the comparison](controls.md#compare-the-designs-from-the-public-tables). |
 | [A steady torque](fixed-torque.md#what-happened-when-the-motor-could-slow-down) | Only 10 of 192 self-play installations passed all four starts. [Rebuild positions and velocities in ASE](fixed-torque.md#replay-a-launch-as-atoms). |
-| [A compliant gear](compliance.md) | Can the rim turn far enough in each direction and come back when the load is released? Rank the passing machines by mass and [continue cutting](lighter-gears.md). |
+| [A compliant gear](compliance.md) | [Five of eleven](compliance.md#which-designs-passed-both-cycles) passed two load and release cycles. The lightest weighs 10.28% less than the reference pair. [Continue cutting](lighter-gears.md). |
 | [Five Loads](five-loads.md) | Which of twelve pairs can deliver the most torque within a common mass, space and energy budget? |
 | [Brake torque and power](brake.md) | Recover the mean resisting torque and the share of brake work due to changes in output speed. |
 | [Mounting Repeats](mounting-repeats.md#what-changed-at-a-smaller-step) | The change from 5 to 1.25 fs reversed 315 of 3,048 torque decisions and left 12 of 128 sites with no common winner. [Try the training labels](mounting-repeats.md#check-the-labels-without-a-model) or [combine training editions](installation-groups.md). |

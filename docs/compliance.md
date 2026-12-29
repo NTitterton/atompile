@@ -61,3 +61,49 @@ python scripts/workshop/compliance.py --check cycle.json
 ```
 
 The last command checks the score from stored readings without running LAMMPS. Omit `--states` on both of the first two commands to skip saving the full atom arrays. Each binary file holds six little-endian float64 values per finished follower site in its original local order. Read positions in Å and then forces in eV/Å. Forces include the interactions of the gear atoms only. Each point has a SHA-256 of those bytes. Include [Tom Moore’s license](../third_party/Diamond_Machine_Parts.LICENSE) with exported structures.
+
+## Which designs passed both cycles?
+
+**Five of the eleven passed.** The lightest of them, spring-varied, weighs 122,318.586 Da with the driver. It saves 14,016.582 Da or 10.28% of the starting mass. The same design wins under both mass limits. The [next search](lighter-gears.md) tests how much further the mass can come down.
+
+The table gives the signed unloaded angle relative to the drawing, then the range of the four deflections in the requested direction, all in millidegrees. The target range is 20 to 40 millidegrees. These [measurements](../reports/compliance.json) used 24,359 objective evaluations in the first pass. All 99 points repeated on the same Spark.
+
+| H16 body | Pair mass, Da | Unloaded, m° | Deflection, m° | Result |
+| --- | ---: | ---: | ---: | --- |
+| Reference | 136,335.168 | +38.804 | 18.815–18.816 | Too stiff |
+| Ring | 122,569.712 | −78.106 | 32.005–32.007 | Pass |
+| Selected | 122,686.300 | −109.808 | ≈41.637 | Too flexible |
+| Spring-ring | 122,643.563 | −482.230 | 30.630 forward only | Unresolved |
+| Spring-varied | 122,318.586 | +401.954 | 32.381–32.440 | Pass |
+| Fixed 240317 | 122,636.070 | −341.442 | 40.834–40.848 | Too flexible |
+| Fixed 240318 | 122,451.788 | −321.627 | 40.690–40.778 | Too flexible |
+| Fixed 240319 | 122,640.102 | −308.735 | 41.149–41.181 | Too flexible |
+| Updated 240317 | 122,698.396 | +9.585 | 26.970–26.974 | Pass |
+| Updated 240318 | 122,668.411 | +208.606 | 25.833–25.835 | Pass |
+| Updated 240319 | 122,662.363 | +137.267 | 27.085–27.141 | Pass |
+
+The [updated shapes](body-topology.md#did-updating-the-map-help) all passed and their fixed-map counterparts all bent too far. Among the ten resolved designs the largest return error was under 0.001 millidegrees and the largest remaining displacement of any site was under 0.000033 Å. No original bond crossed its outer cutoff and no new pair entered the inner cutoff. These observations hold at the sampled configurations.
+
+Spring-ring started less than 18 millidegrees from the negative angle limit. On the two reverse loads the solver stopped there. The rim held about −578 and −580 pN nm against a request for −1,000. The two apparent shortfalls in deflection cannot be scored as physical failures.
+
+## Check the torque from energies alone
+
+The [state audit](../reports/compliance-audit.json) used the 1,010,187 stored positions and internal forces across all 99 points. We recalculated the angle from the rim coordinates, summed the torques about the shaft, checked continuity between loads and evaluated AIREBO in the original site order. The largest discrepancies were below 0.0000000005 eV in energy and 0.00000000000005 eV/Å in a force component. These checks reproduce what was measured, including the two points at the angle limit.
+
+An extra check rotates the rim a little in each direction with every other site held still. The centered difference of potential energy estimates the holding torque. For steps $h$ and $h/2$, combine the two derivatives as $(4D(h/2)-D(h))/3$. The difference from the force calculation tests the derivative at the recorded point. The original pass criterion concerns the difference between the **measured holding torque and requested load**.
+
+One energy estimate missed an extra 0.1 pN nm cross-check. On the reference gear's second release the force calculation gave −0.0022 pN nm and the energy estimate gave −0.1152. We kept this result and [repeated the comparison at five step sizes](../reports/torque-probes.json). The smallest perturbation gave the largest discrepancy. At very small angles the derivative amplifies small errors in the difference of two large energies.
+
+| Steps, µrad | Median absolute discrepancy, pN nm | Maximum, pN nm | Over 0.1 pN nm |
+| --- | ---: | ---: | ---: |
+| 80 and 40 | 0.0294 | 0.0705 | 0 |
+| 40 and 20 | 0.0060 | 0.0196 | 0 |
+| 20 and 10 | 0.0094 | 0.0737 | 0 |
+| 10 and 5, original | 0.0171 | 0.1130 | 1 |
+
+All four pairs used the same static states. This is a numerical check within one potential. Both the audit and the five-step comparison repeated in a second process. To repeat the checks with the position and force files from the reproduction commands above, put `cycle.json` at `reports/compliance.json` or use the original report from Git.
+
+```sh
+python scripts/workshop/check_compliance.py --states runs/cycle --verify reports/compliance-audit.json
+python scripts/workshop/torque_probes.py --states runs/cycle --verify reports/torque-probes.json
+```
