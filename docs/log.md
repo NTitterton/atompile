@@ -3347,3 +3347,7 @@ The [Elastic Gears reader](elastic-gears.md) recovered 108 equilibrium points on
 ## 2026-12-29 · Freeze a mixed practice set
 
 We published [384 design and prediction questions](machine-practice.md) across seven events before grading the outstanding physical runs. The Spark reproduced both prompt lists and checked the actual token counts. A separate permutation changes the order of every six-way design question. Five checks passed, including the match between displayed and full-precision deflection verdicts. These questions share sources with earlier experiments. Keep them for practice and reserve unseen drawings for an independent comparison.
+
+## 2026-12-29 · Rehearse a complete practice scorecard
+
+The [practice scorer](machine-practice.md#check-the-scoring-rules) passed 19 Spark checks. They include a new failure after a coarse improvement, a missing answer, a duplicate, a false “none”, a probability-only error and two letters for the same physical choice. All four controls ran on the full set with synthetic labels for the unfinished studies. No new measured launch or test response was read for this rehearsal.

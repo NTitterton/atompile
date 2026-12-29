@@ -42,3 +42,18 @@ The Spark checked all 672 prompt strings with the frozen GPT-OSS tokenizer. They
 Retire these cases from any independent ranking. Make a new set of installations and geometry families that were never in training, prompts, the gallery or development runs. Lock submissions before exposing the measurements. Benchmark generating a new geometry separately from choosing among a few alternatives. A selector that wins every public practice question has yet to demonstrate that it can invent a better machine.
 
 The [benchmark plan](../project-design.md#how-to-compare-current-llms) includes current external models once the scored tasks, providers and costs are agreed. This practice run uses only local project hardware. The elastic and rigid simulations have different assumptions and do not demonstrate operation under combined bending and contact.
+
+## Check the scoring rules
+
+The [offline scorer](../src/atompile/practice.py) runs on Python’s standard library. The [answer builder](../src/nanollm/workshop/practice_results.py) reads the measurements and the three game archives. It recomputes the Five Loads curves from all 7,680 starts, checks that the installation and sector prompts match the archived prompts, and applies each proposed repair to the original coarse screen. These routines are fixed before opening the outstanding evaluations.
+
+| Control | How to choose |
+| --- | --- |
+| First letter | Always A in the displayed order |
+| Uniform | Exact expectation over a random letter, independent between presentations. Assign probability 1/6 to a forecast pass. |
+| Rule | Take the highest affordable nominal brake, solve the visible cycle limits directly, or assume each new rim still meets the old interior’s criteria. For the remaining events predict a pass, use the standard corrected mounting E, retry with the original A or maximize estimated whole-rim gain minus loss. |
+| Best listed | Use the complete measurements. This ceiling can include a correct decision to reject every listed machine. |
+
+The rule chooses a **physical** option, so reordering a menu keeps the original move. The first-letter control always picks a different row on reordering. For the installations, two rows can have exactly the same corrected geometry. We count repeated rows and repeated physical choices separately. For a repair we also count whether the same machine was installed. The acceptance gate can keep the draft for two very different proposals.
+
+The scorer counts a missing, duplicated or invalid response as a miss. It cannot earn an exact choice, successful start or stable decision. An invalid forecast gets the maximum squared probability error of one. A forfeited repair scores zero against the original draft. Its unplayed starts are separate from measured regressions. The achieved physical averages use qualifying submissions only and can be absent. Primary regret on those submissions is the torque shortfall in pN nm, excess mass in Da or excess diameter in Å relative to the best feasible option in that question. Diameter ties can therefore have zero primary regret but different masses.
