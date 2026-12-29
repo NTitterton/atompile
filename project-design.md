@@ -6,6 +6,20 @@ Given dimensions, load, allowable mounting error and a goal, can a model propose
 
 The intended output is geometry with a measured response. Code generation was the focus of the earlier project, preserved at `archive/lammps-v0.2`. The replacement separates atom-level evidence, a physics environment and the trained designer. Each can be used independently.
 
+### Would an optimized machine still look like a familiar gear?
+
+Moore’s [diamond machine parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3) give us a starting point and an engineering control. The motivation for the project is to find out what changes when a designer can work at atomic scale without having to reproduce the square edges, repeated teeth or solid bodies of familiar machinery. A part might evolve an irregular contact surface, a hollow interior or a pattern of ribs. It might also recover a regular shape because it must transmit a load at every angle. Let the measurements decide.
+
+A useful first comparison would hold the shafts, material, target ratio, load, speed, environment, input energy and search budget fixed. Test three levels of design freedom.
+
+1. Tune the mounting of the original pair.
+2. Let the designer change a tooth profile while repeating it around the rim.
+3. Allow independent edits around the rim and through the body. Keep the interfaces fixed. Permit a population of variants to evolve by adding, removing and moving bonded groups, with a learned proposer and ordinary search competing under the same rules.
+
+The free search can always submit a conventional part. Give **no points for looking unusual**. Keep each passing design unless another carries at least as much load at equal or lower mass and improves on one of those measures. Compare with and without the extra freedom at each budget. For any surprising shape, put back the missing material or restore symmetry one edit at a time and measure what the change actually bought.
+
+A broken symmetry also breaks a shortcut in the simulation. Test the entire repeat of the two rotors, including different initial registers and reverse starts. Reject disconnected fragments, invalid bonding and interfering parts. Recompute masses, centers of mass and inertias after every edit. Measure imbalance and shaft loads. A rigid body can make a very thin support appear unbeatable because it cannot bend or break. Require flexible tests with the intended supports and loads before crediting thin structures, elastic mechanisms or durability. The present [tooth choices](docs/rebuild.md#what-can-change) cover only a small part of this search space.
+
 ## 1. AtomPile
 
 The [catalog](sources/catalog.json) records authorship, upstream location, version, license, format and role. The [object lock](sources/objects.csv) includes URLs, exact byte counts and source checksums. Refresh it in scratch with `python scripts/lock_sources.py`. Review changes before using a new version. Source objects and accepted frames are different units of accounting.
@@ -213,9 +227,27 @@ The next product goal is one site where someone can **see a machine, try it, and
 
 For the gallery, render the actual atomic coordinates from a named run. Start with a clear view of both rotors and a close view of the teeth at a critical instant. Give corresponding designs the same camera, scale and load. Pair the image with a short result such as the fraction of installations that passed every start, delivered work on common successes and a link to the moving assembly. Credit the source CAD and distinguish simulation from physical validation. Include cases where a simpler design wins.
 
+### What belongs in the benchmark?
+
+Give each model a scorecard across different kinds of tasks. An example brief might say, “Use the same two shafts. You have 80% of the reference mass and must fit inside its swept envelope. What is the largest load you can drive through a full repeat in either direction?” The 80% figure illustrates the format. Establish feasible ranges on practice machines before freezing the scored briefs.
+
+| Event | Fixed by the brief | What to measure |
+| --- | --- | --- |
+| Most output | Mass limit, space limit or both, input limits, speed band, ratio and minimum duration | Largest sustained opposing torque on a common load schedule. Also report useful work and power. A momentary torque spike earns no credit. |
+| Lightest working gear | Required torque, speed, ratio, fit and passing starts | Minimum total moving mass among machines meeting every requirement. Count caps and attachments. |
+| Smallest working gear | Same service requirements and specified mounting interfaces | Minimum swept diameter, thickness or occupied envelope, as named in the brief. Check clearance over the whole motion. |
+| Elastic response | Required load range, angular deflection band, return tolerance and number of cycles | Does the gear deflect and recover as specified? Compare mass among passing designs using a flexible solver. |
+| Predict a failure | One assembly, initial state and load, with no simulator call | Predict pass or fail, identify the first violated limit and give a probability of success. Report the fraction of actual passes and actual failures identified correctly, plus the mean squared error of the probabilities. |
+| Meet a requirement | One design brief with hard tolerances and a fixed attempt budget | Pass or fail on unseen starts. Include reverse from rest, mounting errors and starts in motion. |
+| Repair a failure | A measured draft and one edit opportunity | Change in pass rate and useful work after repair, including any new failures on starts the draft passed. |
+
+Publish **mass, size, load and reliability together** for each machine, with units and conditions. Define the moving assembly and any exempt fixture before scoring. Use the union of occupied space through the full motion, including clearance, for size. Keep the input source, startup energy, load and measurement window explicit. Score all submissions on feasibility first, then compare performance at matched budgets. Report how often each method produced any passing design. A model with one light success and many failures should be easy to spot.
+
+Use separate events for predicting, choosing, generating and repairing. For example, [Shims](docs/shims.md) is a useful practice case for predicting starts and choosing mountings. Its six options use the same two rotors, so it cannot test lightweight design. The current rigid simulator can screen geometry and motion. It cannot score elastic compliance.
+
 ### How to compare current LLMs
 
-Start with two tasks. In the first, submit a single machine for a specified load and tolerance. In the second, see a draft’s measured failures and submit one revision. Use the same machine representation, information, tool access and simulation budget within each task. Score selecting an offered design separately from proposing new geometry.
+For the design and repair events, compare a single submission for a specified load and tolerance with one revision after seeing a draft’s measured failures. Use the same machine representation, information, tool access and simulation budget within each task. Score selecting an offered design separately from proposing new geometry.
 
 1. Publish practice cases and an offline scorer. Hold out fresh installations by [group](docs/installation-groups.md) and reserve different geometry families for a transfer test. Exclude training repeats, gallery examples and public demonstration answers from the scored set.
 2. Freeze the evaluator, operating ranges, scoring rules and budget before collecting predictions. Record model and adapter revisions, date, prompts, decoding settings, retries, invalid answers, latency and cost. Compare the unmodified GPT-OSS checkpoint, supervised and self-play variants, current external models and simple engineering or search baselines.

@@ -3089,3 +3089,5 @@ We also fixed the rule for showing individual machines. Take the first held-out 
 ## 2026-12-29 · Plan a shared site and a model benchmark
 
 Recorded the [site and benchmark roadmap](../project-design.md#a-public-site-for-atompile-and-the-machines). The intended site brings together AtomPile, the GPT-OSS fine-tune, images and replays of optimized machines, and a comparison with current LLMs. Public gallery examples can become practice cases. Use fresh sites for scoring. The current Mounting Repeats and Rebuild protocols remain unchanged.
+
+The [design hypothesis](../project-design.md#would-an-optimized-machine-still-look-like-a-familiar-gear) asks whether relaxing repeated shapes leads to better machines at atomic scale. The [benchmark plan](../project-design.md#what-belongs-in-the-benchmark) now covers sustained output at a mass or size budget, minimum mass and size at a required performance, elastic response, pass prediction, pass/fail design and a repair. These are future events. No benchmark scores or changes to the current simulations follow from this plan.
