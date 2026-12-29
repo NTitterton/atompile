@@ -37,6 +37,7 @@
 | [From an edit to a force measurement](elastic-gears.md) | Follow the carbon IDs through each change, check the stored force on each atom and distinguish the two definitions of applied torque. |
 | [Flexible teeth in contact](loaded-mesh.md) | Check whether a pattern that reduces torque variation on rigid bodies keeps the advantage after both gears deform together. |
 | [Minimum follower diameter](small-rim.md) | Can any of nine smaller tooth shapes meet the same deflection and recovery requirements? Do the gears engage when they return to the drive? |
+| [Designing all sixteen teeth](whole-pattern.md) | Can a model choose an entire pattern at once and withstand a second model's choice of load? |
 | [Individual tooth shapes](mixed-teeth.md) | Of over four billion equal-mass patterns, an [irregular one](mixed-teeth.md#did-a-repeating-pattern-win) reduced stationary torque error by 3.09% against the best uniform control on the search grid. |
 | [Five Loads](five-loads.md) | Which of twelve pairs can deliver the most torque within a common mass, space and energy budget? |
 | [Brake torque and power](brake.md) | Recover the mean resisting torque and the share of brake work due to changes in output speed. |

@@ -1,0 +1,42 @@
+# Can GPT-OSS design all sixteen teeth?
+
+A designer sees a mounting, a torque range and the register between two shafts. It chooses one of four cuts at **every** tooth of a 16-tooth gear. A second player, the tester, chooses one of eight signed output torques at the same time. Neither sees the other's move. Each reply specifies a complete machine and a stress test. There is no list of candidate machines or feedback from earlier attempts.
+
+Try the [shape editor](../examples/assembly/patterns.html) to see the original mounting. We keep that [hollow body, mass, axle and library of cuts](mixed-teeth.md#what-is-allowed-to-change) fixed. The pair weighs 115,570.736 Da. Tooth i gets cut 0, 1, 2 or 3 in the order lower+, lower−, upper+, upper− of the row **left out**. A result is a string of sixteen base-four digits. The first refers to tooth 0. Uneven spacing of voids and irregular teeth are permitted. Neither earns points by itself.
+
+## What can change?
+
+The [rules](../configs/whole-pattern.json), [request ledger](../reports/pattern-inputs.json) and [prompt](../src/atompile/whole_pattern.py) fix a within-family comparison. Neither the four test offsets nor their signed torques appear in training. The test angles fall halfway between training angles. All drawings descend from the same gear pair. Both phases and the nominal mounting are already known from other studies. This tests interpolation at new combinations of conditions.
+
+| Partition | Pairs of offsets | Registers per pair | Load bands per site | Signed torques across bands | Requests |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Training | 8 | 8 | 16 | 38 | 1,024 |
+| Test | 4 | 8 | 15 | 36 | 480 |
+
+Apply each offset pair to the shaft spacing of 81.5 Å and axial offset of −5.75 Å. The maximum changes are 0.1 Å and 0.3 Å respectively. Adjacent bands share three of four magnitudes. For example, the first training band uses both signs of 700, 725, 750 and 775 pN nm. The tester may choose either direction. The first test band starts at 712 pN nm. Number placements by offset pair in the published order, then register 0 through 7, then increasing lower torque. A register change of eight tooth pitches would just shift the starting point by one revolution of the eight-tooth driver on this full-turn grid.
+
+For each submitted design, evaluate all eight tester choices. Hold one torque fixed through a nominal follower turn of 16 driver pitches. At each of 256 driver angles find a stationary follower with the original [lag and contact rules](mixed-teeth.md). The error is the required input torque minus half the signed output load. Round to the nearest 0.001 pN nm with ties to even. Cap the magnitude at 3,000 pN nm before squaring. If the pose fails, charge 6,000 squared instead. Average across the angles. Add 6,000 squared once to this average if the drawing fails the center shift bound. A model submission stands even when it fails.
+
+**Primary comparison.** For each request and each paired seed, subtract the supervised designer's worst cost from the self-play designer's worst cost over all eight torques. Average the differences, weighting every request equally. Lower is better. The trained tester does not choose which scores count in that comparison. We will also show the non-adversarial branch, each seed, tester performance, the average over loads and unpenalized errors on complete cases. The 480 questions share only four new displacement pairs. Count those dependencies when interpreting any gain.
+
+## How can we train against that many machines?
+
+At the closest shaft spacing the edited interior remains at least 15.45 Å from the other gear. The largest pair cutoff is 10.2 Å. The [geometric check](../src/nanollm/workshop/pattern_inputs.py) also bounds the angular reach of every tip atom, allowing any lag up to 0.35 tooth pitch. It ignores the axial separation and treats the driver as a solid disk. Across both grids, 236 of 512 angles can involve at most three consecutive variable groups. The other 276 need at most four. Increasing the span only increases the separation here. The fixed atoms remain in the force calculation.
+
+We can tabulate each local combination and add its error to one window around the ring. Assignments on other teeth have the same response at that angle. We still have to choose **one** pattern that works around the entire turn. Use exact cyclic elimination to find the lowest mean cost over all eight loads. Reject the 17,619 designs outside the 0.05 Å center bound. On ties pick the smallest base-four number. This gives supervised targets. A target that minimizes the average need not minimize the worst cost.
+
+The two policies will each start from GPT-OSS-120B. Only rank-16 adapters on the last block's attention projections change. One prompt contains fixed markers for tooth 0 through 15 followed by T for the tester. Each tooth gets its own distribution over four digits. A query sees no earlier answers. For a fixed prompt, the probability of a particular pattern is the product of its sixteen digit probabilities. The tester predicts one digit from 0 to 7, using its change in logits from the original model.
+
+For each of three seeds, teach the designer for four epochs. Copy its weights to two branches. Train one for six epochs against uniform loads. In the other, update both designer and tester for six epochs, treating the opponent as fixed for each gradient. The expected cost sums over every assignment in each local window and every unbalanced assignment in the separate list. The policy gradient can use the exact distribution of drawings under this model. No gradient through the atomic force code is required. Submit the first most likely digit at each position using the last checkpoints.
+
+## What would it have to beat?
+
+Compare with the unchanged checkpoint, both nominal winners, the nearest training winner, the most common training choice at each tooth overall and by register, and the best single pattern for each register across its training games. Distances use only the same register and squared differences in shaft spacing, axial offset and lower torque scaled by 0.1 Å, 0.3 Å and 375 pN nm. Resolve ties by earlier training order or smaller digit. The controls see no test measurements.
+
+After the submissions are frozen, also compute the best repeated tooth, the best period-four pattern including shorter repeats and the best unrestricted balanced assembly for each test request. Mark them as hindsight choices. Each minimizes **mean** cost. None of these establishes an optimum for worst-load cost.
+
+The [verification plan](../configs/whole-pattern.json) calls for a separate nominal control before training, two runs of each placement, full-gear checks on specified submissions and a second angular grid with a finer torque calculation. The score measures smoothness of the rigid stationary input reaction. Establishing efficiency, compliant motion or physical feasibility needs other tests.
+
+```sh
+python scripts/workshop/pattern_inputs.py --verify
+```

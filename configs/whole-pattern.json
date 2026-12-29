@@ -1,0 +1,187 @@
+{
+  "version": "whole-pattern-1",
+  "mixed_teeth": "6ac8b30fbd6c4d8190efb0eb3b3724a3ef0d0f1e9ae9118074dd8d82c70fb9f6",
+  "nominal": "8ab47c0bda843fd3fff4a8881b5546b4b8ac46781e8b5db8fa514bf3dddf31b6",
+  "landscape": "d29c2d316c1ea2220544eeec2a7099e8d0247be5f7a325fe2c3ca1422764aea2",
+  "game": "Choose all sixteen surface cuts independently at the original equal mass. Use one prompt, no candidate patterns or simulator feedback. A tester chooses a signed output torque at the same time. Keep the original carbon scaffold, caps, masses, balance and contact rules of Mixed Teeth. Frozen reference results on the nominal installation are public.",
+  "base_milliangstrom": [
+    81500,
+    -5750
+  ],
+  "registers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "train": {
+    "offsets_milliangstrom": [
+      [
+        100,
+        0
+      ],
+      [
+        70,
+        210
+      ],
+      [
+        0,
+        300
+      ],
+      [
+        -70,
+        210
+      ],
+      [
+        -100,
+        0
+      ],
+      [
+        -70,
+        -210
+      ],
+      [
+        0,
+        -300
+      ],
+      [
+        70,
+        -210
+      ]
+    ],
+    "first_load_pN_nm": 700,
+    "bands": 16,
+    "phase_32": 0
+  },
+  "test": {
+    "offsets_milliangstrom": [
+      [
+        92,
+        115
+      ],
+      [
+        -38,
+        277
+      ],
+      [
+        -92,
+        -115
+      ],
+      [
+        38,
+        -277
+      ]
+    ],
+    "first_load_pN_nm": 712,
+    "bands": 15,
+    "phase_32": 1
+  },
+  "load_step_pN_nm": 25,
+  "conditions": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      -1
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      -1
+    ]
+  ],
+  "angles": 256,
+  "lag_samples": 701,
+  "rounding": 1000,
+  "clip_pN_nm": 3000,
+  "miss_pN_nm": 6000,
+  "illegal_pN_nm": 6000,
+  "scale_pN_nm": 200,
+  "loss": "Each tester choice uses a full nominal follower turn at the same torque. Use squared signed error relative to half the load, clipped at 3000 pN nm in magnitude, rounded in 0.001 pN nm before squaring. A missing or rejected pose costs the square of 6000 pN nm. Average across 256 angles. Add the square of 6000 pN nm to this mean if combined lateral drift exceeds 0.05 angstrom. This last charge is independent of the tester. Keep miss and balance counts, real unpenalized RMS on fully usable designs and clipping counts.",
+  "teacher": "Use exact cyclic elimination for the minimum balanced mean cost across the eight signed loads. Break ties by the smallest base-four integer. Train with mean cross entropy over sixteen sites.",
+  "players": "One categorical distribution per tooth at its own causal query, digits 0 through 3. One tester distribution on digits 0 through 7 after the final query. Softmax over the active rows only. The tester uses the residual above its own unmodified logits. Decode by first maximum at each position. Do not repair illegal designs.",
+  "adapter": {
+    "layer": 35,
+    "targets": [
+      "q",
+      "k",
+      "v",
+      "o"
+    ],
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0
+  },
+  "fit": {
+    "seeds": [
+      2731503,
+      2731504,
+      2731505
+    ],
+    "batch": 16,
+    "clip": 1,
+    "supervised_epochs": 4,
+    "game_epochs": 6,
+    "supervised_lr": 0.00015,
+    "game_lr": 0.00005,
+    "tester_lr": 0.00005,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-8,
+    "weight_decay": 0.01,
+    "designer_kl": 0.025,
+    "tester_kl": 0.05
+  },
+  "expectation": "Fork identical supervised weights for a uniform tester and for simultaneous updates with a second GPT-OSS-120B policy. Use the exact product expectation of the local costs and the total probability of the excluded balance list. Reward is negative mean square cost divided by 200 squared. Penalize designer forward KL from supervision averaged over sites, and tester KL from uniform. Detach the other policy for each gradient. Compare the last checkpoints at all three seeds.",
+  "controls": "Before test measurements include the untouched model, the best nominal repeated and unrestricted designs, the mean-optimal pattern of the nearest training request, the modal digits of training winners overall and by register, and a cyclic optimum for the average training table per register. Nearest uses the same register and the sum of squared distances in span, offset and lower load scaled by 100, 300 and 375 respectively. On ties choose the earliest recorded request. After recording new loads compare with the best of four repeated controls, all 256 period-four strings, and the exact minimum among all balanced assignments, each minimizing mean cost over the eight conditions. Keep hindsight separate from predictions.",
+  "primary": "Self-play minus supervised cost on the worst of the eight held-out tester actions, in mean square pN nm. Lower is better. Pair the three seeds on each request and weight requests equally. Report all seeds, same-seed direct branch, average burden, tester success, usable poses, and all eight fully usable, alongside the primary. Report each register separately and do not treat nearby loads at the same placement as independent evidence.",
+  "checks": "Public protocol, requests and atomic identities before training. Record two full contact tables per placement, including failures. Independently compare the locally assembled responses against full direct contact for one fixed nominal pattern and selected test submissions. Freeze fitted digests and all proposals before computing test responses. Check movement of scores at denser angular sampling on a separate fixed subsample. This is a within-family stationary diagnostic. No efficiency, moving or flexible-machine claim.",
+  "recheck": {
+    "site_indices": [
+      0,
+      5,
+      10,
+      15,
+      16,
+      21,
+      26,
+      31
+    ],
+    "band": 7,
+    "players": [
+      "supervised-2731503",
+      "league-2731503",
+      "nominal-uniform",
+      "nominal-indexed"
+    ],
+    "match": "Compare all signed loads against fresh direct calculations at every original angle. Repeat these same choices at 32 positions per pitch starting at zero, 1401 lags and a final torque bisection. Include the original half-step angles. Do not replace the chosen drawings.",
+    "pilot": "Use the original 81500, -5750 milliangstrom at register 5 and the 925 pN nm load to compare the original nominal library at every entry. This pilot is outside both splits."
+  }
+}

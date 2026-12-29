@@ -3451,3 +3451,7 @@ We fixed [four exploratory windows](mixed-teeth.md#what-changes-when-a-cut-chang
 ## 2026-12-29 · Measure how torque redistributes around the rim
 
 The two Spark runs of the [single-cut diagnostic](mixed-teeth.md#the-rest-of-the-rim-can-dominate-the-change) agreed on 144 equilibrium profiles and both holding moments. At the selected positive-load peaks, the unchanged atoms account for most of the change in input moment. The two negative-load peaks show a different split. Off equilibrium, 18 of 72 crossed poses of the two cuts violate a limit. Six local analysis and measurement tests passed. Keep this exploratory comparison separate from held-out designs and motion.
+
+## 2026-12-29 · Freeze the sixteen-tooth design game
+
+Two independent runs produced the same [ledger](../reports/pattern-inputs.json) of 1,024 training and 480 held-out requests. The [Whole Pattern](whole-pattern.md) designer will choose all sixteen cuts in one round. The tester can select a demanding output torque. This requires no candidate patterns from a search at evaluation. The radial bound keeps each angular calculation within four consecutive variable teeth. The balance test recovers 17,619 excluded assignments. All 21 checks passed on the Spark, including the crossed-pose analysis and its synthetic cases. No training or new test torques were needed to fix the request list.
