@@ -83,6 +83,8 @@ do
 done
 ```
 
+You can replay an already measured range in a separate process while other groups are still running. For example, after the first 152 groups finish, run `python scripts/workshop/repeat_rim_groups.py --plan "$PLAN" --root "$STARTS" --workers 2 --start 0 --end 152`. Indices start at zero and exclude the end. Give each process a disjoint range. Finish these jobs before the ordinary `repeat` phase. It checks the completed files, fills every gap and verifies the whole inventory. The [range check](../scripts/workshop/repeat_rim_groups.py) uses the same launch and comparison functions as that phase.
+
 The [first pass](../src/nanollm/workshop/small_rim_drive.py) takes the existing rows for the full-size reference and regular openings. The second runs every launch, including those two controls. Check the two complete passes for exact equality on the same machine. The `check` command alone verifies the final archive using the scalar readings, with no new launch. It checks the operating conditions, time grid, acceptance rules, energy and brake calculation.
 
 The [scorer](../src/atompile/small_rim.py) matches on drive, starting tooth, direction and startup mode. It reports the worse of the two step sizes on a common success. The lower bounds for torque, brake work and power can come from different starts. Mean work with zeros assigns zero to any start that fails either step size. Moving the shafts closer can add passes and lose others, so keep both counts.
