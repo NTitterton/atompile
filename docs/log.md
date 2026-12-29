@@ -3653,3 +3653,11 @@ The [Tooth Combinations reader](combination-tables.md) reconstructed the 49 obse
 ## 2026-12-29 · Recover the Rebuild games and exported designers
 
 Two fresh GPU passes reproduced 70,656 readouts and 9,984 choices on the same Spark. The [archive checks](rebuild.md#how-to-run-the-trained-player) covered all 12 adapters, both directions of feedback, the individual request path and 125,976 training and test starts. The 11 Rebuild test files gave 156 passes. The live public-table test will follow the upload.
+
+## 2026-12-29 · Package the two ways to answer a gear question
+
+The [export and replay tools](tooth-combinations.md#export-the-two-adapter-sets) keep the physical and cost-ranked layouts separate through the last layer. Both reconstructed inputs matched all 1,024 original training games on the Spark, including 33,554,432 integer costs and the per-tooth column order. Fifty-three tests passed. Six wait on the new measurements, trained players and complete packages.
+
+## 2026-12-29 · Bind both tooth experiments to the original component sources
+
+Added the source catalog, object list and original Diamond Machine Parts license to both pending archives. The [publication checks](../src/atompile/pattern_releases.py) compare the inventory, source hashes, optimizer traces, proposed drawings and replay results. The Spark passed 28 archive and player checks. Five that require complete releases or submissions remain pending.

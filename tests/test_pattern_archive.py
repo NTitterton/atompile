@@ -97,7 +97,8 @@ def test_logits():
 
 
 def test_catalog():
-    assert len(pack.sources()) == 12
+    assert len(pack.sources()) == 15
+    assert {"Diamond_Machine_Parts.LICENSE", "catalog.json", "objects.csv"} <= pack.sources().keys()
     assert pack.FIT.name == "pattern-fit.json"
     assert Path("reports/pattern-logits.json.gz") == pack.RAW
     assert pack.api.COUNTS["games"] == {"train": 1024, "test": 480}

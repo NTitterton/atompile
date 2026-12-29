@@ -71,6 +71,9 @@ def sources():
         f.REPORT,
         b.OBS,
         *PLAYS.values(),
+        Path("sources/catalog.json"),
+        Path("sources/objects.csv"),
+        Path("third_party/Diamond_Machine_Parts.LICENSE"),
     )
     return {v.name: v for v in paths} | {"results.json": grade.REPORT}
 

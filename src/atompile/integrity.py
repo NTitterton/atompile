@@ -61,6 +61,7 @@ REBUILD_PLAYERS = "gpt-oss-rebuild-players-v1"
 SECTOR_PLAYERS = "gpt-oss-sector-players-v1"
 RANKING_PLAYERS = "gpt-oss-ranking-players-v1"
 PATTERN_PLAYERS = "gpt-oss-pattern-players-v1"
+COMBINATION_PLAYERS = "gpt-oss-combination-players-v1"
 # A local bundle must have a known layout before it can enter the public index.
 MODEL_LAYOUTS = {
     SHIM_PLAYERS: {
@@ -210,6 +211,28 @@ MODEL_LAYOUTS[PATTERN_PLAYERS] = (
     "teacher.json",
     "inputs.json",
     "evaluation.json",
+}
+MODEL_LAYOUTS[COMBINATION_PLAYERS] = {
+    "README.md",
+    "settings.json",
+    "hardware.json",
+    "shims.json",
+    "game.json",
+    "measurements.json",
+    "teacher.json",
+    "inputs.json",
+    "feedback.json",
+    "markers.json",
+    "evaluation.json",
+    "observations.json",
+    "results.json",
+    *(
+        prefix + file
+        for prefix in ("", "ranked/")
+        for file in MODEL_LAYOUTS[SHIM_PLAYERS]
+        if file
+        not in {"README.md", "settings.json", "hardware.json", "measurements.json", "results.json"}
+    ),
 }
 MODEL_LAYOUTS[RANKING_PLAYERS] = {
     "README.md",

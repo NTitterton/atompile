@@ -87,6 +87,9 @@ def sources():
         s.f.DIRECT,
         rims.d.PLAN,
         rims.p.PICKS,
+        Path("sources/catalog.json"),
+        Path("sources/objects.csv"),
+        Path("third_party/Diamond_Machine_Parts.LICENSE"),
     )
     return {q.name: q for q in paths} | {"results.json": grade.STUDY}
 

@@ -170,3 +170,37 @@ python scripts/workshop/check_combinations.py \
 ```
 
 Use `--record` before `--verify` in a new experiment. Verification reverses the order of installations, phases and tooth elimination. The last command rechecks decisions, penalties, interaction terms and aggregate scores from the smaller archive without reading the angular tables. It cannot independently establish the minimum.
+
+## Recover one designer's move
+
+The following commands use the trained comparison once both proposals are available. To replay from the [saved scores](../scripts/workshop/design_combination.py), use a checkout with the training dependencies. The default reads the original request, draft, feedback and recorded logits without loading the checkpoint. Both examples answer the same question.
+
+```sh
+python scripts/workshop/design_combination.py --index 16 --order physical
+python scripts/workshop/design_combination.py --index 16 --order ranked
+```
+
+`decision.word` always names the 16 actual cuts. For the ranked view, `decision.columns` says where those cuts stood in the individual rankings. Compare `answer_logits` with `cut_logits` to see how the columns moved. Resolve ties in physical order. The self-play result also includes the tester’s load and the unmodified model’s eight scores. Subtract those base scores in float32 before choosing a load.
+
+For live inference add `--live` and specify the GPT-OSS checkpoint directory with `--checkpoints`. A published question preserves its group of 16, including the other prompts, because regrouping can change the model’s answer. For a new game, save a JSON object with only the `request` and `feedback` fields of the output and use `--live --request game.json` in place of `--index`. This uses a single request and expects two angular phases of observations. It validates the format. To check the measurements against the full tables, use the [table reader](combination-tables.md).
+
+## Export the two adapter sets
+
+Each layout gets three seeds and four separately loadable roles per seed. The first self-play designer occupies the root of its layout. The physical set is at the top level and the cost-ranked set is in `ranked/`. Resolve paths in each `architecture.json` relative to that file. Never mix the prompt from one layout with the adapters from the other.
+
+For a fresh export, use both sets of training and prediction folders above and the [matching local data release](combination-tables.md#rebuild-and-check-the-archive). Supply the two proposal hashes in physical, ranked order. The export saves both raw forward passes for each layout. Only the training scores have already been rearranged into physical order.
+
+```sh
+combo_hash() { shasum -a 256 "$1" | cut -d' ' -f1; }
+python scripts/workshop/export_combinations.py build \
+  --physical runs/combination-models-physical runs/combination-play-physical1 runs/combination-play-physical2 \
+  --ranked runs/combination-models-ranked runs/combination-play-ranked1 runs/combination-play-ranked2 \
+  --seal "$(combo_hash reports/combination-choices-physical.json)" "$(combo_hash reports/combination-choices-ranked.json)" \
+  --manifest "$(combo_hash artifacts/experiments/tooth-combinations/manifest.json)"
+MODEL=$(combo_hash artifacts/experiments/combination-players/manifest.json)
+python scripts/workshop/export_combinations.py audit --model-sha256 "$MODEL"
+python scripts/workshop/export_combinations.py audit --model-sha256 "$MODEL" --verify
+python scripts/workshop/combination_replay.py --model-sha256 "$MODEL"
+```
+
+The CPU audit loads each adapter through PEFT, checks all query markers, reconstructs the payoffs and verifies both training histories. It then decodes both copies of each submission and checks the scores against the decisions and outcomes in the tables. The last command needs the original GPU stack and model weights. It recomputes the first 35 blocks for both layouts and compares all final-block scores and the first self-play example for each layout.
