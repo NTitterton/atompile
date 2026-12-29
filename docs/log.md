@@ -3503,3 +3503,7 @@ The [reinforcement search](reinforce.md#which-shapes-reached-the-force-test) rep
 ## 2026-12-29 · Check every digit of a complete gear
 
 All 108,288 legal continuations of the 1,504 [Whole Pattern prompts](whole-pattern.md#how-do-the-two-players-answer) passed a token check with the pinned GPT-OSS tokenizer on the Spark. We also checked the expected torque cost and imbalance probability against enumeration on a reduced ring of choices and compared gradients against finite differences. Two focused runs passed 20 and 16 checks, with overlap. These checks used no new test contact calculations.
+
+## 2026-12-29 · Rehearse both training branches
+
+A synthetic [Whole Pattern fit](whole-pattern.md#fit-and-verify-the-players) ran all sixteen epochs on the Spark CPU. Both game branches started from the same scores and then diverged. The independent calculation reproduced their reported losses and rejected modified scores, a changed initial tester and a bad token count. All 22 focused checks passed. This test used a small linear fixture to exercise the code. The GPT-OSS run is separate.

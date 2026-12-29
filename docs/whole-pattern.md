@@ -82,3 +82,27 @@ A [separate NumPy calculation](../src/atompile/pattern_strategy.py) gathers and 
 ```sh
 python scripts/workshop/pattern_prefix.py --checkpoints "$CHECKPOINTS" --tokens
 ```
+
+## Fit and verify the players
+
+The final block reads all 17 positions in one pass. The designer uses four rows of the original output head at each of the sixteen cut markers. The tester uses eight at its own marker. Their trainable weights are separate. The [fitter](../src/nanollm/workshop/pattern_fit.py) uses 331,776 trainable parameters per player, a batch size of 16 and a fresh optimizer for each stage. Both branches reload and compare the saved supervised weights. The tester starts at a uniform distribution. To reproduce that exactly, subtract the base scores evaluated on the same batch, in the same order, before converting to double precision.
+
+The [CPU audit](../src/nanollm/workshop/pattern_audit.py) replays each objective from the scores before every update and the original integer cost tables. It checks which games were presented, that the two branches started with identical scores, the initial tester, and the stored means of all the loss terms. A second audit checks the report on a separate run. This checks the recorded losses. Reproducing the optimizer steps would require retraining.
+
+```sh
+ROOT=runs/whole-pattern
+PREFIX=runs/whole-prefix
+MODELS=runs/whole-models
+TEACHER=$(shasum -a 256 reports/pattern-teacher.json | cut -d' ' -f1)
+python scripts/workshop/pattern_prefix.py --checkpoints "$CHECKPOINTS" --cache "$PREFIX" --record
+python scripts/workshop/pattern_prefix.py --checkpoints "$CHECKPOINTS" --cache "$PREFIX" --verify
+fit_patterns () {
+  python scripts/workshop/pattern_fit.py --root "$ROOT" --teacher "$TEACHER" \
+    --checkpoints "$CHECKPOINTS" --output "$MODELS" "$@"
+}
+fit_patterns --cache "$PREFIX" --fit
+fit_patterns --record
+fit_patterns --verify
+```
+
+Use fresh output locations and a checkout without an existing fit report to record an experiment. The training cache holds 2,264,924,160 bytes of BF16 activations before file metadata. A new run has its own timing and hardware records. Follow the [Spark setup](../AGENTS.md#checks) for the checkpoint and CUDA environment.
