@@ -200,6 +200,29 @@ The [first timestep check](docs/shims.md#what-changed-when-we-reduced-the-step) 
 
 A useful result improves the chance of passing every start while retaining delivered work at the requested load. Report input and output work on common passing starts, the number of common starts and the failures across the entire panel. Keep the call budget visible. A rule that matches the learned policy is a useful design result and limits what we can attribute to learning.
 
+## A public site for AtomPile and the machines
+
+The next product goal is one site where someone can **see a machine, try it, and trace the result back to its data and model**. This is a roadmap. The first pages can use the public releases and existing simulations while the collection grows.
+
+| Section | What a visitor can do |
+| --- | --- |
+| AtomPile | [Browse the tables](examples/data/tables.html), see what was measured, check reuse terms and download the smallest useful example. Distinguish the raw source collection from the published datasets. |
+| GPT-OSS designer | [Choose a fine-tune](docs/training.md), see the base revision, adapter and training method, then replay a prediction on CPU or run the model on compatible hardware. |
+| Machine gallery | See images of the best designs found so far, compare each with its starting design, inspect a failed start and download atoms, bonds and operating conditions. Start with the [fixed transmission](docs/permanent.md), [two drive modes](docs/two-drives.md) and [corrected mountings](docs/shims.md). |
+| Benchmark | Compare current general-purpose LLMs and our fine-tunes on identical design briefs. Open a score to see the proposals, allowed simulator calls, failures and evidence for the comparison. |
+
+For the gallery, render the actual atomic coordinates from a named run. Start with a clear view of both rotors and a close view of the teeth at a critical instant. Give corresponding designs the same camera, scale and load. Pair the image with a short result such as the fraction of installations that passed every start, delivered work on common successes and a link to the moving assembly. Credit the source CAD and distinguish simulation from physical validation. Include cases where a simpler design wins.
+
+### How to compare current LLMs
+
+Start with two tasks. In the first, submit a single machine for a specified load and tolerance. In the second, see a draft’s measured failures and submit one revision. Use the same machine representation, information, tool access and simulation budget within each task. Score selecting an offered design separately from proposing new geometry.
+
+1. Publish practice cases and an offline scorer. Hold out fresh installations by [group](docs/installation-groups.md) and reserve different geometry families for a transfer test. Exclude training repeats, gallery examples and public demonstration answers from the scored set.
+2. Freeze the evaluator, operating ranges, scoring rules and budget before collecting predictions. Record model and adapter revisions, date, prompts, decoding settings, retries, invalid answers, latency and cost. Compare the unmodified GPT-OSS checkpoint, supervised and self-play variants, current external models and simple engineering or search baselines.
+3. Lock each proposal before private grading. Report reliability across all starts, delivered work and energy use on matched successful starts, paired uncertainty and sensitivity to timestep and duration. Keep invalid designs and failed launches in the denominator. Publish enough evidence to reproduce each comparison and retire exposed tasks before using them to rank a new model generation.
+
+Select the model roster at evaluation time. Paid inference and any external transfer of evaluation inputs are separate decisions from publishing public practice cases.
+
 ## Operational boundaries
 
 Keep private checkpoints and generated release folders under `runs/` and `artifacts/`. A local Spark run uses no billable cloud API. The first version has an overall ceiling of $200, including the $15 comparison ceiling. Record any paid commitments before starting them. Publish only after checking attribution, model and data rights, and the intended namespace. Preserve hashes, trial configurations and failures alongside successful checkpoints.

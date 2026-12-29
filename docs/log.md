@@ -3085,3 +3085,7 @@ The Spark recovered the training rows from a clean anonymous download, reopened 
 Before the Rebuild fit or simulations, we added a [secondary comparison](rebuild.md#compare-with-the-strongest-simple-rule) against the best of four simple methods with the same retry budget. It uses bounds for all four differences on both score and complete success, since we will only know the strongest rule after grading. The original primary comparison to supervision remains separate.
 
 We also fixed the rule for showing individual machines. Take the first held-out disagreement in each direction on reverse from rest under steady torque. Base performance claims on the complete grade. All 39 focused checks passed and the eight mean differences matched the main analysis on synthetic outcomes. The preceding full Spark run passed 2,631 tests and skipped the one that requires a public Rebuild dataset and example.
+
+## 2026-12-29 · Plan a shared site and a model benchmark
+
+Recorded the [site and benchmark roadmap](../project-design.md#a-public-site-for-atompile-and-the-machines). The intended site brings together AtomPile, the GPT-OSS fine-tune, images and replays of optimized machines, and a comparison with current LLMs. Public gallery examples can become practice cases. Use fresh sites for scoring. The current Mounting Repeats and Rebuild protocols remain unchanged.
