@@ -3283,3 +3283,7 @@ The [same six physical options](sectors.md#do-the-letters-change-the-design) in 
 ## 2026-12-29 · Measure the effect of two unloaded states
 
 After [finishing the stalled reference](sector-flex.md#can-the-same-gear-settle-into-two-states), both zero-load states met the force target and remained 0.24208 eV apart. At ±1,000 pN nm, the resumed path gave 2.421% higher stiffness on the same arc of the same gear. We repeated the branches on the Spark, audited the states in original atom order and ran four focused tests. The 42-drawing panel retains its original initialization.
+
+## 2026-12-29 · Fix the Regrow openings
+
+We reconstructed both [lighter gear drawings](regrow.md#how-much-can-the-first-move-change) twice, checked all twelve exchanges and their inverses, and recorded the original Sectors coefficients and training exclusions. Twelve focused tests passed on the Spark. We know that many Sectors players are sensitive to lettering. Regrow retains the original order as planned.

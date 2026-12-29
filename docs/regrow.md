@@ -29,3 +29,22 @@ The [primary comparison](../configs/regrow.json) is the self-play pass fraction 
 ## What was already known?
 
 We designed this test after the original load measurements, the [material exchange study](material-swaps.md#did-the-spring-winner-pass-the-atomistic-test), the Sectors training results and a count of [carbon routes](bond-routes.md). We had checked the menu sizes on six lightweight designs. The two chosen bodies had 456 and 432 candidate exchanges before filtering. Their best displayed initial net estimates were very different, 26,727 and 36 parts per million respectively. No new candidate stiffnesses were needed to make that check. We fixed this plan before grading the original Sectors evaluation.
+
+## How much can the first move change?
+
+The [starting record](../reports/regrow-start.json) fixes every carbon index, all six legal exchanges on each gear and the original numerical coefficients. The generator excluded 6,971 training drawings and 4,588 training exchanges in either direction. The listed numbers are **estimates** in parts per million. None use a child solve.
+
+| Parent | Whole-rim spring score, Å² | A | B | C | D | E | F |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 434 | 264.5900778 | 26,727 | 24,926 | 10,758 | −630 | 16,494 | 898 |
+| 411 | 248.2578023 | 36 | −214 | −1,091 | 0 | 25 | 11 |
+
+Both designs bent too far. The discrepancy between their menus matters because improving the current shape can expose new chains. A low initial estimate need not preclude a larger improvement after more exchanges.
+
+The opening assumes the [original sources and exclusions](../src/nanollm/workshop/regrow.py). Recreate it with the following command.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/workshop/regrow_start.py --verify
+```
+
+The [referee](../src/atompile/regrow.py) checks that the original drawing never returns, a rejected drawing cannot be tried twice, all six choices in a batch count against its allowance and the tester cannot override the designer. Each outcome keeps the whole menu, selected letters, measured stiffnesses or numerical errors and the letter retained, if any.
