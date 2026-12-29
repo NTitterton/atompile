@@ -3703,3 +3703,7 @@ The [new prompts](open-exchange.md#what-does-the-model-see) fit 191 signed locat
 ## 2026-12-29 · Verify the masked game before training
 
 On a [synthetic exercise](../tests/test_exchange_audit.py) with a short final batch, the replay covered all 32 updates and 340 examples. Mean losses agreed within 10⁻¹¹ per epoch. In a separate [test with two and three legal choices](../tests/test_exchange_reward.py), both gradients agreed with finite differences. On the Spark 36 checks passed. Two await complete inventories and fitted players.
+
+## 2026-12-29 · Check both ways of presenting an exchange
+
+The [submission and grading tests](open-exchange.md#submit-first-measure-second) recover exact choices and attacks, check the physical tie rule and catch altered scores. In a synthetic example the mean matched advantage was 1/6 with equal weight per active drawing, zero with equal weight per search history and 1/8 across all parents. Sixty checks passed on the Spark. Six await the full run.

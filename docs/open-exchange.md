@@ -108,7 +108,7 @@ Let `g` be the rounded gain in stiffness relative to the parent, in ppm. Use `g 
 
 The [fit](../src/nanollm/workshop/exchange_fit.py) uses four supervised epochs. It reloads the same supervised weights for each of two six-epoch runs with separate optimizers. One uses the uniform tester, the other learns the tester from a uniform initial policy. Scores for the tester are eight logits minus the unchanged checkpoint’s eight logits on the *same batch*. The [replay](../src/nanollm/workshop/exchange_audit.py) checks every training objective against [an independent NumPy calculation](../src/atompile/exchange_strategy.py), including the final short update. Its inputs include only the original eight training loads. Neither shifted gains nor evaluation outcomes enter training.
 
-After the training measurements are complete, hash `reports/exchange-train.json` into `TRAINING`. Use a separate directory for the fitted weights. Run the replay twice to write and then check the receipt.
+After the training measurements are complete, hash `reports/exchange-train.json` into `TRAINING`. Use `WEIGHTS=runs/open-exchange/models` for the fitted weights, or select a different root consistently. Run the replay twice to write and then check the receipt.
 
 ```sh
 python scripts/workshop/exchange_fit.py fit --inventory "$INVENTORY" --tokens "$TOKENS" \
@@ -119,3 +119,30 @@ do
         --training "$TRAINING" --checkpoints "$CHECKPOINTS" --output "$WEIGHTS"
 done
 ```
+
+## Submit first, measure second
+
+Set `FIT` to the SHA-256 of `reports/exchange-fit.json`. Start a fresh GPU process for each of the first two commands in this loop. Each reads every nonempty test inventory twice, in the original and reversed order. Every request runs alone. Both processes must give identical hidden states and scores. The last two commands use the CPU.
+
+```sh
+for phase in record repeat pack verify
+do
+    python scripts/workshop/exchange_players.py "$phase" --fit "$FIT" \
+        --checkpoints "$CHECKPOINTS"
+done
+```
+
+The [decoder](../src/atompile/exchange_choices.py) matches each score to a physical chain before adding the two scores for a trade. On an exact tie take the first trade in physical order, using the sorted removal sites and then the sorted fill sites. Keep every tie count. Record only actual chains, also retaining the eight direction logits for the unmodified model and each tester. Together these recover the tester distributions.
+
+Commit `reports/exchange-choices.json` and `reports/exchange-logits.json.gz`. The former includes the four deterministic controls, all ten designers including the unmodified model, and three testers. Use its SHA-256 as `CHOICES` for the test measurements [above](#check-the-numerical-error-where-it-matters-most). When both sweeps agree, set `TEST` to the SHA-256 of `reports/exchange-test.json`.
+
+```sh
+for phase in record verify check
+do
+    python scripts/workshop/grade_exchange.py "$phase" --test "$TEST" --choices "$CHOICES"
+done
+```
+
+The last command can [regrade](../src/atompile/exchange_results.py) the public responses without a GPU or new spring solves. It compares exact physical trades and also checks separately whether the **removed** and **added** chains agree when the prompt is reversed. Holding each decision fixed, shift every load by 22.5° to test sensitivity to the measurement directions.
+
+Count each starting gear once in the main score, even if it has hundreds of legal trades. A failed solve counts against the chosen trade. List drawings with no legal choice separately and assign zero difference on those drawings in the additional all-parent score. Keep the two search histories, their individual starting seeds, and the three model seeds visible. For the random baseline use the exact mean over legal trades on that drawing. The hindsight result shows what the best feasible trade could have achieved with access to all the measurements.
