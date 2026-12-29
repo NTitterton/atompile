@@ -3287,3 +3287,7 @@ After [finishing the stalled reference](sector-flex.md#can-the-same-gear-settle-
 ## 2026-12-29 · Fix the Regrow openings
 
 We reconstructed both [lighter gear drawings](regrow.md#how-much-can-the-first-move-change) twice, checked all twelve exchanges and their inverses, and recorded the original Sectors coefficients and training exclusions. Twelve focused tests passed on the Spark. We know that many Sectors players are sensitive to lettering. Regrow retains the original order as planned.
+
+## 2026-12-29 · Select twelve arc comparisons for a second relaxation
+
+The [sensitivity check](sector-restarts.md) takes A on every selected menu and measures both the parent and edit along a second path. The main question is how often both paths clear the same threshold on both load magnitudes. The direct comparison remains unchanged. We know the model decisions and reference results. Evaluation scoring has not started.

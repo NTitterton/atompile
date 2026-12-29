@@ -116,3 +116,5 @@ Use a fresh directory to regenerate the states, then repeat against the committe
 python scripts/workshop/flex_minima.py --library "$LIBRARY" --root runs/flex-minima --record --out runs/flex-minima-new.json
 python scripts/workshop/flex_minima.py --library "$LIBRARY" --root runs/flex-minima --verify
 ```
+
+We [fixed a second relaxation](sector-restarts.md) for the six original parents and the first letter of each shuffled menu. It asks whether absolute stiffness changes cancel when we compare an edit to its own parent. Both arcs count.

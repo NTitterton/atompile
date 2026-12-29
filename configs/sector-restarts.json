@@ -1,0 +1,15 @@
+{
+  "version": "sector-restarts-1",
+  "protocol": "3c77e2d4a4d52d2739e4e57e8c788fcc61c5498872781c82e3a79c5e402c4036",
+  "calibration": "b232966860685aabe338b339f4d1b2db71e892bd9b56f1b7d2db8f1ac865792c",
+  "choices": "e3b56e091ba9e3a47c5ef79ebff17f564213b0711eb6f1a4bee99102e8cf4d62",
+  "edit": "A",
+  "drawings": 12,
+  "comparisons": 12,
+  "target_ppm": 2000,
+  "selection": "On each of the six parents already selected for the flexible Sectors panel use the first letter in the original shuffled menu. Use both previously fixed arcs for the parent and the edit. Keep all six, irrespective of their spring grades and player choices.",
+  "restart": "On every one of the twelve original drawings run the simple graph relaxation at zero load once, including the original step limits. Restart from its final finite positions with the projected metric, just as on the stock control. Regard the old zero as an intermediate state only. Use the finished second zero as the origin for four independent signed probes on each of the two arcs. Keep any failures. Run twice on the same Spark and audit the saved positions, forces and energies.",
+  "comparison": "Use the archived direct relaxation results from the 42-drawing study, using its original solver limits and quality checks unchanged for all finished states. Repeat the grading on the resumed paths. Record both changes in parts per million, both changes in absolute slope for parent and edit, energy and site differences at zero, and whether the edit has the same grade (passed, missed or mixed) on each arc. Compare an edit to its own parent within each path. Keep unavailable comparisons in the denominator.",
+  "primary": "Among the twelve planned comparisons, how many meet the 2,000 ppm improvement criterion at both torque magnitudes after both relaxations? Separately count transitions into and out of the pass set when all four secants for both drawings are resolved. Never replace the direct outcomes with the more favorable ones.",
+  "scope": "Sensitivity analysis of six public edits using two deterministic paths, without a representative distribution of initial states or any estimate of service reliability."
+}
