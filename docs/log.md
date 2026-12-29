@@ -3567,3 +3567,7 @@ At 384 new installations [self-play with one retry](rebuild.md#did-a-single-retr
 ## 2026-12-29 · Check matched work and retry disagreements
 
 The [four-control comparison](rebuild.md#how-much-better-was-the-best-rule) gives the nearest-installation rule the best observed result on both measures. Both simultaneous intervals against self-play include zero. On the Spark all 32 launches from the two selected disagreements reproduced exactly. The [energy comparison](rebuild.md#compare-work-at-the-brake) checks 47,296 measured starts across four panels. Cutting the driver from E to F gained 4.03 percentage points of brake work as a fraction of supply on shared prescribed-speed successes. It lost 11.72 points of reliability on steady torque in reverse from rest.
+
+## 2026-12-29 · Lock seven designs for the midpoint test
+
+The [nested search](angular-resolution.md#which-drawings-did-the-search-select) on 500,192 signed measurements agreed in both solution orders. At 64, 128 and 256 input angles per pitch the unrestricted winner was `0011100033101000`. At 256 it reduced RMS torque error by 0.1423% compared with the best uniform design. Seven full drawings cover all primary and secondary comparisons. The direct midpoint results are still unknown.

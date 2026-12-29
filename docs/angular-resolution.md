@@ -74,3 +74,19 @@ done
 ```
 
 At the search positions the local and full interpolated errors must agree to 0.001 pN nm and match on failure reasons. The two old designs must reproduce the earlier refined measurements at all 1,024 shared angles in both directions. The [analysis](../src/atompile/angle_results.py) also reports the change due to refining the equilibrium at each search resolution. This separates errors from interpolation and errors from sparse angular sampling.
+
+## Which drawings did the search select?
+
+On the Spark, the [two calculations](../reports/angle-library.json) agreed on all 500,192 signed readings in the [local contact table](../reports/angle-library.json.gz). Of 4,096 angles, 251 had two relevant tooth groups and 3,845 had three. No combination missed a stationary solution. We used the same readings for each nested subset.
+
+The [winning assignments](../reports/angle-designs.json) changed twice. **The three finest grids chose the same irregular pattern**. All five chose `0000000000000000` as the best uniform pattern. Below, both RMS errors are in pN nm. The reduction compares the two winners on the same search grid.
+
+| Samples per pitch | Winning unrestricted pattern | Uniform RMS | Unrestricted RMS | Reduction |
+| ---: | --- | ---: | ---: | ---: |
+| 16 | `3010100233132320` | 177.68461 | 172.19765 | 3.0880% |
+| 32 | `0010100033101010` | 171.20810 | 171.16149 | 0.0272% |
+| 64 | `0011100033101000` | 173.11248 | 172.84454 | 0.1548% |
+| 128 | `0011100033101000` | 173.11059 | 172.86427 | 0.1423% |
+| 256 | `0011100033101000` | 173.11086 | 172.86444 | 0.1423% |
+
+The primary irregular follower has 9,362 atoms, including caps. It uses three types of tooth and has a full period of 16. Its center moved laterally by 0.04538 Å, below the 0.05 Å limit. This design differs from the one chosen at 16 angles. The independently measured midpoints will tell us whether its 0.1423% advantage persists. The union of all specified checks requires seven distinct drawings.
