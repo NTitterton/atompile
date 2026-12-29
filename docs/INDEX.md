@@ -23,6 +23,7 @@
 | Study | What the new experiment checks |
 | --- | --- |
 | [Shaping the body without a template](body-topology.md#did-updating-the-map-help) | Updating the map retained 69–73% of the stiffness after cutting 10% of pair mass. [Follow each cut](../examples/assembly/evolution.html). |
+| [Adding a few carbon chains](reinforce.md#how-much-material-did-the-lightest-pass-need) | Restoring 322.366 Da to a failed design yielded a pair 16.50% lighter than the reference. Three drawings passed, five failed and ten remained unresolved. |
 | [Repairing a gear that bends too far](regrow.md) | All 25 distinct repairs recovered. [The closest](regrow.md#how-close-did-the-repairs-come) still bent 0.407 millidegrees too far. |
 | [Where to push on the gear](sectors.md) | [Ridge regression](sectors.md#what-worked-on-the-new-gear-bodies) chose an all-sector pass on 69.5% of menus, compared to 40.0% for self-play. Only [three of fifteen predicted successes](sector-flex.md#did-the-spring-winners-also-pass-with-a-free-rim) passed both arcs in AIREBO. |
 | [Combining single-tooth edits](tooth-combinations.md) | Can a model use the 49 measurements on a draft and its single changes to choose all sixteen teeth together? |

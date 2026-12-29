@@ -3601,3 +3601,7 @@ A check on training data found that the combined cost differed from the sum of i
 ## 2026-12-29 · Compare repeated inference with a change of neighbors
 
 The [six batch arrangements](ranking-batches.md#what-changed-when-we-grouped-the-same-prompts-differently) repeated exactly on the Spark. With the original final block, changing the neighbors of each request during the first 35 blocks changed 18 of 96 self-play decisions in plain form and 34 of 96 with counts. With the original first 35 blocks, issuing the final calls one by one changed no self-play decisions. Keep the original study scores and record the inference layout for future model comparisons.
+
+## 2026-12-29 · Reinforce a light gear that bent too far
+
+Three of 18 [measured reinforcements](reinforce.md#how-much-material-did-the-lightest-pass-need) passed two cycles under the rigid rim. The lightest pair weighed 113,836.780 Da, a 16.50% saving. It came from an engineering search that restored 26 carbon sites to the result of the gain rule. Five drawings failed. Eight reached a numerical angle limit and two stopped after three points. Both passes through the force audit covered 1,380,408 atomic records across 150 states on the Spark. Fix a separate travel check for all ten unresolved drawings and the lightest pass.

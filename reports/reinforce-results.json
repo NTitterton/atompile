@@ -1,0 +1,167 @@
+{
+  "version": "reinforce-grades-1",
+  "specification": "28d89c8a2bfb0b9db1aa44498819681ecbacbf41480cc08ba731b4272ef0f215",
+  "choices": "273ec4a3d4f8fe92e617d0abeb22af4bb902c662e673b5fb5f9db4701d059ba7",
+  "loads": "f90d4fc03590504e2f3f97ff10a9af963e1f314a7091a23736d0636d8ee4ea71",
+  "audit": "d0433e616d1e885828f0f82cf1ee1c8da4c2c723ec6e29df98f83f7cff424bda",
+  "script": "266917fe6073ff86be2d312b3d929beb204ee2e174a1115879f0ea5bd395529a",
+  "drawings": {
+    "10c95a7ea28b7568a54a102af2e54c9589ece7e71da9498c759a44e1d5a60773": {
+      "pair_mDa": 114441447,
+      "added_mDa": 927033,
+      "status": "unresolved",
+      "maximum_mdeg": 0.0,
+      "minimum_mdeg": 0.0,
+      "spring_A2": 290.1972162
+    },
+    "156189f5410993bc865cc48550b6098c7622f6584540bb58dcd7d0947698b024": {
+      "pair_mDa": 114020977,
+      "added_mDa": 506563,
+      "status": "passed",
+      "maximum_mdeg": 39.18765135436428,
+      "minimum_mdeg": 39.169076671309824,
+      "spring_A2": 285.3027189
+    },
+    "1de40c2f2de7c7501af55c3b019bb579c5383a8642a52bffd3fec362812f6daa": {
+      "pair_mDa": 114022993,
+      "added_mDa": 508579,
+      "status": "passed",
+      "maximum_mdeg": 39.334955877018444,
+      "minimum_mdeg": 39.30424215532821,
+      "spring_A2": 284.9939931
+    },
+    "2b16360b497b0037d9dbfcff0a204afecca5504a14b329d5b995944981f5a652": {
+      "pair_mDa": 113736660,
+      "added_mDa": 222246,
+      "status": "failed",
+      "maximum_mdeg": 42.07667527410467,
+      "minimum_mdeg": 37.339000421408116,
+      "spring_A2": 281.369922
+    },
+    "2b3338d099176d21aa674f0c2650be2542871cc25ac0d29011aca03a7f7d92da": {
+      "pair_mDa": 113514414,
+      "added_mDa": 0,
+      "status": "failed",
+      "maximum_mdeg": 40.43798249400976,
+      "minimum_mdeg": 40.32393516946115,
+      "spring_A2": 276.9916739
+    },
+    "47fd9fffa6014e2b184fffd1dad041de16814ccaa5d7fa8ddc5d4fd6129bb1ed": {
+      "pair_mDa": 114647650,
+      "added_mDa": 1133236,
+      "status": "unresolved",
+      "maximum_mdeg": 0.0,
+      "minimum_mdeg": 0.0,
+      "spring_A2": 292.2160862
+    },
+    "5dbe851263203b35f4047116c4a7faa0a33c7d3722aff01dca6bd8101a537b9d": {
+      "pair_mDa": 114735759,
+      "added_mDa": 1221345,
+      "status": "unresolved",
+      "maximum_mdeg": 18.142591006874795,
+      "minimum_mdeg": 0.0,
+      "spring_A2": 293.3278126
+    },
+    "6110a45ef6f2b09c5aa4308e397fe587b24dbe9295b6aec10b103368b7a8b1a7": {
+      "pair_mDa": 113834764,
+      "added_mDa": 320350,
+      "status": "failed",
+      "maximum_mdeg": 41.92734415928095,
+      "minimum_mdeg": 37.17718855572866,
+      "spring_A2": 282.9256931
+    },
+    "6741d447487810c2588a79047be527e7ba2b24873ff2f3af81bdd1db283659fa": {
+      "pair_mDa": 115004033,
+      "added_mDa": 1489619,
+      "status": "unresolved",
+      "maximum_mdeg": 0.0,
+      "minimum_mdeg": 0.0,
+      "spring_A2": 295.3850849
+    },
+    "802a820769a5bb8c0a2e3a5ca43b1ed71bf1d443b360c80cdb43519a67f584b7": {
+      "pair_mDa": 113514414,
+      "added_mDa": 0,
+      "status": "failed",
+      "maximum_mdeg": 40.406689334199996,
+      "minimum_mdeg": 40.395891578911744,
+      "spring_A2": 276.8818635
+    },
+    "8ccbff4d92d24762c211e221e722e3f21314f22322cfe6733cb3a7511bd2fa9c": {
+      "pair_mDa": 113662578,
+      "added_mDa": 148164,
+      "status": "unresolved",
+      "maximum_mdeg": null,
+      "minimum_mdeg": null,
+      "spring_A2": 278.8820752
+    },
+    "a2da675ee32de27ac4e0c3dd6f5ad714093209b2b6c139131e3a2b4b8a96ca84": {
+      "pair_mDa": 114475464,
+      "added_mDa": 961050,
+      "status": "unresolved",
+      "maximum_mdeg": 0.0,
+      "minimum_mdeg": 0.0,
+      "spring_A2": 290.3669116
+    },
+    "b1f63622730f25242206e077e1668879c110ca47f40906ec164795a284f50e5f": {
+      "pair_mDa": 113836780,
+      "added_mDa": 322366,
+      "status": "passed",
+      "maximum_mdeg": 39.68508719443929,
+      "minimum_mdeg": 39.60904675406897,
+      "spring_A2": 282.6093756
+    },
+    "b410f51c6f11acdb24479b49348bb139a2a3908825c6f0c464f3e9102acefe2d": {
+      "pair_mDa": 115006049,
+      "added_mDa": 1491635,
+      "status": "unresolved",
+      "maximum_mdeg": 0.0,
+      "minimum_mdeg": 0.0,
+      "spring_A2": 295.9149723
+    },
+    "b5e89d52c3c52b03d559cabc2de049e3c6a2c0118214b20d8a1b5835be1c885e": {
+      "pair_mDa": 113736660,
+      "added_mDa": 222246,
+      "status": "unresolved",
+      "maximum_mdeg": null,
+      "minimum_mdeg": null,
+      "spring_A2": 280.0898867
+    },
+    "c3f5ea5027b43845345e9cc8213f7792f0f76f6e18b3ed41aecd661568f1ca28": {
+      "pair_mDa": 114195179,
+      "added_mDa": 680765,
+      "status": "unresolved",
+      "maximum_mdeg": 38.496894942621225,
+      "minimum_mdeg": 0.0,
+      "spring_A2": 286.9776172
+    },
+    "d2f8e875f8b77583f6018b8500f1287a8f254c7a5336966afe80c87c65978bca": {
+      "pair_mDa": 113588496,
+      "added_mDa": 74082,
+      "status": "failed",
+      "maximum_mdeg": 40.27672794233018,
+      "minimum_mdeg": 40.27141982852294,
+      "spring_A2": 278.0640917
+    },
+    "d37f5dae1c091181e4727eb5aef13ae101faf9166cb8d6681a0f05cb4404ec47": {
+      "pair_mDa": 114193163,
+      "added_mDa": 678749,
+      "status": "unresolved",
+      "maximum_mdeg": 39.01724159947361,
+      "minimum_mdeg": 21.38630181708504,
+      "spring_A2": 287.3671565
+    }
+  },
+  "status": {
+    "failed": 5,
+    "passed": 3,
+    "unresolved": 10
+  },
+  "lightest": "b1f63622730f25242206e077e1668879c110ca47f40906ec164795a284f50e5f",
+  "saving_mDa": 1317348,
+  "per_path": {
+    "240317-refresh-434.2731504-supervised/immediate": "156189f5410993bc865cc48550b6098c7622f6584540bb58dcd7d0947698b024",
+    "240317-refresh-434.2731504-supervised/after_exchanges": "156189f5410993bc865cc48550b6098c7622f6584540bb58dcd7d0947698b024",
+    "240317-refresh-434.gain/immediate": "b1f63622730f25242206e077e1668879c110ca47f40906ec164795a284f50e5f",
+    "240317-refresh-434.gain/after_exchanges": "b1f63622730f25242206e077e1668879c110ca47f40906ec164795a284f50e5f"
+  }
+}

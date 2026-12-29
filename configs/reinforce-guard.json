@@ -1,0 +1,12 @@
+{
+  "version": "reinforce-guard-1",
+  "choices": "273ec4a3d4f8fe92e617d0abeb22af4bb902c662e673b5fb5f9db4701d059ba7",
+  "loads": "f90d4fc03590504e2f3f97ff10a9af963e1f314a7091a23736d0636d8ee4ea71",
+  "audit": "d0433e616d1e885828f0f82cf1ee1c8da4c2c723ec6e29df98f83f7cff424bda",
+  "original": "5727845227812d20965688a116898e37ea0f196034a471a13c7cab92dc6e3b44",
+  "mass_control": "b1f63622730f25242206e077e1668879c110ca47f40906ec164795a284f50e5f",
+  "limit_mdeg": 1500,
+  "included": "All ten unresolved drawings, including the two interrupted calculations, plus the lightest pass under the original limit. Work in ascending mass then drawing digest.",
+  "change": "Increase only the angular search limit relative to the original coordinates. Keep two signed cycles, original stopping and force tolerances, energy verification, contact and deflection tests. Retain failures including partial trajectories. Repeat all eleven on the same host.",
+  "comparison": "Compare initial equilibrium, loaded deflections, release errors, state identity and pass status. This diagnostic cannot replace any of the published results."
+}

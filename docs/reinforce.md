@@ -62,3 +62,34 @@ The search repeated on the Spark. The 40 [nominations](../reports/reinforce.json
 | Estimated gain rule | 13 | 6 | 74.082 | 1,491.635 | 276.992 → 295.915 |
 
 The two paths took different first steps. The first design still occupies its 100 Da slot unchanged. The second design's first edit occupies both its 100 and 200 Da slots. Both paths nominated drawings with exactly 222.246 Da restored under the 300 Da allowance. They have different site sets. Including both branches, the four searches and two exchange attempts used 606 candidate solves. All returned scores. The cheap model suggests improvement. It gives no guarantee on the original angle test.
+
+## How much material did the lightest pass need?
+
+**26 carbon atoms and 10 extra hydrogens** took the second starting drawing from too flexible to a pass. The restored chains added 322.366 Da. Including the original driver, this pair weighs **113,836.780 Da**. That saves 16.50% against the 136,335.168 Da reference pair and 1,317.348 Da against the previous lightest pass. It is the lightest measured pass in this search. Smaller intermediate or alternative additions remain possible.
+
+[Three of the 18 drawings passed](../reports/reinforce-results.json). All four loads had to move the rim by 20–40 millidegrees in the applied direction. After each load, the rotation had to come back to within 0.2 millidegrees of the unloaded state and every site to within 0.001 Å. These were tests of the follower alone with the outer rim held together, using AIREBO at zero temperature.
+
+| Parent | Added, Da | Pair, Da | Loaded range, millidegrees | Largest return angle, millidegrees | Largest site shift on return, Å |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Estimated gain | 322.366 | 113,836.780 | 39.609–39.685 | 0.00711 | 0.000261 |
+| Supervised | 506.563 | 114,020.977 | 39.169–39.188 | 0.00072 | 0.000016 |
+| Estimated gain | 508.579 | 114,022.993 | 39.304–39.335 | 0.01144 | 0.000335 |
+
+The parent labels refer to the earlier Regrow search. The same engineering algorithm made all three improvements. On the first path, adding 222.246 or 320.350 Da produced deflection failures and left residual displacements after unloading. On the second path, a 74.082 Da addition still bent as far as 40.277 millidegrees. Including both initial controls, **five** drawings failed.
+
+**Ten remained unresolved.** Two calculations stopped after the first return. Their first positive deflections were already 40.190 and 40.042 millidegrees. The other eight touched the 0.5° numerical travel limit. In seven of those eight, even the initial zero-load result reached the limit. Avoid interpreting their small or zero angle differences as stiffness.
+
+A second run on the Spark reproduced all [150 stored points](../reports/reinforce-loads.json), including both controls and the interrupted paths. The [independent force and energy check](../reports/reinforce-audit.json) examined 1,380,408 atom records. The largest difference between torque from the atomic forces and the finite difference of energy was below 0.07241 pN nm. Both repetitions used the same host and interaction model.
+
+## Does the numerical limit explain the unresolved trials?
+
+Follow the [earlier travel check](compliance.md#what-changed-at-15). Repeat all ten unresolved drawings and the lightest passing control with an angular search limit of 1.5° either way from the **drawing**. Keep the allowable deflection from the **relaxed state** at 20–40 millidegrees. No changes to the contact, force, numerical convergence or recovery requirements. Retain the original grades above. The [plan](../configs/reinforce-guard.json) fixes the selection and limits before running these additional calculations.
+
+Use a fresh directory for `WIDE` with the same serial LAMMPS library. Run `--check` alone to recover the scores from the saved measurements and audit.
+
+```sh
+for stage in record verify check
+do
+  python scripts/workshop/reinforce_guard.py --"$stage" --library "$LIBRARY" --root "$WIDE"
+done
+```
