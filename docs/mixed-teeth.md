@@ -241,3 +241,29 @@ At both positive peaks the unchanged sites account for most of the shift. Their 
 The fixed-angle experiment shows why a single attribution percentage would be misleading. At the first positive peak, changing cut while holding A gives −6,379.88 pN nm. Holding B gives −178.69. Across the four windows, 18 of the 72 off-equilibrium evaluations of cuts 2 and 3 at each other's angles violate the gap or support limit. The averages over both paths in the [report](../reports/tooth-change.json) are algebraic diagnostics only.
 
 All 144 original seated evaluations passed. Of those, 138 profiles showed one resolved stable crossing and six showed two. Doubling the intervals from 2,801 to 5,601 samples changed no selected lag by more than 10⁻⁷ pitch. The largest discrepancy between energy derivatives and either measured moment was 0.000273 pN nm or less. Two Spark runs gave identical [readings](../reports/tooth-change.json.gz). The [checks](../tests/test_change_analysis.py) reconstruct the table above from those readings. These stationary poses tell us nothing by themselves about how a moving follower gets from one to the next.
+
+## What happened between the sampled angles?
+
+**The irregular winner lost its advantage on both finer grids.** All 21 complete drawings had acceptable equilibria at every requested load and angle. On the original grid all 10,240 comparisons of the full drawings with the local table matched to the last integer tick. This count excludes the separate mask 963 control. Two Spark runs gave identical [measurements](../reports/tooth-scan.json.gz) and [summaries](../reports/tooth-scan.json).
+
+Compare the root mean square error of input torque from half the signed output torque, in pN nm. Each row compares the same two drawings. The first grid uses linear interpolation. The others use 32 torque bisections after a finer lag scan. A positive change means the irregular design performed worse.
+
+| Angles per pitch | Repeated cut 0 | Indexed pattern | Change |
+| ---: | ---: | ---: | ---: |
+| 16, original | 177.685 | 172.199 | −3.09% |
+| 16, original angles with bisection | 177.685 | 172.198 | −3.09% |
+| 32 | 171.209 | 180.071 | +5.18% |
+| 64 | 173.113 | 182.186 | +5.24% |
+
+The lag calculation explains less than 0.001 percentage point of the change at the original angles. **The locations of the angles matter.** Divide the 64-angle data into four interleaved sets of 16. Each set spans the same 16 driver pitches with both load directions. Only the first set was used for the original optimization.
+
+| Offset in intervals of the original grid | Repeated cut 0 | Indexed pattern | Change |
+| ---: | ---: | ---: | ---: |
+| 0 | 177.685 | 172.198 | −3.09% |
+| ¼ | 178.363 | 186.155 | +4.37% |
+| ½ | 164.478 | 187.614 | +14.07% |
+| ¾ | 171.563 | 182.381 | +6.31% |
+
+At 13.59375 driver pitches and +925 pN nm the uniform drawing missed the ideal input reaction by +76.067 pN nm. The indexed drawing missed it by −929.510 pN nm. This angle sits exactly halfway between two original samples. All ten largest increases in squared error occurred off the original grid. Together they account for 78.04% of the **net** increase, including improvements elsewhere in the denominator. The [checks](../tests/test_tooth_refinement.py) reconstruct the comparison. The dense-grid change was +7.47% on positive loads and +3.08% on negative loads.
+
+This is a failure of the selected pattern to generalize across angles. Its optimality for the original finite grid still holds. The phase-shifted test in [Whole Pattern](whole-pattern.md) and the [flexible pair](loaded-mesh.md) keep their earlier rules. The latter uses only the original input angles. Any success at those particular angles must be interpreted with this sensitivity in mind.

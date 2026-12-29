@@ -3487,3 +3487,7 @@ The first check of the [Elastic Gears candidate](elastic-gears.md) detected two 
 ## 2026-12-29 · Find where to return material
 
 The two closest [Regrow misses](regrow.md#how-close-did-the-repairs-come) start a separate [reinforcement search](reinforce.md). The [rules](../configs/reinforce.json) specify two paths and ten mass allowances for each starting shape. We counted possible swaps and single and paired restorations on the known gears, verified the first feasible change of each kind and checked composition and reversibility. Thirty focused tests passed on the Spark before the new spring search. The force responses from this exercise will have no effect on the original transfer comparison.
+
+## 2026-12-29 · Resolve the torque error between the sampled angles
+
+All 42 rigid scans of 21 [Mixed Teeth](mixed-teeth.md#what-happened-between-the-sampled-angles) drawings repeated on the Spark. The 3.09% win reversed to a 5.24% loss at four times the angular resolution. Refining just the lag at the original angles retained the win. Halfway between those angles the indexed pattern performed 14.07% worse. We kept the original two selections. The [Loaded Mesh plan](loaded-mesh.md#which-starting-poses-were-frozen) fixed 1,024 signed starting poses and matched every field to the corresponding bisection result. Twenty-four checks passed ahead of the coupled flexible measurements.
