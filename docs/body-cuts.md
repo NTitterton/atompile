@@ -2,6 +2,10 @@
 
 [Changing the teeth alone](shape-budget.md) leaves little room to reduce mass. We kept the S8 driver and the **same H16 teeth** as [Shims](shims.md), then searched for openings through the material between the H16 shaft and its rim. The two searches both found designs below 90% of the **Shims pair’s** mass. That reference already has a cut follower. It weighs less than the two intact drawings.
 
+[![Original H16 center disk, symmetric cutouts and three pairs of different cutouts. Orange atoms mark the newly capped surfaces.](../examples/assembly/body.png)](../examples/assembly/body.html)
+
+[Inspect the three bodies](../examples/assembly/body.html) offline. Choose **Body detail** to isolate the material within 3.3 nm of the axis. The original drawing has six spaces between the central disk and outer ring. The new openings extend those spaces toward the shaft. Orange marks the new hydrogens and their carbon neighbors. The atom centers round to the nearest 0.002 Å for display only.
+
 | H16 body | Finished pair, Da | Saving | Follower atoms | Removed C | Added H | Graph conductance | Independent edge paths |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Shims reference | 136,335.168 | 0% | 11,274 | 0 | 0 | 3.888 | 48 |

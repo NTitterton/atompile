@@ -3105,3 +3105,7 @@ The search used no language model and no mechanical grades. We recorded both bod
 ## 2026-12-29 · Time selective updates without changing study binaries
 
 Two [private simulator builds](rotation-cost.md) matched every output word across 64 public Shims training starts and repeated the match with fresh builds. On one Spark CPU, selective coordinate updates reduced integration time from 140.94 to 130.29 seconds in the recorded comparison. The 41 focused tests passed. This is a timing diagnostic on two sites. All production measurements continue using unmodified kernels.
+
+## 2026-12-29 · Inspect the three H16 bodies
+
+The [aligned views](../examples/assembly/body.html) use the exact same drawings as the mechanical tests. All 12 checks on the Spark passed, covering geometry, contact counters, angles, pairings, and the displayed sites. An offline rendering check verified all four projections, the new cap marks and export in both color schemes. The [three designs](https://github.com/NTitterton/atompile/commit/ef3f648b09ea431f61393b51572bc47a9441ce76) were public before the mechanical runs began.
