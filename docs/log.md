@@ -3575,3 +3575,7 @@ The [nested search](angular-resolution.md#which-drawings-did-the-search-select) 
 ## 2026-12-29 · Replay the installed and rejected machines
 
 The [Rebuild viewer](../examples/assembly/rebuild.html) includes the screen and three grade panels across 384 installations. A second build on the Spark reproduced the file. An offline DOM check compared 58 tables and 110 selections with the encoded launches and requests. The four views of a measured 15,792-atom start also rendered with light and dark palettes. The drawing reconstructs the start. It does not simulate the motion.
+
+## 2026-12-29 · Test the portable Whole Pattern game on training measurements
+
+The [CPU reader](pattern-tables.md) can score any new sixteen-digit word on a stored panel. In a temporary training-only build, the Spark recovered the 38,016,416 signed readings and all 1,024 labels, including ties and penalties. Reversing the optimizer reproduced the training solutions and reward arrays. The example in the guide ran against two training placements. Full packaging and held-out results remain pending.

@@ -4,6 +4,8 @@ A designer sees a mounting, a torque range and the register between two shafts. 
 
 Try the [shape editor](../examples/assembly/patterns.html) to see the original mounting. We keep that [hollow body, mass, axle and library of cuts](mixed-teeth.md#what-is-allowed-to-change) fixed. The pair weighs 115,570.736 Da. Tooth i gets cut 0, 1, 2 or 3 in the order lower+, lower−, upper+, upper− of the row **left out**. A result is a string of sixteen base-four digits. The first refers to tooth 0. Uneven spacing of voids and irregular teeth are permitted. Neither earns points by itself.
 
+The [CPU game](pattern-tables.md) shows how to play a round from recorded measurements, compare many new patterns and recover the atoms from a word.
+
 ## What can change?
 
 The [rules](../configs/whole-pattern.json), [request ledger](../reports/pattern-inputs.json) and [prompt](../src/atompile/whole_pattern.py) fix a within-family comparison. Neither the four test offsets nor their signed torques appear in training. The test angles fall halfway between training angles. All drawings descend from the same gear pair. Both phases and the nominal mounting are already known from other studies. This tests interpolation at new combinations of conditions.
