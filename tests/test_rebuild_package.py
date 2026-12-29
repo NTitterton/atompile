@@ -100,7 +100,9 @@ def test_single_prompt_path(monkeypatch):
             )
 
     monkeypatch.setattr(torch.Tensor, "cuda", lambda x: x)
-    monkeypatch.setattr(player.cache, "prefill", lambda *a, batch: torch.zeros((batch, 4, 2)))
+    monkeypatch.setattr(
+        player.role_io.cache, "prefill", lambda *a, batch: torch.zeros((batch, 4, 2))
+    )
     monkeypatch.setattr(p.prefix, "validate", lambda x, n: None)
     monkeypatch.setattr(player.fit, "Player", Fake)
     inputs = SimpleNamespace(ids=torch.zeros((1, 4)), lengths=torch.tensor([3]))
@@ -160,7 +162,7 @@ def test_export_and_read(tmp_path, monkeypatch):
     for seed, role, _ in pkg.sh.options():
         sub = model / str(seed)
         sub.mkdir(exist_ok=True, parents=True)
-        raw = {k: torch.rand(v, generator=gen) for k, v in pkg.peft_io.shapes().items()}
+        raw = {k: torch.rand(v, generator=gen) for k, v in pkg.role_io.peft_io.shapes().items()}
         path = sub / (role + ".safetensors")
         save_file(raw, path)
         meta["seeds"].setdefault(str(seed), {"files": {}})["files"][path.name] = digest(path)

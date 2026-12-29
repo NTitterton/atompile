@@ -3227,3 +3227,7 @@ We specified a [separate solver check](compliance.md#would-more-solver-travel-re
 ## 2026-12-29 · Let two agents try the carbon exchanges
 
 The [training environment](sectors.md#play-one-training-game) and table reader now support a single menu from the Sectors study. On one training example we checked all 48 action pairs and recovered coordinates, bonds and cap assignments for all seven drawings. The focused suite of 26 checks passed on the Spark. The complete data release depends on the fitted choices and later measurements.
+
+## 2026-12-29 · Preserve the meaning of a prediction across a shuffle
+
+The [adapter exporter](sectors.md#what-goes-in-a-checkpoint) records both the letter in the question and the original physical edit. The two studies now use the same PEFT loading and single-request helpers. We checked the common path with 25 focused tests and both exports with 24, including shared tests. They used artificial tensors on the Spark CPU. Replaying actual weights requires the fitted players and the complete evidence from each study.

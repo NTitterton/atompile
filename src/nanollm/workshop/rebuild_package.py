@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import shutil
 from dataclasses import asdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -14,16 +13,14 @@ from atompile.fetch import atomic_json, digest
 from atompile.snapshot import Snapshot
 from nanollm.gears.mount_report import compare_lock
 from nanollm.gears.tournament import fingerprint
-from nanollm.posttrain import backbone, text
 
-from . import drive_package as peft_io
-from . import peft_check
 from . import rebuild as r
 from . import rebuild_archive as archive
 from . import rebuild_fit as p
 from . import rebuild_inputs as inputs
 from . import rebuild_player as player
 from . import rebuild_report as analysis
+from . import role_io
 from . import shim_fit as fit
 from . import shim_package as sh
 
@@ -52,12 +49,7 @@ def sources():
 
 
 def extras():
-    yield "base", Path("models/base.safetensors")
-    for mode in p.MODES:
-        yield mode, Path("predict") / (mode + ".safetensors")
-    for s in p.seeds():
-        for name in ("scores", "trace"):
-            yield f"{s}-{name}", Path("models") / str(s) / (name + ".safetensors")
+    yield from role_io.extras(p.MODES)
 
 
 def architecture(training, manifest):
@@ -125,20 +117,7 @@ def verify(folder, sha256=None):
         or fit.read(folder / "example.json") != example(obs, choices)
     ):
         raise ValueError("Changed training, observation, choice or result")
-    hashes = sh.adapter_hashes(training)
-    if len(set(hashes.values())) != 12:
-        raise ValueError("Expected twelve distinct Rebuild adapters")
-    for s, role, sub in sh.options():
-        peft_io.read(folder / sub, hashes[fit.name(s, role)])
-    for name, path in extras():
-        if name == "base":
-            expected = training["run"]["base"]
-        elif name in p.MODES:
-            expected = choices[name]["run"]["scores"]
-        else:
-            expected = training["run"]["seeds"][path.parts[1]]["files"][path.name]
-        if digest(folder / "logits" / (name + ".safetensors")) != expected:
-            raise ValueError("Changed policy scores or optimizer trace")
+    role_io.check_scores(folder, training, choices, p.MODES)
     return stamp
 
 
@@ -153,26 +132,11 @@ def build(root, dest, seal, manifest, data):
     observations = inputs.observations(
         row for row in shim_results.rows(db, "games", "test") if row["stage"] == "screen"
     )
-    dest.mkdir()
-    for name, source in sources().items():
-        shutil.copyfile(source, dest / name)
-    (dest / "logits").mkdir()
-    for name, path in extras():
-        shutil.copyfile(root / path, dest / "logits" / (name + ".safetensors"))
-    for s, role, _ in sh.options():
-        where = weights(dest, s, role)
-        where.parent.mkdir(exist_ok=True, parents=True)
-        shutil.copyfile(root / "models" / str(s) / (role + ".safetensors"), where)
-        atomic_json(where.parent / "adapter_config.json", peft_io.config())
+    role_io.store(root, dest, sources(), p.MODES)
     atomic_json(dest / "drafts.json", [dict(installation=x, feedback=b) for x, b in observations])
     atomic_json(dest / "architecture.json", architecture(training, manifest))
     atomic_json(dest / "example.json", example(observations, fit.read(r.CHOICES)))
-    files = {
-        k: dict(sha256=digest(dest / k), bytes=(dest / k).stat().st_size)
-        for k in sorted(integrity.head_files(integrity.REBUILD_PLAYERS))
-    }
-    record = dest / "manifest.json"
-    atomic_json(record, dict(experiment=integrity.REBUILD_PLAYERS, files=files))
+    record = role_io.finish(dest, integrity.REBUILD_PLAYERS)
     return dict(
         model=verify(dest, digest(record)),
         dataset=manifest,
@@ -181,6 +145,7 @@ def build(root, dest, seal, manifest, data):
         package=digest(Path(__file__)),
         reader=digest(Path(player.__file__)),
         common=digest(Path(sh.__file__)),
+        shared=digest(Path(role_io.__file__)),
         fit=digest(Path(p.__file__)),
         analysis=digest(Path(analysis.__file__)),
     )
@@ -198,14 +163,7 @@ def recover(folder, root, data, manifest, ck):
     drafts = observation_list(folder, choices)
     if drafts != inputs.observations(groups["screen"]):
         raise ValueError("Different evaluation observations")
-    for key, path in extras():
-        (root / path).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(folder / "logits" / (key + ".safetensors"), root / path)
-    for s, k, _ in sh.options():
-        shutil.copyfile(weights(folder, s, k), root / "models" / str(s) / (k + ".safetensors"))
-    atomic_json(root / "models/fit.json", training["run"])
-    for mode in p.MODES:
-        atomic_json(root / "predict" / (mode + ".json"), choices[mode]["run"])
+    role_io.unpack(folder, root, training, choices, p.MODES)
     compare_lock(training, p.audit_fit(root / "models", train, ck))
     if (
         p.proposal(root / "predict", train, drafts, ck) != choices
@@ -233,48 +191,9 @@ def recover(folder, root, data, manifest, ck):
 
 
 def check(folder, sha256, data, ck, skeleton):
-    import peft
-    import transformers
-
     stamp = verify(folder, sha256)
     info = fit.read(folder / "architecture.json")
-    cfg = dict(local_files_only=True, trust_remote_code=False)
-    base = backbone.checkpoint("gpt-oss", ck, weights=False)
-    config = transformers.AutoConfig.from_pretrained(base, **cfg)
-    tokenizer = transformers.AutoTokenizer.from_pretrained(base, **cfg)
-    example = fit.read(folder / "example.json")
-    msg = info["template"].format(prompt=example["prompt"])
-    tokens = tokenizer.encode(msg, add_special_tokens=False)
-    codec = text.Encoding("gpt-oss", ck)
-    if (
-        info["pad_right"] != codec.pad
-        or tokens != codec.prompt(example["prompt"])
-        or any(
-            tokenizer.encode(msg + w, add_special_tokens=False) != tokens + [v]
-            for w, v in zip(info["words"], info["tokens"], strict=True)
-        )
-    ):
-        raise ValueError("Inconsistent native prompt")
-    records = sh.adapter_hashes(fit.read(folder / "training.json"))
-    checks = {}
-    for s, k, sub in sh.options():
-        name = fit.name(s, k)
-        path = folder / sub
-        raw = peft_io.read(path, records[name])
-        model = peft_io.load_peft(skeleton(config), path, raw)
-        del model
-        checks[name] = peft_io.operators(path, raw)
+    ops = role_io.operators(folder, ck, skeleton)
     with TemporaryDirectory() as tmp:
         recovery = recover(folder, Path(tmp), data, info["dataset"], ck)
-    return dict(
-        model=stamp,
-        peft=peft.__version__,
-        transformers=transformers.__version__,
-        tokenizer=digest(base / "tokenizer.json"),
-        prompt=fingerprint(tokens),
-        recovery=recovery,
-        operators=checks,
-        package=digest(Path(__file__)),
-        targets=digest(Path(peft_check.__file__)),
-        loader=digest(Path(peft_io.__file__)),
-    )
+    return dict(model=stamp, recovery=recovery, package=digest(Path(__file__)), **ops)

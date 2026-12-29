@@ -3,14 +3,13 @@
 from __future__ import annotations
 
 import numpy as np
-import torch
 
 from atompile import rebuild_choices as choices
 from atompile import rebuild_game as game
 from atompile import rebuild_results as results
 from nanollm.posttrain import backbone
 
-from . import blocks, cache
+from . import blocks, role_io
 from . import rebuild_fit as players
 from . import shim_fit as fit
 
@@ -75,37 +74,8 @@ def recorded(observations, source, policy, seed, variant="observed", i=0):
     )
 
 
-@torch.no_grad()
 def query(net, codec, tokens, policy, seed, weights, check):
-    """Use the same order of operations and unit batch as the evaluation."""
-    name = key(policy, seed)
-    if len(tokens.ids) != 1:
-        raise ValueError("Expected one request")
-    hidden = cache.prefill(net, tokens.ids, check, batch=1)
-    players.prefix.validate(hidden, 1)
-    inputs = hidden.cuda(), tokens.lengths.cuda()
-    torch.manual_seed(players.seeds()[0])
-    model = fit.Player(net, codec)
-
-    def read(role):
-        check(force=True)
-        if role != "base":
-            model.use(weights(seed, role))
-        y = model(*inputs)[0]
-        section = (
-            slice(None)
-            if role == "base"
-            else slice(6, None)
-            if role == "tester"
-            else slice(None, 6)
-        )
-        return y[section].tolist()
-
-    logits = {}
-    if policy == "league":
-        logits["base"] = read("base")
-        logits[results.key("tester", seed)] = read("tester")
-    logits[name] = read(policy)
+    logits = role_io.scores(net, codec, tokens, key(policy, seed), policy, seed, weights, check)
     return describe(policy, seed, logits)
 
 
