@@ -87,3 +87,30 @@ python scripts/workshop/ranking_fit.py --view joint --checkpoints "$CHECKPOINTS"
 ```
 
 [Training](../src/nanollm/workshop/ranking_fit.py) sorts the six rows of sector outcomes by the same order as the prompts. Both versions have the same 21,405 positive observations from 47,808 training probes. We average the tester's six readings per digit with a widened sum, round the mean to float32, then subtract the base in float32. Each update sees 16 entire games except at the end of an epoch. Use the same supervised checkpoint and a fresh optimizer to start each of the two reward-based runs. The CPU check recomputes both players' objectives and verifies the label order, input counts, training traces and weight digests.
+
+## What must be locked before measuring the edits?
+
+Use [the original Sectors players](../src/nanollm/workshop/sector_player.py) in the original order for the reference. Give them the same 335 menus as the two new versions. For each version keep the frozen model, the supervised, direct and self-play designers and the three sector testers. Those 13 policies give **4,355 choices per version**. A tester acts at the same time as its partner. It gets no information about the chosen edit.
+
+[Store the logits](../src/nanollm/workshop/ranking_players.py) for every decision, including A and B separately for individual ratings and the eight digit values for every candidate in a tester's batch. This takes 30,820 values for the original and 104,520 for each new view. [The portable reader](../src/atompile/ranking_choices.py) recovers the designer and tester actions on CPU. It reindexes the actual scores under each permutation, checks both winning edits and the restored sequence of tester logits, and counts ties.
+
+Keep the original numerical controls including smallest estimated loss, and add a regression on the extra ordinal features. The uniform draw and the hindsight ceiling are exact expectations and maxima over the six realized outcomes. Neither needs a submitted action.
+
+Publish the joint training receipt before making predictions. Publish the decision receipt and compressed logits before [running the seven drawings per menu](../scripts/workshop/ranking_test.py). Verify every solution with a second run. Use the actual SHA-256 of each completed receipt below.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for step in record verify
+do
+  python scripts/workshop/ranking_players.py --checkpoints "$CHECKPOINTS" \
+    --root "$WORK/rating-games" --fit "$FIT_SHA" --"$step"
+done
+# Publish the choices and logits before proceeding.
+for step in record verify
+do
+  python scripts/workshop/ranking_test.py --seal "$CHOICES_SHA" --workers 2 --"$step"
+done
+python scripts/workshop/ranking_report.py --seal "$CHOICES_SHA" --test "$TEST_SHA" --record
+```
+
+[The scoring code](../src/atompile/ranking_results.py) reports group and paired differences, tester success, threshold changes, and whether identical prompts concealed different responses. As in the earlier experiment, one of the six search groups can be as small as one drawing. The primary result gives each parent equal weight. The equally weighted group average gives that single drawing a sixth of the total weight and is only a sensitivity check.

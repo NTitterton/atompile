@@ -3319,3 +3319,7 @@ Both Spark runs produced the same [335 menus](edit-ranking.md#what-was-fixed-bef
 ## 2026-12-29 · Check paired training and prompt reuse
 
 [The two encodings](edit-ranking.md#how-much-text-does-the-comparison-use) preserve all 47,808 training bits in identical sorted order. We checked each token boundary, found no train-to-test prompt overlap and identified three groups of identical plain questions covering nine distinct designs in the test set. Thirty-one tests passed on the Spark CPU. They include a small linear stand-in for the two role optimizers and a replay of its training losses. No new 120B weights entered this check.
+
+## 2026-12-29 · Check the three prediction formats together
+
+All 48 focused Spark tests passed. A separate rehearsal on the [335 frozen questions](edit-ranking.md#what-must-be-locked-before-measuring-the-edits) used the real tokenizer and synthetic logits and responses. The portable reader handled 239,860 scores, six control policies and all six grading settings. The test never ran the sector solver on the new designs. The first GPU replay of the earlier Sectors adapters reproduced both original and reordered answers. The second replay is in progress.
