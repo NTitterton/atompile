@@ -3535,3 +3535,7 @@ After the earlier [reversal](mixed-teeth.md#what-happened-between-the-sampled-an
 ## 2026-12-29 · Repeat the Inkling practice submissions
 
 On two fresh runs of Inkling 2 Mini Base on the Spark all 4,032 scores matched exactly. The [reordered prompts](machine-practice.md#did-inkling-follow-an-option-when-it-moved) kept the same displayed letter in 179 of 288 pairs and the same listed option in 53. The last three choice events got A on every trial in both orders. The 96 status predictions were all passes. We saved both sets of scores before checking any against the answer key.
+
+## 2026-12-29 · Compare both interpolation methods
+
+At seven previously studied input angles on the older irregular gear, the two solvers for the [finer angular survey](angular-resolution.md#run-the-search) recovered identical local data. The local table matched a direct simulation at every selected angle for both signs. The new search, its earlier ring solver and the related force checks passed 27 tests on the Spark. These checks did not evaluate the new midpoint grid.

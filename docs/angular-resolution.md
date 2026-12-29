@@ -25,3 +25,29 @@ Minimize the number of failed positions first, then the sum of squared torque er
 Commit the winners from all five searches before the check. For the main result, take the best uniform and the best unrestricted design chosen at 256 samples per pitch. Move the grid by half a sample. This gives 4,096 unseen angles. Build both complete atom lists, solve for both load signs at every new angle and refine each torque zero with 32 bisections. Report how often the gears failed to hold the load. Compare RMS torque error on the full turn only when there are no misses.
 
 Also measure the two earlier Mixed Teeth winners, both extremes of each coarser search, and each allowed period at the highest resolution. Keep a single measurement for a drawing selected more than once. Check all original grid positions with interpolation and with bisection. For transfer, keep the drawings and use ±750 and ±1,100 pN nm. An improvement would describe a fixed mounting in a static rigid model. Operating power, friction, flexible response and durability require their own tests.
+
+## Run the search
+
+The [survey](../src/nanollm/workshop/angle_search.py) computes a local table for each of the 4,096 input angles in blocks of 32. It includes index zero. The second process walks each block backward and solves the two signs separately with the older [Mixed Teeth solver](../src/nanollm/workshop/tooth_loading.py). The two methods share the geometric decomposition and contact code. Require identical integer errors and stop reasons before combining the blocks.
+
+For each coarser grid take every second, fourth, eighth or sixteenth row starting at zero. The [selection code](../src/atompile/angular_resolution.py) adds costs with identical sets of active teeth and solves the resulting ring in both directions. Verify each winner again on uncompressed data. Also enumerate all assignments for the four shorter periods. Check the full atom list, composition, mass and balance of every submitted drawing.
+
+With the [native contact solver](../AGENTS.md#checks) built, set `WORK` to fresh local storage and use these commands. A new experiment needs new report paths or a checkout without an existing survey.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+for action in survey pack
+do
+  for step in record verify
+  do
+    python scripts/workshop/angle_search.py "$action" --root "$WORK/even" --workers 2 --"$step"
+  done
+done
+LIBRARY=$(shasum -a 256 reports/angle-library.json | cut -d' ' -f1)
+for step in record verify
+do
+  python scripts/workshop/angle_search.py choose --library "$LIBRARY" --"$step"
+done
+```
+
+For an existing checkout use only the verification steps on the matching records. The `choose` command needs the compact library and solver but no saved block files.
