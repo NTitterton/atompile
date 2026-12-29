@@ -157,3 +157,43 @@ python scripts/workshop/grade_teeth.py --verify \
 Use the first four stages in a fresh workspace with new output paths. With published results use just `check` and the grading command. When producing new grades, run that command with `--record` first.
 
 [Try another pattern](gear-rims.md#try-a-pattern-from-the-checkout) or inspect which original sites each new hydrogen cap replaces.
+
+## How common is a better pattern?
+
+**Only 0.8711%** of the balanced assignments beat the best repeated tooth on the original stationary grid. This is an exact count for this finite objective. It describes uniform sampling of assignments by tooth index. There is no reason to expect an evolutionary search to sample uniformly.
+
+| Reduction in RMS error vs. the best repeated tooth | Balanced patterns | Of those, patterns with no shorter repeat |
+| --- | ---: | ---: |
+| Any strict improvement | 37,414,164 | 37,413,633 |
+| More than 1% | 5,246,740 | 5,246,708 |
+| More than 2% | 262,822 | 262,822 |
+| More than 3% | 256 | 256 |
+
+This is an exploratory analysis after selection. A pattern allowed sixteen independent cuts is extremely likely to have no short repeat in the first place. Of 4,294,949,677 balanced assignments, only 65,536 have a shorter repeat. The useful comparison is with the best drawing achievable at each repeat length.
+
+### Eight locations matter for the last fraction of the gain
+
+Exactly 256 balanced assignments improved by more than 3%. **All 256 have the same eight fixed digits.** Read from tooth 0 on the left, with each dot independently either 0 or 1.
+
+```text
+0123456789012345   tooth index, last digit
+3......233.3232.   cuts
+```
+
+The 256 results span just 172.1991 to 172.2917 pN nm. The minimum is unique on the rounded grid. The differences within this family may be smaller than changes caused by numerical resolution.
+
+Starting from **any** of those 256, substitute a different cut at one position. Of the 48 alternatives, 46 still beat the best repeated tooth. The two exceptions are always cut 2 at tooth 8 or 9. All the alternatives pass the balance constraint. By comparison, 14 of the 48 single changes from the best repeated tooth improve its score. We check specific substitutions in a drawing. No physical damage or failure rate is implied.
+
+For the selected pattern, changing tooth 8 from 3 to 2 moves the signed error from +208.427 to −1,127.151 pN nm at a driver turn of 14.625 pitches under the positive load. Changing tooth 9 instead moves it from +201.372 to −1,023.953 at 15.625 pitches. These are the largest increases in squared error in the two interventions. Other angles partly offset them. Sampling just one or two convenient poses could miss the effect entirely.
+
+### How to check the count
+
+Split the ring in two. Each half has 65,536 assignments. Sum the terms entirely within one half and sort these losses in groups by the codes on its boundary. Every remaining term involves only boundary codes from the two halves. For fixed boundaries, add this crossing cost to a left loss, then count sorted right losses below the remaining error allowance. All comparisons use integer squared errors. Remove the independently enumerated balance exclusions and count the shorter repeats separately.
+
+The [counter](../src/atompile/tooth_counts.py) and [script](../scripts/workshop/tooth_counts.py) recovered the same [counts](../reports/tooth-counts.json) with the split through teeth 0 and 8 and with the split advanced five positions. All 20 named assignments agreed with the original scores. The [tests](../tests/test_tooth_counts.py) check the counting algorithm against small exhaustive examples and directly evaluate all 256 assignments in the family above. Their exact count rules out other assignments above that improvement threshold. The 12,288 individual substitutions are checks on related designs and include duplicates.
+
+```sh
+python scripts/workshop/tooth_counts.py --verify
+```
+
+The counts use no data from finer angular grids, motion or flexible contact. They concern designs at one specified mounting and the same two signed loads used to select the pattern.

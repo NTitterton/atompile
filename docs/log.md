@@ -3435,3 +3435,7 @@ Before measuring model answers to the [practice events](machine-practice.md#how-
 ## 2026-12-29 · Read both gears from the same force calculation
 
 The [Loaded Mesh reader](loaded-mesh.md#read-an-atomic-state) recovered both sets of local site numbers, support positions, the nearest contact and the holding moments from the calibration tables on the Spark. Reading the Parquet files and reconstructing the reaction used no force engine. The 60 focused tests include high and low phase indices for all three output drawings, a missing seat, a swapped state label and deliberately altered forces. The calibration drawing is separate from the two designs in the planned comparison.
+
+## 2026-12-29 · How many irregular rims help?
+
+We [counted patterns](mixed-teeth.md#how-common-is-a-better-pattern) at several improvement thresholds after choosing the rigid stationary winner. The two partitions agreed. Of 4,294,949,677 balanced choices, 37,414,164 beat the best repeated cut and 256 lowered RMS error by more than 3%. Those 256 share eight fixed cuts. Each remained ahead of the repeated control in 46 of 48 single-cut substitutions. All 38 focused checks passed on the Spark. This uses the original grid, with no credit for the shape being irregular.
