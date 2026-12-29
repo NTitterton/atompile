@@ -3691,3 +3691,7 @@ Two independent processes on the same Spark produced identical [predictions](mac
 ## 2026-12-29 · Track each candidate trade
 
 The [geometry screen](open-exchange.md#build-the-chain-inventory) reproduces both endpoints, exact exclusions, membership in the earlier six and inverse trades on a training example. Thirty focused checks passed on the Spark. The last test requires both complete inventories.
+
+## 2026-12-29 · Recheck force balance on very soft bodies
+
+On one previously measured [training gear](open-exchange.md#check-the-numerical-error-where-it-matters-most) the original fast solve changed two rounded trades. A correction to the inverse columns recovered all 96 readings from the six earlier choices. Two fresh processes also reproduced 2,144 readings on the 134 trades of another pilot. The Spark passed 31 focused checks. One test awaits both complete panels.

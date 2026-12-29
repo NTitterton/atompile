@@ -83,3 +83,20 @@ def test_affected_springs_that_need_both_sets():
     scores, checks = transfer.paired([m])
     assert checks["blocks"] == 2
     np.testing.assert_allclose(scores[0], sectors.measure(trial)["stiffness_A2"], rtol=2e-10)
+
+
+def test_compliant_parent_requires_refining_inverse_columns():
+    row = q.read(q.MOVES)["train"][91]
+    assert row["id"] == "opening.0476"
+    direct = q.read(a.measurements("train"))[91]["points"]
+    assert direct[0]["checks"]["initial_work"] > 1e-9
+    result = np.asarray([pt["stiffness_A2"] for pt in direct[1:]])
+    parent = np.asarray(direct[0]["stiffness_A2"])
+    transfer = cr.Transfer(np.asarray(row["body_carbons"]))
+    got, report = transfer.paired([q.edit(o) for o in row["options"]])
+    assert report["skew"] < 1e-12
+    np.testing.assert_allclose(got, result, rtol=1e-10, atol=0)
+    assert np.max(np.abs(got - result) * 1e6 / parent) < 0.0001
+    np.testing.assert_array_equal(
+        np.rint((got / parent - 1) * 1e6), np.rint((result / parent - 1) * 1e6)
+    )

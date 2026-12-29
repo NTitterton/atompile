@@ -44,3 +44,27 @@ python scripts/workshop/open_exchange.py check
 The [screen](../src/nanollm/workshop/chain_pairs.py) checks every potential trade in physical order and then in reverse. It saves one character per candidate so rejected edits can be traced back to their exact paths. The first applicable reason wins. Exclusions for historical trades and drawings precede any geometry calculation. The second run must give the same inventory, including all features and rejections.
 
 Each row points back to a Sectors drawing by `id` and `parent`, its carbon digest. A chain records its sign (−1 to remove, +1 to restore), list of lattice sites, azimuth in degrees, mean position in tenths of an ångström (radius and z) and the estimated cost or gain in parts per million. A pair contains two zero-based chain indices in removal then restoration order. The [portable decoder](../src/atompile/open_exchange.py) checks the inventory and applies a trade to the original list of deleted carbons. All identities refer to the same numbered source lattice.
+
+## Check the numerical error where it matters most
+
+One earlier training drawing, `opening.0476`, is unusually soft. The largest sector improvement in its original six trades exceeds 52 million parts per million. The initial reduced solve differed from the direct values by at most 1.44 × 10⁻⁸ in relative stiffness there. That met the tolerance but could move a rounded improvement by a whole unit.
+
+For every point force, the solver now reapplies the springs to the solution and solves a second time with the remaining force imbalance. This brought the maximum difference on those six trades to 1.36 × 10⁻¹³ or less. All 96 rounded readings matched. [The regression check](../tests/test_chain_response.py) uses the full direct answers. Large fractional gains on these drawings can reflect very low initial stiffness.
+
+Each new parent gets a [direct solve](../src/nanollm/workshop/exchange_forces.py). If the error in the work identity before refinement exceeds 10⁻⁹, rebuild every trade directly too. Elsewhere, rebuild all trades close to rounding boundaries, every applicable earlier training control and one extra training action when available. At evaluation rebuild every deterministic submission and the best trade in each grid. If a direct solve rules out a leader, check the replacement. Each input with one or more trades has a complete table of 16 signed integer changes for every legal move. A failed child has the reserved value −1,000,001 in every cell and earns −1.
+
+For a full run, supply the digest of the checked inventory. Supply the prediction digest for evaluation only, after committing both presentations and every choice. The two passes write separate per-drawing files under `runs/open-exchange/forces`. They must match byte for byte. Restart with the same settings after an interruption.
+
+```sh
+for phase in record repeat check
+do
+    python scripts/workshop/exchange_forces.py train "$phase" --inventory "$INVENTORY" --workers 3
+done
+
+# Only after publishing the choices
+for phase in record repeat check
+do
+    python scripts/workshop/exchange_forces.py test "$phase" --inventory "$INVENTORY" \
+        --choices "$CHOICES" --workers 3
+done
+```

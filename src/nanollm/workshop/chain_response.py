@@ -146,7 +146,12 @@ class Transfer:
             idx = loc[begin : begin + width]
             rhs = np.zeros((len(self.keep), len(idx)), order="F")
             rhs[idx, np.arange(len(idx))] = 1.0
-            answer[:, begin : begin + len(idx)] = self.solve.solve(rhs)[loc]
+            # A soft mode can magnify roundoff in forming A.T @ A. Apply
+            # the unassembled springs to refine the inverse columns too.
+            response = self.solve.solve(rhs)
+            residual = rhs - self.live.T @ (self.live @ response)
+            response += self.solve.solve(residual)
+            answer[:, begin : begin + len(idx)] = response[loc]
         skew = float(np.max(np.abs(answer - answer.T)) / np.max(np.abs(answer)))
         if not np.isfinite(skew) or skew > 1e-7:
             raise ValueError("Asymmetric response")
