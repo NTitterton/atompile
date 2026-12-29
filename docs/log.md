@@ -3667,3 +3667,7 @@ Added the source catalog, object list and original Diamond Machine Parts license
 The Spark verified the [public versions](../RELEASE.md#download-the-follow-up-experiments) of Rebuild, Gear Bodies, Sectors, Elastic Gears and both sets of twelve GPT-OSS adapters. Fresh anonymous downloads recovered all 125,976 Rebuild starts, 7,680 Gear Bodies launches, 1,436 sector menus and 834 elastic states. All 157 Rebuild tests passed. The offline table guide and the command line agreed on 1,321 transfer estimates across 605 splits.
 
 The [three training sets with common installations](installation-groups.md#add-the-second-attempt) give 17,821 distinct settings and 142,568 starts at 1,536 sites. The test panels have no exact site in common with training or each other. A [single elastic trial](elastic-gears.md#read-one-complete-trial) also passed a fresh selective download and grade.
+
+## 2026-12-29 · Set up a short thermal load test
+
+Three [warm-rim controls](warm-rim.md#how-big-is-the-signal) have identical hub and rim sites in the drawings. The largest error in the finite-difference holding torque was 0.086 pN nm or less. Both initial checks matched on the Spark. For the reinforced design an ideal spring gives an equilibrium width of 97 millidegrees at 300 K versus 39.65 under the static load. Fourteen checks passed, including velocity reversal, bath coupling and restart tests. The short-time thermal response remains to be measured.

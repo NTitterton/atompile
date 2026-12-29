@@ -1,0 +1,63 @@
+{
+  "version": "warm-rim-1",
+  "purpose": "Can the sign of a 1,000 pN nm load be inferred from short-time movement of one heated rim?",
+  "reports": {
+    "compliance": "2eb72ec81d4d9db54ed1f4368c2e11d45c62b25ac667d3b1bc9baab4a24d2786",
+    "lighter-gears": "64a8edc477fca5fd7cd0343e05bb72962a725efbddf2c15c57dd4229ac6776af",
+    "lighter-response": "78d930c58a0e07c9015568e1d57ec429c6562f6eb0da97ded643408f1de8c1d9",
+    "reinforce": "273ec4a3d4f8fe92e617d0abeb22af4bb902c662e673b5fb5f9db4701d059ba7",
+    "reinforce-loads": "f90d4fc03590504e2f3f97ff10a9af963e1f314a7091a23736d0636d8ee4ea71"
+  },
+  "fixtures": [
+    {
+      "name": "stock",
+      "body": "reference",
+      "pair_mDa": 136335168,
+      "atoms": 11274,
+      "zero": "19b18c65e90e9389b865a447506747be02d6ee6142da4e9af504785f63489240"
+    },
+    {
+      "name": "lighter",
+      "body": "240317-refresh-296",
+      "pair_mDa": 115154128,
+      "atoms": 9298,
+      "zero": "cb282a53affc1417aa976e3f2941047c280bde60568380ac223f0beacaee8c3c"
+    },
+    {
+      "name": "reinforced",
+      "body": "b1f63622730f25242206e077e1668879c110ca47f40906ec164795a284f50e5f",
+      "pair_mDa": 113836780,
+      "atoms": 9170,
+      "zero": "bb1b33289870e73c1e0e372d8074f415964febb1112b25f4a01ca1949f9c55a7"
+    }
+  ],
+  "boundary": "Single follower in vacuum. Fix all sites with drawing radius <= 10 A. At >= 40 A rotate the rim about local z. Keep all other Cartesian coordinates independent. Include C and H mass in the inertia.",
+  "force": "Serial nonperiodic LAMMPS 20250722. Bare CH.airebo with LJ and torsion enabled. Use full three-dimensional positions.",
+  "seeds": [
+    62101,
+    62102,
+    62103,
+    62104,
+    62105,
+    62106,
+    62107,
+    62108
+  ],
+  "kelvin": 300,
+  "friction_per_ps": 5,
+  "heating_fs": 1500,
+  "hold_fs": 1500,
+  "sample_fs": 10,
+  "read_after_fs": 1100,
+  "loads_pN_nm": [
+    0,
+    1000,
+    -1000
+  ],
+  "step_fs": 0.25,
+  "check_step_fs": 0.125,
+  "protocol": "Maxwell velocities and BAOAB on free coordinates and rim, then velocity Verlet without the bath. Reuse exactly one start per triplet. Repeat the first seed with coupled noise at half step. Also test a separate start from rest at each step without preparation.",
+  "primary": "For each warm coarse start count directions in which the mean rim angle over samples at 1110 through 1500 fs differs from the starting angle in the direction of the load. Include both directions in the denominator even for a failed run. Equality is a miss. Report the number of starts where both signs are correct.",
+  "diagnostic": "For complete triplets give zero-load drift, raw displacements, load-centered changes and signed half-separation. Show individual seeds, compare matched warm and cold steps, report residuals of kinetic plus potential energy against bath and motor work, including paired differences. Do not pool arms or repeats as independent samples.",
+  "interpretation": "This is a short preparation with classical ions and constrained boundaries. Static band limits do not grade these transients. No equilibrium, chemical lifetime or operating drive claim."
+}

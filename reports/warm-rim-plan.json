@@ -1,0 +1,413 @@
+{
+  "version": "warm-plan-1",
+  "config": "186b74a3b1fe8c1064122fe58f314ee0de276155ac511e6204ed8af8dd9de7e4",
+  "engine": 20250722,
+  "potential": "5204da703cce106d3290221d016faa773608c61dd541a4e9efe22f892b0e4bcd",
+  "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+  "numpy": "2.4.6",
+  "sources": {
+    "src/nanollm/workshop/warm_starts.py": "b7ad176d88ab6ead7d072ad64b0958559885468d6c769df16fb26f5a3b508cef",
+    "src/nanollm/workshop/warm_rim.py": "5759380bcff49a4a8493201226ea72ba59cbbfd3bc76ee5b5216f8785949e7b8",
+    "src/nanollm/workshop/warm_steps.py": "d4ba67ce9038ee314bea229bda7a2ed0e41063b97193aa5c5d5f5b5947cbb0a6",
+    "scripts/workshop/warm_rim.py": "3ac05f417b5dbc7f64a0b0ff68ca2457ffeb15cd4c1599b3d28f3f5c7a8cae13",
+    "src/nanollm/gears/stationary.py": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+    "src/nanollm/lammps.py": "a585da5f0d47ae9e9c70eca7678e98e053abde7bc1237181c4bf2640f1a2d346",
+    "src/atompile/gear_states.py": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "scripts/workshop/check_compliance.py": "6f229eff67e9c91c5b610582545c84b7d668a1c49c522828612c793631f49f1a"
+  },
+  "fixtures": [
+    {
+      "name": "stock",
+      "body": "reference",
+      "pair_mDa": 136335168,
+      "atoms": 11274,
+      "zero": "19b18c65e90e9389b865a447506747be02d6ee6142da4e9af504785f63489240",
+      "file": "compliance-points/reference.0.bin",
+      "constraints": {
+        "sites": 11274,
+        "hub": 1866,
+        "rim": 3106,
+        "free": 6302,
+        "angle_mdeg": 38.803613039317625,
+        "applied_pN_nm": 0,
+        "holding_pN_nm": -0.0006978073186546721,
+        "hub_pN_nm": -0.0017694626136230257
+      },
+      "potential_eV": -65630.79463762211,
+      "inertia_eV_ps2": 4659.9430044873025,
+      "dof": 18907,
+      "ideal": {
+        "static_mdeg": 18.815692630344135,
+        "stiffness_eV_rad2": 19006.057060184117,
+        "equilibrium_sigma_mdeg": 66.8226492770812,
+        "elastic_energy_over_kBT": 0.039642683433991,
+        "period_ps": 3.111172965907868,
+        "cold_window_mdeg": 34.82935209215243
+      },
+      "energy_error_eV": 3.055902197957039e-10,
+      "force_error_eV_A": 2.1316282072803006e-14,
+      "holding_fd_pN_nm": [
+        -0.050010114208707816,
+        -0.07693863724416586,
+        -0.08591481158931853
+      ],
+      "torque_error_pN_nm": 0.08521700427066387
+    },
+    {
+      "name": "lighter",
+      "body": "240317-refresh-296",
+      "pair_mDa": 115154128,
+      "atoms": 9298,
+      "zero": "cb282a53affc1417aa976e3f2941047c280bde60568380ac223f0beacaee8c3c",
+      "file": "nominee-points/240317-refresh-296/updated-240317.0.bin",
+      "constraints": {
+        "sites": 9298,
+        "hub": 1866,
+        "rim": 3106,
+        "free": 4326,
+        "angle_mdeg": 174.42683742342822,
+        "applied_pN_nm": 0,
+        "holding_pN_nm": 0.005654035057768628,
+        "hub_pN_nm": -0.01604341688013027
+      },
+      "potential_eV": -52230.754892429504,
+      "inertia_eV_ps2": 4659.9430044873025,
+      "dof": 12979,
+      "ideal": {
+        "static_mdeg": 37.54350620856671,
+        "stiffness_eV_rad2": 9525.27251377513,
+        "equilibrium_sigma_mdeg": 94.39108962434095,
+        "elastic_energy_over_kBT": 0.07910021495717134,
+        "period_ps": 4.394722589404398,
+        "cold_window_mdeg": 48.310042480890914
+      },
+      "energy_error_eV": 9.458744898438454e-11,
+      "force_error_eV_A": 2.1316282072803006e-14,
+      "holding_fd_pN_nm": [
+        0.010608206044271354,
+        0.020283822546189184,
+        0.02350902804682846
+      ],
+      "torque_error_pN_nm": 0.01785499298905983
+    },
+    {
+      "name": "reinforced",
+      "body": "b1f63622730f25242206e077e1668879c110ca47f40906ec164795a284f50e5f",
+      "pair_mDa": 113836780,
+      "atoms": 9170,
+      "zero": "bb1b33289870e73c1e0e372d8074f415964febb1112b25f4a01ca1949f9c55a7",
+      "file": "reinforced-states/b1f63622730f25242206e077e1668879c110ca47f40906ec164795a284f50e5f/updated-240317.0.bin",
+      "constraints": {
+        "sites": 9170,
+        "hub": 1866,
+        "rim": 3106,
+        "free": 4198,
+        "angle_mdeg": 402.02648432331097,
+        "applied_pN_nm": 0,
+        "holding_pN_nm": -0.0031612231480040286,
+        "hub_pN_nm": 0.0002654500069229399
+      },
+      "potential_eV": -51390.12945598018,
+      "inertia_eV_ps2": 4659.9430044873025,
+      "dof": 12595,
+      "ideal": {
+        "static_mdeg": 39.64734450838172,
+        "stiffness_eV_rad2": 9019.825468603698,
+        "equilibrium_sigma_mdeg": 96.9997549640446,
+        "elastic_energy_over_kBT": 0.08353278076032279,
+        "period_ps": 4.516178550366581,
+        "cold_window_mdeg": 49.13292304845449
+      },
+      "energy_error_eV": 2.0372681319713593e-10,
+      "force_error_eV_A": 3.197442310920451e-14,
+      "holding_fd_pN_nm": [
+        0.027161670421046433,
+        -0.011657369279419072,
+        -0.02459704917957424
+      ],
+      "torque_error_pN_nm": 0.02143582603157021
+    }
+  ],
+  "cases": [
+    {
+      "id": "stock-main-62101",
+      "gear": "stock",
+      "stream": 0,
+      "seed": 62101,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "lighter-main-62101",
+      "gear": "lighter",
+      "stream": 1,
+      "seed": 62101,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "reinforced-main-62101",
+      "gear": "reinforced",
+      "stream": 2,
+      "seed": 62101,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "stock-main-62102",
+      "gear": "stock",
+      "stream": 0,
+      "seed": 62102,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "lighter-main-62102",
+      "gear": "lighter",
+      "stream": 1,
+      "seed": 62102,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "reinforced-main-62102",
+      "gear": "reinforced",
+      "stream": 2,
+      "seed": 62102,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "stock-main-62103",
+      "gear": "stock",
+      "stream": 0,
+      "seed": 62103,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "lighter-main-62103",
+      "gear": "lighter",
+      "stream": 1,
+      "seed": 62103,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "reinforced-main-62103",
+      "gear": "reinforced",
+      "stream": 2,
+      "seed": 62103,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "stock-main-62104",
+      "gear": "stock",
+      "stream": 0,
+      "seed": 62104,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "lighter-main-62104",
+      "gear": "lighter",
+      "stream": 1,
+      "seed": 62104,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "reinforced-main-62104",
+      "gear": "reinforced",
+      "stream": 2,
+      "seed": 62104,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "stock-main-62105",
+      "gear": "stock",
+      "stream": 0,
+      "seed": 62105,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "lighter-main-62105",
+      "gear": "lighter",
+      "stream": 1,
+      "seed": 62105,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "reinforced-main-62105",
+      "gear": "reinforced",
+      "stream": 2,
+      "seed": 62105,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "stock-main-62106",
+      "gear": "stock",
+      "stream": 0,
+      "seed": 62106,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "lighter-main-62106",
+      "gear": "lighter",
+      "stream": 1,
+      "seed": 62106,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "reinforced-main-62106",
+      "gear": "reinforced",
+      "stream": 2,
+      "seed": 62106,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "stock-main-62107",
+      "gear": "stock",
+      "stream": 0,
+      "seed": 62107,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "lighter-main-62107",
+      "gear": "lighter",
+      "stream": 1,
+      "seed": 62107,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "reinforced-main-62107",
+      "gear": "reinforced",
+      "stream": 2,
+      "seed": 62107,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "stock-main-62108",
+      "gear": "stock",
+      "stream": 0,
+      "seed": 62108,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "lighter-main-62108",
+      "gear": "lighter",
+      "stream": 1,
+      "seed": 62108,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "reinforced-main-62108",
+      "gear": "reinforced",
+      "stream": 2,
+      "seed": 62108,
+      "step_fs": 0.25,
+      "steps": 24000
+    },
+    {
+      "id": "stock-rest-0",
+      "gear": "stock",
+      "stream": 0,
+      "seed": 0,
+      "step_fs": 0.25,
+      "steps": 18000
+    },
+    {
+      "id": "lighter-rest-0",
+      "gear": "lighter",
+      "stream": 1,
+      "seed": 0,
+      "step_fs": 0.25,
+      "steps": 18000
+    },
+    {
+      "id": "reinforced-rest-0",
+      "gear": "reinforced",
+      "stream": 2,
+      "seed": 0,
+      "step_fs": 0.25,
+      "steps": 18000
+    },
+    {
+      "id": "stock-fine-0",
+      "gear": "stock",
+      "stream": 0,
+      "seed": 0,
+      "step_fs": 0.125,
+      "steps": 36000
+    },
+    {
+      "id": "lighter-fine-0",
+      "gear": "lighter",
+      "stream": 1,
+      "seed": 0,
+      "step_fs": 0.125,
+      "steps": 36000
+    },
+    {
+      "id": "reinforced-fine-0",
+      "gear": "reinforced",
+      "stream": 2,
+      "seed": 0,
+      "step_fs": 0.125,
+      "steps": 36000
+    },
+    {
+      "id": "stock-fine-62101",
+      "gear": "stock",
+      "stream": 0,
+      "seed": 62101,
+      "step_fs": 0.125,
+      "steps": 48000
+    },
+    {
+      "id": "lighter-fine-62101",
+      "gear": "lighter",
+      "stream": 1,
+      "seed": 62101,
+      "step_fs": 0.125,
+      "steps": 48000
+    },
+    {
+      "id": "reinforced-fine-62101",
+      "gear": "reinforced",
+      "stream": 2,
+      "seed": 62101,
+      "step_fs": 0.125,
+      "steps": 48000
+    }
+  ],
+  "first_steps": 882000,
+  "sample_interval_fs": 10,
+  "columns": [
+    "angle_rad",
+    "rate_rad_ps",
+    "potential_eV",
+    "kinetic_eV",
+    "rim_internal_eV_rad",
+    "heat_eV",
+    "work_eV",
+    "energy_residual_eV",
+    "peak_residual_eV",
+    "max_shift_A"
+  ],
+  "angles": "relative to relaxed zero-torque rim, counterclockwise viewed from +z",
+  "states": "finished atom order, little-endian float64, positions (A), velocities (A/ps), internal forces (eV/A), three components each"
+}
