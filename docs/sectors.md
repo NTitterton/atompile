@@ -36,7 +36,7 @@ $$
 
 The total torque about z is one in network units. A single sector also produces a sideways force. The hub carries the reaction. With the other loads set to zero, solve $H u = f$ on the free coordinates for the Hessian $H$ of the spring energy. The effective stiffness is $K=1/(f^T u)$. The linear response scales with the load, so these results describe infinitesimal changes.
 
-Compare the edited and original stiffness **in each sector** by the relative change $K_{edit}/K_{parent}-1$. We check free-site balance, hub support in all directions, the energy identity and reciprocal work between load cases. A dense toy calculation checks the [sparse solver](../src/nanollm/workshop/sectors.py). Turning the reference by 90° must permute its answers by two sectors. The [bound for a rigid rim](body-limit.md) uses different boundary conditions.
+Compare the edited and original stiffness **in each sector** by the relative change $K_{edit}/K_{parent}-1$. We check free-site balance, hub support in all directions, the energy identity and reciprocal work between load cases. A dense toy calculation checks the [sparse solver](../src/nanollm/workshop/sectors.py). Turning the reference by 90° must permute its answers by two sectors. The [bound for a rigid rim](body-limit.md) uses different boundary conditions. A [separate check on 42 drawings](sector-flex.md) will apply the same sector loads to flexible, atomistic gears.
 
 ## What would count as learning?
 
@@ -143,7 +143,7 @@ The [table reader](../src/atompile/sector_tables.py) also works without the RL e
 
 The [exporter](../scripts/workshop/export_sectors.py) keeps the unmodified base scores, all three seeds of the supervised, uniform-opponent and self-play designers, and the three self-play testers. There are twelve PEFT adapters, each with 331,776 learned values. The base model is a separate download. The default adapter is always the first self-play seed, regardless of the grade.
 
-- The [shared adapter checks](../src/nanollm/workshop/role_io.py) load each projection with PEFT, compare the outputs against direct multiplication and check the assistant token boundary with two tokenizers. Rebuild and Sectors share these tools. The weights and the meaning of a response are separate in each study.
+- The [shared adapter checks](../src/nanollm/workshop/role_io.py) load each projection with PEFT, compare the outputs against direct multiplication and check the assistant token boundary with two interfaces to the same tokenizer. Rebuild and Sectors share these tools. The weights and the meaning of a response are separate in each study.
 - The [CPU recovery](../src/nanollm/workshop/sector_package.py) reconstructs the losses, rules, predictions and grades from the recorded scores and tables. It has access to the labels. Training sees the training labels alone.
 - The [GPU replay](../scripts/workshop/replay_sectors.py) starts from fresh activations for every question in both orders. It requires exact equality of all 80,960 restricted logits and all 11,440 decisions. One more check repeats the first request through the [single-question interface](../src/nanollm/workshop/sector_player.py). The model gets no labels or edit indices.
 

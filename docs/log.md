@@ -3231,3 +3231,7 @@ The [training environment](sectors.md#play-one-training-game) and table reader n
 ## 2026-12-29 · Preserve the meaning of a prediction across a shuffle
 
 The [adapter exporter](sectors.md#what-goes-in-a-checkpoint) records both the letter in the question and the original physical edit. The two studies now use the same PEFT loading and single-request helpers. We checked the common path with 25 focused tests and both exports with 24, including shared tests. They used artificial tensors on the Spark CPU. Replaying actual weights requires the fitted players and the complete evidence from each study.
+
+## 2026-12-29 · Select two opposing arcs on 42 flexible gears
+
+The [local load comparison](sector-flex.md) fixes one parent from each of six related searches and all six exchanges on each parent. We selected on the menu IDs before running the evaluation responses. The geometry checks confirmed identical support and load vectors. We also verified the force solver on an anisotropic quadratic with a known response. All 23 focused tests passed on the Spark. No new evaluation labels went into the selection.
