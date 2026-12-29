@@ -3785,3 +3785,7 @@ The [benchmark plan](../project-design.md#what-belongs-in-the-benchmark) adds a 
 ## 2026-12-29 · Keep measurement conditions separate on identical gears
 
 [Rim Signals](rim-signals.md) links four drawings under six sets of starting conditions. Two drawings share identical atoms, coordinates and bonds across experiments. Changing the supports gives them different relaxed zeros. On the Spark we reconstructed all six reference states through Parquet. The reader kept Cartesian velocities and force hashes across all 126 endpoints of a synthetic test and rejected changes to the clock, branch and state fields. The combined test group passed 74 checks. Five await physical repeats or the final public package. The angle observer receives only timestamps and displacements.
+
+## 2026-12-29 · Turn the contacts around the same gear
+
+[Opposed Loads](opposed-loads.md) will compare four existing Five Loads bodies at a fixed set of supports. The carbon spring calculation on the Spark suggested that the most resistant of the light designs depends on the load distribution. The repeated openings just led the free cuts on their least resistant pair of sectors. All eight sectors loaded together slightly favored the free cuts. These development observations inform the comparison. The all-atom checks have yet to run. The independent scorer keeps both torque signs for all four pairs, including any numerical stops. Its focused tests and related checks passed 31 cases, with three waiting for measurements or the plan.

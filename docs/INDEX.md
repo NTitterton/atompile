@@ -39,6 +39,7 @@
 | [Seven practice events](machine-practice.md) | Choose designs under mass and size budgets, judge load cycles, forecast a failure and repair a draft. [Open the questions](../examples/benchmark/README.md). |
 | [Local bending and recovery](rim-arcs.md#what-changed-when-we-released-the-rim) | All three bodies returned after every load. None passed the prescribed deflection at any of eight locations. |
 | [Sharing a torque](shared-load.md) | Can several pushes on a free rim give enough resistance? Moving from four available contacts to eight left all three predicted optima unchanged. |
+| [Opposed loads](opposed-loads.md) | Require the same gear to bend by the specified amount and recover on four axes, turning both ways. Compare repeated holes with a body cut site by site. |
 | [Reading the direction of a load](warm-rim.md) | Can a moving rim distinguish positive from negative torque after heating? Compare the reference with two lighter gears under the same supports. [Score a single trace](rim-signals.md#guess-the-sign). |
 | [A compliant gear](compliance.md) | [Five of eleven](compliance.md#which-designs-passed-both-cycles) passed two load and release cycles. The lightest weighs 10.28% less than the reference pair. [Continuing the cuts](lighter-gears.md#how-light-was-the-best-passing-pair) saved 15.54% at the same required load. |
 | [Adding back material](reinforce.md) | Can local changes save mass against the lightest passing pair by filling one or two short carbon chains per step? |

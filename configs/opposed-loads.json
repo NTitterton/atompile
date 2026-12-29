@@ -1,0 +1,73 @@
+{
+  "version": "opposed-loads-1",
+  "question": "Can a free rim carrying equal nominal torques on opposite sides meet its deflection and return requirements on every axis?",
+  "inputs": {
+    "reports/five-loads-plan.json": "e0e188b217c456f534359af284c4f7939e6f73307d3a6f669fb3ba3eb56ade42",
+    "reports/rim-arcs-plan.json": "6a10b332b89b7733660ef20a1a4ed2119a4a2ba3a681c85be5177706e6cc59dc",
+    "configs/five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "configs/rim-arcs.json": "0803b4b35c189867c1e357a965858b483c7858887375670a001bc4cc4a97e296",
+    "configs/rim-recovery.json": "c5608c76f0d9e9eb5e9f6a81e1260d74a0dd385db3a40ab4cd6b58543ac8453c",
+    "configs/sector-flex.json": "3c77e2d4a4d52d2739e4e57e8c788fcc61c5498872781c82e3a79c5e402c4036",
+    "src/atompile/free_states.py": "9ead6f76d54400cc7897d44d0586a59322f2b03d815b80c8b999d825f140bd0d",
+    "src/atompile/shared_states.py": "da5c8fca62f81709112575c73c983d3536f640acbd3b2dcfa5d297f30ecc1e0f",
+    "src/atompile/shared_load.py": "1e064e2475d6d99a3580586c4611fb97ec4a042132d12478b4924267e302a15d",
+    "src/atompile/rim_arcs.py": "a3600b2b5983313e3423b1e4c91a4757d91dc5b6322ce778c644b2555e942165",
+    "src/atompile/rim_recovery.py": "e2dae931a4a5e3b4c68054e1d9e78d54447a4d651a960b6dca7320205baf3084",
+    "src/atompile/sector_flex.py": "342ae6d9bc719fdeb9035614569dd8425d4cc59a6dc702dcb4b34cd81eccf998",
+    "src/nanollm/workshop/sector_forces.py": "7147368c61277630f3c6aa63cfdc4d801a2f55b9230785bd3c3a48f7ed417262",
+    "src/nanollm/workshop/sector_metric.py": "5ab043e3db6dc35624f378755c8294b74da844dd1c9d01750c1940e7ba7b21db",
+    "src/nanollm/workshop/five_loads.py": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8",
+    "src/nanollm/workshop/sectors.py": "ec5d854a89fcb3165621a4487c324faa7c43f3dc0c0284ea460a1a1fae208b14",
+    "src/nanollm/workshop/body_response.py": "a25a67e85c122068962a6fbbc21cba2e51413cd1fc2ebd79d28461718398d64e",
+    "scripts/workshop/shared_cycles.py": "a7eb752c692ed54f3709f8f7228468d39792d146e9ded184ca30102743f7e9b0",
+    "scripts/workshop/rim_arcs.py": "0a082e0914109cbdf6985ea5e735581aea2f996d66c8cb929cd346f7ee07f346"
+  },
+  "bodies": [
+    "reference",
+    "spring-ring",
+    "spring-varied",
+    "updated-240318"
+  ],
+  "positions": 8,
+  "main": [
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      3,
+      7
+    ]
+  ],
+  "diagnostic": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "equal_shares": true,
+  "load_pN_nm": [
+    1000,
+    -1000
+  ],
+  "deflection_mdeg": [
+    20,
+    40
+  ],
+  "energy_eV": 0.00001,
+  "site_A": 0.01,
+  "score": "Pass all four pairs, both signs. Compare total mass of the passing S8 and H16 pairs. Keep the even eight-way load separate.",
+  "scope": "Existing edited H16 bodies selected from Five Loads. Only the follower is flexible and present. Each load starts from its own drawing's relaxed zero. No independent test-set claim."
+}
