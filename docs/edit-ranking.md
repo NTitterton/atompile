@@ -52,3 +52,38 @@ Keep all controls. The most important are the [original ridge regression](sector
 The generator excluded 10,396 previous drawings and 5,977 previous exchanges. For every retained offer we checked the proposed carbon sites and reconstructed the parent spring score from the full drawing. Reindexing the displayed tuples restored the expected six physical actions for all 241,200 possible menu orders across this panel. These are checks on the inputs. We have yet to compare stiffness after making the edits.
 
 To verify the archive against a fresh set of proposals, run `python scripts/workshop/ranking_menus.py --verify`. Use `--check` for the shorter inventory and source checks.
+
+## How much text does the comparison use?
+
+We counted every non-padding input token using the pinned GPT-OSS tokenizer, including the end of the request where we read out the next token's scores. None of the new single-edit questions occurred in training.
+
+| Evaluation format | Requests | Distinct texts | Tokens | Longest request |
+| --- | ---: | ---: | ---: | ---: |
+| Six choices together | 335 | 335 | 114,039 | 347 |
+| Plain | 2,010 | 2,004 | 370,984 | 186 |
+| Ranked | 2,010 | 2,008 | 395,104 | 198 |
+
+Three plain texts each describe three different edits on different bodies. Two ranked texts each occur twice. Rounding and the short list of features can hide real differences. Keep all of these cases, including any disagreements on the load test. The carbon-site list identifies the design.
+
+### Reproduce the training
+
+The [encoder](../src/nanollm/workshop/ranking_prefix.py) puts the six separate sequences from one menu in a batch at every frozen layer. It caches two groups of 498 menus per view. Each view needs about 7.16 GB for the hidden states, in addition to the checkpoint, work space and reserve. Use the same pinned numerical stack as [Sectors](sectors.md). Start with fresh paths for the caches and the results. Set `CHECKPOINTS` to the parent of the local model checkpoint and `WORK` to a directory with space on the compute host.
+
+```sh
+MENUS=ef1e0df6078103f825e2bdfe67c899c30eabc8f181391ec66589b145aeb17a45
+for view in plain ranked
+do
+  python scripts/workshop/ranking_prefix.py --menus "$MENUS" --view "$view" \
+    --checkpoints "$CHECKPOINTS" --cache "$WORK/ranking-$view" --record
+  python scripts/workshop/ranking_prefix.py --menus "$MENUS" --view "$view" \
+    --checkpoints "$CHECKPOINTS" --cache "$WORK/ranking-$view" --verify
+  python scripts/workshop/ranking_fit.py --view "$view" --checkpoints "$CHECKPOINTS" \
+    --cache "$WORK/ranking-$view" --root "$WORK/rating-games" --record
+  python scripts/workshop/ranking_fit.py --view "$view" --checkpoints "$CHECKPOINTS" \
+    --root "$WORK/rating-games" --verify
+done
+python scripts/workshop/ranking_fit.py --view joint --checkpoints "$CHECKPOINTS" \
+  --root "$WORK/rating-games" --record
+```
+
+[Training](../src/nanollm/workshop/ranking_fit.py) sorts the six rows of sector outcomes by the same order as the prompts. Both versions have the same 21,405 positive observations from 47,808 training probes. We average the tester's six readings per digit with a widened sum, round the mean to float32, then subtract the base in float32. Each update sees 16 entire games except at the end of an epoch. Use the same supervised checkpoint and a fresh optimizer to start each of the two reward-based runs. The CPU check recomputes both players' objectives and verifies the label order, input counts, training traces and weight digests.

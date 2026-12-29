@@ -3315,3 +3315,7 @@ The [load and audit code](regrow.md#how-does-the-final-test-work) recovered the 
 ## 2026-12-29 · Fix the new equal-mass questions
 
 Both Spark runs produced the same [335 menus](edit-ranking.md#what-was-fixed-before-fitting), covering 2,010 distinct child shapes from 1,244 distinct swaps. All 15 focused checks passed, including the mapping to physical actions under each of 720 permutations per menu. We have no sector verdicts on these children. The next stage uses only the previous training split to fit the players.
+
+## 2026-12-29 · Check paired training and prompt reuse
+
+[The two encodings](edit-ranking.md#how-much-text-does-the-comparison-use) preserve all 47,808 training bits in identical sorted order. We checked each token boundary, found no train-to-test prompt overlap and identified three groups of identical plain questions covering nine distinct designs in the test set. Thirty-one tests passed on the Spark CPU. They include a small linear stand-in for the two role optimizers and a replay of its training losses. No new 120B weights entered this check.
