@@ -23,6 +23,7 @@ def parser():
     from . import (
         comparison,
         guide,
+        installations,
         mounting_check,
         rebuild_choices,
         shim_lookup,
@@ -35,6 +36,7 @@ def parser():
     shim_lookup.configure(sub)
     mounting_check.configure(sub)
     rebuild_choices.configure(sub)
+    installations.configure(sub)
     guide.configure(sub)
     tables.configure(
         sub.add_parser(
@@ -416,6 +418,10 @@ def inspect_table(args):
 
 
 def run(args):
+    if args.command == "installations":
+        from . import installations
+
+        return installations.run(args)
     if args.command == "rebuild":
         from . import rebuild_choices
 

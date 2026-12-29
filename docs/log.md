@@ -3073,3 +3073,9 @@ All 144 focused CPU checks passed on the Spark. A new wheel built the private si
 The Spark passed all 2,596 tests on the previous revision. A temporary Rebuild fixture then exercised packaging, independent reading, work accounting and the [offline decision viewer](rebuild.md#inspect-a-decision-offline). It used the 33,624 original Shims starts and **synthetic outcomes for all 92,352 new starts**, with artificial player scores. No new Rebuild measurements entered the check.
 
 The viewer recovered 47,296 distinct evaluation starts across 848 games in the fixture. Twenty focused checks passed and the test requiring public Rebuild data awaits release. A separate offline test compared 58 score tables and 104 exported requests with the fixture. All four projections rendered. These checks cover the reader and the atom drawings. A full browser preview was unavailable.
+
+## 2026-12-29 · Count the same simulated start once
+
+A [grouped training export](installation-groups.md) joins the two Shims training panels on the exact installation, physical machine, maximum step and duration. There were 75 redundant labels among 9,984 actions. The 9,909 distinct settings represent 79,272 starts across 1,536 sites. The optional identity check found no shared training site among the 256 Shims test sites.
+
+The Spark recovered the training rows from a clean anonymous download, reopened the Parquet export and checked each of the five folds in a fresh CPU wheel. Each site belongs to just one fold and has total weight one. Tests of future joins used synthetic placeholders, including a deliberately altered work credit that failed verification. The training export has no dependency on those later releases.

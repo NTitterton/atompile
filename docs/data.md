@@ -61,6 +61,10 @@ python scripts/table_guide.py --from-index --page examples/data/local-tables.htm
 python scripts/table_guide.py --verify --page examples/data/tables.html --fetch-manifests
 ```
 
+## Split the transmission games by installation
+
+Use `atompile installations --download --limit-mb 2 --parquet runs/gear-training.parquet` to [group the Shims training games](installation-groups.md) by physical setting. The 9,909 rows represent 79,272 simulated starts at 1,536 installations. Each row keeps its original action labels. A validation fold contains every mounting and measured repeat of its sites. The same reader can add later editions and reject inconsistent copies.
+
 ## Compare two machines without running a simulation
 
 [Install the reader](#install-just-the-reader) with the Hub extra. These two commands download **3,532,826 bytes** in total, including the manifests, source notices and licenses. They read two public tables from each experiment.
