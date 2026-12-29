@@ -27,3 +27,44 @@ To select shares for the last two layouts, try every subset of sectors. Take the
 Freeze these allocations and their predicted motions before applying the new loads. Relax each system again under the simultaneous forces. Report actual torque and local motion across **all** sectors, including the ones with no applied force. Neither sign may miss the deflection band or the original numerical and contact checks. On removing each load, every site must return to within 0.01 Å and the energy to within 0.00001 eV of the unloaded reference.
 
 This experiment lets the investigator choose how to spread a load. A real mechanism would need contacts that deliver it. A design that takes several opposing pushes might need extra gears, additional input energy or more room. Those costs belong in an eventual machine comparison.
+
+## Where did the movement come from?
+
+For the reinforced follower under a single nominal 1,000 pN nm load, the mean reading in the applied direction was 141.96 millidegrees across eight sectors and both signs. Fit a common in-plane translation and a small rotation to the displacements of all the carbon sites used by any of the eight forces. Give each site equal weight and use its position at the relaxed zero as the lever arm. Project the fitted motion and the remaining displacement onto the original unit force at the loaded sector.
+
+| Part of the reading | Average contribution, mdeg |
+| --- | ---: |
+| Rotation | 107.96 |
+| Translation | 21.65 |
+| Motion left after the fit | 12.35 |
+
+Even the fitted rotation contributed far more than the 40 millidegree ceiling. The physical interpretation of the contributions depends on the set of sites in the fit. These numbers divide up the displacement reading, not the stored energy.
+
+## Which sectors did the calculation pick?
+
+**When allowed up to eight sectors, the optimizer chose four on every gear.** It chose sectors 1, 2, 5 and 6 on all three drawings. These are two pairs of neighboring sectors on opposite sides. The fraction assigned to each depends on the body. For example, the reinforced gear gets about 23.84%, 25.91%, 27.53% and 22.73% respectively, rounded separately. The fixed cross instead pushes on sectors 0, 2, 4 and 6.
+
+The [frozen predictions](../reports/shared-load-plan.json) below give the expected reading in millidegrees at a total of 1,000 pN nm. They use the responses to single loads at half that magnitude. The first three columns are fixed assignments. The last two use selected force-balanced weights. The results for four and eight are the same selected load on each body. We will run both and check that they agree.
+
+| Follower | Opposite | Cross | Uniform | Up to four | Up to eight |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Parent | 136.55 | 116.44 | 114.42 | 102.97 | 102.97 |
+| Reinforced | 128.62 | 110.16 | 108.05 | 97.80 | 97.80 |
+| Previous lightest pass | 114.50 | 97.75 | 96.03 | 87.25 | 87.25 |
+
+At half load the largest difference between a push and reading in the reverse order was 0.237 millidegrees when scaled to the full torque. The largest change between the two estimates of any matrix entry from the two amplitudes was 0.254 millidegrees. All three symmetrized half-load matrices were positive definite. Even dropping the net force requirement, the [lowest predicted reading](../src/atompile/shared_load.py) on the reinforced body was 97.53 millidegrees. A failure of the equal eight-way split is the prediction. The simultaneous atomistic check will tell us how well this linear model worked.
+
+## Reproduce the predictions
+
+The two passes read independent copies of the [original 195 states](rim-arcs.md#repeat-on-a-compatible-build). They visit designs, loads and subsets in opposite orders. For each allowed set of sectors solve the quadratic on the plane defined by the sum of shares and, when required, the two zero-force constraints. Keep strictly positive solutions. The smaller subsets cover boundary solutions. Resolve numerical ties by fewer contacts then sector number. Record fractions in billionths and check their actual force after rounding. The fractions sum to one exactly in these integer units.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+plan=eb8e2019bef4780cac8a7c78d81fe942179080fdfd345e606d6aac237c0ac987
+python scripts/workshop/shared_load.py --check "$plan"
+# If STATES was the directory containing first/ and second/ for the original rim test,
+# it needs to be named rim-arcs under the directory supplied below.
+python scripts/workshop/shared_load.py --root "$(dirname "$STATES")" --verify
+```
+
+Use `--record` on a fresh path to generate the report. The first command above only needs the published files and checks the diagonal responses, assignments and predictions. The detailed [response calculation](../src/nanollm/workshop/shared_load.py) uses all the atomic measurements.

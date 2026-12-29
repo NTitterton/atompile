@@ -3765,3 +3765,7 @@ The [portable comparison](balanced-gears.md) reconstructed all 5,741 candidate d
 ## 2026-12-29 · Separate the effect of spreading force from a rigid constraint
 
 [Shared Load](shared-load.md) keeps the free outer rim and the same support as the one-sector measurements. Before solving the simultaneous loads, use the archived half-load displacements at all eight sectors to predict a distribution. Freeze both fixed and optimized allocations. Equal sharing on the reinforced gear is the primary check. The previously observed single-sector stiffness ratios informed the plan.
+
+## 2026-12-29 · Optimize an eight-sector force distribution
+
+Two passes from the 195 original states produced the same projections. Eighteen tests passed. The [optimizer](shared-load.md#which-sectors-did-the-calculation-pick) chose the same four locations on all three drawings even with eight allowed. It predicted 97.80 millidegrees for the reinforced gear under the selected layout, versus 108.05 for equal sharing and a 40 millidegree limit. All 15 assignments and predictions are fixed before the first simultaneous-load simulation.
