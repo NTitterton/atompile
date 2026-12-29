@@ -3387,3 +3387,7 @@ The [stationary solver](mixed-teeth.md#how-to-repeat-the-stationary-search) accu
 ## 2026-12-29 · Resolve all local contacts before choosing a tooth pattern
 
 Each of the 256 fixed driver angles depended on two or three of the editable tooth regions. The shared geometry is included throughout. Both independent builds returned identical [integer torque errors](mixed-teeth.md#how-many-local-loads-were-needed) for all 31,232 signed local assignments. This covers the stationary objective only. The choice of teeth, the whole-assembly refinement and the launch tests remain separate. The selection and search tests passed on 25 cases.
+
+## 2026-12-29 · Fix the mixed-tooth submissions
+
+The [winning sixteen instructions](mixed-teeth.md#did-a-repeating-pattern-win) use all four cuts. RMS input torque error fell from 177.685 to 172.199 pN nm on the search grid under the same mass and size limits. Rotation by one tooth or reversal erased the gain. Both elimination orders agreed on the optimum for every allowed period. For each shorter repeat the result also matched enumeration. We reproduced the selection in another process on the Spark and retained all 28 names across 21 distinct drawings for follow-up.

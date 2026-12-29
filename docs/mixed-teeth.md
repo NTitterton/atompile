@@ -96,3 +96,23 @@ The [selection](../src/nanollm/workshop/tooth_patterns.py) uses both elimination
 ```sh
 python scripts/workshop/tooth_patterns.py --seal 9b45119b519bde5d5bafa5d504ec525f0c99d7f1466c44b1a554177a90dad151 --verify
 ```
+
+## Did a repeating pattern win?
+
+**No.** On the original grid the lowest error came from `3010100233132320`. It uses all four tooth cuts, weighs the same as the repeated controls and has no shorter repeat. Its lateral center of mass moved 0.044123 Å relative to the intact gear. No balance exclusion was needed at the optimum in any family.
+
+Here we show the root mean square of the signed errors over 512 stationary load tests in pN nm, after rounding each error as specified. The [submissions](../reports/tooth-patterns.json) keep the unscaled sums of squares and the atom identities. The search selects the **best uniform control** before making the main comparison.
+
+| Allowed repeat | Selected code string | RMS error, pN nm |
+| ---: | --- | ---: |
+| 1 | `0000000000000000` | 177.685 |
+| 2 | `0000000000000000` | 177.685 |
+| 4 | `0010001000100010` | 177.672 |
+| 8 | `3313100033131000` | 175.276 |
+| 16 | `3010100233132320` | 172.199 |
+
+Allowing all sixteen instructions reduces the error by **5.486 pN nm, or 3.09%**, on this specific grid. Uniform codes 1, 2 and 3 give 177.757, 192.054 and 188.525 pN nm. Circularly shifting the winning instructions one tooth left gives 206.097. Reversing them gives 191.552. Both keep the counts of each tooth shape unchanged. The result depends strongly on **which tooth gets which cut**. It would be premature to credit a general advantage to irregular gears.
+
+Resetting just tooth 9 to code 0 raises the RMS error by 2.473 pN nm. Resetting tooth 4 raises it by only 0.009 pN nm. These are separate interventions, each starting from the same full pattern. A pose can involve several editable teeth, so their effects need not add.
+
+We fixed 28 named entries. They correspond to 21 different drawings including the lighter mask 963 control. Ten drawings are scheduled for launch tests. The remaining eleven are single-site changes. All submissions meet their geometric requirements. Direct full-contact calculations and motion will reuse the submitted codes without re-optimizing.
