@@ -150,3 +150,41 @@ Count each starting gear once in the main score, even if it has hundreds of lega
 ## Play a round without training
 
 [Rebuild a gear or play an exchange](exchange-tables.md) from the portable tables. The guide explains how to reverse the prompt, retain the same physical move and check both directions of reward.
+
+## Try an exchange player
+
+The [player code](../src/nanollm/workshop/exchange_player.py) has two paths. Once the scores are published, the first command reads the first nonempty evaluation drawing and recovers the saved physical decision from float32 scores. It runs on CPU with the project’s training dependencies. Add `--gpu` with the matching adapter package and checkpoint to compute it again.
+
+```sh
+python scripts/workshop/play_exchange.py --index 0 --view reverse
+python scripts/workshop/play_exchange.py --index 0 --view reverse --gpu \
+    --folder "$PLAYERS" --checkpoints "$CHECKPOINTS" --model-sha256 "$MODEL"
+```
+
+Choose `--policy base` without a seed, or `supervised`, `direct` or `league` with one of `2731503`, `2731504` and `2731505`. The default is the first self-play seed, selected in advance. Only self-play also returns a tester’s answer. In the JSON response, `prompt` is the instruction for the model’s user template and `continuation` is the string **after** that template. Sending the entire text through the user template would change the input.
+
+For a different inventory, use `--gpu --inventory one.json` instead of `--index`. Supply the result of `exchange_tables.inventory(row)` from a [game](exchange-tables.md), as one JSON object. The model accepts a declared list of legal trades. It does not establish that the supplied trades are physically admissible on a new gear.
+
+### Export and verify
+
+Use the archive from [the table build](exchange-tables.md#build-an-archive) and the original verified run directory. `MANIFEST` is the dataset manifest SHA-256 and `MODEL` is the resulting model manifest SHA-256. Use one GPU replay at a time.
+
+```sh
+python scripts/workshop/export_exchange.py build --root runs/open-exchange \
+    --seal "$CHOICES" --manifest "$MANIFEST"
+for mode in --record --verify
+do
+    if [ "$mode" = --record ]
+    then
+        python scripts/workshop/export_exchange.py audit --checkpoints "$CHECKPOINTS" \
+            --model-sha256 "$MODEL"
+    else
+        python scripts/workshop/export_exchange.py audit --checkpoints "$CHECKPOINTS" \
+            --model-sha256 "$MODEL" --verify
+    fi
+    python scripts/workshop/replay_exchange.py --checkpoints "$CHECKPOINTS" \
+        --model-sha256 "$MODEL" "$mode" reports/exchange-players-replay.json
+done
+```
+
+The twelve adapters are independent. Use `architecture.json` to find each one by seed and role. The [audit](../src/nanollm/workshop/exchange_package.py) reloads all PEFT factors, rebuilds training inputs and payoffs from the archive, rechecks optimizer traces, and reproduces the submitted moves and grades on CPU. The GPU replay recomputes both presentations from the original GPT-OSS weights and compares unrounded scores, frozen activations, and a separate one-drawing request.

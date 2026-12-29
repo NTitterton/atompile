@@ -3711,3 +3711,7 @@ The [submission and grading tests](open-exchange.md#submit-first-measure-second)
 ## 2026-12-29 · Play an exchange from a saved response table
 
 Three training drawings offered 296, 725 and 2,415 legal exchanges. The [Parquet round trip](exchange-tables.md) preserved all 54,976 new spring readings on the Spark. The reconstructed gears and rewards matched at the first, middle and last legal moves in both orientations. Sixty tests passed, including a skipped drawing with no available move and attempts to change the original scores. Three tests await the complete export and evaluation.
+
+## 2026-12-29 · Preserve each role in the exchange game
+
+The [export tests](open-exchange.md#export-and-verify) cover the twelve adapter paths, both orders and the independent request interface. On an existing training drawing, the checkpoint tokenizer and the training encoder agreed at all 43 query positions and on all candidate continuation tokens. The Spark passed 73 checks. Seven remain pending on the complete inputs, fits, choices, measurements and exports.

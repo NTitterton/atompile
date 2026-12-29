@@ -64,6 +64,7 @@ SHIM_PLAYERS = "gpt-oss-shim-players-v1"
 REBUILD_PLAYERS = "gpt-oss-rebuild-players-v1"
 SECTOR_PLAYERS = "gpt-oss-sector-players-v1"
 RANKING_PLAYERS = "gpt-oss-ranking-players-v1"
+EXCHANGE_PLAYERS = "gpt-oss-exchange-players-v1"
 PATTERN_PLAYERS = "gpt-oss-pattern-players-v1"
 COMBINATION_PLAYERS = "gpt-oss-combination-players-v1"
 # A local bundle must have a known layout before it can enter the public index.
@@ -207,6 +208,16 @@ MODEL_LAYOUTS[SECTOR_PLAYERS] = (
     "evaluation.json",
     "logits/ordered.safetensors",
     "logits/relabelled.safetensors",
+}
+MODEL_LAYOUTS[EXCHANGE_PLAYERS] = (
+    MODEL_LAYOUTS[SHIM_PLAYERS] - {"logits/scores.safetensors", "logits/alternate.safetensors"}
+) | {
+    "shims.json",
+    "queries.json",
+    "inputs.json",
+    "evaluation.json",
+    "logits/original.safetensors",
+    "logits/reverse.safetensors",
 }
 MODEL_LAYOUTS[PATTERN_PLAYERS] = (
     MODEL_LAYOUTS[SHIM_PLAYERS] - {"logits/alternate.safetensors"}
