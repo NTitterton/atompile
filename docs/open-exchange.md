@@ -68,3 +68,34 @@ do
         --choices "$CHOICES" --workers 3
 done
 ```
+
+## What does the model see?
+
+The [instruction](../src/atompile/exchange_prompt.py) fits on one line.
+
+> Strengthen the weakest gear sector. Pair -cut with equal +fill. Read length minus 2, angle in 5 degrees, radius and z+500 in 0.1Å, log loss or gain. Rate A yes B no. Attack sector 0-7.
+
+The prompt continues with a shuffled inventory of individual chains, then ` Weak sector?`. For example, read ` -600174515412?` from left to right.
+
+| Field | Interpretation |
+| --- | --- |
+| − | A possible source of material |
+| 6 | Eight carbon sites, since the shortest path has two |
+| 00 | At zero degrees to within the rounding of the azimuth |
+| 174 | Center radius 17.4 Å |
+| 515 | Center 1.5 Å above the midplane origin |
+| 412 | A whole-rim loss estimate, rounded in units of 1/32 of a doubling of one plus the loss in ppm |
+| ? | Read A and B here, without inserting either answer into the next chain’s input |
+
+One chain uses six GPT-OSS tokens. The two answer scores **only see the chain and what came before it**. The decoder compares sums over legal pairs with both chain indices present. The separate tester sees every chain. Each model prompt ends before any simulator feedback. Supplies with identical rounded descriptions remain separate choices. Report how often that happens.
+
+The [token checks](../src/nanollm/workshop/exchange_prefix.py) test each allowed continuation, with and without the full preceding context. The maximum slot count is 191 chains and one tester. The model reads one request at a time through the first 35 layers. The final block uses groups of four during training with gradient accumulation to 16 requests per update and a shorter batch at the end of each epoch if needed. Present one request at a time for evaluation. Reverse the full inventory, keeping each trade and its two endpoint identities intact.
+
+For token checks supply the directory containing the original model files as `CHECKPOINTS`. Use `--verify` to check an existing receipt. Use `--record` first in a checkout without it. After verifying the token digest, prepare a private cache for the training inputs only.
+
+```sh
+python scripts/workshop/exchange_prefix.py tokens --verify --inventory "$INVENTORY" \
+    --checkpoints "$CHECKPOINTS"
+python scripts/workshop/exchange_prefix.py cache --record --inventory "$INVENTORY" \
+    --tokens "$TOKENS" --cache "$CACHE" --checkpoints "$CHECKPOINTS"
+```

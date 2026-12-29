@@ -3695,3 +3695,7 @@ The [geometry screen](open-exchange.md#build-the-chain-inventory) reproduces bot
 ## 2026-12-29 · Recheck force balance on very soft bodies
 
 On one previously measured [training gear](open-exchange.md#check-the-numerical-error-where-it-matters-most) the original fast solve changed two rounded trades. A correction to the inverse columns recovered all 96 readings from the six earlier choices. Two fresh processes also reproduced 2,144 readings on the 134 trades of another pilot. The Spark passed 31 focused checks. One test awaits both complete panels.
+
+## 2026-12-29 · Read a chain before combining it with another
+
+The [new prompts](open-exchange.md#what-does-the-model-see) fit 191 signed locations and the tester in 1,276 tokens. On the first 89 completed training inventories, both orders gave the same query positions for 81,895 possible trades. Of those, 536 duplicated another trade’s pair of rounded descriptions on the same drawing. These inventories were processed in descending order of candidate count. Twenty-nine tests passed. The test of the full token receipt remains pending.
