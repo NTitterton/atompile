@@ -222,3 +222,22 @@ python scripts/workshop/tooth_change.py --check
 ```
 
 The check uses only the stored data. To measure again in a new location, pass fresh paths to `--out` and `--readings` with `--record`, then replay with `--verify`. Finite differences of bare contact energy check both holding torques, including those away from equilibrium.
+
+### The rest of the rim can dominate the change
+
+At 14.625 driver pitches under +925 pN nm, replacing cut 3 at tooth 8 by cut 2 changes the required input torque from +670.94 to −664.51 pN nm. The follower moves only −0.02825 tooth pitches. Both cuts have a single resolved stable seat here. No switch between two coexisting stable wells is required to see the large difference.
+
+The following calculation uses only the two seated endpoints. For each cut, sum the input moment of contact with its twelve tip sites. Subtract that sum from the full reaction to find the contribution from the rest of the drawing. The entries show the replacement minus the original. Units are pN nm.
+
+| Tooth | Turn in pitches | Output load | Twelve sites | All other sites | Total change |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 8 | 14.625 | +925 | −177.76 | −1,157.69 | −1,335.45 |
+| 8 | 13.375 | −925 | +1,110.50 | +189.52 | +1,300.02 |
+| 9 | 15.625 | +925 | −111.16 | −1,114.07 | −1,225.24 |
+| 9 | 14.4375 | −925 | +855.18 | −38.40 | +816.78 |
+
+At both positive peaks the unchanged sites account for most of the shift. Their geometry changes only through the rotation of the follower. At both negative peaks the twelve sites contribute more. The tip column also includes the change in pose. It does not isolate the effect of shape alone.
+
+The fixed-angle experiment shows why a single attribution percentage would be misleading. At the first positive peak, changing cut while holding A gives −6,379.88 pN nm. Holding B gives −178.69. Across the four windows, 18 of the 72 off-equilibrium evaluations of cuts 2 and 3 at each other's angles violate the gap or support limit. The averages over both paths in the [report](../reports/tooth-change.json) are algebraic diagnostics only.
+
+All 144 original seated evaluations passed. Of those, 138 profiles showed one resolved stable crossing and six showed two. Doubling the intervals from 2,801 to 5,601 samples changed no selected lag by more than 10⁻⁷ pitch. The largest discrepancy between energy derivatives and either measured moment was 0.000273 pN nm or less. Two Spark runs gave identical [readings](../reports/tooth-change.json.gz). The [checks](../tests/test_change_analysis.py) reconstruct the table above from those readings. These stationary poses tell us nothing by themselves about how a moving follower gets from one to the next.

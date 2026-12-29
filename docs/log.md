@@ -3447,3 +3447,7 @@ The [pattern editor](../examples/assembly/patterns.html) combines the common cor
 ## 2026-12-29 · Separate the changed tip from the new seated angle
 
 We fixed [four exploratory windows](mixed-teeth.md#what-changes-when-a-cut-changes) from the original stationary search before running the finer local diagnostics. They isolate two interventions at two load signs. Measure the moment at the shaft from the entire gear and from the twelve affected sites, then compare each cut at each of the four seated lags. All 33 implementation, contact and census checks passed on the Spark.
+
+## 2026-12-29 · Measure how torque redistributes around the rim
+
+The two Spark runs of the [single-cut diagnostic](mixed-teeth.md#the-rest-of-the-rim-can-dominate-the-change) agreed on 144 equilibrium profiles and both holding moments. At the selected positive-load peaks, the unchanged atoms account for most of the change in input moment. The two negative-load peaks show a different split. Off equilibrium, 18 of 72 crossed poses of the two cuts violate a limit. Six local analysis and measurement tests passed. Keep this exploratory comparison separate from held-out designs and motion.
