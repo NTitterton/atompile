@@ -1,0 +1,49 @@
+{
+  "version": "shared-load-1",
+  "question": "If isolated pushes bend every sector too far, how many regions need to share the load to reach the target deflection without clamping the outer rim?",
+  "inputs": {
+    "reports/rim-arcs.json": "80aed997864998dbd971f4fa0c5183530a57d5e4125d650fc68c380d6e37aa08",
+    "reports/rim-arcs.json.gz": "5d05cb67f9d1d76f977a1cabfd13387a93ad89d74116065bc63c6f536dfcf6ad",
+    "reports/rim-arcs-plan.json": "6a10b332b89b7733660ef20a1a4ed2119a4a2ba3a681c85be5177706e6cc59dc",
+    "configs/rim-arcs.json": "0803b4b35c189867c1e357a965858b483c7858887375670a001bc4cc4a97e296",
+    "configs/rim-recovery.json": "c5608c76f0d9e9eb5e9f6a81e1260d74a0dd385db3a40ab4cd6b58543ac8453c",
+    "configs/sector-flex.json": "3c77e2d4a4d52d2739e4e57e8c788fcc61c5498872781c82e3a79c5e402c4036",
+    "src/atompile/free_states.py": "9ead6f76d54400cc7897d44d0586a59322f2b03d815b80c8b999d825f140bd0d",
+    "src/atompile/rim_arcs.py": "a3600b2b5983313e3423b1e4c91a4757d91dc5b6322ce778c644b2555e942165",
+    "src/atompile/rim_recovery.py": "e2dae931a4a5e3b4c68054e1d9e78d54447a4d651a960b6dca7320205baf3084",
+    "src/atompile/rim_responses.py": "81424ee304565f5a58128db7390f29dba0f2d2a6abc144bc690a21bc1999c458",
+    "src/nanollm/workshop/response_points.py": "b52205fb6271d3bfcde5393d76bc9ad885e9f2dde4f612ec0a534dc7f7bad11c",
+    "scripts/workshop/rim_arcs.py": "0a082e0914109cbdf6985ea5e735581aea2f996d66c8cb929cd346f7ee07f346",
+    "src/nanollm/workshop/sector_forces.py": "7147368c61277630f3c6aa63cfdc4d801a2f55b9230785bd3c3a48f7ed417262",
+    "src/nanollm/workshop/sector_metric.py": "5ab043e3db6dc35624f378755c8294b74da844dd1c9d01750c1940e7ba7b21db"
+  },
+  "bodies": [
+    "parent",
+    "reinforced",
+    "previous"
+  ],
+  "reference_pN_nm": 1000,
+  "design_amplitude_pN_nm": 500,
+  "signs": [
+    1,
+    -1
+  ],
+  "positions": 8,
+  "upper_mdeg": 40,
+  "lower_mdeg": 20,
+  "weights_denominator": 1000000000,
+  "layouts": [
+    "opposite",
+    "cross",
+    "uniform",
+    "four",
+    "eight"
+  ],
+  "angles": "For each loaded sector j take the change of every sector reading i from the common relaxed zero. The observation is displacement dotted with the same unit-moment field used for loading. Scale the signed difference at plus and minus 500 pN nm to a 1000 pN nm response in millidegrees. Summing response columns predicts an arbitrary distributed load only under linearity. Diagnose nonlinearity with plus and minus 1000 pN nm. Keep both nonsymmetric response matrices and both load signs. The original single-push grades and the close agreement of the diagonal secants were known in advance.",
+  "rotation": "Also fit the in-plane motion of the union of all loaded carbon sites by a uniform translation and a small rigid rotation about the origin using equal site weights and linear least squares relative to the relaxed pose. Record the contributions of translation, rotation and the residual to each loaded sector reading. This is a projection, not an energy decomposition.",
+  "prediction": "One unit of assigned load is 1000 pN nm nominal at the original drawing. Fractions are nonnegative and sum to one. Record the signed shifts, input-work-equivalent shift (the weighted sum of projected responses), largest absolute sector reading and net force. Minimize the work-equivalent shift on the symmetrized half-load matrix. Require a positive definite symmetric part. Enumerate all support sets, solving the equality-constrained quadratic on each open face. Consider every support size up to each limit 1 through 8. Reject infeasible faces. Report both free weights and weights that cancel total in-plane force. This linear model is descriptive, not a replacement for a new equilibrium.",
+  "plans": "Opposite uses equal loading at sectors 0 and 4, cross uses equal loading at 0,2,4,6, uniform uses all eight equally. Four and eight use the most resistant force-balanced solutions with at most four or eight active sectors, respectively. Minimize equivalent shift, not distance to the allowed band. Resolve numerical ties within 1e-9 millidegrees by fewer contacts then lexicographic sector set. Round the chosen shares to 1e-9 by largest remainders then sector index. Require net force below 0.00001 pN for the two balanced layouts after rounding. Freeze every drawing, load share and prediction before measuring any combined load.",
+  "validation": "Run 15 combined schedules on the same three gears with the original projected bond solver and bare AIREBO potential. Recover the exact original relaxed zero. At each assignment run positive and negative 1000 pN nm separately from that zero. Release each load starting from its own loaded state. Keep every numerical or physical failure. Repeat in a new process in reverse order and verify state arrays and grades before use. Recompute potential forces and energies at all stored coordinates. Report prediction errors on complete loads and the maximum change of any sector, even those outside the loaded set.",
+  "decision": "Primary question is whether equal sharing over all eight sectors on the reinforced gear meets the 20 to 40 mdeg work-equivalent deflection band at both signs, passes original load checks, and returns within 0.01 angstrom and 1e-5 eV after each release. Use nominal torque on the drawing and report actual torque on deformed sites. Grade all other bodies and layouts identically. Report separately whether the balanced optimized four- and eight-region assignments beat the corresponding fixed four- or eight-region assignment on maximum directed deflection over signs. Do not credit an under-range response as a functional pass.",
+  "limits": "Stationary free-rim diagnostic on known drawings. The force sites, hub and lever arms are held to the earlier local experiment. No meshing, actuator mass, contact geometry, transmission loss or durability inference."
+}

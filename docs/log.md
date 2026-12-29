@@ -3761,3 +3761,7 @@ On [three bodies](rim-arcs.md#what-changed-when-we-released-the-rim) the first m
 ## 2026-12-29 · Match the same carbon edits across different rims
 
 The [portable comparison](balanced-gears.md) reconstructed all 5,741 candidate deletion sets on the Spark. It traced 133 planned assignments back to 103 distinct H16 geometries and recovered all 63 archived AIREBO readings for the seven force controls. The 28 paired interiors each save 1,249.824 Da on changing the teeth. No new load measurements entered these checks. Twenty-five tests passed. Four await complete measurements.
+
+## 2026-12-29 · Separate the effect of spreading force from a rigid constraint
+
+[Shared Load](shared-load.md) keeps the free outer rim and the same support as the one-sector measurements. Before solving the simultaneous loads, use the archived half-load displacements at all eight sectors to predict a distribution. Freeze both fixed and optimized allocations. Equal sharing on the reinforced gear is the primary check. The previously observed single-sector stiffness ratios informed the plan.
