@@ -1,0 +1,91 @@
+{
+  "version": "trim-service-1",
+  "question": "Can a 90 percent drawing pass the higher load? Can we beat the regular interior without using any more mass?",
+  "sources": {
+    "configs/edge-trimming.json": "124548adecde4e05c7618d824bf655057ff5f6458754bc697cfda02d336125ca",
+    "reports/edge-trimming-plan.json": "e25566e3499e82a557d33021f9a717ae3313f72d514d7811cf1e016b82dc4660",
+    "reports/edge-trimming-search.json.gz": "95d395fc98a3fa503cbdef0b46ecb6cd41fda61a40b4bf4bfd05c3df4d3978ac",
+    "reports/edge-trimming.json": "ba3745374d3158d5e38bb56735cf67ef3a40d5c4646ca250618979470aa32f99",
+    "reports/opposed-loads-plan.json": "8f48bbe30e7a1acd515cfe9028d7137ff294f4bd4b399d46a6a4482b71917410",
+    "reports/load-paths-plan.json": "f6304b5c2d283a233d3ac35655468ac83e7b323609bc9c981c79570e8e27f912",
+    "reports/service-loads-plan.json": "c4f4255efa288cc5b50ee2bcbddee6efbb1e76089bdcc46c850ce3ead7c0ffa9",
+    "reports/service-loads.json": "3dbf5a7fbbdee93cea0ba767eb64ab6ae5b222ab664fd4c574808a44400f9272",
+    "configs/service-motion.json": "59bed7d9acecbe8130f586c97742cf906d8f18c148cdd0fbffa7ae118a313818",
+    "configs/five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "reports/body-drives.json": "b9e09cdcd47b5ceb42ce84f4f6296b08015164b6d101bbf028f493f4ae93107b",
+    "reports/five-loads-plan.json": "e0e188b217c456f534359af284c4f7939e6f73307d3a6f669fb3ba3eb56ade42"
+  },
+  "selection": "Known results at 1,000 pN nm include weakest cut 31 and mean cut 30. Revisit both trajectories from step 30 through 39 inclusive. The paths first rejoin at step 32 within this window. They share the same three drawings at steps 37 through 39 before diverging. Both windows span the regular mass at the 90% limit and straddle 122,000 Da. No grade at 1,070 pN nm entered the choice.",
+  "range": [
+    30,
+    39
+  ],
+  "paths": [
+    "weakest",
+    "mean"
+  ],
+  "common": [
+    32,
+    33,
+    34,
+    35,
+    37,
+    38,
+    39
+  ],
+  "unique": 13,
+  "original": "189b405f79e01a5a68564a0e404a89d2bc81d7fb21e0989b5902c8f983090557",
+  "winner": "e7bd4096de110c7a010319b19c294d339e9288a81ef4f87e198ffc471a5458bc",
+  "reference_mDa": 136335168,
+  "limits_mDa": {
+    "percent90": 122701651,
+    "matched": 122328156,
+    "small": 122000000
+  },
+  "profile": 963,
+  "level": "middle",
+  "load_pN_nm": 1070,
+  "signed": 8,
+  "preparation": "Start each sign and diameter from the original relaxed follower. No settling pulse. Keep all ordinary twist, solver and return criteria, including stopped calculations. Repeat the full traversal in reverse job, pair and sign order.",
+  "primary": "Whether the earlier lightest trim weakest-31 still passes every signed test at the service load. Compare its actual mass with the starting free-92 pair.",
+  "secondary": "Report the lightest passing body across the 13, the lightest on each path, the lightest also within the regular 90 percent drawing mass, and all ties. Score at most 122000 Da separately. Compare with the 963 parent service results at this same torque, including the matched regular gear. Keep the two 1,000-to-1,070 pN nm changes separate.",
+  "drive": {
+    "required": [
+      "weakest-31",
+      "mean-30"
+    ],
+    "new": "Add every tie for the lightest passing body, if any. Test each distinct drawing once.",
+    "settings": {
+      "span_A": 81.5,
+      "axial_A": -5.75,
+      "register": 5,
+      "pitch_ps": 42,
+      "pitches": 16,
+      "support_nN": 8,
+      "supply_cap_eV": 80,
+      "conditions": [
+        "moving_forward",
+        "moving_reverse",
+        "cold_forward",
+        "cold_reverse"
+      ],
+      "drivers": [
+        "speed",
+        "torque"
+      ],
+      "panels": {
+        "5fs": 0.005,
+        "1.25fs": 0.00125
+      }
+    },
+    "brake_pN_nm": 1070,
+    "positions": 16,
+    "launches_per_drawing": 256,
+    "modes": [
+      "speed",
+      "torque",
+      "both"
+    ],
+    "comparison": "Measure both drives separately and together against the same 963 free-92 and ring-90 launches. Only fully compliant drawings with 100 percent of the requested starts on both steps rank by mass and guaranteed mean output torque. Count lost and gained starts. Repeat in reversed group order."
+  }
+}

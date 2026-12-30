@@ -4731,3 +4731,7 @@ The two repeated [Edge Trimming tests](edge-trimming.md#did-growing-the-openings
 ## 2026-12-30 · Trimmed Gears release candidate
 
 The Spark recovered the two complete boundary walks, all their offered moves and the original measurements. Two loads of the release candidate agreed on 231 states and 2,364,159 atom rows. The 49 files total 110,794,140 bytes. All 76 focused checks passed. Keep the spring trajectories and the subsequent static force checks together when splitting. The candidate has not yet been checked from an anonymous download.
+
+## 2026-12-30 · Can the 90% trim take 1,070 pN nm?
+
+Pick the window after the Edge Trimming results at 1,000, before any new load measurements. Protect the earlier winner as the primary test. Track all ten neighboring steps per path, seven shared, under the original independent signed protocol. Keep the mean-path miss as a mandatory drive alongside the primary and any additional lightest static winner. Distinguish the 90% cap from the actual regular gear mass and 122,000 Da. On the Spark all 13 shapes shared the same 4,768 outer atoms. All 83 available focused checks passed, with one waiting on Service Motion.

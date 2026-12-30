@@ -1,0 +1,36 @@
+# How much extra load can a trimmed gear take?
+
+At 1,000 pN nm the [lightest successful trim](edge-trimming.md) weighed 122,612.813 Da. It still needed 284.657 Da more than the regular pattern in the same 90% budget. Can it pass at 1,070? Can any cut near it beat the regular gear under that gear's actual mass?
+
+## What was fixed before the measurements
+
+[The protocol](../configs/trim-service.json) follows two existing paths from the [same nine-opening drawing](load-paths.md). Each step removes one exposed carbon chain. One policy protects the weakest of four spring responses, the other their mean. The earlier 1,000 pN nm scores are known. We chose the window after seeing them. Only the new loads and launches are prospective.
+
+| Question | Rule |
+| --- | --- |
+| Does the earlier winner survive? | Test the weakest-direction policy at step 31. One failed or unresolved sign means no. |
+| What else works near it? | Include steps 30 through 39 of **both** paths. Report both within-path minima, a pooled minimum and every tie. |
+| Is any winner light enough? | Report three inclusive limits separately. At most 90% of the solid pair means 122,701.651 Da on the integer millidalton grid. Mass matching the regular drawing means 122,328.156 Da. The last target is 122,000.000 Da. |
+| How did the two original 90% entries change? | Compare step 31 on the weakest path and step 30 on the mean path to their own earlier signed results. |
+| Does the machine turn? | Drive both of these entries regardless of the static result. Add any other lightest all-sign pass and all ties. |
+
+The two paths share steps 32–35 and 37–39. That gives **13 distinct interiors** from 20 steps. Each shared drawing counts once in the combined results. The mass includes both rotors. The reference pair has the solid H16 interior with tooth profile 963 and the same S8 driver.
+
+## Two different tests
+
+First rebuild the carbon deletions, hydrogen caps and bond graph. Verify the mass, inertia, unchanged envelope, and all 4,768 outer atoms beyond 32 Å. Check that all drawings support the original mounts and applied force fields. Solve the spring problem again to catch any disagreement with the recorded cuts. The two-control spring estimate uses the 1,000 pN nm calibration before scaling to the new load. It cannot qualify a gear.
+
+Use the [service loads](service-loads.md) fixture at 1,070 pN nm. Each opposed sector pair gets both signs starting at the same unloaded minimum. Release after each push. Retain failures. Repeat the sweep with jobs submitted in reverse order and reverse the order of diameters and signs within each drawing.
+
+Run the [service motion](service-motion.md) test separately. Use the original coordinates, 16 start positions, both directions, rolling and cold starts, speed and torque drives, and both 5 fs and 1.25 fs integration. Repeat the groups in reverse order. A moving design qualifies for a drive only if it passes the static test and all the requested starts on both steps. Pair each candidate with the original free 92% and regular 90% draws. Report gains and losses even where nobody qualifies. Keep the power and torque measured in rigid motion separate from the nominal loading in the flexible test.
+
+The shapes share ancestry and all runs use one Spark. A repeat tests reproducibility on this machine. This exercise does not measure endurance or thermal reliability.
+
+## Recover the geometry
+
+Use the [workshop setup](../AGENTS.md#checks) and the original reference drawings. Keep measurement workspaces separate from published reports. Use `record` only for a fresh plan and `verify` to reproduce one.
+
+```sh
+python scripts/workshop/trim_service.py validate
+python scripts/workshop/trim_service.py verify
+```
