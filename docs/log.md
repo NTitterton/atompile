@@ -3873,3 +3873,7 @@ The [One Tooth table contract](repair-tables.md) separates the measured probes f
 ## 2026-12-30 · Check who benefited from guided self-play
 
 [Both GPT-OSS-120B fits](one-tooth.md#how-often-did-training-help) completed on the Spark with the same ranked prefix and frozen base readouts. All 6,144 optimizer steps matched the CPU objective check. Guided self-play lowered worst-load cost by 54.22 (pN nm)² on average against the additive rule in training. It won 174 requests, tied 331 and lost 519 after averaging the three seed costs per request. Omitting the most favorable installation reduces the gain to 3.14. The [diagnostic](../reports/repair-effects.json) keeps every question. The Spark passed 47 focused tests. Four await the joint submissions and grades. Both test input sets remain sealed.
+
+## 2026-12-30 · Specify three service torques before reading the new load results
+
+[Service Loads](service-loads.md) uses two older shapes to choose a low, middle and high torque and predict the deflections of the ten Load Paths nominees. Each drawing must pass all eight signed pushes and releases at every setting. At each mass limit report the highest setting passed and whether that gear also passed at every lower setting. The Spark checked the twelve original bodies and fixtures and passed 59 tests. Three await completed physical observations. The Opposed Loads calibration runs and the separate Load Paths trials are in progress.

@@ -1,0 +1,74 @@
+{
+  "version": "service-loads-1",
+  "question": "At three fixed torques, how light can a gear be if it must bend and recover on every loading axis in both directions?",
+  "sources": {
+    "reports/opposed-loads-plan.json": "8f48bbe30e7a1acd515cfe9028d7137ff294f4bd4b399d46a6a4482b71917410",
+    "reports/load-paths-plan.json": "f6304b5c2d283a233d3ac35655468ac83e7b323609bc9c981c79570e8e27f912",
+    "reports/load-paths-search.json.gz": "40aa6ac9d92e701b5dfdb0dde1b2d379dee8e6c4e839934f61589ecac9a8b37d",
+    "scripts/workshop/rim_thresholds.py": "d0242867ebdf0b6fa9d7a087fd56d669a6ca39a41f210d1079984e15820eec4b",
+    "src/atompile/rim_thresholds.py": "3cd4cc3db7180a98484c3544a684668c81e9a7d4b443a44be5adbb804272253c",
+    "scripts/workshop/path_trials.py": "29286ce43099c0e4dd8347a3d39a3a4a6fc323fc27f6318e11ff056d3eca3123",
+    "scripts/workshop/path_search.py": "e4af453549adc492c818957afa0d3cbb16ba2d514ad7dee8fe03168e1eb055f4",
+    "src/atompile/path_results.py": "f8270a65d892cd60c033b28ecdf2563b05f3aed88b6cc26bac57f20c10455f2d",
+    "scripts/workshop/opposed_loads.py": "6577156e752d2aa57ee8d73232b5f21732d4ca0392d37c6f911e494364852b2d",
+    "src/atompile/opposed_loads.py": "f131a8f377b7f8943f30e9ca73755fd8e27eda521b8fc1665455bdf7321d6212",
+    "scripts/workshop/rim_arcs.py": "0a082e0914109cbdf6985ea5e735581aea2f996d66c8cb929cd346f7ee07f346",
+    "src/atompile/rim_arcs.py": "a3600b2b5983313e3423b1e4c91a4757d91dc5b6322ce778c644b2555e942165",
+    "scripts/workshop/shared_cycles.py": "a7eb752c692ed54f3709f8f7228468d39792d146e9ded184ca30102743f7e9b0",
+    "src/atompile/shared_states.py": "da5c8fca62f81709112575c73c983d3536f640acbd3b2dcfa5d297f30ecc1e0f"
+  },
+  "calibration": [
+    "spring-ring",
+    "reference"
+  ],
+  "sectors": [
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      3,
+      7
+    ]
+  ],
+  "signs": [
+    1,
+    -1
+  ],
+  "levels": 3,
+  "increment_pN_nm": 5,
+  "target_mdeg": 38.4,
+  "reference_pN_nm": 1000,
+  "band_mdeg": [
+    20,
+    40
+  ],
+  "recovery_A": 0.01,
+  "energy_eV": 0.00001,
+  "saving_percent": [
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "methods": [
+    "ring",
+    "free"
+  ],
+  "selection": "Use every distinct body nominated by Load Paths. Retest the two familiar calibrators separately. Freeze the predictions before any service measurements. Do not use the Load Paths atomistic results to set these rules, fit the predictor or nominate a part.",
+  "torque": "For each calibrator choose the greatest multiple of 5 pN nm predicted to produce at most 38.4 millidegrees in its worst of eight opposing pushes. Scale linearly from the Opposed Loads results at 1000. Round their mean down to the same grid for the middle setting. Require three distinct positive levels. Exclude the spread diagnostic.",
+  "estimate": "For each of the eight directions, fit the atomistic angle at 1000 as an affine function of carbon network compliance 1/k through the two controls. Interpolate or extrapolate using the stiffness of this sector pair on the new gear. Scale the estimate in proportion to load. Assume intact return. Keep the two controls separate from the ten nominees.",
+  "procedure": "Relax each body from scratch at each level. Apply every push from this common zero. Read the response along the forces and relax again with the applied forces removed. Reverse the order in a second pass. Compare every state exactly across passes and also compare each zero across levels. Preserve stops and failures.",
+  "primary": "For each search method, minimize pair mass among designs passing all eight signed requirements at all three settings. Report the same comparison at each level. Keep all ties. An empty set is a result. Controls are ineligible.",
+  "secondary": "At each mass cap and within each method find the highest tested torque passed at all eight directions. Also measure how far a single body passes the grid in order from the smallest load. Report all passing sets. Test prediction quality and the outcome of choosing by estimates.",
+  "scope": "Static torques on an isolated rim. No claim of a maximum between samples, material strength, a moving contact or useful power."
+}

@@ -49,6 +49,8 @@ Test each distinct nominee using [the same four pairs of sectors](opposed-loads.
 
 These are public practice designs. The earlier spring comparison of four familiar bodies informed this experiment. We ran 24 proposals per arm from seed 240417 to check feasibility. The free cuts gave 19 distinct measured candidates and the regular openings gave eight. These attempts count toward the final budget. We set the method before seeing any of these new bodies in the atomistic test.
 
+A companion [service test](service-loads.md) uses these same ten nominees at three separate torque levels. It sets the loads on two familiar drawings and checks whether the lightest design works throughout the grid.
+
 ## Repeat the searches
 
 Use the [research checkout](../AGENTS.md#checks) and the [Opposed Loads receipt](../reports/opposed-loads-plan.json). Point `SEARCH` to a new directory. Fix the BLAS thread count for the independent comparisons. The second pass reverses the order of search jobs while retaining each seed’s own mutation history. Run `pack --record` on a checkout with new report destinations or `pack --verify` to compare against released reports.
