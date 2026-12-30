@@ -3881,3 +3881,7 @@ The [One Tooth table contract](repair-tables.md) separates the measured probes f
 ## 2026-12-30 · Connect a mass budget to the individual force measurements
 
 The [Rim Limits reader](rim-limits.md) reconstructs the ten search nominees and scores a specified mass saving over one or more torque levels. The Spark verified the 18 drawings and replayed the selection from all 2,304 proposals. Of these, 1,118 yielded spring scores. The prototype recovered the deflections of all 51 boundary states and 16 precision states from their coordinates and internal forces. There were 93 passing checks and six pending measurements or archives. The service trials and package verification remain open.
+
+## 2026-12-30 · Keep all installations in view
+
+[One Tooth](one-tooth.md#does-a-gain-transfer-across-installations) now pairs the costs on each of 32 installations and measures the change after omitting any one of them. It also separates requests by the overlap between the two sets of 49 drawings and compares the trained testers with two constant loads. The Spark passed 49 focused tests. Five await measured predictions or grades. Both passes over 64 private equilibrium tables have finished with matching hashes. Only the planned observations enter the next step.

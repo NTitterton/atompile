@@ -124,3 +124,15 @@ python "$job" "$@" --check
 ```
 
 The last command needs the released reports and a CPU. Use `--record` with the private tables to create scores for a fresh run after every submission is fixed. The [scorer](../src/atompile/one_tooth_scores.py) counts a rescue when the additive estimate would have made the independent gear worse and the new decision avoids that loss. It counts an introduced loss when the reverse happens.
+
+## Does a gain transfer across installations?
+
+Use the [same diagnostic as for training](#how-often-did-training-help) on all six fitted policies. The primary comparison stays fixed. Report the paired difference after leaving out each installation individually and after leaving out all eight registers at each displacement. An installation is one combination of register, shaft spacing and axial offset, with 15 related torque bands. Keep the 32 means visible. These omissions measure sensitivity to the particular sample. They do not supply independent replications.
+
+Count the requests where the answer set and the measured set share 0, 2, 4 or all 49 drawings. Compute the same differences within each group. Also test how often a fixed choice of the highest negative torque finds the hardest load on each self-play design. This diagnostic follows the constant choices on training. Retain the positive counterpart and the original tester. A tie for the largest error counts as exact.
+
+After both studies have committed and the scoring checks have passed, reproduce the [breakdown](../scripts/workshop/repair_sites.py) with the command below. The program rereads the predictions, verifies the complete scores and checks the primary endpoint before comparing installations.
+
+```sh
+python scripts/workshop/repair_sites.py --scores "$(one_tooth_digest reports/one-tooth-results.json)" --verify
+```
