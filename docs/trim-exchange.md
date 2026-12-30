@@ -37,3 +37,20 @@ Both passes through the [inventory](../reports/trim-exchange-plan.json) found th
 | 39 | 129 | 148 | 80 | 34 | 0 | −1.7494 |
 
 All 247 spring solutions resolved. A positive margin means the estimated loaded twist falls inside the allowed range across all eight loads. The calculation does not predict whether the wheel will return after release. The smaller gear looks especially difficult even for an exhaustive spring search.
+
+## Run the trained designers
+
+Use the same checkpoint directory and trained models as in [Single Chains](single-chains.md). Pass a fresh private directory as `RUN`. Each of the two Spark processes independently reads the base weights, runs all 84 contexts for all 136 tokens, and evaluates the 24 adapters. The first 35 blocks process batches of eight. The last block reads 32 instances at a time.
+
+```sh
+script=scripts/workshop/trim_policies.py
+PLAN=f600ecf4ed34fc396be7196b477521fb068d3beded266f5b68d917495e85906e
+for step in first repeat
+do
+    python "$script" "$step" --root "$RUN" --plan "$PLAN" \
+        --models "$MODELS" --checkpoints "$CHECKPOINTS"
+done
+python "$script" verify --root "$RUN" --plan "$PLAN" --checkpoints "$CHECKPOINTS"
+```
+
+Run `record` before `verify` to create a missing report. The independent token receipt has SHA-256 `f126299ef84dee4d1bcf6564fa69d2ccc829c0485a01ef41dfa817371141bf92` over the canonical list of lists of token IDs. The [checker](../src/nanollm/workshop/trim_policies.py) requires agreement on those inputs, the digest of the frozen hidden states and each raw score. It repeats the vote after restoring the physical order and only then adds the engineering comparisons.

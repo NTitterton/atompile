@@ -4791,3 +4791,7 @@ After excluding training pairs and failed balance checks, the 122,294.479 Da des
 ## 2026-12-30 · Averaging both lists
 
 The original self-play model met the threshold on 49 of 1,320 decisions after combining its scores over two presentations, down from 63 expected with one randomly chosen ordering. The mean weakest-sector score fell by 0.00482. Each control showed a drop too. All 35 focused checks passed on the Spark.
+
+## 2026-12-30 · Reserve the transfer prompts
+
+Encoded 84 distinct chains as independent contexts of 136 tokens. The 11,424 input token IDs matched the expected digest in a separate process. The Spark passed 28 focused tests with the live nomination check deferred. Each learned method receives no information from the full spring solves.
