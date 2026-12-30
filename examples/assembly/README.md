@@ -56,7 +56,7 @@ Three more tests separate the choice of shape from the choice of mounting and mo
 
 ![The locations of five changed teeth on a gear with a close view of each tip profile.](five-teeth.png)
 
-Each of the five edits makes the worst error larger on its own. Together they reduce the largest squared torque error by **2.40%** across the training grid. The mean error rises by 1.15%. Try finding a useful pair of changes before looking at the measurements.
+Each of the five edits makes the worst error larger on its own. Together they reduce the largest squared torque error by **2.40%** across the training grid. The mean error rises by 1.15%. On the [fresh grid](../../docs/fixed-rim.md#did-the-five-teeth-transfer), those five edits increased the worst error by **10.85%**. Switch grids to see why the repeating design wins there.
 
 [Try the puzzle](tooth-puzzle.md) · [Test all 32 combinations](five-teeth.html) · [Inspect the worst load](../../docs/fixed-rim.md#which-of-the-five-teeth-matter)
 

@@ -6,6 +6,8 @@ A gear maker cannot recut every tooth when the shafts shift or the load reverses
 
 [Open the offline comparison](../examples/assembly/five-teeth.html) from a local checkout. The [CPU table guide](fixed-tables.md) walks through a two-tooth repair on the measured grids. Toggle the edits at the five marked teeth and inspect all 32 combinations. The drawing uses the same 9,362 follower atoms as the calculation. At each highlighted tip the cut changes the sites occupied by two carbons and six hydrogens. The other eleven teeth and the driver stay fixed.
 
+**The improvement did not transfer.** The five teeth in the picture lowered the largest cost by 2.40% in training. [On new settings](#did-the-five-teeth-transfer) the same design increased it by **10.85%**. Switch between the two grids in the offline comparison to see the reversal.
+
 ## What is held constant?
 
 Use the same S8 and H16 shafts, the hollow `240317-refresh-296` follower and the four [equal-mass cuts](mixed-teeth.md#what-is-allowed-to-change). The pair weighs 115,570.736 Da including the hydrogen caps. Reject any of the 17,619 words that move the center more than 0.05 Å. Keep the same stationary rigid contact and equilibrium calculation. It treats the teeth as rigid. This measures one source of torque variation. Driving a load, energy efficiency, bending and long-term survival need separate tests.
@@ -149,5 +151,45 @@ python scripts/workshop/tooth_interactions.py --archive artifacts/experiments/wh
 The page stores atomic coordinates rounded to 0.002 Å and the measured costs. Its builder checks all 32 complete bonded graphs before rounding. To verify the public copy, use the shell function `fixed_digest` defined above.
 
 ```sh
-python scripts/workshop/fixed_rim_view.py --training-sha256 "$(fixed_digest reports/fixed-rim-training.json)" --verify
+RESULT=$(fixed_digest reports/fixed-rim.json)
+python scripts/workshop/tooth_interactions.py --result-sha256 "$RESULT" --verify
+python scripts/workshop/fixed_rim_view.py \
+  --training-sha256 "$(fixed_digest reports/fixed-rim-training.json)" \
+  --result-sha256 "$RESULT" --verify
 ```
+
+## Did the five teeth transfer?
+
+**The repeated tooth won at all eight new displacements.** Compare the largest cost across registers and loads at each displacement. The five changes increased this cost by 2,792.74 to 5,092.92 (pN nm)². Grouping by register instead gave the same winner in every group. Individual settings within a group can still favor the edits.
+
+The [two committed designs](../reports/fixed-rim-designs.json) were `0000000000000000` and `3000000000033303`. When the register was known, each row of the last two columns used its own set of eight committed designs. Each column reports squared torque error in (pN nm)² over 2,304 settings. The worst case is the primary metric. Lower values are better.
+
+| Maximum period | Fixed, worst | Fixed, mean | Known register, worst | Known register, mean |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 41,023.22 | 30,988.16 | 41,023.22 | 30,989.03 |
+| 2 | 41,023.22 | 30,988.16 | 41,023.22 | 30,989.03 |
+| 4 | 41,023.22 | 30,988.16 | 46,712.30 | 31,783.71 |
+| 8 | 41,023.22 | 30,988.16 | 46,267.70 | 32,921.57 |
+| 16 | **45,474.31** | 32,935.26 | **45,250.86** | 33,015.94 |
+
+The unrestricted fixed design cost 4,451.10 more at worst (+10.85%) and 1,947.09 more on average (+6.28%). Choosing by register still cost 10.31% more at worst. The 16-tooth design’s maximum changed very little between studies, from 45,470.38 to 45,474.31. Most of the reversal came from the reference gear’s lower measured maximum.
+
+Both fixed designs reached their maximum at register 4. The repeated pattern’s worst setting had 81.481 Å spacing, −5.456 Å axial offset and +1,144 pN nm torque. The free pattern’s worst had 81.417 Å spacing, −5.584 Å axial offset and −1,144 pN nm torque. The training grid used different displacements, angular samples and torques. We cannot tell which of these mattered most from the two endpoints.
+
+The [full results](../reports/fixed-rim.json), [per-setting costs](../reports/fixed-rim-costs.json.gz) and [verification of both passes](../reports/fixed-rim-grids.json) cover 40,402,944 signed readings each way on the Spark. All 149,472 checks against full-assembly evaluation agreed to the last recorded tick. Neither fixed design missed a pose or incurred a clipping charge.
+
+### Would another subset have worked?
+
+No subset beat the repeated tooth on the new grid. The committed five edits placed 22nd of 32 by worst cost. Each change on its own still made the maximum worse. Removing an edit from the full set now helped in three cases.
+
+| Tooth | Change in worst cost when added alone | Change when removed from all five | Helps in how many of 16 contexts? |
+| ---: | ---: | ---: | ---: |
+| 0 | +678.51 | −164.69 | 0 |
+| 11 | +3,497.64 | +1,184.03 | 8 |
+| 12 | +4,642.01 | +857.46 | 8 |
+| 13 | +1,910.51 | −237.14 | 4 |
+| 15 | +883.60 | −652.61 | 0 |
+
+The [second interaction check](../reports/fixed-rim-transfer.json) predicted a cost increase of 11,612.26 by summing the five separate changes to maxima. Adding the effects **within each setting** before taking a maximum reduced that prediction to 8,761.68. Adding the ten pair terms recovered the observed maximum and correctly selected the repeated tooth. It still missed 952 of the 73,728 individual costs, with maximum error below 0.00033 (pN nm)². Including three-way terms reproduced every integer cost.
+
+This answers a question about the five edits selected from training. An unrestricted optimizer could choose different edits if given the new measurements. A new design would need a further test.
