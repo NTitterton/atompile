@@ -193,3 +193,31 @@ No subset beat the repeated tooth on the new grid. The committed five edits plac
 The [second interaction check](../reports/fixed-rim-transfer.json) predicted a cost increase of 11,612.26 by summing the five separate changes to maxima. Adding the effects **within each setting** before taking a maximum reduced that prediction to 8,761.68. Adding the ten pair terms recovered the observed maximum and correctly selected the repeated tooth. It still missed 952 of the 73,728 individual costs, with maximum error below 0.00033 (pN nm)². Including three-way terms reproduced every integer cost.
 
 This answers a question about the five edits selected from training. An unrestricted optimizer could choose different edits if given the new measurements. A new design would need a further test.
+
+## Which change reversed the result?
+
+This retrospective experiment starts after both scores were public. Keep the repeated tooth (`0000000000000000`) and all five edits (`3000000000033303`) fixed. No new search. Cross the following choices to form eight comparisons.
+
+| Factor | Original | Fresh |
+| --- | --- | --- |
+| Shaft placement | Eight training offsets, each at eight registers | Eight new offsets at the same registers |
+| Load | 38 signed torques from ±700 to ±1,150 pN nm | 36 signed torques from ±719 to ±1,144 pN nm |
+| Angle sampling | 256 angles at phase 0 | 512 angles combining phases 1 and 3 |
+
+The [measurement](../src/nanollm/workshop/rim_cross.py) takes 1,024 equally spaced readings per signed load across a complete follower turn. Phase `p` uses every fourth reading starting at `p`. For comparison, report each phase separately, including phase 2, and the full grid. **Average the squared errors over the selected angles before taking the maximum across all settings.** The primary comparison is the edited maximum minus the repeated maximum. A negative gap favors the five edits.
+
+The [scorer](../src/nanollm/workshop/rim_cross_scores.py) reports the changes along all six possible orders of switching the three factors. Averaging each factor's step over those orders divides the observed difference among the three. The result is descriptive. A new load set changes the load endpoints as well as the spacing relative to the previous set. Angular sampling changes phase and density together. The separate phases help check the effect of density.
+
+Reproduce both original cases against the signed [Fixed Rim tables](fixed-tables.md). Both gears must match every tick in those cases. Run all measurements twice, reversing site, angle, gear and torque order in the second pass. Compare both gears with full assemblies at one sample per phase, site and signed load. Allow at most one tick (0.001 pN nm) of numerical difference and require identical stop codes.
+
+```sh
+script=scripts/workshop/cross_rim.py
+python "$script" measure --root "$WORK/cross" --workers 2
+python "$script" repeat --root "$WORK/cross" --workers 2
+set -- --root "$WORK/cross" --archive artifacts/experiments/fixed-rim
+python "$script" record "$@"
+python "$script" verify "$@"
+python "$script" check
+```
+
+Use a fresh output directory and a checkout without the two destination reports to record new results. For a published run the last command needs only the checked-in files.

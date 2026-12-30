@@ -4125,3 +4125,7 @@ The two Spark passes agreed on 40,402,944 readings. Every one of the 149,472 dir
 ## 2026-12-30 · Package all 32 tooth combinations on both grids
 
 The Spark rebuilt [the Fixed Rim comparison](fixed-tables.md) from a 38,580,255-byte collection of 155 files, including both signed grids, every selection and the geometry edits. Both replay passes recovered the costs for all 49 drawings, including the 17 additional controls. The 60,325,888 signed readings preserve the distinction between sampling angles and varying physical setups. All 58 focused checks passed. The archive transferred intact.
+
+## 2026-12-30 · Separate placement, loads and angle sampling
+
+Committed the [crossed comparison](fixed-rim.md#which-change-reversed-the-result) for the two original gears. It measures all combinations of old and new test settings, then checks each of four angular phases independently. The two endpoint results are already known. No additional design can enter this diagnostic. The Spark passed 66 checks including signed reading comparisons, changing the location of the maximum, a three-factor example and an integer overflow case. One check needs the new measurements.
