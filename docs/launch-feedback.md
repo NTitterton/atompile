@@ -70,3 +70,22 @@ python scripts/workshop/launch_feedback.py rescore --picks "$choices" --main "$m
 | All pass | 2,912 | 99 | 46, 82, 34 | 42 | 72 |
 
 The [choices](../reports/launch-feedback.json) came from two runs of each intervention on the Spark. The [raw scores](../reports/launch-feedback.json.gz) matched within each repeat. The original report reduced the frequency of action 31 relative to all three alterations. The base model changed its decisions more often. The separate grading step checks whether reading the correct report earns more starts.
+
+## Did the right report help?
+
+The ensemble recovered **321 starts with the real report and 272 with every flag marked as a pass**. That difference of 49 starts came from 17 drawings on which the correct report was better, ten on which it was worse and 101 ties. Giving it a different drawing's report cost 40 starts. Shifting each row by half a turn cost 21. The real reports helped here, though the exact position of each miss made a smaller difference on average than suppressing all failures.
+
+The entries below are additional starts per draft at **20 fs**. Each method chooses one change. Retain the draft if the change loses starts. Average the three seeds for each training method before comparing drawings. The last column holds each player's choice frequencies fixed and randomly reassigns its choices to drafts, averaging over all permutations. The table uses no feedback, so its first four columns agree exactly.
+
+| Player | Real | Next drawing | Opposite openings | All pass | Reassigned actions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GPT-OSS | 1.391 | 1.391 | 0.891 | 1.289 | 1.225 |
+| Supervised | 2.135 | 2.201 | 2.250 | 1.982 | 1.688 |
+| Fixed tester mix | 2.500 | 2.237 | 2.448 | 2.089 | 1.696 |
+| Self-play | 2.479 | 2.219 | 2.419 | 2.049 | 1.693 |
+| Ensemble | 2.508 | 2.195 | 2.344 | 2.125 | 1.713 |
+| Training table | 3.320 | 3.320 | 3.320 | 3.320 | 1.477 |
+
+Always taking action 31 gained 249 starts, or **1.945 per draft**. The ensemble gained 72 more. That difference alone could reflect the shape digits or the feedback. The comparison with altered reports keeps the digits fixed. All three self-play seeds performed better on average with the actual report than with next-drawing or all-pass feedback. One seed lost one start relative to the shifted report. The supervised policy did better with next-drawing and shifted feedback than with the real report.
+
+The [paired scores](../reports/launch-feedback-results.json) include the raw outcomes before fallback. With the edit forced, the ensemble gained 202 starts with the real report and 151 with all passes. The training table gained 347. These comparisons reuse one panel of related drawings and already measured alternative outcomes. The [finer-step comparison](launch-repair.md) tests the original submissions only. It does not validate the altered choices or the accuracy of every bit of feedback.

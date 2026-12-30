@@ -4,7 +4,7 @@ Give the designer a drawing and the outcomes of 128 launches. Let it change **on
 
 The [earlier search](indexed-motion.md#choose-for-motion-first) spent thousands of simulations on one design. Here the question is how much of the available improvement a designer can find in one try on a new drawing. We wrote these [rules](../configs/launch-repair.json) with the earlier estimates visible. The direct trials of six previous nominees were still in progress.
 
-**The training table won the main comparison.** On 128 new drawings, its proposed change added 3.320 passing starts on average after fallback. The self-play designers added 2.479, up from 1.391 for GPT-OSS before training. Each could propose one change. [See the 20 fs results](#did-self-play-beat-the-table) and [the separate feedback checks](launch-feedback.md).
+**The training table won the main comparison.** On 128 new drawings, its proposed change added 3.320 passing starts on average after fallback. The self-play designers added 2.479, up from 1.391 for GPT-OSS before training. Each could propose one change. [See the 20 fs results](#did-self-play-beat-the-table) and [the separate feedback checks](launch-feedback.md#did-the-right-report-help). Replacing the real feedback with an all-pass report cost the ensemble 49 starts across those 128 drawings.
 
 ## Which drawings can the model see?
 

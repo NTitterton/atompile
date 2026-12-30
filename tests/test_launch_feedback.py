@@ -145,4 +145,7 @@ def test_public_scores():
     record = cli.locked(data, pin)
     assert all(v["changed"]["moves"]["table"] == 0 for v in record["modes"].values())
     if cli.RESULT.exists():
-        cli.grade(data, record, pin, cli.digest(cli.MAIN), 0, True)
+        # Use the smallest supported reserve even when rechecking an existing file.
+        before = cli.digest(cli.RESULT)
+        cli.grade(data, record, pin, cli.digest(cli.MAIN), 1, True)
+        assert cli.digest(cli.RESULT) == before

@@ -5137,3 +5137,7 @@ Rebuilt the drawings for 13 surface trims and seven selected exchanges. The rele
 ## 2026-12-30 · Record the altered proposals before scoring
 
 Repeated three changes to the launch report with the same GPT-OSS-120B weights. The ensemble chose a different edit on 35 of 128 drafts with a neighbor’s report, 32 with shifted openings and 42 with an all-pass report. The training table stayed fixed on every drawing. Both runs matched on the Spark and all 51 checks passed. The original labels are already public. These are follow-up diagnostics.
+
+## 2026-12-30 · Measure the effect of the real report
+
+The ensemble gained 321 starts with accurate feedback, 281 with a neighboring report, 300 with shifted openings and 272 when every flag was set. Action 31 alone gained 249. The training table still led with 425. These are 20 fs comparisons on the same drafts, with fallback. Both calculations agreed. The new replay test initially passed a zero disk reserve, which the budget guard rejects. It now uses the minimum supported test reserve and checks that the recorded result stays unchanged. All 51 tests passed.
