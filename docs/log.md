@@ -5025,3 +5025,7 @@ Free 92 retains its 2.11% mass saving over Ring 94 and passes [the same 112 laun
 ## 2026-12-30 · Replay the same loads from the public tables
 
 Published [Repair Cycles](https://huggingface.co/datasets/nicktitterton/atompile/tree/repair-cycles) at `6248b947d941af58143bafd4fb469465a9259470`. From a clean directory on the Spark, the 731,316-byte table selection reproduced all 24 descending steps for edit 19. Six splits totaling 1,507,121 bytes reproduced the compact scores. The full check reopened nine splits without credentials and verified 388 distinct states across 392 observations. Aligned the staging check’s manifest location with the guide builder. The release tests passed 96 checks. The directory covers 887 splits and 1,942 verified transfers per layout.
+
+## 2026-12-30 · Verify the service tables
+
+Recovered all 2,560 pairs of integration steps, twelve parent drawings, six crossings, one shared driver and the 144 static tests. The 102 additional states contain 1,037,238 atom records. The two earlier 925 pN nm controls use the same drawings as the two Search 296 entries. The package keeps their launch counts separate. The Spark passed 88 checks and read back every table.

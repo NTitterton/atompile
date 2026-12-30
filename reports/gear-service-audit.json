@@ -1,0 +1,104 @@
+{
+  "dataset": "eb677c703f579cc4b766b510fa49858a1fb7416f211e85ef1c92afbc7dda5ad6",
+  "counts": {
+    "launches": {
+      "crossed": 1536,
+      "lower": 512,
+      "parents": 3072
+    },
+    "loads": {
+      "crossed": 48,
+      "parents": 96
+    },
+    "paired": {
+      "crossed": 768,
+      "lower": 256,
+      "parents": 1536
+    },
+    "plans": {
+      "settings": 16
+    },
+    "rotors": {
+      "geometry": 19
+    },
+    "scores": {
+      "middle": 54
+    },
+    "states": {
+      "crossed": 102
+    },
+    "trials": {
+      "crossed": 6
+    }
+  },
+  "package": "ce9f0c23d91ad9d9a7ae3b6adde4276b0f39034c2d1f78c2d12632cbcef6ad39",
+  "sources": {
+    "rules-five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "rules-service-motion.json": "59bed7d9acecbe8130f586c97742cf906d8f18c148cdd0fbffa7ae118a313818",
+    "rules-crossed-gears.json": "4a9ac6543f87ccb2c89511c1570b8b0e26572f1b3bb8d68b4a261c5eaf6d06de",
+    "crossed-gears-plan.json": "317b2dad4c3cc8813e2cf913ab4c07f9e2c6ace6f35105c3d546455fa08f1fa1",
+    "service-loads.json": "3dbf5a7fbbdee93cea0ba767eb64ab6ae5b222ab664fd4c574808a44400f9272",
+    "rim-limits-dataset.json": "06ec5ec2da5249e9db7e3a59b0b0902c5008af803aa1aa4f5ccf853813270463",
+    "tooth-patterns.json": "8ab47c0bda843fd3fff4a8881b5546b4b8ac46781e8b5db8fa514bf3dddf31b6",
+    "motion-proposals.json": "fb5e0cef3be0d3ede007e29ff1361df6227b628f98ebacd5c3c6a4b0bf9a19be",
+    "tooth-motion.json": "8743ee007f2768696f2f1f7386367be680f76a664072063df3f435377c75540f",
+    "motion-trials.json": "5b1bb339b6f2e11aa3f458129328814f7bb9d31dee066c8664e421475ccf8a9c",
+    "service-motion.json": "edf65014034caa798536b23b84a943f59b6cbceae1afba664718326c6054fd57",
+    "crossed-motion.json": "ccbdb4a3c2975caae7040cdce091356d5c2bd676e034a955167d996560bf708d",
+    "crossed-loads.json": "5aebfb031aff19a4d73960a3f496efdb0d92de8098d3b8c4259350407de25ff9",
+    "crossed-gears.json": "336bd0b0e6c4f51bce7f836fecdfd92a949cc9dd1f3e5bdd5a4bba4ae69b0156",
+    "load-paths-plan.json": "f6304b5c2d283a233d3ac35655468ac83e7b323609bc9c981c79570e8e27f912",
+    "opposed-loads-plan.json": "8f48bbe30e7a1acd515cfe9028d7137ff294f4bd4b399d46a6a4482b71917410",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.gear_service": "c0335e8a67d969b8581510a08d3c00875f49cac9287c2de441613fc0d4778087",
+    "atompile.crossed_scores": "dfdfd28b26e574f7250a556b3f2348c17dad338d8a5e7e20955e77263fd18f0f",
+    "atompile.crossed_gears": "1138548301da6fa642e51da0f65ec6ec4d805839938ec1e0cc72b35e755a590d",
+    "atompile.service_motion": "bcf4e94825efd19d522dde62fbb69d6b142512c55a917b09666b42f5fe85d00a",
+    "atompile.tooth_motion": "81696ec712a61eb201ffeffbad591c3d3c74f1eba27915556f2a3a85783fbd44",
+    "atompile.motion_trials": "4fbaa39ba3e124e47b3e564e2b10fd17732e88a592046f190f29c6baf13bea09",
+    "atompile.five_loads": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "atompile.brake": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+    "atompile.service_loads": "e21f6c8a0a18455e146842a287e09aacb890d2e8324c6aa2bd0c60a74833c5bb",
+    "atompile.tooth_launches": "f8ffcfeec105758e86388046a745f016ea31d28f0a11904a149df42408fe9276",
+    "atompile.indexed_motion": "ab9e908748981d78ad241c1f0f4e0f89722be4fb9498fafe5bf1d23c663f4a70",
+    "atompile.load_tables": "04fa083cc8ce41459402b1adc192628011d5d82b99b06e040a8301f0ea6f4028",
+    "atompile.limit_states": "9e8bc24861a0e317025a5d38f892820386702b3c63ebe1640f10d9b149536582",
+    "atompile.rim_limits": "3cd47d6331747566edec04f8c0a9089809054c6274836401eaa57b433e67db88",
+    "atompile.rim_signals": "08a45fcaadd7ea8faebbe77d88b77d7d953cb4005892d01acff4880006091342",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "atompile.shared_states": "da5c8fca62f81709112575c73c983d3536f640acbd3b2dcfa5d297f30ecc1e0f",
+    "atompile.free_states": "9ead6f76d54400cc7897d44d0586a59322f2b03d815b80c8b999d825f140bd0d",
+    "nanollm.workshop.limit_rows": "9c381999ec5398c18ae0224949def2afa19f7e3dcfe39a1ad473a60f2d4ba831",
+    "nanollm.workshop.signal_rows": "0676a1dc338ff9b93d2ff41ff1c80e562e1331bc918f8ef6d71767f68f4b76d6",
+    "nanollm.workshop.five_loads": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8",
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "nanollm.workshop.crossed_teeth": "7fa9910df9bc441c20e00d52bd92fd8dda4994e927f06649e4520fdbf471a068",
+    "nanollm.workshop.mixed_teeth": "e2759e24c25d5284fdda31a53a14c17d22be26dc1acbd917309ca06263b24f39",
+    "nanollm.workshop.small_rim": "cf9ca766aac7baf020be08b637a15e72f431afddfd2fc6529315e902ff23be31",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.workshop.signal_archive": "b5899dec89a8900976d01ea7df2061eb0d81a554e6f0c539a3056683cc09674c",
+    "nanollm.workshop.elastic_archive": "b2ad895ad4be0c0f8d4c1398f98d5bf8dfce4542e7cd13bc6e6c66fca4dd6c6b",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b"
+  },
+  "raw": {
+    "tooth-motion.json.gz": "c5b4a72eb0207a00c360c32ec9d8ab0c6128c84363cd0f5c5247a80f8a54dd93",
+    "motion-trials.json.gz": "dbe7b343ad5dfbb3fc9c25fef814c71bdb0a7b668ef4c921823e29780acaa376",
+    "service-motion.json.gz": "ea69d85817c3aa54a5b12927340b823836e60e79b3fa8c563168e54f6eccf61a",
+    "crossed-motion.json.gz": "9631763d9d480becc37e1dee114317b15132bb1a555f3cf41e370a5d23c5c0ab",
+    "crossed-loads.json.gz": "252d2a526bb543bdd8343181e740423a3360d53e71edf8e0014cccb8094b2ef3"
+  },
+  "states": 102,
+  "atom_records": 1037238,
+  "rotor_atoms": 193262,
+  "launches": 5120,
+  "primary": {
+    "free-92": -3,
+    "ring-94": 1
+  },
+  "transfers": false
+}
