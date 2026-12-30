@@ -3877,3 +3877,7 @@ The [One Tooth table contract](repair-tables.md) separates the measured probes f
 ## 2026-12-30 · Specify three service torques before reading the new load results
 
 [Service Loads](service-loads.md) uses two older shapes to choose a low, middle and high torque and predict the deflections of the ten Load Paths nominees. Each drawing must pass all eight signed pushes and releases at every setting. At each mass limit report the highest setting passed and whether that gear also passed at every lower setting. The Spark checked the twelve original bodies and fixtures and passed 59 tests. Three await completed physical observations. The Opposed Loads calibration runs and the separate Load Paths trials are in progress.
+
+## 2026-12-30 · Connect a mass budget to the individual force measurements
+
+The [Rim Limits reader](rim-limits.md) reconstructs the ten search nominees and scores a specified mass saving over one or more torque levels. The Spark verified the 18 drawings and replayed the selection from all 2,304 proposals. Of these, 1,118 yielded spring scores. The prototype recovered the deflections of all 51 boundary states and 16 precision states from their coordinates and internal forces. There were 93 passing checks and six pending measurements or archives. The service trials and package verification remain open.

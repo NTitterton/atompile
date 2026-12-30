@@ -35,6 +35,8 @@ A failure or unresolved case disqualifies that drawing at the setting. Keep ever
 
 The [scorer](../src/atompile/service_loads.py) allows a higher setting to pass even when a lower setting fails. These are three measurements of performance at specified torques. They leave behavior between samples open. A pass also leaves motion under load and physical strength untested.
 
+[Try a mass budget on a CPU](rim-limits.md#find-the-lightest-working-shape) with the table reader. It keeps the control drawings out of the competition and preserves empty results.
+
 ## Repeat the experiment
 
 Use the [same serial build](opposed-loads.md#reproduce-the-test) and the [original drawing histories](load-paths.md#repeat-the-searches). Keep the Opposed Loads measurements and the Load Paths nominations at their recorded digests. Use a fresh `STATES` directory. Each load level has its own folder. Use `--record` before verification when creating a plan or result in a checkout without those outputs.
