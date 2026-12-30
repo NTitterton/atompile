@@ -5141,3 +5141,7 @@ Repeated three changes to the launch report with the same GPT-OSS-120B weights. 
 ## 2026-12-30 · Measure the effect of the real report
 
 The ensemble gained 321 starts with accurate feedback, 281 with a neighboring report, 300 with shifted openings and 272 when every flag was set. Action 31 alone gained 249. The training table still led with 425. These are 20 fs comparisons on the same drafts, with fallback. Both calculations agreed. The new replay test initially passed a zero disk reserve, which the budget guard rejects. It now uses the minimum supported test reserve and checks that the recorded result stays unchanged. All 51 tests passed.
+
+## 2026-12-30 · Measure the initial angular gap
+
+All 64 scans reproduced and all 320 static angle searches resolved. The unloaded angle is within 0.15° of one driven equilibrium at each position. On step 33 the closer side predicts all 32 measured directional outcomes. Before inspecting the drive report for step 34, exchange 42, predict reverse only at positions 2, 5, 10, 11 and 13 and forward only elsewhere. Freeze the setup and scoring code and charge positive potential increases. The angle tests passed 13 checks with the new launch record still pending.

@@ -29,3 +29,26 @@ Add every positive increment in contact energy on this path to the usual supply 
 The primary comparison is **Middle against Unloaded on step 33**. Compare the number of cold torque starts passing at both 5 and 1.25 fs. Report individual gains and losses and how many of the 16 positions support both directions. Compare Full separately with Unloaded and Opposite. Repeat the same comparisons on move 42 and the controls.
 
 The complete panel has 4 drawings × 5 settings × 16 positions × 2 directions × 2 step sizes, or 1,280 attempts. Reproduce it in reverse group order on the same Spark. Match the unloaded controls to the original records. Reuse each drawing's 32 moving torque and 64 prescribed-speed starts unchanged. A qualification requires all 128 starts at both steps, plus all eight original static tests. Keep direction-dependent preparation separate from a common angle. Never use the new results to replace the published scores for the unassisted starts.
+
+## Which side does the unloaded gear touch?
+
+The [setup scans](../reports/start-angle-plan.json) are identical across four drawings at the same tooth position. The five angles in each `equilibria` array use tooth pitches, in order of holding torque 0, −1,070, +1,070, −267.5 and +267.5 pN nm. One pitch on the follower is 22.5°. The two full-load equilibria are **5.82° to 7.53° apart**. The unloaded gear sits within 0.15° of one of them. The other side is at least 5.71° away.
+
+On step 33 the nearer side matches the one direction that passed at all 16 positions. We noticed this relationship **after** seeing the step 33 failures. Before reading the separate launch report on move 42, we predict that the same rule will identify which cold torque starts pass there. Predict reverse only at positions 2, 5, 10, 11 and 13 and forward only elsewhere. Score those 32 original starts individually. This is a transfer between two closely related drawings. The angular gap gives the prediction, without contact velocities or knowledge of the new inertia.
+
+Rebuilding all 64 sets of five equilibria twice on the Spark gave 16 distinct scan digests with no unresolved seats. Passing the usual unloaded angle through the separate integrator path reproduced two earlier launch records exactly, one per step size. The [native integrator](../src/nanollm/transmission/torque.py) and contact kernel are unchanged.
+
+## Reproduce the setup and the launches
+
+Use the [workshop environment](../AGENTS.md#checks) with the original CAD and compiled kernels. The [runner](../scripts/workshop/start_angle.py) checks the full drawings against the original studies. The four simulated interiors need the same external tools as [Exchange Drive](exchange-drive.md#reproduce-the-test). Run `plan` before `validate` when creating a fresh plan. Each traversal uses the same new working directory. Completed groups can be resumed.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+task=scripts/workshop/start_angle.py
+fixed=8e67b1bedbf3d0ba6fd9b83025e73efbd27b404b5a771fa33370e61a90f868ae
+python "$task" validate
+python "$task" measure --root "$RUNS" --workers 4 --plan "$fixed"
+python "$task" repeat --root "$RUNS" --workers 4 --plan "$fixed"
+```
+
+Use `verify` on both traversals with the same `--root` and `--plan` plus `--exchange` and the SHA-256 of the Exchange Drive report. The `record` phase creates new output files. The `check` phase uses the compressed launch summaries and sampled paths without rerunning the integrator.
