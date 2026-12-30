@@ -4,7 +4,7 @@ A gear maker cannot recut every tooth when the shafts shift or the load reverses
 
 [![The five selected teeth on the H16 follower with a view down each kind of tip. The largest squared torque error falls 2.40% and the mean rises 1.15% on the training grid.](../examples/assembly/five-teeth.png)](../examples/assembly/five-teeth.html)
 
-[Open the offline comparison](../examples/assembly/five-teeth.html) from a local checkout. Toggle the edits at the five marked teeth and inspect all 32 combinations. The drawing uses the same 9,362 follower atoms as the calculation. At each highlighted tip the cut changes the sites occupied by two carbons and six hydrogens. The other eleven teeth and the driver stay fixed.
+[Open the offline comparison](../examples/assembly/five-teeth.html) from a local checkout. The [CPU table guide](fixed-tables.md) walks through a two-tooth repair on the measured grids. Toggle the edits at the five marked teeth and inspect all 32 combinations. The drawing uses the same 9,362 follower atoms as the calculation. At each highlighted tip the cut changes the sites occupied by two carbons and six hydrogens. The other eleven teeth and the driver stay fixed.
 
 ## What is held constant?
 

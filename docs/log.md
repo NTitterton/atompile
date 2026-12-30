@@ -4013,3 +4013,7 @@ Both gears returned to the [prepared state](conditioned-rim.md#what-changed-afte
 Every [single edit](fixed-rim.md#could-a-designer-find-the-five-edits-one-at-a-time) increased the worst cost on its own. There is a strictly improving path if teeth 11 and 15 change together first. Adding effects at each fixed setting before taking the maximum still predicted the wrong direction. Pair corrections picked the right gear, and three-way terms recovered every cost. This is a follow-up on the fitted design. Apply the same calculations to the fresh grid without changing any submissions.
 
 Added an [offline comparison](../examples/assembly/five-teeth.html) and a [drawing](../examples/assembly/five-teeth.png) from the measured geometries. Reconstructed all 32 bonded graphs and checked every switch against the corresponding pair of outcomes. The Spark passed 47 checks with two waiting for the fresh grid.
+
+## 2026-12-30 · Rebuild every fixed gear from tables
+
+Added the [Fixed Rim reader and export procedure](fixed-tables.md). A temporary training archive on the Spark recovered 19,922,944 signed observations, the same best pair of edits, all 49 committed geometries and the full training interaction analysis. The test measurements are still running. The Spark passed 55 checks with three waiting for results and the final archive.
