@@ -1,0 +1,146 @@
+{
+  "dataset": "4484e7d4b6ca0cf3ebbe507b624c02497935391a7d28d6b75c487048b0aa32b7",
+  "counts": {
+    "history": {
+      "search": 1
+    },
+    "parents": {
+      "search": 2
+    },
+    "proposals": {
+      "search": 606
+    },
+    "readings": {
+      "arcs": 195,
+      "direct": 680,
+      "reinforce": 150,
+      "restarted": 204,
+      "travel": 87
+    },
+    "rotors": {
+      "geometry": 3
+    },
+    "rules": {
+      "settings": 6
+    },
+    "states": {
+      "arcs": 195,
+      "direct": 680,
+      "reinforce": 150,
+      "restarted": 204,
+      "travel": 87
+    },
+    "steps": {
+      "search": 56
+    },
+    "trials": {
+      "arcs": 3,
+      "direct": 42,
+      "reinforce": 18,
+      "restarted": 12,
+      "travel": 11
+    }
+  },
+  "findings": {
+    "reinforce": {
+      "trials": 18,
+      "source_or_cycle_stops": 2,
+      "branch_stops": 0,
+      "states": 150,
+      "sites": 1380408
+    },
+    "travel": {
+      "trials": 11,
+      "source_or_cycle_stops": 2,
+      "branch_stops": 0,
+      "states": 87,
+      "sites": 803364
+    },
+    "direct": {
+      "trials": 42,
+      "source_or_cycle_stops": 2,
+      "branch_stops": 0,
+      "states": 680,
+      "sites": 6821845,
+      "reused": 360,
+      "releases": 320
+    },
+    "restarted": {
+      "trials": 12,
+      "source_or_cycle_stops": 0,
+      "branch_stops": 0,
+      "states": 204,
+      "sites": 2046698,
+      "reused": 108,
+      "releases": 96
+    },
+    "arcs": {
+      "trials": 3,
+      "source_or_cycle_stops": 0,
+      "branch_stops": 0,
+      "states": 195,
+      "sites": 1794130,
+      "releases": 96
+    }
+  },
+  "package": "6a36ec981186404462a20079988a9d10f9a7227e8b8d61825a1eefa939eaed72",
+  "sources": {
+    "rules-compliance.json": "f3bada4bb45c212db8c0b080c9957dbd6714a28a08aa1c57e2f5c7f9af3d11b1",
+    "rules-sector-flex.json": "3c77e2d4a4d52d2739e4e57e8c788fcc61c5498872781c82e3a79c5e402c4036",
+    "rules-rim-recovery.json": "c5608c76f0d9e9eb5e9f6a81e1260d74a0dd385db3a40ab4cd6b58543ac8453c",
+    "rules-reinforce.json": "28d89c8a2bfb0b9db1aa44498819681ecbacbf41480cc08ba731b4272ef0f215",
+    "rules-reinforce-guard.json": "79bf89a80c66246ee40d004b5a4b713a565f8310fbfff76952ce6c8f775a81d9",
+    "rules-rim-arcs.json": "0803b4b35c189867c1e357a965858b483c7858887375670a001bc4cc4a97e296",
+    "reinforce.json": "273ec4a3d4f8fe92e617d0abeb22af4bb902c662e673b5fb5f9db4701d059ba7",
+    "reinforce-loads.json": "f90d4fc03590504e2f3f97ff10a9af963e1f314a7091a23736d0636d8ee4ea71",
+    "reinforce-audit.json": "d0433e616d1e885828f0f82cf1ee1c8da4c2c723ec6e29df98f83f7cff424bda",
+    "reinforce-results.json": "5727845227812d20965688a116898e37ea0f196034a471a13c7cab92dc6e3b44",
+    "reinforce-guard.json": "6ffc9d8b12dbe3c64fb732f98a0c1bae957c7197a6941b71ad8a55d17f7f2227",
+    "rim-release-plan.json": "5189de3dc9e244f8bd9dcdddaa9270d14df2bb78cfc8ad79fa20e4c707a58e30",
+    "rim-release-audit.json": "c246a6135133f20112431ad1a2108e091a2bdb3d27b3ec485ebb6e36a7665073",
+    "rim-recovery.json": "385cce23b67f8c46f2766e919f9a2e0e0ad57d0d9d2de857abc383e3fef2b268",
+    "rim-arcs-plan.json": "6a10b332b89b7733660ef20a1a4ed2119a4a2ba3a681c85be5177706e6cc59dc",
+    "rim-arcs.json": "80aed997864998dbd971f4fa0c5183530a57d5e4125d650fc68c380d6e37aa08",
+    "sector-flex-plan.json": "4b560f9a50917ba5bf7c6ad920ea9302f02dac3fefa392edb1145e6a21957277",
+    "sector-flex-audit.json": "f2e16ea870a486c23c23b0a2379046764d368f04cd1ffb14950fcf375828d031",
+    "sector-restarts-audit.json": "d877194a0dee74d7e165a6f358f2cd2b920c072873c555c8a82e87fb94a92ac3",
+    "lighter-gears.json": "64a8edc477fca5fd7cd0343e05bb72962a725efbddf2c15c57dd4229ac6776af",
+    "lighter-response.json": "78d930c58a0e07c9015568e1d57ec429c6562f6eb0da97ded643408f1de8c1d9",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.rim_responses": "81424ee304565f5a58128db7390f29dba0f2d2a6abc144bc690a21bc1999c458",
+    "atompile.rim_edits": "eecbe76a983b6f729021aae594cce021ff2e50f377cc91ec891941e59bb9ae9f",
+    "atompile.reinforce": "0f89b968450cb259bc3f499beb3d0192f80b9a8773b506b1c5844aad18a69bac",
+    "atompile.regrow_results": "222bea75fe314deaaf49c2d7ddd9f5ac0de91ed7797e998fdbf50b5ed8b38279",
+    "atompile.rim_arcs": "a3600b2b5983313e3423b1e4c91a4757d91dc5b6322ce778c644b2555e942165",
+    "atompile.rim_recovery": "e2dae931a4a5e3b4c68054e1d9e78d54447a4d651a960b6dca7320205baf3084",
+    "atompile.elastic_gears": "4bebdc884cb1b83268f9b1ea6dbc0541a31677dde82e0e6c70f2fd7778ab599f",
+    "atompile.compliance": "a2f77a779a96d28ef2aa7ae42d44665109042ee5368a08c6a60d17e915621d1c",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "atompile.free_states": "9ead6f76d54400cc7897d44d0586a59322f2b03d815b80c8b999d825f140bd0d",
+    "atompile.gear_bodies": "af88a563c3f50c42f78fbb4ad6a282d37c9d19cbd15e8eb58d5d60935b4de470",
+    "atompile.sector_tables": "5200eafb8c1d4d404417fe42c46d05a278dcec4c05df5e7d39677742296ff697",
+    "atompile.sector_flex": "342ae6d9bc719fdeb9035614569dd8425d4cc59a6dc702dcb4b34cd81eccf998",
+    "nanollm.workshop.elastic_archive": "b2ad895ad4be0c0f8d4c1398f98d5bf8dfce4542e7cd13bc6e6c66fca4dd6c6b",
+    "nanollm.workshop.elastic_points": "cb71b4daf58f528a183b50935e57466d8f09943d8e8b5929847b55d4f26d5177",
+    "nanollm.workshop.flex_panel": "b0c85fced61e7a310b4226ea22ad916e1941086b820c685e13c4340e09c000a6",
+    "nanollm.workshop.response_points": "b52205fb6271d3bfcde5393d76bc9ad885e9f2dde4f612ec0a534dc7f7bad11c",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b"
+  },
+  "raw": {
+    "reinforce.json.gz": "140303877b89b8c600dfac050bbaf81ec1655e6ddcde534e9f1dcc5d57a85be8",
+    "rim-arcs.json.gz": "5d05cb67f9d1d76f977a1cabfd13387a93ad89d74116065bc63c6f536dfcf6ad",
+    "sector-menus.json.gz": "cd43982fdcc658136c4d1d1ba55ce82c21c861da9e63be4bbcc25b69acebd4f4"
+  },
+  "states": 1316,
+  "unique_states": 1266,
+  "atom_records": 12846445,
+  "bodies": 61,
+  "releases": 512,
+  "elastic_origins": 468
+}

@@ -3829,3 +3829,7 @@ Two new GPT-OSS-120B runs on the Spark produced 24 adapters. Each layout used th
 ## 2026-12-30 · Find a lighter repair by removing three chains together
 
 [The two-chain repair](five-chains.md#how-many-chains-were-necessary) cut the mass of the previous passing pair by 174.202 Da. Of 32 subsets the two passes were CD and ABCDE. All nine admissible lighter candidates missed. All three unresolved cases were heavier. The Spark reproduced 255 states and four prior controls. All 28 focused tests passed. The [drawing](../examples/assembly/chains.html) checked every subset and reproduced the earlier five-chain illustration exactly. A margin of just 0.087 millidegrees makes CD a candidate for a separate comparison of force models.
+
+## 2026-12-30 · Publish the unloaded gear states
+
+[Rim Responses](rim-responses.md) is a [public AtomPile practice release](https://huggingface.co/datasets/nicktitterton/atompile/tree/rim-responses). Both full passes and the anonymous download on the Spark reproduced 1,316 states with 12,846,445 atom records, 512 local releases and 606 repair proposals. At three endpoints of one drawing the new zeros agreed to within 0.00000061 Å at every site. The downloaded tables recovered all projected responses in Shared Load. The [table guide](../examples/data/tables.html) now covers 646 splits from 47 editions. The Spark checked all 1,410 transfer estimates and 96 focused tests. The public v1 branches are unchanged.

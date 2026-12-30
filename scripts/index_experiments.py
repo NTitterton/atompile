@@ -3332,6 +3332,109 @@ def whole_pattern_games(folder, reports, record, receipt):
     pattern_releases.dataset(folder, reports, record, receipt, combined=False)
 
 
+def rim_responses(folder, reports, record, receipt):
+    rules = (
+        "compliance",
+        "sector-flex",
+        "rim-recovery",
+        "reinforce",
+        "reinforce-guard",
+        "rim-arcs",
+    )
+    docs = (
+        "reinforce",
+        "reinforce-loads",
+        "reinforce-audit",
+        "reinforce-results",
+        "reinforce-guard",
+        "rim-release-plan",
+        "rim-release-audit",
+        "rim-recovery",
+        "rim-arcs-plan",
+        "rim-arcs",
+        "sector-flex-plan",
+        "sector-flex-audit",
+        "sector-restarts-audit",
+        "lighter-gears",
+        "lighter-response",
+    )
+    paths = {
+        **{"rules-" + k + ".json": Path("configs") / (k + ".json") for k in rules},
+        **{k + ".json": reports / (k + ".json") for k in docs},
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k: digest(reports / k)
+        for k in ("reinforce.json.gz", "rim-arcs.json.gz", "sector-menus.json.gz")
+    }
+    scripts = rebuild_digests("""
+        atompile.rim_responses atompile.rim_edits atompile.reinforce atompile.regrow_results
+        atompile.rim_arcs atompile.rim_recovery atompile.elastic_gears atompile.compliance
+        atompile.gear_states atompile.free_states atompile.gear_bodies atompile.sector_tables
+        atompile.sector_flex nanollm.workshop.elastic_archive nanollm.workshop.elastic_points
+        nanollm.workshop.flex_panel nanollm.workshop.response_points nanollm.workshop.body_archive
+        nanollm.rival.package nanollm.gears.turn_live
+    """)
+    proof = read(reports / "rim-responses-audit.json")
+    trials = dict(reinforce=18, travel=11, direct=42, restarted=12, arcs=3)
+    findings = proof["findings"]
+    states = {k: findings[k]["states"] for k in trials}
+    counts = dict(
+        rotors=dict(geometry=3),
+        trials=trials,
+        readings=states,
+        states=states,
+        rules=dict(settings=6),
+        **{
+            k: dict(search=n)
+            for k, n in dict(parents=2, steps=56, proposals=606, history=1).items()
+        },
+    )
+    details = dict(
+        package=digest(Path("src/nanollm/workshop/response_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+        counts=counts,
+    )
+    start = read(paths["rim-release-plan.json"])
+    reread = read(paths["rim-release-audit.json"])["states"]
+    arc = read(paths["rim-arcs.json"])
+    returns = sum(v["record"] is not None for t in reread.values() for v in t.values())
+    if (
+        record != dict(**receipt, **details, card=digest(Path("cards/rim-responses.md")))
+        or proof
+        != dict(
+            **details,
+            dataset=receipt["sha256"],
+            findings=findings,
+            states=sum(states.values()),
+            unique_states=proof["unique_states"],
+            atom_records=sum(x["sites"] for x in findings.values()),
+            bodies=proof["bodies"],
+            elastic_origins=468,
+            releases=returns + findings["arcs"].get("releases", 0),
+        )
+        or read(folder / "manifest.json")["counts"] != counts
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+        or trials != {k: v["trials"] for k, v in findings.items()}
+        or states["reinforce"] != 150
+        or states["travel"] > 99
+        or states["arcs"] != arc["measured"]
+        or states["direct"] + states["restarted"] != 468 + returns
+        or len(start["records"]) != 54
+        or len(reread) != 52
+        or sum(map(len, reread.values())) != 416
+        or sum(v.get("reused", 0) for v in findings.values()) != 468
+        or not 1 <= proof["unique_states"] <= sum(states.values())
+        or not 18 <= proof["bodies"] <= sum(trials.values())
+    ):
+        raise ValueError("Inconsistent atomic responses or search history")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -3347,6 +3450,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "rim-responses": read(reports / "rim-responses-dataset.json"),
         "whole-pattern": read(reports / "whole-pattern-dataset.json"),
         "edit-ranking": read(reports / "edit-ranking-dataset.json"),
         "elastic-gears": read(reports / "elastic-gears-dataset.json"),
@@ -3425,6 +3529,7 @@ def index(root, reports):
     whole_pattern_games(
         root / "whole-pattern", reports, records["whole-pattern"], out["whole-pattern"]
     )
+    rim_responses(root / "rim-responses", reports, records["rim-responses"], out["rim-responses"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

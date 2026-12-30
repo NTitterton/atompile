@@ -4,6 +4,13 @@
 
 [Find the lightest reinforcement](reinforce.md) · [Measure return to zero](rim-recovery.md) · [Check all eight arcs](rim-arcs.md) · [Understand the two fixtures](elastic-gears.md#compare-two-kinds-of-torque)
 
+**[Download Rim Responses](https://huggingface.co/datasets/nicktitterton/atompile/tree/rim-responses)** as a public AtomPile practice release. The [audit](../reports/rim-responses-audit.json) checked 1,316 states and 12,846,445 atom records, including 512 releases. These include previously published measurements. The 606 repair proposals use a different table from the final force evaluations.
+
+```sh
+# Full snapshot, including source records and credits
+python scripts/download_experiments.py rim-responses
+```
+
 ## Choose the right branch
 
 | Split | Drawings | Starting state for a measurement | Question |
@@ -19,6 +26,25 @@ For a local trial the key `2.-1000.off` means the **release** following a nomina
 In a whole-rim trial each new row does begin at its predecessor. The applied moment is a generalized torque. The external site forces used in the local fixture have no direct equivalent here.
 
 ## Read one release
+
+To load just the first completed direct measurement, use the [reader installation](data.md#install-just-the-reader) and a new folder. The first call requests 1.68 MB including all the direct scalar data. The second adds the atomic states for one drawing, about 7.83 MB. Add ASE to construct the final atom objects.
+
+```python
+from pathlib import Path
+from atompile import rim_responses as gear, tables
+
+root = Path("runs/response-example")
+name = "rim-responses"
+directory = root / name
+sha = "4484e7d4b6ca0cf3ebbe507b624c02497935391a7d28d6b75c487048b0aa32b7"
+tables.obtain(name, out=root,
+              tables=[("rotors", "geometry"), ("trials", "direct"),
+                      ("readings", "direct")])
+db = gear.evidence(directory, sha256=sha)
+trial = next(t for t in gear.trials(db, "direct") if t["saved"] == 17)
+tables.obtain(name, out=root, tables=[("states", "direct")],
+              offset=trial["offset"], take=trial["saved"])
+```
 
 Use a matching manifest and checkout with the [snapshot reader](../src/atompile/rim_responses.py). Use `rotors/geometry` and the matching `trials`, `readings` and `states` split. An entry in `trials` gives the offset and number of rows in both other tables. States are sharded by drawing so a selective read can stop after one complete test.
 
@@ -36,11 +62,40 @@ def one_release(directory, sha256):
     print(trial["id"], held.record["step"], site, distance[site])
     print(released.diagnostics["change_eV"])
     return [point.ase() for point in (reference, held, released)]
+
+frames = one_release(directory, sha)
 ```
 
 `releases` yields complete triples. For scoring, inspect **every** trial and use `grade` with the full scalar record and `rules/settings`. Keep source failures and local stops in the denominator. Use `points` to read all available frames, including a load whose unloading failed. The central return criterion requires a maximum shift of at most 0.01 Å and a change of at most 0.00001 eV in internal energy, plus the convergence and contact checks.
 
 ASE reports the bare internal energy in eV and forces in eV/Å. The array `external_eV_A` stores the separate external site loads for a free rim. The `hub` and `rim` arrays indicate support and load sites. Atom indices refer to the finished follower. An ID in the list `body_carbons` instead identifies a deleted carbon on the common reference. Compare related designs using their [original site identities](elastic-gears.md#follow-a-carbon-site).
+
+### Do different pushes reach the same shape?
+
+For a larger example use the full snapshot. The three large shifts of [one gear](rim-recovery.md#one-large-shift) have nearly identical final configurations. Compared to the first new zero, the maximum separation of any site was under 0.00000061 Å after either of the other pushes. Both differed substantially from the initial zero. These are three transitions from the same shape, not three steps in sequence.
+
+```python
+db = gear.evidence(Path("artifacts/experiments/rim-responses"), sha256=sha)
+drawing = next(t for t in gear.trials(db, "direct")
+               if t["id"] == "fixed.240317.0420.D")
+runs = {q[1].record["step"]: q for q in gear.releases(db, drawing)}
+before, held, after = runs["0.1000"]
+y = after.data[:, :3]
+print((np.linalg.norm(y - before.data[:, :3], axis=1) > 0.1).sum())  # 4189
+for step in ("4.500", "4.1000"):
+    print(np.linalg.norm(y - runs[step][2].data[:, :3], axis=1).max())
+```
+
+Use the same full snapshot to predict responses to [several simultaneous pushes](shared-load.md). The public table calculation reproduced every projected response and all chosen allocations on the Spark.
+
+```python
+import json
+from atompile import shared_load
+
+predicted = shared_load.from_tables(db)
+plan = json.loads(Path("reports/shared-load-plan.json").read_text())
+assert predicted == plan["drawings"]
+```
 
 ## Recover the repair search
 

@@ -27,6 +27,7 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "rim-responses",
     "whole-pattern",
     "edit-ranking",
     "elastic-gears",
