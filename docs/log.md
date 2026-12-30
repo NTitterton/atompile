@@ -4735,3 +4735,7 @@ The Spark recovered the two complete boundary walks, all their offered moves and
 ## 2026-12-30 · Can the 90% trim take 1,070 pN nm?
 
 Pick the window after the Edge Trimming results at 1,000, before any new load measurements. Protect the earlier winner as the primary test. Track all ten neighboring steps per path, seven shared, under the original independent signed protocol. Keep the mean-path miss as a mandatory drive alongside the primary and any additional lightest static winner. Distinguish the 90% cap from the actual regular gear mass and 122,000 Da. On the Spark all 13 shapes shared the same 4,768 outer atoms. All 83 available focused checks passed, with one waiting on Service Motion.
+
+## 2026-12-30 · The predicted mass boundary
+
+Recreated the thirteen follower geometries, moments, exterior and opposed loads on the Spark. Step 33 predicts a maximum response of 39.994 millidegrees. Step 34 is the first trim lighter than the 90% regular drawing but predicts 40.502. Record these forecasts before the independent flexible test.

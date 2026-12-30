@@ -34,3 +34,7 @@ Use the [workshop setup](../AGENTS.md#checks) and the original reference drawing
 python scripts/workshop/trim_service.py validate
 python scripts/workshop/trim_service.py verify
 ```
+
+## The boundary predicted by the springs
+
+The [frozen plan](../reports/trim-service-plan.json) contains all deletion lists. For each sign take `1.07 × deflection_mdeg` from its calibration. The largest predicted response of step 33 is **39.994 millidegrees**, just inside the ceiling of 40. Step 34 is the first to beat the regular drawing's actual mass, by 33.677 Da, but its forecast is **40.502 millidegrees**. The 39th cut ends at 121,972.113 Da. The model of springs alone does not tell us whether a displaced atom will come back.
