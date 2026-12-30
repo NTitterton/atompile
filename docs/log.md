@@ -5029,3 +5029,7 @@ Published [Repair Cycles](https://huggingface.co/datasets/nicktitterton/atompile
 ## 2026-12-30 · Verify the service tables
 
 Recovered all 2,560 pairs of integration steps, twelve parent drawings, six crossings, one shared driver and the 144 static tests. The 102 additional states contain 1,037,238 atom records. The two earlier 925 pN nm controls use the same drawings as the two Search 296 entries. The package keeps their launch counts separate. The Spark passed 88 checks and read back every table.
+
+## 2026-12-30 · One cut passed all eight higher loads
+
+The earlier winner lost one return at 1,070 pN nm. Both cut paths meet at [step 33](trim-service.md#which-cuts-passed-at-1070-pn-nm). It passed all eight loads and releases at 122,416.605 Da, saving 2.13% over Free 92. No candidate within the actual mass of Ring 90 passed. Both signs on sectors 2 and 6 failed for every drawing within that limit. The Spark repeated all 104 trials, and 88 focused tests passed. The two prespecified probes and the shared winner advance to the drive test.

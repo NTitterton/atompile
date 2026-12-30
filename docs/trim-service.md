@@ -69,3 +69,31 @@ python scripts/workshop/trim_drive.py check
 Replay the twelve original service drawings and the selected trims. Each qualified set has its own minimum mass and maximum guaranteed output torque. The torque figure is the lowest mean over the required starts on both integration steps. Include every tie. An empty feasible set has no winner. Compare with `free-92` and `ring-90` directly to see individual gains and losses. The pooled ranking covers only the trims selected for motion. An omitted, slightly heavier trim could perform better.
 
 Use `python scripts/workshop/grade_trim.py check` after publication. To create a new record give `record` the digests of `reports/service-motion.json`, `reports/trim-drive.json` and `reports/trim-loads.json` as `--parents`, `--launches` and `--static` respectively. Repeat with `verify`.
+
+## Which cuts passed at 1,070 pN nm?
+
+Only **step 33**, shared by the two policies. The pair weighs **122,416.605 Da**. That saves 196.208 Da over the previous winner at 1,000 pN nm, and 2,660.904 Da (2.13%) over Free 92 at this load. It still costs 88.449 Da more than Ring 90. Ring 90 failed every sign.
+
+The [104 measurements](../reports/trim-loads.json) resolved twice. Of these, 90 returned to the unloaded state and 76 met both the twist and release limits. Each row has eight trials. The last column identifies failures by opposite sectors and sign. A dagger marks a failed return.
+
+| Path and step | Pair mass, Da | Peak twist, millidegrees | Passed | Returned | Misses |
+| --- | ---: | ---: | ---: | ---: | --- |
+| weakest-30 | 122,710.917 | 53.685 | 7 | 7 | 37+† |
+| mean-30 | 122,698.906 | 52.816 | 4 | 4 | 04+†, 15+†, 26+†, 37+† |
+| weakest-31 | 122,612.813 | 54.136 | 7 | 7 | 37+† |
+| mean-31 | 122,600.802 | 53.257 | 4 | 4 | 04+†, 15+†, 26+†, 37+† |
+| both-32 | 122,514.709 | 53.932 | 7 | 7 | 37+† |
+| both-33 | 122,416.605 | 39.656 | 8 | 8 | — |
+| both-34 | 122,294.479 | 55.569 | 5 | 7 | 26+, 26-, 37+† |
+| both-35 | 122,256.430 | 55.562 | 5 | 7 | 26+, 26-, 37+† |
+| mean-36 | 122,182.348 | 55.904 | 5 | 7 | 26+, 26-, 37+† |
+| weakest-36 | 122,170.337 | 40.310 | 6 | 8 | 26+, 26- |
+| both-37 | 122,096.255 | 40.735 | 6 | 8 | 26+, 26- |
+| both-38 | 122,022.173 | 41.026 | 6 | 8 | 26+, 26- |
+| both-39 | 121,972.113 | 41.147 | 6 | 8 | 26+, 26- |
+
+The earlier winner, weakest-31, lost a return on 37+. The other original probe, mean-30, still passed just four signs. The spring forecast called six drawings compliant. Five missed, including both original probes. The simulated response of step 33 left 0.344 millidegrees to the ceiling.
+
+None of the seven entries within the mass of Ring 90 passed. All seven twisted too far on both signs of 26. [An exchange test](trim-exchange.md) asks whether moving a chain without changing mass helps at steps 34 and 39.
+
+Use `LOADS=e38090cc2be5c85d38654dd159711a61c9dc5c3d1d1aa473af2ca2715661a4c1` above. The motion trials cover the two original probes and step 33.
