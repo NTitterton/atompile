@@ -4799,3 +4799,7 @@ Encoded 84 distinct chains as independent contexts of 136 tokens. The 11,424 inp
 ## 2026-12-30 · A strong physical prior survives the split
 
 Single Chains guided self-play passed 38 of 1,320 test decisions with a shared prompt and 26 with full contexts. The physical prior alone passed 318 of 440 drawings. All 729 resamplings favored the prior on weakest-sector reward. The independent calculation and ledger matched and 85 checks passed on the Spark.
+
+## 2026-12-30 · Lock the physical transfer test
+
+Reconstructed four example children from the two compact inventories and checked the mounting against the parent experiment. The same solver and load magnitudes apply. Overlaps count once per drawing, and the report keeps every method. The Spark passed 34 checks with three more awaiting nominations and measurements.

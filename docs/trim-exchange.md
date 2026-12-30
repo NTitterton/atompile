@@ -54,3 +54,21 @@ python "$script" verify --root "$RUN" --plan "$PLAN" --checkpoints "$CHECKPOINTS
 ```
 
 Run `record` before `verify` to create a missing report. The independent token receipt has SHA-256 `f126299ef84dee4d1bcf6564fa69d2ccc829c0485a01ef41dfa817371141bf92` over the canonical list of lists of token IDs. The [checker](../src/nanollm/workshop/trim_policies.py) requires agreement on those inputs, the digest of the frozen hidden states and each raw score. It repeats the vote after restoring the physical order and only then adds the engineering comparisons.
+
+## Compare against the original wheels
+
+A tie between policies on the same wheel uses one simulation and one vote record per policy. The [grading code](../src/atompile/trim_transfer.py) checks all five decisions even if they agree. Rebuild every candidate from the original carbon indices before running the solver. The common exterior, formula, mass, driver, size and mounting must remain unchanged. The code compares all four elastic constants with the originals from the transfer inventory. None of the 247 calculations needed the fallback for an unrestrained spring.
+
+Use the [same simulator](trim-service.md) as the parent sweep. Set `PICKS` to the SHA-256 digest of `reports/trim-exchange-choices.json`, `PARENTS` to the digest of `reports/trim-loads.json` and `WORK` to a fresh folder. The two passes need the original inventory and the nominations. They use no parent results.
+
+```sh
+script=scripts/workshop/trim_transfer.py
+for step in measure repeat
+do
+    python "$script" "$step" --picks "$PICKS" --library "$LIBRARY" --root "$WORK" --workers 3
+done
+python "$script" verify --picks "$PICKS" --root "$WORK" --parent-report "$PARENTS"
+python "$script" check --picks "$PICKS" --parent-report "$PARENTS"
+```
+
+Use `record` before `verify` to create missing reports. The second pass reverses the submission order and the order of both the axes and the signs. Check the original atom coordinates and forces for every zero, loaded equilibrium and release. A repair needs a passing starting point under no load, eight compliant responses and eight returns after unloading on a wheel that did not already pass. All failures count.
