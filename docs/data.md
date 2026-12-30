@@ -498,7 +498,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 48 additional datasets and 18 experimental model releases. The Spark verified all 3,580 files, 15,386,119,439 bytes. These folders live under `artifacts/experiments`. The datasets occupy 14,239,287,453 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 50 additional datasets and 18 experimental model releases. The Spark verified all 3,832 files, 16,494,164,833 bytes. These folders live under `artifacts/experiments`. The datasets occupy 15,347,332,847 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -544,6 +544,8 @@ The [research index](../reports/experiments.json) covers 48 additional datasets 
 | [pair-trial](pair-tables.md#propose-a-change) | 1,504 requests, each with 49 initial measurements and 432 trials of two nearby cuts | Spend [one more simulation](pair-trial.md) and keep the incumbent if the proposal fails |
 | [rim-histories](rim-histories.md#follow-one-push) | 17 shifts after unloading from six gear drawings, with reversals and sampled energy paths | Follow [a reversal](rim-reversal.md) after the rim settles at a new position and check what happens along the path |
 | [rim-angles](angle-transfer.md#try-a-different-set-of-angles) | 480 requests with 2,048 angles per turn and a second grid of two fixed designs at 128 installations | [Test a tooth pattern](angle-transfer.md) at different angular resolutions or vary [one factor at a time](fixed-rim.md#which-change-reversed-the-result) |
+| [rim-limits](rim-limits.md#find-the-lightest-working-shape) | 56 trials across six families of static tests, including matched interior shapes and opposite loads | Find a [shape under a mass limit](load-paths.md) and check deflection, return and stability |
+| [loaded-mesh](loaded-mesh.md#read-an-atomic-state) | Two gears deforming together, one calibration and 1,024 attempted stationary contacts | Compare [rigid and flexible teeth](loaded-mesh.md) at the same input angle and signed load |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |
 | [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |

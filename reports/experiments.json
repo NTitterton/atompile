@@ -56,6 +56,18 @@
       "files": 15,
       "bytes": 117635911
     },
+    "loaded-mesh": {
+      "kind": "dataset",
+      "sha256": "34d92852eb9807d501ab2a2e15678b02826c90288bf0dab4f4764933b8c57a3e",
+      "files": 83,
+      "bytes": 626233017
+    },
+    "rim-limits": {
+      "kind": "dataset",
+      "sha256": "749d487e0605e9ce777fa733066ac38b2eefff34299d1ec6d9caadf323cb6b5f",
+      "files": 169,
+      "bytes": 481812377
+    },
     "rim-angles": {
       "kind": "dataset",
       "sha256": "7e350cb32c05b69c6226ec0d4c47e63d95c66bf22fedf9e2edf1534405a57b54",
@@ -417,6 +429,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 3580,
-  "bytes": 15386119439
+  "files": 3832,
+  "bytes": 16494164833
 }

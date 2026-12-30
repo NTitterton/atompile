@@ -3790,6 +3790,206 @@ def rim_angles(folder, reports, record, receipt):
         raise ValueError("Different angle grids, declarations or scores")
 
 
+def rim_limits(folder, reports, record, receipt):
+    rules = (
+        "opposed-loads",
+        "load-paths",
+        "service-loads",
+        "rim-thresholds",
+        "torque-precision",
+        "conditioned-rim",
+        "shared-load",
+        "rim-arcs",
+    )
+    docs = (
+        "opposed-loads-plan",
+        "load-paths-plan",
+        "service-loads-plan",
+        "shared-load-plan",
+        "shared-load-bounds",
+        "rim-arcs-plan",
+        "path-openings",
+        *rules[:6],
+    )
+    paths = {
+        **{"rules-" + k + ".json": Path("configs") / (k + ".json") for k in rules},
+        **{k + ".json": reports / (k + ".json") for k in docs},
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k + ".json.gz": digest(reports / (k + ".json.gz"))
+        for k in (*rules[:6], "load-paths-search")
+    }
+    scripts = rebuild_digests("""
+        atompile.rim_limits atompile.limit_states atompile.rim_signals atompile.opposed_loads atompile.conditioned_rim
+        atompile.path_results atompile.service_loads atompile.rim_thresholds atompile.torque_precision
+        atompile.gear_states atompile.shared_states atompile.rim_recovery atompile.rim_arcs
+        atompile.shared_load atompile.free_states atompile.rim_responses
+        nanollm.workshop.limit_rows nanollm.workshop.five_loads nanollm.workshop.body_cuts
+        nanollm.workshop.signal_rows nanollm.workshop.signal_archive nanollm.workshop.elastic_archive
+        nanollm.workshop.elastic_points nanollm.workshop.body_archive nanollm.rival.package
+        nanollm.gears.turn_live
+    """)
+    proof = read(reports / "rim-limits-audit.json")
+    trials = dict(opposed=4, paths=10, service=36, threshold=3, precision=1, conditioned=2)
+    loads = dict(opposed=40, paths=100, service=288, threshold=24, precision=14, conditioned=20)
+    limits = dict(opposed=84, paths=210, service=612, threshold=51, precision=16, conditioned=42)
+    panels = proof["panels"]
+    if set(panels) != set(limits) or any(
+        not 0 <= v["unique"] <= v["states"] <= limits[k]
+        or not 9000 * v["states"] <= v["sites"] <= 11274 * v["states"]
+        for k, v in panels.items()
+    ):
+        raise ValueError("Changed number of signed load states")
+    states = {k: v["states"] for k, v in panels.items() if v["states"]}
+    counts = dict(
+        rotors=dict(geometry=18),
+        plans=dict(settings=6),
+        proposals=dict(search=2304),
+        trials=trials,
+        loads=loads,
+        states=states,
+    )
+    details = dict(
+        package=digest(Path("src/nanollm/workshop/limit_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+        counts=counts,
+    )
+    proposals = {
+        "boundary cycle": 123,
+        "cap clearance": 27,
+        "disconnected": 30,
+        "duplicate": 336,
+        "empty": 5,
+        "imbalance": 665,
+        "measured": 1118,
+    }
+    expected = dict(
+        **details,
+        dataset=receipt["sha256"],
+        panels=panels,
+        proposals=proposals,
+        states=sum(states.values()),
+        atom_records=sum(v["sites"] for v in panels.values()),
+    )
+    assignment = read(paths["service-loads-plan.json"])
+    result = read(paths["service-loads.json"])
+    if (
+        record != dict(**receipt, **details, card=digest(Path("cards/rim-limits.md")))
+        or proof != expected
+        or read(folder / "manifest.json")["counts"] != counts
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+        or any(read(paths[k + ".json"])["raw"] != raw[k + ".json.gz"] for k in rules[:6])
+        or any(read(paths[k + ".json"])["plan"] != sources[k + "-plan.json"] for k in rules[:3])
+        or any(
+            read(paths[k + "-plan.json"])["rules"] != sources["rules-" + k + ".json"]
+            for k in rules[:3]
+        )
+        or states.get("conditioned", 0) < 2
+        or read(paths["conditioned-rim.json"])["source"] != sources["opposed-loads.json"]
+        or read(paths["conditioned-rim.json"])["rules"] != sources["rules-conditioned-rim.json"]
+        or read(paths["conditioned-rim.json"])["prepared"]
+        != read(paths["rules-conditioned-rim.json"])["starts"]
+        or states["threshold"] != 51
+        or states["precision"] != 16
+        or read(paths["torque-precision.json"])["preserved"] != 14
+        or read(paths["load-paths-plan.json"])["search"] != raw["load-paths-search.json.gz"]
+        or assignment["calibrators"] != sources["opposed-loads.json"]
+        or assignment["nominees"] != sources["load-paths-plan.json"]
+        or assignment["controls"] != sources["opposed-loads-plan.json"]
+        or result["torques"] != assignment["torques"]
+        or result["summary"]["pushes"] != 240
+        or result["calibration_checks"]["pushes"] != 48
+    ):
+        raise ValueError("Changed free rim tests or selection")
+
+
+def loaded_mesh(folder, reports, record, receipt):
+    paths = {
+        **{
+            "rules-" + k + ".json": Path("configs") / (k + ".json")
+            for k in ("loaded-mesh", "mixed-teeth")
+        },
+        **{
+            k + ".json": reports / (k + ".json")
+            for k in (
+                "mesh-control",
+                "mesh-plan",
+                "mesh-contact",
+                "mesh-audit",
+                "loaded-mesh",
+                "tooth-patterns",
+                "tooth-scan",
+            )
+        },
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {k: digest(reports / k) for k in ("mesh-contact.json.gz", "tooth-scan.json.gz")}
+    scripts = rebuild_digests("""
+        atompile.loaded_gears atompile.gear_states atompile.mesh_results atompile.mesh_state
+        nanollm.workshop.body_archive nanollm.workshop.rim_archive nanollm.workshop.mesh_trials
+        nanollm.workshop.loaded_pair nanollm.workshop.loaded_mesh nanollm.workshop.sector_metric
+        nanollm.gears.stationary nanollm.workshop.tooth_scan nanollm.workshop.tooth_loading
+        nanollm.workshop.tooth_patterns nanollm.workshop.mixed_teeth nanollm.workshop.small_rim
+        nanollm.workshop.five_loads nanollm.gears.turn_live nanollm.rival.package
+    """)
+    proof = read(reports / "loaded-mesh-audit.json")
+    audit = read(paths["mesh-audit.json"])
+    comp = read(paths["loaded-mesh.json"])
+    n = audit["endpoints"]
+    n_sites = n * 13880
+    ok = 1024 - len(comp["unavailable"])
+    counts = dict(
+        rotors=dict(geometry=4),
+        measurements=dict(calibration=1, practice=1024),
+        states=dict(calibration=1, practice=n),
+        task=dict(practice=1),
+    )
+    checked = dict(
+        calibration=dict(checked=1, atom_records=15792, usable=1),
+        practice=dict(checked=n, atom_records=n_sites, usable=ok),
+    )
+    details = dict(
+        package=digest(Path("src/nanollm/workshop/mesh_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+        counts=counts,
+    )
+    if (
+        record != dict(**receipt, **details, card=digest(Path("cards/loaded-mesh.md")))
+        or proof
+        != dict(
+            **details,
+            dataset=receipt["sha256"],
+            states=n + 1,
+            atom_records=15792 + n_sites,
+            verified=checked,
+        )
+        or read(folder / "manifest.json")["counts"] != counts
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+        or not 1 <= n <= 1024
+        or not 0 <= ok <= n
+        or audit["cases"] != 1024
+        or audit["atom_records"] != n_sites
+        or comp["plan"] != sources["mesh-plan.json"]
+        or comp["measurements"] != sources["mesh-contact.json"]
+        or comp["audit"] != sources["mesh-audit.json"]
+        or audit["plan"] != comp["plan"]
+        or audit["record"] != comp["measurements"]
+        or sum(d["accepted"] for d in comp["overall"]["designs"].values()) != ok
+    ):
+        raise ValueError("Different Loaded Mesh bodies, forces or signed comparisons")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -3805,6 +4005,8 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "loaded-mesh": read(reports / "loaded-mesh-dataset.json"),
+        "rim-limits": read(reports / "rim-limits-dataset.json"),
         "rim-angles": read(reports / "rim-angles-dataset.json"),
         "rim-histories": read(reports / "rim-histories-dataset.json"),
         "pair-trial": read(reports / "pair-trial-dataset.json"),
@@ -3902,6 +4104,8 @@ def index(root, reports):
     pair_trial_games(root / "pair-trial", reports, records["pair-trial"], out["pair-trial"])
     rim_histories(root / "rim-histories", reports, records["rim-histories"], out["rim-histories"])
     rim_angles(root / "rim-angles", reports, records["rim-angles"], out["rim-angles"])
+    rim_limits(root / "rim-limits", reports, records["rim-limits"], out["rim-limits"])
+    loaded_mesh(root / "loaded-mesh", reports, records["loaded-mesh"], out["loaded-mesh"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

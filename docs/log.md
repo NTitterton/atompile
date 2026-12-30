@@ -4435,3 +4435,7 @@ The [new transfer prompt](return-exchange.md#recreate-the-nominations) uses the 
 ## 2026-12-30 · Preserve both parts of every return test
 
 The [single-cycle grader](return-exchange.md#repeat-the-force-tests) reproduced all 12 prior high-load decisions. The complete grader separately counts repaired and newly lost cycles and checks that the first push and recovery match. The Spark passed 58 tests. Four more need new answers or simulation records.
+
+## 2026-12-30 · Rebuild the public load results
+
+Verified every atomic record from [Rim Limits](https://huggingface.co/datasets/nicktitterton/atompile/tree/rim-limits) and [Loaded Mesh](https://huggingface.co/datasets/nicktitterton/atompile/tree/loaded-mesh) after anonymous downloads. The isolated wheel initially lacked the optional ASE extra. The base wheel reproduced the grade, and the environment with ASE 3.30.0 also recovered forces on all 15,792 calibration sites. The updated guide agreed on 1,625 transfers at each display size. The supplemental index now lists 50 data releases and 18 model releases.

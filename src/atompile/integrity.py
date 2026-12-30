@@ -27,6 +27,8 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "loaded-mesh",
+    "rim-limits",
     "rim-angles",
     "rim-histories",
     "pair-trial",

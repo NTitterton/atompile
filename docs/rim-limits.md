@@ -1,10 +1,16 @@
 # A free gear rim at its operating limits
 
-This AtomPile edition will let you choose a compliant gear, see how its interior evolved and recover the forces and positions that determined a pass. It uses the same hub and outside load sites on the fixed-tooth drawings. A lighter gear can bend too much under one torque. A stiffer one can bend too little under another. A return to the unloaded position is a separate test.
+This AtomPile edition lets you choose a compliant gear, see how its interior evolved and recover the forces and positions that determined a pass. It uses the same hub and outside load sites on the fixed-tooth drawings. A lighter gear can bend too much under one torque. A stiffer one can bend too little under another. A return to the unloaded position is a separate test.
 
-The [measurement code](../scripts/workshop/pack_limits.py) and [reader](../src/atompile/rim_limits.py) are available. The six panels include 486 planned signed tests on 56 trials. Measurements are in progress. The examples below use a complete archive after measurements.
+The [measurement code](../scripts/workshop/pack_limits.py) and [reader](../src/atompile/rim_limits.py) are available. The six panels include 486 planned signed tests on 56 trials.
 
 ## Find the lightest working shape
+
+Get the [public rim-limits tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/rim-limits) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py rim-limits
+```
 
 Suppose the designer must save at least 8% of the pair mass. The machine must work at the middle and high torque, on all four axes and both signs. Which of the ten search nominees qualifies? For scoring on a CPU use `plans/settings`, `trials/opposed`, `trials/service` and `loads/service`. Get a trusted manifest digest from the published release or from your own build first.
 

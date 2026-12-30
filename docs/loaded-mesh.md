@@ -86,9 +86,15 @@ The [grader](../src/atompile/mesh_results.py) retains five kinds of result. `no 
 * `no_extra_carbon` applies the extra geometric screen motivated by the calibration. Both drawings drop out of a match if either gained a close carbon neighbor at either endpoint.
 * `pitch` groups the results by which of the sixteen pitch intervals is being traversed. `driver_phase` groups them by the fractional progress through a pitch. Each grouping counts the same observations.
 
-When the measurements are available, check the [receipts](../scripts/workshop/check_mesh.py) before [grading](../scripts/workshop/grade_mesh.py). For each new output run `--record` first. Both programs take `--plan` and `--measurements`, the SHA-256 values of `reports/mesh-plan.json` and `reports/mesh-contact.json`. Grading also requires `--audit`, the SHA-256 of `reports/mesh-audit.json`.
+Check the [receipts](../scripts/workshop/check_mesh.py) before [grading](../scripts/workshop/grade_mesh.py). For each new output run `--record` first. Both programs take `--plan` and `--measurements`, the SHA-256 values of `reports/mesh-plan.json` and `reports/mesh-contact.json`. Grading also requires `--audit`, the SHA-256 of `reports/mesh-audit.json`.
 
 ## Read an atomic state
+
+Get the [public loaded-mesh tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/loaded-mesh) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py loaded-mesh
+```
 
 The [portable reader](../src/atompile/loaded_gears.py) only needs the Parquet tables and the corresponding manifest. It uses no optimizer or trained weights. A calibration fixture on the Spark reconstructed all 15,792 sites and their forces and reproduced the 341.29519 pN nm input reaction. The full practice snapshot will follow the measurements.
 
@@ -97,8 +103,8 @@ Each `measurements` row represents one request. Use its `offset` in the `states`
 ```python
 from atompile import loaded_gears as gears
 
-# Use the directory and trusted manifest digest of a local snapshot.
-db = gears.evidence(folder, sha256=manifest_digest)
+# Verify the default local copy against the published table guide.
+db = gears.evidence("artifacts/experiments/loaded-mesh")
 row, detail = next(gears.sequence(db, "calibration"))
 state = gears.endpoint(db, row)
 print(row["initial_input_pN_nm"], state.analysis["driver"]["total_pN_nm"])

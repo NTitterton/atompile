@@ -1,5 +1,5 @@
 {
-  "registry": "01b547deb2e4bba978f4d96ccd3f04f79af368b695c96bfc5207c1e694d81a40",
+  "registry": "072276537c98e48be17263868413b4ed8e13b7e89c8c354ccc1899ce29723617",
   "script": "d4d57dc7ee5b8ac02f70111a7a6fc53bfa4d475bb7517421c0e869a44aa65f37",
   "checks": {
     "robust": {
@@ -90,6 +90,26 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "loaded-mesh": {
+      "archive": "f7af82338e51fc173b8819d430b6ef8034ed2bf9",
+      "public": "798c91469fbba2229f6a42ad2549ad5672b63fb1",
+      "files": 83,
+      "bytes": 626233017,
+      "git": 14,
+      "lfs": 69,
+      "manifest": "34d92852eb9807d501ab2a2e15678b02826c90288bf0dab4f4764933b8c57a3e",
+      "license_file": "LICENSE.md"
+    },
+    "rim-limits": {
+      "archive": "9793eeb9abf785a0eede92206fdfb44623332e48",
+      "public": "eb00fed754ff0f441a9e84e4b95017f86ef4024c",
+      "files": 169,
+      "bytes": 481812377,
+      "git": 26,
+      "lfs": 143,
+      "manifest": "749d487e0605e9ce777fa733066ac38b2eefff34299d1ec6d9caadf323cb6b5f",
       "license_file": "LICENSE.md"
     },
     "rim-angles": {
