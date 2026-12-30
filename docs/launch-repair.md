@@ -199,3 +199,36 @@ done
 ```
 
 Set `CONTACT` to another fresh folder. To replay just the recorded results, use `check` without `--root`. The calculations hold each rotor rigid. These two checks can expose a failure in the estimates or a change in which design leads. They cannot establish a population improvement.
+
+## Choose one tooth with a trained player
+
+The adapter edition is in preparation. The following commands describe how to use the finished release.
+
+The [CPU example](../scripts/workshop/try_start.py) reads just the prompts and decisions for one split. It uses no trial outcomes and does not open the base checkpoint. For both commands below the default request is test index zero. The reported cut replaces a single digit in the draft. The paired tester chooses a start type separately.
+
+```sh
+atompile download start-repairs --table requests test --table decisions test --limit-mb 6
+python scripts/workshop/try_start.py --policy league --seed 2731503
+python scripts/workshop/try_start.py --policy ensemble
+```
+
+For a saved question on the GPU, add `--live --checkpoints "$CHECKPOINTS" --model-sha256 "$MODEL"`. Preserve the original group of 16 prompts for the numerical replay. For a new draft supply its 16 digits and 128 observed pass flags. In the hexadecimal form, code zero is the least significant bit of the rightmost digit. The following example uses **synthetic** feedback for the uniform gear. It says only start zero failed.
+
+```sh
+printf '%s\n' '{"draft":"0000000000000000","passed":"fffffffffffffffffffffffffffffffe"}' > request.json
+python scripts/workshop/try_start.py --live --policy ensemble --request request.json \
+  --model-sha256 "$MODEL" --checkpoints "$CHECKPOINTS"
+```
+
+Here the model sees a single prompt. The original run grouped several prompts for each forward pass, which can affect numerical rounding near ties. Verify the proposed cut in the geometry and force models before accepting it. The inference command has no information about the consequences of an unseen edit. The 48 scores are relative preferences and give no forecast of the pass count.
+
+The export contains a separate rank-16 adapter for each of the four roles and three seeds. Compare each adapted designer with the base model in the same context and subtract the logits in float32. Keep only the three legal replacements at each marker. For the ensemble, average log probabilities over the three self-play designers. For the tester, use the eight digits after the final marker. See [the decoder](../src/atompile/start_actions.py) and [the scorer](../src/nanollm/workshop/start_player.py).
+
+To audit a full download use the training environment. The first check recovers the learning targets and rewards from the public game tables, reads every saved optimizer trace and loads each adapter with PEFT. The second needs the full checkpoint and computes all test and example logits again.
+
+```sh
+python scripts/workshop/export_starts.py audit --verify --model-sha256 "$MODEL" \
+  --checkpoints "$CHECKPOINTS"
+python scripts/workshop/replay_starts.py --verify reports/start-players-replay.json \
+  --model-sha256 "$MODEL" --checkpoints "$CHECKPOINTS"
+```

@@ -4699,3 +4699,7 @@ The [two direct cases](launch-repair.md#does-the-change-hold-up-with-direct-cont
 ## 2026-12-30 · Guided transfer policies trained
 
 The [independent chain players](single-chains.md#what-did-the-players-learn-in-training) completed all six runs on the Spark. Guided self-play passed 768, 760 and 757 of the 996 training drawings against 660 for the fixed rule. The uniform opponent was close. One raw base sector vote changed in a numerical check. The 440 test drawings still require both scoring paths and sealed proposals.
+
+## 2026-12-30 · Try one edit from the observed starts
+
+The [launch policy reader](launch-repair.md#choose-one-tooth-with-a-trained-player) reads the original 128 flags and computes a single legal replacement. It can replay a decision from two tables or use the GPT-OSS checkpoint on a new draft. A synthetic run on the Spark verified all 512 training games and the 17 query markers with both tokenizers. The new adapter files still require the actual training, tests and export checks.

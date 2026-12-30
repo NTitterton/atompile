@@ -86,6 +86,7 @@ COMBINATION_PLAYERS = "gpt-oss-combination-players-v1"
 TOOTH_REPAIRERS = "gpt-oss-tooth-repairers-v1"
 PAIR_DESIGNERS = "gpt-oss-pair-designers-v1"
 FEEDBACK_DESIGNERS = "gpt-oss-feedback-designers-v1"
+START_PLAYERS = "gpt-oss-start-players-v1"
 CHAIN_PLAYERS = "gpt-oss-chain-players-v1"
 REPLY_DESIGNERS = "gpt-oss-reply-designers-v1"
 # A local bundle must have a known layout before it can enter the public index.
@@ -281,6 +282,10 @@ MODEL_LAYOUTS[FEEDBACK_DESIGNERS] = MODEL_LAYOUTS[PAIR_DESIGNERS] | {
     "placements.json",
     "grid.json",
     "baseline.json",
+}
+MODEL_LAYOUTS[START_PLAYERS] = (MODEL_LAYOUTS[PATTERN_PLAYERS] - {"teacher.json"}) | {
+    "tokens.json",
+    "questions.json",
 }
 MODEL_LAYOUTS[CHAIN_PLAYERS] = {
     "README.md",
