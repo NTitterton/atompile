@@ -121,3 +121,21 @@ Only include launches that passed for both patterns at both steps. Average the l
 Even on Ring 94, where the indexed teeth won an extra start, they delivered slightly less mean torque on the 105 shared successes. Only one decision depended on step size across 768 starts. The indexed Ring 94 passed it at 5 fs and missed at 1.25 fs, so it gets no credit.
 
 All 1,536 integrations finished and repeated exactly on the Spark, with 520,128,000 steps per traversal. The [summary](../reports/crossed-motion.json) includes all changes in both directions, and the [individual launch records](../reports/crossed-motion.json.gz) retain the support, clearance and settling checks. The change of position is measured in tooth pitches, using [the original register convention](../src/atompile/tooth_motion.py).
+
+## What fits and what turns?
+
+A 116,000 Da limit admits the Search 296 drawings, but both fail the static test. At **126,000 Da**, three combinations qualify with prescribed speed. They use the same irregular interior. Raising the budget to 129,000 adds three Ring 94 designs without changing either winner.
+
+| Free 92 teeth | Pair mass (Da) | Static | Prescribed speed | Lowest mean output torque at prescribed speed (pN nm) | Steady torque |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Parent 963](service-motion.md#which-designs-started) | 125,077.509 | 8/8 | 64/64 | 1,015.41 | 48/64 |
+| Uniform 451 | 125,494.117 | 8/8 | 64/64 | 1,016.60 | 48/64 |
+| Indexed | 125,494.117 | 8/8 | 64/64 | 1,015.55 | 45/64 |
+
+**Choose the parent for minimum mass.** Changing all the teeth to 451 adds 416.608 Da for a gain of 1.19 pN nm in the torque floor. It passes exactly the same launches as the parent. This gives the highest floor in the comparison. For any budget here, requiring all 64 torque starts or both motors leaves no qualifying drawing.
+
+The differences are small. Checking each integration step separately after scoring gave the same winner. For Uniform 451 the minimum was 1,016.595 pN nm at position 2, forward from rest, at each step to three decimals. The largest change for a speed-controlled launch of that drawing was under 0.005 pN nm. This checks the chosen step sizes only. A model with moving teeth that can bend could change the ranking.
+
+On the Search 296 control, raising the nominal brake from 925 to 1,070 pN nm moved the indexed pass count from 118 to 113 and the uniform pass count from 111 to 112. Those are direct measurements. The original search prediction of 119 for the indexed wheel used the lower brake and an approximate contact calculation.
+
+[Joint grades, mass limits and changes from the parents](../reports/crossed-gears.json) · [Read one start or replay the entire comparison](gear-service.md)

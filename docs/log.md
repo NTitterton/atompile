@@ -5017,3 +5017,7 @@ The Spark reconstructed 4,270,448 atom records in 392 saved states, including 38
 ## 2026-12-30 · The same 112 launches
 
 Free 92 retains its 2.11% mass saving over Ring 94 and passes [the same 112 launches](service-motion.md#which-designs-started) at both steps. Both pass every prescribed-speed launch. Neither passes the 16 remaining torque starts from rest. Each miss exceeds the support limit. On the shared passes, Free 92 delivered 1.31 pN nm less mean torque using the lower reading for each launch. At 1.25 fs it drew 0.48 eV less supply per start. All twelve drawings repeated exactly across 3,072 integrations and 1,040,256,000 steps per traversal on the Spark. Thirty-six tests passed.
+
+## 2026-12-30 · What an extra 417 Da buys at prescribed speed
+
+[Free 92](crossed-gears.md#what-fits-and-what-turns) with 963 teeth costs 125,077.509 Da. Switching to uniform 451 adds 416.608 Da. At prescribed speed its lowest mean output torque rises from 1,015.41 to 1,016.60 pN nm and its 64 successes stay the same. The paired mass search found no drawing that cleared the full torque-drive panel. The Spark repeated the ranking, and 47 tests passed. A separate step check afterwards found the same speed winner at each resolution.

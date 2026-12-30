@@ -47,6 +47,23 @@ assert len(starts) == 768
 
 The two lower-load entries are the **same two search drawings** as `search-296-uniform` and `search-296-indexed` in the crossed split. Their earlier launches come from [Tooth Launches](tooth-launches.md). Use the split as part of the key. These are physical comparison groups. They are public practice data. Keep all related starts, tooth swaps, repeated loads and parent families together when making a training split.
 
+## Check the torque floor at each step
+
+The [Free 92 comparison](crossed-gears.md#what-fits-and-what-turns) gains just over 1 pN nm by switching from the original teeth to uniform 451. Check that rounding and the choice of integration step do not change the result. Use the `plans`, `launches` and `paired` tables.
+
+```python
+from atompile import gear_service as study
+
+db = study.evidence("artifacts/experiments/gear-service")
+docs, _ = study.plans(db)
+for split, gear in [("parents", "free-92"), ("crossed", "free-92-uniform")]:
+    by_step = study.reconstruct(db, docs, split)[gear]
+    for step, rows in by_step.items():
+        speeds = {k: v for k, v in rows.items() if k[1] == "speed"}
+        assert len(speeds) == 64 and all(v["ok"] for v in speeds.values())
+        print(gear, step, min((v["mean_torque_pN_nm"], k) for k, v in speeds.items()))
+```
+
 ## Recompute the verdicts
 
 Use the two `loads` splits for the 144 signed pushes. The twelve parent grades come from the [middle load measurements](rim-limits.md) on profile 963. Their original atomic endpoints are in the `rim-limits` edition. Use `plans/settings` to map each short name to its original body key. All six crossed drawings have their own new trial records and unrounded atomic states here.
