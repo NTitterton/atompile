@@ -4467,3 +4467,7 @@ The [vote](return-exchange.md#which-edits-did-the-models-choose) produced one sh
 ## 2026-12-30 · Keep questions and measured answers separate
 
 The [practice archive](practice-tables.md) holds 672 prompts, 2,304 measured options and 19,488 submissions. Verified both scoring passes and the transferred files. The Spark passed 75 checks in the checkout and the additional archive test on the staged volume.
+
+## 2026-12-30 · Combine both orders before choosing an edit
+
+After seeing changes in the submitted choices we added a [separate two-request test](two-orders.md). It keeps the original one-request result and compares the pooled decision with a coin toss between presentations. The physical evaluation is still running. The Spark passed 32 checks with three records pending.
