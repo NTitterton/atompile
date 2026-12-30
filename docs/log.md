@@ -4379,3 +4379,7 @@ Verified anonymous access to [Rim Histories](https://huggingface.co/datasets/nic
 ## 2026-12-30 · Check the new load and angle combinations
 
 The [Load Feedback grid](../reports/load-feedback-grid.json) holds 72,013,824 signed readings from 64 shaft settings at two phases. Reversing angles and loads gave identical results on the Spark. All 18,432 full-gear comparisons were exact. This record covers the measurements before choosing or scoring the new repairs.
+
+## 2026-12-30 · Fix the comparison for new launch designs
+
+The [direct motion test](indexed-motion.md#test-the-six-drawings-in-motion) compares the first new selection to 111 paired starts for the uniform design. Keep gains and losses by opening, direction, drive and initial speed. Only a strict gain counts for the primary comparison. The other five are diagnostics. Passed 31 tests on the Spark, with three awaiting proposals and new records.

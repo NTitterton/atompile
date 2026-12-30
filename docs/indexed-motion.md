@@ -118,3 +118,19 @@ done
 ```
 
 Use a new directory in `SEARCH` separate from `FIELD`. For a fresh run replace `verify` with `record`. To check only the population, selection and drawing reconstruction from the saved masks, use `python scripts/workshop/motion_search.py check`.
+
+## Test the six drawings in motion
+
+Commit the [selection](../src/nanollm/workshop/motion_search.py) and the search history before the [direct trials](../src/nanollm/workshop/motion_trials.py). Retrieve the SHA-256 of `reports/motion-proposals.json` from the committed version. Pass it as `PROPOSALS` below. All six selected drawings use identical mounting and loads to the [ten earlier direct tests](mixed-teeth.md). There are 16 openings × two motors × two directions × two initial speeds. An opening passes a start only when it meets the original requirements at **both** 5 fs and 1.25 fs. This gives 128 decisions per design after checking 256 launches.
+
+The primary comparison is the change from **111 of 128** for the repeated tooth to the score for the first new proposal. An improvement requires at least 112. Count the openings gained and lost even in a tie. For the same successful starts on both designs, also compare mean torque. The two motors, four starts per motor, five other proposals and the reliability of each prediction method are secondary comparisons. A gain on this grid alone cannot guarantee performance across all starts or establish the behavior of flexible gears.
+
+```sh
+script=scripts/workshop/motion_trials.py
+for phase in measure repeat verify check
+do
+    python "$script" "$phase" --proposals "$PROPOSALS" --root "$TRIALS" --workers 2
+done
+```
+
+Use a fresh directory in `TRIALS`. The repeat reverses group order and re-integrates every case. To split the work, set `--start` and `--end` to disjoint half-open ranges within 0–192 for the first two phases only. Each group consists of one timestep, one opening, one drawing and eight starts. Run `record` in place of `verify` with fresh output paths. The final `check` can also run from the reports alone.
