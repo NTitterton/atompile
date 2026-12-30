@@ -4547,3 +4547,7 @@ The 96% free design passed [all 24 independent service cases](prepared-gears.md#
 ## 2026-12-30 · Track the two starts of the same push
 
 [Compare the measured releases](../examples/assembly/settling.png) or [switch the reference](../examples/assembly/settling.html). The original gear left 952 sites more than 0.01 Å away, including 553 carbons. Sectors 3 and 4 account for 98.00% of the squared shift. Both releases preserve it. The Spark built the same page twice and passed 21 checks with one awaiting the repair sweep. Checked all eight control combinations at two widths and in both themes. A second reconstruction from the archived tables awaits the combined edition.
+
+## 2026-12-30 · Can a repair start in the settled shape?
+
+All 88 new drawings preserve the original 952 displaced sites. The [local comparison](rim-patch.md) uses 406 pair distances within the 29 atoms that moved most. Test an initial shape prediction against both constant guesses. This check uses the original failure and the new drawings. The screen was running and one separate sequence appeared short. We had not looked at the repaired coordinates or the score table.
