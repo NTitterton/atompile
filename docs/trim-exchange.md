@@ -1,0 +1,24 @@
+# Can GPT-OSS improve the lightest trims?
+
+Start with the [two paths of surface cuts](trim-service.md). Cut 34 is the first lighter than the regular 90% drawing. Cut 39 weighs less than 122,000 Da. Both start below the intended budget. Both exceed the allowed twist in at least one spring forecast. This follow-up asks whether the [Single Chains](single-chains.md) designers can make a useful change on an actual flexible gear.
+
+The [protocol](../configs/trim-exchange.json) precedes inspection of the new parent forces and the held-out Single Chains grades. All tested interiors come from a single gear family. This is a transfer example. Success on two related drawings cannot estimate a general win rate.
+
+## One exchange per method
+
+Each move cuts a chain of two to ten carbon sites and replaces a gap of the same length elsewhere. Check the new caps, the body balance, connectedness, chemistry, total mass and reverse edit. Use the same teeth and the unaltered driver. Each method sees exactly the same legal exchanges on a given parent.
+
+| Drawing | Pair mass, Da | Potential exchanges | Pairs also available during training |
+| --- | ---: | ---: | ---: |
+| Step 34 | 122,294.479 | 389 | 129 |
+| Step 39 | 121,972.113 | 357 | 129 |
+
+Exclude every pair that was possible on the 996 training drawings, even if the old action was later rejected. Match both directions. No training drawing has either pair mass and the training edits conserve mass. The two parents may share edits and have familiar individual endpoint labels.
+
+* **Self-play** uses the guided designer and the three fixed training seeds. Each scores an individual carbon chain from its location, length and estimated contribution. Sum the endpoint scores for each legal exchange. Take the move with most seed nominations, then the highest sum of scores across all seeds among tied nominees. Resolve any last tie in physical order.
+* **Uniform opponent** uses the same rule with the three designers trained against a uniform distribution over sectors.
+* **Fixed prior** uses just the binned estimate that gave both learned policies their starting preference.
+* **Net estimate** maximizes the difference in estimated strength between the restored and removed chain, in integer parts per million.
+* **Full spring search** can afford four new spring solutions per child. It chooses the largest predicted minimum distance to either twist limit across the eight signed tests at 1,070 pN nm. This expensive control has more information than the other methods.
+
+Keep the unchanged gear as a separate control. The main question is whether the self-play nominee passes **all eight** independent static tests and returns after each one. Compare it directly to its own starting shape and to the net estimate. Score all other nominees and keep overlaps visible. No preconditioning. Use the same AIREBO solver, twist and release limits, opposite traversal and full failure accounting as [the original window](trim-service.md#two-different-tests).

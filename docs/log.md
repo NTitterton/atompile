@@ -4759,3 +4759,7 @@ Require a fresh replay of the higher-load results and exact agreement on the dri
 ## 2026-12-30 · Compare the same drawings under both tests
 
 Keep the primary and all measured trims, even when their static test fails. Score speed, torque and both independently. Record which starts change against the two 963 controls. A synthetic check independently lost one speed start and gained one torque start. The Spark passed 33 checks with four waiting for physical reports.
+
+## 2026-12-30 · Two mass-neutral transfer tests
+
+The Spark counted 389 candidate swaps on step 34 and 357 on step 39. Exclude 129 per parent that appeared as possible trades during training. No training body has either pair mass. Compare guided self-play, a uniform opponent, the fixed prior and a net estimate with a separate spring sweep. Freeze the criteria before seeing new outcomes on either trial.

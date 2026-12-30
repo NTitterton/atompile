@@ -1,0 +1,70 @@
+{
+  "version": "trim-exchange-1",
+  "question": "Can the trained designer make useful edits on a gear already lighter than the regular 90% reference, with no increase in mass?",
+  "timing": "Both 1,070 pN nm parent trials are running. The cut histories and parent spring forecasts are known. Only counts of potential moves and training overlap have been examined. No new parent or child AIREBO grades inform this rule. Single Chains has finished training. Its held-out scores have not been evaluated.",
+  "sources": {
+    "configs/trim-service.json": "11507cf1203d01e5d7348cbb0a480953fdb85edf8a3e6a2f87b87e8ca355279d",
+    "reports/trim-service-plan.json": "88dcc6b06977293f8992cd0e4f0cb9f1a8f552e2c0a4f9405dde7455b87c7c30",
+    "reports/exchange-parents.json": "e7757a661b38f943ba8f8346dddd049f4fb3fcc25aa883c4aa7496d3da3ef8dd",
+    "configs/single-chains.json": "856993903bfeb2548fb908ace72d6f878bc1a83da8b82004fdd796e0985395c7",
+    "reports/single-tokens.json": "97029f091992ffb5bd075c6268523532166073037e7e1d6dc54cb07ae2d20cda",
+    "reports/single-fit.json": "726bd267a06ad39b915c31e7f8a9877655daa6ac39e7c79e2b18be4dddce6ca0",
+    "reports/service-loads-plan.json": "c4f4255efa288cc5b50ee2bcbddee6efbb1e76089bdcc46c850ce3ead7c0ffa9",
+    "reports/opposed-loads-plan.json": "8f48bbe30e7a1acd515cfe9028d7137ff294f4bd4b399d46a6a4482b71917410",
+    "src/atompile/trim_service.py": "1c1fb9ac8a8e0b66cd1855840f75bae0d1a971ebebcb32579c404921c9b23431",
+    "src/atompile/single_choices.py": "07a59bc99c3f88e95e96b62cc97ba1618f4a02c6fe1ae621a3f5c26a303f34d4",
+    "src/atompile/flexible_exchange.py": "69e8b330beafccbacdc3cb13cb8c32621bb78d4f4b427cf4338e66d4f8fa4ac1",
+    "src/atompile/single_chains.py": "b79d9368fb1db3dfe80711a8ba4b99327bc1eec09d85134f1771bc9571d09e9a",
+    "src/nanollm/workshop/single_players.py": "4db7a92ecf02c008bdfccdb7a2d71176041d819b45a9ac1d4071046b3a002222",
+    "src/nanollm/workshop/chain_pairs.py": "a92b29ff3f616f81038f87cfff87d0052b150dcda999ba84084cabc76e8a7a4e",
+    "scripts/workshop/service_loads.py": "5bc4191c7f2da42c8c2752cfa9fd6e7ab11b9ed61340cfacc3f91ef2508d1513",
+    "scripts/workshop/trim_service.py": "ea59c2caa4eb0faedd9df6c34860ae86e5741440a4b0bf3ef48bb2c90e8aa883",
+    "scripts/workshop/trim_loads.py": "3a7d062a556481fafa8eb2b165a16aedcc8c2da09443c55ea48acaefcb64e040"
+  },
+  "parents": [
+    "both-34",
+    "both-39"
+  ],
+  "keys": [
+    "fb8f3c3bc0b160fecaadffd3d71585d5b3b9c56250ee178dc3d7851f7b4df854",
+    "4737e2950441cc81a86d7f918c1442ddd984ddd7c052f197bafa6fa2527e7b34"
+  ],
+  "mass_mDa": [
+    122294479,
+    121972113
+  ],
+  "limits_mDa": [
+    122328156,
+    122000000
+  ],
+  "possible": [
+    389,
+    357
+  ],
+  "filter": "Exclude in either direction every chain pair that could appear on any of the 996 training parents. Exclude all training drawings and legal training children and any of the thirteen original trims. Check composition, balance, caps, connectivity, and exact reversal. Use a common list for all methods per parent. No promise of new individual endpoint words or independent ancestry between cuts.",
+  "profile": 963,
+  "methods": [
+    "guided-league",
+    "guided-direct",
+    "prior",
+    "estimate",
+    "spring"
+  ],
+  "model": "Run separate native 136-token contexts for every distinct label in the two inventories together, sorted once by marker. No header sharing. Run with batch 8, final layer batch 32. Check all 24 adapters and the base on a second pass. Compare the original, reversed and interleaved endpoint orders by restoring the physical scores before choosing.",
+  "seeds": [
+    2731503,
+    2731504,
+    2731505
+  ],
+  "vote": "For each guided policy each training seed nominates the highest summed endpoint score with the first physical move on ties. Among nominees choose most votes, then highest sum of the three logits across seeds, then first physical move.",
+  "cheap": "Fixed logit prior from the binned endpoint strengths. Also use the largest estimated unbinned integer ppm gain less loss. First move wins ties.",
+  "expensive": "Separately rebuild and solve the four opposed spring directions on every legal child. Choose the greatest predicted minimum twist margin at 1,070 pN nm using the same two-control calibration and eight-decimal stiffnesses as the parent study. Break ties by first physical move. This control has a larger simulation budget. No spring grade enters a learned request. An unresolved spring fit ranks last and is kept. If all fits stop the spring method selects physical move zero.",
+  "load_pN_nm": 1070,
+  "level": "middle",
+  "directions": 8,
+  "primary": "For each parent, does the guided self-play nominee pass every sign and release? Compare with the unchanged parent and the estimated net gain nominee. Report both bodies, the same trials for the uniform-opponent policy and fixed prior and the expensive spring control. Report all ties and identical drawings. This is a transfer case study with related drawings.",
+  "measurement": "Use the trim service fixture and independent fresh zero. No pre-pulse. Run every unique nomination twice in opposite submission, pair and sign order. Keep stopped and unresolved trials as misses. Report lost and gained signs and whether a previously failing parent was repaired. No claim about rotation.",
+  "excluded_training": 129,
+  "mass_matches": 0,
+  "verification": "All earlier training exchanges preserve the corresponding parent's pair mass. Confirm that no training parent has either of the two target masses and therefore neither can any of its children."
+}
