@@ -154,7 +154,7 @@ def report(folder, data):
         return difference(np.take_along_axis(z, ids, axis=1), original)
 
     summary = dict(base=describe(original, actions, raw))
-    checks = {}
+    by_seed = {}
     factors = set()
     for seed in run.SEEDS:
         sub = folder / str(seed)
@@ -165,7 +165,7 @@ def report(folder, data):
             raise ValueError("Missing trained scores")
         scores = {k: values(v, (n, 8 if k == "tester" else 64)) for k, v in outputs.items()}
         trace = fit.fit.reader(sub / "trace.safetensors")
-        checks[str(seed)] = check_trace(
+        by_seed[str(seed)] = check_trace(
             actions,
             raw,
             seed,
@@ -184,7 +184,7 @@ def report(folder, data):
                 )
             else:
                 summary[a.label(seed, role)] = describe(centered(z), actions, raw)
-        print("checked", seed, checks[str(seed)], flush=True)
+        print("checked", seed, by_seed[str(seed)], flush=True)
     if len(factors) != len(run.SEEDS) * len(a.ARMS):
         raise ValueError("Duplicate training checkpoint")
     return dict(
@@ -198,6 +198,6 @@ def report(folder, data):
         run=item,
         audit=digest(Path(__file__)),
         checks_code=digest(Path(checks.__file__)),
-        checks=checks,
+        checks=by_seed,
         training_metrics=summary,
     )

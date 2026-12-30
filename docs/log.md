@@ -5061,3 +5061,7 @@ A second isolated build from public commit 6f31e20 verified 4,652 Git blobs, com
 ## 2026-12-30 · Where did the six carbons come from?
 
 Reconstructed the [three trim probes and four equal-mass drawings](gallery-motion.md#the-trimmed-gears) on the Spark. Mapped all removed and restored sites to the correct parent and child coordinates. The public plan uses the original two launch conditions on all seven drawings, including failures. Passed 28 tests and deferred the assembled replay until both official motion reports are available.
+
+## 2026-12-30 · The learned tester and the uniform tester
+
+Fitted all twelve launch adapters on the Spark. The [training-only reward](launch-repair.md#what-the-players-learned-on-the-training-drawings) was 0.599 for self-play and 0.601 for the uniform opponent. The first CPU auditor verified all 1,536 designer steps, then could not write its own source digest because a local result dictionary hid the imported checker. Renamed that local variable and reran the independent CPU audit twice on the same saved scores and weights. No change to training, objectives or selection. All 33 tests passed. Alternatives for the 144 evaluation and example drafts remain unmeasured.

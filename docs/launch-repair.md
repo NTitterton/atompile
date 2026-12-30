@@ -118,6 +118,21 @@ python "$trainer" --verify "$@"
 
 Set `MODELS` to a fresh directory separate from `CACHE`. Only the first command trains. The last two read the saved weights, scores, training data and traces with no GPU. The CPU replay checks what the recorded outputs imply about the objectives. It cannot prove that a future training run will produce identical gradients.
 
+### What the players learned on the training drawings
+
+On the [512 training drafts](../reports/launch-fit.json), both reinforcement methods increased reward and concentrated more probability on a few edits. We scored each designer's top legal choice against a uniform distribution of the eight starting conditions using the payoff above, with no training penalties. The final column counts the distinct edits selected out of 48. Each seed gets 512 choices.
+
+| Designer | Mean reward | Matched teacher by seed | Distinct edits by seed |
+| --- | ---: | --- | --- |
+| Base | 0.329 | 10 | 12 |
+| Supervised | 0.554 | 45, 39, 43 | 19, 24, 25 |
+| Uniform opponent | 0.601 | 47, 45, 46 | 8, 15, 7 |
+| Self-play | 0.599 | 48, 45, 46 | 11, 15, 8 |
+
+Self-play gave its top choice 57.8% of the probability on average, up from 7.3% for supervision. Reward here has different units from the number of additional starts on new drafts. A confident policy can earn a higher training reward while failing to generalize.
+
+The frozen prefix took 377.5 seconds on the Spark. The fitting step took 371.8 seconds for all three seeds, excluding the prefix, the simulation inputs and the independent checks. The CPU replay reproduced the epoch means within 4.45 × 10⁻¹⁶.
+
 ## Submit without any new repair labels
 
 Run each model twice, loading the complete 120B checkpoint in a separate process for each pass. Keep all 144 questions in the same batches. This checks repeatability for **this ordering**. It does not test regrouping sensitivity. Require the same prefix digest and exactly matching readouts for all 96,768 logits, including unused replacement digits. The base has 72 per question, nine designers have 64 each, and three testers have eight each.
