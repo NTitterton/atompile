@@ -25,3 +25,35 @@ Change only the 128 pass bits. Keep the original options, prompts, order, batche
 Load GPT-OSS-120B twice for each check. The 16 familiar examples at the end retain their original inputs. Require their readouts to agree with the original run and exclude them from the comparisons. Keep all three training seeds together within each new drawing.
 
 A changed choice tells us the input affected the decision. A lost gain tells us that change mattered under this simulator. One permutation provides one comparison, and fictitious reports may be unfamiliar. These checks cannot prove the system has learned the dynamics of the gear.
+
+## Check the inputs
+
+The two constant rules landed on the **same index, 31**. It earned 1,016 additional starts on the 512 training drafts with fallback. The runner reports both rules to make the duplication visible. Never count them as independent wins. Shifting the openings changes 2,844 of 16,384 displayed bits. Showing all passes changes 2,912. Both changes affect every new draft.
+
+Use the [Launch Repair setup](launch-repair.md#submit-without-any-new-repair-labels). Supply the original training directory as `MODELS`, the local checkpoints as `CHECKPOINTS` and an empty directory as `RUNS`. For a new run, keep the feedback outputs in `reports/` separate from a previous run. The original choices are required. The altered examples read only the draft outcomes and earlier training data.
+
+```sh
+run=scripts/workshop/launch_feedback.py
+python "$run" validate --checkpoints "$CHECKPOINTS"
+for pass in 1 2
+do
+    for input in next opposite ones
+    do
+        python "$run" predict --checkpoints "$CHECKPOINTS" --models "$MODELS" \
+            --control "$input" --pass-number "$pass" --root "$RUNS"
+    done
+done
+for mode in record verify
+do
+    python "$run" "$mode" --checkpoints "$CHECKPOINTS" --root "$RUNS"
+done
+```
+
+Use the following commands to replay the public choices on CPU once the scores are available. The second reads the separate Launch Repair simulation results. Run `score` in place of `rescore` when creating the first report.
+
+```sh
+choices=$(sha256sum reports/launch-feedback.json | cut -d' ' -f1)
+main=$(sha256sum reports/launch-repair.json | cut -d' ' -f1)
+python scripts/workshop/launch_feedback.py check --picks "$choices"
+python scripts/workshop/launch_feedback.py rescore --picks "$choices" --main "$main"
+```

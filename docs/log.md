@@ -5077,3 +5077,7 @@ Two independent passes through GPT-OSS-120B reproduced all 96,768 readouts on 12
 ## 2026-12-30 · Separate tooth preference from feedback
 
 After seeing the [committed edits](launch-repair.md#how-often-did-the-designers-agree), we set up [three input checks and three controls](launch-feedback.md). The alternatives are in simulation. No outcomes have been read. This secondary analysis leaves the initial comparison and scoring rule unchanged.
+
+## 2026-12-30 · Check the intervention inputs
+
+The best constant action on 512 training drafts matches the most frequent evaluation choice, index 31. Both controls will give the same number. The Spark tokenized each [altered report](launch-feedback.md#check-the-inputs) and checked the 16 familiar examples remained unchanged. The CPU comparison agrees with an exhaustive permutation test on a small fixture. An initial test applied the half-turn to the untouched examples as well. Restricting that assertion to the 128 intended rows restored the check. No altered model submissions have run yet.
