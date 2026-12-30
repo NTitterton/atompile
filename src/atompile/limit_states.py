@@ -36,7 +36,7 @@ def inventory(db):
 
 def patterns(study, doc):
     """Labels and shares in order. The release follows its own signed push."""
-    if study in ("opposed", "paths"):
+    if study in ("opposed", "paths", "conditioned"):
         for pair, n in a.op.CASES:
             yield f"{pair}.{n}", a.op.layout(pair)
     elif study == "service":

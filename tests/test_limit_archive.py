@@ -83,9 +83,33 @@ def test_paths(builder):
     )
 
 
+def test_conditioning(builder, plans):
+    g = builder.g
+    study = "conditioned"
+    assert g.a.TRIALS[study] == 2
+    assert g.a.TESTS[study] == 20
+    assert g.a.MAXIMUM[study] == 42
+    with pytest.raises(ValueError, match="prior"):
+        g.a.observations(study, plans, {})
+    before = g.measurements("opposed")
+    zeros = g.a.conditioned.prepare(before, plans["opposed"]["limits"])
+    for name in zeros:
+        first = dict(study=study, gear=name)
+        assert g.reference(first, {}, "zero") == Path("conditioned-rim/first") / name / "zero.bin"
+        # Identical order and number of labels after changing the starting zero.
+        assert len(list(g.st.sequence(study, before[name]))) == 21
+    if not (g.p.R / "conditioned-rim.json").exists():
+        pytest.skip("Await the matched preparation trial")
+    trial, load = g.series(study, plans, g.bodies(plans))
+    assert len(trial) == 2 and len(load) == 20
+    for item in trial.to_pylist():
+        record = json.loads(item["record_json"])
+        assert record["zero"]["record"] == zeros[item["gear"]]
+
+
 def test_release(builder):
     if not builder.RECEIPT.is_file():
-        pytest.skip("Awaiting all five measured grids")
+        pytest.skip("Awaiting all six measured grids")
     doc = json.loads(builder.RECEIPT.read_bytes())
     assert doc["counts"]["trials"] == builder.api.TRIALS
     assert doc["counts"]["loads"] == builder.api.TESTS

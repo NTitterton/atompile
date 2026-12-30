@@ -1,4 +1,4 @@
-"""Archive every signed deflection, release and tolerance check on five free-rim panels."""
+"""Archive every signed deflection, release and tolerance check on six free-rim panels."""
 
 from __future__ import annotations
 
@@ -48,6 +48,7 @@ def details():
         g.st,
         api.signals,
         api.op,
+        api.conditioned,
         api.paths,
         api.service,
         api.rt,

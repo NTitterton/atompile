@@ -8,6 +8,7 @@ from collections import Counter
 
 import numpy as np
 
+from . import conditioned_rim as conditioned
 from . import guide, tables
 from . import path_results as paths
 from . import rim_signals as signals
@@ -19,10 +20,10 @@ from .snapshot import Snapshot
 op = paths.op
 rt = precision.trial
 DIRECTORY = tables.DEFAULT / "rim-limits"
-STUDIES = ("opposed", "paths", "service", "threshold", "precision")
-TRIALS = dict(opposed=4, paths=10, service=36, threshold=3, precision=1)
-TESTS = dict(opposed=40, paths=100, service=288, threshold=24, precision=14)
-MAXIMUM = dict(opposed=84, paths=210, service=612, threshold=51, precision=16)
+STUDIES = ("opposed", "paths", "service", "threshold", "precision", "conditioned")
+TRIALS = dict(opposed=4, paths=10, service=36, threshold=3, precision=1, conditioned=2)
+TESTS = dict(opposed=40, paths=100, service=288, threshold=24, precision=14, conditioned=20)
+MAXIMUM = dict(opposed=84, paths=210, service=612, threshold=51, precision=16, conditioned=42)
 PLANS = ("opposed", "paths", "service", "sharing", "bounds", "arcs")
 
 
@@ -46,6 +47,7 @@ def evidence(root=DIRECTORY, *, sha256=None):
         or any(k not in STUDIES or not 1 <= n <= MAXIMUM[k] for k, n in states.items())
         or states.get("threshold") != 51
         or states.get("precision") != 16
+        or states.get("conditioned", 0) < 2
     ):
         raise ValueError("Unexpected service envelope or measurement counts")
     return db
@@ -119,6 +121,8 @@ def observations(study, docs, records, prior=None):
     fields, limits = initial["fields"], initial["limits"]
     if study == "opposed":
         return op.score(initial["roster"], records, fields, limits)
+    if study == "conditioned" and prior is not None:
+        return conditioned.score(initial, prior, records)
     if study == "paths":
         return paths.report(docs["paths"], records, fields, limits)
     if study == "service":
@@ -158,7 +162,7 @@ def row(gear, level, axis, n, shares, z, *, predicted=None):
 
 def load_rows(study, docs, raw, grades):
     """Flatten signed loads. Refinements have no new unload trial."""
-    if study in ("opposed", "paths"):
+    if study in ("opposed", "paths", "conditioned"):
         for gear in sorted(raw):
             layouts = grades["gears"][gear]["layouts"]
             for pair in op.GROUPS:
@@ -206,7 +210,7 @@ def load_rows(study, docs, raw, grades):
 def grade(db, study):
     docs = plans(db)
     raw = records(db, study)
-    parent = {"service": "opposed", "precision": "threshold"}.get(study)
+    parent = {"service": "opposed", "conditioned": "opposed", "precision": "threshold"}.get(study)
     prior = records(db, parent) if parent else None
     result = observations(study, docs, raw, prior)
     expected = list(load_rows(study, docs, raw, result))

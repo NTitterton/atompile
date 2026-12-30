@@ -2,7 +2,7 @@
 
 This AtomPile edition will let you choose a compliant gear, see how its interior evolved and recover the forces and positions that determined a pass. It uses the same hub and outside load sites on the fixed-tooth drawings. A lighter gear can bend too much under one torque. A stiffer one can bend too little under another. A return to the unloaded position is a separate test.
 
-The [measurement code](../scripts/workshop/pack_limits.py) and [reader](../src/atompile/rim_limits.py) are available. The three-level test is in preparation. The examples below use a complete archive after measurements.
+The [measurement code](../scripts/workshop/pack_limits.py) and [reader](../src/atompile/rim_limits.py) are available. The six panels include 486 planned signed tests on 56 trials. Measurements are in progress. The examples below use a complete archive after measurements.
 
 ## Find the lightest working shape
 
@@ -29,12 +29,13 @@ The [load table](../src/atompile/rim_limits.py) separates each signed push from 
 | Split | What changes | What to look for |
 | --- | --- | --- |
 | `opposed` | [Four familiar bodies](opposed-loads.md) | Test each signed pair. The extra spread over eight sectors does not count toward a pass. |
+| `conditioned` | [Same preparation on two bodies](conditioned-rim.md) | Each new zero is the exact release from the negative push on sectors 0 and 4 in `opposed`. Keep the two experiments together. |
 | `paths` | [Ten designs](load-paths.md) nominated with a spring model | At 1,000 pN nm compare free cuts with repeated openings. Check all 2,304 attempts using `gear.selection(db)` and the `proposals/search` table. |
 | `service` | [Three common torques](service-loads.md) on the same nominees and two controls | Test predicted decisions, measured passes and pair mass. A pass at the highest sampled torque need not include a pass at a lower one. |
 | `threshold` | [Four nearby integer torques](rim-thresholds.md) per drawing | For three earlier bodies check the allocations designed to cancel lateral force. |
 | `precision` | [Force convergence](torque-precision.md) on one of the threshold cases | Repeat readings at tighter force tolerances. The load rows have no return or overall grade. No new unload was measured. |
 
-Use `gear.grade(db, split)` for the same aggregate decisions as the reports. Include the trials and loads for that split, plus `plans/settings`. For service add the opposed trials, and for precision add the threshold trials. Each call reconstructs all measurements in that panel from the scalar records. The `prediction_mdeg` column is a calibrated spring prediction in service, the linear response forecast in threshold and the earlier reading at standard tolerance in precision. A missing prediction is null.
+Use `gear.grade(db, split)` for the same aggregate decisions as the reports. Include the trials and loads for that split, plus `plans/settings`. Both `service` and `conditioned` need the `opposed` trials. For `precision`, add the `threshold` trials. Each call reconstructs all measurements in that panel from the scalar records. The `prediction_mdeg` column is a calibrated spring prediction in service, the linear response forecast in threshold and the earlier reading at standard tolerance in precision. A missing prediction is null.
 
 ## Inspect the 409 pN nm decision
 
@@ -63,7 +64,7 @@ The same geometry can appear in different experiments and at multiple loads. Use
 
 ## Rebuild the archive
 
-Place the original state directories from each of the five studies and `rim-arcs` under `STATES`. Use fresh archive and receipt destinations. The first audit compares the data with the records from the Spark. The second recovers the results from a new pass through the saved arrays.
+Place the original state directories from each of the six studies and `rim-arcs` under `STATES`. Use fresh archive and receipt destinations. The first audit compares the data with the records from the Spark. The second recovers the results from a new pass through the saved arrays.
 
 ```sh
 job=scripts/workshop/pack_limits.py

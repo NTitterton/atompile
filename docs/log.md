@@ -3921,3 +3921,7 @@ Rebuilt [the eight poses under load and eight after release](rim-recovery.md#one
 ## 2026-12-30 · Give two gears the same preparation
 
 Following the unresolved free-cut zero, registered a [matched comparison](conditioned-rim.md) on two existing gears. Use the release following the first negative opposing pair on each. Keep the same shafts and fields, all ten loads and the same recovery requirements. The experiment asks if the stiffer design changes between a pair of contacts and a distributed load. On the Spark, checked both initial releases against new force evaluations before taking any new measurements. Passed 37 focused checks, with two waiting for results.
+
+## 2026-12-30 · Keep the preparation history with the original trial
+
+Added a sixth panel to the [Rim Limits reader](rim-limits.md#which-way-does-the-rim-move). The two new starting states have to match the exact releases from the earlier trials. This adds 20 signed tests and up to 42 state records, including both repeated zeros. After updating the original five-panel count test, 98 checks passed on the Spark and eight skipped. The separate run with the load library and prior releases supplied already exercised the initial force check.

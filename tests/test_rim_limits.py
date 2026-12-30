@@ -8,8 +8,9 @@ a = st.a
 
 
 def test_book():
-    assert sum(a.TESTS.values()) == 466
-    assert sum(a.MAXIMUM.values()) == 973
+    assert sum(a.TRIALS.values()) == 56
+    assert sum(a.TESTS.values()) == 486
+    assert sum(a.MAXIMUM.values()) == 1015
     with pytest.raises(ValueError):
         a.evidence(sha256="000")
     with pytest.raises(ValueError):

@@ -31,6 +31,7 @@ FILES = dict(
     service="service-loads",
     threshold="rim-thresholds",
     precision="torque-precision",
+    conditioned="conditioned-rim",
 )
 PLANS = pa.schema(dict(name=TEXT, sha256=TEXT, content=TEXT))
 PROPOSALS = pa.schema(
@@ -188,12 +189,20 @@ def trials(study, raw, stock):
 
 
 def series(study, docs, stock):
-    parent = {"service": "opposed", "precision": "threshold"}.get(study)
+    parent = {"service": "opposed", "conditioned": "opposed", "precision": "threshold"}.get(study)
     raw = measurements(study)
     grade = a.observations(study, docs, raw, measurements(parent) if parent else None)
     expected = p.report(FILES[study])
     if any(expected[k] != v for k, v in grade.items()):
         raise ValueError("Different torque grades")
+    if study == "conditioned":
+        pin = digest(p.C / "conditioned-rim.json")
+        if (
+            expected["source"] != digest(p.R / "opposed-loads.json")
+            or expected["rules"] != pin
+            or any(item["plan"] != pin for item in raw.values())
+        ):
+            raise ValueError("Wrong preparation history")
     if study in ("opposed", "paths", "service"):
         pin = digest(p.R / (PLAN_NAMES[study] + ".json"))
         if expected["plan"] != pin or any(v["plan"] != pin for _, _, v in entries(study, raw)):
