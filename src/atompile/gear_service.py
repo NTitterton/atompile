@@ -284,11 +284,11 @@ def scores_table(d, panels, grades):
                 )
 
 
-def reconstruct(db, d, part):
-    items = list(joined.rows(db, "launches", part))
+def unpack(items, names):
+    """Recover raw groups in canonical order, rejecting trailing launches."""
     it = iter(items)
     groups = []
-    for step, j, k in grid.motion.cases(GROUPS[part]):
+    for step, j, k in grid.motion.cases(names):
         group = []
         for code in range(8 * j, 8 * j + 8):
             r = next(it, None)
@@ -303,6 +303,14 @@ def reconstruct(db, d, part):
                 dict(drive=r["motor"], start=r["start"], result=json.loads(r["result_json"]))
             )
         groups.append(dict(key=[step, j, k], records=group))
+    if next(it, None) is not None:
+        raise ValueError("Unexpected trailing launch")
+    return groups
+
+
+def reconstruct(db, d, part):
+    items = list(joined.rows(db, "launches", part))
+    groups = unpack(items, GROUPS[part])
     data = matrix(d, part, groups)
     if items != list(launches(groups, data)) or list(paired(db, part)) != list(decisions(data)):
         raise ValueError("Inconsistent launch or start scores")
