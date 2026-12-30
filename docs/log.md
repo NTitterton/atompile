@@ -4715,3 +4715,7 @@ The repeated Spark build produced identical fixture records for each word across
 ## 2026-12-30 · Separate compliance from driving
 
 Added [signed load and motion drivers](crossed-gears.md#repeat-the-two-experiments) for the locked drawings. Reuse each measured fixture within its tooth program. Evaluate the torque and speed drives separately and require gains on both of the new interiors. The Spark passed 41 checks. Two archive tests await the measurements.
+
+## 2026-12-30 · Score torque floors under absolute mass limits
+
+Published the [joint scorer](crossed-gears.md#what-can-win-a-mass-budget) during the first integrations. The Spark recovered 111 passing starts on the old repeated gear. The tests also exercised a single lost start, a missing static pass, ties, empty budgets and a strict torque minimum taken across both step sizes. The focused suite passed 21 tests, with three more awaiting the new data.

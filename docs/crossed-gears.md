@@ -73,3 +73,13 @@ The `check` commands below use the public measurements. They verify the stored r
 python scripts/workshop/crossed_loads.py check
 python scripts/workshop/crossed_motion.py check
 ```
+
+## What can win a mass budget?
+
+The [joint scorer](../src/atompile/crossed_scores.py) uses the total moving mass in millidaltons for comparisons. It looks up all eight compliance trials for that exact tooth and interior combination. A qualifying drive must pass **every requested start**. A missing measurement invalidates the score. A failed one rules out the drawing for that drive. Passing speed control alone is useful for an application with a speed controller.
+
+For every start take the smaller measured mean output torque at the two step sizes. Take the minimum of those values over all required starts. This floor can win a budget only if the drawing also passes the static test. It describes the finite set of launches here. A different load or material model can change the result.
+
+The report gives separate rankings for all six drawings, the four new combinations, their two profile 963 parents, and the last two groups together. It keeps exact ties and records a null value for any unsolved budget. Compare each parent to both tooth swaps. Also pair the two earlier drawings on body 296 with their own trials at the higher brake setting. Changes in delivered torque across different brake settings reflect the added load.
+
+To rebuild the joint scores from the individual public receipts run `python scripts/workshop/grade_crossed.py check`. Run the four independent checks on the [925 pN nm proposals](indexed-motion.md), [service parents](service-motion.md), crossed loads and crossed motion before interpreting a new result.
