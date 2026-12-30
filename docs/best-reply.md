@@ -47,3 +47,25 @@ reply_fit verify
 ```
 
 Each seed and prompt uses the same supervised starting scores for both branches. The [CPU check](../src/nanollm/workshop/reply_audit.py) reads the optimizer traces in training order. It recomputes gain, bonus and both penalties from the integer costs and the recorded logits using [separate code](../src/atompile/best_reply.py). The logit check also covers the beginning and end of training. A successful check establishes agreement on these scores, without claiming bitwise reproduction of gradient updates on other hardware.
+
+## Choose a drawing blind
+
+Complete both [Load Feedback](load-feedback.md) prediction passes and freeze the choices. Put the SHA-256 of `reports/load-feedback-choices.json` in `CONTROLS` and that of `reports/best-reply-fit.json` in `FIT`. Use the previous `ROOT`. Leave both studies ungraded until after recording these decisions.
+
+```sh
+reply_moves() {
+    python scripts/workshop/reply_players.py "$@" --fit "$FIT" --controls "$CONTROLS" \
+        --root "$ROOT" --output "$ROOT/best-reply-play-$PASS"
+}
+PASS=1
+reply_moves --play plain --checkpoints "$CHECKPOINTS"
+reply_moves --play informed --checkpoints "$CHECKPOINTS"
+PASS=2
+reply_moves --play informed --checkpoints "$CHECKPOINTS"
+reply_moves --play plain --checkpoints "$CHECKPOINTS"
+PASS=1
+reply_moves --record --repeat "$ROOT/best-reply-play-2"
+reply_moves --verify --repeat "$ROOT/best-reply-play-2"
+```
+
+Each pass contains 8,309,760 scores including the base and supervised references. The [decision code](../src/atompile/reply_actions.py) subtracts the checkpoint score at each marker and adds the same physical prior as in training. It checks the reference logits against Load Feedback and the drawing against the physical pair at that index. The [second decoder](../src/nanollm/workshop/reply_players.py) checks the selected action using the training implementation. Publish `reports/best-reply-choices.json` before opening the trials.

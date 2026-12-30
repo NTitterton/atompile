@@ -4279,3 +4279,7 @@ Set the [Best Reply](best-reply.md) comparison after the tester incentives on tr
 ## 2026-12-30 · Check the two objectives before training
 
 The [Best Reply](best-reply.md#check-the-training-calculation) code verified all six starting weights, both caches and the training arrays on the Spark. A rehearsal with the first seed’s earlier uniform-opponent traces matched the independent CPU calculation within 1.2 × 10⁻¹⁶ across both prompts. The training checks passed 20 tests with two skipped. No placement test outcomes used.
+
+## 2026-12-30 · Separate predictions from trial outcomes
+
+[Best Reply decisions](best-reply.md#choose-a-drawing-blind) check each matched base and supervised output against the Load Feedback submissions. A second decoder checks every trial index. On the Spark 30 checks passed, four await measured runs. Both studies need their decisions recorded before either one is scored.
