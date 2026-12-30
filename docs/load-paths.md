@@ -76,3 +76,55 @@ done
 python "$script" pack --verify --root "$STATES" --plan "$plan"
 python "$script" check --plan "$plan"
 ```
+
+
+## Which shapes reached the atomistic test?
+
+**Free cuts yielded the stiffer gear at four mass limits.** At the tightest limit the pattern of four openings led instead. The gap between 92% and 90% is especially large in the free search. With a budget that tight, only two of the three seeds found an admissible body. This is a result about a limited search, not a physical limit on what a shape can do.
+
+Here and in the [nomination record](../reports/load-paths-plan.json), stiffness means the minimum over four opposing loads in the carbon spring calculation, in Å² at unit direct spring stiffness. The final two columns turn each load by one tooth after selection and compare the same shapes. Pair masses in Da include both rotors and their caps.
+
+| Mass limit | Regular mass | Free mass | Regular stiffness | Free stiffness | Regular, shifted | Free, shifted |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 98% | 132,154.344 | 133,564.574 | 278.97 | 285.33 | 269.46 | 274.46 |
+| 96% | 130,548.392 | 130,736.706 | 261.60 | 279.02 | 253.54 | 269.30 |
+| 94% | 127,773.596 | 128,132.420 | 241.56 | 272.23 | 232.85 | 262.63 |
+| 92% | 124,663.512 | 125,077.509 | 204.39 | 258.30 | 201.07 | 249.61 |
+| 90% | 122,328.156 | 122,592.568 | 174.13 | 150.45 | 169.83 | 151.65 |
+
+All five of the free designs use more of their allowance. Does the lead survive if we give the free search only the mass **actually used** by the regular winner? Recheck the [full histories](../reports/load-paths-search.json.gz) without changing any nominations.
+
+| Limit | Eligible free trials | Best free seed and attempt | Pair mass, Da | Stiffness | Change from regular |
+| ---: | ---: | --- | ---: | ---: | ---: |
+| 98% | 238 | 240417, 233 | 131,901.688 | 282.26 | +1.18% |
+| 96% | 176 | 240417, 345 | 130,406.446 | 278.60 | +6.50% |
+| 94% | 74 | 240419, 321 | 127,768.058 | 271.40 | +12.35% |
+| 92% | 14 | 240417, 314 | 124,432.777 | 242.01 | +18.41% |
+| 90% | 0 | — | — | — | — |
+
+At 94%, just 5.538 Da separates the two masses. At 92%, the free lead falls from 26.38% to 18.41%. These are additional comparisons using only the spring estimates. Each attempt number is the zero-based `id` within a seed. The search measured 466 free trials and 652 regular trials out of 1,152 attempts each. After combining seeds there were 428 distinct free bodies and 650 regular ones. The free search lost 331 attempts to repeats within a seed, compared with five for regular openings.
+
+```python
+import gzip
+import json
+
+with open("reports/load-paths-plan.json") as stream:
+    plan = json.load(stream)
+with gzip.open("reports/load-paths-search.json.gz") as stream:
+    runs = json.load(stream)
+
+free = [row for run in runs.values() if run["arm"] == "free"
+        for row in run["rows"] if row["status"] == "measured"]
+for saving in ("2", "4", "6", "8", "10"):
+    ring = plan["nominees"][plan["slots"]["ring"][saving]["tag"]]
+    fits = [r for r in free if r["mass_mDa"] <= ring["mass_mDa"]]
+    if fits:
+        best = max(fits, key=lambda r: (min(r["k_A2"]), -r["mass_mDa"],
+                                        -r["seed"], -r["id"]))
+        change = 100 * (min(best["k_A2"]) / min(ring["k_A2"]) - 1)
+        print(saving, len(fits), best["seed"], best["id"], round(change, 2))
+    else:
+        print(saving, 0)
+```
+
+Both Spark runs reproduced every proposal and all ten distinct selections. The [scorer](../src/atompile/path_results.py) was fixed before the first atomistic measurements. A higher spring score alone cannot tell us whether the gear bends by the right amount.
