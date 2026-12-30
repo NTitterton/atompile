@@ -4779,3 +4779,7 @@ The designated challenger passed 118 of 128 starts versus 111 with identical tee
 ## 2026-12-30 · Transfer to new chain pairs
 
 The original Open Exchange self-play designer lost 0.04860 in average weakest-direction score against supervision, with losses for every seed. Self-play reached all eight targets on 5% of decisions, versus 16.06% supervised and 73.41% for the net estimate. Measurements for all 114,207 trades repeated exactly, with no unresolved cases. The Spark passed 124 tests and deferred two archive checks.
+
+## 2026-12-30 · Direct launches for reuse
+
+Prepared the portable Tooth Launches tables for all 16 followers and their driver. The Spark rebuilt 154,246 atom positions, 980,992 estimated starts, 4,096 direct simulations and 2,048 paired grades. All 42 archive and simulation checks passed. The 26 files passed a second manifest check after transfer.

@@ -1,0 +1,86 @@
+{
+  "kind": "dataset",
+  "sha256": "a93eed40411187d006233058e36da2d18989fb10906d5e06d70f613af568a79d",
+  "files": 26,
+  "bytes": 4321470,
+  "counts": {
+    "plans": {
+      "settings": 13
+    },
+    "rotors": {
+      "geometry": 17
+    },
+    "estimates": {
+      "pilot": 5760
+    },
+    "masks": {
+      "search": 7664
+    },
+    "launches": {
+      "earlier": 2560,
+      "new": 1536
+    },
+    "paired": {
+      "earlier": 1280,
+      "new": 768
+    }
+  },
+  "card": "d4e59e0586a24b8bfc97c79f8af4e7cdbda78b24cf3d8b2faba07b6b4e02215f",
+  "package": "dc9b320c22ab87d009a2fee27e99fbf20fa4258015dbf9c1ccb85ad0149e1103",
+  "sources": {
+    "rules-five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "rules-indexed-motion.json": "da5dde9b6afc7446d79909cd2ba114f872fd87a7789e5d4229a36db088fe298f",
+    "rules-motion-search.json": "3165e17182a8b73082483b1c1deecd4f5b518fe950c82c0eed22b7f5cf5b63cf",
+    "pattern-inputs.json": "879b616b35d4786737635a6bbb2a2178b6fa9a36147ffd9d6da0c87d803b5f17",
+    "tooth-patterns.json": "8ab47c0bda843fd3fff4a8881b5546b4b8ac46781e8b5db8fa514bf3dddf31b6",
+    "tooth-motion.json": "8743ee007f2768696f2f1f7386367be680f76a664072063df3f435377c75540f",
+    "mixed-results.json": "fd38c290ab5e538ec01d924cc00df6174e6f3c897205517b188a8ecef3a900b9",
+    "indexed-fields.json": "10153a86b400e3c025bde6b9b823ef7c2828fc22084337e5f4c2be1d9b8edb51",
+    "indexed-motion-pilot.json": "0d3957676d856211a8c09b510e34d712c028b4fb88cd6d837c7a98b7cd4139ff",
+    "indexed-refinement.json": "bacc1b0a11afd2f340553aa0abc631be6d84669b3412db9da5202f139c4849ef",
+    "reversible-teeth-plan.json": "036b30e6291d98c033b84364daa7d5d92689fef41d386fc832f74ce1e0ad5ae9",
+    "motion-proposals.json": "fb5e0cef3be0d3ede007e29ff1361df6227b628f98ebacd5c3c6a4b0bf9a19be",
+    "motion-trials.json": "5b1bb339b6f2e11aa3f458129328814f7bb9d31dee066c8664e421475ccf8a9c",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.tooth_launches": "f8ffcfeec105758e86388046a745f016ea31d28f0a11904a149df42408fe9276",
+    "atompile.motion_search": "ff80087a127a5fe3847a914aa5814aaa8ae15875e8f5741256f771e80dbfbc45",
+    "atompile.tooth_patterns": "ee5f9d61f04e5ad07b9c6d07e6831b06b1027e222e58a78018c4a7ee7c5bc4de",
+    "atompile.motion_trials": "4fbaa39ba3e124e47b3e564e2b10fd17732e88a592046f190f29c6baf13bea09",
+    "atompile.indexed_motion": "ab9e908748981d78ad241c1f0f4e0f89722be4fb9498fafe5bf1d23c663f4a70",
+    "atompile.tooth_motion": "81696ec712a61eb201ffeffbad591c3d3c74f1eba27915556f2a3a85783fbd44",
+    "atompile.five_loads": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "atompile.brake": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+    "atompile.whole_pattern": "a7d01b349d143cbdb91318aa0f440d2793ff3e98c561d421b6e15842609ed41c",
+    "atompile.load_tables": "04fa083cc8ce41459402b1adc192628011d5d82b99b06e040a8301f0ea6f4028",
+    "atompile.limit_states": "9e8bc24861a0e317025a5d38f892820386702b3c63ebe1640f10d9b149536582",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "nanollm.workshop.motion_trials": "3a5239abb45aec2448ec727aa3e580a5fc4d2c4790ce6792d3024d360220a935",
+    "nanollm.workshop.motion_search": "ba06218d53e27c16d9b6d1b5f5da6e1a628d14a48457101690809908c19d1bb8",
+    "nanollm.workshop.tooth_motion": "38b44d8b1e27c682ff876fad204cc744e94157e3ef2b7753e43d9594e1de2cc2",
+    "nanollm.workshop.tooth_patterns": "c42f353c0e5d2d3381f613b9dcaa9fc5ea1e1f90be998edc3ccceb6229aa1b2f",
+    "nanollm.workshop.mixed_teeth": "e2759e24c25d5284fdda31a53a14c17d22be26dc1acbd917309ca06263b24f39",
+    "nanollm.workshop.small_rim_drive": "7b2e28ad5e109e03e71c8b43e1fa6941d4dc7ec5bd01a3fa33bc8f9ef2b5d02e",
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "nanollm.workshop.five_loads": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8",
+    "nanollm.workshop.pattern_teacher": "f906fc33041a46089b386170b600d7f8770073b4c5d5b2da528aff71cd5a24bb",
+    "nanollm.workshop.indexed_refinement": "47d74ba82025d1884195c704eb9d9da78b90902a6c3978b8ff8a638a253c21c6",
+    "nanollm.workshop.indexed_motion": "43cfd2a6e469aecf6f9ad803661ff43930b923c2c944aca161e5267519fd2be2",
+    "nanollm.workshop.indexed_fields": "5379c9bd9670b71878d9c3dbe8e94cf4194750108b56b23ff942745f8fd5dac9",
+    "nanollm.workshop.indexed_candidates": "df118e444d865ab124af378e17ca00b42b1132bc378a06539b2de4b699afc3f1",
+    "nanollm.workshop.limit_rows": "9c381999ec5398c18ae0224949def2afa19f7e3dcfe39a1ad473a60f2d4ba831",
+    "nanollm.workshop.signal_rows": "0676a1dc338ff9b93d2ff41ff1c80e562e1331bc918f8ef6d71767f68f4b76d6",
+    "nanollm.workshop.elastic_archive": "b2ad895ad4be0c0f8d4c1398f98d5bf8dfce4542e7cd13bc6e6c66fca4dd6c6b",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9"
+  },
+  "raw": {
+    "tooth-motion.json.gz": "c5b4a72eb0207a00c360c32ec9d8ab0c6128c84363cd0f5c5247a80f8a54dd93",
+    "indexed-motion-pilot.json.gz": "15585ca5eceffd3c043a0e64009da3b36302e21b3cc71f52cd6da127f1e3b289",
+    "indexed-refinement.json.gz": "8ae41f1d0a5c42ffafea93b7a7a87e36174c93d3d770e41a45cfa5fcc64bb056",
+    "motion-search.json.gz": "dc961ec07b651ce034030f22d4d1565d1e54fdca1a87f739309d0c2057f9c1ab",
+    "motion-trials.json.gz": "dbe7b343ad5dfbb3fc9c25fef814c71bdb0a7b668ef4c921823e29780acaa376"
+  }
+}
