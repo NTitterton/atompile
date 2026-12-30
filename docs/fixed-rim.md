@@ -81,3 +81,14 @@ PLAN=$(fixed_digest reports/fixed-rim-plan.json)
 fixed_grid measure --designs "$DESIGNS" --plan "$PLAN" --workers 2
 fixed_grid repeat --designs "$DESIGNS" --plan "$PLAN" --workers 2
 ```
+
+The [roster](../reports/fixed-rim-plan.json) contains 49 distinct geometries. At the committed mounting the free winner's follower sweeps 108.515 Å across its atom centers. Its total change in center position is 0.04333 Å under the 0.05 Å limit. The fixed and register-specific choices give 280 distinct installation and drawing pairs. Adding the diagnostic brings that to 2,192, giving 40,402,944 signed readings and 149,472 direct checks per pass.
+
+To distribute the run, add matching `--start` and `--end` values for each measurement and its repeat. Use disjoint intervals covering sites 0 through 63. The last index is exclusive. After both passes, compare the full grid to the published outcome tables with the commands below. On a first run substitute `--record` for `--verify` before verifying.
+
+```sh
+fixed_grid pack --verify --designs "$DESIGNS" --plan "$PLAN"
+fixed_grid check --designs "$DESIGNS" --plan "$PLAN"
+```
+
+The last check replays the scores from the 36 measured costs per drawing and site. It can run without the simulator. Checking every signed response also needs the binary grids.

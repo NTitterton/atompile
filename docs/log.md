@@ -3999,3 +3999,7 @@ Added every [subset of the five edits](fixed-rim.md#which-of-the-five-teeth-matt
 ## 2026-12-30 · Recover both sets of training outcomes from the shared grid
 
 The adapter audit and repair exporter each encountered a reader that still expected the older four-column training grid. The repair table now reads the phase-aware panels directly. The adapter audit checks for phase zero before passing the four original columns to the frozen Whole Pattern reader. Added separate tests for each path. The combination weights rebuilt with the identical 88-file manifest. Repeated the swap token audit and compared the receipts. Only the adapter package source digest changed. The Spark passed 33 checks with one waiting for both forward passes.
+
+## 2026-12-30 · Seal 49 physical drawings and both scoring paths
+
+The [new angular grid](fixed-rim.md#run-the-new-grid) has 2,192 distinct site and drawing pairs, including 280 in the primary and register-specific lineups. Reproduced the roster and checked selection of worst settings, directions, recovery of both endpoints and calibration against complete assemblies on prior training angles. Of 30 Spark checks, 29 passed and one awaits measurements.
