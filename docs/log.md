@@ -4831,3 +4831,7 @@ On the Spark, sixteen checks passed, including a pilot drawing reconstructed in 
 ## 2026-12-30 · Separate simulation from proposal
 
 The new measurement job enumerates the complete menu in both runs regardless of how the policies vote. Reading the comparison requires a digest of the nomination report for the same gear inventory. On the Spark 29 checks passed. Two checks await the new inventory and loads.
+
+## 2026-12-30 · A vaulted wheel stopped the first comparison
+
+The temperature-free linear spring solver failed its existing pivot check during the parent estimate. No child scores or nominations were available. Revision two keeps all 192 candidates in order and records rejection of inadmissible parent solves before selection. It changes no load threshold or optimizer setting. Unresolved edits still count against the designer.

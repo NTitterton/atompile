@@ -28,3 +28,9 @@ Each family contributes 32 drawings from a fresh sequence of seeds, with 20 exch
 For each drawing, mix ten moves favored by a whole-rim physical estimate with ten further moves selected by a deterministic hash. Every method sees all twenty in the same order. Recompute all responses after each edit, including the sixteen directions across the two grids. A passing move improves each stiffness on the chosen grid by 0.2% or more. Keep every failure in the comparison.
 
 The main question uses the model trained throughout with the limit and an adapting opponent. Give each chain a separate full context. Average the three rewards for each drawing and compare against its fixed prior alone. Report every drawing, even when none of its twenty moves would work. Also test the same decisions with all loads rotated by 22.5°, and compare both ways to compute the input context. The controls separate the effect of applying a limit from the effect of training with it.
+
+## An early stop on an unstable drawing
+
+The [first attempt](../configs/bounded-chains.json) stopped after all 64 spiral candidates, in the first eight vaulted ones. The assembly passed connectivity and chemistry checks but the spring solver detected an unrestrained mode in a starting wheel. It could not assign a reliable physical estimate. No child load case or model nomination had run.
+
+The [second protocol](../configs/bounded-chains-2.json) keeps the same 192 candidate wheels, seeds, order and swaps. It adds one eligibility condition. The starting wheel must admit both the whole-rim and sector calculations under the original numerical tolerances. Record every refusal, keep the first 32 eligible drawings per family and stop if there are too few. A child that fails still counts. This comparison only represents wheels with a well-defined baseline.
