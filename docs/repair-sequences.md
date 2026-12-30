@@ -30,7 +30,7 @@ All 200 unloaded states (eight starts and 192 releases) remained within 0.53% of
 
 The [screen](rim-patch.md) and the independent tests identified these four candidates. The trained policies chose **edit 63**, which passed 15 of 48 on the same paths. The four successful repairs show what was available to find. The model comparison keeps the original choices. A second traversal on the same Spark reproduced every saved state.
 
-[Scores and patch distances](../reports/repair-sequences.json) · [Trial records and 29-site positions](../reports/repair-sequences.json.gz)
+[Read the full atom histories](repair-cycles.md) · [Scores and patch distances](../reports/repair-sequences.json) · [Trial records and 29-site positions](../reports/repair-sequences.json.gz)
 
 ## Repeat the experiment
 

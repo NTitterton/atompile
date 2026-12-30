@@ -5001,3 +5001,7 @@ Encoded all 656 original requests on the Spark and independently regenerated the
 ## 2026-12-30 · Return after every successive push
 
 All four eight-carbon exchanges passed both 24-step paths in the repeated AIREBO experiment without preparation. The 29-site patch stayed within 0.53% of the distance between the two control shapes at every start and release. Edit 19 left 0.2085 millidegrees of twist margin. These were four screening discoveries. The trained choice remains at 15 of 48 steps and its untreated parent at 23. Fifteen tests passed on the Spark. The [ordered observations](repair-sequences.md#which-repairs-returned-on-every-step) include the first-step comparisons with the independent pushes.
+
+## 2026-12-30 · Read the repairs one state at a time
+
+The [Repair Cycles reader](repair-cycles.md) reconstructs the compact grades from the released records and checks all 29 patch positions against the full states. The exporter rebuilds the carbon changes and pair masses for all four followers. It also verifies the predecessor of each load and the signs and order of the measurements. On the Spark 156 checks passed. The new package receipt and a separate solver test were skipped.

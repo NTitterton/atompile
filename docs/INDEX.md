@@ -39,7 +39,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | --- | --- |
 | [Two patterns at a stronger brake](crossed-gears.md) | Hold the mounting at 81.5 Å and compare three interiors with two tooth patterns each. [Gear Service](gear-service.md) joins the signed and rotating tests to twelve earlier drawings. |
 | [Smaller trims under load](trim-service.md) | Test thirteen trimmed interiors and [try seven transfers](trim-exchange.md) suggested by five methods. The [Trim Repairs tables](trim-repairs.md) distinguish a spring forecast, a measurement and a model nomination. |
-| [What happens on the next push?](repeated-loads.md) | Compare two starting states of the same wheel. Apply [two paths of 24 cycles](repair-sequences.md) to four new repairs with the same mass. |
+| [What happens on the next push?](repeated-loads.md) | Compare two starting states of the same wheel. Apply [two paths of 24 cycles](repair-sequences.md) to four new repairs with the same mass and [recover each atomic state](repair-cycles.md). |
 | [Do the models choose the same sites?](site-preference.md) | Check how often a trained policy repeats a location across different wheels. [Limited updates](bounded-chains.md) helped against previous self-play on 96 new wheels. The engineering prior retained the better mean reward. |
 | [Repair one tooth](start-repairs.md) | Use only the draft and its starting failures to choose one edit. [AtomBench](atombench-transfer.md#launch) keeps new designs separate from the sixteen repeated examples. |
 | [Shaping the body without a template](body-topology.md#did-updating-the-map-help) | Updating the map retained 69–73% of the stiffness after cutting 10% of pair mass. [Follow each cut](../examples/assembly/evolution.html). |
