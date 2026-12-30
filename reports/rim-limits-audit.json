@@ -1,0 +1,145 @@
+{
+  "dataset": "749d487e0605e9ce777fa733066ac38b2eefff34299d1ec6d9caadf323cb6b5f",
+  "counts": {
+    "loads": {
+      "conditioned": 20,
+      "opposed": 40,
+      "paths": 100,
+      "precision": 14,
+      "service": 288,
+      "threshold": 24
+    },
+    "plans": {
+      "settings": 6
+    },
+    "proposals": {
+      "search": 2304
+    },
+    "rotors": {
+      "geometry": 18
+    },
+    "states": {
+      "conditioned": 42,
+      "opposed": 84,
+      "paths": 208,
+      "precision": 16,
+      "service": 604,
+      "threshold": 51
+    },
+    "trials": {
+      "conditioned": 2,
+      "opposed": 4,
+      "paths": 10,
+      "precision": 1,
+      "service": 36,
+      "threshold": 3
+    }
+  },
+  "package": "328d62f64d7886534695eae87479b2a7efabcb034651455ccdd78422d0f65d35",
+  "sources": {
+    "rules-opposed-loads.json": "d973c3206346c3c6b30fb29333732feb7958ae4a3f77922d8b2c069136f8254b",
+    "rules-load-paths.json": "60a0c9e241e4bd7a05e14cbfdcc9192e1973bcb12ae886089343e7a3b68183c8",
+    "rules-service-loads.json": "4394a64357f11ced24fca9fde61114cf222aca16ea588951452802ab49dea522",
+    "rules-rim-thresholds.json": "d692306eac1d64c904e3b7c8567931e9a4c112b01e31683d12379c130c9a5c1a",
+    "rules-torque-precision.json": "ac1ce42f4b5d25f6648a105b9b40b753d7c5f4de37cbc7f87b6b35d24805b9eb",
+    "rules-conditioned-rim.json": "cfc74d93deb0dfae0065e7a0b149da6e52802769057f551f839ed8e555059d00",
+    "rules-shared-load.json": "2fc54446c2c858e870635c4bb9dbcce0ec8e96b9566d6ceaf97fb367d8dc5422",
+    "rules-rim-arcs.json": "0803b4b35c189867c1e357a965858b483c7858887375670a001bc4cc4a97e296",
+    "opposed-loads-plan.json": "8f48bbe30e7a1acd515cfe9028d7137ff294f4bd4b399d46a6a4482b71917410",
+    "load-paths-plan.json": "f6304b5c2d283a233d3ac35655468ac83e7b323609bc9c981c79570e8e27f912",
+    "service-loads-plan.json": "c4f4255efa288cc5b50ee2bcbddee6efbb1e76089bdcc46c850ce3ead7c0ffa9",
+    "shared-load-plan.json": "eb8e2019bef4780cac8a7c78d81fe942179080fdfd345e606d6aac237c0ac987",
+    "shared-load-bounds.json": "b991d37038989910d939cdf0063da89b2b6e879adc9c76e5b1789810621e0faa",
+    "rim-arcs-plan.json": "6a10b332b89b7733660ef20a1a4ed2119a4a2ba3a681c85be5177706e6cc59dc",
+    "opposed-loads.json": "70849d564d99234eea703c3e00a4c5b6960774a1ad9279c1f773e9e971f787b2",
+    "load-paths.json": "b69c97e25ff96c4fbae03731c0339514de8fff8ee9f4ee70e4d9408e080328f3",
+    "service-loads.json": "3dbf5a7fbbdee93cea0ba767eb64ab6ae5b222ab664fd4c574808a44400f9272",
+    "rim-thresholds.json": "7a74819ea32399b22fd53db0ff061a25d59f8b48fd3380cb6154df6a6c20fcf4",
+    "torque-precision.json": "5ad69779000a0a68601a00254d5ec0fa3601e43cb7b0c690133a3863ebd31bf9",
+    "conditioned-rim.json": "82d9dc7698e890b8770e9106827d9565673f0b8c50cadb7d1d75f0a7f4b5a384",
+    "path-openings.json": "bbbdd4f2d243d9f1e6e467e3a6fa4f2d443afd7526daf8e05e9851259ea94fd6",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.rim_limits": "3cd47d6331747566edec04f8c0a9089809054c6274836401eaa57b433e67db88",
+    "atompile.limit_states": "9e8bc24861a0e317025a5d38f892820386702b3c63ebe1640f10d9b149536582",
+    "atompile.rim_signals": "08a45fcaadd7ea8faebbe77d88b77d7d953cb4005892d01acff4880006091342",
+    "atompile.opposed_loads": "f131a8f377b7f8943f30e9ca73755fd8e27eda521b8fc1665455bdf7321d6212",
+    "atompile.conditioned_rim": "9d8b46d8a38b0b526023e009072acf18694f868d3652dca62d34ed16a67bf4b5",
+    "atompile.path_results": "f8270a65d892cd60c033b28ecdf2563b05f3aed88b6cc26bac57f20c10455f2d",
+    "atompile.service_loads": "e21f6c8a0a18455e146842a287e09aacb890d2e8324c6aa2bd0c60a74833c5bb",
+    "atompile.rim_thresholds": "3cd4cc3db7180a98484c3544a684668c81e9a7d4b443a44be5adbb804272253c",
+    "atompile.torque_precision": "12264b3c96c822c9268574f94c903d885a9c017d8ad6a4d4394b549b192149a6",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "atompile.shared_states": "da5c8fca62f81709112575c73c983d3536f640acbd3b2dcfa5d297f30ecc1e0f",
+    "atompile.rim_recovery": "e2dae931a4a5e3b4c68054e1d9e78d54447a4d651a960b6dca7320205baf3084",
+    "atompile.rim_arcs": "a3600b2b5983313e3423b1e4c91a4757d91dc5b6322ce778c644b2555e942165",
+    "atompile.shared_load": "1e064e2475d6d99a3580586c4611fb97ec4a042132d12478b4924267e302a15d",
+    "atompile.free_states": "9ead6f76d54400cc7897d44d0586a59322f2b03d815b80c8b999d825f140bd0d",
+    "atompile.rim_responses": "81424ee304565f5a58128db7390f29dba0f2d2a6abc144bc690a21bc1999c458",
+    "nanollm.workshop.limit_rows": "9c381999ec5398c18ae0224949def2afa19f7e3dcfe39a1ad473a60f2d4ba831",
+    "nanollm.workshop.five_loads": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8",
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "nanollm.workshop.signal_rows": "0676a1dc338ff9b93d2ff41ff1c80e562e1331bc918f8ef6d71767f68f4b76d6",
+    "nanollm.workshop.signal_archive": "b5899dec89a8900976d01ea7df2061eb0d81a554e6f0c539a3056683cc09674c",
+    "nanollm.workshop.elastic_archive": "b2ad895ad4be0c0f8d4c1398f98d5bf8dfce4542e7cd13bc6e6c66fca4dd6c6b",
+    "nanollm.workshop.elastic_points": "cb71b4daf58f528a183b50935e57466d8f09943d8e8b5929847b55d4f26d5177",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b"
+  },
+  "raw": {
+    "opposed-loads.json.gz": "8adb164507390bdc0f62fbd18e199451a1850cba772d6f4f35c40cbeafd13df7",
+    "load-paths.json.gz": "355432b6256fe1a8f8e76d1d92c3fc0f35b9ced0138fae5616d1ac7d3db0ea20",
+    "service-loads.json.gz": "f725115c02e99ce6b0a83c4d840fb477a8dfd65990aac1eb29702f26f54fd742",
+    "rim-thresholds.json.gz": "e1c1d322127c25a4c53618dac21a286252182b4e0117fe459839eee18ea5fa7b",
+    "torque-precision.json.gz": "eb67bca7739564e42978a46766781200df2637925b9b8be4227d7bb74f4c3f7d",
+    "conditioned-rim.json.gz": "ebe852fd3f9311d8e50009b3d27e8b49da4bf21c27746fa476a4181dc9f10028",
+    "load-paths-search.json.gz": "40aa6ac9d92e701b5dfdb0dde1b2d379dee8e6c4e839934f61589ecac9a8b37d"
+  },
+  "panels": {
+    "opposed": {
+      "states": 84,
+      "sites": 877254,
+      "unique": 84
+    },
+    "paths": {
+      "states": 208,
+      "sites": 2208149,
+      "unique": 208
+    },
+    "service": {
+      "states": 604,
+      "sites": 6427286,
+      "unique": 580
+    },
+    "threshold": {
+      "states": 51,
+      "sites": 469234,
+      "unique": 51
+    },
+    "precision": {
+      "states": 16,
+      "sites": 146720,
+      "unique": 16
+    },
+    "conditioned": {
+      "states": 42,
+      "sites": 427560,
+      "unique": 42
+    }
+  },
+  "proposals": {
+    "boundary cycle": 123,
+    "cap clearance": 27,
+    "disconnected": 30,
+    "duplicate": 336,
+    "empty": 5,
+    "imbalance": 665,
+    "measured": 1118
+  },
+  "states": 1005,
+  "atom_records": 10556203
+}

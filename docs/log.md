@@ -4399,3 +4399,7 @@ At [875 pN nm](service-loads.md#which-design-worked-across-loads) the repeated o
 ## 2026-12-30 · Let both gears deform at the contact
 
 [Loaded Mesh](loaded-mesh.md#did-independent-tooth-cuts-still-help) repeated 1,024 requests on the Spark. The indexed gear offered 315 usable states versus 281. Only 275 settings worked on both. On these the indexed gear had 19.83% higher RMS input torque error. Neither had a complete score. Retained the missing cases and checked all 1,017 endpoints. All 60 related tests passed.
+
+## 2026-12-30 · Keep torque coverage and recovery in the scorecard
+
+The [benchmark plan](../project-design.md#what-belongs-in-the-benchmark) now distinguishes the number of usable poses from torque error on the common subset, and requires a stated preparation before a return test. [Rim Limits](rim-limits.md) combines six studies, 2,304 design attempts and 1,005 saved states. Checked 10,556,203 atom records in the archive. Passed 104 tests with two thermal checks still waiting.
