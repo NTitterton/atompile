@@ -3979,3 +3979,7 @@ The [crossed input check](probe-swaps.md#recompute-the-crossed-choices) preserve
 ## 2026-12-30 · Seal the four prompt sets
 
 [Every swap](probe-swaps.md#did-the-input-lengths-change) changed the token inputs and preserved all 17 answer positions. The original sequence remained intact on all 480 controls. Two builds agreed. The Spark passed 12 checks with two awaiting the fixed and model comparisons.
+
+## 2026-12-30 · Require one rim to work across the full tolerance range
+
+Pinned [five levels of symmetry](fixed-rim.md), the new grid and a worst-condition comparison before fitting. The search accounts for every 16-tooth word and checks the smallest tied design in either direction. Synthetic tests cover the seam, balance exclusions, tied costs and a challenger that forces a compromise. The Spark passed 18 checks. One awaits the training comparison.
