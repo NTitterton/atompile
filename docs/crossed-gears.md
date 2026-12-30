@@ -95,3 +95,29 @@ All 48 [signed load tests](../reports/crossed-loads.json) resolved and returned 
 | Search 296 | 96.60–122.08 | 96.30–121.95 | 0/8 |
 
 The same indexed teeth that worked well on Search 296 in a launch test can fit either of the two stiffer interiors without failing these static tests. Free 92 with either tooth pattern saves 2,696.087 Da over Ring 94 and leaves at least 3.08 millidegrees of headroom to the upper limit. Search 296 exceeds that limit even at its smallest deflection. The static result alone cannot tell us whether the launch advantage survives a change of interior.
+
+## Did the launch advantage transfer?
+
+**No.** The indexed pattern gained one passing start on Ring 94 and lost three on Free 92. The rule required an increase on both. The two patterns share the same mass on each body. Every drawing passed all **64 speed-controlled starts**. All changes in pass count came from the torque drive.
+
+| Interior | Torque starts, uniform → indexed (of 64) | Gains | Losses | Pass both patterns (of 128) | Mean torque with misses counted as zero, uniform → indexed (pN nm) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Free 92 | 48 → 45 | 3 | 6 | 106 | 897.46 → 871.69 |
+| Ring 94 | 46 → 47 | 6 | 5 | 105 | 881.88 → 887.99 |
+| Search 296 | 48 → 49 | 4 | 3 | 109 | 895.13 → 901.86 |
+
+The gain and loss columns matter even when the total barely moves. At starting positions **3, 14 and 15** the indexed teeth gained a reverse start from rest and lost the corresponding forward start on **every interior**. On Free 92 they also lost forward starts from motion at positions 7, 10 and 11. This breakdown follows the main comparison. It gives a direction and specific positions for a later design test.
+
+### Work on the same successful starts
+
+Only include launches that passed for both patterns at both steps. Average the lower of the two mean torque readings per launch. For work, show the brake and supply separately at 1.25 fs. Each cell gives uniform then indexed.
+
+| Interior | Mean output torque (pN nm) | Brake work (eV) | Supply (eV) |
+| --- | ---: | ---: | ---: |
+| Free 92 | 1,027.34 → 1,025.35 | 46.04 → 45.96 | 58.40 → 58.75 |
+| Ring 94 | 1,028.04 → 1,026.87 | 46.27 → 46.01 | 58.97 → 58.94 |
+| Search 296 | 1,024.31 → 1,023.70 | 45.37 → 45.78 | 56.63 → 57.89 |
+
+Even on Ring 94, where the indexed teeth won an extra start, they delivered slightly less mean torque on the 105 shared successes. Only one decision depended on step size across 768 starts. The indexed Ring 94 passed it at 5 fs and missed at 1.25 fs, so it gets no credit.
+
+All 1,536 integrations finished and repeated exactly on the Spark, with 520,128,000 steps per traversal. The [summary](../reports/crossed-motion.json) includes all changes in both directions, and the [individual launch records](../reports/crossed-motion.json.gz) retain the support, clearance and settling checks. The change of position is measured in tooth pitches, using [the original register convention](../src/atompile/tooth_motion.py).
