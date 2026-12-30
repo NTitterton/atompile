@@ -4055,3 +4055,9 @@ The combined comparison cancels an additive position preference shared across bo
 ## 2026-12-30 · Bring the machine drawings together
 
 The [gallery](../examples/assembly/README.md) follows the changes in the spokes, holes, repairs, mounting and teeth. It links the drawings to their measurements, downloadable atoms, offline controls and known failures. The comparison at 92% of the starting mass distinguishes the spring search under a common allowance from the result under the smaller mass actually used by the regular design.
+
+## 2026-12-30 · Reload the designers for both repair tasks
+
+The [Combination Players](../reports/combination-players-replay.json) and [Tooth Repairers](../reports/tooth-repairers-replay.json) reproduced **24,960 decisions and 1,290,240 scores** after reloading all 48 adapters on the Spark. Each package replayed twice. The two experiments share 480 test requests. The first allows a complete drawing and the second allows at most one change.
+
+Rechecked the 32,768 contact panels and all 73,696 alternative repairs in the CPU archives. Verified the four export receipts, read the same example with both procedures and passed 138 focused checks. Two further checks need the public archives or the new probe submissions. The recorded designer can repair the gear on request 16. Its success on this example coexists with an average loss against the additive rule.

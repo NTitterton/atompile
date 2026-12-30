@@ -1,0 +1,95 @@
+{
+  "kind": "dataset",
+  "sha256": "8713eed5dd7f8e545fd6fc95c07041d10acc4b21b92764c0d38a8e538eebb1ee",
+  "files": 162,
+  "bytes": 210138621,
+  "protocol": "ad3cae54c74b4d43523799e7de8717c77b708dae32456c3713d36a6f134c5fb0",
+  "counts": {
+    "rotors": {
+      "geometry": 3
+    },
+    "edits": {
+      "geometry": 224
+    },
+    "layouts": {
+      "size": 40,
+      "mixed": 21
+    },
+    "excluded": {
+      "geometry": 17619
+    },
+    "targets": {
+      "train": 1024
+    },
+    "games": {
+      "train": 1024,
+      "test": 480
+    },
+    "panels": {
+      "train": 16384,
+      "test": 16384
+    },
+    "decisions": {
+      "physical": 6240,
+      "ranked": 6240
+    },
+    "outcomes": {
+      "test": 13440
+    }
+  },
+  "package": "68b20c7b90840556ba2b8cae6c78bf36b826982ebdf9366b2d8ac4b5c5be6365",
+  "choices": {
+    "physical": "0d9ced7f0604d682f5e9f1420eff71860cd11d5bf8af8481beb05cbfd6779a61",
+    "ranked": "6668407ef4eefb2b1e1bae2eb07aade56ea2eb4a1fa5d72e4ec47b35a30f861f"
+  },
+  "scripts": {
+    "atompile.combination_tables": "81450c9e5d862003aed3da1fe29f212740e5e2aa08d56ed808ca59076f7acf66",
+    "atompile.pattern_tables": "307e3000c28ff3976b45be6ebd723beb3cad54c75c769011449b9c3fd3ed039b",
+    "nanollm.workshop.pattern_archive": "1f1167f2781923d5eb38d4ba64b9b6dd20b6cb7a611bce4857f40824a22325c3",
+    "nanollm.workshop.rim_drawings": "99401e26c64aa64be29b96525ff1eb11ff77bc8cc2ae0f7aed465f58aeb1cbce",
+    "atompile.gear_rims": "4986d1d7e3c93ac2925750be98254c6606079d094598218b485ab6ada292dd1c",
+    "nanollm.workshop.combination_controls": "b93830758345950d115ed1ef69e5ec03594d56620247f4bf49ad6b3570b73106",
+    "nanollm.workshop.combination_forces": "f0f1124684f2c53858860c4c441ea488bcf2fd3d088c8539360dff90f712d80f",
+    "nanollm.workshop.combination_report": "4e8f592e6e7c43826aa573f0a734857c74cbc633fbfa5adebbbf9170d2b3adbf",
+    "atompile.combination_results": "dc1c13ce5ae6c3c823fdd5921c0e31376bc855fb242f0338fc8c0f22f44ce532",
+    "atompile.combination_actions": "ffefcfbf7edbaf1377c02e7e65aa848d5ac45f3d862cc70ac1ab27cc8c572a50",
+    "atompile.tooth_combinations": "611ae6d5a3241935b64dc79ad64f5b695af8a8c7993155f3e2352acc6d76198c",
+    "atompile.pattern_costs": "00497db8ae577f9d13e6c927907fec2d2eac574ac0c7949ad3a25177fb7425ca",
+    "atompile.whole_pattern": "a7d01b349d143cbdb91318aa0f440d2793ff3e98c561d421b6e15842609ed41c",
+    "atompile.tooth_patterns": "ee5f9d61f04e5ad07b9c6d07e6831b06b1027e222e58a78018c4a7ee7c5bc4de",
+    "atompile.pattern_choices": "043fe2e9e8e94792e22472eca5f6d6ef80719403d8b253c9e36ac5a915de2bfb",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b"
+  },
+  "sources": {
+    "whole-pattern.json": "621d019812a355fef35300e38a8edcfa1a5aa7b4ff3afb262933d44ca709dcda",
+    "pattern-inputs.json": "879b616b35d4786737635a6bbb2a2178b6fa9a36147ffd9d6da0c87d803b5f17",
+    "small-rim-plan.json": "dff55d11eb916eb7e419fe14ceeec2d44ea99e083eaf40dfd6994d3cd05f1eb3",
+    "tooth-patterns.json": "8ab47c0bda843fd3fff4a8881b5546b4b8ac46781e8b5db8fa514bf3dddf31b6",
+    "pattern-pilot.json": "a127d2bb11362473c3a83edf3e5207b0e93703b7f659a0f4f281af870ee807e3",
+    "pattern-train.json": "7090e12a26cca2ef09bec6ae3c4a0e888b1999feb360f80321c8961b15b615ad",
+    "pattern-teacher.json": "1a5165285e2e77221acd2ad34ef4ffadf22611f9166fc7fc25557d8438b887e5",
+    "tooth-combinations.json": "ad3cae54c74b4d43523799e7de8717c77b708dae32456c3713d36a6f134c5fb0",
+    "combination-inputs.json": "0447b807536f27e7ba96630f2225309509a7001512a5b1314fca05fde5093491",
+    "combination-controls.json": "df7bbdb91f0a21ae8dbc60aeb38cf0f39a46f233320f6257fa6b53c49290d0e6",
+    "combination-tokens.json": "3c9a8f79648afe74efae147b7066d92d338970d0747feb057ae647cfd64d12d9",
+    "combination-fit-physical.json": "d7cb86a2388416856b5b8f046b67ff15d65f417ee5a6fc894693c987034057e2",
+    "combination-fit-ranked.json": "e83cd9bbe7363b45a0fcba08c225be22527de5ea7ae1661c30b8c4193a6f2acc",
+    "combination-equilibria.json": "da1cbea0fd4523f33d79a7cf341df398d5e6ff3c43c3e0bc4554d819d482759d",
+    "combination-observations.json": "e329cab426cdff4f40b9e7cf7e769c87f2579846a64ae7a85331dbad4d85262d",
+    "combination-choices-physical.json": "0d9ced7f0604d682f5e9f1420eff71860cd11d5bf8af8481beb05cbfd6779a61",
+    "combination-choices-ranked.json": "6668407ef4eefb2b1e1bae2eb07aade56ea2eb4a1fa5d72e4ec47b35a30f861f",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "results.json": "157667ebe16ddd87387f9ecd007b68bcabe71f1ae2415647fc9a8768a25123aa"
+  },
+  "raw": {
+    "combination-probes.json.gz": "c59558bf643ab1b79cfb23501eba5cd9bb76b3c43f85479ae12adedd710a7445",
+    "combination-observations.json.gz": "20551dc68e638a6911f7b48e349fb906908cef62b555c2148c861d112522681f",
+    "combination-logits-physical.json.gz": "5eded82da22935c06eaa79ee2e96ece26f71307dc5215b41b95f4d7dcc161b2e",
+    "combination-logits-ranked.json.gz": "0457386559645a86c8f994c970abed8fb1de42c8d93beac7e2e23d222303080b",
+    "combination-scores.json.gz": "ccd8925a22d514765f27c62c87c370a565ecfb73b1dc46faaeaf7fe8160250e6"
+  },
+  "card": "178a849e90defaf72580d9459a7e1d313603e01ab788f30795a607f0cd618a13"
+}

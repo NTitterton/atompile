@@ -1,0 +1,28 @@
+{
+  "model": "1fae7a5604e2a46e45862730325b3dcfb9fad610e9f0bcfddc208b5663cd69cb",
+  "layouts": {
+    "plain": {
+      "choices": "995879b3ad8d6ba236cd9c0b5efc8a987db21806925be3eb60eabf9befd9ad1b",
+      "prefix": "80a6dcd085f0ae0fedd4c8aadba0c5e8ebec94310c51e627e39a5be9f518b641",
+      "inputs": "ea8374e3b9c6df39aff15616e1bd8dde37202c80245e19dae8a43b6c598ceec7",
+      "columns": "5031b949f876beb16b3f31aa3792c541077b0bc26f0c4c9508fb1f8170529e0f",
+      "predictions": 6240,
+      "logits": 322560,
+      "example": "319e03f4f6d199c2ba80ccffdc82d2aec70f6cbd10ab7f7a618da1d48db4832c"
+    },
+    "guided": {
+      "choices": "995879b3ad8d6ba236cd9c0b5efc8a987db21806925be3eb60eabf9befd9ad1b",
+      "prefix": "80a6dcd085f0ae0fedd4c8aadba0c5e8ebec94310c51e627e39a5be9f518b641",
+      "inputs": "ea8374e3b9c6df39aff15616e1bd8dde37202c80245e19dae8a43b6c598ceec7",
+      "columns": "5031b949f876beb16b3f31aa3792c541077b0bc26f0c4c9508fb1f8170529e0f",
+      "predictions": 6240,
+      "logits": 322560,
+      "example": "84709ba466d34679a257869661f3a3a0e4977bb05cf4357eb32e53dae6ae100a"
+    }
+  },
+  "questions": 480,
+  "predictions": 12480,
+  "logits": 645120,
+  "package": "f2d47ed63dd557631ba3f47c151798c06e2cbdd252a757ebbfd522421afd2e2b",
+  "script": "992b6172fb53d94e933134de6f54c830265b2fea2db7a7608a27ab204e1e1826"
+}
