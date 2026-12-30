@@ -498,7 +498,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 62 additional datasets and 19 experimental model releases. The Spark verified all 5,121 files, 19,455,996,415 bytes. These folders live under `artifacts/experiments`. The datasets occupy 18,036,696,969 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 63 additional datasets and 19 experimental model releases. The Spark verified all 5,167 files, 19,507,746,889 bytes. These folders live under `artifacts/experiments`. The datasets occupy 18,088,447,443 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -558,6 +558,7 @@ The [research index](../reports/experiments.json) covers 62 additional datasets 
 | [gear-recovery](gear-recovery.md#inspect-the-proposed-repair) | Four prepared gears, 88 equal-mass edits and atomic return measurements | Read the [preparation](prepared-gears.md) and the [cold repair](return-exchange.md) as two responses to one missed return |
 | [repeated-loads](repeated-loads.md#follow-a-release) | Follow 288 scheduled load cycles and compare 96 independent pushes | Compare [consecutive releases](load-sequences.md) after one extra pulse |
 | [repair-cycles](repair-cycles.md#track-the-repaired-rim) | Follow four equal-mass repairs through 192 successive loads | Track the [same 29 atoms](repair-sequences.md) across two sequences |
+| [gear-service](gear-service.md#find-a-gear-under-a-mass-limit) | Rank torque and mass after 144 signed pushes and 5,120 launch tests | Use the [paired static and motion tests](crossed-gears.md) to score 18 gears |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |
 | [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |

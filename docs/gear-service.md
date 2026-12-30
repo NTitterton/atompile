@@ -2,9 +2,13 @@
 
 Which drawing can both flex under a specified torque and drive a second gear? Compare eighteen hydrocarbon followers mounted on the same S8 driver. The table names stay the same from the compact scores to the per-atom forces. All calculations here are simulations. The static tests hold a follower in a fixture. The motion tests use rigid gears and independent launches from the original drawings.
 
-This edition is being prepared. The examples below use the completed release.
-
 ## Find a gear under a mass limit
+
+Get the [public gear-service tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/gear-service) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py gear-service
+```
 
 The `scores/middle` table has just 54 rows. Look for a speed-controlled gear under 129,000 Da. Require all eight quasistatic trials and all 64 speed-controlled starts. Ask for the highest output torque maintained **on the worst launch**, taking the smaller mean torque across both integration steps on that launch. Report ties and leave an unsolved budget open.
 

@@ -5041,3 +5041,7 @@ Reproduced all 14 recorded quantities over each step of 36 rigid launches for th
 ## 2026-12-30 · A six-carbon exchange beat the mass target
 
 At 122,294.479 Da, [exchange 42](trim-exchange.md#can-the-trained-designers-repair-either-trim) raised step 34 from five successful signs to eight. It saved 33.677 Da against Ring 90 at the same envelope. The fixed prior and the net estimate both proposed it. Both GPT-OSS training methods instead picked 123, with six passes. They lost one pass on step 39. None of the four tested step 39 changes repaired that drawing. The Spark repeated all 56 signed trials on seven selected shapes. A loaded state on move 163 did not resolve and counts as a failure. All 37 focused checks passed.
+
+## 2026-12-30 · Rebuild the gear rankings from the public tables
+
+Published [Gear Service](https://huggingface.co/datasets/nicktitterton/atompile/tree/gear-service) at `557523cfb1a96a213d648c7470a1579e486ae4e6`. The Spark reconstructed the motion scores from 11 splits and 2,056,220 bytes. The anonymous check of all 13 splits verified each of the 102 added static states and recovered the paired launch changes. Across the 63 supplementary datasets and 19 model editions the manifest covers 5,167 files and 19,507,746,889 bytes. All 96 release tests passed. In offline Chromium the table guide reproduced 1,969 transfer selections over 900 splits at both phone and desktop widths.

@@ -5241,6 +5241,116 @@ def repair_cycles(folder, reports, record, receipt):
         raise ValueError("Changed repairs or release sequence scores")
 
 
+def gear_service(folder, reports, record, receipt):
+    rules = (
+        "five-loads",
+        "service-motion",
+        "crossed-gears",
+    )
+    docs = (
+        "crossed-gears-plan",
+        "service-loads",
+        "rim-limits-dataset",
+        "tooth-patterns",
+        "motion-proposals",
+        "tooth-motion",
+        "motion-trials",
+        "service-motion",
+        "crossed-motion",
+        "crossed-loads",
+        "crossed-gears",
+        "load-paths-plan",
+        "opposed-loads-plan",
+    )
+    paths = {
+        **{"rules-" + k + ".json": Path("configs") / (k + ".json") for k in rules},
+        **{k + ".json": reports / (k + ".json") for k in docs},
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k + ".json.gz": digest(reports / (k + ".json.gz"))
+        for k in (
+            "tooth-motion",
+            "motion-trials",
+            "service-motion",
+            "crossed-motion",
+            "crossed-loads",
+        )
+    }
+    scripts = rebuild_digests("""
+        atompile.gear_service atompile.crossed_scores atompile.crossed_gears atompile.service_motion atompile.tooth_motion atompile.motion_trials atompile.five_loads atompile.brake atompile.service_loads atompile.tooth_launches atompile.indexed_motion atompile.load_tables atompile.limit_states atompile.rim_limits atompile.rim_signals atompile.gear_states atompile.shared_states atompile.free_states nanollm.workshop.limit_rows nanollm.workshop.signal_rows nanollm.workshop.five_loads nanollm.workshop.body_cuts nanollm.workshop.crossed_teeth nanollm.workshop.mixed_teeth nanollm.workshop.small_rim nanollm.workshop.body_archive nanollm.workshop.signal_archive nanollm.workshop.elastic_archive nanollm.rival.package nanollm.gears.turn_live
+    """)
+    proof = read(reports / "gear-service-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/service_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/gear-service.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong gear-service inputs or release identity")
+    test = read(reports / "crossed-gears.json")
+    load = read(reports / "crossed-loads.json")
+    motion = read(reports / "crossed-motion.json")
+    earlier = read(reports / "service-motion.json")
+    counts = dict(
+        plans=dict(settings=16),
+        rotors=dict(geometry=19),
+        trials=dict(crossed=6),
+        loads=dict(parents=96, crossed=48),
+        launches=dict(parents=3072, crossed=1536, lower=512),
+        paired=dict(parents=1536, crossed=768, lower=256),
+        scores=dict(middle=54),
+        states=dict(crossed=proof["states"]),
+    )
+    if (
+        proof["counts"] != counts
+        or proof["launches"] != 5120
+        or proof["rotor_atoms"] != 193262
+        or not 0 < proof["states"] <= 102
+        or not 9362 * proof["states"] <= proof["atom_records"] <= 10660 * proof["states"]
+        or proof["primary"] != test["primary"]
+        or proof["transfers"] != test["transfers"]
+        or proof["transfers"] != all(value > 0 for value in proof["primary"].values())
+        or test["sources"]
+        != {
+            "reports/" + k + ".json": sources[k + ".json"]
+            for k in ("motion-trials", "service-motion", "crossed-motion", "crossed-loads")
+        }
+        or test["plan"] != sources["crossed-gears-plan.json"]
+        or load["plan"] != test["plan"]
+        or motion["plan"] != test["plan"]
+        or motion["archive"] != raw["crossed-motion.json.gz"]
+        or earlier["archive"] != raw["service-motion.json.gz"]
+        or load["raw"] != raw["crossed-loads.json.gz"]
+        or set(proof)
+        != set(base)
+        | {
+            "dataset",
+            "counts",
+            "primary",
+            "transfers",
+            "states",
+            "atom_records",
+            "rotor_atoms",
+            "launches",
+        }
+    ):
+        raise ValueError("Changed crossed experiments")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -5256,6 +5366,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "gear-service": read(reports / "gear-service-dataset.json"),
         "repair-cycles": read(reports / "repair-cycles-dataset.json"),
         "repeated-loads": read(reports / "repeated-loads-dataset.json"),
         "gear-recovery": read(reports / "gear-recovery-dataset.json"),
@@ -5395,6 +5506,7 @@ def index(root, reports):
         root / "repeated-loads", reports, records["repeated-loads"], out["repeated-loads"]
     )
     repair_cycles(root / "repair-cycles", reports, records["repair-cycles"], out["repair-cycles"])
+    gear_service(root / "gear-service", reports, records["gear-service"], out["gear-service"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}
