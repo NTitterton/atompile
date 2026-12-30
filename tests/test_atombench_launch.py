@@ -97,3 +97,22 @@ def test_independent_comparison():
     for a in starts:
         for b in starts:
             assert game.breakdown(a, b) == grade.compare(a, b)
+
+
+def test_published_initial_observations_rebuild_the_text_packet():
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1] / "reports"
+    plan = (root / "launch-repair-plan.json").read_bytes()
+    data = (root / "launch-training.json").read_bytes()
+    assert files.digest(plan) == game.PLAN
+    assert files.digest(data) == "7296c87b2a8ef0e8e28c98c6336a71740839980a667ea3e6046a3c857677a973"
+    starts = game.inventory(
+        json.loads(plan), json.loads(data), (root / "launch-training.json.gz").read_bytes()
+    )
+    packet = game.transfer.lines(game.prepare(starts))
+    assert len(packet) == 107136 and files.digest(packet) == game.PACKET
+    assert len(packet.splitlines()) == 128
+    assert sum(bits.bit_count() for _, _, bits in starts) == 13472
+    assert files.digest(game.transfer.lines(game.prepare(starts[::-1]))) != game.PACKET

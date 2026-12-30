@@ -4985,3 +4985,7 @@ The five methods cast ten votes across two mass limits. Three of those votes rep
 ## 2026-12-30 · How often could one tooth fix a start?
 
 Repeated 3,229,696 launch estimates per pass in reverse traversal. For the 512 training drafts, 10,479 of 24,576 edits improve the pass count. With fallback, a random change would buy 1.278 more passes and a best change 5.709 on average. All 192 entries in the comparison table have observations. The 128 new drawings and 16 familiar examples supply only their starting masks. Alternative outcomes stay unmeasured until after the ballots are public.
+
+## 2026-12-30 · Publish the exact AtomBench launch inputs
+
+Regenerated all 128 prompts from the training archive and the observed starts of the new drafts, with no test actions or alternate measurements available. Of 16,384 initial starts, 13,472 passed the 20 fs screen. The 107,136 bytes of ordered JSON Lines have SHA-256 `9e971311db6f73af353668d46aad9e20264c197402efef89528109020ca292f9`. The test checks both content and order.

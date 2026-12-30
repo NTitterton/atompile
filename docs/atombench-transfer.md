@@ -50,6 +50,8 @@ The [portable reader](../src/atombench/launch.py) numbers the new test drafts `l
 
 Keep the 16 repeated examples out of this comparison. Check [which words and rotations were excluded](launch-repair.md#which-drawings-can-the-model-see). The original player sees a bit grid for the draft. The condition choices of the opposing policy inform training. They do not alter which launches the evaluator checks. These scores use 20 fs interpolated estimates. Finer grids and direct contact checks are separate evidence.
 
+The input file contains 107,136 bytes of UTF-8 JSON Lines with sorted keys, no extra spaces and a final newline. Its SHA-256 is `9e971311db6f73af353668d46aad9e20264c197402efef89528109020ca292f9`. We froze those bytes from the [original observations](../reports/launch-training.json) before recording the players’ choices and running any test edits. The drafts initially pass 13,472 of 16,384 starts.
+
 ## Evidence and reuse
 
 Both studies freeze decisions before reading the measurements used for grading. In Interiors, the independent force calculations can run while the designers train. In Launch, only draft measurements are available on the withheld split before the choices are published. Use [the exact experimental rules for Interiors](../configs/bounded-chains-3.json) and [Launch](../configs/launch-repair.json) when reconstructing the original comparisons.
