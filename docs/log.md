@@ -4795,3 +4795,7 @@ The original self-play model met the threshold on 49 of 1,320 decisions after co
 ## 2026-12-30 · Reserve the transfer prompts
 
 Encoded 84 distinct chains as independent contexts of 136 tokens. The 11,424 input token IDs matched the expected digest in a separate process. The Spark passed 28 focused tests with the live nomination check deferred. Each learned method receives no information from the full spring solves.
+
+## 2026-12-30 · A strong physical prior survives the split
+
+Single Chains guided self-play passed 38 of 1,320 test decisions with a shared prompt and 26 with full contexts. The physical prior alone passed 318 of 440 drawings. All 729 resamplings favored the prior on weakest-sector reward. The independent calculation and ledger matched and 85 checks passed on the Spark.

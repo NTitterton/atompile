@@ -211,3 +211,22 @@ The [predictions](../reports/single-choices.json) cover 440 drawings, 4,109 dist
 | Isolated, self-play | 306, 210, 209 |
 
 The guided self-play policies change 819 of 1,320 choices. This is large enough to matter for deployment. Use the two forms of inference as separate evaluations. A repeat with the same calculation alone cannot tell us whether the two approaches are interchangeable. The scores were sealed before comparing the choices with the measured responses.
+
+## Did an independent context fix the choice?
+
+**No.** The [graded experiment](../reports/single-chains.json) has a drop of 0.64751 in mean weakest-sector score for guided self-play relative to its own prior. It scored higher on eight drawings, tied on one and scored lower on 431. Every one of the 238 fixed-history drawings lost ground. Even among the 316 drawings with distinct chain descriptions the gap was −0.65296. The main score difference was negative in all 729 resamplings of the three training seeds and three search seeds, with extremes of −0.74112 and −0.52735.
+
+| Rule | Shared score | Shared passes | Full score | Full passes | Shared passes on shifted axes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GPT-OSS | −0.07542 | 0.45% | −0.14702 | 0.91% | 0.45% |
+| Prior | 0.54071 | 72.27% | 0.54071 | 72.27% | 65.68% |
+| Isolated, supervised | −0.17689 | 0.83% | −0.15351 | 1.36% | 0.83% |
+| Isolated, uniform opponent | −0.14161 | 0.15% | −0.14662 | 0.38% | 0.15% |
+| Isolated, self-play | −0.13441 | 0.15% | −0.14169 | 0.53% | 0.15% |
+| Guided, supervised | −0.11075 | 11.29% | −0.04176 | 13.56% | 11.29% |
+| Guided, uniform opponent | −0.11540 | 1.74% | −0.11519 | 1.97% | 1.74% |
+| Guided, self-play | −0.10680 | 2.88% | −0.11968 | 1.97% | 2.88% |
+
+One success requires 0.2% more stiffness on **every** sector. The prior passed 318 of 440 drawings, against 38 passes in 1,320 choices with a learned self-play correction. Computing each context in full reduced that to 26. The learned rule improves on the earlier list-based self-play by 0.03014 in average score with sharing, but passes less often. Both methods are far below the physical prior.
+
+Guided self-play had passed 2,285 of 2,988 training choices, compared with 660 of 996 for the prior. Reversing or interleaving a list now preserves each choice, yet the policy lost most of its effectiveness on new pairs. These data alone cannot distinguish memorization, a change in what the estimates mean, or numerical effects in prediction. The [per-drawing grades](../reports/single-chains.json.gz) include the baseline and both prediction paths.
