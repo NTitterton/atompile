@@ -4375,3 +4375,7 @@ Across four combinations of loads and shaft placements, the [five edits](fixed-r
 ## 2026-12-30 · Public gear histories
 
 Verified anonymous access to [Rim Histories](https://huggingface.co/datasets/nicktitterton/atompile/tree/rim-histories), including all 2,492 structures and a selective read. Rebuilt the public index of 47 additional datasets and 18 experimental model releases. The table guide agreed with the reader on 1,540 requests on desktop and on mobile.
+
+## 2026-12-30 · Check the new load and angle combinations
+
+The [Load Feedback grid](../reports/load-feedback-grid.json) holds 72,013,824 signed readings from 64 shaft settings at two phases. Reversing angles and loads gave identical results on the Spark. All 18,432 full-gear comparisons were exact. This record covers the measurements before choosing or scoring the new repairs.
