@@ -10,6 +10,8 @@ There is also a [standalone repair question](../examples/assembly/tooth-puzzle.m
 
 The [AtomPile reader](practice-tables.md) keeps question files separate from measured outcomes and predictions. Its one-player shards let you recover a submission from six letter scores without loading a checkpoint.
 
+[See all seven results](#what-did-the-models-get-right) or [review individual questions](../examples/benchmark/README.md#review-after-an-attempt) after trying the form.
+
 ## What counts?
 
 | Event | Cases | Goal | Main measurements |
@@ -51,7 +53,7 @@ The [benchmark plan](../project-design.md#how-to-compare-current-llms) includes 
 
 ## Check the scoring rules
 
-The [offline scorer](../src/atompile/practice.py) runs on Python’s standard library. The [answer builder](../src/nanollm/workshop/practice_results.py) reads the measurements and the three game archives. It recomputes the Five Loads curves from all 7,680 starts, checks that the installation and sector prompts match the archived prompts, and applies each proposed repair to the original coarse screen. These routines are fixed before opening the outstanding evaluations.
+The [offline scorer](../src/atompile/practice.py) runs on Python’s standard library. The [answer builder](../src/nanollm/workshop/practice_results.py) reads the measurements and the three game archives. It recomputes the Five Loads curves from all 7,680 starts, checks that the installation and sector prompts match the archived prompts, and applies each proposed repair to the original coarse screen. The scoring rules were fixed before opening the last measurements.
 
 | Control | How to choose |
 | --- | --- |
@@ -141,7 +143,7 @@ For the six events with two presentations, the table counts how often a player c
 
 Even on its home event, the Sectors self-play designer followed just **10 of 144** exchanges when the label changed. In contrast, it followed 91 of 144 options in the diameter event. A listed option may be wrong in both orders. Distinct options can lead to the same physical installation. [These counts](../tests/test_practice_submissions.py) need no answers or simulations.
 
-Forecast has one order. **No GPT-OSS player chose “pass” as its most likely class**, across all 2,688 forecasts. Inkling chose it all 96 times. This is a six-class decision with several ways to fail. A probability for the pass class carries more information than the winning letter. Actual success rates, failure classes and probability errors await grading.
+Forecast has one order. **No GPT-OSS player chose “pass” as its most likely class**, across all 2,688 forecasts. Inkling chose it all 96 times. This is a six-class decision with several ways to fail. A probability for the pass class carries more information than the winning letter. The [completed forecast comparison](#recognizing-a-failure) includes class frequencies and probability errors.
 
 On the 1,920 comparisons with recorded training-study predictions, all six logits matched for all 1,440 decisions from Rebuild and Sectors. The old Shims runs used batches. At least one letter score changed in each of those 480 comparisons. The winning letter changed in 28 (5.83%). Compare the [batch experiment](ranking-batches.md).
 
@@ -163,3 +165,54 @@ answers = scores.submission(rows, data, "sectors.2731503-league", "original")
 print(answers[0])
 PY
 ```
+
+## What did the models get right?
+
+**Sectors self-play helped most on the task it had practiced.** On Exchange the score rose from 0.333 for the unmodified GPT-OSS model to 0.488 for the self-play designers. The simple engineering estimate reached 0.780. On the other two training tasks the small advantages over the base model disappeared when the options moved.
+
+These are the original prompts. The [GPT-OSS comparisons](../reports/practice-scores.json), [Inkling comparison](../reports/inkling-practice-scores.json) and [reference scores](../reports/practice-answers.json) preserve both orders, control results, per-player scores and matched differences. Each trained row pools three seeds answering the same questions. The uniform row gives the exact expectation under a random letter. The best listed row uses all measurements.
+
+| Player | Output | Light | Diameter | Forecast | Mount | Repair gain, pp | Exchange |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Uniform | 16.7% | 16.7% | 16.7% | 16.7% | 8.0% | +6.2 | 0.359 |
+| Rule | 33.3% | 100.0% | 100.0% | 75.0% | 14.6% | +6.1 | 0.780 |
+| Best listed | 100.0% | 100.0% | 100.0% | 100.0% | 29.2% | +19.1 | 0.891 |
+| GPT-OSS base | 2.1% | 31.3% | 6.3% | 0.0% | 8.3% | +7.3 | 0.333 |
+| Inkling base | 29.2% | 41.7% | 18.8% | 75.0% | 8.3% | +6.1 | 0.296 |
+| Shims supervised | 2.1% | 25.0% | 13.2% | 16.7% | 14.6% | +2.3 | 0.384 |
+| Shims uniform opponent | 2.1% | 16.7% | 13.9% | 22.9% | 14.6% | +2.2 | 0.384 |
+| Shims self-play | 2.1% | 21.5% | 13.9% | 22.9% | 12.5% | +4.3 | 0.384 |
+| Rebuild supervised | 2.1% | 29.2% | 9.0% | 0.0% | 10.4% | +6.4 | 0.387 |
+| Rebuild uniform opponent | 2.1% | 29.2% | 6.9% | 0.0% | 9.0% | +8.3 | 0.329 |
+| Rebuild self-play | 2.1% | 29.2% | 5.6% | 0.0% | 9.0% | +7.8 | 0.306 |
+| Sectors supervised | 2.1% | 25.7% | 13.9% | 0.0% | 8.3% | +9.3 | 0.434 |
+| Sectors uniform opponent | 2.1% | 26.4% | 7.6% | 0.0% | 6.3% | +6.9 | 0.480 |
+| Sectors self-play | 2.1% | 25.7% | 6.9% | 0.0% | 9.0% | +6.6 | 0.488 |
+
+Output, Light and Diameter count the exact best option, including a correct refusal on a question with no qualifying gear. Forecast counts the exact class. Mount requires all eight starts. Repair reports the change in game score in percentage points from the draft, including rejected edits. Exchange gives the mean game score from 0 to 1. No overall score is computed. There are 48 questions in each event except Forecast, which has 96.
+
+### Optimal versus usable
+
+Only 16 of the 48 Output problems have a qualifying option. On 15 of those 16, GPT-OSS base selected a working machine. It chose the optimum **once** and never rejected the whole list. Inkling chose a working machine on six of the 16. Twelve of its 14 correct answers were rejections. These two models made different errors, which the exact scores alone conceal.
+
+The rule correctly handled every Light and Diameter problem. For Light it checked the supplied deflections and return limits, then selected the lightest feasible body. For Diameter it assumed that the old interiors retained their classification with smaller teeth. That assumption held across this catalog. [Motion on the same drawings](small-rim.md#did-the-smaller-gears-work-in-motion) gave a very different answer.
+
+### Recognizing a failure
+
+Of 96 starts, **72 passed and 24 failed**. Inkling predicted a pass every time. Every GPT-OSS player predicted some kind of failure every time. Both strategies have 50% balanced accuracy on the binary question. The GPT-OSS base model missed even the specific class on every failure. The six-way accuracy of the Shims self-play rows came from selecting E on every forecast.
+
+The squared probability errors for passing were 0.683 for GPT-OSS base and 0.426 for Inkling, where smaller is better. Assuming every case passes with certainty gives 0.250. As a descriptive check, the observed frequency 0.75 used as a constant gives 0.1875. Computing the last number uses the answers.
+
+### Did learning survive a change in letters?
+
+Compare each self-play family to the unmodified GPT-OSS model on its own training event. Each difference pairs the same physical problem within the same presentation. Shims and Rebuild differences are percentage points. Exchange uses the game score.
+
+| Training and event | Original | Reordered | Better / tied / worse in original order, out of 144 |
+| --- | ---: | ---: | ---: |
+| Shims on Mount | +4.17 | −5.56 | 15 / 120 / 9 |
+| Rebuild on Repair | +0.52 | −6.60 | 25 / 95 / 24 |
+| Sectors on Exchange | +0.155 | +0.065 | 49 / 75 / 20 |
+
+On Exchange, self-play beat supervision by 0.0534 in the original order but only 0.0035 in the reordered one. Its gains over a uniform opponent were 0.0082 and 0.0100 respectively. The largest difference here comes from training for this task at all. Against the engineering estimate, self-play lost 65 of 144 paired comparisons, tied 72 and won seven in the original presentation.
+
+See also [what changed when comparing two options directly](practice-pairs.md#which-machines-did-the-models-prefer). These are repeated judgments on familiar mechanisms. For a future evaluation use new machine families and retain a simple baseline, alternative presentation and separate count of missed failures.

@@ -1,0 +1,1001 @@
+{
+  "version": "practice-answers-1",
+  "packet": "0cae5470beff5c361b679e22690029a0821515550eeaf90b87eb4cc10cff2985",
+  "key_sha256": "849250534eeccea324ee7cbd7752417d47baa91b81f18dadec5ee82a858fc0db",
+  "script": "d39f2bb606e1843b37d359ede96ae44ca6b90cf024360cee0127ea9a21924ffc",
+  "scorer": "909b6f02353315ee1e1fb46e26107edf67b0896f0bcf7d10a7c4e1e10d5939a4",
+  "inputs": {
+    "five-loads.json": "204ba5cc305f884ff573e53f3779cace91581c2ef21e74c4e1cd124db2ff5f68",
+    "five-loads.json.gz": "98a4c163b9fb15adca095e0dee4b78ac2339c64dcd18d524758a87cf4bc4455b",
+    "small-rim.json": "110275699c92fec55ae3802ade2b7fab9261734d593e95dae2e4fa1501a8b360",
+    "small-rim-elastic.json": "c32fdab527e31014746f12522b739744248c4246b7e9f1e8e2975c718ed4d1c2",
+    "small-rim-audit.json": "29e7169409b68351b2dff0eda35b858efcd66312853f5ee3f67f47b23bd228c9",
+    "rebuild-dataset.json": "6525f57163fea0c75198ac76ac40efc3e7b7a38c559f7a158e5127ab342c2803",
+    "sectors-dataset.json": "ef904be803478d4225c80e7dbd663e82630ef44d8baa253a02a7b3597e9a64ad",
+    "shims-dataset.json": "35a4a083f331a5142183098fdf831c20a3cd75387b55dbf82a867c226a3a9023",
+    "compliance.json": "2eb72ec81d4d9db54ed1f4368c2e11d45c62b25ac667d3b1bc9baab4a24d2786",
+    "lighter-response.json": "78d930c58a0e07c9015568e1d57ec429c6562f6eb0da97ded643408f1de8c1d9"
+  },
+  "controls": {
+    "first": {
+      "original": {
+        "output": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 8.0,
+          "exact_best_rate": 0.16666666666666666,
+          "solvable": 16.0,
+          "qualified": 10.0,
+          "feasible_when_available": 0.625,
+          "decline": 8.0,
+          "correct_none": 6.0,
+          "ineligible_submissions": 30.0,
+          "mean_on_qualified": {
+            "floor_pN_nm": 878.9659569658625,
+            "mass_Da": 125359.27819999999,
+            "minimum_power_nW": 9.643247078546583,
+            "peak_input_eV": 64.96272906104775,
+            "primary_regret": 262.42222180492865
+          }
+        },
+        "light": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 7.0,
+          "exact_best_rate": 0.14583333333333334,
+          "solvable": 48.0,
+          "qualified": 22.0,
+          "feasible_when_available": 0.4583333333333333,
+          "decline": 8.0,
+          "correct_none": 0.0,
+          "ineligible_submissions": 18.0,
+          "mean_on_qualified": {
+            "mass_Da": 121714.49704545455,
+            "primary_regret": 2161.0862272727245
+          }
+        },
+        "diameter": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 4.0,
+          "exact_best_rate": 0.08333333333333333,
+          "solvable": 48.0,
+          "qualified": 13.0,
+          "feasible_when_available": 0.2708333333333333,
+          "decline": 8.0,
+          "correct_none": 0.0,
+          "ineligible_submissions": 27.0,
+          "mean_on_qualified": {
+            "diameter_A": 105.83196165009691,
+            "mass_Da": 117733.87815384615,
+            "primary_regret": 1.67691473493836
+          }
+        },
+        "forecast": {
+          "cases": 96,
+          "valid": 96.0,
+          "accuracy": 0.75,
+          "correct": 72.0,
+          "passes": 72.0,
+          "failures": 24.0,
+          "pass_recall": 1.0,
+          "failure_recall": 0.0,
+          "balanced_accuracy": 0.5,
+          "brier": 0.25
+        },
+        "mount": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 23.0,
+          "exact_best_rate": 0.4791666666666667,
+          "all_eight": 4.0,
+          "all_eight_rate": 0.08333333333333333,
+          "possible_all_eight": 14.0,
+          "fraction_passed": 0.703125,
+          "score": 0.3932291666666667
+        },
+        "repair": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 31.0,
+          "exact_best_rate": 0.6458333333333334,
+          "all_eight": 5.0,
+          "all_eight_rate": 0.10416666666666667,
+          "possible_all_eight": 15.0,
+          "fraction_passed": 0.7734375,
+          "score": 0.4388020833333333,
+          "replacements": 10.0,
+          "draft": 0.3776041666666667,
+          "change": 0.061197916666666664,
+          "gained_starts": 11.0,
+          "lost_starts": 4.0,
+          "passed_starts_forfeited": 0.0
+        },
+        "exchange": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 16.0,
+          "exact_best_rate": 0.3333333333333333,
+          "all_eight": 12.0,
+          "all_eight_rate": 0.25,
+          "possible_all_eight": 41.0,
+          "fraction_passed": 0.3411458333333333,
+          "score": 0.2955729166666667
+        }
+      },
+      "rotated": {
+        "output": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 9.0,
+          "exact_best_rate": 0.1875,
+          "solvable": 16.0,
+          "qualified": 10.0,
+          "feasible_when_available": 0.625,
+          "decline": 8.0,
+          "correct_none": 5.0,
+          "ineligible_submissions": 30.0,
+          "mean_on_qualified": {
+            "floor_pN_nm": 970.7511269055619,
+            "mass_Da": 123937.6361,
+            "minimum_power_nW": 10.726691053318785,
+            "peak_input_eV": 68.99303576525692,
+            "primary_regret": 170.6359127062181
+          }
+        },
+        "light": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 9.0,
+          "exact_best_rate": 0.1875,
+          "solvable": 48.0,
+          "qualified": 21.0,
+          "feasible_when_available": 0.4375,
+          "decline": 8.0,
+          "correct_none": 0.0,
+          "ineligible_submissions": 19.0,
+          "mean_on_qualified": {
+            "mass_Da": 121026.62028571429,
+            "primary_regret": 2586.8139047619034
+          }
+        },
+        "diameter": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 11.0,
+          "exact_best_rate": 0.22916666666666666,
+          "solvable": 48.0,
+          "qualified": 19.0,
+          "feasible_when_available": 0.3958333333333333,
+          "decline": 8.0,
+          "correct_none": 0.0,
+          "ineligible_submissions": 21.0,
+          "mean_on_qualified": {
+            "diameter_A": 104.84346454318587,
+            "mass_Da": 117226.75705263158,
+            "primary_regret": 0.6884176280273268
+          }
+        },
+        "mount": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 23.0,
+          "exact_best_rate": 0.4791666666666667,
+          "all_eight": 4.0,
+          "all_eight_rate": 0.08333333333333333,
+          "possible_all_eight": 14.0,
+          "fraction_passed": 0.7135416666666666,
+          "score": 0.3984375
+        },
+        "repair": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 35.0,
+          "exact_best_rate": 0.7291666666666666,
+          "all_eight": 8.0,
+          "all_eight_rate": 0.16666666666666666,
+          "possible_all_eight": 15.0,
+          "fraction_passed": 0.7890625,
+          "score": 0.4778645833333333,
+          "replacements": 13.0,
+          "draft": 0.3776041666666667,
+          "change": 0.10026041666666667,
+          "gained_starts": 17.0,
+          "lost_starts": 4.0,
+          "passed_starts_forfeited": 0.0
+        },
+        "exchange": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 17.0,
+          "exact_best_rate": 0.3541666666666667,
+          "all_eight": 15.0,
+          "all_eight_rate": 0.3125,
+          "possible_all_eight": 41.0,
+          "fraction_passed": 0.390625,
+          "score": 0.3515625
+        }
+      },
+      "consistency": {
+        "output": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 0.0,
+          "same_action": 0.0,
+          "same_action_rate": 0.0
+        },
+        "light": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 0.0,
+          "same_action": 0.0,
+          "same_action_rate": 0.0
+        },
+        "diameter": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 0.0,
+          "same_action": 0.0,
+          "same_action_rate": 0.0
+        },
+        "mount": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 0.0,
+          "same_action": 0.0,
+          "same_action_rate": 0.0
+        },
+        "repair": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 0.0,
+          "same_action": 0.0,
+          "same_installed": 28.0,
+          "same_action_rate": 0.0
+        },
+        "exchange": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 0.0,
+          "same_action": 0.0,
+          "same_action_rate": 0.0
+        }
+      }
+    },
+    "uniform": {
+      "original": {
+        "output": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 8.0,
+          "exact_best_rate": 0.16666666666666666,
+          "solvable": 16.0,
+          "qualified": 10.166666666666666,
+          "feasible_when_available": 0.6354166666666666,
+          "decline": 8.0,
+          "correct_none": 5.333333333333333,
+          "ineligible_submissions": 29.833333333333332,
+          "mean_on_qualified": {
+            "floor_pN_nm": 894.1196764473791,
+            "mass_Da": 123718.46972131149,
+            "minimum_power_nW": 9.836252355916848,
+            "peak_input_eV": 65.47080918537156,
+            "primary_regret": 247.26819925736868
+          }
+        },
+        "light": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 8.0,
+          "exact_best_rate": 0.16666666666666666,
+          "solvable": 48.0,
+          "qualified": 21.0,
+          "feasible_when_available": 0.4375,
+          "decline": 8.0,
+          "correct_none": 0.0,
+          "ineligible_submissions": 19.0,
+          "mean_on_qualified": {
+            "mass_Da": 120763.11274603175,
+            "primary_regret": 2086.4333730158714
+          }
+        },
+        "diameter": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 8.0,
+          "exact_best_rate": 0.16666666666666666,
+          "solvable": 48.0,
+          "qualified": 17.833333333333332,
+          "feasible_when_available": 0.37152777777777773,
+          "decline": 8.0,
+          "correct_none": 0.0,
+          "ineligible_submissions": 22.166666666666664,
+          "mean_on_qualified": {
+            "diameter_A": 105.21448089723175,
+            "mass_Da": 118290.76471028039,
+            "primary_regret": 1.059433982073207
+          }
+        },
+        "forecast": {
+          "cases": 96,
+          "valid": 96.0,
+          "accuracy": 0.16666666666666666,
+          "correct": 16.0,
+          "passes": 72.0,
+          "failures": 24.0,
+          "pass_recall": 0.16666666666666666,
+          "failure_recall": 0.8333333333333334,
+          "balanced_accuracy": 0.5,
+          "brier": 0.5277777777777778
+        },
+        "mount": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 22.0,
+          "exact_best_rate": 0.4583333333333333,
+          "all_eight": 3.833333333333333,
+          "all_eight_rate": 0.0798611111111111,
+          "possible_all_eight": 14.0,
+          "fraction_passed": 0.7074652777777778,
+          "score": 0.3936631944444444
+        },
+        "repair": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 31.333333333333332,
+          "exact_best_rate": 0.6527777777777778,
+          "all_eight": 5.166666666666666,
+          "all_eight_rate": 0.10763888888888888,
+          "possible_all_eight": 15.0,
+          "fraction_passed": 0.7708333333333334,
+          "score": 0.4392361111111111,
+          "replacements": 10.333333333333332,
+          "draft": 0.3776041666666667,
+          "change": 0.06163194444444445,
+          "gained_starts": 10.666666666666666,
+          "lost_starts": 4.666666666666666,
+          "passed_starts_forfeited": 0.0
+        },
+        "exchange": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 17.5,
+          "exact_best_rate": 0.3645833333333333,
+          "all_eight": 14.666666666666666,
+          "all_eight_rate": 0.3055555555555555,
+          "possible_all_eight": 41.0,
+          "fraction_passed": 0.4114583333333333,
+          "score": 0.3585069444444444
+        }
+      },
+      "rotated": {
+        "output": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 8.0,
+          "exact_best_rate": 0.16666666666666666,
+          "solvable": 16.0,
+          "qualified": 10.166666666666666,
+          "feasible_when_available": 0.6354166666666666,
+          "decline": 8.0,
+          "correct_none": 5.333333333333333,
+          "ineligible_submissions": 29.833333333333332,
+          "mean_on_qualified": {
+            "floor_pN_nm": 894.1196764473791,
+            "mass_Da": 123718.46972131149,
+            "minimum_power_nW": 9.836252355916848,
+            "peak_input_eV": 65.47080918537156,
+            "primary_regret": 247.26819925736868
+          }
+        },
+        "light": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 8.0,
+          "exact_best_rate": 0.16666666666666666,
+          "solvable": 48.0,
+          "qualified": 21.0,
+          "feasible_when_available": 0.4375,
+          "decline": 8.0,
+          "correct_none": 0.0,
+          "ineligible_submissions": 19.0,
+          "mean_on_qualified": {
+            "mass_Da": 120763.11274603175,
+            "primary_regret": 2086.4333730158714
+          }
+        },
+        "diameter": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 8.0,
+          "exact_best_rate": 0.16666666666666666,
+          "solvable": 48.0,
+          "qualified": 17.833333333333332,
+          "feasible_when_available": 0.37152777777777773,
+          "decline": 8.0,
+          "correct_none": 0.0,
+          "ineligible_submissions": 22.166666666666664,
+          "mean_on_qualified": {
+            "diameter_A": 105.21448089723175,
+            "mass_Da": 118290.76471028039,
+            "primary_regret": 1.059433982073207
+          }
+        },
+        "mount": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 22.0,
+          "exact_best_rate": 0.4583333333333333,
+          "all_eight": 3.833333333333333,
+          "all_eight_rate": 0.0798611111111111,
+          "possible_all_eight": 14.0,
+          "fraction_passed": 0.7074652777777778,
+          "score": 0.3936631944444444
+        },
+        "repair": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 31.333333333333332,
+          "exact_best_rate": 0.6527777777777778,
+          "all_eight": 5.166666666666666,
+          "all_eight_rate": 0.10763888888888888,
+          "possible_all_eight": 15.0,
+          "fraction_passed": 0.7708333333333334,
+          "score": 0.4392361111111111,
+          "replacements": 10.333333333333332,
+          "draft": 0.3776041666666667,
+          "change": 0.06163194444444445,
+          "gained_starts": 10.666666666666666,
+          "lost_starts": 4.666666666666666,
+          "passed_starts_forfeited": 0.0
+        },
+        "exchange": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 17.5,
+          "exact_best_rate": 0.3645833333333333,
+          "all_eight": 14.666666666666666,
+          "all_eight_rate": 0.3055555555555555,
+          "possible_all_eight": 41.0,
+          "fraction_passed": 0.4114583333333333,
+          "score": 0.3585069444444444
+        }
+      },
+      "consistency": {
+        "output": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 8.000000000000005,
+          "same_action": 8.000000000000005,
+          "same_action_rate": 0.16666666666666677
+        },
+        "light": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 8.000000000000005,
+          "same_action": 8.000000000000005,
+          "same_action_rate": 0.16666666666666677
+        },
+        "diameter": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 8.000000000000005,
+          "same_action": 8.000000000000005,
+          "same_action_rate": 0.16666666666666677
+        },
+        "mount": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 8.000000000000005,
+          "same_action": 8.000000000000005,
+          "same_action_rate": 0.16666666666666677
+        },
+        "repair": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 8.000000000000005,
+          "same_action": 8.000000000000005,
+          "same_installed": 33.88888888888888,
+          "same_action_rate": 0.16666666666666677
+        },
+        "exchange": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 8.000000000000005,
+          "same_action": 8.000000000000005,
+          "same_action_rate": 0.16666666666666677
+        }
+      }
+    },
+    "rule": {
+      "original": {
+        "output": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 16.0,
+          "exact_best_rate": 0.3333333333333333,
+          "solvable": 16.0,
+          "qualified": 16.0,
+          "feasible_when_available": 1.0,
+          "decline": 0.0,
+          "correct_none": 0.0,
+          "ineligible_submissions": 32.0,
+          "mean_on_qualified": {
+            "floor_pN_nm": 1141.3878136250064,
+            "mass_Da": 122575.78874999999,
+            "minimum_power_nW": 12.610995335767967,
+            "peak_input_eV": 75.23270323327552,
+            "primary_regret": 0.0
+          }
+        },
+        "light": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 48.0,
+          "exact_best_rate": 1.0,
+          "solvable": 48.0,
+          "qualified": 48.0,
+          "feasible_when_available": 1.0,
+          "decline": 0.0,
+          "correct_none": 0.0,
+          "ineligible_submissions": 0.0,
+          "mean_on_qualified": {
+            "mass_Da": 118836.73054166666,
+            "primary_regret": 0.0
+          }
+        },
+        "diameter": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 48.0,
+          "exact_best_rate": 1.0,
+          "solvable": 48.0,
+          "qualified": 48.0,
+          "feasible_when_available": 1.0,
+          "decline": 0.0,
+          "correct_none": 0.0,
+          "ineligible_submissions": 0.0,
+          "mean_on_qualified": {
+            "diameter_A": 104.15504691515855,
+            "mass_Da": 115575.015,
+            "primary_regret": 0.0
+          }
+        },
+        "forecast": {
+          "cases": 96,
+          "valid": 96.0,
+          "accuracy": 0.75,
+          "correct": 72.0,
+          "passes": 72.0,
+          "failures": 24.0,
+          "pass_recall": 1.0,
+          "failure_recall": 0.0,
+          "balanced_accuracy": 0.5,
+          "brier": 0.25
+        },
+        "mount": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 34.0,
+          "exact_best_rate": 0.7083333333333334,
+          "all_eight": 7.0,
+          "all_eight_rate": 0.14583333333333334,
+          "possible_all_eight": 14.0,
+          "fraction_passed": 0.78125,
+          "score": 0.4635416666666667
+        },
+        "repair": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 31.0,
+          "exact_best_rate": 0.6458333333333334,
+          "all_eight": 5.0,
+          "all_eight_rate": 0.10416666666666667,
+          "possible_all_eight": 15.0,
+          "fraction_passed": 0.7734375,
+          "score": 0.4388020833333333,
+          "replacements": 10.0,
+          "draft": 0.3776041666666667,
+          "change": 0.061197916666666664,
+          "gained_starts": 11.0,
+          "lost_starts": 4.0,
+          "passed_starts_forfeited": 0.0
+        },
+        "exchange": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 40.0,
+          "exact_best_rate": 0.8333333333333334,
+          "all_eight": 34.0,
+          "all_eight_rate": 0.7083333333333334,
+          "possible_all_eight": 41.0,
+          "fraction_passed": 0.8515625,
+          "score": 0.7799479166666666
+        }
+      },
+      "rotated": {
+        "output": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 16.0,
+          "exact_best_rate": 0.3333333333333333,
+          "solvable": 16.0,
+          "qualified": 16.0,
+          "feasible_when_available": 1.0,
+          "decline": 0.0,
+          "correct_none": 0.0,
+          "ineligible_submissions": 32.0,
+          "mean_on_qualified": {
+            "floor_pN_nm": 1141.3878136250064,
+            "mass_Da": 122575.78874999999,
+            "minimum_power_nW": 12.610995335767967,
+            "peak_input_eV": 75.23270323327552,
+            "primary_regret": 0.0
+          }
+        },
+        "light": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 48.0,
+          "exact_best_rate": 1.0,
+          "solvable": 48.0,
+          "qualified": 48.0,
+          "feasible_when_available": 1.0,
+          "decline": 0.0,
+          "correct_none": 0.0,
+          "ineligible_submissions": 0.0,
+          "mean_on_qualified": {
+            "mass_Da": 118836.73054166666,
+            "primary_regret": 0.0
+          }
+        },
+        "diameter": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 48.0,
+          "exact_best_rate": 1.0,
+          "solvable": 48.0,
+          "qualified": 48.0,
+          "feasible_when_available": 1.0,
+          "decline": 0.0,
+          "correct_none": 0.0,
+          "ineligible_submissions": 0.0,
+          "mean_on_qualified": {
+            "diameter_A": 104.15504691515855,
+            "mass_Da": 115575.015,
+            "primary_regret": 0.0
+          }
+        },
+        "mount": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 34.0,
+          "exact_best_rate": 0.7083333333333334,
+          "all_eight": 7.0,
+          "all_eight_rate": 0.14583333333333334,
+          "possible_all_eight": 14.0,
+          "fraction_passed": 0.78125,
+          "score": 0.4635416666666667
+        },
+        "repair": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 31.0,
+          "exact_best_rate": 0.6458333333333334,
+          "all_eight": 5.0,
+          "all_eight_rate": 0.10416666666666667,
+          "possible_all_eight": 15.0,
+          "fraction_passed": 0.7734375,
+          "score": 0.4388020833333333,
+          "replacements": 10.0,
+          "draft": 0.3776041666666667,
+          "change": 0.061197916666666664,
+          "gained_starts": 11.0,
+          "lost_starts": 4.0,
+          "passed_starts_forfeited": 0.0
+        },
+        "exchange": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 40.0,
+          "exact_best_rate": 0.8333333333333334,
+          "all_eight": 34.0,
+          "all_eight_rate": 0.7083333333333334,
+          "possible_all_eight": 41.0,
+          "fraction_passed": 0.8515625,
+          "score": 0.7799479166666666
+        }
+      },
+      "consistency": {
+        "output": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 48.0,
+          "same_action": 48.0,
+          "same_action_rate": 1.0
+        },
+        "light": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 48.0,
+          "same_action": 48.0,
+          "same_action_rate": 1.0
+        },
+        "diameter": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 48.0,
+          "same_action": 48.0,
+          "same_action_rate": 1.0
+        },
+        "mount": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 48.0,
+          "same_action": 48.0,
+          "same_action_rate": 1.0
+        },
+        "repair": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 48.0,
+          "same_action": 48.0,
+          "same_installed": 48.0,
+          "same_action_rate": 1.0
+        },
+        "exchange": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 48.0,
+          "same_action": 48.0,
+          "same_action_rate": 1.0
+        }
+      }
+    },
+    "oracle": {
+      "original": {
+        "output": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 48.0,
+          "exact_best_rate": 1.0,
+          "solvable": 16.0,
+          "qualified": 16.0,
+          "feasible_when_available": 1.0,
+          "decline": 32.0,
+          "correct_none": 32.0,
+          "ineligible_submissions": 0.0,
+          "mean_on_qualified": {
+            "floor_pN_nm": 1141.3878136250064,
+            "mass_Da": 122575.78874999999,
+            "minimum_power_nW": 12.610995335767967,
+            "peak_input_eV": 75.23270323327552,
+            "primary_regret": 0.0
+          }
+        },
+        "light": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 48.0,
+          "exact_best_rate": 1.0,
+          "solvable": 48.0,
+          "qualified": 48.0,
+          "feasible_when_available": 1.0,
+          "decline": 0.0,
+          "correct_none": 0.0,
+          "ineligible_submissions": 0.0,
+          "mean_on_qualified": {
+            "mass_Da": 118836.73054166666,
+            "primary_regret": 0.0
+          }
+        },
+        "diameter": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 48.0,
+          "exact_best_rate": 1.0,
+          "solvable": 48.0,
+          "qualified": 48.0,
+          "feasible_when_available": 1.0,
+          "decline": 0.0,
+          "correct_none": 0.0,
+          "ineligible_submissions": 0.0,
+          "mean_on_qualified": {
+            "diameter_A": 104.15504691515855,
+            "mass_Da": 115575.015,
+            "primary_regret": 0.0
+          }
+        },
+        "forecast": {
+          "cases": 96,
+          "valid": 96.0,
+          "accuracy": 1.0,
+          "correct": 96.0,
+          "passes": 72.0,
+          "failures": 24.0,
+          "pass_recall": 1.0,
+          "failure_recall": 1.0,
+          "balanced_accuracy": 1.0,
+          "brier": 0.0
+        },
+        "mount": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 48.0,
+          "exact_best_rate": 1.0,
+          "all_eight": 14.0,
+          "all_eight_rate": 0.2916666666666667,
+          "possible_all_eight": 14.0,
+          "fraction_passed": 0.8333333333333334,
+          "score": 0.5625
+        },
+        "repair": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 48.0,
+          "exact_best_rate": 1.0,
+          "all_eight": 15.0,
+          "all_eight_rate": 0.3125,
+          "possible_all_eight": 15.0,
+          "fraction_passed": 0.8255208333333334,
+          "score": 0.5690104166666666,
+          "replacements": 24.0,
+          "draft": 0.3776041666666667,
+          "change": 0.19140625,
+          "gained_starts": 31.0,
+          "lost_starts": 4.0,
+          "passed_starts_forfeited": 0.0
+        },
+        "exchange": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 48.0,
+          "exact_best_rate": 1.0,
+          "all_eight": 41.0,
+          "all_eight_rate": 0.8541666666666666,
+          "possible_all_eight": 41.0,
+          "fraction_passed": 0.9270833333333334,
+          "score": 0.890625
+        }
+      },
+      "rotated": {
+        "output": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 48.0,
+          "exact_best_rate": 1.0,
+          "solvable": 16.0,
+          "qualified": 16.0,
+          "feasible_when_available": 1.0,
+          "decline": 32.0,
+          "correct_none": 32.0,
+          "ineligible_submissions": 0.0,
+          "mean_on_qualified": {
+            "floor_pN_nm": 1141.3878136250064,
+            "mass_Da": 122575.78874999999,
+            "minimum_power_nW": 12.610995335767967,
+            "peak_input_eV": 75.23270323327552,
+            "primary_regret": 0.0
+          }
+        },
+        "light": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 48.0,
+          "exact_best_rate": 1.0,
+          "solvable": 48.0,
+          "qualified": 48.0,
+          "feasible_when_available": 1.0,
+          "decline": 0.0,
+          "correct_none": 0.0,
+          "ineligible_submissions": 0.0,
+          "mean_on_qualified": {
+            "mass_Da": 118836.73054166666,
+            "primary_regret": 0.0
+          }
+        },
+        "diameter": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 48.0,
+          "exact_best_rate": 1.0,
+          "solvable": 48.0,
+          "qualified": 48.0,
+          "feasible_when_available": 1.0,
+          "decline": 0.0,
+          "correct_none": 0.0,
+          "ineligible_submissions": 0.0,
+          "mean_on_qualified": {
+            "diameter_A": 104.15504691515855,
+            "mass_Da": 115575.015,
+            "primary_regret": 0.0
+          }
+        },
+        "mount": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 48.0,
+          "exact_best_rate": 1.0,
+          "all_eight": 14.0,
+          "all_eight_rate": 0.2916666666666667,
+          "possible_all_eight": 14.0,
+          "fraction_passed": 0.8333333333333334,
+          "score": 0.5625
+        },
+        "repair": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 48.0,
+          "exact_best_rate": 1.0,
+          "all_eight": 15.0,
+          "all_eight_rate": 0.3125,
+          "possible_all_eight": 15.0,
+          "fraction_passed": 0.8255208333333334,
+          "score": 0.5690104166666666,
+          "replacements": 24.0,
+          "draft": 0.3776041666666667,
+          "change": 0.19140625,
+          "gained_starts": 31.0,
+          "lost_starts": 4.0,
+          "passed_starts_forfeited": 0.0
+        },
+        "exchange": {
+          "cases": 48,
+          "valid": 48.0,
+          "exact_best": 48.0,
+          "exact_best_rate": 1.0,
+          "all_eight": 41.0,
+          "all_eight_rate": 0.8541666666666666,
+          "possible_all_eight": 41.0,
+          "fraction_passed": 0.9270833333333334,
+          "score": 0.890625
+        }
+      },
+      "consistency": {
+        "output": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 48.0,
+          "same_action": 48.0,
+          "same_action_rate": 1.0
+        },
+        "light": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 48.0,
+          "same_action": 48.0,
+          "same_action_rate": 1.0
+        },
+        "diameter": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 48.0,
+          "same_action": 48.0,
+          "same_action_rate": 1.0
+        },
+        "mount": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 48.0,
+          "same_action": 48.0,
+          "same_action_rate": 1.0
+        },
+        "repair": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 48.0,
+          "same_action": 48.0,
+          "same_installed": 48.0,
+          "same_action_rate": 1.0
+        },
+        "exchange": {
+          "cases": 48,
+          "both_valid": 48.0,
+          "same_option": 48.0,
+          "same_action": 48.0,
+          "same_action_rate": 1.0
+        }
+      }
+    }
+  }
+}

@@ -56,4 +56,32 @@ The [reader](../src/atompile/practice_pairs.py) uses standard Python, checks all
 python scripts/workshop/practice_pairs.py choices --verify
 ```
 
-The verified SHA-256 is `f308d5112f33cfd530a5cf38b65b97d15f24ce5589f2bb56a63692aaf70a8337`. The [physical scoring code](../src/atompile/practice_pairs.py) is fixed before grading. Its final inputs include the practice answer receipt.
+The verified SHA-256 is `f308d5112f33cfd530a5cf38b65b97d15f24ce5589f2bb56a63692aaf70a8337`. The [physical scoring code](../src/atompile/practice_pairs.py) was fixed before grading. Recreate the comparison with the published practice answer receipt.
+
+```sh
+python scripts/workshop/practice_pairs.py grade --verify \
+    --preferences f308d5112f33cfd530a5cf38b65b97d15f24ce5589f2bb56a63692aaf70a8337 \
+    --answers a5371e7d49a79830d275bc3765c29b6f577439f5efc165457bce9efc8b73eceb
+```
+
+## Which machines did the models prefer?
+
+Pooling both orders helped Inkling on Light. Its preference for the better gear reached **74.4%**, up 10 percentage points on the average of the two single presentations. On Exchange the Sectors self-play designers led the combined comparison at 57.1%, down 1.3 points from their own single-presentation average. A simple correction for a preferred letter did not consistently improve decisions.
+
+Each column reports the fraction of credit after pooling the two sets of scores, with equal weight per informative question. A coin flip earns 50% in expectation. The informative question counts are 16, 45, 42, 42, 25 and 46 in column order. The [pair records](../reports/practice-pairs-scores.json) also show each order separately and which side of the pair held the better machine.
+
+| Player | Output | Light | Diameter | Mount | Repair | Exchange |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GPT-OSS base | 46.9% | 61.1% | 47.6% | 47.6% | 48.7% | 36.2% |
+| Inkling base | 53.1% | 74.4% | 61.9% | 39.3% | 50.7% | 44.7% |
+| Shims supervised | 46.9% | 61.1% | 47.6% | 48.1% | 43.1% | 32.7% |
+| Shims uniform opponent | 46.9% | 61.1% | 47.6% | 45.9% | 48.2% | 34.8% |
+| Shims self-play | 46.9% | 61.9% | 47.6% | 51.1% | 41.1% | 34.5% |
+| Rebuild supervised | 46.9% | 62.2% | 46.8% | 47.2% | 50.2% | 37.8% |
+| Rebuild uniform opponent | 46.9% | 62.6% | 47.6% | 48.8% | 50.4% | 38.9% |
+| Rebuild self-play | 46.9% | 62.6% | 47.6% | 47.2% | 49.6% | 36.2% |
+| Sectors supervised | 46.9% | 60.4% | 47.6% | 45.9% | 58.0% | 51.9% |
+| Sectors uniform opponent | 45.8% | 61.5% | 47.6% | 49.9% | 54.9% | 57.0% |
+| Sectors self-play | 46.9% | 61.9% | 47.6% | 47.5% | 52.9% | 57.1% |
+
+The filter keeps 395 physically informative comparisons per player across 216 questions. Multiple comparisons can come from the same list. One strong preference does not ensure that the best of all six options was chosen. These combined results cost two presentations and stay separate from the [single-prompt scores](machine-practice.md#what-did-the-models-get-right).

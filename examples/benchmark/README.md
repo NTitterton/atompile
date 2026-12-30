@@ -13,7 +13,7 @@ Save one JSON object per line. The following lines demonstrate the format with a
 {"id":"forecast.000","answer":"E","probability":0.3}
 ```
 
-Only a forecast may include a probability. It gives the chance of **passing**, regardless of the letter selected. Without it, A implies a chance of one and every other choice implies zero. Missing and invalid submissions earn no credit. Make your choices on the original file before looking at the other order. The full answer key and standalone scoring instructions will follow the remaining simulation checks.
+Only a forecast may include a probability. It gives the chance of **passing**, regardless of the letter selected. Without it, A implies a chance of one and every other choice implies zero. Missing and invalid submissions earn no credit. Make your choices on the original file before looking at the other order. Open the [score and review instructions](#review-after-an-attempt) after finishing.
 
 The source drawings derive from Tom Moore’s [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3). Keep the [original notice](../../third_party/Diamond_Machine_Parts.LICENSE). The new practice questions are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
@@ -31,10 +31,22 @@ From the repository root, `python scripts/workshop/practice_form.py` checks the 
 
 ## Read an existing submission
 
-The [28 GPT-OSS players](../../docs/machine-practice.md#did-gpt-oss-follow-the-same-option) and [Inkling](../../docs/machine-practice.md#did-inkling-follow-an-option-when-it-moved) answered every prompt. For a blind attempt, submit both orders before reading their predictions. You can [recover the letters and pass probabilities](../../docs/machine-practice.md#read-a-submitted-decision-before-grading) with standard Python. The physical grading depends on the remaining launch tests.
+The [28 GPT-OSS players](../../docs/machine-practice.md#did-gpt-oss-follow-the-same-option) and [Inkling](../../docs/machine-practice.md#did-inkling-follow-an-option-when-it-moved) answered every prompt. For a blind attempt, submit both orders before reading their predictions. You can [recover the letters and pass probabilities](../../docs/machine-practice.md#read-a-submitted-decision-before-grading) with standard Python. The [event scores](../../docs/machine-practice.md#what-did-the-models-get-right) include the physical checks and both model families.
 
 ## Review after an attempt
 
 Save your progress before leaving the form. The separate [review tool](../../scripts/workshop/practice_review.py) uses that JSON file to compare your choices with any of the 29 published participants and the simple rule. It also works without an attempt. Each event shows its own primary score and all six outcomes for each problem. For a repair, the displayed starts belong to the machine kept after screening. Changing the proposed action can still leave the same draft installed.
 
-The review depends on the completed answer key and both model comparisons. It will be available after the remaining launch checks. Keep it closed during a blind attempt.
+Open [review.html](review.html) from the checkout or [save a copy](https://raw.githubusercontent.com/NTitterton/atompile/main/examples/benchmark/review.html) for offline use. This file contains the answers. Keep it closed during a blind attempt. Use the progress file from the practice form to include your own results.
+
+For the command line, run these examples from the repository root with Python 3.11 or newer. The first scores your exported answers. The others check one Sectors self-play player, Inkling and the engineering rule using the [answer key](key.json).
+
+```sh
+cd examples/benchmark
+python score.py my-original.jsonl --rotated my-rotated.jsonl
+python score.py answers.jsonl --rotated reordered.jsonl
+python score.py inkling.jsonl --rotated inkling-rotated.jsonl
+python score.py --control rule
+```
+
+The included GPT-OSS example uses `sectors.2731503-league`. The [full comparison](../../reports/practice-scores.json) includes each seed separately.
