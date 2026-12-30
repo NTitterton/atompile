@@ -4847,3 +4847,7 @@ Twenty-one checks passed on the Spark, with the published fit still to come. The
 ## 2026-12-30 · All four repairs returned across the service range
 
 Each passed 23 new cases and one repeated check. The 29-atom patch stayed within 3.46% of the original-to-displaced shape distance in all 204 observations. Edit 19 left 0.2085 millidegrees of twist margin. These four exploratory repairs were selected by screening and do not count as model successes. The Spark repeated the measurements and passed 21 checks. One related test waits on the separate model comparison.
+
+## 2026-12-30 · Preserve unusually large vault estimates
+
+The second attempt stopped at an input guard after completing 72 of 192 candidates. Nine unedited vaults had potential endpoints above the old limit. Freeze the range extension before any child loads, retain the old binning and report the impact separately. The selection and main comparison stay unchanged.

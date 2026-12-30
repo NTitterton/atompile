@@ -34,3 +34,9 @@ The main question uses the model trained throughout with the limit and an adapti
 The [first attempt](../configs/bounded-chains.json) stopped after all 64 spiral candidates, in the first eight vaulted ones. The assembly passed connectivity and chemistry checks but the spring solver detected an unrestrained mode in a starting wheel. It could not assign a reliable physical estimate. No child load case or model nomination had run.
 
 The [second protocol](../configs/bounded-chains-2.json) keeps the same 192 candidate wheels, seeds, order and swaps. It adds one eligibility condition. The starting wheel must admit both the whole-rim and sector calculations under the original numerical tolerances. Record every refusal, keep the first 32 eligible drawings per family and stop if there are too few. A child that fails still counts. This comparison only represents wheels with a well-defined baseline.
+
+## Some estimates exceeded the input limit
+
+The second attempt stopped in the group `vault.008` through `vault.015`. An endpoint estimate exceeded the old reader's limit of one billion ppm. Checking the whole-rim estimate on each starting drawing found nine vaults with at least one potential value over that limit. These are optimistic estimates with the parent displacement held fixed. A very large value may indicate a weak starting structure or an unreliable estimate. It does not establish an improvement in any sector.
+
+The [encoding amendment](../configs/bounded-chains-3.json) keeps all candidates and the original eligibility test. It accepts larger integers while retaining the exact unbinned values for selection and the net estimate control. The prior and GPT receive the original logarithmic bins, which saturate at 999. Zero out the estimates on the separate copy passed to the force solver. As before, the solver requires only geometry. Record which selected menus would have exceeded the old input limit before reading scores.
