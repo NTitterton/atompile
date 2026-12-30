@@ -183,6 +183,7 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [balanced-gears](https://huggingface.co/datasets/nicktitterton/atompile/tree/balanced-gears) | [Compare gears](docs/balanced-gears.md#how-to-compare-teeth-at-fixed-interior) with the same interior and different teeth |
 | [trimmed-gears](https://huggingface.co/datasets/nicktitterton/atompile/tree/trimmed-gears) | [Reconstruct each cut](docs/trimmed-gears.md#recover-the-chain-choices) and check twelve gears for deflection and recovery |
 | [tooth-launches](https://huggingface.co/datasets/nicktitterton/atompile/tree/tooth-launches) | [Compare the same start on two gears](docs/tooth-launches.md#compare-an-opening) and audit the choice of teeth |
+| [load-feedback](https://huggingface.co/datasets/nicktitterton/atompile/tree/load-feedback) | [Name the two hardest loads](docs/feedback-tables.md#compare-the-prompts) before trying one more pair of cuts |
 | [screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) | Inspect contact fields and approximate motions for ten gear pairs, 7.56 MB |
 | [cold-starts](https://huggingface.co/datasets/nicktitterton/atompile/tree/cold-starts) | Compare [4:1 drives](docs/bidirectional.md#could-the-same-drive-start-in-either-direction) on paired launches from rest, 4.84 MB |
 | [governor](https://huggingface.co/datasets/nicktitterton/atompile/tree/governor) | Replay 691,200 feedback decisions or [try new ones](docs/starting-speed.md#try-a-new-controller) on a 198,230-site drive |
@@ -201,6 +202,8 @@ The [rival-policies branch](https://huggingface.co/nicktitterton/nanollm/tree/ri
 [Pattern Players](https://huggingface.co/nicktitterton/nanollm/tree/pattern-players) contains 12 GPT-OSS-120B adapters to [choose sixteen teeth or test a design](docs/pattern-tables.md#run-a-designer). The test uses four shaft offsets. Each player sees the placement and load range before answering.
 
 [Pair Designers](https://huggingface.co/nicktitterton/nanollm/tree/pair-designers) contains twelve GPT-OSS-120B adapters to [choose one of 432 trials or a signed load](docs/pair-tables.md#run-a-designer).
+
+[Feedback Designers](https://huggingface.co/nicktitterton/nanollm/tree/feedback-designers) contains twelve GPT-OSS-120B adapters to [compare the two prompts for one trial](docs/feedback-tables.md#run-a-designer).
 
 [Combination Players](https://huggingface.co/nicktitterton/nanollm/tree/combination-players) includes 24 GPT-OSS-120B adapters to [choose all 16 cuts or a load](docs/tooth-combinations.md#recover-one-designers-move). The two prompts name each cut by physical shape or by its rank in individual tests.
 
@@ -244,6 +247,7 @@ python scripts/download_experiments.py sectors sector-players
 python scripts/download_experiments.py edit-ranking ranking-players
 python scripts/download_experiments.py whole-pattern pattern-players
 python scripts/download_experiments.py pair-trial pair-designers
+python scripts/download_experiments.py load-feedback feedback-designers
 python scripts/download_experiments.py tooth-combinations combination-players
 python scripts/download_experiments.py one-tooth tooth-repairers
 atompile verify artifacts/experiments/robust --index reports/experiments.json

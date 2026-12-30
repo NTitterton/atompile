@@ -1,5 +1,5 @@
 {
-  "registry": "679887db21afd098759da056e52fc9763af0aa840de7ea63d846fc21d4a97b89",
+  "registry": "b006a9ae6441c5509421bed848e5b0a6dcbf820bdb42b832121eb7d33f0c3952",
   "script": "d4d57dc7ee5b8ac02f70111a7a6fc53bfa4d475bb7517421c0e869a44aa65f37",
   "checks": {
     "robust": {
@@ -90,6 +90,16 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "load-feedback": {
+      "archive": "7682ecc20c42fc650bce62a08ad91146f7b42534",
+      "public": "c825586a751134114fad992b26b1cabc9e4d35c5",
+      "files": 239,
+      "bytes": 310117717,
+      "git": 40,
+      "lfs": 199,
+      "manifest": "dfbf3ee803d5877a99fb80ab169506805acd38afb6fe905f25eac7dac89faac5",
       "license_file": "LICENSE.md"
     },
     "tooth-launches": {
@@ -600,6 +610,16 @@
       "git": 14,
       "lfs": 3,
       "manifest": "3a3427b852a7fdd028d98cc2d8e8e627ade4e886eca0b03186fd07ba8fc35a0c",
+      "license_file": "LICENSE"
+    },
+    "feedback-designers": {
+      "archive": "945735c28c4ca55b0fe77c942e09f1d35179c222",
+      "public": "f80ae92a2781267bded2e194e88622d4838f8612",
+      "files": 57,
+      "bytes": 272467460,
+      "git": 36,
+      "lfs": 21,
+      "manifest": "3d207a9c8b6896eeb1c2ddd9b03ffe4b993bb844a0f6662e53cba489f050a6ea",
       "license_file": "LICENSE"
     },
     "pair-designers": {

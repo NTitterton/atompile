@@ -1262,6 +1262,10 @@ def ranking_adapter(folder, reports):
 
 
 def adapter(folder, name, reports, machines, robust):
+    if name == "feedback-designers":
+        from atompile import feedback_releases
+
+        return feedback_releases.adapter(folder, reports)
     if name == "pair-designers":
         from atompile import pair_releases
 
@@ -4761,6 +4765,12 @@ def tooth_launches(folder, reports, record, receipt):
         raise ValueError("Changed launches or estimates")
 
 
+def load_feedback_games(folder, reports, record, receipt):
+    from atompile import feedback_releases
+
+    feedback_releases.dataset(folder, reports, record, receipt)
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -4776,6 +4786,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "load-feedback": read(reports / "load-feedback-dataset.json"),
         "tooth-launches": read(reports / "tooth-launches-dataset.json"),
         "trimmed-gears": read(reports / "trimmed-gears-dataset.json"),
         "balanced-gears": read(reports / "balanced-gears-dataset.json"),
@@ -4898,6 +4909,9 @@ def index(root, reports):
     trimmed_gears(root / "trimmed-gears", reports, records["trimmed-gears"], out["trimmed-gears"])
     tooth_launches(
         root / "tooth-launches", reports, records["tooth-launches"], out["tooth-launches"]
+    )
+    load_feedback_games(
+        root / "load-feedback", reports, records["load-feedback"], out["load-feedback"]
     )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (

@@ -4899,3 +4899,7 @@ A [retrospective cross-check](site-preference.md#did-the-model-choose-the-wrong-
 ## 2026-12-30 · Change only the gain
 
 [The strength field explained more variation than location](site-preference.md#did-the-model-put-too-much-weight-on-position). At a fixed site the guided self-play players preferred 255 ppm to 8,191 ppm in 432 of 471 comparisons. They preferred 32,767 to zero in every comparison. The two repeats matched on all 118,064 readouts. Forty-one tests passed.
+
+## 2026-12-30 · Load feedback on the Hub
+
+Recovered a timed-out upload by confirming that the new branch still had its starting revision and committing smaller groups. Published `load-feedback` and `feedback-designers`. An anonymous Spark reader retrieved a single trial and then all the released tables. It reproduced the measurements and player results, and a separate check verified all twelve published adapters and 48,000 archived choices. The three training traces matched to a maximum mean discrepancy of 4.45 × 10⁻¹⁶ or less. The directory now covers 63 dataset editions with 303 tables and 840 splits. Both browser sizes checked 1,838 transfer selections. The five core datasets and seven core adapters retain their original data and weight revisions.

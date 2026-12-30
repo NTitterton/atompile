@@ -4,7 +4,17 @@ Each question in [Load Feedback](load-feedback.md) has two versions. One says ho
 
 ## Compare the prompts
 
-The [reader](../src/atompile/feedback_tables.py) uses the [AtomPile reader dependencies](data.md#install-just-the-reader). The example below uses the training case from [Pair Trial](pair-tables.md#propose-a-change). It works with the archive built below. The new test trials are withheld until all designer and tester choices are public.
+Get the [public load-feedback tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/load-feedback) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py load-feedback
+# To replay saved choices or run a live model
+python scripts/download_experiments.py feedback-designers
+export MODEL=artifacts/experiments/feedback-designers
+export MODEL_SHA=3d207a9c8b6896eeb1c2ddd9b03ffe4b993bb844a0f6662e53cba489f050a6ea
+```
+
+The [reader](../src/atompile/feedback_tables.py) uses the [AtomPile reader dependencies](data.md#install-just-the-reader). The example below uses the training case from [Pair Trial](pair-tables.md#propose-a-change). The two prompts share the same measurements. All test choices were committed before scoring the extra trials.
 
 ```python
 from pathlib import Path

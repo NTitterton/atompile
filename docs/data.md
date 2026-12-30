@@ -498,7 +498,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 57 additional datasets and 18 experimental model releases. The Spark verified all 4,413 files, 17,577,329,565 bytes. These folders live under `artifacts/experiments`. The datasets occupy 16,430,497,579 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 58 additional datasets and 19 experimental model releases. The Spark verified all 4,709 files, 18,159,914,742 bytes. These folders live under `artifacts/experiments`. The datasets occupy 16,740,615,296 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -553,6 +553,7 @@ The [research index](../reports/experiments.json) covers 57 additional datasets 
 | [balanced-gears](balanced-gears.md#which-files-do-i-need) | Interior repairs tested under different rim profiles, loads and interatomic interactions | Check [mass and shaft balance](balanced-rim.md) before testing compliance or [changing the teeth](two-rims.md) |
 | [trimmed-gears](trimmed-gears.md#recover-the-chain-choices) | Two search paths, 2,604 proposed cuts and 120 signed loads | Track the [nine openings](edge-trimming.md) and repeat each mass comparison |
 | [tooth-launches](tooth-launches.md#compare-an-opening) | Follow 6,656 tooth patterns from estimated motion to 4,096 direct launches | Read the [search protocol](indexed-motion.md) and follow the four selections and two controls across every launch |
+| [load-feedback](feedback-tables.md#compare-the-prompts) | 1,024 training requests shared with Pair Trial and 960 new test questions with both prompts, all trials and signed contact measurements | Compare two prompts on [the same mounting](load-feedback.md), then replay every game |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |
 | [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |

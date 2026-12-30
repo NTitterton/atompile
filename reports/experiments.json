@@ -56,6 +56,12 @@
       "files": 15,
       "bytes": 117635911
     },
+    "load-feedback": {
+      "kind": "dataset",
+      "sha256": "dfbf3ee803d5877a99fb80ab169506805acd38afb6fe905f25eac7dac89faac5",
+      "files": 239,
+      "bytes": 310117717
+    },
     "tooth-launches": {
       "kind": "dataset",
       "sha256": "a93eed40411187d006233058e36da2d18989fb10906d5e06d70f613af568a79d",
@@ -365,6 +371,13 @@
       "bytes": 5164176,
       "experiment": "gpt-oss-drive-selector-v1"
     },
+    "feedback-designers": {
+      "kind": "adapter",
+      "sha256": "3d207a9c8b6896eeb1c2ddd9b03ffe4b993bb844a0f6662e53cba489f050a6ea",
+      "files": 57,
+      "bytes": 272467460,
+      "experiment": "gpt-oss-feedback-designers-v1"
+    },
     "pair-designers": {
       "kind": "adapter",
       "sha256": "9651621fea3d7441da5cac2e91826c1926c96ca1c6e81e6e03f3cae5230ff0ac",
@@ -471,6 +484,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 4413,
-  "bytes": 17577329565
+  "files": 4709,
+  "bytes": 18159914742
 }
