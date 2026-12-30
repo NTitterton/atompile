@@ -36,3 +36,20 @@ python "$script" check
 ```
 
 The last command alone checks the published measurements and scores on a CPU.
+
+## What changed after preparation?
+
+**Both gears recovered on all ten pushes. Both still bent too far on every opposing pair.** The free cut could now be measured from its prepared zero. Both designs stayed in the 20–40 millidegree band under spread loading only. Neither qualifies across the eight opposed tests.
+
+| Load location | Repeated openings | Free cut | Free minus repeated |
+| --- | ---: | ---: | ---: |
+| 0 and 4 | 41.230 | 44.067 | +2.837 |
+| 1 and 5 | 41.669 | 41.597 | −0.072 |
+| 2 and 6 | 43.671 | 43.346 | −0.325 |
+| 3 and 7 | 41.247 | 44.711 | +3.464 |
+| Worst opposed | **43.671** | **44.711** | **+1.040** |
+| Spread over the rim | **37.696** | **38.988** | **+1.292** |
+
+Entries are maximum deflections along the load in millidegrees across the two directions. The free cut was stiffer on two of the four opposing pairs. The repeated design had the lower maximum under both ways of distributing torque. The predicted reversal failed. Preparation changed the repeated gear's original measurements by less than 0.000121 millidegrees on every test.
+
+The [results](../reports/conditioned-rim.json) and [state records](../reports/conditioned-rim.json.gz) include all 20 tests and releases. Independent processes on the same Spark reproduced the states in reverse order. The free design still lacks a converged original zero and remains outside the original ranking.

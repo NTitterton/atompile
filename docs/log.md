@@ -4003,3 +4003,7 @@ The adapter audit and repair exporter each encountered a reader that still expec
 ## 2026-12-30 · Seal 49 physical drawings and both scoring paths
 
 The [new angular grid](fixed-rim.md#run-the-new-grid) has 2,192 distinct site and drawing pairs, including 280 in the primary and register-specific lineups. Reproduced the roster and checked selection of worst settings, directions, recovery of both endpoints and calibration against complete assemblies on prior training angles. Of 30 Spark checks, 29 passed and one awaits measurements.
+
+## 2026-12-30 · Repeat the opposing pushes after matching the preparation
+
+Both gears returned to the [prepared state](conditioned-rim.md#what-changed-after-preparation) in all ten trials each. They stayed in the target band only under spread loading. The repeated design bent less in the worst case under both distributions of load. The predicted reversal failed. The free cut's original unresolved zero stays on record. Reverse execution matched all states on the same Spark. Of 106 related checks, 101 passed and five await the remaining trials and archives.
