@@ -1,0 +1,63 @@
+{
+  "version": "exchange-drive-1",
+  "question": "After moving six carbons on cut 34, does the repaired pair pass all 64 prescribed-speed starts as well as the signed loads at 1,070 pN nm?",
+  "scope": "Public follow-up. We know the static results, including one unresolved child trial. No cut-34 launch was used for selection. The earlier service drawings are known controls.",
+  "parent": "both-34",
+  "primary": "both-34-042",
+  "drawings": {
+    "both-34": 5,
+    "both-34-042": 8,
+    "both-34-123": 6,
+    "both-34-163": 6
+  },
+  "reference": [
+    "free-92",
+    "ring-90"
+  ],
+  "mass_mDa": 122294479,
+  "torque_pN_nm": 1070,
+  "settings": {
+    "span_A": 81.5,
+    "axial_A": -5.75,
+    "register": 5,
+    "pitch_ps": 42,
+    "pitches": 16,
+    "support_nN": 8,
+    "supply_cap_eV": 80,
+    "conditions": [
+      "moving_forward",
+      "moving_reverse",
+      "cold_forward",
+      "cold_reverse"
+    ],
+    "drivers": [
+      "speed",
+      "torque"
+    ],
+    "panels": {
+      "5fs": 0.005,
+      "1.25fs": 0.00125
+    }
+  },
+  "positions": 16,
+  "passes": 2,
+  "integrations": 1024,
+  "decision": "One eight-sign static pass and every relevant start at both steps. Speed is primary. Report torque and the union separately. Pair all gains and losses with the original trim, Free 92 and Ring 90. No static credit for a failed or unresolved sign.",
+  "sources": {
+    "reports/trim-exchange-plan.json": "f600ecf4ed34fc396be7196b477521fb068d3beded266f5b68d917495e85906e",
+    "reports/trim-exchange-choices.json": "a02eb501936f90c77a5afaec9e3cdbcd5eeb39f30492db9ad2eec0551ea4c6e7",
+    "reports/trim-exchange.json": "e38387a55dc30857dc37c1edd7a01cd469f2289c80e181134f2c0b1f9e1a9f91",
+    "reports/trim-exchange.json.gz": "cf15865f6e4f169c140a490dfc36d35df7645bde347ba9dc9be26af85eab070a",
+    "reports/trim-service-plan.json": "88dcc6b06977293f8992cd0e4f0cb9f1a8f552e2c0a4f9405dde7455b87c7c30",
+    "reports/trim-loads.json": "e38090cc2be5c85d38654dd159711a61c9dc5c3d1d1aa473af2ca2715661a4c1",
+    "reports/trim-loads.json.gz": "1919495f629c8d33d406f8dcb5367764cd52fcd0d0f8c32cf4b931db43ae74fa",
+    "reports/service-motion.json": "edf65014034caa798536b23b84a943f59b6cbceae1afba664718326c6054fd57",
+    "reports/service-motion.json.gz": "ea69d85817c3aa54a5b12927340b823836e60e79b3fa8c563168e54f6eccf61a",
+    "scripts/workshop/trim_transfer.py": "049a7af415124e59b5e140fa27fb4c5507eb38d950250d3d0c0ff398afc32fae",
+    "scripts/workshop/trim_drive.py": "ed1f1301d1176caa000a612996779a58e2b162398b6a2c2455635bbe689afe54",
+    "scripts/workshop/service_motion.py": "6cbb9bd89f79ed703e8f2a0e237f32ea72a918e5f307d5998b5115da1f048e68",
+    "src/atompile/trim_scores.py": "c9de17267753d3a08195474770cfb846b36a598eb4f538d6d64bbf8f13cb41e5",
+    "src/atompile/crossed_scores.py": "dfdfd28b26e574f7250a556b3f2348c17dad338d8a5e7e20955e77263fd18f0f",
+    "src/atompile/trim_transfer.py": "33893efeed15ac94eaf6919a4da9f92f5ac8a18649d27262fca81f4355b4ad71"
+  }
+}

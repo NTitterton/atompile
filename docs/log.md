@@ -5049,3 +5049,7 @@ Published [Gear Service](https://huggingface.co/datasets/nicktitterton/atompile/
 ## 2026-12-30 · Replay the exchange adapters twice
 
 Loaded the complete Open Exchange export on the Spark. The public-format weights reproduced all 795,140 scores for 11,440 predictions across two orders of 440 drawings. A fresh process repeated the comparison. The initial test suite found a fixture that assumed the archive was on the primary drive. Adapted the exchange and practice checks to use either user-supplied root. Duplicate or missing registered copies during an explicit multi-drive check are errors. All 155 tests passed with the optional releases. Without the secondary drive, 38 passed and three large-file checks skipped.
+
+## 2026-12-30 · Test the drive after moving six carbons
+
+Chose [the unchanged trim and all three nominated changes](exchange-drive.md) because the static study on cut 34 found a repair. The new question is whether move 42 clears every prescribed-speed start. The registration also requires the full steady torque comparison and paired results against Free 92 and Ring 90. Verified the original signed grades, frozen drawings, kernels and controls on the Spark. Before launching, 133 checks passed and three require future motion reports.
