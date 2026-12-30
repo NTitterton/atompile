@@ -87,3 +87,16 @@ Every entry uses the original 480 requests. None of the fixed drawings in this t
 Taking the model's answer from another displacement changed 1,312 of 1,440 drawings and 3,160 of 23,040 tooth decisions. Transferring the drawing lowered average worst-load cost by 4.20. It helped by 10.08 and 141.61 at the first two displacements and hurt by 13.54 and 121.34 at the others. Transferring Greedy and Independent hurt by 347.27 and 206.70 on average. The [control report](../reports/probe-baselines.json) includes the seed results and counts for all teeth. This comparison changes both coordinates and measurements. It leaves open the effect of changing measurements alone.
 
 [Fixed Rim](fixed-rim.md) asks a different design question. There the tester can select the single hardest mounting and load after seeing the gear.
+
+## Did the answers change?
+
+**Yes.** At the same printed coordinates, the unadapted designer submitted a different drawing in **1,343 of 1,440** swaps. In total 3,096 of 23,040 individual tooth decisions changed. That is a little over two teeth per swapped request. No tie between maximum scores was involved for that designer.
+
+| Shift in the source of feedback | Distinct drawings | Drawings changed out of 480 | Teeth changed out of 7,680 |
+| --- | ---: | ---: | ---: |
+| 0 | 71 | 0 | 0 |
+| 1 | 67 | 451 | 1,025 |
+| 2 | 73 | 447 | 1,048 |
+| 3 | 71 | 445 | 1,023 |
+
+Two independent runs on the same Spark agreed on all 1,290,240 individual scores across the ten designers and three testers. Shift zero reproduced the original model states and readings. The [decisions](../reports/probe-swap-choices.json) and [three new sets of raw scores](../reports/probe-swap-logits.json.gz) were fixed before evaluating their costs. Changing a decision does not tell us if matching the feedback improved the gear.

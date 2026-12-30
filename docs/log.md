@@ -4099,3 +4099,7 @@ In an independent Spark directory, the two synthetic checks passed. A third will
 Checked the [ten comparisons](training.md#does-training-the-tester-help) from seven published games. Both branches matched on updates, examples and token counts at every epoch in all 30 runs. Self-play beat its uniform branch eight times, tied four times and trailed 18 times. The only sweep for self-play was Edit Ranking with plain inputs. Whole Pattern improved from 35,734.17 after supervision to 34,510.53 under self-play, while the uniform branch reached 33,890.71. Lower costs are better.
 
 The Spark reproduced the summary twice and passed six checks, including changes to one branch’s training order, token, update or example count. This is a retrospective comparison across related experiments. There is no pooled score across physical objectives.
+
+## 2026-12-30 · Freeze the feedback substitutions
+
+Two runs of [Probe Swaps](probe-swaps.md#did-the-answers-change) agreed on 1,290,240 scores. All 480 original records matched with the feedback unchanged. At fixed printed displacements, the untouched checkpoint changed 1,343 drawings when given feedback from the other three displacements. Committed all ten designers’ decisions and three testers’ choices before evaluating the costs.
