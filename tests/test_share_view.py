@@ -92,3 +92,10 @@ def test_measured(view):
             )
             == data
         )
+
+    # Both signed values round to 40.00, but the positive one fails.
+    gear = next(item for item in data["bodies"] if item["id"] == "reinforced")
+    boundary = next(v for v in gear["tests"] if v["torque"] == gear["balanced"])
+    assert [round(x, 2) for x in boundary["angle"]] == [40.0, 40.0]
+    assert boundary["angle"][0] > 40 > boundary["angle"][1]
+    assert boundary["passed"] == [False, True]

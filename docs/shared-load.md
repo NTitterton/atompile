@@ -4,6 +4,8 @@ A gear bent by [39.61–39.69 millidegrees](reinforce.md#how-much-material-did-t
 
 Keep the three earlier drawings. Hold the same hub carbons. Give each drawing the same **nominal torque of 1,000 pN nm** in each direction. Now vary how we apply the force. The [main test](../configs/shared-load.json) is equal sharing over all eight sectors of the reinforced follower. We also test the parent before reinforcement and the earlier, slightly heavier design.
 
+[Explore the sector loads and the measured limits](../examples/assembly/sharing.html). Select a gear, distribute the torque and check the results for each direction. The figure below shows the predictions at 1,000 pN nm.
+
 [![Top views of the reinforced H16 with one sector, all sectors, or the four selected sectors loaded. Their projected responses are 165.23, 108.05 and 97.80 millidegrees.](../examples/assembly/sharing.png)](../examples/assembly/sharing.png)
 
 *The same 9,170 atoms in all three views. Orange carbons receive the load, the central gray carbons stay fixed, and the arrows indicate the sense of the applied torque. These are predictions from separate pushes at ±500 pN nm. The drawing shows the original coordinates.*
@@ -132,6 +134,6 @@ $$
 
 Both terms are nonnegative. The first is positive for every different split. This certifies the unique minimum for each fitted matrix. The [twelve calculations](../reports/shared-load-bounds.json) include the exact shares, multipliers, unused-sector residuals and values at both consecutive loads. Run `python scripts/workshop/rim_bounds.py --verify` to check the arithmetic.
 
-The guarantee concerns the stored response matrix. It cannot rule out nonlinear behavior in the full atomistic model. At a boundary a fraction of a millidegree can change the answer. [The boundary trial](rim-thresholds.md) measures the selected distribution again at nearby loads, including the predicted limit and the next increment.
+The guarantee concerns the stored response matrix. It cannot rule out nonlinear behavior in the full atomistic model. At a boundary a fraction of a millidegree can change the answer. [The boundary trial](rim-thresholds.md#which-signs-actually-passed) confirmed the crossing for two gears. On the reinforced gear one direction exceeded the target at 409 pN nm.
 
 </details>

@@ -3853,3 +3853,7 @@ The [ten load-path drawings](load-paths.md#did-a-repeating-shape-emerge-on-its-o
 ## 2026-12-30 · Lock the one-tooth decision and scorer
 
 The [paired submission and scoring checks](one-tooth.md#submit-before-scoring) passed 42 tests on the Spark, including signed errors across the tooth-15 seam, positions shared with the original probes and missed or clipped angles. Six checks await the fits, commitments and results. The ranked observations are common to both studies. The scorer requires the decisions from both before grading a repair.
+
+## 2026-12-30 · Find a case where rounding changes the answer
+
+[The boundary trial](rim-thresholds.md#which-signs-actually-passed) confirmed two of the three integer predictions. The reinforced gear gave 40.00143 millidegrees under positive 409 pN nm and 39.99931 under negative 409. Both signs passed at 408. All 24 releases recovered. Both passes agreed on the Spark and all 36 focused tests passed. The [offline comparison](../examples/assembly/sharing.html) includes 72 pairs of signed trials. Each load control reproduced its recorded assignment in both color modes. The generated comparison image matched the original illustration byte for byte.

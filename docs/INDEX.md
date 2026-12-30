@@ -42,7 +42,7 @@
 | [Can a reverse push restore the previous shape?](rim-reversal.md) | Start at the changed zero. Reverse the torque and release it. Check for two complete cycles on all 17 earlier misses. |
 | [Local bending and recovery](rim-arcs.md#what-changed-when-we-released-the-rim) | All three bodies returned after every load. None passed the prescribed deflection at any of eight locations. |
 | [Sharing a torque](shared-load.md) | Can several pushes on a free rim give enough resistance? The four selected sectors cut peak motion by 9.57% on the reinforced gear. All 30 pushes exceeded the ceiling. |
-| [Rim thresholds](rim-thresholds.md) | Test the predicted torque limits at consecutive settings. The balanced linear estimates are 388, 409 and 458 pN nm. |
+| [Rim thresholds](rim-thresholds.md) | The highest joint passes tested were 388, 408 and 458 pN nm. [Inspect the two signs at 409](../examples/assembly/sharing.html). |
 | [Opposed loads](opposed-loads.md) | Require the same gear to bend by the specified amount and recover on four axes, turning both ways. Compare repeated holes with a body cut site by site. |
 | [Load paths](load-paths.md#which-shapes-reached-the-atomistic-test) | Free cuts gave a stiffer spring network at four of five mass limits, even using at most the regular winner’s mass. Repeated openings led at the tightest limit. [Compare the ten bodies](../examples/assembly/paths.html). |
 | [Reading the direction of a load](warm-rim.md) | Can a moving rim distinguish positive from negative torque after heating? Compare the reference with two lighter gears under the same supports. [Score a single trace](rim-signals.md#guess-the-sign). |

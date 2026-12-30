@@ -21,6 +21,22 @@ The [prespecified test](../configs/rim-thresholds.json) has two requirements for
 
 Keep the two neighboring loads as diagnostics. Report every passing setting even if the list has a gap. A brief test near one crossing establishes neither a maximum over every possible contact layout nor the torque the gear could deliver while turning.
 
+## Which signs actually passed?
+
+At **409 pN nm** the estimate was 39.99958 millidegrees. The positive push gave **40.00143**, the negative push **39.99931**. That is a fail and a pass at the same nominal load. All three numbers round to 40.00. A score computed from the displayed two-decimal values would get this case wrong.
+
+[Try the same test](../examples/assembly/sharing.html) on the reinforced gear. Press **Test balanced sharing at 409 pN nm**. Then reduce the load to 408. Both signs passed at that setting. The moment after relaxation at +409 was +405.577 pN nm and at −409 it was −405.515 pN nm. The limits below refer to the nominal settings on the original drawing.
+
+| Design | Highest passing setting tested, pN nm | Peak there, mdeg | Next setting, pN nm | Peak there, mdeg | Predicted limit confirmed |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Parent | 388 | 39.95930 | 389 | 40.06230 | Yes |
+| Reinforced | 408 | 39.90364 | 409 | 40.00143 | No |
+| Earlier lightweight | 458 | 39.96738 | 459 | 40.05473 | Yes |
+
+The [full measurements](../reports/rim-thresholds.json) include every sign and both neighbors. The [scalar records](../reports/rim-thresholds.json.gz) contain the contact, force and release checks. All 24 pushes converged and returned. Eleven signed pushes were in band, making five settings with both signs in band. The largest absolute error of the displacement prediction was 0.00608 millidegrees or less. Both traversals reproduced every endpoint on the Spark.
+
+For a benchmark, compare the unrounded results with the band and report the distance to the boundary. A solver repeat on the same machine can reproduce a miss this small without establishing the physical precision of the force model. For an operating interval, test every required setting and report the smallest margin.
+
 ## Reproduce the comparison
 
 Use the [original sector states](rim-arcs.md#repeat-on-a-compatible-build) for `STATES`, including both independent passes. Set `LIBRARY` to the pinned serial shared library and `TRIALS` to a new directory. Each pass re-evaluates the energy and forces of the unloaded pose for each drawing before testing the individual loads. The independent repeat reverses the order of the drawings, load sizes and signs. Packing compares the exact coordinates and forces as well as the scalar results.

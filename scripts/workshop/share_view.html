@@ -52,7 +52,8 @@ aside{padding:14px 0 2px;min-width:0}
 .scale span:first-child{transform:none;left:0}.scale span:last-child{transform:none;right:0}
 #zone{color:var(--accent);font-weight:650}
 #observation{border-block:1px solid var(--rule);padding:12px 0;margin:13px 0 16px;min-height:93px}
-#observed{margin:3px 0;font-weight:590}
+#observed{margin:5px 0;font-weight:560;white-space:pre-line}
+#at-limit{margin-top:10px;color:var(--accent);font-size:.91rem}
 .small,.readings{font-size:.875rem}
 .muted{color:var(--faint)}
 #parts{display:grid;gap:2px;margin:8px 0}
@@ -99,6 +100,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.73rem}
 <figcaption id="drawing"></figcaption>
 <div style="text-align:center;margin-top:14px"><button type="button" id="save">Save a three-way comparison</button></div>
 <p id="limit" class="small"></p>
+<button type="button" id="at-limit" hidden></button>
 </figure>
 <aside>
 <div class="row"><label for="torque"><b>Nominal torque</b></label><label class="small"><input type="number" id="amount" min="1" max="1000" step="1" value="1000" aria-label="Nominal torque in piconewton nanometres"> pN nm</label></div>
@@ -288,7 +290,11 @@ function paint(){
 const extent=10*Math.ceil(Math.max(...book.bodies.flatMap(g=>g.matrix.flat()))/10);
 el("target").style.left=2000/extent+"%";el("target").style.width=2000/extent+"%";
 el("zone").style.left=3000/extent+"%";el("high").textContent=extent+" mdeg";
-const reading=x=>x===null?"unresolved":x.toFixed(3)+" mdeg";
+const reading=x=>x===null?"unresolved":x.toFixed(Math.min(Math.abs(x-20),Math.abs(x-40))<.05?5:3)+" mdeg";
+function outcome(trial,i){
+ if(trial.angle[i]===null)return "unresolved";
+ return reading(trial.angle[i])+(trial.passed[i]?" · pass":" · fail");
+}
 function display(){
  const g=drawing(),{value,readings,net,trial}=model(g,weights,level);
  const inside=value>=20&&value<=40;
@@ -301,12 +307,14 @@ function display(){
  }
  el("drawing").textContent=integer(g.atomCount)+" atoms shown · Pair mass "+integer(g.mass)+" Da";
  el("limit").textContent="At 1,000 pN nm the smallest predicted deflection for this drawing is "+g.best.toFixed(2)+" mdeg. With lateral force balanced, the model puts the upper limit at "+g.balanced+" pN nm.";
- el("answer").textContent=value.toFixed(3)+" mdeg";
+ el("answer").textContent=reading(value);
+ el("at-limit").hidden=!book.complete;
+ el("at-limit").textContent="Test balanced sharing at "+g.balanced+" pN nm";
  el("state").textContent=inside?"Within target":value<20?"Too little":"Too far";
  el("state").dataset.ok=inside?"yes":"no";
  el("needle").style.left=value*100/extent+"%";
  el("reaction").textContent=(net<.005?"Under 0.005":net.toFixed(2))+" pN of lateral force at the rim";
- el("observed").textContent=trial?"Positive "+reading(trial.angle[0])+" · Negative "+reading(trial.angle[1]):"No matching trial in this study";
+ el("observed").textContent=trial?"Positive "+outcome(trial,0)+"\nNegative "+outcome(trial,1):"No matching trial in this study";
  el("return").textContent=trial?trial.trial+" · "+trial.returned.filter(Boolean).length+"/2 recovered · "+trial.passed.filter(Boolean).length+"/2 passed":"Try one sector at 1,000 pN nm, or the balanced choice at "+g.balanced+" pN nm.";
  paint();
 }
@@ -317,6 +325,7 @@ function torque(v){
 book.bodies.forEach((g,i)=>{const option=document.createElement("option");option.value=i;option.textContent=g.label;el("gear").append(option)});
 el("gear").addEventListener("change",event=>{index=Number(event.currentTarget.value);choose(preset)});
 buttons.forEach(b=>b.addEventListener("click",()=>choose(b.dataset.key)));
+el("at-limit").addEventListener("click",()=>{choose("eight");torque(drawing().balanced)});
 el("torque").addEventListener("input",event=>torque(event.currentTarget.valueAsNumber));
 el("amount").addEventListener("input",event=>{
  const n=event.currentTarget.valueAsNumber;
