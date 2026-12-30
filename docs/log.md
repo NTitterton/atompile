@@ -5009,3 +5009,7 @@ The [Repair Cycles reader](repair-cycles.md) reconstructs the compact grades fro
 ## 2026-12-30 · Different directions in the transfer comparison
 
 The [crossed launches](crossed-gears.md#did-the-launch-advantage-transfer) repeated all 520,128,000 integration steps on the Spark. The indexed pattern added one pass on Ring 94 and cost three on Free 92. The test required gains on both. Every pattern passed all 64 speed-controlled starts on every body. At positions 3, 14 and 15 each body gained the reverse start from rest and lost the corresponding forward start with the torque drive. One pass at 5 fs failed at 1.25 fs and received no credit. The suite passed 43 checks.
+
+## 2026-12-30 · Check every rim excerpt against the follower
+
+The Spark reconstructed 4,270,448 atom records in 392 saved states, including 388 distinct state hashes. It recovered all 192 passes using only the compact tables and checked every patch against the full coordinates. Two audits agreed. The focused tests passed 157 checks and skipped one that needs the original conditioned gear directory. Fixed the small examples in both sequence guides to use the default table directory. Ran the Repeated Loads command in a fresh directory and recovered 24 releases from one Parquet file.

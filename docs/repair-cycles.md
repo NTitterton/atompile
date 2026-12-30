@@ -15,7 +15,7 @@ atompile download repair-cycles --table cycles descending --limit-mb 3
 ```python
 from atompile import repair_cycles as cycles
 
-db = cycles.evidence("artifacts/experiments/repair-cycles")
+db = cycles.evidence("artifacts/tables/repair-cycles")
 for step in cycles.cycles(db, "descending"):
     if step["role"] == "edit-19":
         print(step["index"], step["axis"], step["torque_pN_nm"],
@@ -32,7 +32,7 @@ The shape test uses all 406 pair distances between the [same 29 sites](rim-patch
 
 ## Check both paths
 
-Read the complete release below. For the first example alone you can omit the drawings and full states. Keep `plans`, `references` and both splits of `trials` and `cycles`. The reader also checks that each path starts with the exact first load and release from the independent experiment.
+Use the full release for the remaining examples. The full download goes under `artifacts/experiments`. Table downloads stay under `artifacts/tables`. For the first example alone you can omit the drawings and full states. Keep `plans`, `references` and both splits of `trials` and `cycles`. The reader also checks that each path starts with the exact first load and release from the independent experiment.
 
 ```python
 from atompile import repair_cycles as cycles

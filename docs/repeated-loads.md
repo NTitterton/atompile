@@ -13,7 +13,7 @@ atompile download repeated-loads --table cycles descending --limit-mb 3
 ```python
 from atompile import repeated_loads as runs
 
-db = runs.evidence("artifacts/experiments/repeated-loads")
+db = runs.evidence("artifacts/tables/repeated-loads")
 for step in runs.cycles(db):
     if step["role"] == "prepared":
         print(step["index"], step["axis"], step["torque_pN_nm"],
@@ -41,7 +41,7 @@ Get the [public repeated-loads tables](https://huggingface.co/datasets/nicktitte
 python scripts/download_experiments.py repeated-loads
 ```
 
-Use the full release for the remaining examples. For a smaller download the replay needs all the tables except `rotors` and `states`. The separate [steady patch study](steady-patch.md) retests four modifications that previously returned to shape A. It starts each load from a fresh copy. Those 96 independent cases include four screening observations seen during selection. Keep this analysis separate from [the original model comparison](gear-recovery.md).
+Use the full release for the remaining examples. The full download goes under `artifacts/experiments`. Table downloads stay under `artifacts/tables`. For a smaller download the replay needs all the tables except `rotors` and `states`. The separate [steady patch study](steady-patch.md) retests four modifications that previously returned to shape A. It starts each load from a fresh copy. Those 96 independent cases include four screening observations seen during selection. Keep this analysis separate from [the original model comparison](gear-recovery.md).
 
 ```python
 from atompile import repeated_loads as runs

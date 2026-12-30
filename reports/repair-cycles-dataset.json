@@ -1,0 +1,90 @@
+{
+  "kind": "dataset",
+  "sha256": "c99f6ec9cde956d38483773e28fdc3106bafb086e3aa6e857913726c38e5dfbb",
+  "files": 69,
+  "bytes": 195721943,
+  "counts": {
+    "cycles": {
+      "ascending": 96,
+      "descending": 96
+    },
+    "plans": {
+      "settings": 7
+    },
+    "references": {
+      "previous": 1
+    },
+    "rotors": {
+      "geometry": 5
+    },
+    "states": {
+      "ascending": 196,
+      "descending": 196
+    },
+    "trials": {
+      "ascending": 4,
+      "descending": 4
+    }
+  },
+  "card": "608bc94f93f9b10f802ac06e84259c8b1b00d01ee34c16f4dfea7632b5362800",
+  "package": "5271f215f503fb5cfa5fdd38dda76c244c301dcb02065ca50269cfc008c307b0",
+  "sources": {
+    "rules-repair-sequences.json": "8de68c1d05b44a2990309110b4607da32deb962f81915f1e01fe2de018915dc3",
+    "steady-patch.json": "3fdd2a0c97a4d0ef8e710f70bd8bae90b348da497a75800f1466070c4844460e",
+    "rim-patch-plan.json": "5dc77d266f507f9f7e4fb4df4be60148bece6ac74c5e2b051be6a456b0dc6d41",
+    "opposed-loads-plan.json": "8f48bbe30e7a1acd515cfe9028d7137ff294f4bd4b399d46a6a4482b71917410",
+    "return-exchange-plan.json": "f3770c122ee46577eea482a6333af4b3786252d86aa3d284d29e7c8376bd5037",
+    "service-loads-plan.json": "c4f4255efa288cc5b50ee2bcbddee6efbb1e76089bdcc46c850ce3ead7c0ffa9",
+    "repair-sequences.json": "d1e63d0c05f2f9ecb0d0e1efa56aa288c525fcf9163cd4e0872f0fd105809076",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.repair_cycles": "53b0641e5f2c6b8a18107dd766368c7925d81c21c13fcd7cd973a0354dbce38a",
+    "atompile.repair_sequences": "b786700a5492cebbc59a83fdd174dcda3d79723b098917c7e7990bc87cef2768",
+    "nanollm.workshop.sequence_archive": "cbf77a7c1ec92115e9cd6b6cbf053fa3543492604b5120d7d7ec42b1021c8f62",
+    "atompile.repeated_loads": "5f798f1067909c8de9c3dba34f1157017051383ad4e31c5d2564ef83f153d286",
+    "atompile.load_sequences": "517fbfe2f260e7408cc9f53727fcb6e5e6eddb666aa023ecd1b8f60b0ff12bdf",
+    "atompile.steady_patch": "0338b87a76a4bb895356d9a73e27d02a629f28bb21335f8856f304db4b4aada1",
+    "atompile.rim_patch": "8c8adf71decc7a6c8c3b03a04357f653db90d937dd71c737b2d0b36031f67282",
+    "nanollm.workshop.recovery_archive": "69b2e013aa0b54389b3308a433b0976f92281597d966c5a8e18d897fb3da889c",
+    "atompile.gear_recovery": "0fa0620bf734caa20609b46b5e127d3ffac4ba315559d0b50ba2c5d5d8544090",
+    "atompile.load_tables": "04fa083cc8ce41459402b1adc192628011d5d82b99b06e040a8301f0ea6f4028",
+    "atompile.prepared_gears": "0c80238c201b9d65a91053c02f2f8ca3be9d2e7e4355cef2d0a3cdd1f499381a",
+    "atompile.conditioned_rim": "9d8b46d8a38b0b526023e009072acf18694f868d3652dca62d34ed16a67bf4b5",
+    "atompile.return_scores": "f8ea923c03b3f3b16791a0fb94cdac4d9637be7326510d3be217d8adbb59c0e0",
+    "atompile.return_exchange": "caf98f3408e1c4655109170ef644ccc6043db5e53eb8939cb67a0f2c3953dbc6",
+    "atompile.flexible_exchange": "69e8b330beafccbacdc3cb13cb8c32621bb78d4f4b427cf4338e66d4f8fa4ac1",
+    "atompile.open_exchange": "8c62d46c92289d608a556928ae731018a7c7c97a7bc14b6787f02c29509b08c3",
+    "atompile.exchange_choices": "ade1ddb34aec46b55d50f4a6946038474223b3ff0b0a7ecf44b16ee0efc9ae0e",
+    "atompile.exchange_strategy": "63e9e63a7c1a587946bc4b8bbc588258fc684413b1ae7ef1535a79087047756f",
+    "atompile.exchange_panels": "c700d4cd9514a2438ce64ea5e871da441ead236abfec206372519f822be833ee",
+    "atompile.service_loads": "e21f6c8a0a18455e146842a287e09aacb890d2e8324c6aa2bd0c60a74833c5bb",
+    "atompile.rim_thresholds": "3cd4cc3db7180a98484c3544a684668c81e9a7d4b443a44be5adbb804272253c",
+    "atompile.rim_arcs": "a3600b2b5983313e3423b1e4c91a4757d91dc5b6322ce778c644b2555e942165",
+    "atompile.path_results": "f8270a65d892cd60c033b28ecdf2563b05f3aed88b6cc26bac57f20c10455f2d",
+    "atompile.opposed_loads": "f131a8f377b7f8943f30e9ca73755fd8e27eda521b8fc1665455bdf7321d6212",
+    "atompile.rim_limits": "3cd47d6331747566edec04f8c0a9089809054c6274836401eaa57b433e67db88",
+    "atompile.rim_signals": "08a45fcaadd7ea8faebbe77d88b77d7d953cb4005892d01acff4880006091342",
+    "atompile.limit_states": "9e8bc24861a0e317025a5d38f892820386702b3c63ebe1640f10d9b149536582",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "atompile.free_states": "9ead6f76d54400cc7897d44d0586a59322f2b03d815b80c8b999d825f140bd0d",
+    "atompile.shared_states": "da5c8fca62f81709112575c73c983d3536f640acbd3b2dcfa5d297f30ecc1e0f",
+    "nanollm.workshop.limit_rows": "9c381999ec5398c18ae0224949def2afa19f7e3dcfe39a1ad473a60f2d4ba831",
+    "nanollm.workshop.five_loads": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8",
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "nanollm.workshop.signal_rows": "0676a1dc338ff9b93d2ff41ff1c80e562e1331bc918f8ef6d71767f68f4b76d6",
+    "nanollm.workshop.patches": "ea3978f18f921b1e66dc0d93903e603a415716753cf8e503f00201751d2c44a6",
+    "nanollm.workshop.signal_archive": "b5899dec89a8900976d01ea7df2061eb0d81a554e6f0c539a3056683cc09674c",
+    "nanollm.workshop.elastic_archive": "b2ad895ad4be0c0f8d4c1398f98d5bf8dfce4542e7cd13bc6e6c66fca4dd6c6b",
+    "nanollm.workshop.elastic_points": "cb71b4daf58f528a183b50935e57466d8f09943d8e8b5929847b55d4f26d5177",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b"
+  },
+  "raw": {
+    "steady-patch.json.gz": "7c82dc75eae14ac1f52041ffdbf3aaa2c632434c7c9d90b90e70f0ea290f39aa",
+    "repair-sequences.json.gz": "1d15aed5965574fe529ffd49129c5c62712ecb1ff931ee6b3be3958bcdce1bde"
+  }
+}
