@@ -45,3 +45,34 @@ python "$script" check --plan "$PLAN"
 ```
 
 Use `tokens` to create a missing question file, and `record` before `verify` when collecting new outputs. The [reader](../src/atompile/site_preference.py) keeps exact ties in a separate count. The denominator for the comparison at different sites is 157 × 156 ordered pairs. The comparison at the same site has 157 pairs. Neither count gives the number of distinct gears.
+
+## Did the model choose the wrong cut or the wrong fill?
+
+**The fill scores did most of the damage on the 440 evaluation drawings.** Keep the learned cut scores but restore the prior on every fill and the pass count rises from 38 to 732. Keeping the learned fills and restoring the prior on the cuts gives only 40 passes. The prior alone still wins with 954.
+
+We recomputed every allowed sum of a cut score and a fill score, using either the learned rating or its initial physical prior on each side. The same physical order resolves ties. Both endpoints may change when we replace one set of scores. This is a retrospective diagnosis on the original [Single Chains](single-chains.md) splits. It introduces no new force calculations.
+
+| Source of cut scores | Source of fill scores | Training, out of 2,988 | Test, out of 1,320 | Same test with separate contexts, out of 1,320 |
+| --- | --- | ---: | ---: | ---: |
+| Prior | Prior | 1,980 | **954** | **954** |
+| Learned | Prior | 1,939 | 732 | 745 |
+| Prior | Learned | 2,220 | 40 | 16 |
+| Learned | Learned | **2,285** | 38 | 26 |
+
+Each count covers three seeds. The prior repeats the same decision once per seed. On the main test the learned designer lost 916 passes and gained none. If we restore the prior's fill scores, 664 of the lost passes return. Other changes affect drawings where both policies had already passed or both failed. With the load sectors rotated half a step, the four counts in table order become 867, 769, 40 and 38.
+
+### How the two changes interact
+
+On the main test, adding the learned fill scores first cost 914 passes. Adding them after the learned cut scores cost 694. Averaging the two orders attributes **804 of 916 lost passes** to the fill scores and 112 to the cuts. On the training drawings the same calculation attributes **293 of 305 extra passes** to fills. This accounting rule divides any interaction equally. It describes these saved policies on these drawings.
+
+Only 358 complete descriptions occurred in both splits. Even for these, the adapted scores from training and deployment differed. The largest absolute difference across those labels and three seeds was 2.974 with the shared instruction and 5.004 with separate full contexts. The [report](../reports/chain-diagnosis.json) records these discrepancies. The comparison uses the actual score matrices for each split.
+
+### Reproduce the endpoint comparison
+
+Use the complete `open-exchange` and `chain-players` snapshots under `artifacts/experiments` or use `--dataset` and `--weights` for other locations. The [reader](../src/atompile/chain_diagnosis.py) verifies both manifests, the mapping from descriptions to rows, the recorded test choices and the signed gain arrays. It uses only saved logits.
+
+```sh
+python scripts/workshop/chain_diagnosis.py
+```
+
+Use `--record` with a fresh target to rebuild the report.

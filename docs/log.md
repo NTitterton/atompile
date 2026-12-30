@@ -4891,3 +4891,7 @@ Verified all 2,508 distinct input strings in two passes. There are 424 matches t
 ## 2026-12-30 · Where eight carbons go
 
 The [gallery](../examples/assembly/README.md#can-a-repair-keep-the-original-shape) now includes every attempted swap. The first push is the same for all 88. Its verdict stays separate from the four later series. Eighteen tests passed on the Spark. Two JavaScript checks verified all 88 bond counts plus the controls and reported results for 15 representative selections at two widths and color schemes.
+
+## 2026-12-30 · Why the exchange scores reversed
+
+A [retrospective cross-check](site-preference.md#did-the-model-choose-the-wrong-cut-or-the-wrong-fill) of all three seeds attributes 804 of 916 lost passes to the fill scores when both substitution orders have equal weight. On training drawings those same scores account for 293 of the 305 additional passes. Replaying the two staged snapshots reproduced the complete report twice. Forty tests passed and one awaits the controlled GPU comparison.
