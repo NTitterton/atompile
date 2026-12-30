@@ -42,3 +42,13 @@ python scripts/workshop/crossed_gears.py verify
 ```
 
 The `validate` mode computes the inputs without writing a plan. Use `record` only when the plan is missing.
+
+The [locked plan](../reports/crossed-gears-plan.json) repeated exactly on the Spark. Each program has 4,832 atoms outside 32 Å. The hub contains 1,587 atoms across all six drawings. The rigid launches use the actual moment of inertia of each drawing.
+
+| Interior | Follower atoms | Uniform spring estimate at 1,000 pN nm, mdeg | Indexed estimate, mdeg |
+| --- | ---: | ---: | ---: |
+| Free 92 | 10,485 | 30.99–33.92 | 30.99–33.94 |
+| Ring 94 | 10,660 | 32.75–36.24 | 32.75–36.27 |
+| Search 296 | 9,362 | 84.35–109.45 | 84.44–109.46 |
+
+The estimate uses the calibration load of 1,000 pN nm. The later static test uses 1,070. All sixteen predictions for the search body extrapolate beyond the controls. None of the 32 others does. The wide gap between bodies and tiny gap between tooth patterns are predictions of the spring model. The atomistic tests can show whether that ordering holds.

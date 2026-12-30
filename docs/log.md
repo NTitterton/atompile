@@ -4707,3 +4707,7 @@ The [launch policy reader](launch-repair.md#choose-one-tooth-with-a-trained-play
 ## 2026-12-30 · Can the tooth pattern travel?
 
 Fixed a [six-drawing crossover](crossed-gears.md) for 1,070 pN nm. The patterns are the same cut repeated sixteen times and the predicted winner of the 925 pN nm search. Compare them separately on two service interiors. Keep the original search interior as a control. Geometry and fixture checks on the Spark recovered the old designs and found identical exteriors of 4,832 atoms across interiors within each pattern. New tooth cuts change which sites carry loads. No static grades transfer to the new drawings. The selection used earlier predictions and parent static grades, ahead of the launch results on the parents or 925 pN nm nominees.
+
+## 2026-12-30 · Six crossed drawings reconstructed
+
+The repeated Spark build produced identical fixture records for each word across the three interiors. The initial test counted four fields and omitted the distributed calibration field. After checking the names of all five fields, 35 tests passed. Only the four opposite pairs enter the signed trials. At the 1,000 pN nm calibration point the spring estimate extrapolates on all sixteen directions of the original search gear and neither new interior.
