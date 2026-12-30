@@ -1,5 +1,5 @@
 {
-  "registry": "728fa06ba97752aca55d906590bcd422f39a2a068359c92de8b3beda409b144b",
+  "registry": "0535189ca01ab24e65c2c8e722ccafd1175ede0f669b5da8298ae2efdc682ad2",
   "script": "d4d57dc7ee5b8ac02f70111a7a6fc53bfa4d475bb7517421c0e869a44aa65f37",
   "checks": {
     "robust": {
@@ -90,6 +90,16 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "open-exchange": {
+      "archive": "e3f499b0de5d5edaf6f9ea6e723d53eb2adbac86",
+      "public": "a6d78845fea5a172e01103524f5a3e4e9839f91f",
+      "files": 25,
+      "bytes": 22714385,
+      "git": 18,
+      "lfs": 7,
+      "manifest": "ee2767b61b50804e1b990a0a236d82351473faeff57af9def2c21e8864d7556d",
       "license_file": "LICENSE.md"
     },
     "gear-service": {
@@ -660,6 +670,16 @@
       "git": 14,
       "lfs": 3,
       "manifest": "3a3427b852a7fdd028d98cc2d8e8e627ade4e886eca0b03186fd07ba8fc35a0c",
+      "license_file": "LICENSE"
+    },
+    "exchange-players": {
+      "archive": "a7217239c36dcf0f74b1940aad9e1dd0af73db81",
+      "public": "8dc6a293c17dfee617f1e56c23d8fb6ce616ea46",
+      "files": 47,
+      "bytes": 69099781,
+      "git": 26,
+      "lfs": 21,
+      "manifest": "b62bb3cf40c0666178283ed677feb28e21d704278861824b59d80961ec936a65",
       "license_file": "LICENSE"
     },
     "feedback-designers": {

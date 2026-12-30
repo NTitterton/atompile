@@ -1262,6 +1262,10 @@ def ranking_adapter(folder, reports):
 
 
 def adapter(folder, name, reports, machines, robust):
+    if name == "exchange-players":
+        from atompile import exchange_release
+
+        return exchange_release.adapter(folder, reports)
     if name == "feedback-designers":
         from atompile import feedback_releases
 
@@ -5351,6 +5355,12 @@ def gear_service(folder, reports, record, receipt):
         raise ValueError("Changed crossed experiments")
 
 
+def open_exchange_games(folder, reports, record, receipt):
+    from atompile import exchange_release
+
+    exchange_release.dataset(folder, reports, record, receipt)
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -5366,6 +5376,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "open-exchange": read(reports / "open-exchange-dataset.json"),
         "gear-service": read(reports / "gear-service-dataset.json"),
         "repair-cycles": read(reports / "repair-cycles-dataset.json"),
         "repeated-loads": read(reports / "repeated-loads-dataset.json"),
@@ -5507,6 +5518,9 @@ def index(root, reports):
     )
     repair_cycles(root / "repair-cycles", reports, records["repair-cycles"], out["repair-cycles"])
     gear_service(root / "gear-service", reports, records["gear-service"], out["gear-service"])
+    open_exchange_games(
+        root / "open-exchange", reports, records["open-exchange"], out["open-exchange"]
+    )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

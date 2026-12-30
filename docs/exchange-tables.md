@@ -1,14 +1,24 @@
 # Play a carbon exchange from the tables
 
-The [Open Exchange study](open-exchange.md) is building this dataset. Each player makes one decision. The designer combines two surface changes. The tester attacks one of eight parts of the gear. The [reader](../src/atompile/exchange_tables.py) can settle every legal match on CPU using stored measurements.
+Use these tables to reproduce [Open Exchange](open-exchange.md). Each player makes one decision. The designer combines two surface changes. The tester attacks one of eight parts of the gear. The [reader](../src/atompile/exchange_tables.py) can settle every legal match on CPU using stored measurements.
 
 ## Which carbon sites can I trade?
 
 The `games` table contains the starting gear, both prompt orders and the list of legal moves. Each move is one row in `pairs`. The two integers index `chains`, first a cut then a fill. Both indices start at zero. The chain lists the site numbers in the reference gear, sign (−1 for a cut, +1 for a fill), angle in degrees, radius and height in tenths of an ångström, and a magnitude estimated from the parent displacement in parts per million. The model sees rounded and binned values in the [prompt](open-exchange.md#what-does-the-model-see).
 
-Give a model just the prompt. Give its decoder the allowed pairs. Keep the body, all measurements, and the other players’ scores out of the model input. The stock comes from the same lattice as [Sectors](sectors.md). These are new evaluation exchanges on **known parents**. The study excludes earlier test actions and related training edits in both directions. Treat the data as public practice after release.
+Give a model just the prompt. Give its decoder the allowed pairs. Keep the body, all measurements, and the other players’ scores out of the model input. The stock comes from the same lattice as [Sectors](sectors.md). These are new evaluation exchanges on **known parents**. The study excludes earlier test actions and related training edits in both directions. These are public practice data.
 
 ## Play on CPU
+
+Get the [public open-exchange tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/open-exchange) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py open-exchange
+# For live model inference only
+python scripts/download_experiments.py exchange-players
+export PLAYERS=artifacts/experiments/exchange-players
+export MODEL=b62bb3cf40c0666178283ed677feb28e21d704278861824b59d80961ec936a65
+```
 
 Use the checkout with its Python dependencies. Supply the local folder with `manifest.json` and its trusted SHA-256. Only `games/train` and `measurements/train` are required for this example. Zero ratings choose the first legal move. A policy can supply one real number per chain instead.
 

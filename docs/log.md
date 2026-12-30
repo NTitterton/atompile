@@ -5065,3 +5065,7 @@ Reconstructed the [three trim probes and four equal-mass drawings](gallery-motio
 ## 2026-12-30 · The learned tester and the uniform tester
 
 Fitted all twelve launch adapters on the Spark. The [training-only reward](launch-repair.md#what-the-players-learned-on-the-training-drawings) was 0.599 for self-play and 0.601 for the uniform opponent. The first CPU auditor verified all 1,536 designer steps, then could not write its own source digest because a local result dictionary hid the imported checker. Renamed that local variable and reran the independent CPU audit twice on the same saved scores and weights. No change to training, objectives or selection. All 33 tests passed. Alternatives for the 144 evaluation and example drafts remain unmeasured.
+
+## 2026-12-30 · Play both sides of a trade
+
+The [tables](exchange-tables.md) and [twelve adapters](open-exchange.md#try-an-exchange-player) are public. The Spark recovered all 114,207 legal trades from an anonymous download, then checked the public weights against the stored scores for 11,440 choices including the base model. Both presentation orders refer to the same 440 evaluation drawings. The [training guide](training.md) compares the players with the stronger engineering estimate. The download guide checks 1,983 selections across 907 splits.

@@ -201,7 +201,9 @@ Count each starting gear once in the main score, even if it has hundreds of lega
 
 ## Try an exchange player
 
-The [player code](../src/nanollm/workshop/exchange_player.py) has two paths. Once the scores are published, the first command reads the first nonempty evaluation drawing and recovers the saved physical decision from float32 scores. It runs on CPU with the project’s training dependencies. Add `--gpu` with the matching adapter package and checkpoint to compute it again.
+The [adapter download](https://huggingface.co/nicktitterton/nanollm/tree/exchange-players) contains twelve GPT-OSS-120B adapters. Two independent runs on the Spark reproduced all 795,140 scores in the [replay report](../reports/exchange-players-replay.json). There are 880 prompts across both orders of the 440 drawings. The second order tests sensitivity to presentation. It adds no independent drawings.
+
+The [player code](../src/nanollm/workshop/exchange_player.py) has two paths. Download the [tables and optional players](exchange-tables.md#play-on-cpu) first. The first command reads the first nonempty evaluation drawing and recovers the saved physical decision from float32 scores. It runs on CPU with the project’s training dependencies. Add `--gpu` with the matching adapter package and checkpoint to compute it again.
 
 ```sh
 python scripts/workshop/play_exchange.py --index 0 --view reverse
