@@ -4157,3 +4157,9 @@ The Spark passed 97 checks. Seven are waiting for the new simulations or the rel
 ## 2026-12-30 · Freeze the extra simulations
 
 Committed [6,720 choices by 14 rules and designers](../reports/pair-trial-choices.json) on the 480 Pair Trial requests before grading. Two GPT-OSS-120B passes on the Spark returned identical scores. The training decoder and the separate NumPy reader agreed on every designer action. Saved the [floating point scores](../reports/pair-trial-logits.json.gz) and each tester’s load choice. The nearest and median rules both use the original training installations.
+
+## 2026-12-30 · Count gains as well as successful changes
+
+On the [Pair Trial test](pair-trial.md#did-the-extra-trial-beat-the-simple-sum), Additive made fewer useful changes than self-play but recovered 80.8% of the improvement available, against 77.4%. All three seeds lost to Additive. The lookup that led in training fell to 65.7%. Verified a second traversal and graded again from the compressed outcomes with no signed source panels attached. The Spark passed 64 checks. One needs the full archive.
+
+Every learned tester put its highest probability on load 7 throughout the test. We tried using the previous gear’s worst load on the same proposals. That would have made 680 correct calls on the 795 accepted changes across seeds, compared with 362. The prompt withholds that load index. This diagnostic helps design the next comparison without changing any grades.

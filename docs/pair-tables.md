@@ -2,7 +2,7 @@
 
 Training question **333** has a hidden opportunity. After measuring the draft and its 48 single changes, we can guarantee a worst cost of 39,801.02 (pN nm)². Each of 432 nearby pairs looks *worse* under a simple sum of those changes. Should the designer spend its last simulation anyway?
 
-The [Pair Trial study](pair-trial.md) uses the same measurements as [One Tooth](repair-tables.md), with a different center and permitted moves. This example uses the earlier question 333 for comparison. We already knew that the effects of edits could interact here. These are measured training results. The full archive awaits model decisions and test scoring.
+The [Pair Trial study](pair-trial.md) uses the same measurements as [One Tooth](repair-tables.md), with a different center and permitted moves. This example uses the earlier question 333 for comparison. We already knew that the effects of edits could interact here. These are measured training results. The [test results](pair-trial.md#did-the-extra-trial-beat-the-simple-sum) also include the cases where keeping the current gear worked best.
 
 ## Propose a change
 

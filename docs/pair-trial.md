@@ -4,7 +4,7 @@ Two single edits can interfere at a shared contact. If only one more simulation 
 
 Use the [same 115,570.736 Da pair](mixed-teeth.md#what-is-allowed-to-change) and swept envelope for every proposal in a request. Measure eight signed loads across a complete turn and minimize the worst squared torque error. Keep the lowest cost you can guarantee from the initial measurements. The extra trial can only displace that gear by **strictly** improving the worst cost.
 
-This is a practice task on the [Tooth Combinations](tooth-combinations.md) measurements. Its training examples informed the design. The 480 test requests also appeared in [One Tooth](one-tooth.md). Their individual probes, the original model scores and the underlying contact tables are public. We will freeze all new trial proposals before computing their grades. Reserve new installations for an independent benchmark.
+This is a practice task on the [Tooth Combinations](tooth-combinations.md) measurements. Its training examples informed the design. The 480 test requests also appeared in [One Tooth](one-tooth.md). Their individual probes, the original model scores and the underlying contact tables are public. We froze the [new proposals](../reports/pair-trial-choices.json) before computing their grades. Reserve new installations for an independent benchmark.
 
 ## Where do the 432 choices come from?
 
@@ -65,7 +65,71 @@ On the 1,024 training requests, self-play recovered 61.62 (pN nm)² per request 
 | Uniform loads | 468.7 | 396.3 | 61.55 | 32,027.76 |
 | Self-play | 471 | 398 | 61.62 | 32,027.69 |
 
-The [training record](../reports/pair-trial-fit.json) includes the individual runs. Counts are averages over three seeds. Self-play kept **fewer** changes than Additive but those changes saved more in total. The three self-play gains were 60.69, 62.29 and 61.87. The result on other installations needs separate choices and measurements.
+The [training record](../reports/pair-trial-fit.json) includes the individual runs. Counts are averages over three seeds. Self-play kept **fewer** changes than Additive but those changes saved more in total. The three self-play gains were 60.69, 62.29 and 61.87. Read the results on the other installations below.
+
+## Did the extra trial beat the simple sum?
+
+**No.** On the 480 test requests, self-play found 25 more improvements than Additive on average. Yet the improvements were smaller. When it succeeded, Additive gained **242.68** (pN nm)² on average. Self-play gained **210.60** per success. We would choose Additive for the largest reduction in average worst cost here.
+
+Each column counts all requests, including the 156 where no trial could beat the incumbent. Best possible counts only strict improvements that realize all the gain available. Average the three runs for each learned policy. Costs are in (pN nm)².
+
+| Method | Kept | Best possible | Mean cost after choice | Mean gain | Available gain captured |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Keep the incumbent | 0 | 0 | 33,310.19 | 0 | 0% |
+| Raw GPT-OSS scores | 4 | 0 | 33,309.58 | 0.60 | 0.4% |
+| Nearest | 171 | 148 | 33,211.52 | 98.67 | 65.7% |
+| Median | 239 | 183 | 33,202.92 | 107.27 | 71.4% |
+| Supervised | 243.3 | 58.3 | 33,205.65 | 104.54 | 69.6% |
+| Uniform loads | 265.3 | 33.7 | 33,193.55 | 116.64 | 77.7% |
+| Self-play | 265 | 32.7 | 33,193.92 | 116.27 | 77.4% |
+| **Additive** | **240** | **189** | **33,188.85** | **121.34** | **80.8%** |
+| Best in hindsight | 324 | 324 | 33,160.04 | 150.15 | 100% |
+
+Self-play minus Additive was **+5.07**. The three differences were +4.71, +4.51 and +6.00. Average the seeds first and self-play won on 51 requests, tied on 238 and lost on 191. Leaving out each of the four mounting offsets in turn gave differences between +3.90 and +6.03. These are sensitivity checks on related installations.
+
+The lookup advantage in training disappeared. Self-play beat Nearest by 17.60 and Median by 9.00. It trailed uniform training by 0.37. The unmodified model with the additive prior made the same choices as Additive. Without fallback the average self-play trial cost was 33,345.91, worse than keeping the incumbent.
+
+The [public choices](../reports/pair-trial-choices.json) preceded the [grades](../reports/pair-trial-results.json). Two traversals of 541,920 drawings agreed on 2,219,704,320 signed angular readings in aggregate. Ten readings clipped. No angle was missing, no drawing incurred a balance penalty and none of the accepted trials relied on a clipped reading.
+
+### What did the opponent learn?
+
+All three testers chose load 7 on every request when taking the most likely action. Among the 795 accepted trials across the three runs, that was the hardest load 362 times. **Reusing the hardest load on the incumbent would have been right 680 times.** The latter rule has the full measured cost vector available before the extra simulation. The language prompt summarizes the incumbent with one number and omits which load caused it.
+
+This is a follow-up diagnostic on the same proposals. A tester wants to keep the designer’s bonus small. Replacing the learned tester’s most likely action with that simple rule lowered the mean extra reward from about 0.14 to 0.04 per request. This does not tell us how the designers would have trained against the rule. A future test should give both sides the signs and margins of the two most challenging loads and keep uniform training as a control.
+
+Run in the repository with Python 3.10 or newer. Each integer cost sums 512 angles with torque in thousandths of a pN nm. Divide by 512,000,000 to convert it to the mean squared error. The training payoff halves the bonus and divides by 150.
+
+```python
+import gzip
+import json
+from pathlib import Path
+
+root = Path("reports")
+picks = json.loads((root / "pair-trial-choices.json").read_text())["picks"]
+with gzip.open(root / "pair-trial-results.json.gz") as f:
+    rows = json.load(f)
+
+def hardest(cost):
+    return cost.index(max(cost))
+
+for player, attacks in picks["testers"].items():
+    chosen = picks["words"][player.replace("tester-", "league-")]
+    active, hits, bonus = 0, [0, 0], [0, 0]
+    for row, word, guess in zip(rows, chosen, attacks, strict=True):
+        rec = row["records"]
+        old = next(x["cost"] for x in rec if x["index"] == row["incumbent"])
+        new = next(x["cost"] for x in rec if x["drawing"] == word)
+        gain = max(old) - max(new)
+        if gain <= 0:
+            continue
+        active += 1
+        for j, load in enumerate([guess, hardest(old)]):
+            gap = max(new) - new[load]
+            hits[j] += gap == 0
+            bonus[j] += min(gain, gap)
+    extra = [v / (2 * 512_000_000 * 150 * len(rows)) for v in bonus]
+    print(player, active, hits, [round(x, 4) for x in extra])
+```
 
 ## Rebuild the training cases
 
