@@ -4932,4 +4932,8 @@ Verified two traversals on the Spark of the 288 scheduled steps. One preparation
 
 ## 2026-12-30 · Gear Recovery archive
 
-Rebuilt 987 states with 10,739,424 atom records into 156 files (491,613,077 bytes). Two independent builds matched. The reader recovered the original state page digests and the mapping from 29 sites to 88 choices, including the unchanged starting structure. The combined suite passed 120 checks. The one integration check also passed on its own against the pinned force engine. The edits were chosen from recorded simulations, so their observed success rate is a design screen, not a generalization estimate.
+Rebuilt 987 states with 10,739,424 atom records into 156 files (491,613,077 bytes). Two independent builds matched. The reader recovered the original state page digests and the site IDs for all 88 edits. The unchanged gear is a separate control. The combined suite passed 120 checks. The one integration check also passed on its own against the pinned force engine. The archive distinguishes original nominations from additional edits chosen after screening. The latter are retrospective.
+
+## 2026-12-30 · Archive the load sequences
+
+Built and checked 125 files on the Spark (359,195,566 bytes). Recovered 726 states and 7,896,598 atom records, all six path totals, the 96 independent measurements for the additional edits, and each missing step. Rechecked the transferred package digest. The suite passed 146 checks and the separate engine replay passed too. Clarified in the preceding entry that all 88 moves are real edits. The untreated control is outside the menu.
