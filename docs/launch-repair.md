@@ -4,6 +4,8 @@ Give the designer a drawing and the outcomes of 128 launches. Let it change **on
 
 The [earlier search](indexed-motion.md#choose-for-motion-first) spent thousands of simulations on one design. Here the question is how much of the available improvement a designer can find in one try on a new drawing. We wrote these [rules](../configs/launch-repair.json) with the earlier estimates visible. The direct trials of six previous nominees were still in progress.
 
+**The training table won the main comparison.** On 128 new drawings, its proposed change added 3.320 passing starts on average after fallback. The self-play designers added 2.479, up from 1.391 for GPT-OSS before training. Each could propose one change. [See the 20 fs results](#did-self-play-beat-the-table) and [the separate feedback checks](launch-feedback.md).
+
 ## Which drawings can the model see?
 
 Start from the [same hollow follower and S8 driver](mixed-teeth.md#what-is-allowed-to-change), a 115,570.736 Da pair. The designer gets a string of sixteen digits for the sixteen tooth cuts. Each has three alternatives of the same mass. A draft qualifies only when it and **all 48 edits** meet the 0.05 Å centering limit. Verify this against all 17,619 excluded patterns.
@@ -183,6 +185,31 @@ done
 ```
 
 Use `record` only when first creating a report. The last `verify` command uses the archived masks, scores and proposals. It needs no live checkpoint or new integration.
+
+### Did self-play beat the table?
+
+**No.** The self-play designers gained 0.841 fewer passing starts per drawing than the training table. The difference was negative on 54 drawings, zero on 51 and positive on 23. Dropping any one drawing left the mean difference between −0.903 and −0.753. The paired bootstrap interval was −1.302 to −0.398 starts. These comparisons use the [locked proposals](../reports/launch-picks.json) and [20 fs estimates](../reports/launch-transfer.json).
+
+The starting drawings passed **13,472 of 16,384** estimated launches. At least one edit helped on 126 drawings. A perfect choice in hindsight would add 768 starts. Even that would leave some starts failing on every drawing. The table recovered 55.3% of the available improvement. Individual self-play designers averaged 41.3%.
+
+| Method | Gains before fallback | Gains after fallback | Better, tied, worse |
+| --- | ---: | ---: | ---: |
+| Uniform random edit | 0.092 | 1.364 | 2,723 / 815 / 2,606 |
+| GPT-OSS base | 0.367 | 1.391 | 56 / 24 / 48 |
+| Supervised | 1.214 | 2.135 | 212 / 44 / 128 |
+| Fixed tester mix | 1.573 | 2.500 | 223 / 36 / 125 |
+| Self-play | 1.471 | 2.479 | 218 / 35 / 131 |
+| Self-play ensemble | 1.578 | 2.508 | 74 / 12 / 42 |
+| Training table | 2.711 | 3.320 | 88 / 15 / 25 |
+| Best possible edit | 6.000 | 6.000 | 126 / 2 / 0 |
+
+Gains are means in starts per drawing. Counts before fallback include all 6,144 possible edits for the uniform expectation, 384 attempts for each three-seed method and 128 for each single policy. The ensemble combines scores before choosing a single action. It is a separate entrant. The 16 familiar examples stay outside this table. On them the training table gained 1.313 and self-play 0.979.
+
+**Learning the tester did not improve the selected repairs.** Self-play beat the supervised starting point by 0.344 starts per drawing, with paired percentiles 0.094 and 0.622. Against the uniform tester mix the difference was −0.021, with percentiles −0.109 and 0.070. On 110 of 128 drawings those two methods tied on average gain. The trained testers found the most damaging condition on 101 of 218 trials with unequal payoffs, counting ties for the minimum. A stronger tester during play need not yield a better repair.
+
+Look at the [individual starts](../reports/launch-transfer.json.gz) before interpreting a win. The training table kept 88 edits, fixing 680 failures while losing 255 previously passing starts. Of those repairs, 84 introduced at least one new failure. The self-play ensemble kept 74 edits and gained 581 starts while losing 260. This is a net reliability test with equal weight on starts. It cannot certify a replacement for a particular working installation.
+
+The Spark reproduced all **884,736** estimates in reverse traversal. The [grade](../reports/launch-repair.json) and [per-drawing scores](../reports/launch-repair.json.gz) include every proposal. The 128 new drawings account for 786,432 estimates. The other 98,304 belong to the familiar examples.
 
 ## Repeat the committed proposals with shorter steps
 

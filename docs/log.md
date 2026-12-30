@@ -5085,3 +5085,7 @@ The best constant action on 512 training drafts matches the most frequent evalua
 ## 2026-12-30 · Place a gear pair from the installed package
 
 [Replay the first placement](training.md#try-the-placement-model) or propose one by hand. The Spark matched 19 scalar fields on all 11,700 settings against both AtomPile and Machines. The five-proposal design and 15,824 coordinates matched the existing workflow byte for byte. Code 302 passed 15/36. The best of five, 301, passed 16 and ranked fourth by utility. The 75-way comparison happens after selection. The best possible count on this brief was 18. A clean wheel ran the CPU replay, the manual choice and the comparison without Torch. Live inference remains a separate check.
+
+## 2026-12-30 · Measure the gain from one tooth change
+
+The Spark repeated all 884,736 estimates in reverse order. On 128 new drawings the [training table](launch-repair.md#did-self-play-beat-the-table) recovered 425 passing starts with one proposal apiece. Self-play recovered 952 over three seeds, an average of 2.479 per drawing against the table’s 3.320. The paired difference remained negative after omitting any one draft. Supervised GPT-OSS gained 2.135, the fixed tester mix 2.500 and the original model 1.391. Even winning changes frequently caused new failures.
