@@ -97,3 +97,17 @@ The earlier winner, weakest-31, lost a return on 37+. The other original probe, 
 None of the seven entries within the mass of Ring 90 passed. All seven twisted too far on both signs of 26. [An exchange test](trim-exchange.md) asks whether moving a chain without changing mass helps at steps 34 and 39.
 
 Use `LOADS=e38090cc2be5c85d38654dd159711a61c9dc5c3d1d1aa473af2ca2715661a4c1` above. The motion trials cover the two original probes and step 33.
+
+## Can step 33 start under load?
+
+It passed **64 of 64** starts under prescribed speed. Under steady torque it passed all 32 starts already in motion, but just 16 of 32 from rest. At each of the 16 starting positions, **exactly one direction worked from rest**. Positions 2, 5, 10, 11 and 13 worked in reverse. The other eleven worked forward. A fixed position and a choice of which way to turn are different design requirements.
+
+| Drawing | Prescribed speed /64 | Moving, torque /32 | Cold forward /16 | Cold reverse /16 | Both drives /128 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| weakest-31 | 64 | 31 | 11 | 5 | 111 |
+| mean-30 | 64 | 32 | 11 | 4 | 111 |
+| both-33 | 64 | 32 | 11 | 5 | 112 |
+
+All 16 misses on step 33 exceeded the 8 nN support limit. Nine also violated the clearance requirement. Relative to step 33, weakest-31 lost a moving reverse start at position 7 and mean-30 lost a cold reverse start at position 5. Each also had one failure to settle. We counted all starts on both probes despite their static failures.
+
+The [768 integrations](../reports/trim-drive.json) cover 384 distinct starts at two step sizes. The pass decisions agreed across step sizes. Repeating the full 260,064,000 steps in reverse group order reproduced every [launch record](../reports/trim-drive.json.gz) on the Spark. The speed drive prescribes a ramp from rest, while the torque drive applies a constant input. These results do not isolate the ramp as the cause of the difference.

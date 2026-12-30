@@ -5113,3 +5113,7 @@ Rebuilt four ordered JSON Lines files from the questions alone. Each digest matc
 ## 2026-12-30 · Replay every independent chain rating
 
 Reloaded 24 GPT-OSS-120B adapters from the export and recovered all 22,880 predictions on 440 drawings twice on the Spark. The comparison includes 4,109 chain descriptions with and without sharing the common instruction prefix. Each method matched its own saved predictions. The guided self-play policy still performed worse than its engineering prior. The export, CPU scoring path, and training and evaluation checks passed 108 tests.
+
+## 2026-12-30 · Check the three trims on the brake
+
+The 1,070 pN nm trim at step 33 passed 112 of 128 launch conditions. It passed all starts under speed control. From rest with steady torque, each of the 16 positions passed in just one direction. The two earlier probes each lost one more start. All three drawings gave identical decisions at 5 and 1.25 fs, and all 768 records repeated on the Spark. The drive and selection checks passed 93 tests.
