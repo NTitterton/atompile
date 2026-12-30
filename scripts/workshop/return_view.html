@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>After the push · AtomPile</title>
+<style>
+:root{
+ color-scheme:light dark;
+ --ground:light-dark(#f7f6f1,#11191d);
+ --paper:light-dark(#fffef9,#192429);
+ --ink:light-dark(#122d33,#eef5ef);
+ --sub:light-dark(#435f65,#b5c8ce);
+ --rule:light-dark(#bccbc8,#465f65);
+ --bond:light-dark(#7f908f,#628088);
+ --load:light-dark(#274fa1,#a3bdff);
+ --stable:light-dark(#b6c4c4,#607981);
+ --small:light-dark(#76b8ad,#79bcb4);
+ --medium:light-dark(#21877e,#36a895);
+ --large:light-dark(#eb923e,#f2b366);
+ --far:light-dark(#ab3627,#fb695b);
+ --yes:light-dark(#046254,#86dec5);
+ --no:light-dark(#95351f,#ffab8d);
+ font:16px/1.52 system-ui,sans-serif;
+ background:var(--ground);color:var(--ink)
+}
+body,h1,h2,p,figure,fieldset,legend{margin:0;padding:0}
+main{width:min(1140px,94%);margin:auto;padding-block:2.1rem}
+header,nav,.row,.choices,.legend,footer{display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+header,nav,.row,footer{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);padding-bottom:1rem;margin-bottom:1.2rem;gap:.5rem}
+header,fieldset legend,summary,button,.value,b{font-weight:600}
+header,.kicker,fieldset legend{font-size:.8rem;letter-spacing:.09em;text-transform:uppercase}
+header span:last-child,fieldset legend,footer,.note,small,details{color:var(--sub)}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.025em;line-height:1.13}
+h1{font-size:clamp(2.15rem,5.7vw,4rem)}
+h2{font-size:clamp(1.55rem,3vw,2.2rem)}
+.intro{margin:.8rem 0 1.25rem;max-width:70ch}
+nav{gap:1.1rem 1.6rem;align-items:flex-end;padding:1rem 0;border-block:1px solid var(--rule)}
+fieldset{border:none;min-width:0}
+legend{margin-bottom:.4rem}
+.choices{gap:.38rem}
+button{min-height:42px;padding:.55rem .9rem;border:1px solid var(--rule);border-radius:.5rem;background:var(--paper);color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--load);outline-offset:3px}
+label{display:inline-flex;align-items:center;gap:.38rem;min-height:40px}
+input{accent-color:var(--yes);width:1.1rem;height:1.1rem}
+small,footer,details,.note,.legend,figcaption,.kicker{font-size:.9rem}
+.controls{display:flex;gap:.25rem 1rem;flex-wrap:wrap}
+.legend{gap:.45rem 1rem;padding:1rem 0}
+.legend span{display:inline-flex;align-items:center;gap:.34rem}
+.legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:50%}
+.legend .arc{height:4px;width:1.2rem;border-radius:1rem;background:var(--load)}
+#panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+figure{background:var(--paper);padding:1.1rem 1.35rem 1.2rem;border-radius:.85rem}
+canvas{display:block;width:100%;height:auto;aspect-ratio:1}
+figcaption,.value,fieldset,.note,table{font-variant-numeric:tabular-nums}
+figcaption .row{border-top:1px solid var(--rule);padding:.45rem 0;gap:.15rem 1rem}
+.kicker{color:var(--load);font-weight:600}
+#status{font-size:1.05rem;padding:.95rem 0 .2rem;max-width:82ch}
+#status strong{color:var(--no)}
+#status.pass strong{color:var(--yes)}
+.note{max-width:86ch}
+.tools{margin:.95rem 0 1.2rem}
+details{border-top:1px solid var(--rule);padding:1rem 0}
+details p{max-width:80ch;margin-top:.6rem}
+summary,a{color:var(--ink);cursor:pointer}
+summary{min-height:1.5rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.76rem}
+footer{border-top:1px solid var(--rule);padding:1rem 0}
+@media(max-width:760px){
+ #panes{grid-template-columns:1fr}
+ main{width:92%;padding-block:1.1rem}
+ figure{padding:1rem}
+ button{padding-inline:.65rem}
+ .legend{font-size:.83rem}
+ nav{gap:.65rem}
+ .tools{gap:.5rem}
+}
+@media(pointer:coarse){label,button{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>AtomPile &nbsp; / &nbsp; Rim responses</span><span>H16 &nbsp;·&nbsp; 10,014 atoms</span></header>
+<h1>After the push</h1>
+<p class="intro">Push one side of a gear and let it relax. In three of eight trials, part of the rim settled into a different shape. Compare the same sites under load and after release. The color shows how far each atom moved from its unloaded starting point.</p>
+<nav aria-label="Experiment">
+<fieldset><legend>Contact sector</legend>
+<div class="choices">
+<button type="button" data-sector="0" aria-pressed="true">0 · upper right</button>
+<button type="button" data-sector="4" aria-pressed="false">4 · lower left</button>
+</div></fieldset>
+<fieldset><legend>Torque · pN nm</legend>
+<div class="choices">
+<button type="button" data-torque="-1000" aria-pressed="false">−1,000</button>
+<button type="button" data-torque="-500" aria-pressed="false">−500</button>
+<button type="button" data-torque="500" aria-pressed="false">+500</button>
+<button type="button" data-torque="1000" aria-pressed="true">+1,000</button>
+</div></fieldset>
+<div class="controls"><label><input type="checkbox" id="zoom">Near H 9680</label>
+<label><input type="checkbox" id="hydrogen" checked>Hydrogen</label></div>
+</nav>
+<div class="legend">
+<b>Displacement (Å)</b>
+<span><i style="background:var(--stable)"></i>0–0.01</span>
+<span><i style="background:var(--small)"></i>0.01–0.10</span>
+<span><i style="background:var(--medium)"></i>0.10–0.40</span>
+<span><i style="background:var(--large)"></i>0.40–1.00</span>
+<span><i style="background:var(--far)"></i>Over 1</span>
+<span id="arc"><i class="arc"></i>Push sector</span>
+</div>
+<section id="panes" aria-label="Same gear in two measured states">
+<figure>
+<div class="row"><h2>Under load</h2><span class="kicker" id="held-tag"></span></div>
+<canvas id="held" width="1100" height="1100" role="img" aria-describedby="held-summary">Loaded gear</canvas>
+<figcaption id="held-summary">
+<div class="row"><span>Farthest atom</span><b id="held-peak"></b></div>
+<div class="row"><span>Largest shift at push sites</span><b id="held-contact"></b></div>
+<div class="row"><span>Sites beyond 0.10 Å</span><b id="held-count"></b></div>
+<div class="row"><span>Internal energy change</span><b id="held-energy"></b></div>
+</figcaption>
+</figure>
+<figure>
+<div class="row"><h2>After release</h2><span class="kicker" id="released-tag"></span></div>
+<canvas id="released" width="1100" height="1100" role="img" aria-describedby="released-summary">Released gear</canvas>
+<figcaption id="released-summary">
+<div class="row"><span>Farthest atom</span><b id="released-peak"></b></div>
+<div class="row"><span>Largest shift at push sites</span><b id="released-contact"></b></div>
+<div class="row"><span>Sites beyond 0.10 Å</span><b id="released-count"></b></div>
+<div class="row"><span>Internal energy change</span><b id="released-energy"></b></div>
+</figcaption>
+</figure>
+</section>
+<p id="status" role="status" aria-live="polite"></p>
+<p class="note" id="note"></p>
+<div class="row tools"><button id="save" type="button">Save this comparison as PNG</button>
+<a href="../../docs/rim-recovery.md">Read the recovery test</a></div>
+<details><summary>What counts as recovery?</summary>
+<p>For each trial the same gear starts from the same unloaded geometry. Hold the hub fixed. Apply constant forces to carbon atoms at radii of at least 40 Å within one 45° sector. A positive nominal torque acts counterclockwise in this view. Relax with these forces, remove them and relax again with the same hub fixed. The two drawings show separate endpoints of a zero-temperature calculation. We do not know how fast a physical gear would move between them.</p>
+<p>To pass, all atoms must finish within 0.01 Å of their starting coordinates and internal energy must return to within 0.00001 eV. Each reported displacement is the length of a three-dimensional vector. The fraction in a sector uses the sum of squared distances, grouping by azimuth in the original drawing. All measurements include hydrogen, even when it is hidden.</p>
+<p>Geometry uses the same scale for each view, looking down the positive z axis. The dashed arc marks the original push sector after removing the load. Selecting the detail centers the starting position of hydrogen 9680. Indices start at zero. The color bins include the upper endpoint. Colors and measurements come from unrounded coordinates. For display, each starting coordinate is rounded to 0.002 Å and each displacement component to 0.0001 Å. The faint lines follow the original bonds. The images show no magnification of displacement relative to the atoms.</p>
+<p><a href="../../docs/rim-responses.md">Get the original coordinates and forces</a> · <a href="../../reports/rim-recovery.json">All return tests</a></p>
+<pre id="ids"></pre></details>
+<footer>Derived from Tom Moore’s Diamond Machine Parts. Modified carbon sites, hydrogen caps and relaxation. New AtomPile data under CC BY 4.0.</footer>
+<details><summary>Original drawing license</summary><pre>{{NOTICE}}</pre></details>
+</main>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),book=JSON.parse(el("data").textContent);
+const palette=["stable","small","medium","large","far"];
+const labels=["0–0.01","0.01–0.10","0.10–0.40","0.40–1.00","Over 1"];
+const fmt=(v,d=0)=>v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const distance=v=>(v<0.0001?"<0.0001":fmt(v,4))+" Å";
+const signed=(v,d=0)=>(v<0?"−":"+")+fmt(Math.abs(v),d);
+const mev=v=>Math.abs(v)<1e-6?"|ΔE| < 0.001 meV":signed(1000*v,3)+" meV";
+const color=key=>getComputedStyle(document.documentElement).getPropertyValue("--"+key).trim();
+function colors(){
+ const out={};
+ for(const key of [...palette,'paper','ink','ground','sub','rule','bond','load','yes','no']){
+  const tag=document.createElement("span");tag.style.color="var(--"+key+")";document.body.append(tag);
+  out[key]=getComputedStyle(tag).color||color(key);tag.remove();
+ }
+ return out;
+}
+
+function rgb(s){
+ const c=s.startsWith("#")?s.slice(1).match(/../g).map(a=>parseInt(a,16)):s.match(/[\d.]+/g).slice(0,3).map(Number);
+ return c;
+}
+function blend(a,b,t){
+ const p=rgb(a),q=rgb(b);
+ return "rgb("+p.map((v,i)=>Math.round(v*(1-t)+q[i]*t)).join(",")+")";
+}
+const stipples=new Map();
+function sphere(tone,clr){
+ const key=tone+clr.paper;
+ if(stipples.has(key))return stipples.get(key);
+ const s=document.createElement("canvas");s.width=s.height=42;
+ const c=s.getContext("2d"),g=c.createRadialGradient(14,11,0,20,20,21);
+ g.addColorStop(0,blend(tone,clr.paper,0.52));g.addColorStop(0.36,blend(tone,clr.paper,0.16));g.addColorStop(0.72,tone);g.addColorStop(1,blend(tone,clr.ink,0.58));
+ c.fillStyle=g;c.beginPath();c.arc(21,21,20.5,0,Math.PI*2);c.fill();
+ stipples.set(key,s);return s;
+}
+
+function raw(encoded){return Uint8Array.from(atob(encoded),x=>x.charCodeAt(0))}
+function array(encoded,signed){
+ const data=raw(encoded),v=new DataView(data.buffer);
+ return Array.from({length:data.length/2},(_,i)=>signed?v.getInt16(i*2,true)/500:v.getUint16(i*2,true));
+}
+function unpack(encoded){
+ const v=new Float64Array(book.n*3);
+ if(encoded==null)return v;
+ let u=0,bits=0,i=0;
+ for(const byte of raw(encoded)){
+  u|=(byte&127)<<bits;
+  if(byte&128){bits+=7;continue}
+  v[i++]=((u>>>1)^-(u&1))/10000;u=bits=0;
+ }
+ if(i!==v.length||bits)throw new Error("Invalid displacement field");
+ return v;
+}
+const base=array(book.base,true),bonds=array(book.bonds,false),flags=raw(book.flags);
+const sectorAt=i=>(flags[i]>>1)&7,element=i=>flags[i]&1?"C":"H";
+const zones=new Map();
+function restore(row){
+ if(zones.has(row.key))return zones.get(row.key);
+ const delta=unpack(row.motion),packed=raw(row.bins);
+ const points=new Array(book.n);
+ for(let i=0;i<book.n;i++){
+  const k=i*3;
+  points[i]=[base[k]+delta[k],base[k+1]+delta[k+1],base[k+2]+delta[k+2],(packed[i>>1]>>(4*(i&1)))&15];
+ }
+ const order=points.map((_,i)=>i).sort((a,b)=>points[a][2]-points[b][2]);
+ const body={points,order};
+ zones.set(row.key,body);return body;
+}
+function render(c,left,top,side,row,opt,p,released){
+ const body=restore(row),focus=3*9680,k=side/(opt.zoom?28:121),midX=left+side/2,midY=top+side/2;
+ const ox=opt.zoom?base[focus]:0,oy=opt.zoom?base[focus+1]:0,scale=side/1000;
+ const xs=new Float64Array(book.n),ys=new Float64Array(book.n),visible=new Uint8Array(book.n);
+ const marks=palette.map(name=>sphere(p[name],p));
+ c.save();c.beginPath();c.rect(left,top,side,side);c.clip();
+ c.fillStyle=p.paper;c.fillRect(left,top,side,side);
+ for(let i=0;i<book.n;i++){
+  const pt=body.points[i];
+  xs[i]=midX+(pt[0]-ox)*k;ys[i]=midY-(pt[1]-oy)*k;
+  visible[i]=(opt.hydrogen||(flags[i]&1))&&Math.abs(xs[i]-midX)<side/2+3*k&&Math.abs(ys[i]-midY)<side/2+3*k;
+ }
+ c.lineCap="round";c.lineWidth=0.25*k;c.strokeStyle=p.bond;c.beginPath();
+ for(let j=0;j<bonds.length;j+=2){
+  const a=bonds[j],b=bonds[j+1];
+  if(!visible[a]||!visible[b])continue;
+  c.moveTo(xs[a],ys[a]);c.lineTo(xs[b],ys[b]);
+ }
+ c.stroke();
+ for(const i of body.order){
+  if(!visible[i])continue;
+  const dim=k*(flags[i]&1?1.64:1.04);
+  c.drawImage(marks[body.points[i][3]],xs[i]-dim/2,ys[i]-dim/2,dim,dim);
+ }
+ if(!opt.zoom){
+  const angle=opt.sector*Math.PI/4,r=56*k;
+  c.save();if(released)c.setLineDash([10*scale,18*scale]);
+  c.strokeStyle=p.load;c.lineWidth=(released?6:9)*scale;c.beginPath();c.arc(midX,midY,r,-angle-Math.PI/4,-angle);c.stroke();c.restore();
+  if(!released){
+  const tip=-angle-(opt.torque>0?Math.PI/4:0);
+  const tx=midX+r*Math.cos(tip),ty=midY+r*Math.sin(tip);
+  c.save();c.translate(tx,ty);c.rotate(tip-Math.sign(opt.torque)*Math.PI/2);
+  c.fillStyle=p.load;c.beginPath();c.moveTo(18*scale,0);c.lineTo(-14*scale,-16*scale);c.lineTo(-14*scale,16*scale);
+  c.closePath();c.fill();c.restore();
+  }
+ }
+ const focusID=opt.hydrogen?row.peak:row.carbon;
+ if(visible[focusID]&&(opt.hydrogen?row.maximum:row.carbon_max)>1){
+  const r=(opt.zoom?48:22)*scale;
+  c.beginPath();c.arc(xs[focusID],ys[focusID],r,0,2*Math.PI);
+  c.lineWidth=9*scale;c.strokeStyle=p.paper;c.stroke();c.lineWidth=4.5*scale;c.strokeStyle=p.ink;c.stroke();
+ }
+ const width=opt.zoom?2:10,x0=left+28*scale,y0=top+side-37*scale;
+ c.fillStyle=p.paper;c.fillRect(x0-12*scale,y0-64*scale,width*k+26*scale,85*scale);
+ c.fillStyle=p.ink;c.fillRect(x0,y0,width*k,5*scale);
+ c.font="500 "+31*scale+"px sans-serif";c.textAlign="center";
+ c.fillText(width+" Å",x0+width*k/2,y0-15*scale);
+ c.restore();
+}
+const choice={sector:0,torque:1000};
+function options(){
+ return {...choice,hydrogen:el("hydrogen").checked,zoom:el("zoom").checked};
+}
+function sample(opt){
+ return book.frames[opt.sector+"."+opt.torque];
+}
+function peakText(row){
+ return element(row.peak)+" "+row.peak+" · "+distance(row.maximum);
+}
+function comparison(pair,opt){
+ const r=pair.released;
+ if(pair.returned)return "The largest residual shift was "+fmt(r.maximum,7)+" Å. The internal energy changed by less than 0.001 meV.";
+ const j=sectorAt(r.peak),which=(j+4)%8===opt.sector?"opposite the push":"where the push was applied";
+ return "Sector "+j+", "+which+", accounts for "+fmt(100*r.share[j],1)+"% of the sum of squared displacements. Carbon "+r.carbon+" moved "+distance(r.carbon_max)+".";
+}
+function draw(){
+ const opt=options(),p=colors(),pair=sample(opt);
+ for(const phase of ["held","released"]){
+  const c=el(phase).getContext("2d"),row=pair[phase];
+  render(c,0,0,1100,row,opt,p,phase==="released");
+  const label=phase==="held"?signed(opt.torque)+" pN nm":"0 pN nm";
+  el(phase+"-tag").textContent=label;
+  el(phase+"-peak").textContent=peakText(row);
+  el(phase+"-contact").textContent=distance(row.pushed_max);
+  el(phase+"-count").textContent=fmt(row.beyond)+" of "+fmt(book.n);
+  el(phase+"-energy").textContent=mev(row.energy);
+  el(phase).setAttribute("aria-label",(phase==="held"?"Loaded":"Released")+" gear, "+(opt.zoom?"detail around hydrogen 9680":"whole gear")+". "+peakText(row)+" from the original position.");
+ }
+ const status=el("status"),bold=document.createElement("strong");
+ bold.textContent=pair.returned?"Returned. ":"Changed shape. ";
+ status.className=pair.returned?"pass":"";
+ status.replaceChildren(bold,comparison(pair,opt));
+ el("note").textContent="The load acted on "+pair.held.affected+" carbon sites in sector "+opt.sector+". "+(opt.zoom?"The detail is centered on the original site of H 9680. ":"")+(pair.returned?"":"The circle marks the farthest "+(opt.hydrogen?"atom":"carbon")+". ")+"Values include all sites.";
+ el("arc").style.display=opt.zoom?"none":"inline-flex";
+ el("ids").textContent=["Trial  "+book.id,"Dataset  "+book.study,"Report  "+book.report,"Start  "+book.reference,"Under load  "+pair.held.key,"Released  "+pair.released.key].join("\n");
+}
+function plate(){
+ const opt=options(),pair=sample(opt),p=colors(),out=document.createElement("canvas");
+ out.width=2160;out.height=1536;
+ const c=out.getContext("2d");
+ c.fillStyle=p.paper;c.fillRect(0,0,out.width,out.height);
+ const label=(str,x,y,size,tone="ink",weight=400,face="sans-serif")=>{
+  c.fillStyle=p[tone];c.font=weight+" "+size+"px "+face;c.fillText(str,x,y);
+ };
+ const line=y=>{c.fillStyle=p.rule;c.fillRect(64,y,2032,2)};
+ label("ATOMPILE    /    RIM RESPONSES     +     "+book.id,64,63,28,"sub",500);
+ c.textAlign="right";
+ label(signed(opt.torque)+" pN nm    ·    Sector "+opt.sector+"    ·    "+pair.held.affected+" contact sites",2096,63,31,"load",600);
+ c.textAlign="left";line(92);
+ label(pair.returned?"The gear returned to its starting shape":"The rim settled into a different shape",64,181,69,"ink",400,"serif");
+ for(const [j,phase] of ["held","released"].entries()){
+  const x0=64+j*1044,row=pair[phase];
+  label(j?"After release":"Under load",x0,260,42,"ink",500);
+  c.textAlign="right";label(fmt(row.beyond)+" atoms beyond 0.10 Å",x0+988,260,32,"sub");c.textAlign="left";
+  render(c,x0+24,271,940,row,opt,p,phase==="released");
+  label("Farthest site    "+peakText(row),x0,1265,34,"ink",500);
+  c.textAlign="right";label((Math.abs(row.energy)>=1e-6?"ΔE  ":"")+mev(row.energy),x0+988,1265,34,"sub");c.textAlign="left";
+ }
+ line(1311);
+ label("Shift in Å",64,1387,33,"ink",600);
+ for(let i=0;i<5;i++){
+  const cx=330+i*293;
+  c.fillStyle=p[palette[i]];c.beginPath();c.arc(cx,1375,17,0,2*Math.PI);c.fill();
+  label(labels[i],cx+34,1387,32);
+ }
+ if(!opt.zoom){c.fillStyle=p.load;c.fillRect(1792,1370,62,8);label("Push sector",1880,1387,32)}
+ label("Moore / AtomPile    ·    Zero-temperature relaxation    ·    "+(opt.hydrogen?"Hydrogen shown":"Hydrogen hidden")+"    ·    "+(opt.zoom?"Detail near H 9680":"Full H16 follower"),64,1480,29,"sub");
+ return out;
+}
+for(const field of ["torque","sector"]){
+ const buttons=document.querySelectorAll("[data-"+field+"]");
+ for(const btn of buttons)btn.addEventListener("click",()=>{
+  choice[field]=Number(btn.dataset[field]);
+  for(const other of buttons)other.setAttribute("aria-pressed",String(other===btn));
+  draw();
+ });
+}
+for(const field of ["hydrogen","zoom"])el(field).addEventListener("change",draw);
+el("save").addEventListener("click",()=>plate().toBlob(blob=>{
+ if(!blob)return;
+ const link=document.createElement("a"),url=URL.createObjectURL(blob);
+ link.download="rim-sector-"+choice.sector+"-load-"+choice.torque+".png";link.href=url;link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{stipples.clear();draw()});
+draw();
+</script>
+</body>
+</html>

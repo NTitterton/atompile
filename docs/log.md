@@ -3913,3 +3913,7 @@ The [Opposed Loads comparison](opposed-loads.md#which-designs-passed-on-all-four
 ## 2026-12-30 · Set the service torques from the two controls
 
 The published [calibration formula](service-loads.md#frozen-operating-points) yielded 875, 1,070 and 1,265 pN nm. The first plan attempt stopped because I had mistakenly required three levels below 1,000. Kept the config and shared functions pinned. Corrected the service runner and reader before writing the first plan or measuring any service loads. Tested both signs at all three torques and the reference, including rejection of unscheduled loads. The Spark passed 95 checks with five awaiting data. Two builds gave identical forecasts without access to any Load Paths scores. The predicted lightest designs across all three settings differ by 1,417.638 Da in favor of the free search.
+
+## 2026-12-30 · Map the far side of a released gear
+
+Rebuilt [the eight poses under load and eight after release](rim-recovery.md#one-large-shift) from the full public Rim Responses download on the Spark. At +1,000 pN nm in sector 0 on `fixed.240317.0420.D`, the opposite sector retained 71.1% of the total squared motion from the initial zero. The figure uses fixed length and displacement scales and keeps the sites in drawing order. Two builds agreed. All 39 focused tests passed. Checked both sectors and all torques in the offline viewer, including a close view without hydrogen.

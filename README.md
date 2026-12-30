@@ -13,7 +13,7 @@ nanoLLM trains **GPT-OSS-120B** to design hydrocarbon gears and nanotube bearing
 <details>
 <summary>More offline examples</summary>
 
-[Edit individual teeth](examples/assembly/patterns.html) · [Watch the cuts change a gear](examples/assembly/evolution.html) · [Compare three gear bodies](examples/assembly/body.html) · [Read the 10% mass challenge](docs/body-cuts.md) · [Inspect six designs for one motor](examples/assembly/learned.html) · [Turn 73,560 atoms](examples/large/assembly.html) · [Estimate a turn](docs/fast-turns.md#try-an-estimate) · [Watch the shaft reverse](examples/bevel/shaft.html) · [Drive around a corner](examples/bevel/drive.html) · [Compare fixed speed with torque](examples/large/motor.html) · [Track a shaft inside a nanotube](examples/placement/drift.html) · [Inspect the failed 4:1 designs](examples/large/reducer.html)
+[Edit individual teeth](examples/assembly/patterns.html) · [Watch the cuts change a gear](examples/assembly/evolution.html) · [Compare three gear bodies](examples/assembly/body.html) · [See which atoms stay displaced](examples/assembly/return.html) · [Read the 10% mass challenge](docs/body-cuts.md) · [Inspect six designs for one motor](examples/assembly/learned.html) · [Turn 73,560 atoms](examples/large/assembly.html) · [Estimate a turn](docs/fast-turns.md#try-an-estimate) · [Watch the shaft reverse](examples/bevel/shaft.html) · [Drive around a corner](examples/bevel/drive.html) · [Compare fixed speed with torque](examples/large/motor.html) · [Track a shaft inside a nanotube](examples/placement/drift.html) · [Inspect the failed 4:1 designs](examples/large/reducer.html)
 
 </details>
 

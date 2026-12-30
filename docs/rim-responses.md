@@ -86,6 +86,19 @@ for step in ("4.500", "4.1000"):
     print(np.linalg.norm(y - runs[step][2].data[:, :3], axis=1).max())
 ```
 
+[Compare the two poses](../examples/assembly/return.png) or [choose another load](../examples/assembly/return.html). To measure the share of movement on the far side, use the sector labels of the original design. Measure displacement relative to the first relaxed zero.
+
+```python
+x = before.rotor["positions_angstrom"]
+sector = np.floor(np.arctan2(x[:, 1], x[:, 0]) / (np.pi / 4)).astype(int) % 8
+d = y - before.data[:, :3]
+w = np.sum(d * d, axis=1)
+print(w[sector == 4].sum() / w.sum())     # 0.711...
+print(np.square(d[:, 2]).sum() / w.sum())  # 0.00837...
+```
+
+With the full snapshot and project dependencies, run `python scripts/workshop/return_view.py --verify` to compare all eight pose pairs with the offline drawing. Use `--out` and a fresh path to create another copy. The drawing stores rounded coordinates. The distance bins, maxima and counts use unrounded states.
+
 Use the same full snapshot to predict responses to [several simultaneous pushes](shared-load.md). The public table calculation reproduced every projected response and all chosen allocations on the Spark.
 
 ```python
