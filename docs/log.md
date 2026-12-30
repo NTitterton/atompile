@@ -4567,3 +4567,7 @@ The new [observer and scorer](torque-reading.md#run-one-observer) accept only 15
 ## 2026-12-30 · Keep both control identities in the launch report
 
 While assembling the reader I found two fields named `reference` that would collide in the direct report. The [correction](indexed-motion.md#which-version-produced-the-launch-records) keeps both values and both software digests. Tested it in a separate Spark directory with 1,536 earlier launches in place of the six proposals. The suite passed 35 checks. One awaits the new direct results. The running driver, original control panel and published predictions were left intact.
+
+## 2026-12-30 · Recover each motion estimate and matched launch
+
+The [Tooth Launches reader](tooth-launches.md) regenerated the choice of 6,656 patterns, their promotions and the six submitted gears. It recovered all 2,560 older direct evaluations from Parquet and confirmed 111 of 128 for the repeated reference. The first export check caught an undersized step column for runs beyond 32,767 steps. An isolated Spark test passed 40 checks. Two await the new launch results or full archive. Neither direct code nor scores changed.
