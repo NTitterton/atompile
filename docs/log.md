@@ -4691,3 +4691,7 @@ The [two direct cases](launch-repair.md#does-the-change-hold-up-with-direct-cont
 ## 2026-12-30 · Reuse the same rating on another gear
 
 [The reader](single-chains.md#choose-two-chains-on-a-cpu) keeps site identities and repeated markers separate. It loaded all 440 inventories without importing Torch. The Spark checked the first completed guided adapter through PEFT on all four projections. The 4,109 distinct test descriptions reproduced the original token receipt. Final comparisons still require all 24 adapters and the blind proposals.
+
+## 2026-12-30 · Practice one repair without a GPU
+
+[Start Repairs](start-repairs.md) separates the questions from their grades. Supply a cut, a whole revised drawing or an action number. The CPU reader returns the same-start gains and losses and can reconstruct the full 48 by 8 game. A synthetic Spark check recovered 32,144 trial rows, 96,768 logits and all individual scores. Real measurements are in progress.
