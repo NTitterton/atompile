@@ -28,6 +28,32 @@ For each saved position, inspect the original carbon graph. Two carbons that app
 
 These tests use an isolated gear with constrained supports at zero temperature. They can expose a ranking that depends on the force field. Physical validation would require independent evidence.
 
+## Which designs passed both models?
+
+**Only the ring passed both.** Its pair weighs 122.570 kDa, 10.10% less than the full reference and 7.67% more than the lightest AIREBO pass in this set. The six openings gave it enough compliance under the first model and enough stiffness under the second. The full body was too stiff under AIREBO.
+
+The table gives maximum deflection along the applied torque in millidegrees. All four loaded angles must lie between 20 and 40 and every release must pass. Read the [complete comparisons](../reports/force-choices.json) for the signed readings and [raw measurements](../reports/force-choices.json.gz) for the solver histories.
+
+| Drawing | Pair mass (kDa) | AIREBO | AIREBO-M |
+| --- | ---: | ---: | ---: |
+| Reference | 136.335 | 18.816, fail | 21.321, pass |
+| Ring | 122.570 | 32.007, pass | 37.802, pass |
+| Lighter | 115.154 | 37.550, pass | 41.781, fail |
+| Thinner | 113.514 | 41.687, fail | 47.088, fail |
+| Traded | 113.514 | 40.438, fail | unresolved |
+| Reinforced | 113.837 | 39.685, pass | unresolved |
+| Small | 113.904 | 37.549, pass | 41.781, fail |
+
+The two gear pairs built around the same step 296 body had nearly identical peak deflections despite the change in tooth size. Both exceeded the limit under AIREBO-M. Their worst release errors in that model were below 0.000015 Å. An excellent return by itself would have hidden the excessive bending.
+
+The traded and reinforced gears hit the **0.5° guard during the initial relaxation** in AIREBO-M. Both also failed force and torque checks. The remaining angles at the guard cannot tell us how much either gear would flex about a valid unloaded equilibrium. Those entries count against the number qualified and remain unresolved. The [two-chain comparison](paired-chains.md) tests a related group at one fixed mass.
+
+### What did the three diagnostics show?
+
+Removing explicit torsion alone moved the reinforced gear from 39.685 to 40.340 millidegrees. Three of seven passed. With the Lennard-Jones term disabled, only the reference passed, the ring exceeded 40 and five drawings reached the angle guard before loading. The REBO runs gave the same three groups. None of these diagnostic choices affects the primary count.
+
+All 35 calculations ran twice on the same Spark. The [independent force checks](../reports/force-choices-audit.json) cover 315 states with 3,021,030 atom records. The largest energy difference on rechecking in drawing order was below 0.000000001 eV. Among 963 occurrences of additional close carbon pairs, every pair shared a neighbor in the original graph. No topologically distant pair crossed that distance threshold. We count a repeated close contact once at each saved position.
+
 ## Reproduce the comparison
 
 [The lineup](../reports/force-choices-plan.json) gives the atom order by digest, the starting measurements and all 35 assignments. To check these first, run the plan stage. A complete new calculation needs the [serial MANYBODY build](bevel-flex.md#reproduce-the-comparison) and the original parameters for all three potential files in the LAMMPS distribution. Define `LIBRARY` as its shared library and `STATES` as a fresh work directory. Plain `check` reads the public reports without reoptimizing the structures.

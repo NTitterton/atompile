@@ -1,0 +1,3193 @@
+{
+  "version": "force-choices-1",
+  "plan": "083be7cb0334a718ecdf297d53cc47fbac1d6f33ab120a2b8108105fb1e13f7f",
+  "trials": "484b5bfcf3195a36197957beaa057fe7e7880d09916a531d32e55ef9c823d0da",
+  "audit": "2ef59d274510bd764fbd42a34c0ae37b5ae1b57787c6ad39e053ea9032f94e8e",
+  "states": 315,
+  "totals": {
+    "original": {
+      "passed": 4,
+      "failed": 3,
+      "unresolved": 0
+    },
+    "morse": {
+      "passed": 2,
+      "failed": 3,
+      "unresolved": 2
+    },
+    "without_lj": {
+      "passed": 1,
+      "failed": 1,
+      "unresolved": 5
+    },
+    "without_torsion": {
+      "passed": 3,
+      "failed": 4,
+      "unresolved": 0
+    },
+    "rebo": {
+      "passed": 1,
+      "failed": 1,
+      "unresolved": 5
+    }
+  },
+  "leaders": {
+    "original": {
+      "passed": 4,
+      "qualifiers": [
+        "reinforced",
+        "small",
+        "lighter",
+        "ring"
+      ],
+      "minimum_mDa": 113836780,
+      "lightest": [
+        "reinforced"
+      ]
+    },
+    "morse": {
+      "passed": 2,
+      "qualifiers": [
+        "ring",
+        "reference"
+      ],
+      "minimum_mDa": 122569712,
+      "lightest": [
+        "ring"
+      ]
+    },
+    "without_lj": {
+      "passed": 1,
+      "qualifiers": [
+        "reference"
+      ],
+      "minimum_mDa": 136335168,
+      "lightest": [
+        "reference"
+      ]
+    },
+    "without_torsion": {
+      "passed": 3,
+      "qualifiers": [
+        "small",
+        "lighter",
+        "ring"
+      ],
+      "minimum_mDa": 113904304,
+      "lightest": [
+        "small"
+      ]
+    },
+    "rebo": {
+      "passed": 1,
+      "qualifiers": [
+        "reference"
+      ],
+      "minimum_mDa": 136335168,
+      "lightest": [
+        "reference"
+      ]
+    },
+    "both": {
+      "passed": 1,
+      "qualifiers": [
+        "ring"
+      ],
+      "minimum_mDa": 122569712,
+      "lightest": [
+        "ring"
+      ]
+    }
+  },
+  "comparisons": {
+    "morse": {
+      "reference": {
+        "status": [
+          "failed",
+          "passed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": -50.190570203128225,
+          "peak_mdeg": 2.5044207670548175,
+          "return_A": -7.834539510306293e-07,
+          "return_mdeg": 0.0001505527600649259
+        }
+      },
+      "ring": {
+        "status": [
+          "passed",
+          "passed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": -9.975244233877206,
+          "peak_mdeg": 5.794711194984103,
+          "return_A": 1.3426927569978318e-06,
+          "return_mdeg": -0.00013827221845019722
+        }
+      },
+      "lighter": {
+        "status": [
+          "passed",
+          "failed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": 255.14167038563988,
+          "peak_mdeg": 4.2308180771857735,
+          "return_A": -8.90156762440534e-06,
+          "return_mdeg": -1.860988538737729e-05
+        }
+      },
+      "thinner": {
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": 319.19552432013234,
+          "peak_mdeg": 5.401424195054233,
+          "return_A": -1.7583603118160024e-06,
+          "return_mdeg": 0.0007384801215124526
+        }
+      },
+      "traded": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "reinforced": {
+        "status": [
+          "passed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "small": {
+        "status": [
+          "passed",
+          "failed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": 255.18493733829038,
+          "peak_mdeg": 4.2318818796208575,
+          "return_A": -7.188422324530273e-06,
+          "return_mdeg": -0.00025988727315962024
+        }
+      }
+    },
+    "without_lj": {
+      "reference": {
+        "status": [
+          "failed",
+          "passed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": -40.02509090908759,
+          "peak_mdeg": 3.555976645352306,
+          "return_A": 2.1030714352224047e-06,
+          "return_mdeg": -0.0002315333407123532
+        }
+      },
+      "ring": {
+        "status": [
+          "passed",
+          "failed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": 4.4883200541121795,
+          "peak_mdeg": 9.816340370649272,
+          "return_A": -2.820845736638304e-07,
+          "return_mdeg": -0.00018879810822625132
+        }
+      },
+      "lighter": {
+        "status": [
+          "passed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "thinner": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "traded": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "reinforced": {
+        "status": [
+          "passed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "small": {
+        "status": [
+          "passed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      }
+    },
+    "without_torsion": {
+      "reference": {
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": 1.1750103332154822,
+          "peak_mdeg": 0.3737054160209823,
+          "return_A": 7.085776614921935e-07,
+          "return_mdeg": -0.0002898194267686449
+        }
+      },
+      "ring": {
+        "status": [
+          "passed",
+          "passed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": -3.59588175639405,
+          "peak_mdeg": 0.47598385392416276,
+          "return_A": 1.186613313280858e-06,
+          "return_mdeg": 0.0001082729360035728
+        }
+      },
+      "lighter": {
+        "status": [
+          "passed",
+          "passed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": -11.557416233618909,
+          "peak_mdeg": 0.6300915513784702,
+          "return_A": 3.72285945125448e-05,
+          "return_mdeg": -0.0002548251916607569
+        }
+      },
+      "thinner": {
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": -18.332564935552938,
+          "peak_mdeg": 0.6779490071480012,
+          "return_A": 6.167461014331814e-06,
+          "return_mdeg": 0.00020206702443203994
+        }
+      },
+      "traded": {
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": -16.328985650152106,
+          "peak_mdeg": 0.737249532639737,
+          "return_A": 3.426533417772493e-06,
+          "return_mdeg": 0.0002814433802882377
+        }
+      },
+      "reinforced": {
+        "status": [
+          "passed",
+          "failed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": -17.46277088267294,
+          "peak_mdeg": 0.6546127564169524,
+          "return_A": -0.00024702475572270494,
+          "return_mdeg": -0.006286879412584767
+        }
+      },
+      "small": {
+        "status": [
+          "passed",
+          "passed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": -11.513812360881701,
+          "peak_mdeg": 0.6314159626967779,
+          "return_A": 5.6248885642071176e-05,
+          "return_mdeg": -0.00039132378572048765
+        }
+      }
+    },
+    "rebo": {
+      "reference": {
+        "status": [
+          "failed",
+          "passed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": -37.82959199645718,
+          "peak_mdeg": 3.7832664928357502,
+          "return_A": 2.4290642044911787e-07,
+          "return_mdeg": 0.00010059315547261694
+        }
+      },
+      "ring": {
+        "status": [
+          "passed",
+          "failed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": 9.249040994303456,
+          "peak_mdeg": 10.799008609602666,
+          "return_A": 4.201350278587687e-07,
+          "return_mdeg": -0.00022114205725642933
+        }
+      },
+      "lighter": {
+        "status": [
+          "passed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "thinner": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "traded": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "reinforced": {
+        "status": [
+          "passed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "small": {
+        "status": [
+          "passed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      }
+    }
+  },
+  "drawings": {
+    "original": {
+      "reference": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            18.815132239121816,
+            18.816129434414965,
+            18.815206097512807,
+            18.816302750326955
+          ],
+          "return_mdeg": [
+            0.0004466137646232937,
+            6.714158130449732e-05,
+            0.000443484663698257,
+            0.00016454817063760174
+          ],
+          "return_site_A": [
+            4.06647652893298e-06,
+            1.6714904453143976e-06,
+            3.852071498506359e-06,
+            1.728535640240374e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 38.803613039317696,
+        "peak_mdeg": 18.816302750326955,
+        "return_A": 4.06647652893298e-06,
+        "return_mdeg": 0.0004466137646232937
+      },
+      "ring": {
+        "grade": {
+          "status": "passed",
+          "invalid": [],
+          "failed": [],
+          "loaded_mdeg": [
+            32.00748401797817,
+            32.00515054296996,
+            32.00723978786659,
+            32.004755276589975
+          ],
+          "return_mdeg": [
+            0.000593623421252687,
+            0.0004068650053170586,
+            0.0006029822433930576,
+            0.0004815501238226716
+          ],
+          "return_site_A": [
+            2.1892297531871104e-06,
+            3.529025828215897e-06,
+            2.2396066950488136e-06,
+            2.97952113973928e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": -78.10586101054076,
+        "peak_mdeg": 32.00748401797817,
+        "return_A": 3.529025828215897e-06,
+        "return_mdeg": 0.0006029822433930576
+      },
+      "lighter": {
+        "grade": {
+          "status": "passed",
+          "invalid": [],
+          "failed": [],
+          "loaded_mdeg": [
+            37.53651661844782,
+            37.55038776975513,
+            37.536943047468355,
+            37.55017739859554
+          ],
+          "return_mdeg": [
+            0.0008080507445242802,
+            0.00014775928036669939,
+            0.00037883814442807306,
+            0.0004544309744574093
+          ],
+          "return_site_A": [
+            2.0703000559231174e-05,
+            9.30538249572101e-06,
+            2.101390102409712e-05,
+            9.241843026554221e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 174.42683742342825,
+        "peak_mdeg": 37.55038776975513,
+        "return_A": 2.101390102409712e-05,
+        "return_mdeg": 0.0008080507445242802
+      },
+      "thinner": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            41.64977430786067,
+            41.68650379504237,
+            41.649834586248545,
+            41.68657941113895
+          ],
+          "return_mdeg": [
+            2.3001494653840382e-05,
+            0.00010121302919685604,
+            6.126409788009823e-05,
+            0.0001974385389900135
+          ],
+          "return_site_A": [
+            2.6564160794883883e-06,
+            9.111544374406155e-06,
+            2.9216115197579717e-06,
+            9.09425983133556e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 109.15362745601888,
+        "peak_mdeg": 41.68657941113895,
+        "return_A": 9.111544374406155e-06,
+        "return_mdeg": 0.0001974385389900135
+      },
+      "traded": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            40.32393516946115,
+            40.43798249400976,
+            40.32398797305393,
+            40.437909055399075
+          ],
+          "return_mdeg": [
+            0.00013826072654410382,
+            0.00013185742773202946,
+            0.0002819137750975642,
+            0.00022276900875795036
+          ],
+          "return_site_A": [
+            2.538952135190045e-06,
+            1.1407056078143537e-05,
+            2.511771102512536e-06,
+            1.1159849366750946e-05
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 307.42002691679795,
+        "peak_mdeg": 40.43798249400976,
+        "return_A": 1.1407056078143537e-05,
+        "return_mdeg": 0.0002819137750975642
+      },
+      "reinforced": {
+        "grade": {
+          "status": "passed",
+          "invalid": [],
+          "failed": [],
+          "loaded_mdeg": [
+            39.60904675406897,
+            39.68501418348899,
+            39.610229901529635,
+            39.68508719443929
+          ],
+          "return_mdeg": [
+            0.00013063956987480196,
+            0.006813699767576509,
+            0.00024444479311114264,
+            0.007113036941518658
+          ],
+          "return_site_A": [
+            1.7274730804520578e-05,
+            0.00026096823277243857,
+            1.442462313669799e-05,
+            0.00026080269162562914
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 402.026484323311,
+        "peak_mdeg": 39.68508719443929,
+        "return_A": 0.00026096823277243857,
+        "return_mdeg": 0.007113036941518658
+      },
+      "small": {
+        "grade": {
+          "status": "passed",
+          "invalid": [],
+          "failed": [],
+          "loaded_mdeg": [
+            37.5366561988663,
+            37.548915852288616,
+            37.53705784038337,
+            37.549202740131705
+          ],
+          "return_mdeg": [
+            0.0005102339375753218,
+            0.0007070962023192351,
+            0.0005164633160461563,
+            0.000766792857746168
+          ],
+          "return_site_A": [
+            2.100185404488813e-05,
+            3.7254149564770727e-06,
+            2.088794466337923e-05,
+            6.427355323587016e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 174.38331064157367,
+        "peak_mdeg": 37.549202740131705,
+        "return_A": 2.100185404488813e-05,
+        "return_mdeg": 0.000766792857746168
+      }
+    },
+    "morse": {
+      "reference": {
+        "grade": {
+          "status": "passed",
+          "invalid": [],
+          "failed": [],
+          "loaded_mdeg": [
+            21.319077116803605,
+            21.320109841557482,
+            21.318754489775678,
+            21.320723517381772
+          ],
+          "return_mdeg": [
+            0.0005971665246882196,
+            0.00032498279416870446,
+            2.51486725453276e-05,
+            0.0001366614648130593
+          ],
+          "return_site_A": [
+            3.2830225779023508e-06,
+            8.427515863124655e-07,
+            2.3781770495088843e-06,
+            9.125904521527655e-07
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": -11.386957163810527,
+        "peak_mdeg": 21.320723517381772,
+        "return_A": 3.2830225779023508e-06,
+        "return_mdeg": 0.0005971665246882196
+      },
+      "ring": {
+        "grade": {
+          "status": "passed",
+          "invalid": [],
+          "failed": [],
+          "loaded_mdeg": [
+            37.80181955322095,
+            37.802195212962275,
+            37.80172885742449,
+            37.80217886995159
+          ],
+          "return_mdeg": [
+            8.409918658003335e-05,
+            9.432124241470774e-05,
+            0.0003965438952633349,
+            0.0004647100249428604
+          ],
+          "return_site_A": [
+            4.645180102746047e-06,
+            1.0791766637698896e-06,
+            4.871718585213729e-06,
+            1.1118943306631127e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": -88.08110524441797,
+        "peak_mdeg": 37.802195212962275,
+        "return_A": 4.871718585213729e-06,
+        "return_mdeg": 0.0004647100249428604
+      },
+      "lighter": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            41.78120584694091,
+            41.75612320519207,
+            41.7802165199227,
+            41.75617900649212
+          ],
+          "return_mdeg": [
+            0.0004167744433516418,
+            5.8861660363618284e-05,
+            0.0007894408591369029,
+            0.0003022651623609818
+          ],
+          "return_site_A": [
+            2.2724564970087807e-06,
+            1.211233339969178e-05,
+            2.799419923200718e-06,
+            1.090574556138615e-05
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 429.56850780906814,
+        "peak_mdeg": 41.78120584694091,
+        "return_A": 1.211233339969178e-05,
+        "return_mdeg": 0.0007894408591369029
+      },
+      "thinner": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            47.07362575783009,
+            47.087936924971416,
+            47.07362063129716,
+            47.08800360619318
+          ],
+          "return_mdeg": [
+            0.0009359186605024661,
+            0.00016287380856283562,
+            0.000454573315835205,
+            0.00031700532082368227
+          ],
+          "return_site_A": [
+            4.823311168013761e-06,
+            7.353184062590153e-06,
+            4.1079234454817766e-06,
+            5.750962125813384e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 428.34915177615125,
+        "peak_mdeg": 47.08800360619318,
+        "return_A": 7.353184062590153e-06,
+        "return_mdeg": 0.0009359186605024661
+      },
+      "traded": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            9.137452501030683e-14,
+            9.137452501030683e-14,
+            9.137452501030683e-14,
+            9.137452501030683e-14
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "reinforced": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            7.108895957933346e-15,
+            7.108895957933346e-15,
+            7.108895957933346e-15,
+            7.108895957933346e-15
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "small": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            41.78096712811322,
+            41.7549482379801,
+            41.78108461975256,
+            41.754462603338084
+          ],
+          "return_mdeg": [
+            4.4484061220373405e-05,
+            0.00016915959315610962,
+            0.0005069055845865478,
+            0.0004547792694324926
+          ],
+          "return_site_A": [
+            1.330829792903191e-05,
+            1.8261815184147904e-06,
+            1.3813431720357856e-05,
+            2.739695996775177e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 429.56824797986405,
+        "peak_mdeg": 41.78108461975256,
+        "return_A": 1.3813431720357856e-05,
+        "return_mdeg": 0.0005069055845865478
+      }
+    },
+    "without_lj": {
+      "reference": {
+        "grade": {
+          "status": "passed",
+          "invalid": [],
+          "failed": [],
+          "loaded_mdeg": [
+            22.369357212059228,
+            22.371919968659565,
+            22.369543750271507,
+            22.37227939567926
+          ],
+          "return_mdeg": [
+            0.00010691128345441392,
+            0.00021239442142761966,
+            4.6831486648635234e-06,
+            0.0002150804239109405
+          ],
+          "return_site_A": [
+            6.169547964155385e-06,
+            1.2566481516401412e-06,
+            5.593060724284181e-06,
+            1.3168228241542475e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": -1.221477869769891,
+        "peak_mdeg": 22.37227939567926,
+        "return_A": 6.169547964155385e-06,
+        "return_mdeg": 0.0002150804239109405
+      },
+      "ring": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            41.82382438862744,
+            41.67379185660596,
+            41.823796260472875,
+            41.67340960550288
+          ],
+          "return_mdeg": [
+            0.00030958249257651005,
+            0.0004141841351668063,
+            0.00041371332277151396,
+            0.00010065589327723501
+          ],
+          "return_site_A": [
+            3.014719931298921e-06,
+            3.149179520595354e-06,
+            3.232134573458031e-06,
+            3.2469412545520666e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": -73.61754095642858,
+        "peak_mdeg": 41.82382438862744,
+        "return_A": 3.2469412545520666e-06,
+        "return_mdeg": 0.0004141841351668063
+      },
+      "lighter": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            3.366054860617055,
+            0.0,
+            3.366942225096068
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            1.0386682074173842e-05,
+            4.9280532543616256e-05,
+            4.9280532543616256e-05,
+            4.2900868929164976e-05
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "thinner": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            9.096303810444907e-08,
+            9.096305228144353e-08,
+            9.096305228144353e-08,
+            9.096305228144353e-08
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "traded": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            8.267119083541043e-07,
+            8.264259188903728e-07,
+            8.264259188903728e-07,
+            8.264259188903728e-07
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "reinforced": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            9.785875383176065e-12,
+            9.785875383176065e-12,
+            9.785875383176065e-12,
+            9.785875383176065e-12
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "small": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            3.3657069700714715,
+            0.0,
+            3.3659759429092446
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            0.0,
+            6.414428820132687e-05,
+            6.414317828848173e-05,
+            4.853769308371351e-05
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      }
+    },
+    "without_torsion": {
+      "reference": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            19.189025239088046,
+            19.189482091404447,
+            19.189031326168198,
+            19.190008166347937
+          ],
+          "return_mdeg": [
+            0.0001428940738250617,
+            0.0001485239345342393,
+            0.00015460172071612988,
+            0.0001567943378546488
+          ],
+          "return_site_A": [
+            4.7750541904251736e-06,
+            1.4893874202652219e-06,
+            4.1023950426133504e-06,
+            1.7859438886563685e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 39.97862337253318,
+        "peak_mdeg": 19.190008166347937,
+        "return_A": 4.7750541904251736e-06,
+        "return_mdeg": 0.0001567943378546488
+      },
+      "ring": {
+        "grade": {
+          "status": "passed",
+          "invalid": [],
+          "failed": [],
+          "loaded_mdeg": [
+            32.48316240688454,
+            32.483467871902334,
+            32.482953752321464,
+            32.48329480189574
+          ],
+          "return_mdeg": [
+            0.0007112551793966304,
+            0.0003121702933697179,
+            0.0005329465991508187,
+            0.0006355291424142706
+          ],
+          "return_site_A": [
+            4.552809166369093e-06,
+            2.288970426199228e-06,
+            4.715639141496755e-06,
+            2.423515986776152e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": -81.70174276693481,
+        "peak_mdeg": 32.483467871902334,
+        "return_A": 4.715639141496755e-06,
+        "return_mdeg": 0.0007112551793966304
+      },
+      "lighter": {
+        "grade": {
+          "status": "passed",
+          "invalid": [],
+          "failed": [],
+          "loaded_mdeg": [
+            38.163419366578836,
+            38.180404391126146,
+            38.16352238941761,
+            38.1804793211336
+          ],
+          "return_mdeg": [
+            0.0001847512512256344,
+            0.0005532255528635233,
+            0.00012788688871978593,
+            0.00012439291907639927
+          ],
+          "return_site_A": [
+            7.726029683615126e-06,
+            5.824249553664192e-05,
+            7.459548114444228e-06,
+            1.6188989756114504e-05
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 162.86942118980934,
+        "peak_mdeg": 38.1804793211336,
+        "return_A": 5.824249553664192e-05,
+        "return_mdeg": 0.0005532255528635233
+      },
+      "thinner": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            42.3550791353878,
+            42.36429757721749,
+            42.35511616238796,
+            42.36452841828695
+          ],
+          "return_mdeg": [
+            0.00030501596151566446,
+            0.00039950556342205346,
+            0.00031188424927108827,
+            1.1013669180215402e-05
+          ],
+          "return_site_A": [
+            2.517733250824243e-06,
+            1.469765751766261e-05,
+            2.3101110978221633e-06,
+            1.527900538873797e-05
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 90.82106252046594,
+        "peak_mdeg": 42.36452841828695,
+        "return_A": 1.527900538873797e-05,
+        "return_mdeg": 0.00039950556342205346
+      },
+      "traded": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            41.09356689991682,
+            41.17508661716241,
+            41.09354231607705,
+            41.175232026649496
+          ],
+          "return_mdeg": [
+            0.00027126444115310733,
+            0.0005368724266077152,
+            0.0005633571553858019,
+            0.00035926660024188095
+          ],
+          "return_site_A": [
+            4.442356132687355e-06,
+            1.483358949591603e-05,
+            3.0622068831474512e-06,
+            1.2585767280792705e-05
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 291.09104126664585,
+        "peak_mdeg": 41.175232026649496,
+        "return_A": 1.483358949591603e-05,
+        "return_mdeg": 0.0005633571553858019
+      },
+      "reinforced": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            40.33969995085624,
+            40.33843209315654,
+            40.33946306395262,
+            40.337654491142075
+          ],
+          "return_mdeg": [
+            0.00046869944992522505,
+            0.00011718741365029928,
+            0.00016591103661767193,
+            0.0008261575289338907
+          ],
+          "return_site_A": [
+            1.3943477049733624e-05,
+            3.784788746210903e-06,
+            1.184924706219413e-05,
+            5.4719714434343315e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 384.5637134406381,
+        "peak_mdeg": 40.33969995085624,
+        "return_A": 1.3943477049733624e-05,
+        "return_mdeg": 0.0008261575289338907
+      },
+      "small": {
+        "grade": {
+          "status": "passed",
+          "invalid": [],
+          "failed": [],
+          "loaded_mdeg": [
+            38.16315774163681,
+            38.18036704987087,
+            38.16282772594812,
+            38.18061870282848
+          ],
+          "return_mdeg": [
+            1.4884408301440999e-06,
+            5.97360245251366e-05,
+            0.00012233923069970842,
+            0.00037546907202568036
+          ],
+          "return_site_A": [
+            2.297375629345575e-06,
+            7.72507396869593e-05,
+            1.2270696669520432e-05,
+            7.511519357068447e-05
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 162.86949828069197,
+        "peak_mdeg": 38.18061870282848,
+        "return_A": 7.72507396869593e-05,
+        "return_mdeg": 0.00037546907202568036
+      }
+    },
+    "rebo": {
+      "reference": {
+        "grade": {
+          "status": "passed",
+          "invalid": [],
+          "failed": [],
+          "loaded_mdeg": [
+            22.599411880060128,
+            22.57142095951262,
+            22.599569243162705,
+            22.57111862894891
+          ],
+          "return_mdeg": [
+            0.00044511410005998453,
+            0.000292979728865439,
+            0.0005472069200959107,
+            3.132600459254675e-05
+          ],
+          "return_site_A": [
+            4.07936660017618e-06,
+            2.3544337682557933e-06,
+            4.309382949382098e-06,
+            2.5326962080238475e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 0.974021042860514,
+        "peak_mdeg": 22.599569243162705,
+        "return_A": 4.309382949382098e-06,
+        "return_mdeg": 0.0005472069200959107
+      },
+      "ring": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            42.80649262758084,
+            42.54596546782646,
+            42.80634092255954,
+            42.54568131477865
+          ],
+          "return_mdeg": [
+            1.0780765251183766e-05,
+            0.0003818401861366283,
+            8.624941183654755e-05,
+            0.0003118688011198856
+          ],
+          "return_site_A": [
+            3.3205908605966626e-06,
+            3.949160856074666e-06,
+            3.31546674214609e-06,
+            3.627138015442952e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": -68.85682001623731,
+        "peak_mdeg": 42.80649262758084,
+        "return_A": 3.949160856074666e-06,
+        "return_mdeg": 0.0003818401861366283
+      },
+      "lighter": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            13.323679387732852,
+            0.0,
+            13.323828420871791
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            1.2840246461466052e-14,
+            2.7531494145381532e-05,
+            2.7531494145381532e-05,
+            2.5980368207302436e-05
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "thinner": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            2.8715922287758336e-13,
+            2.8715922287758336e-13,
+            2.8715922287758336e-13,
+            2.8715922287758336e-13
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "traded": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            3.3554910164207576e-06,
+            3.3554910164207576e-06,
+            3.3554910164207576e-06,
+            3.3554910164207576e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "reinforced": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            1.101721748460995e-05,
+            1.101721753126303e-05,
+            1.1017217531595467e-05,
+            1.1017217531595467e-05
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "small": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            13.323280175360992,
+            0.0,
+            13.323845606150769
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            1.8048597465720479e-06,
+            6.06169367981673e-05,
+            6.0589046829242644e-05,
+            6.343018025387374e-05
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      }
+    }
+  }
+}

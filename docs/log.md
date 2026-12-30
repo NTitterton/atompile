@@ -3929,3 +3929,7 @@ Added a sixth panel to the [Rim Limits reader](rim-limits.md#which-way-does-the-
 ## 2026-12-30 · Recheck the largest exchange menus first
 
 The [per-drawing replay](open-exchange.md#check-the-numerical-error-where-it-matters-most) can start while the main solver measures later drawings. All ranges use the same digests and worker. The second pass still compares the bytes of every drawing. Checked incomplete, reordered, altered and unsealed inputs on the Spark. 24 tests passed with the final inventory check pending.
+
+## 2026-12-30 · One design passed both primary force models
+
+Repeated [35 matched calculations](force-choices.md#which-designs-passed-both-models) on the Spark. All seven AIREBO controls reproduced their original measurements. The regular ring passed under both AIREBO and AIREBO-M. The two step 296 variants bent too far in the latter. Two of its other trials reached the 0.5° guard at the initial zero, including the five-chain repair. Across all five settings there were 315 states. All 963 additional close C–C observations joined sites with a common neighbor. Recorded the distinction between numerical stops and measured failures in the benchmark design. Nine checks passed, including all five interactions. No cloud compute.

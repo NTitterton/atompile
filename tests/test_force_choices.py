@@ -100,3 +100,27 @@ def test_matched_outcomes():
     q["original"].pop("b")
     with pytest.raises(ValueError, match="Incomplete comparison"):
         g.score(cfg, plan, q)
+
+
+def test_measured_passes_and_stops():
+    from nanollm.workshop.body_archive import compressed
+
+    plan, result, audit = map(w.d.read, (w.PLAN, w.RESULT, w.AUDIT))
+    raw = compressed(w.RAW, 12_000_000)
+    assert result["plan"] == audit["plan"] == w.d.digest(w.PLAN)
+    assert result["audit"] == w.d.digest(w.AUDIT)
+    assert result["trials"] == w.d.digest(w.RAW)
+    actual = g.score(w.d.read(Path("configs/compliance.json")), plan, raw)
+    assert all(result[k] == v for k, v in actual.items())
+    assert actual["leaders"]["both"]["qualifiers"] == ["ring"]
+    assert audit["summary"] == w.summarize(audit["records"])
+    assert actual["states"] == audit["summary"]["points"] == 315
+    assert {
+        c["hops"] for rows in audit["records"].values() for row in rows for c in row["close"]
+    } == {2}
+    for field, outcomes in actual["drawings"].items():
+        for gear, row in outcomes.items():
+            if row["grade"]["status"] == "unresolved":
+                assert row["peak_mdeg"] is None
+                assert [0, "angle bound"] in row["grade"]["invalid"]
+                assert abs(raw[field][gear]["readings"][0]["angle_mdeg"]) >= 500
