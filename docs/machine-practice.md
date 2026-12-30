@@ -141,6 +141,8 @@ Forecast has one order. **No GPT-OSS player chose “pass” as its most likely 
 
 On the 1,920 comparisons with recorded training-study predictions, all six logits matched for all 1,440 decisions from Rebuild and Sectors. The old Shims runs used batches. At least one letter score changed in each of those 480 comparisons. The winning letter changed in 28 (5.83%). Compare the [batch experiment](ranking-batches.md).
 
+[Compare two designs as their letters trade places](practice-pairs.md). This uses the scores of all six choices to study three pairs in each question. Pairwise preferences can change even when the winning option stays the same.
+
 ### Read a submitted decision before grading
 
 Use a checkout to reconstruct any submission without the model or an answer file. The first byte string below contains a question ID and letter.

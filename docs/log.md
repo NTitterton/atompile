@@ -4045,3 +4045,9 @@ A temporary Arrow export on the Spark preserved all 442,368 training trials. The
 ## 2026-12-30 · Make the one-trial designer portable
 
 Added [single-request inference, release checks and replay](pair-tables.md#run-a-designer) for Pair Trial. On the Spark, all twelve adapter paths and the 35-token vocabulary match the expected layout. The single-request prompts agreed with their batch versions. The release checks passed 34 tests with three more waiting for submissions and the archive. Model export requires the final grades.
+
+## 2026-12-30 · Compare two designs across a letter swap
+
+Verified [25,056 pairwise preferences](practice-pairs.md) from the 29 practice players on the Spark. Unmodified GPT-OSS reversed every preference on Repair and Exchange. For the exchange event the supervised Sectors players kept 191 of 432 preferences and the self-play players kept 120.
+
+The combined comparison cancels an additive position preference shared across both prompts. It uses two presentations. The original six-way score remains separate. Published the decisions and grading rules before using the answer key. All 33 available checks passed. The last requires the physical grades.
