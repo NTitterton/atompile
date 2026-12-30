@@ -4879,3 +4879,7 @@ On the Spark, the exported designers reproduced all 48,000 decisions and 15,866,
 ## 2026-12-30 · Compact wheel nominations
 
 Both guided training methods picked 123 on step 34 and 60 on step 39. Two native passes agreed on all 84 contexts. Five methods proposed seven distinct drawings in total. The [frozen votes](trim-exchange.md#what-each-method-chose) precede the first atomistic tests of the seven proposals. Thirty-five tests passed and two await the measurements.
+
+## 2026-12-30 · Fresh gear inventory
+
+Two passes on the same 192 candidates produced identical menus. Of 185 eligible wheels, 32 from each of the spiral, vaulted and branching families enter the [test](bounded-chains.md#which-gears-reached-the-test). Six menus include unusually large estimates. The protocol keeps them and also asks for their separate scores. Thirty-five tests passed and five await later stages.

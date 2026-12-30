@@ -48,3 +48,29 @@ The simulator returns a gain in parts per million for each sector. Take the smal
 For each wheel, subtract the prior's reward from each of the three self-play rewards. Take the mean of those differences, then average over the 96 wheels. Use exact fractions to decide whether a wheel improved, tied or regressed. Record pass rates by individual choice as well, keeping three votes per wheel for the methods trained from three seeds. A single vote from a fixed rule contributes once per wheel. Its comparison with a learned method reuses that same vote for each seed.
 
 The [grader](../src/atompile/bounded_results.py) also separates the three families, the menus with very large endpoint estimates and the cases where no offered move could pass. A rotation changes the sectors used to evaluate an edit, while the proposal stays fixed.
+
+## Which gears reached the test?
+
+Both independent passes produced the same [inventory](../reports/new-wheels.json) and [geometry ledger](../reports/new-wheels.json.gz). A candidate needs a usable starting calculation and 20 legal swaps. Keep the first 32 eligible candidates per family, in seed order. None of the new pair masses occur among the 1,242 excluded values.
+
+| Interior | Seeds tried | Screened | Eligible | In test | Selected pair mass range, Da |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Spiral | 387 | 64 | 64 | 32 | 113,859.636 – 125,943.066 |
+| Vault | 879 | 64 | 57 | 32 | 115,909.655 – 129,195.776 |
+| Fork | 526 | 64 | 64 | 32 | 114,117.089 – 127,540.614 |
+
+Among the vaulted wheels, three starting systems had an unrestrained mode. Four other wheels lacked a complete menu. Seven swaps appear twice within the 96 test menus, each time on different parents. This gives 1,913 distinct swaps and 1,920 distinct edited gears. The comparison treats a wheel as the unit of analysis.
+
+Six vault menus contain a total of ten endpoint estimates beyond the old reader limit. Four encodings saturate. The largest raw estimate is 13,704,122,550 ppm. The [grader](../src/atompile/bounded_results.py) reports those six menus separately and keeps them in the main comparison.
+
+### Rebuild the inventory
+
+From the repository root, use the same [starting data](single-chains.md) and environment as the earlier chain benchmark. The two calculations submit candidates in opposite order. The check step validates the recorded selections without recomputing the elasticity of every parent.
+
+```sh
+script=scripts/workshop/new_wheels.py
+python "$script" verify --workers 4
+python "$script" check
+```
+
+Use `record` before `verify` only in a checkout without either output file. The test uses inventory SHA-256 `07f16e06f2e30ffacf20df61e6e5e914eaffe4078131636c19918975f4983580`.
