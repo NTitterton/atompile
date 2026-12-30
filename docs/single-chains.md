@@ -196,3 +196,18 @@ python scripts/workshop/export_chains.py audit --verify --folder "$folder" \
 python scripts/workshop/replay_chains.py --folder "$folder" --model-sha256 "$MODEL" \
     --checkpoints "$CHECKPOINTS" --verify reports/chain-players-replay.json
 ```
+
+## Which choices survive a change of computation?
+
+The [predictions](../reports/single-choices.json) cover 440 drawings, 4,109 distinct chain codes and [772,492 saved logits](../reports/single-scores.json.gz). Two independent Spark runs agreed exactly for a **fixed** computation. Reversing the displayed order of the chains or interleaving them keeps every physical proposal fixed. Computing the entire 136-token sequence afresh for each code, instead of sharing the first 127 positions between codes, often **changes** the proposal.
+
+| Designer | Different exchanges out of 440, seeds in training order |
+| --- | --- |
+| GPT-OSS without adaptation | 385 |
+| Fixed physical prior | 0 |
+| Guided, supervised | 324, 243, 219 |
+| Guided, uniform opponent | 323, 273, 294 |
+| Guided, self-play | 300, 274, 245 |
+| Isolated, self-play | 306, 210, 209 |
+
+The guided self-play policies change 819 of 1,320 choices. This is large enough to matter for deployment. Use the two forms of inference as separate evaluations. A repeat with the same calculation alone cannot tell us whether the two approaches are interchangeable. The scores were sealed before comparing the choices with the measured responses.

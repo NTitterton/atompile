@@ -4767,3 +4767,7 @@ The Spark counted 389 candidate swaps on step 34 and 357 on step 39. Exclude 129
 ## 2026-12-30 · Fixed mass on new wheels
 
 Locked the reconstruction and exclusion rules before measuring these exchanges. The Spark passed 25 focused tests with one check waiting for the two completed inventories. Each proposed swap has to rebuild a connected, balanced wheel at the original atom count. The spring calculation ranks proposals and leaves actual return compliance to the signed loads.
+
+## 2026-12-30 · One marker at a time
+
+Before grading, froze 772,492 logits and all choices. Every physical choice survives changing the presentation order. With the shared prefix versus full independent input, guided league designers change 819 of 1,320 choices. Both paths repeat exactly. The Spark passed 83 tests with two outcome checks deferred.
