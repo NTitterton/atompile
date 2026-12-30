@@ -42,3 +42,16 @@ The [frozen choices](../reports/two-orders-choices.json) include every physical 
 | Self-play | 181 | 378 | 362 | 399 |
 
 All 4,400 combined decisions had a unique maximum. The base model chose a third trade 56.6% of the time. Self-play did so on 30.2% of the 1,320 requests pooled over its three training seeds. The repeated computations matched before grading.
+
+## Was the second request worthwhile?
+
+**No for the self-play designer.** The [paired comparison](../reports/two-orders.json) shows a drop of 0.00482 in mean weakest-sector score compared with randomly presenting one of the two orders. Averaging over the seeds first, 207 gears gained, nine tied and 224 lost. The change was −0.00517 for the fixed history and −0.00440 for the updated history. Two training seeds lost ground and one gained 0.00056.
+
+| Player | One order | Combined | Score change | Passed on one | Passed when combined | Score change, shifted loads |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GPT-OSS | −0.18999 | −0.22585 | −0.03586 | 8.98% | 7.50% | −0.03746 |
+| Supervised | −0.09892 | −0.12668 | −0.02776 | 15.27% | 11.74% | −0.02863 |
+| Uniform opponent | −0.14306 | −0.15091 | −0.00785 | 4.51% | 3.03% | −0.00805 |
+| Self-play | −0.14305 | −0.14787 | −0.00482 | 4.77% | 3.71% | −0.00536 |
+
+The pass columns require improvement of at least 0.2% on all eight original axes. The combined self-play rule managed 49 passes in 1,320 attempts. A single random presentation would have yielded 63 in expectation. Among the 399 cases where combining scores chose a third option, 211 improved and 188 got worse. The losses outweighed the gains, with a mean change of −0.00996 on those cases. The result motivates a [different way to read a list](single-chains.md), with one context for each distinct physical description.

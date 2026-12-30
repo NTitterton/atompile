@@ -4787,3 +4787,7 @@ Prepared the portable Tooth Launches tables for all 16 followers and their drive
 ## 2026-12-30 · Two small gears
 
 After excluding training pairs and failed balance checks, the 122,294.479 Da design has 167 legal transfers. The 121,972.113 Da design has 80. All four stiffnesses resolved for each candidate in both traversals. Three edits on the first wheel and none on the second have a nonnegative forecast margin. The learned policies get only their usual 84 chain descriptions.
+
+## 2026-12-30 · Averaging both lists
+
+The original self-play model met the threshold on 49 of 1,320 decisions after combining its scores over two presentations, down from 63 expected with one randomly chosen ordering. The mean weakest-sector score fell by 0.00482. Each control showed a drop too. All 35 focused checks passed on the Spark.
