@@ -1,0 +1,33 @@
+{
+  "version": "best-reply-1",
+  "plan": "114868e35cc410041babdfbf67130e52c4adf838972b212d4d83a490d403c5f9",
+  "inputs": "fbf949b91ffb6488f00cdf532b7c782ccc3f8419430e9dabcf530aac26ce528e",
+  "earlier": {
+    "plain": "cd197f286a4ae7902d56f71e156a33d756ed40484f917d1f0507f8283877b30c",
+    "informed": "b277f8eef89572844a9d56746f2288a28a81161e2020df129a79c11a5ef1f69d"
+  },
+  "tokens": {
+    "plain": "5546d698043a8d8fc0f8fb6ca4c63da7fa44a64868df926a2d89397cfaf349f7",
+    "informed": "e5fd639537b8212b13ed91a7a8396c415e393ac73b5f462393e20f52d4ffd080"
+  },
+  "training_audit": "b35fedf2720c0022c5ada7db4532de9ca08454e14e7e6579ce2b87b7ec402ff4",
+  "seeds": [
+    2731503,
+    2731504,
+    2731505
+  ],
+  "branches": [
+    "reply",
+    "floor"
+  ],
+  "epochs": 6,
+  "batch": 16,
+  "designer_kl": 0.025,
+  "tester_kl": 0.05,
+  "payoff_divisor": 150,
+  "motivation": "All six testers named load 7 on every training question, though their distributions beat the best constant in hindsight. Can a designer benefit from training against a per-request optimal response, or simply from removing the bonus? These branches were specified after the training diagnostics and before grading any of the 960 Load Feedback requests.",
+  "training": "Start each branch at the matched supervised checkpoint. Keep the same optimizer, action prior, penalty and chronology. For reply, exactly minimize the previous tester objective on every training request at each update, using the current designer distribution over all 432 trials. During the designer step hold that minimizing distribution fixed. For floor, remove the load bonus and use only worst-load gain. No tester at inference.",
+  "evaluation": "Lock all weights before receiving evaluation prompts. For each set of weights use the matching Load Feedback prompt. Record raw final-block logits twice in opposite order of prompt conditions. Require the base and supervised logits to agree with the original Load Feedback runs. Lock all moves before grading either study. All decisions use only the incumbent plus 48 single probes and additive deductions. No access to new paired trials until after selection.",
+  "primary": "Use plain prompts. The paired difference is the reduction in worst-load squared error after fallback for reply minus the reduction for league, averaged over all 960 requests and three matched seeds. Positive favors exact response. No seed, run or checkpoint selection.",
+  "secondary": "Show the floor branch and compare to league, direct, supervised and the additive rule in both prompt conditions. Include raw predicted choice identity, how often a trial helped, conditional differences, per-seed, per-radius, per-direction and leave-one-direction-out results. Group the fifteen bands and eight registers by the same eight displacements. Record tie counts. Treat these as descriptive fixed installations."
+}

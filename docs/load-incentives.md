@@ -55,3 +55,5 @@ python "$job" training --data "$root/pair-trial" --plain "$root/pair-designers" 
 ```
 
 The later `test` mode requires the completed Load Feedback results and dataset audit. It reads its own answer matrices from the new dataset. No additional language model run is needed.
+
+[Best Reply](best-reply.md) trains new designers under the exact response and under improvement alone. It keeps the same supervised starting weights and the same held-out placements as Load Feedback.

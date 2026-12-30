@@ -4271,3 +4271,7 @@ Both partitions produced identical candidate lists for [Reversible Teeth](revers
 ## 2026-12-30 · Connect model decisions to flexible measurements
 
 Added [Exchange Loads](flexible-exchange.md#read-a-gear-before-and-after-an-edit) readers and a packer for six motionless pairs before and after the submitted edits. They retain the original and reversed scores, carbon changes, loaded and unloaded atom states and partial runs. On the Spark we recovered all 102 previous parent arrays, both sector stiffnesses and all six original recovery labels. Of 88 checks, 84 passed and four await new decisions or measurements. The data will follow the measurements.
+
+## 2026-12-30 · Ask whether a better tester teaches a better move
+
+Set the [Best Reply](best-reply.md) comparison after the tester incentives on training examples. Start both branches at each of six matched supervised GPT-OSS-120B checkpoints. One trains against the exact regularized response to the current distribution. The other keeps just the guaranteed improvement. Compare the first against the learned opponent on the original prompts. The plan calls for freezing all choices before either evaluation of the 960 Load Feedback cases. No additional paid compute.
