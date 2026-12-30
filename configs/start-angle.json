@@ -1,0 +1,96 @@
+{
+  "version": "start-angle-1",
+  "scope": "A follow-up prompted by the paired cold failures on step 33. Hold the starting tooth indices and the shafts fixed. Only the angle of the stationary follower may change. Do not amend the original service ranking.",
+  "primary": "both-33",
+  "transfer": "both-34-042",
+  "controls": [
+    "free-92",
+    "ring-94"
+  ],
+  "mass_mDa": {
+    "both-33": 122416605,
+    "both-34-042": 122294479,
+    "free-92": 125077509,
+    "ring-94": 127773596
+  },
+  "static_successes": 8,
+  "torque_pN_nm": 1070,
+  "settings": {
+    "span_A": 81.5,
+    "axial_A": -5.75,
+    "register": 5,
+    "pitch_ps": 42,
+    "pitches": 16,
+    "support_nN": 8,
+    "supply_cap_eV": 80,
+    "conditions": [
+      "moving_forward",
+      "moving_reverse",
+      "cold_forward",
+      "cold_reverse"
+    ],
+    "drivers": [
+      "speed",
+      "torque"
+    ],
+    "panels": {
+      "5fs": 0.005,
+      "1.25fs": 0.00125
+    }
+  },
+  "positions": 16,
+  "starts": [
+    "cold_forward",
+    "cold_reverse"
+  ],
+  "methods": [
+    "unloaded",
+    "middle",
+    "quarter",
+    "full",
+    "opposite"
+  ],
+  "release": "At rest. Hold the driver fixed. Release the follower on application of steady signed input torque. Use the existing viscous brake throughout. No continuing holding torque.",
+  "angles": {
+    "unloaded": "Usual minimum of contact energy",
+    "middle": "Arithmetic midpoint of equilibria under +1070 and -1070 pN nm, independent of command direction",
+    "quarter": "Equilibrium under 267.5 pN nm applied to follower with same sign as input torque",
+    "full": "Equilibrium under 1070 pN nm applied to follower with same sign as input torque",
+    "opposite": "Equilibrium under 1070 pN nm with sign opposite to input torque"
+  },
+  "path_samples": 257,
+  "max_offset_pitch": 0.3,
+  "min_clearance_ratio": 0.68,
+  "supply": "Add all positive increments of contact energy along the sampled arc to the standard motion supply. No credit for recovered work. Count failed preparations in the denominator.",
+  "passes": 2,
+  "attempts_per_pass": 1280,
+  "criterion": "Primary contrast is middle vs unloaded on step 33, measured by starts meeting the original torque checks and the setup checks at both integration steps. Separately compare full to unloaded and to opposite. Count a two-way position only if both signs pass. Report all gains and losses. Apply the same comparisons on the transfer and the controls.",
+  "qualification": "A prepared variant also needs all 8 signed static checks and the original 96 unaffected moving-torque and prescribed-speed starts, and all 32 prepared torque starts. A directional setup cannot qualify as a common angle. No physical actuator cost or manufacturability claim.",
+  "sources": {
+    "reports/trim-exchange-plan.json": "f600ecf4ed34fc396be7196b477521fb068d3beded266f5b68d917495e85906e",
+    "reports/trim-exchange-choices.json": "a02eb501936f90c77a5afaec9e3cdbcd5eeb39f30492db9ad2eec0551ea4c6e7",
+    "reports/trim-exchange.json": "e38387a55dc30857dc37c1edd7a01cd469f2289c80e181134f2c0b1f9e1a9f91",
+    "reports/trim-exchange.json.gz": "cf15865f6e4f169c140a490dfc36d35df7645bde347ba9dc9be26af85eab070a",
+    "reports/trim-service-plan.json": "88dcc6b06977293f8992cd0e4f0cb9f1a8f552e2c0a4f9405dde7455b87c7c30",
+    "reports/trim-loads.json": "e38090cc2be5c85d38654dd159711a61c9dc5c3d1d1aa473af2ca2715661a4c1",
+    "reports/trim-loads.json.gz": "1919495f629c8d33d406f8dcb5367764cd52fcd0d0f8c32cf4b931db43ae74fa",
+    "reports/service-motion.json": "edf65014034caa798536b23b84a943f59b6cbceae1afba664718326c6054fd57",
+    "reports/service-motion.json.gz": "ea69d85817c3aa54a5b12927340b823836e60e79b3fa8c563168e54f6eccf61a",
+    "scripts/workshop/trim_transfer.py": "049a7af415124e59b5e140fa27fb4c5507eb38d950250d3d0c0ff398afc32fae",
+    "scripts/workshop/trim_drive.py": "ed1f1301d1176caa000a612996779a58e2b162398b6a2c2455635bbe689afe54",
+    "scripts/workshop/service_motion.py": "6cbb9bd89f79ed703e8f2a0e237f32ea72a918e5f307d5998b5115da1f048e68",
+    "src/atompile/trim_scores.py": "c9de17267753d3a08195474770cfb846b36a598eb4f538d6d64bbf8f13cb41e5",
+    "src/atompile/crossed_scores.py": "dfdfd28b26e574f7250a556b3f2348c17dad338d8a5e7e20955e77263fd18f0f",
+    "src/atompile/trim_transfer.py": "33893efeed15ac94eaf6919a4da9f92f5ac8a18649d27262fca81f4355b4ad71",
+    "configs/exchange-drive.json": "ab27ee508695fe068b801c6c3952baf184c1c7c85160252968e6f7c47b1344f1",
+    "scripts/workshop/exchange_drive.py": "67f696e9b653d40fe71bf5f73b97d95155174862eaeb09374b294ff130ec2784",
+    "src/atompile/exchange_drive.py": "6b116e3a5ccb3a27ed44da066c8770307a2f0c87ca265d4dc65274892a8dc097",
+    "src/nanollm/transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+    "src/nanollm/gears/dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+    "src/nanollm/workshop/tooth_rows.py": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+    "src/atompile/five_loads.py": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "src/atompile/tooth_motion.py": "81696ec712a61eb201ffeffbad591c3d3c74f1eba27915556f2a3a85783fbd44",
+    "reports/trim-drive.json": "bfdb355fec651877dda9d26c9f766501761ea4099aa1fbe7e08e8c8784643880",
+    "reports/trim-drive.json.gz": "3aabcb496e2f8e1d2a81049d256ac7e804fede78b379c0dcd66eb7cb033885a7"
+  }
+}

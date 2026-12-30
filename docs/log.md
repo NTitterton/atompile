@@ -5125,3 +5125,7 @@ Published [AtomBench](https://huggingface.co/datasets/nicktitterton/atompile/tre
 ## 2026-12-30 · Keep a speed guarantee within 90% of the original mass
 
 Across twelve controls and three trims, step 33 was the only drawing within 90% of the solid reference mass to pass all eight static signs and all 64 speed starts. Its measured torque floor was 1,015.43 pN nm. It saved 4.19% against the lightest qualifying regular drawing. Nobody qualified on steady torque. Kept the lower step measurements, paired energy comparison, losses and empty budgets. All 101 checks passed.
+
+## 2026-12-30 · Test the starting angle
+
+At step 33 the cold starts passed in one direction at each position. Fix a comparison of five ways to position the stationary follower before applying torque. Keep 1,280 attempts including controls, count preparation work, and separate methods that need advance knowledge of the drive direction. Include move 42 on the basis of its static result while its original drive trials are still in progress.
