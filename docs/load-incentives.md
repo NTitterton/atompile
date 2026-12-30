@@ -109,3 +109,22 @@ python "$job" fit --data "$root/pair-trial" --plain "$root/pair-designers" \
 python "$job" test --data "$root/load-feedback" \
   --fit 59cccfa1c86dd5f1081699deb9a04e3c8dd979c0ff2b7cf8feae957017f649b1 --verify
 ```
+
+### Which tester transferred?
+
+**The two-row table won on average.** On the same 960 new requests, the hardest load on the incumbent was 6 in 274 cases and 7 in 686. All six tables favored the incumbent's hardest load for those two groups. No fallback was needed. Even the single distribution fitted on training data beat the learned tester on every seed.
+
+| Designer | Uniform | Learned tester | One distribution | Incumbent table |
+| --- | ---: | ---: | ---: | ---: |
+| With the cue | 32.48 | 22.84 | 22.11 | **20.31** |
+| Plain | 33.35 | 24.00 | 22.50 | **20.44** |
+
+Values are the [regularized objective](../reports/tester-transfer.json) in (pN nm)². Lower is better. For the main comparison, the extra designer bonus fell from 16.98 to 11.59. The penalty rose from 5.86 to 8.73. The net benefit was **2.526**, or 11.1% of the learned tester's objective. This percentage concerns the tester payoff. It gives no estimate of an improvement in the gear.
+
+| Sensitivity check for the cue | Learned cost minus table cost |
+| --- | --- |
+| Three training seeds | +3.002, +2.411, +2.164 |
+| Each displacement direction | −1.536, +6.344, +1.138, +4.156 |
+| Omit one direction and its two radii | +3.879, +1.253, +2.988, +1.982 |
+
+The advantage survived every omission and reversed in the first direction alone. The table beat the learned tester on just 412, 448 and 387 of 960 requests. Its gains on fewer requests outweighed more frequent losses. This result suggests using the known incumbent load as a baseline in future self-play experiments.

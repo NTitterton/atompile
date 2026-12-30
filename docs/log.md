@@ -4631,3 +4631,7 @@ The [first comparison](load-incentives.md#can-we-choose-the-probabilities-from-t
 ## 2026-12-30 · Two entries suffice on these training installations
 
 Only loads 6 and 7 were hardest on any incumbent in the original 1,024 games. Save the [two learned rows](load-incentives.md#reproduce-the-training-only-testers), with a shared fallback for the other six, before running either control on the new requests. Checked all six designer snapshots twice. The Spark passed 34 tests, with one waiting for the outcome.
+
+## 2026-12-30 · A two-row table beat the learned tester on average
+
+On the matched prompt with an incumbent cue, the [training-only table](load-incentives.md#which-tester-transferred) lowered the tester objective by 2.526 (pN nm)². It won fewer requests on all three seeds. All four direction omissions favored the table, though one direction by itself favored the learned tester. This leaves the actual installed gear untouched. All 35 checks passed.
