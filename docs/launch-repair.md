@@ -91,3 +91,21 @@ done
 ```
 
 The last two steps create and check the fixed training states. They do not run on held-out prompts.
+
+## Train and independently replay the losses
+
+For each seed, first imitate the selected edit for four passes over 512 drafts. From that same checkpoint train two branches for six passes each. One faces each start condition with probability 1/8. In self-play a second GPT-OSS adapter learns to select difficult conditions. The two players have separate optimizers. Both update from the same joint distribution at each step. We compute the full expectation over 48 × 8 pairs for a draft, so there is no rollout sampling noise. The game is limited to one turn.
+
+Each adapter fits 331,776 parameters in the last transformer block. The original weights stay frozen. We subtract the original checkpoint's logits for **the same batch** on both sides. This gives the new designer 48 equally likely legal edits and the tester eight equally likely conditions at initialization. We also score the original unadjusted logits separately. The designer's reference distribution is the supervised policy evaluated in the original dataset order.
+
+The training receipt covers 3 × 512 optimizer steps for the designer, including 3 × 192 simultaneous tester updates. For each, keep the chosen and frozen scores before updating. A separate NumPy implementation reconstructs the objectives and compares every epoch with the GPU log. The checker also verifies that the two branches start with identical scores and the tester starts uniform.
+
+```sh
+trainer=scripts/workshop/launch_fit.py
+set -- --tokens "$tokens" --output "$MODELS" --checkpoints "$CHECKPOINTS"
+python "$trainer" --fit --cache "$CACHE" "$@"
+python "$trainer" --record "$@"
+python "$trainer" --verify "$@"
+```
+
+Set `MODELS` to a fresh directory separate from `CACHE`. Only the first command trains. The last two read the saved weights, scores, training data and traces with no GPU. The CPU replay checks what the recorded outputs imply about the objectives. It cannot prove that a future training run will produce identical gradients.

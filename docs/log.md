@@ -4651,3 +4651,7 @@ Screened 88 equal-mass edits twice. Of 70 resolved runs, 49 recovered and 21 mis
 ## 2026-12-30 · Two unloaded shapes explain many missed returns
 
 The [rim patch](rim-patch.md) of 29 sites predicted the first return outcome on 66 of 88 edits. Every resolved miss switched from A to B. Four repairs stayed near A and passed. Retained every stopped and unresolved trial. This comparison is specific to a single starting gear and one load direction.
+
+## 2026-12-30 · Training and replay for launch repairs
+
+Added exact two-player updates over all 384 legal edit and tester pairs per question. A shuffled two-batch test caught a missing anchor permutation in the independent replay. Corrected it before fitting the actual adapters. The toy game now reproduces every epoch through both branches. See [Launch Repair](launch-repair.md).
