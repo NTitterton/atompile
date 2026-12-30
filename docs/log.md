@@ -4029,3 +4029,9 @@ The Spark checked the angular readings separately from the window calculation at
 [CD passed under AIREBO](paired-chains.md#did-the-lightest-repair-survive-the-second-test) again. Under AIREBO-M every pair stopped at the angle limit before loading. We could neither confirm the pass nor rank the six pairs across models. Without explicit torsion, all six bent too far.
 
 Repeated all 30 trials on the Spark, reproduced the prior controls and audited 270 states. Corrected the saved-cycle test's reference to the compressed reader and checked that unresolved responses stay out of the comparison. All 37 checks passed.
+
+## 2026-12-30 · Limit the designer to one trial of an interacting pair
+
+Added [Pair Trial](pair-trial.md). With 49 observations we know the costs of 697 drawings exactly. A 50th query lets the designer try one nearby pair. On training requests the best nearby pair beat the incumbent 501 times in 1,024. Taking an interaction estimate from the nearest other installation gained 64.69 of a possible 77.08 (pN nm)², compared with 56.46 from adding individual effects.
+
+The Spark verified every training cost by two routes in both orders and passed 30 checks. The comparison uses previously studied requests. Keep the new test grades out of the design and submission steps.

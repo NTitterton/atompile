@@ -1,0 +1,27 @@
+{
+  "version": "pair-trial-1",
+  "question": "After 49 single measurements, which one of 432 potentially interacting changes should earn the last simulation?",
+  "study": "ad3cae54c74b4d43523799e7de8717c77b708dae32456c3713d36a6f134c5fb0",
+  "ledger": "0447b807536f27e7ba96630f2225309509a7001512a5b1314fca05fde5093491",
+  "feedback": "df7bbdb91f0a21ae8dbc60aeb38cf0f39a46f233320f6257fa6b53c49290d0e6",
+  "observations": "e329cab426cdff4f40b9e7cf7e769c87f2579846a64ae7a85331dbad4d85262d",
+  "dataset": "8713eed5dd7f8e545fd6fc95c07041d10acc4b21b92764c0d38a8e538eebb1ee",
+  "scope": "Follow-up practice on the 1,024 training and 480 test requests from Tooth Combinations. Its test scores, table structure, probes, the One Tooth outcomes and the Distant Teeth search are already known. The training pairs informed this design. Freeze rules and submissions for this comparison before measuring its test trial outcomes. No claim to a new blind benchmark.",
+  "choices": "Start with a register-specific draft and 48 substitutions. Every distant two-tooth change (shortest circular gap at least 4) has an exact cost by adding unpenalized single effects at each load then applying the balance charge once. Use the best of those 648 drawings and the initial 49 as the incumbent. Allow one additional measurement of a pair at distance 1, 2 or 3. Select by minimum peak over eight loads, then sum, then integer drawing. Adopt only for strict peak improvement over the incumbent.",
+  "actions": "Read starts i=0..15. Label 10+9d+3a+b changes tooth i and (i+1+d) mod 16. Each of d,a,b runs 0..2. Indices a,b refer to alternatives excluding the current cut, ordered by measured mean single cost, then physical digit. Evaluate all 432 proposals during training and during retrospective evaluation. Every submitting policy chooses just one from the same information.",
+  "controls": [
+    "additive",
+    "nearest",
+    "median"
+  ],
+  "corrections": "Additive uses exact integer estimates from this request. For each alternative the nearest and median rules add a per-load correction equal to measured minus predicted at the same physical digits in training. Use the same register and one nearest load band per eligible installation by Tooth Combinations distance, then training index. Normalize by phase count. Use the nearest of those installations or the componentwise median across them. During training diagnostics exclude the entire current installation from transfer. All use the identical balance check. Also show incidence of useful proposals and the best choice in hindsight.",
+  "model": "GPT-OSS-120B with 17 causal queries. Predict scores at 27 fixed vocabulary rows (10 to 36) at each of 16 markers and eight rows (0 to 7) at T. New prefixes encode the trial rule, geometry, load, alternatives and best additive proposal from each tooth with its signed gain in tens (truncated magnitude, saturated at 999). The full additive vector enters the decoder outside the prompt.",
+  "prior_temperature": 75,
+  "prior_floor": -10,
+  "payoff_scale": 150,
+  "logits": "Subtract the untouched logits in float32 within the same batch. For the designer in double precision add the negative predicted peak gap to the best trial in (pN nm)^2 divided by 75 and floored at -10. Take one softmax over all 432 actions. Ties for highest score prefer the additive ordering. The frozen decoder reproduces Additive. Also report a raw untrained head as a diagnostic. Tester uses residual logits only.",
+  "fit": "Keep the Whole Pattern rank-16 attention projections on the last block, optimizer and all three seeds. Four supervised epochs predicting the true best trial, even if it would lose to the incumbent. From each supervised checkpoint fork six epochs against uniform loads and six epochs against an independently trainable tester. Keep the last epoch of every run.",
+  "payoff": "For incumbent peak P, trial costs c and improvement g=max(0,P-max(c)), reward against load j is (g+min(2g,max(0,P-c[j])))/(2*150) in physical cost units. The tester minimizes reward. A rejected trial scores zero at every load. The hardest load yields exactly g/150. Cap the bonus so an easy load adds at most half that. Use exact expectation over 432x8 choices and the original KL coefficients to the supervised designer and uniform tester. Detach the other player at each gradient.",
+  "primary": "Mean difference in final worst cost, self-play minus Additive. Pair by request, average the three seeds before aggregating over the 480 requests. Lower is better. Include placement and installation differences and leave-one-placement-out means. Compare against the two transfer controls, the frozen head, supervision and uniform training. Report absolute gain from the extra trial, fraction of hindsight headroom captured when defined, number of adopted changes, harm without fallback, invalid cases, missed and clipped readings. No independent-sample inference for overlapping placements or loads.",
+  "checks": "Check every original observation, distant identity and near answer by summing signed angular readings separately from four-tooth windows. Repeat the measurement traversal in reverse order. Check all training objectives on CPU, repeat inference and require identical logits, then record decisions before calculating test grades. Use only the same static equal-mass shape family. No claims about dynamics or flexible bodies."
+}
