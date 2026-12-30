@@ -20,3 +20,30 @@ At each step measure twist relative to the last unloaded state. Require 20–40 
 Also keep the very first unloaded coordinates of this path, after the extra cycle for the prepared gear. Check every returning atom and the total energy against that reference using the same limits. The hub stays fixed. Include hydrogen and use the original atom order, without fitting a rotation. Stop at an unresolved load or return and count the remainder as failures.
 
 **Can the prepared gear pass all 48 steps?** Give the same score to each other entry. Report the step of the first miss, changes relative to starting each test independently and the largest drift along each path. A prepared pass costs one extra cycle per path. One traversal in each order cannot establish a fatigue lifetime. These are static relaxations of a supported gear.
+
+## Repeat the two paths
+
+Use the [same AIREBO library and potential](service-loads.md#repeat-the-experiment) and both sets of the original Service Loads state files. Set `STARTS` to the Service Loads directory and `WORK` to a separate output directory. Keep the configuration in [the locked plan](../configs/load-sequences.json).
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+job=scripts/workshop/load_sequences.py
+set -- --library "$LIBRARY" --root "$WORK" --starts "$STARTS"
+python "$job" inventory "$@"
+for role in untreated prepared edited regular light solid
+do
+  python "$job" measure "$@" --role "$role"
+  python "$job" repeat "$@" --role "$role"
+done
+```
+
+The simulator saves each completed step individually, including the ordered coordinates, forces, and the release. The reader checks the input reference, the loaded position and then the release against both their fitted forces and the original atom order. In the ledger, `from` identifies the exact unloaded state used for each step. The two paths start from separate copies of the same state. The prepared copies come from the earlier repeated negative release.
+
+Use the two independent comparison reports when scoring. Only `check` works without the simulation directories. Substitute `record` for the first verification on a clean build.
+
+```sh
+set -- "$@" --prepared "$(sha256sum reports/prepared-gears.json | cut -d' ' -f1)" \
+            --edited "$(sha256sum reports/return-exchange.json | cut -d' ' -f1)"
+python "$job" verify "$@"
+python "$job" check "$@"
+```

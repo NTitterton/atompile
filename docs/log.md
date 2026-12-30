@@ -4535,3 +4535,7 @@ The [sequence experiment](load-sequences.md) will use the original missed return
 ## 2026-12-30 · The cue changes designs but leaves every top load at seven
 
 Both passes on the Spark agreed on 15,866,880 [Load Feedback](load-feedback.md#which-choices-changed-before-scoring) outputs. In the matched self-play runs the proposed trial changed in 1,057 of 2,880 comparisons. The tester named the same load in all four crossings. There were 46 passing tests and one awaiting scores. Freeze Best Reply decisions on the same requests before using the trial data.
+
+## 2026-12-30 · Check local recovery and accumulated drift separately
+
+[Load Sequences](load-sequences.md#keep-two-references) uses the six previously fixed entries. The Spark rebuilt the five distinct geometries and replayed the known missed return as a test. The same coordinates begin the prepared path and follow the first descending push of the untreated original. Both cases retain their own initial reference. The suite passed 50 tests, with two awaiting the long paths or an optional integration setup.
