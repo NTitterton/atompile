@@ -11,6 +11,7 @@ import json
 import math
 import re
 from dataclasses import dataclass
+from itertools import combinations
 from statistics import median
 
 import numpy as np
@@ -25,11 +26,18 @@ from .shim_results import rows
 from .snapshot import Snapshot
 
 DIRECTORY = tables.DEFAULT / "balanced-gears"
-STUDIES = ("chains", "compact", "forces")
-COUNTS = dict(chains=30, compact=68, forces=35)
+FIELDS_STUDIES = ("forces", "pairs")
+PAIRS = tuple("".join(subset) for subset in combinations("ABCD", 2))
+STUDIES = ("chains", "compact", *FIELDS_STUDIES)
+COUNTS = dict(chains=30, compact=68, forces=35, pairs=30)
 SHAPES = ("reference", "ring", "lighter", "thinner", "traded", "reinforced", "small")
-RULES = ("compliance", "five-chains", "balanced-rim", "force-choices")
-PLANS = dict(chains="five-chains", compact="balanced-rim-plan", forces="force-choices-plan")
+RULES = ("compliance", "five-chains", "balanced-rim", "force-choices", "paired-chains")
+PLANS = dict(
+    chains="five-chains",
+    compact="balanced-rim-plan",
+    forces="force-choices-plan",
+    pairs="paired-chains-plan",
+)
 FIELDS = forces.MODES
 TOOTH = (963, 975)
 
@@ -43,8 +51,8 @@ def evidence(root=DIRECTORY, *, sha256=None):
     if (
         db.counts.get("rotors") != {"geometry": 3}
         or db.counts.get("edits") != {"geometry": 32}
-        or db.counts.get("rules") != {"settings": 4}
-        or db.counts.get("plans") != {"selection": 3}
+        or db.counts.get("rules") != {"settings": len(RULES)}
+        or db.counts.get("plans") != {"selection": len(PLANS)}
         or db.counts.get("attempts") != {"compact": 5741}
         or db.counts.get("trials") != COUNTS
         or set(db.counts.get("readings", {})) != set(COUNTS)
@@ -69,11 +77,26 @@ def inputs(db):
         or tuple(plans["forces"]["order"][0]) != (FIELDS[0], SHAPES[0])
         or plans["forces"]["order"] != [[k, n] for k in FIELDS for n in SHAPES]
         or plans["forces"]["force_fields"] != settings["force-choices"]["force_fields"]
+        or plans["pairs"]["order"] != [[k, n] for k in FIELDS for n in PAIRS]
+        or set(plans["pairs"]["drawings"]) != set(PAIRS)
+        or tuple(settings["paired-chains"]["choices"]) != PAIRS
+        or any(
+            plans["pairs"][k] != plans["forces"][k]
+            for k in ("driver", "force_fields", "parameters", "library")
+        )
         or settings["balanced-rim"]["follower"] != 975
         or len(plans["compact"]["finalists"]) != COUNTS["compact"]
         or len(plans["chains"]["finalists"]) != COUNTS["chains"]
     ):
         raise ValueError("Unexpected compliance plan")
+    for label, item in plans["pairs"]["drawings"].items():
+        mask = "".join(k if k in label else "-" for k in five.ORDER)
+        if (
+            item["mask"] != mask
+            or plans["chains"]["masks"][mask] != item["carbon_sha256"]
+            or item["mass_mDa"] != settings["paired-chains"]["mass_mDa"]
+        ):
+            raise ValueError("Inconsistent pair assignment")
     return settings, plans
 
 
@@ -263,7 +286,7 @@ def trials(db, study):
             or r["field"] not in FIELDS
             or r["mask"] not in TOOTH
             or (
-                study != "forces"
+                study not in FIELDS_STUDIES
                 and (
                     k != r["carbon_sha256"]
                     or r["field"] != "original"
@@ -286,6 +309,36 @@ def raw(trial, records):
     return dict(failure=trial["failure"], readings=scalar)
 
 
+def rankings(records):
+    """Compare peaks among resolved cases. Passing still requires recovery."""
+    usable = {}
+    for field in FIELDS:
+        rows = records[field]
+        if set(rows) != set(PAIRS):
+            raise ValueError("Need all equal-mass pairs")
+        usable[field] = {
+            k: v["peak_mdeg"] for k, v in rows.items() if v["grade"]["status"] != "unresolved"
+        }
+    a, b = (usable[name] for name in FIELDS[:2])
+    common = sorted(a.keys() & b.keys())
+    before = [list(k) for k in combinations(common, 2)]
+
+    def differences(key):
+        left, right = key
+        return a[left] - a[right], b[left] - b[right]
+
+    return dict(
+        ranked={
+            name: sorted(peaks, key=lambda k, data=peaks: (data[k], k))
+            for name, peaks in usable.items()
+        },
+        comparable=common,
+        pairs=len(before),
+        reversals=[k for k in before if math.prod(differences(k)) < 0],
+        ties=[k for k in before if 0 in differences(k)],
+    )
+
+
 def summaries(db, study):
     cfg, plans = inputs(db)
     plan = plans[study]
@@ -298,13 +351,15 @@ def summaries(db, study):
         if q != json.loads(r["result_json"]):
             raise ValueError("Different pass decision")
         grades[k] = q
-        if study == "forces":
+        if study in FIELDS_STUDIES:
             field, name = k.split(".")
             v = plan["drawings"][name]
             if (
                 r["field"] != field
                 or v["follower"] != r["follower"]
                 or v["mass_mDa"] != r["pair_mDa"]
+                or study == "pairs"
+                and (r["carbon_sha256"] != v["carbon_sha256"] or r["mask"] != 963)
                 or field == "original"
                 and five.r.fingerprint(t) != v["control"]
             ):
@@ -318,8 +373,14 @@ def summaries(db, study):
             or plan["finalists"][k]["follower"] != r["follower"]
         ):
             raise ValueError("Changed compact shape")
-    if study == "forces":
-        return forces.score(cfg["compliance"], plan, groups)
+    if study in FIELDS_STUDIES:
+        scored = forces.score(cfg["compliance"], plan, groups)
+        if study == "pairs":
+            scored.update(
+                primary="CD" in scored["leaders"]["both"]["qualifiers"],
+                order=rankings(scored["drawings"]),
+            )
+        return scored
     if study == "chains":
         return five.scores(plan, grades)
     return decision.scores(cfg["balanced-rim"], plan, grades)

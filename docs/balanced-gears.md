@@ -15,13 +15,27 @@ Use the [reader](../src/atompile/balanced_gears.py) and the trusted digest of th
 | Tables | Split | Contents |
 | --- | --- | --- |
 | `rotors` and `edits` | `geometry` | Driver, intact H16, reference follower and two sets of 16 tooth edits |
-| `rules` and `plans` | `settings` and `selection` | Four rule sets and three selection records, including exclusions |
+| `rules` and `plans` | `settings` and `selection` | Five rule sets and four selection records, including exclusions |
 | `attempts` | `compact` | All 5,741 proposed changes, including rejections, repetitions and spring estimates |
 | `trials`, `readings` and `states` | `chains` | 30 admissible subsets of five chains |
 | Same three tables | `compact` | 68 distinct smaller drawings covering the 28 controls and 24 composition groups |
 | Same three tables | `forces` | Seven shapes under five force settings |
+| Same three tables | `pairs` | Six equal-mass two-chain subsets under the same five settings |
 
-A proposal’s `cut` is a list of carbon chains to delete. Its `fill` restores a chain. Both use indices on the 963 reference. A subset mask such as `A--D-` restores the two named chains to the parent. The [inventory replay](../src/nanollm/workshop/balanced_drawings.py) checks every proposed set of deletions and repeats the selection using the saved spring scores. The 133 assignments cover **103 distinct follower geometries**. The hash in `carbon_sha256` identifies the interior deletion set only. Use `follower` for the whole drawing. Group by `field` as well when comparing equilibrium results.
+A proposal’s `cut` is a list of carbon chains to delete. Its `fill` restores a chain. Both use indices on the 963 reference. A subset mask such as `A--D-` restores the two named chains to the parent. The [inventory replay](../src/nanollm/workshop/balanced_drawings.py) checks every proposed set of deletions and repeats the selection using the saved spring scores. The 163 assignments cover **103 distinct follower geometries**. The hash in `carbon_sha256` identifies the interior deletion set only. Use `follower` for the whole drawing. Group by `field` as well when comparing equilibrium results.
+
+## Compare the same mass under two interactions
+
+Use the [Paired Chains](paired-chains.md) assignments to check a selected result from Five Chains. Six members of `chains` restore two of the four long chains. Each gear weighs 113,662.578 Da including the driver. The `pairs` split runs all six again under each interaction. Its six `original` trials must equal the corresponding full nine-step histories in `chains`. They are positive checks on the measurement pipeline. Count them once in a learning dataset. Selecting a single successful gear before this comparison can make its margin look larger than it is.
+
+```python
+panel = gears.summaries(db, "pairs")
+print(panel["primary"])                   # Did CD pass under both interactions?
+print(panel["leaders"]["both"]["qualifiers"])
+print(panel["order"]["reversals"])        # Pairs whose peak ordering changed
+```
+
+Use the `rules`, `plans`, and the `pairs` split of `trials` and `readings` with the same reader and manifest as below. Larger and smaller peak deflections can both be out of range. Distinguish a reversal in peak order from a change in passing status.
 
 ## Inspect a loaded state
 

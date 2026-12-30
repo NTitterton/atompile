@@ -3885,3 +3885,7 @@ The [Rim Limits reader](rim-limits.md) reconstructs the ten search nominees and 
 ## 2026-12-30 · Keep all installations in view
 
 [One Tooth](one-tooth.md#does-a-gain-transfer-across-installations) now pairs the costs on each of 32 installations and measures the change after omitting any one of them. It also separates requests by the overlap between the two sets of 49 drawings and compares the trained testers with two constant loads. The Spark passed 49 focused tests. Five await measured predictions or grades. Both passes over 64 private equilibrium tables have finished with matching hashes. Only the planned observations enter the next step.
+
+## 2026-12-30 · Recover six equal-mass repairs alongside the original search
+
+The [Balanced Gears reader](balanced-gears.md#compare-the-same-mass-under-two-interactions) keeps the six equal-mass repairs separate from the seven earlier force controls. The two force panels, original chain search and compact drawings contain 163 assignments to 103 distinct followers. The Spark reconstructed the six original histories with all 54 readings and checked their fingerprints. There were 53 passing tests. Five await the new measurements. The force models are still under comparison.

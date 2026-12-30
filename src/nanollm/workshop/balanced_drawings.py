@@ -38,8 +38,15 @@ TRIALS = p.TRIALS
 for key, kind in [("mask", INT), ("diameter_A", FLOAT), ("follower", TEXT), ("field", TEXT)]:
     TRIALS = TRIALS.append(pa.field(key, kind))
 READINGS = p.READINGS.append(pa.field("audit_json", TEXT))
-ROOTS = dict(chains="five-chains", compact="balanced-rim", forces="force-choices")
-GROUPS = dict(chains="five-chains-results", compact="balanced-rim", forces="force-choices")
+ROOTS = dict(
+    chains="five-chains", compact="balanced-rim", forces="force-choices", pairs="paired-chains"
+)
+GROUPS = dict(
+    chains="five-chains-results",
+    compact="balanced-rim",
+    forces="force-choices",
+    pairs="paired-chains",
+)
 
 
 def plans():
@@ -130,6 +137,21 @@ def layouts(choices, small):
             row["follower"],
             dict(controls=controls, roles=roles, **row),
         )
+    full = choices["chains"]["finalists"]
+    for name in api.PAIRS:
+        pair = choices["pairs"]["drawings"][name]
+        entry = full[pair["carbon_sha256"]]["body"]
+        for field in api.FIELDS:
+            yield (
+                "pairs",
+                field + "." + name,
+                963,
+                entry["body_carbons"],
+                field,
+                pair["mass_mDa"],
+                pair["follower"],
+                dict(gear=name, chains=pair["mask"]),
+            )
     force = choices["forces"]
     for name, (mask, ids) in profiles(choices).items():
         info = force["drawings"][name]
@@ -160,7 +182,7 @@ def drawings(stock, choices, small):
     seen = set()
     for study, uid, mask, ids, field, mass, expected, details in layouts(choices, small):
         stamp = api.five.r.stamp(ids)
-        if study != "forces" and stamp != uid:
+        if study not in api.FIELDS_STUDIES and stamp != uid:
             raise ValueError("Different restored chains")
         drawing = stock.build(uid, mask, ids)
         part = drawing.mesh.follower
@@ -210,12 +232,13 @@ def records(study):
             p.report("balanced-rim-audit")["comparison"]["drawings"],
             data["judgments"],
         )
-    if study == "forces":
-        source = compressed(p.R / "force-choices.json.gz", 12_000_000)
+    if study in api.FIELDS_STUDIES:
+        prefix = GROUPS[study]
+        source = compressed(p.R / (prefix + ".json.gz"), 12_000_000)
         raw = {k + "." + name: t for k, g in source.items() for name, t in g.items()}
-        results = p.report("force-choices")["drawings"]
+        results = p.report(prefix)["drawings"]
         scores = {k + "." + name: t["grade"] for k, g in results.items() for name, t in g.items()}
-        return raw, p.report("force-choices-audit")["records"], scores
+        return raw, p.report(prefix + "-audit")["records"], scores
     raise ValueError("Wrong experiment")
 
 
@@ -237,7 +260,9 @@ def example(drawing, t, checks, result, offset, rule):
             raise ValueError("Wrong endpoint audit")
         row = p.sample(uid, i, (str(i), None, api.e.CYCLE[i]), obs)
         readings.append(dict(**row, audit_json=encoded(proof)))
-        name = str(i) + ".bin" if study == "forces" else "updated-240317." + str(i) + ".bin"
+        name = (
+            str(i) + ".bin" if study in api.FIELDS_STUDIES else "updated-240317." + str(i) + ".bin"
+        )
         files.append(Path(ROOTS[study]) / uid / name)
     if api.raw(trial, readings) != t or api.regrow_results.assess(rule, t) != result:
         raise ValueError("Changed measurements or judgment")

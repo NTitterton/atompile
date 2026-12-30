@@ -14,7 +14,7 @@ g, api = data.g, data.api
 @pytest.fixture(scope="module")
 def drawings():
     records = data.selections()
-    assert len(records) == 133 and len({q["follower"] for q in records}) == 103
+    assert len(records) == 163 and len({q["follower"] for q in records}) == 103
     return records
 
 
@@ -91,3 +91,48 @@ def test_measurements(study, tmp_path, drawings):
         assert api.regrow_results.assess(g.settings()["compliance"], trial) == json.loads(
             t["result_json"]
         )
+
+
+def test_six_equal_mass_controls(drawings):
+    plan = g.plans()["pairs"]["drawings"]
+    rule = g.settings()["compliance"]
+    original = g.p.report("five-chains-loads")["trials"]
+    proof = g.p.report("five-chains-audit")["comparison"]["drawings"]
+    grouped = {k: [] for k in api.FIELDS}
+    for d in drawings:
+        if d["study"] != "pairs":
+            continue
+        label = json.loads(d["metadata_json"])["gear"]
+        p = plan[label]
+        assert d["mask"] == 963 and d["carbon_sha256"] == p["carbon_sha256"]
+        assert d["pair_mDa"] == 113662578 and d["sites"] == p["sites"]
+        grouped[d["field"]].append(label)
+        if d["field"] == "original":
+            uid = d["carbon_sha256"]
+            entry = g.example(d, original[uid], proof[uid], p["previous"]["grade"], 0, rule)
+            assert api.five.r.fingerprint(api.raw(entry.trial, entry.scalar)) == p["control"]
+            assert all(
+                str(path) == f"paired-chains/original.{label}/{i}.bin"
+                for i, path in enumerate(entry.files)
+            )
+    assert all(tuple(v) == api.PAIRS for v in grouped.values())
+
+
+def test_compare_rankings():
+    panel = {
+        mode: {
+            key: dict(grade=dict(status="failed"), peak_mdeg=i + 34.0)
+            for i, key in enumerate(api.PAIRS)
+        }
+        for mode in api.FIELDS
+    }
+    panel["morse"]["AC"]["peak_mdeg"] = 33.0
+    panel["morse"]["BC"]["peak_mdeg"] = 36.0
+    panel["original"]["CD"] = dict(grade=dict(status="unresolved"), peak_mdeg=None)
+    result = api.rankings(panel)
+    assert result["pairs"] == 10 and result["reversals"] == [["AB", "AC"]]
+    assert result["ties"] == [["AD", "BC"]]
+    assert result["ranked"]["morse"] == ["AC", "AB", "AD", "BC", "BD", "CD"]
+    del panel["original"]["CD"]
+    with pytest.raises(ValueError, match="equal-mass"):
+        api.rankings(panel)

@@ -36,8 +36,16 @@ REPORTS = (
     "force-choices-audit",
     "force-choices",
     "small-rim-plan",
+    "paired-chains-plan",
+    "paired-chains-audit",
+    "paired-chains",
 )
-RAW = ("balanced-rim-cuts.json.gz", "balanced-rim-loads.json.gz", "force-choices.json.gz")
+RAW = (
+    "balanced-rim-cuts.json.gz",
+    "balanced-rim-loads.json.gz",
+    "force-choices.json.gz",
+    "paired-chains.json.gz",
+)
 
 
 def sources():
