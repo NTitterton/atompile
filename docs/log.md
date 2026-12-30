@@ -4263,3 +4263,7 @@ The Spark reproduced all 208 saved states and the one stop in [Load Paths](load-
 ## 2026-12-30 · Freeze the reversible tooth selection
 
 Use the original 4,096 fine angles for [Reversible Teeth](reversible-teeth.md). Before separating signs, 27,850 patterns beat the uniform sum before centering exclusions. Enumerate every competitor including ties with two arc splits. Fix three ranges of positive load frequency and a fresh set of angles, with tests at 8.150 nm and two shifted spacings. The Spark checks passed 23 tests with the future receipt test skipped.
+
+## 2026-12-30 · Only one challenger beat the reference across the balanced mix
+
+Both partitions produced identical candidate lists for [Reversible Teeth](reversible-teeth.md#which-teeth-survived-the-two-directions). Among 27,850 lower sums, 11,466 reduced positive-load error and 16,384 reduced negative-load error. None improved both signs separately. Only the edit to tooth 10 beat the reference throughout a 40–60% mix. Its smallest RMS margin was 0.000125%. The three nominees and new grid protocol are fixed before simulation. The verification test now requests the required disk reserve. All 30 checks passed on the Spark.

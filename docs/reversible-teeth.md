@@ -43,3 +43,38 @@ Use the [research environment](../AGENTS.md#checks) and the published [contact l
 ```sh
 python scripts/workshop/reversible_teeth.py --verify
 ```
+
+## Which teeth survived the two directions?
+
+**Only one change beat the reference throughout the 40–60% range.** Keep fifteen zeros and give tooth 10 the second permitted cut, counting from zero. At 40% positive torque the advantage in RMS error was only 0.000125%. That is about 0.00022 pN nm, comparable to the change from refining the equilibrium calculation on the earlier drawings. The result is exact for the measured table. Its physical significance is uncertain.
+
+Neither direction alone could improve without costing something in the other. The two independent passes on the Spark found 27,851 assignments at or below the pooled reference sum out of 4,294,967,296. All 27,851 passed the balance check. Only the reference tied. Among the 27,850 improvements, **11,466 helped positive torque and hurt negative torque**. The other **16,384 helped negative torque and hurt positive torque**. No pattern reduced error on both signs, even allowing a tie on the other. Any such pattern would also have qualified by its pooled sum.
+
+The table gives the percentage change in RMS relative to the repeated tooth, rounded to six decimal places. A minus sign means lower error. These numbers use interpolation at the original angles. See the [nominations](../reports/reversible-teeth-plan.json) and [all 27,851 candidate scores](../reports/reversible-teeth-list.json.gz).
+
+| Pattern | 0% positive | 40% | 50% | 60% | 100% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `0011100033101000` | −1.020534% | −0.321058% | −0.142350% | +0.037936% | +0.775304% |
+| `0000000000100000` | +0.014338% | −0.000125% | −0.003837% | −0.007588% | −0.023003% |
+
+The winner with arbitrary proportions is the reference. The closest challenger in the pooled shortlist is the same single edit that wins at 40–60%. It breaks even at a positive share of 39.6615%. The seven-edit gear wins at equal shares but crosses the baseline at 57.9031%. All three complete drawings advance to the new angles.
+
+## Reproduce the new measurements
+
+Use a new directory in `WORK`, with the same native contact kernel as the original study. Each displacement in thousandths of an ångström has a separate directory. The repeated pass reverses positions within blocks of 256 and halves the batch size. Both inventories must match, including the largest residual torque in each block.
+
+```sh
+script=scripts/workshop/reversible_trials.py
+plan=$(shasum -a 256 reports/reversible-teeth-plan.json | cut -d' ' -f1)
+for d in 0 -50 50
+do
+  for step in record verify
+  do
+    python "$script" measure --root "$WORK" --plan "$plan" --delta "$d" --workers 2 --"$step"
+  done
+done
+python "$script" pack --verify --root "$WORK" --plan "$plan"
+python "$script" check --plan "$plan"
+```
+
+Use `pack --record` for fresh outputs. The last command needs only the published observations and nominations.

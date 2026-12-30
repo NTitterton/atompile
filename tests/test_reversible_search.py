@@ -17,4 +17,4 @@ def test_reproduce_nominations():
     if not s.PLAN.exists():
         pytest.skip("Reversible teeth have not been nominated")
     report = s.nominations(s.digest(s.PLAN))
-    assert s.choose(True, 0) == report
+    assert s.choose(True, 1) == report

@@ -124,3 +124,5 @@ The [matched checks](../reports/angular-resolution.json) cover 57,344 signed rea
 For example, with 60% of the trials at +925 and 40% at −925, the **uniform gear** has the lower pooled error. Let $P$ and $N$ be the changes in squared error summed separately for positive and negative torque. Each sign has the same number of angles. The positive share that gives equality is $-N/(P-N)$. The two values are in `results.pairs.256.odd.signed` of the report under `squared_ticks_change`.
 
 All seven designs held all six signed loads at all 8,192 positions. The Spark reproduced all 344,064 refined readings with the batch size halved and order reversed within each block. See the [receipt](../reports/angle-validation.json) and [readings](../reports/angle-validation.json.gz). These checks use a single rigid mounting at rest. They cannot establish an advantage in useful work while turning.
+
+[Reversible Teeth](reversible-teeth.md#which-teeth-survived-the-two-directions) uses all four billion possibilities to look for a pattern that can reduce error in both directions separately.
