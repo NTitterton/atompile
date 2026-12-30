@@ -1,0 +1,52 @@
+{
+  "dataset": "5d6e703b6e1be2ea151453d53bd77b7a63c6cd348ae533991f093848f6acaa4d",
+  "counts": {
+    "questions": {
+      "interiors": 96,
+      "launch": 128,
+      "original": 384,
+      "rotated": 288
+    }
+  },
+  "package": "6b898b544cf9c75800b5775786d3cd4445f4265af61d0c9b31005bdeabd64f55",
+  "scripts": {
+    "atompile.benchmark_prompts": "22f48ad484436785dd0c0c3139ea9e74c05ec3a3d6dfb421529582a1eb838b2a",
+    "atompile.practice_tables": "ea9d8ee01a72a2f2f000594f27c8f555f88aab3d3fe79887ec3e5d32f01c4739",
+    "atompile.practice_scores": "0c6dcb5290046e1ecf7ab74a2c5d5bab5a4f3370db4f11e03c5d239fb44ff37e",
+    "atombench.edits": "f263647705a28bdfe216057c6e2f0059e1dcae93e81bdffca61e6e632b66f3c3",
+    "atombench.files": "6807fa80c3e5b30115082fa904b442e8f8d16a3fd8fd479ad510ab8e93d69307",
+    "atombench.interiors": "6ad46b12adcc76f9709803c37d512e4be5e96e254ae6f80ef681ef805abaf43e",
+    "atombench.launch": "b38c2e69b9cc02446688642dcc62af838a4505afa13648f1f91a87915b4cbaa7",
+    "atombench.practice": "f2b72ceda04de32274ef30d1e593094fc289aa83af11c4581804c8d894c6e010",
+    "atombench.transfer": "4d4f39c289ec834f7b102dfe3a37b31628ea045009863ffc146640f5479e57c9"
+  },
+  "sources": {
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "inputs": {
+    "examples/benchmark/questions.jsonl": "c56e96672a133992928b69dd686942c6f0f795e56af40b577fa5821b8d71d052",
+    "examples/benchmark/rotated.jsonl": "0113b467996f28f3e22b600c33dddf5d3f257385d1af05b1a7d686044a29206d",
+    "reports/practice-questions.json": "0cae5470beff5c361b679e22690029a0821515550eeaf90b87eb4cc10cff2985",
+    "reports/new-wheels.json": "07f16e06f2e30ffacf20df61e6e5e914eaffe4078131636c19918975f4983580",
+    "reports/new-wheels.json.gz": "ac9b9655fba5b6aa11170b71a9875aa5a06f1a7be1a31bb729707e4f0a1d9139",
+    "reports/launch-repair-plan.json": "1431bf8f44e3cd6158a7782db53b1a26d694f75f56ef6172764fc9d7adce1421",
+    "reports/launch-training.json": "7296c87b2a8ef0e8e28c98c6336a71740839980a667ea3e6046a3c857677a973",
+    "reports/launch-training.json.gz": "5bb39f552f96e8cef8d884e9ab01f29abed77ee9b1fbf6db970d61735277687f"
+  },
+  "packets": {
+    "original": "c56e96672a133992928b69dd686942c6f0f795e56af40b577fa5821b8d71d052",
+    "rotated": "0113b467996f28f3e22b600c33dddf5d3f257385d1af05b1a7d686044a29206d",
+    "interiors": "a2c2530b8720a7cea06ae2883f94d3de162373507830ae801c320cce257c7d1e",
+    "launch": "9e971311db6f73af353668d46aad9e20264c197402efef89528109020ca292f9"
+  },
+  "prompts": 896,
+  "cases": 608,
+  "bytes_by_split": {
+    "interiors": 131782,
+    "launch": 107136,
+    "original": 315895,
+    "rotated": 244421
+  }
+}

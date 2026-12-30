@@ -5105,3 +5105,7 @@ The public [Launch track](atombench-transfer.md#try-one-repair-offline) reconstr
 ## 2026-12-30 · Keep the AtomBench answer key separate
 
 Package the same 896 cases that the offline judge serves, with a standalone question file and separate scoring records. Of those cases, 288 change the order of the options on an existing practice problem. Count the 608 distinct questions once when comparing models. The reader, packer and offline judge passed 122 tests on the Spark. One optional test needs a copy of Machine Practice.
+
+## 2026-12-30 · Recover all 896 prompts
+
+Rebuilt four ordered JSON Lines files from the questions alone. Each digest matches the offline AtomBench export. The AtomPile package uses 810,763 bytes for four Parquet splits and their metadata, manifest and credits. Model submissions and scores stay in the separate studies.
