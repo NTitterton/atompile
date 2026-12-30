@@ -47,7 +47,7 @@
 | [Seven practice events](machine-practice.md) | Choose designs under mass and size budgets, judge load cycles, forecast a failure and repair a draft. [Open the questions](../examples/benchmark/README.md). |
 | [Changes that persist after unloading](rim-recovery.md#which-gears-returned) | Of 416 completed releases, 17 settled at a lower energy. All 17 followed positive torque. [Inspect the atomic positions](rim-responses.md#read-one-release). |
 | [Follow a change atom by atom](rim-histories.md) | Trace each positive push, reverse attempt and sampled path on six drawings. Keep shared starting shapes together. |
-| [Can a reverse push restore the previous shape?](rim-reversal.md) | Start at the changed zero. Reverse the torque and release it. Check for two complete cycles on all 17 earlier misses. |
+| [Can a reverse push restore the previous shape?](rim-reversal.md#did-a-reverse-pulse-bring-the-rim-back) | None of the 17 reverse pulses restored the earlier shape. All 124 unloaded measurements returned to the changed one. |
 | [Two paths between the same two shapes](shape-change.md) | Bending lowered the sampled peak for all [15 resolved histories](shape-change.md#did-bending-lower-the-peak). With the original positive torque, just three still favored bending. Two other histories missed the force tolerance. |
 | [Local bending and recovery](rim-arcs.md#what-changed-when-we-released-the-rim) | All three bodies returned after every load. None passed the prescribed deflection at any of eight locations. |
 | [Sharing a torque](shared-load.md) | Can several pushes on a free rim give enough resistance? The four selected sectors cut peak motion by 9.57% on the reinforced gear. All 30 pushes exceeded the ceiling. |

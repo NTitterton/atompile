@@ -4331,3 +4331,7 @@ Proposal 506 passes both static force models on both diameters. At 117,508.624 D
 ## 2026-12-30 · How often does the best tooth pattern change?
 
 Recorded every exact transition as the share of positive loads varies, using all eligible assignments and two orders of tooth elimination. The uniform family switches once and individual teeth switch the winning pattern sixteen times. Verified 500,192 signed local measurements and recovered the 405,504 available full-gear readings through the portable tables. The separate shifted checks are still running. The related tests passed 53 checks with one release check pending.
+
+## 2026-12-30 · The reverse pulse did not reset the gear
+
+Reproduced 231 states in 17 histories. In 14 first reversals the displacement projected past the original shape while loaded. All 124 unloaded states matched the altered shape, including all controls and stronger pulses. No stops or unresolved cases. The 111 related tests passed.

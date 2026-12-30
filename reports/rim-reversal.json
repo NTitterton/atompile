@@ -1,0 +1,741 @@
+{
+  "version": "rim-reversal-1",
+  "study": "d947ae61fa35656dd686e60686a08f6491e52556c3ac08f21e37cec8f98dae9d",
+  "raw": "c9b9b4f68184f182f7fe4df7b457181304f751bab904f58ed0f2ed4cf5c109a5",
+  "source": "36a228567fb84a822cc7c673b0cecd9379a513ecb7139b455dafedbae518e442",
+  "analysis": "40bfb37e761bf391d04b653b8a32bc4db242240beedb4a7995e7032bd85b4ea5",
+  "counts": {
+    "direct": {
+      "trials": 12,
+      "first": {
+        "B": 12
+      },
+      "controls": 12,
+      "alternating": 0,
+      "success": 0,
+      "by_arm": {
+        "cycle": {
+          "B": 12
+        },
+        "hold": {
+          "B": 12
+        },
+        "write": {
+          "B": 12
+        },
+        "other": {
+          "B": 12
+        },
+        "strong": {
+          "B": 4
+        }
+      },
+      "stops": {}
+    },
+    "restarted": {
+      "trials": 5,
+      "first": {
+        "B": 5
+      },
+      "controls": 5,
+      "alternating": 0,
+      "success": 0,
+      "by_arm": {
+        "cycle": {
+          "B": 5
+        },
+        "hold": {
+          "B": 5
+        },
+        "write": {
+          "B": 5
+        },
+        "other": {
+          "B": 5
+        },
+        "strong": {
+          "B": 1
+        }
+      },
+      "stops": {}
+    }
+  },
+  "trials": {
+    "direct.fixed.240317.0420.parent.0.500": {
+      "step": "0.500",
+      "initial": "f8625bc17f20469fdb007174cddf3344015cb2886c154004cfdb3e5640772393",
+      "changed": "962f9af216d86eed16692b24326b12e6490deb2bbf4ef53ec47ca46cb2f085b1",
+      "arms": {
+        "cycle": {
+          "returns": [
+            "B",
+            "B",
+            "B",
+            "B"
+          ],
+          "stop": null
+        },
+        "hold": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "write": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "other": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "strong": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        }
+      },
+      "first": "B",
+      "controls": true,
+      "alternating": false,
+      "success": false
+    },
+    "direct.fixed.240317.0420.parent.0.1000": {
+      "step": "0.1000",
+      "initial": "f8625bc17f20469fdb007174cddf3344015cb2886c154004cfdb3e5640772393",
+      "changed": "a2afd13314c33887a80166a0e026e7470fe9a821fc70e881d1a4976e0af90a30",
+      "arms": {
+        "cycle": {
+          "returns": [
+            "B",
+            "B",
+            "B",
+            "B"
+          ],
+          "stop": null
+        },
+        "hold": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "write": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "other": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        }
+      },
+      "first": "B",
+      "controls": true,
+      "alternating": false,
+      "success": false
+    },
+    "direct.fixed.240317.0420.parent.4.1000": {
+      "step": "4.1000",
+      "initial": "f8625bc17f20469fdb007174cddf3344015cb2886c154004cfdb3e5640772393",
+      "changed": "4c550aac24249f835eab89460df8431a7681197960e2ae5420819eade2d539c1",
+      "arms": {
+        "cycle": {
+          "returns": [
+            "B",
+            "B",
+            "B",
+            "B"
+          ],
+          "stop": null
+        },
+        "hold": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "write": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "other": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        }
+      },
+      "first": "B",
+      "controls": true,
+      "alternating": false,
+      "success": false
+    },
+    "direct.fixed.240317.0420.A.0.500": {
+      "step": "0.500",
+      "initial": "baa1108127109aa7ec4eb578a8be24ae176471c6f28dc905803ab55e4dd19622",
+      "changed": "3d7fe2ccdbce15d61dc608966145ba18664d929be45e23f9a91ff0294d953175",
+      "arms": {
+        "cycle": {
+          "returns": [
+            "B",
+            "B",
+            "B",
+            "B"
+          ],
+          "stop": null
+        },
+        "hold": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "write": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "other": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "strong": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        }
+      },
+      "first": "B",
+      "controls": true,
+      "alternating": false,
+      "success": false
+    },
+    "direct.fixed.240317.0420.A.0.1000": {
+      "step": "0.1000",
+      "initial": "baa1108127109aa7ec4eb578a8be24ae176471c6f28dc905803ab55e4dd19622",
+      "changed": "11241bb2ae8ae1d9cb8684e21ef28c67c48d65e056ee9d5894670c9d2c89e332",
+      "arms": {
+        "cycle": {
+          "returns": [
+            "B",
+            "B",
+            "B",
+            "B"
+          ],
+          "stop": null
+        },
+        "hold": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "write": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "other": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        }
+      },
+      "first": "B",
+      "controls": true,
+      "alternating": false,
+      "success": false
+    },
+    "direct.fixed.240317.0420.B.0.500": {
+      "step": "0.500",
+      "initial": "ef38f7e0bb55374fe5399b88aa5b3776c5c1241fa431193a5489f4ce46186137",
+      "changed": "776f43d2fbc63bed571c019dbd7a02b0d0be3649ebab2d5d262278c98227398d",
+      "arms": {
+        "cycle": {
+          "returns": [
+            "B",
+            "B",
+            "B",
+            "B"
+          ],
+          "stop": null
+        },
+        "hold": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "write": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "other": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "strong": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        }
+      },
+      "first": "B",
+      "controls": true,
+      "alternating": false,
+      "success": false
+    },
+    "direct.fixed.240317.0420.B.0.1000": {
+      "step": "0.1000",
+      "initial": "ef38f7e0bb55374fe5399b88aa5b3776c5c1241fa431193a5489f4ce46186137",
+      "changed": "f6696f6c990b13ec69040da58ce52a160015242ad6a93cbb03b4ad83fa1c13fd",
+      "arms": {
+        "cycle": {
+          "returns": [
+            "B",
+            "B",
+            "B",
+            "B"
+          ],
+          "stop": null
+        },
+        "hold": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "write": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "other": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        }
+      },
+      "first": "B",
+      "controls": true,
+      "alternating": false,
+      "success": false
+    },
+    "direct.fixed.240317.0420.B.4.1000": {
+      "step": "4.1000",
+      "initial": "ef38f7e0bb55374fe5399b88aa5b3776c5c1241fa431193a5489f4ce46186137",
+      "changed": "750c98a2f2e3d02b9337e35eaba372c6064c2aa432beffb2c89db4320288dd00",
+      "arms": {
+        "cycle": {
+          "returns": [
+            "B",
+            "B",
+            "B",
+            "B"
+          ],
+          "stop": null
+        },
+        "hold": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "write": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "other": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        }
+      },
+      "first": "B",
+      "controls": true,
+      "alternating": false,
+      "success": false
+    },
+    "direct.fixed.240317.0420.D.0.1000": {
+      "step": "0.1000",
+      "initial": "4664fc4ad8635aee4f1e60ad4e5cc6789134f5eb6261f2b500c1731840097b34",
+      "changed": "69b09e5d8ab90f6be30e9cbffb96b83ee446c639144af63ef958c380820008d3",
+      "arms": {
+        "cycle": {
+          "returns": [
+            "B",
+            "B",
+            "B",
+            "B"
+          ],
+          "stop": null
+        },
+        "hold": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "write": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "other": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        }
+      },
+      "first": "B",
+      "controls": true,
+      "alternating": false,
+      "success": false
+    },
+    "direct.fixed.240317.0420.D.4.500": {
+      "step": "4.500",
+      "initial": "4664fc4ad8635aee4f1e60ad4e5cc6789134f5eb6261f2b500c1731840097b34",
+      "changed": "799b737c2f364b63b108d822d8fc70f8b69ee23679a4070f954dacac51cbebae",
+      "arms": {
+        "cycle": {
+          "returns": [
+            "B",
+            "B",
+            "B",
+            "B"
+          ],
+          "stop": null
+        },
+        "hold": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "write": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "other": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "strong": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        }
+      },
+      "first": "B",
+      "controls": true,
+      "alternating": false,
+      "success": false
+    },
+    "direct.fixed.240317.0420.D.4.1000": {
+      "step": "4.1000",
+      "initial": "4664fc4ad8635aee4f1e60ad4e5cc6789134f5eb6261f2b500c1731840097b34",
+      "changed": "ce6f3a12b2f64bfaa37b77df77d9afc910af6361cf70339b679551445d5cc693",
+      "arms": {
+        "cycle": {
+          "returns": [
+            "B",
+            "B",
+            "B",
+            "B"
+          ],
+          "stop": null
+        },
+        "hold": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "write": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "other": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        }
+      },
+      "first": "B",
+      "controls": true,
+      "alternating": false,
+      "success": false
+    },
+    "direct.fixed.240319.0488.C.6.1000": {
+      "step": "6.1000",
+      "initial": "6f9b14dd242c4792e48370bfc4b28e635fa63f09c4821fc1f9fc99c132fef624",
+      "changed": "1c5dc526e5282aaa018a66828a488023d577f4306a9ab3126429e618ee9b829c",
+      "arms": {
+        "cycle": {
+          "returns": [
+            "B",
+            "B",
+            "B",
+            "B"
+          ],
+          "stop": null
+        },
+        "hold": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "write": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "other": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        }
+      },
+      "first": "B",
+      "controls": true,
+      "alternating": false,
+      "success": false
+    },
+    "restarted.fixed.240317.0420.parent.0.1000": {
+      "step": "0.1000",
+      "initial": "6f710097d545a95424e8376a8590ab091f4c7badcd04ed348f768b803644943b",
+      "changed": "c771712b2424ab0a1f7b0245d72af67874284ed190d033aded4fe29c3bd92ead",
+      "arms": {
+        "cycle": {
+          "returns": [
+            "B",
+            "B",
+            "B",
+            "B"
+          ],
+          "stop": null
+        },
+        "hold": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "write": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "other": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        }
+      },
+      "first": "B",
+      "controls": true,
+      "alternating": false,
+      "success": false
+    },
+    "restarted.fixed.240317.0420.A.0.1000": {
+      "step": "0.1000",
+      "initial": "4e0d8788450b65896a2d1613a8ef3a518e704eff29c6fd97b10912e8587d4206",
+      "changed": "2c26f804c7623f31a5a432a340b05490263966e2f86f3f7d75ba1c4ed5b136f9",
+      "arms": {
+        "cycle": {
+          "returns": [
+            "B",
+            "B",
+            "B",
+            "B"
+          ],
+          "stop": null
+        },
+        "hold": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "write": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "other": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        }
+      },
+      "first": "B",
+      "controls": true,
+      "alternating": false,
+      "success": false
+    },
+    "restarted.fixed.240318.0348.A.1.500": {
+      "step": "1.500",
+      "initial": "72dc4da41e9a60c8ecb851b4a6e80530a42009fbed29dd172e33cfe054b3c7d1",
+      "changed": "4a2d82ba1dcb74f36b71ed1e1cb90cec640fd60d70e72365ebabef427a4eecb5",
+      "arms": {
+        "cycle": {
+          "returns": [
+            "B",
+            "B",
+            "B",
+            "B"
+          ],
+          "stop": null
+        },
+        "hold": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "write": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "other": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "strong": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        }
+      },
+      "first": "B",
+      "controls": true,
+      "alternating": false,
+      "success": false
+    },
+    "restarted.fixed.240318.0348.A.1.1000": {
+      "step": "1.1000",
+      "initial": "72dc4da41e9a60c8ecb851b4a6e80530a42009fbed29dd172e33cfe054b3c7d1",
+      "changed": "2ebad8e4a2f96fb1179a7d01f514cc7c169e2359e13a1104b41fe67dc36b4403",
+      "arms": {
+        "cycle": {
+          "returns": [
+            "B",
+            "B",
+            "B",
+            "B"
+          ],
+          "stop": null
+        },
+        "hold": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "write": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "other": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        }
+      },
+      "first": "B",
+      "controls": true,
+      "alternating": false,
+      "success": false
+    },
+    "restarted.fixed.240318.0348.A.5.1000": {
+      "step": "5.1000",
+      "initial": "72dc4da41e9a60c8ecb851b4a6e80530a42009fbed29dd172e33cfe054b3c7d1",
+      "changed": "6c46098513ac412f17d0901fa871eb3bb71427f83dc8d8675af45a9542c285d9",
+      "arms": {
+        "cycle": {
+          "returns": [
+            "B",
+            "B",
+            "B",
+            "B"
+          ],
+          "stop": null
+        },
+        "hold": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "write": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        },
+        "other": {
+          "returns": [
+            "B"
+          ],
+          "stop": null
+        }
+      },
+      "first": "B",
+      "controls": true,
+      "alternating": false,
+      "success": false
+    }
+  }
+}

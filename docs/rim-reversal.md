@@ -42,3 +42,23 @@ python "$script" check
 The second pass reverses the order of histories and independent trials. It keeps the time order inside each trial. Recheck the forces in the original atom order and compare the full state bytes. On a fresh checkout without results use `pack` before `verify`. Use `check` alone with published results to repeat just the scoring.
 
 These are zero-temperature minimizations on cases selected because the first release changed shape. They cannot give switching times, memory lifetime, activation barriers or the frequency of such behavior on other gear families.
+
+## Did a reverse pulse bring the rim back?
+
+**No. All 17 first releases returned to B.** Every branch finished. The first negative pulse did deform the gear. In 14 histories the projection of the loaded positions onto the displacement from A to B was negative. That means the projection went past A, even though the full set of coordinates could be quite far from A. Once the torque came off, all 17 gears relaxed back to their changed shapes.
+
+| Test | Histories | Unloaded states at A | At B | Other or unavailable |
+| --- | ---: | ---: | ---: | ---: |
+| Four alternating pulses | 17 | 0 | 68 | 0 |
+| Hold without a pulse | 17 | 0 | 17 | 0 |
+| Repeat positive | 17 | 0 | 17 | 0 |
+| Reverse on opposite sector | 17 | 0 | 17 | 0 |
+| Double the reverse torque | 5 | 0 | 5 | 0 |
+
+All twelve direct and five restarted histories kept B during both controls. None alternated. The largest departure from B across all 124 unloaded measurements was below 0.00000327 Å for any atom and below 0.000000006 eV in energy. The acceptance tolerances were 0.01 Å and 0.00001 eV.
+
+In sector 6 of `direct.fixed.240319.0488.C.6.1000` the first negative pulse reached a projection of −2.056, but also moved perpendicular to that axis by 2.129 times the separation of A and B. One hydrogen remained 0.2035 Å from its initial position at A. A one-dimensional position sensor would miss that discrepancy.
+
+The [records](../reports/rim-reversal.json.gz) include 107 loaded states and 124 unloaded states, covering 2,315,576 atomic positions. A repeat on the Spark recovered all saved states. Recomputing the forces in the original atom order changed any component by less than 1.5 × 10⁻¹⁴ eV/Å. See the [branch decisions](../reports/rim-reversal.json) or [follow the motion atom by atom](rim-histories.md#follow-one-push).
+
+These six drawings retained the change under the tested sequence. Establishing a reversible switch would require a demonstrated way to reset it. [Paths between the two shapes](shape-change.md#did-bending-lower-the-peak) give useful geometric information, but reaching a sampled point on such a path takes a constraint beyond the applied torque.
