@@ -4471,3 +4471,7 @@ The [practice archive](practice-tables.md) holds 672 prompts, 2,304 measured opt
 ## 2026-12-30 · Combine both orders before choosing an edit
 
 After seeing changes in the submitted choices we added a [separate two-request test](two-orders.md). It keeps the original one-request result and compares the pooled decision with a coin toss between presentations. The physical evaluation is still running. The Spark passed 32 checks with three records pending.
+
+## 2026-12-30 · Give each designer identical test settings
+
+Both versions of the [960 questions](../reports/load-feedback-tokens.json) have the same action vocabulary, placement and request order. The Spark verified all token boundaries in two passes. The trained branches and their comparison rules were already committed.
