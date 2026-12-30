@@ -4875,3 +4875,7 @@ The primary difference uses one mean per wheel and keeps ties exact. The seconda
 ## 2026-12-30 · Feedback designer replay
 
 On the Spark, the exported designers reproduced all 48,000 decisions and 15,866,880 logits in two independent checks. Ninety tests passed. One test awaits the two hosted repositories. This verifies the export and does not change the feedback experiment's score.
+
+## 2026-12-30 · Compact wheel nominations
+
+Both guided training methods picked 123 on step 34 and 60 on step 39. Two native passes agreed on all 84 contexts. Five methods proposed seven distinct drawings in total. The [frozen votes](trim-exchange.md#what-each-method-chose) precede the first atomistic tests of the seven proposals. Thirty-five tests passed and two await the measurements.

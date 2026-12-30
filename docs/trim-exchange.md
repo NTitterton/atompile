@@ -72,3 +72,19 @@ python "$script" check --picks "$PICKS" --parent-report "$PARENTS"
 ```
 
 Use `record` before `verify` to create missing reports. The second pass reverses the submission order and the order of both the axes and the signs. Check the original atom coordinates and forces for every zero, loaded equilibrium and release. A repair needs a passing starting point under no load, eight compliant responses and eight returns after unloading on a wheel that did not already pass. All failures count.
+
+## What each method chose
+
+The two GPT-OSS runs gave identical scores for every endpoint. Both trained methods chose the same transfer on each wheel. Five of six individual designers picked move 60 on step 39 despite a negative estimate. The third self-play designer chose 35.
+
+| Wheel | Move | Nominated by | Estimated net gain, ppm | Predicted twist margin, millidegrees |
+| --- | ---: | --- | ---: | ---: |
+| 34 | 42 | Fixed prior and raw estimate | 93,996 | +0.086 |
+| 34 | 123 | Self-play and uniform opponent | 22,927 | −0.663 |
+| 34 | 163 | Full spring calculation | 91,976 | +0.243 |
+| 39 | 29 | Full spring calculation | 22,171 | −1.749 |
+| 39 | 40 | Raw estimate | 22,913 | −2.306 |
+| 39 | 60 | Self-play and uniform opponent | −3,363 | −2.120 |
+| 39 | 64 | Fixed prior | 20,624 | −1.918 |
+
+The [complete ballot](../reports/trim-exchange-choices.json) fixes the seven distinct drawings before the first AIREBO run on the proposed changes. Only two have a positive predicted margin. The window in the spring calculation is a forecast. The physical comparison also requires recovery after unloading.
