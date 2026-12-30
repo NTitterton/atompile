@@ -254,8 +254,21 @@
   // No network or parsing of external files. Keep source geometry as binary64
   // independently of the streamlined float32 buffer for the screen.
   const data = window.nanoGallery;
-  const z = decode(data.z, Uint8Array);
-  const xyz = decode(data.xyz, Float64Array);
+  // The repair drawings reuse the original atom table. Only new sites were packed again.
+  const extra = window.nanoRepairs;
+  const designs = {...data.designs, ...extra.designs};
+  function concatenate(field, Type, width) {
+    const common = decode(data[field], Type);
+    const added = decode(extra[field], Type);
+    if (common.length !== width * extra.base) throw Error("Wrong gallery reference");
+    const combined = new Type(common.length+added.length);
+    combined.set(common);
+    combined.set(added,common.length);
+    return combined;
+  }
+  const z = concatenate("z", Uint8Array, 1);
+  const xyz = concatenate("xyz", Float64Array, 3);
+  if (xyz.length !== 3*z.length) throw Error("Incomplete coordinate table");
   const ids = part => decode(part.indices, Uint16Array);
   const edges = part => decode(part.bonds, Uint16Array);
   const positions = {
@@ -366,7 +379,7 @@
       }
       this.byElement = !!element;
       this.key = key;
-      const part = data.designs[key].follower;
+      const part = designs[key].follower;
       const left = mode === "pair" || mode === "teeth" ? points(data.driver, true, mode, element) : [];
       this.driverCount = left.length/7;
       this.atoms = new Float32Array(left.concat(points(part, false, mode, element)));
@@ -422,5 +435,5 @@
     }
   }
 
-  window.nanoView = {Viewer, ids, edges, z, xyz};
+  window.nanoView = {Viewer, ids, edges, z, xyz, designs};
 })();

@@ -18,6 +18,7 @@ LANDING = "site/index.html"
 ASSETS = (
     "site/machines.js",
     "site/motion.js",
+    "site/repairs.js",
     "site/renderer.js",
     "site/workshop.js",
     "site/style.css",
@@ -58,6 +59,7 @@ Drag, or focus the atomic drawing and use the arrow keys, +, - and Home.
 Select Inspect the gears for camera controls, measured starts and exports.
 Play opens a recorded launch. Switch between From rest and In motion to change the start.
 Reference pose returns to the exact geometry in the download.
+The Equal mass section locates three carbon exchanges and their load and launch results.
 
 Links to GitHub and Hugging Face need a connection. Links within the gallery
 open the included viewers. HTML examples intended for practice contain public answers.

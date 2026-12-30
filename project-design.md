@@ -224,9 +224,9 @@ A useful result improves the chance of passing every start while retaining deliv
 
 ## A public site for AtomPile and the machines
 
-The [offline site](site/README.md) brings the model, data, benchmark and 21 atomic drawings together. Visitors can inspect the two gears, zoom in on one tooth, look through the middle of a wheel and download a drawing with its measurements. Each export credits the original CAD. [The illustrated studies](examples/assembly/README.md) show why the designs differ. A hosted version remains on the roadmap.
+The [offline site](site/README.md) brings the model, data, benchmark and 28 atomic drawings together. Visitors can inspect the two gears, zoom in on one tooth, look through the middle of a wheel and download a drawing with its measurements. Each export credits the original CAD. [The illustrated studies](examples/assembly/README.md) show why the designs differ. A hosted version remains on the roadmap.
 
-The [motion replay](docs/gallery-motion.md) shows two measured forward launches on each of 18 drawings. Visitors can stop at any of 513 samples, compare the grade at two integration steps and see all 128 starts summarized alongside. The same sampling plan includes successes and failures. A full deployment should give each public release a permanent, reproducible URL.
+The [motion replay](docs/gallery-motion.md) shows two measured forward launches on each of 25 drawings. Visitors can stop at any of 513 samples, compare the grade at two integration steps and see all 128 starts summarized alongside. The same sampling plan includes successes and failures. The new [exchange comparison](docs/gallery-motion.md#the-trimmed-gears) links each edit to its original atoms. The fixed estimate and the spring calculation both filled the same six sites. Which six they removed changed the outcome. A full deployment should give each public release a permanent, reproducible URL.
 
 | Section | What a visitor can do |
 | --- | --- |

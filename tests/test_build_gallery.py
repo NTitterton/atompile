@@ -44,6 +44,9 @@ def test_release(tmp_path, monkeypatch):
         }
         assert b"examples/assembly/paths.html" in z.read("index.html")
         assert b"blob/v1.0.0/docs/" in z.read("workshop.js")
+        assert z.read("repairs.js") == site.source("site/repairs.js")
+        assert b'src="repairs.js"' in z.read("index.html")
+        assert b"blob/v1.0.0/docs/trim-exchange.md" in z.read("index.html")
         for p in site.PAGES:
             name = site.destination(p)
             for clickable, link in site.links(z.read(name).decode()):

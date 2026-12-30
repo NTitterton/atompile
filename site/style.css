@@ -403,3 +403,40 @@ footer p { max-width: 62ch; }
   #motion .pose { font-size: .81rem; }
   #motion #play { width: 5.85em; }
 }
+
+/* Equal-mass comparison. The legend and the side projections use the same two symbols. */
+#repair { border-bottom: 1px solid var(--rule); }
+#repair .duet { row-gap: 0; }
+#repair .switches { width: max-content; max-width: 100%; margin-block: 1.35rem .95rem; }
+#repair .switches button { min-height: 42px; }
+#change { min-height: 4.65em; color: var(--ink); }
+#repair table { margin: 1.4rem 0 .8rem; font-variant-numeric: tabular-nums; }
+#repair :is(td, th):not(:first-child) { text-align: right; width: 24%; }
+#repair :is(td, th):last-child { color: var(--blue-deep); font-weight: 550; }
+#sites { grid-column: 2; grid-row: 1 / 3; width: min(100%, 520px); justify-self: center; }
+#sites canvas { display: block; height: auto; width: 100%; }
+#sites #cut-map { max-width: 450px; margin-inline: auto; }
+.chains { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-block: 1px solid var(--rule); margin-block: 1rem .72rem; }
+.chains > div { padding: .38rem 1% .62rem; }
+.chains > div+div { border-left: 1px solid var(--rule); }
+.chains p { font-size: .87rem; line-height: 1.3; text-align: center; max-width: none; font-weight: 550; color: var(--blue-deep); }
+.chains div:first-child p { color: #ad3016; }
+#sites figcaption { color: var(--soft); }
+#sites details { margin-top: .38rem; }
+#sites summary { width: max-content; max-width: 100%; cursor: pointer; font-size: .86rem; padding-block: .36rem; }
+#site-list { font-variant-numeric: tabular-nums; }
+@media (max-width:940px) {
+  #repair .switches button { padding-inline: .55rem; font-size: .81rem; min-height: 44px; }
+}
+@media (max-width:800px) {
+  #change { min-height: 0; }
+  #sites { grid-column: auto; grid-row: auto; margin-bottom: 1.5rem; }
+  #sites #cut-map { max-width: 345px; }
+  #sites summary { min-height: 44px; }
+}
+@media (max-width:540px) {
+  #repair :is(table,.chains p) { font-size: .8rem; }
+  #repair h2 { font-size: clamp(2.1rem,11.5vw,2.8rem); }
+  #repair .switches { width: 100%; }
+  #repair .switches button { padding-inline: .15rem; flex: 1; }
+}

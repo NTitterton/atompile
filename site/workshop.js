@@ -6,13 +6,17 @@
   const view = window.nanoView;
   const drawing = $("drawing");
   const subject = $("subject");
-  const records = gallery.designs;
+  const extension = window.nanoRepairs;
+  const records = view.designs;
+  const movie = key => Object.hasOwn(extension.designs,key) ? extension.motion : window.nanoMotion;
   const format = new Intl.NumberFormat("en-US");
   const number = (value, digits=3) => value.toLocaleString("en-US", {
     minimumFractionDigits:digits, maximumFractionDigits:digits
   });
   const source = "https://github.com/NTitterton/atompile";
   const labels = {
+    "both-33":"Cut 33", "both-34":"Cut 34", "mean-30":"Mean 30", "weakest-31":"Weakest 31",
+    "both-34-042":"Cut 34 · Move 42", "both-34-123":"Cut 34 · Move 123", "both-34-163":"Cut 34 · Move 163",
     "free-92":"Free 92", "ring-94":"Ring 94", "reference":"Solid interior",
     "spring-ring":"Spring ring", "spiral.000":"Spiral", "fork.000":"Fork", "vault.000":"Vault"
   };
@@ -30,6 +34,8 @@
     ["Interior search", ["free-92","ring-94","free-90","ring-90","ring-92","free-94","free-96","ring-96","free-98","ring-98"]],
     ["Controls", ["reference","spring-ring"]],
     ["Tooth patterns", ["free-92-indexed","free-92-uniform","ring-94-indexed","ring-94-uniform","search-296-indexed","search-296-uniform"]],
+    ["Lighter wheels", ["mean-30","weakest-31","both-33","both-34"]],
+    ["Equal-mass edits", ["both-34-042","both-34-123","both-34-163"]],
     ["New geometries", ["spiral.000","vault.000","fork.000"]]
   ];
   const keys = groups.flatMap(([, k]) => k);
@@ -93,9 +99,10 @@
       id:key, driver_atoms:gallery.driver.atoms, follower_atoms:follower.atoms,
       coordinate_units:"angstrom", pose:gallery.pose, ...record,
       study_url:source+"/blob/main/docs/"+record.study+".md",
-      sources:gallery.sources, original_cad:gallery.cad
+      sources:Object.hasOwn(extension.designs,key) ? extension.sources : gallery.sources,
+      original_cad:gallery.cad
     };
-    const {designs, ...pins} = window.nanoMotion;
+    const {designs, ...pins} = movie(key);
     if (designs[key]) {
       details.rigid_motion = {
         ...pins, ...designs[key],
@@ -114,8 +121,13 @@
       "When present, rigid_motion gives time, signed angles from the XYZ pose and brake work.",
       "Tooth program 963 names one repeated mask. Sixteen digits index masks 451, 707, 835, 899.",
       "Static results apply to a separate isolated-follower test. Empty means not tested here.",
-      "The first two digits of a case name identify opposite sectors. The sign specifies sense.",
+      "The first two digits of a case name identify opposite sectors. The sign gives direction.",
       "Angles use millidegrees in the direction of the push. Invalid cases get no credit.",
+      ...(record.edit ? [
+        "Edit indices count from zero within the follower. Removed indices refer to Cut 34,",
+        "restored ones to this drawing. Add "+gallery.driver.atoms+" to index the respective XYZ.",
+        "The carbon field gives the same site in H16 profile 963 before the interior cuts."
+      ] : []),
       "See the study URL in machine.json for conditions, code, source data and scope.",
       "",
       "Edited and placed parts, data and annotations: Nick Titterton, 2026.",
@@ -157,6 +169,13 @@
   }
 
   const extras = {
+    "both-33":"One of thirteen trims passed all eight pushes at 1,070 pN nm. This pair saves 2.13% of the mass of Free 92.",
+    "mean-30":"A trim chosen for its average response. Four positive pushes lost their return at the higher load.",
+    "weakest-31":"A winner at the lower load. At 1,070 pN nm it lost one return and passed seven of the eight tests.",
+    "both-34":"One step lighter than Cut 33. Three pushes miss the target. Compare the three equal-mass edits.",
+    "both-34-042":"A six-carbon exchange chosen by two simple estimates. It repaired all three misses on Cut 34.",
+    "both-34-123":"Both trained designers chose this move. The gear springs back but twists too far in both directions on one axis.",
+    "both-34-163":"A spring model chose the same six sites to fill as Move 42. The cut differs. One load failed to resolve.",
     "reference":"A solid interior with trimmed teeth. This is the 136,335.168 Da mass reference for the shape search.",
     "spring-ring":"A calibration wheel with repeated holes. Its earlier deflection helped set the lowest test load.",
     "free-92":"The search left nine uneven openings. This was the lightest of ten candidates to pass every static test at 1,070 pN nm.",
@@ -181,7 +200,6 @@
   let current = "free-92", inspecting = false;
   // Rotations and load work come from the same sampled solver state.
   // Playback may skip samples on slower hardware. It never mixes two states.
-  const clips = window.nanoMotion;
   const bar = $("frame"), playback = $("play");
   const starts = document.querySelectorAll("[data-start]");
   let chosenStart = "cold_forward", launch, index = -1, animator = 0;
@@ -226,7 +244,7 @@
 
   function transport(key, show, seat=false) {
     stop();
-    const info = clips.designs[key];
+    const info = movie(key).designs[key];
     $("motion").hidden = !info || !show;
     launch = show && info ? info.trials[chosenStart] : null;
     if (!launch) {
@@ -459,14 +477,14 @@
     $("notes").textContent =
       (chosen.zero!=="resolved" ? "The unloaded reference was unresolved. No comparison earns credit." :
         "Twist in millidegrees, on a scale from 0 to "+ceiling+". The shaded band spans 20 to 40. The signs indicate opposite pushes.") +
-      (restricted ? " This tooth pattern was tested at one load." : "");
+      (restricted ? " This drawing has results for one load here." : "");
     $("subject-link").href = "#gear-"+key;
     $("subject-link").textContent = "Inspect "+labels[key];
     const winners = service.filter(k => rowAtLoad(k)?.successes===8);
     winners.sort((a,b) => records[a].mass_mDa - records[b].mass_mDa);
     $("lightest").disabled = !winners.length;
     $("lightest-label").textContent = !winners.length ? "No qualifying candidate" :
-      (winners[0]===key ? "Lightest of 10 candidates" : "Find the lightest passing pair");
+      (winners[0]===key ? "Lightest pass of the original ten" : "Lightest pass of the original ten · "+labels[winners[0]]);
     $("lightest").disabled = !winners.length || winners[0]===key;
     $("lightest").onclick = () => {
       subject.value = winners[0];
@@ -499,6 +517,141 @@
     $("model-detail").textContent = "A grid search found a passing placement for "+solvable+" of these "+n+" requests. Each bar uses all requests as its denominator.";
   }
 
+
+  // Cut and fill sites coincide in projection along the shaft. The detail maps
+  // use the shaft and the widest transverse separation in the selected chain.
+  const canvasMap = $("cut-map");
+  const drawCircle = (ctx,x,y,r,fill,border=null,width=1) => {
+    ctx.beginPath();
+    ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (border) {
+      ctx.lineWidth = width;
+      ctx.strokeStyle = border;
+      ctx.stroke();
+    }
+  };
+  const cutColor = "#b83718", fillColor = "#203fcb", paper = "#f9f9f4";
+  const atom = id => [view.xyz[id*3]-gallery.pose.span_A, view.xyz[id*3+1], view.xyz[id*3+2]];
+  const average = (p,dim) => p.reduce((sum,point) => sum+point[dim],0)/p.length;
+
+  function drawChain(ctx, key, edit, field) {
+    const cut = field === "removed";
+    const part = records[cut ? edit.parent : key].follower;
+    const rows = view.ids(part);
+    const edited = edit[field];
+    const chain = edited.map(site => atom(rows[site.index]));
+    const panel = $(field);
+    const color = cut ? cutColor : fillColor;
+    const x = average(chain,0), y = average(chain,1);
+    drawCircle(ctx,x,y,3.35,paper);
+    drawCircle(ctx,x,y,2.55,cut ? paper : color,color,.78);
+    ctx.strokeStyle = cut ? color : paper;
+    ctx.lineWidth = .58;
+    ctx.beginPath();
+    ctx.moveTo(x-1.48,y);
+    ctx.lineTo(x+1.48,y);
+    if (!cut) {
+      ctx.moveTo(x,y-1.48);
+      ctx.lineTo(x,y+1.48);
+    }
+    ctx.stroke();
+
+    let radius=0, u=1, v=0;
+    for (const a of chain) {
+      for (const b of chain) {
+        const dx = b[0]-a[0], dy = b[1]-a[1], r = Math.hypot(dx,dy);
+        if (r > radius) {
+          u=dx/r; v=dy/r; radius=r;
+        }
+      }
+    }
+    const z = average(chain,2);
+    const points = new Map();
+    const detail = panel.getContext("2d");
+    detail.clearRect(0,0,panel.width,panel.height);
+    for (let i=0; i<chain.length; i++) {
+      const p = chain[i];
+      points.set(edited[i].index, [
+        panel.width/2+36*(p[2]-z), panel.height/2-36*((p[0]-x)*u+(p[1]-y)*v)
+      ]);
+    }
+    // Only edges between the edited atoms are included here.
+    const bonds = view.edges(part);
+    detail.strokeStyle = color;
+    detail.lineWidth = 7;
+    detail.beginPath();
+    for (let j=0; j<bonds.length; j+=2) {
+      const a=points.get(bonds[j]), b=points.get(bonds[j+1]);
+      if (!a || !b) continue;
+      detail.moveTo(...a);
+      detail.lineTo(...b);
+    }
+    detail.stroke();
+    for (const [a,b] of points.values()) {
+      drawCircle(detail,a,b,17,cut ? paper : color,color,6);
+    }
+    const label = (cut ? "Removed " : "Restored ")+chain.length+" carbons";
+    panel.nextElementSibling.textContent = label;
+    panel.setAttribute("aria-label",label+". Site numbers "+edited.map(p=>p.carbon).join(", ")+".");
+    return [x,y];
+  }
+
+  function mapExchange(key) {
+    const ctx=canvasMap.getContext("2d");
+    const edit = records[key].edit;
+    const atoms = Array.from(view.ids(records[edit.parent].follower))
+      .filter(i=>view.z[i]===6).sort((a,b)=>view.xyz[3*a+2]-view.xyz[3*b+2]);
+    ctx.clearRect(0,0,canvasMap.width,canvasMap.height);
+    ctx.save();
+    ctx.translate(canvasMap.width/2,canvasMap.height/2);
+    ctx.scale(canvasMap.width/113,-canvasMap.height/113);
+    for (const i of atoms) {
+      const [x,y,z]=atom(i);
+      const shade=Math.min(85,36+3.4*(z-gallery.pose.axial_A+5));
+      drawCircle(ctx,x,y,.77,"hsl(203 9% "+shade+"%)");
+      drawCircle(ctx,x-.18,y+.21,.24,"rgba(255,255,245,.27)");
+    }
+    const describe = ([x,y]) => (y>0 ? "upper " : "lower ")+(x<0 ? "left" : "right");
+    const from=drawChain(ctx,key,edit,"removed");
+    const to=drawChain(ctx,key,edit,"restored");
+    ctx.restore();
+    canvasMap.setAttribute("aria-label","Carbon sites in Cut 34. Remove "+edit.removed.length+
+      " on the "+describe(from)+" and restore as many on the "+describe(to)+".");
+    $("site-list").textContent = "H16 profile 963 before interior cuts, counting from zero. Remove "+
+      edit.removed.map(item=>item.carbon).join(", ")+". Restore "+edit.restored.map(item=>item.carbon).join(", ")+".";
+  }
+
+  const moves = document.querySelectorAll("[data-exchange]");
+  const rationale = {
+    "both-34-042":"Two simple estimates chose this six-carbon swap. The rim passed all eight pushes and releases, just 0.296 millidegrees below the upper limit.",
+    "both-34-123":"Both trained designers traded eight carbons. Every push ended with a successful return. The rim still twisted too far in two tests.",
+    "both-34-163":"The spring calculation filled the same six sites as Move 42 but took carbon from the other side. One push bent too far. Another failed to resolve."
+  };
+  function exchange(key) {
+    for (const btn of moves) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.exchange===key));
+    }
+    const parent=records[key].edit.parent;
+    $("move-label").textContent=labels[key].split(" · ")[1];
+    $("change").textContent=rationale[key];
+    $("open-repair").href="#gear-"+key;
+    const body=$("repair-results");
+    body.replaceChildren();
+    const score = (id,type) => type==="static" ? records[id].static[0].successes+" / 8" :
+      movie(id).designs[id][type]+" / 64";
+    for (const [type,label] of [["static","Twist and return"],["speed","Fixed speed"],["torque","Fixed torque"]]) {
+      const row=node("tr","");
+      const test=node("th","",label);
+      test.scope="row";
+      row.append(test,node("td","",score(parent,type)),node("td","",score(key,type)));
+      body.append(row);
+    }
+    mapExchange(key);
+  }
+  for (const btn of moves) btn.onclick=()=>exchange(btn.dataset.exchange);
+  exchange("both-34-042");
 
   // Three fixed central slices. Use the same vertical interval and orientation as
   // the interactive view. Draw back to front with a depth cue for the cut surfaces.

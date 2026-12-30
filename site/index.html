@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="machines.js"></script>
   <script defer src="motion.js"></script>
+  <script defer src="repairs.js"></script>
   <script defer src="renderer.js"></script>
   <script defer src="workshop.js"></script>
 </head>
@@ -87,7 +88,7 @@
           <div class="scale" aria-hidden="true"><span id="bar-length"></span><span id="bar-text">2 nm</span></div>
         </div>
         <div class="readout">
-          <div class="selected" aria-live="polite" aria-atomic="true"><span class="number" id="counter">01 / 21</span><strong id="shape">Free 92</strong><span id="material">14,939 atoms</span></div>
+          <div class="selected" aria-live="polite" aria-atomic="true"><span class="number" id="counter">01 / 28</span><strong id="shape">Free 92</strong><span id="material">14,939 atoms</span></div>
           <div class="paging">
             <button id="prev" type="button" aria-label="Previous design"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg></button>
             <button id="next" type="button" aria-label="Next design"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -155,7 +156,7 @@
           <div>
             <h2>How far does<br>the rim <em>bend?</em></h2>
             <p>The large gear alone has to twist between 20 and 40 millidegrees, then spring back. We push on four opposing pairs of sectors in both directions. All eight tests have to pass.</p>
-            <p>Change the load to find the lightest passing pair among ten candidates with the same teeth. A static pass says nothing about how long a gear will turn.</p>
+            <p>Change the load to find the lightest passing pair among the original ten candidates with the same teeth. A static pass says nothing about how long a gear will turn.</p>
             <a class="textlink" href="../examples/assembly/paths.html">See how the holes were cut <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
           <div id="measurements">
@@ -181,6 +182,7 @@
         <div class="field-notes">
           <p><strong>Free 92</strong> uses nine uneven openings. At 1,070 pN nm it passed all eight static tests, using 2.11% less pair mass than the lightest passing design with repeated holes.</p>
           <div class="further">
+            <a href="#repair">Compare three edits <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a href="../examples/assembly/carbon-map.html">Move eight carbons <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
             <a href="../examples/assembly/return.html">Watch a release <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
             <a href="../examples/assembly/drives.html">Compare two drives <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
@@ -188,8 +190,56 @@
         </div>
       </div>
     </section>
+    <section class="page topic" id="repair" aria-labelledby="repair-title">
+      <p class="eyebrow"><span>02</span> Equal mass</p>
+      <div class="duet">
+        <div>
+          <h2 id="repair-title">Which atoms<br>can you <em>move?</em></h2>
+          <p>Cut 34 is 122.126 Da lighter than Cut 33. It lost three of eight load tests. Can we fix the rim by trading one chain for another?</p>
+          <div class="switches" role="group" aria-label="Carbon exchange">
+            <button type="button" data-exchange="both-34-042" aria-pressed="true">Move 42</button>
+            <button type="button" data-exchange="both-34-123" aria-pressed="false">Move 123</button>
+            <button type="button" data-exchange="both-34-163" aria-pressed="false">Move 163</button>
+          </div>
+        </div>
+        <figure id="sites">
+          <canvas id="cut-map" width="960" height="960" role="img" aria-label="Locations of the exchanged chains viewed along the shaft"></canvas>
+          <div class="chains">
+            <div>
+              <canvas id="removed" width="392" height="190" role="img" aria-label="Removed chain seen from the side"></canvas>
+              <p></p>
+            </div>
+            <div>
+              <canvas id="restored" width="392" height="190" role="img" aria-label="Restored chain seen from the side"></canvas>
+              <p></p>
+            </div>
+          </div>
+          <figcaption class="small">The circles mark the two chains on Cut 34. In the enlarged side views, the shaft runs left to right.</figcaption>
+          <details>
+            <summary>Which carbon sites?</summary>
+            <p class="small" id="site-list"></p>
+            <a href="../docs/trim-exchange.md" class="small">How the players chose</a>
+          </details>
+        </figure>
+        <div class="comparison">
+          <div role="status" aria-atomic="true">
+            <p id="change"></p>
+            <table>
+              <caption>Same teeth, 122,294.479 Da per pair</caption>
+              <thead><tr><th scope="col">Test</th><th scope="col">Cut 34</th><th scope="col" id="move-label"></th></tr></thead>
+              <tbody id="repair-results"></tbody>
+            </table>
+          </div>
+          <p class="small">At 1,070 pN nm, the rim must turn 20–40 millidegrees and recover. The two motion tests hold the gears rigid. Each has 64 starts.</p>
+          <div class="actions">
+            <a class="button primary" id="open-repair" href="#gear-both-34-042">Inspect the edit <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="textlink" href="#gear-both-34">Before the edit <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="page topic" id="model">
-      <p class="eyebrow"><span>02</span> The model</p>
+      <p class="eyebrow"><span>03</span> The model</p>
       <div class="duet">
         <div>
           <h2>Training <em>both sides.</em></h2>
@@ -212,7 +262,7 @@
     </section>
     <section id="benchmark" class="dark">
       <div class="page">
-        <p class="eyebrow"><span>03</span> AtomBench</p>
+        <p class="eyebrow"><span>04</span> AtomBench</p>
         <div class="duet">
           <div>
             <h2>Take the <em>test.</em></h2>
@@ -243,7 +293,7 @@
       </div>
     </section>
     <section class="page topic" id="data">
-      <p class="eyebrow"><span>04</span> AtomPile</p>
+      <p class="eyebrow"><span>05</span> AtomPile</p>
       <div class="duet">
         <div>
           <h2>Inside the <em>data.</em></h2>

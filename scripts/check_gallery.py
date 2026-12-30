@@ -33,14 +33,15 @@ def check_download(raw, key, data, xyz, numbers, film):
         assert data["notice"] in z.read("NOTICE.txt").decode()
         info = json.loads(z.read("machine.json"))
         assert info["id"] == key and info["pose"] == data["pose"]
-        assert info["sources"] == data["sources"]
+        extra = data["repairs"]
+        own = extra if key in extra["designs"] else data
+        assert info["sources"] == own["sources"]
         if key in film["designs"]:
             export = info["rigid_motion"]
             for k, v in film["designs"][key].items():
                 assert export[k] == v
-            assert all(
-                export[k] == film[k] for k in ("plan", "geometry", "service", "crossed", "columns")
-            )
+            pins = extra["motion"] if own is extra else film
+            assert all(export[k] == v for k, v in pins.items() if k != "designs")
             assert export["trace_step_fs"] == 1.25
         else:
             assert "rigid_motion" not in info
@@ -111,7 +112,7 @@ def grading(page, data):
                     assert shown == "—"
                 labels += 1
             starts += 1
-    assert starts == 42 and labels == 336
+    assert starts == 49 and labels == 392
     locator.select_option("ring-92")
     page.locator('[data-load="1070"]').click()
     page.locator("#lightest").click()
@@ -125,6 +126,71 @@ def grading(page, data):
         page.select_option("#task", index=idx)
         assert [int(k.split()[0]) for k in page.locator("#bars span").all_text_contents()] == hits
     print("Checked", labels, "static grades on", starts, "panels and all model tasks", flush=True)
+
+
+def trades(page, data, film):
+    """Locate every edit from its own XYZ indices and compare the control in both modes."""
+    parent = "both-34"
+    designs = data["designs"]
+    numbers = decode(data["z"], "B")
+    xyz = decode(data["xyz"], "d")
+    frames = set()
+    for move, expected in (("042", 6), ("123", 8), ("163", 6)):
+        key = parent + "-" + move
+        selector = page.locator(f'[data-exchange="{key}"]')
+        selector.click()
+        assert selector.get_attribute("aria-pressed") == "true"
+        assert page.locator("#move-label").text_content() == f"Move {int(move)}"
+        assert page.locator("#open-repair").get_attribute("href") == f"#gear-{key}"
+        rows = page.locator("#repair-results tr")
+        for i, k in enumerate((parent, key)):
+            v = film["designs"][k]
+            assert designs[k]["mass_mDa"] == 122294479
+            labels = [
+                f"{designs[k]['static'][0]['successes']} / 8",
+                f"{v['speed']} / 64",
+                f"{v['torque']} / 64",
+            ]
+            assert [rows.nth(j).locator("td").nth(i).text_content() for j in range(3)] == labels
+        record = designs[key]["edit"]
+        assert record["parent"] == parent
+        sites = {k: decode(designs[k]["follower"]["indices"], "H") for k in [key, parent]}
+        chart = page.locator("#cut-map")
+        for field, source, other, channel in [
+            ("removed", parent, key, 0),
+            ("restored", key, parent, 2),
+        ]:
+            panel = page.locator("#" + field)
+            names = ", ".join(str(v["carbon"]) for v in record[field])
+            assert names in panel.get_attribute("aria-label")
+            assert names in page.locator("#site-list").text_content()
+            edited = {sites[source][x["index"]] for x in record[field]}
+            assert len(edited) == len(record[field]) == expected
+            assert edited == {i for i in set(sites[source]) - set(sites[other]) if numbers[i] == 6}
+            x = sum(xyz[i * 3] for i in edited) / expected - data["pose"]["span_A"]
+            y = sum(xyz[i * 3 + 1] for i in edited) / expected
+            hits = chart.evaluate(
+                """(el,[x,y,k])=>{
+              const X=Math.round(el.width*(.5+x/113)),Y=Math.round(el.height*(.5-y/113));
+              const p=el.getContext('2d').getImageData(X-25,Y-25,50,50).data;
+              let n=0;
+              for(let i=0;i<p.length;i+=4) if(p[i+k]-p[i+2-k]>80) n++;
+              return n;
+            }""",
+                [x, y, channel],
+            )
+            assert hits > 200
+        frames.add(chart.evaluate("el=>el.toDataURL()"))
+    assert len(frames) == 3
+    page.locator("#open-repair").click()
+    page.wait_for_function("document.querySelector('#drawing').value==='both-34-163'")
+    page.locator("#inspect-result").click()
+    assert page.locator("#subject").input_value() == "both-34-163"
+    assert page.locator("#forces .pass").count() == 6
+    assert page.locator('[data-load="1265"]').is_disabled()
+    page.locator(".back").click()
+    page.locator("#intro").wait_for(state="visible")
+    print("Matched the three edits, carbon sites and results", flush=True)
 
 
 def controls(page, software):
@@ -277,7 +343,7 @@ def motion(page, data, film, software):
             page.locator("#home-pose").click()
             assert page.evaluate("window.sample") is None
             tested += 1
-    assert tested == 36
+    assert tested == 50
     page.select_option("#drawing", "free-92")
     page.locator("#protocol summary").click()
     page.locator('[data-view="pair"]').click()
@@ -377,6 +443,7 @@ def test_offline(browser, root, data, film, software):
         if not software:
             geometry(page, data, film)
             grading(page, data)
+        trades(page, data, film)
         controls(page, software)
         motion(page, data, film, software)
         assert not errors, errors[:4]
@@ -408,6 +475,23 @@ def main():
         .removeprefix(b"window.nanoMotion = ")
         .removesuffix(b";\n")
     )
+    extra = json.loads(
+        build_gallery.source("site/repairs.js")
+        .removeprefix(b"window.nanoRepairs = ")
+        .removesuffix(b";\n")
+    )
+    assert len(decode(data["z"], "B")) == extra["base"] == 18910
+    for arr in ("z", "xyz"):
+        data[arr] = base64.b64encode(
+            base64.b64decode(data[arr], validate=True) + base64.b64decode(extra[arr], validate=True)
+        ).decode()
+    assert len(decode(data["z"], "B")) == 19067
+    assert not data["designs"].keys() & extra["designs"].keys()
+    assert extra["motion"]["designs"].keys() == extra["designs"].keys()
+    data["designs"].update(extra["designs"])
+    data["repairs"] = extra
+    film["designs"].update(extra["motion"]["designs"])
+    assert len(data["designs"]) == 28 and len(film["designs"]) == 25
     with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
         root = Path(folder)
         # Only unpack a freshly generated archive made from the explicit source list.

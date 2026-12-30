@@ -10,7 +10,7 @@
 
 ## Try it
 
-[Download the gallery](https://github.com/NTitterton/atompile/releases/download/v1.0.0/gallery.zip) and open `index.html` after extracting the ZIP. The browser runs it offline. Or open [the project site](site/index.html) from a local copy. Rotate 21 pairs, cut through a wheel or [play a recorded launch](site/README.md#read-a-launch). Pause to inspect a failed start. Download the atoms, bonds, motion samples and test results. To share just the site, [build an offline ZIP](site/README.md#build-a-portable-copy).
+[Download the gallery](https://github.com/NTitterton/atompile/releases/download/v1.0.0/gallery.zip) and open `index.html` after extracting the ZIP. The browser runs it offline. Or open [the project site](site/index.html) from a local copy. Rotate 28 pairs, compare three equal-mass edits, cut through a wheel or [play a recorded launch](site/README.md#read-a-launch). Pause to inspect a failed start. Download the atoms, bonds, motion samples and test results. To share just the site, [build an offline ZIP](site/README.md#build-a-portable-copy).
 
 [Download AtomBench](https://github.com/NTitterton/atompile/releases/download/v1.0.0/atombench.pyz) or build it with the first command below. With Python 3.11–3.13 and the standard library you can read a question, score a recorded player and verify the archive.
 

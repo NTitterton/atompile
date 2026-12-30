@@ -4,7 +4,7 @@ In the [offline gallery](../site/README.md), each shape starts in the same refer
 
 ## Fix the examples before looking at performance
 
-Use the [sampling plan](../configs/gallery-motion.json) for the twelve [Service Motion](service-motion.md) pairs and the six [crossed tooth patterns](crossed-gears.md). These are the eighteen gallery drawings that share a complete load and motion protocol. The other three are starting shapes for the [exchange study](bounded-chains.md).
+Use the [sampling plan](../configs/gallery-motion.json) for the twelve [Service Motion](service-motion.md) pairs and the six [crossed tooth patterns](crossed-gears.md). The [second sampling plan](#the-trimmed-gears) adds seven trimmed gears. The three remaining drawings are the starting shapes for the [exchange study](bounded-chains.md).
 
 For every measured pair take the same two starts, forward with initial motion and forward from rest. Set the driver at tooth zero, the follower at register five, the shaft separation at 81.5 Å and the axial shift at −5.75 Å. Use the steady 535 pN nm input and viscous brake rated at 1,070 pN nm at the intended speed. The motor sets the torque. The simulated contacts determine how the two gears move. The requested duration is 672 ps.
 
@@ -35,7 +35,7 @@ python "$job" verify --capture gallery-replay/samples.json \
 
 ## How can a turning gear fail?
 
-All 36 examples ran for 672 ps. The [receipt](../reports/gallery-motion.json) covers 18,468 samples. Both integration steps passed for 34 examples. In two cases the mean speed over the second half of the run fell outside 90–110% of the target.
+All 36 examples in the first group ran for 672 ps. The [receipt](../reports/gallery-motion.json) covers 18,468 samples. Both integration steps passed for 34 examples. In two cases the mean speed over the second half of the run fell outside 90–110% of the target.
 
 | Design | Forward start | 5 fs | 1.25 fs |
 | --- | --- | --- | --- |
@@ -58,3 +58,13 @@ python "$job" repeat --capture gallery-replay/repairs.json
 ```
 
 The original samples and drawings keep their own fixed digests. The new drawings use those same coordinates wherever the positions and elements agree exactly.
+
+To match the stored samples to the two full sets of measurements, run the following check. Load the [extension receipt](../reports/gallery-repairs.json) to check the drawing table and replay hashes. The original table contains 18,910 distinct sites. The extension adds 157. Each drawing indexes those sites independently.
+
+```sh
+python "$job" verify --capture gallery-replay/repairs.json \
+  --trim bfdb355fec651877dda9d26c9f766501761ea4099aa1fbe7e08e8c8784643880 \
+  --exchange 4c9549b8a8e903e7a47be542a91aea9645f8cf012cb34065e82affd1c1ae4120
+```
+
+The red marker shows the center of the removed carbon sites in the original gear. The blue marker shows the center of the restored ones. Each detail uses the shaft as the horizontal axis. For the vertical axis, find the two chain atoms furthest apart when looking along the shaft. Use the direction between those projections. Both views use the same scale. The detail shows only bonds within each chain.

@@ -5155,3 +5155,9 @@ Installed a wheel in a clean directory on the Spark. Restored nine editions from
 ## 2026-12-30 · Exchange Drive and the cold-start prediction
 
 [Move 42](exchange-drive.md#did-the-six-carbon-repair-pass) passed 8/8 static checks and 64/64 prescribed-speed starts at 122,294.479 Da. Every 122,294.479 Da drawing passed the same 48/64 constant-torque starts. The tiny mean torque change on shared successes switched sign at the finer step. The two traversals of 1,024 integrations gave identical records on the Spark. The [angle prediction](start-angle.md#did-the-nearer-side-predict-the-outcome) matched all 32 cold torque decisions on this new core with the same contact surface. The intervention on the starting angle is running separately. All 136 focused tests passed.
+
+## 2026-12-30 · Trace each trade to its carbon sites in the gallery
+
+The [offline gallery](../site/README.md) now has 28 pairs. Added seven measured drawings, 56 static trials and 14 motion replays. The [new samples](gallery-motion.md#the-trimmed-gears) repeated on the Spark and matched the full records. Moves 42 and 163 fill the same six sites. The enlarged chains show which six were removed.
+
+The browser recovered all atoms and bonds from all 28 downloads, checked 392 signed grades and matched all 50 launches in both graphics modes. We checked the new comparison down to 320 pixels wide. One packaging test first reported that the isolated copy lacked the existing trim study page. It passed with that page present. All 29 gallery and motion tests passed.
