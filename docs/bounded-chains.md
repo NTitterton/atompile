@@ -140,10 +140,54 @@ The two GPU paths both repeated exactly. The [public choices](../reports/bounded
 | Limited after training | 18 |
 | Limited throughout | 18 |
 
-The three seeds answer the **same 96 questions**. With independent contexts the three newly trained designers changed the physical prior’s proposal on 48, 42 and 43 drawings. A more stable choice need not be a better choice. Compare the rewards per drawing before interpreting the changes.
+The three seeds answer the **same 96 questions**. With independent contexts each newly trained self-play designer changed the fixed prior’s proposal on 25 drawings. Relative to the unbinned estimate the counts were 48, 42 and 43. The original ballot note mislabeled the unbinned estimate as the prior. The [frozen proposals](../reports/bounded-choices.json) preserve both controls. A more stable choice need not be a better choice. Compare the rewards per drawing before interpreting the changes.
 
 To check the saved proposals without the GPU, run this command from a checkout.
 
 ```sh
 python scripts/workshop/bounded_players.py check --picks 9c417da4c8bf57cd775dbf428d38244b51ccf01f710df80234769a696eee9cdb
+```
+
+## Did limited corrections beat the physical prior?
+
+**No.** On 96 new wheels the [mean change in weakest-sector score](../reports/bounded-chains.json) was **−0.00239**. Take the mean of the three seeds on each wheel. The designer improved 14, tied on 61 and lost on 21. The seed differences were −0.01044, −0.00703 and +0.01031. A small negative average in this sample leaves considerable uncertainty about another set of geometries.
+
+[Every edit](../reports/new-loads.json.gz) faced the same 16 sector directions. The Spark independently repeated all 1,920 rebuilds and measurements. One edited gear had an unrestrained mode. It earns −1. On the primary eight directions, 243 edits passed, but **36 wheels had no passing option**. The best listed move still improved the weakest sector by some amount on 93 wheels.
+
+| Choice | Mean score | Passes on original grid | Passes after rotating the grid |
+| --- | ---: | ---: | ---: |
+| Unmodified GPT-OSS | −0.10787 | 14 / 96 | 13 / 96 |
+| Unbinned estimate | 0.09481 | 39 / 96 | 38 / 96 |
+| Fixed prior | 0.27180 | 44 / 96 | 41 / 96 |
+| Self-play, unrestricted | 0.15753 | 111 / 288 | 111 / 288 |
+| Self-play, limited afterward | 0.27308 | 132 / 288 | 123 / 288 |
+| Supervision with limit | 0.24570 | 130 / 288 | 122 / 288 |
+| Uniform opponent with limit | 0.27148 | 132 / 288 | 124 / 288 |
+| Self-play with limit | 0.26941 | 131 / 288 | 123 / 288 |
+| Best offered for each grid | 0.55461 | 60 / 96 | 60 / 96 |
+
+Each trained row contains three answers on the same wheel. Scores in the second column use the original grid and independent contexts. For the worst rounded change `g` in parts per million, the score is `g / (2000 + abs(g))`. A pass requires `g ≥ 2000`. The final row uses the measurements and gives the upper bound for this menu.
+
+Changing from unrestricted self-play to training with the limit gained 36 passes and lost 16. Applying the limit **after** training scored 0.00366 higher than training with it. Changing the opponent from uniform to learned altered only six choices out of 288, gaining no passes and losing one. Against the prior the main player gained six passes and lost seven. Its score difference became +0.00325 on the rotated grid and −0.01904 on the original grid with the shared prefix. None of those comparisons justifies replacing the physical rule.
+
+### How much depends on a single drawing?
+
+| Family | Improved | Tied | Worse | Mean change |
+| --- | ---: | ---: | ---: | ---: |
+| Spiral | 4 | 20 | 8 | −0.06140 |
+| Vault | 8 | 17 | 7 | +0.01804 |
+| Fork | 2 | 24 | 6 | +0.03620 |
+
+The positive fork average came largely from `fork.018`. The [per-wheel difference](../reports/bounded-chains.json.gz) there was +1.34227. Leaving it out gives −0.00593 for the other 31. Omitting the biggest improvement in the vaults, `vault.024`, also reverses the sign of that family average. These are retrospective checks. The reported scores keep all 96 wheels. They measure linear spring responses only.
+
+### Check the numbers
+
+The [load receipt](../reports/new-loads.json) covers the geometry, signs and response files. Verification reads the recorded responses and decisions without rebuilding either model. To repeat the force calculations, run `record` and `repeat` with the same fresh root and plan, omitting `--picks`, then run `verify` with the picks.
+
+```sh
+plan=07f16e06f2e30ffacf20df61e6e5e914eaffe4078131636c19918975f4983580
+picks=9c417da4c8bf57cd775dbf428d38244b51ccf01f710df80234769a696eee9cdb
+loads=fd6b209a78753583dbd587935935d642842a4c59f8d9396653aad00b93eb5d87
+python scripts/workshop/new_loads.py check --root . --plan "$plan" --picks "$picks"
+python scripts/workshop/grade_bounded.py verify --picks "$picks" --loads "$loads"
 ```

@@ -4965,3 +4965,7 @@ Added a CPU reader for the bounded chain proposals, a live GPT-OSS path and a pa
 ## 2026-12-30 · Choices on the new interiors
 
 Both GPT-OSS paths repeated the full 471,504 readouts on the Spark. For the three runs with a learned opponent, switching the prefix calculation changed 90 of 288 proposals with unrestricted updates and 18 of 288 with the limit during training. Independent contexts remain primary. The decision report SHA-256 is `9c417da4c8bf57cd775dbf428d38244b51ccf01f710df80234769a696eee9cdb`. The CPU check verified this receipt and the focused tests passed 36 checks with the unopened response table skipped. This checkpoint precedes any reading of the outcomes for the 1,920 possible edits.
+
+## 2026-12-30 · Limited learning on new geometries
+
+After publishing the two ballots at `83f18f6856fc7fd7fc2fc859bfae0db95a032326`, opened both passes over 1,920 edits. The bounded self-play designer scored 0.26941 on independent contexts against the fixed prior’s 0.27180. Across 96 wheels it improved 14, tied 61 and lost 21. Thirty-six menus contained no pass. The main result kept all 96 and scored the single unresolved edit as −1. A check after reading the results found that one fork explained the positive average in that family. Corrected a label in the ballot notes. Counts of 48, 42 and 43 differences refer to the unbinned estimate. Each seed differed from the prior on 25 drawings. Both original comparisons were in the frozen choices and the scorer used the right prior. The Spark passed 150 checks and skipped one awaiting model packaging.
