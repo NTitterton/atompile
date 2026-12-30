@@ -49,7 +49,7 @@
 | [Adding back material](reinforce.md) | Can local changes save mass against the lightest passing pair by filling one or two short carbon chains per step? |
 | [From an edit to a force measurement](elastic-gears.md) | Follow the carbon IDs through each change, check the stored force on each atom and distinguish the two definitions of applied torque. |
 | [Flexible teeth in contact](loaded-mesh.md) | Check whether a pattern that reduces torque variation on rigid bodies keeps the advantage after both gears deform together. |
-| [Five carbon chains](five-chains.md) | Two of 32 combinations fail the balance check. How many of the five additions does the lightest repair need? |
+| [Five carbon chains](five-chains.md#how-many-chains-were-necessary) | Keeping just C and D gave a passing pair 16.63% lighter than the original. [Inspect all 32 drawings](../examples/assembly/chains.html). |
 | [A smaller rim on a lighter gear](balanced-rim.md) | Can we save 17.5% of pair mass, stay balanced and retain the required deflection? Compare two ways to choose a cut at the same mass. |
 | [Sensitivity to the force model](force-choices.md) | Does the 0.31 millidegree margin on a repaired gear survive a change from AIREBO to AIREBO-M? |
 | [Minimum follower diameter](small-rim.md#how-small-could-a-compliant-follower-be) | At 10.4155 nm, 18 of 36 followers passed the isolated compliance test. The lightest passing pair was 16.45% lighter than the reference. Motion is a separate requirement. |

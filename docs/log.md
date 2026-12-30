@@ -3825,3 +3825,7 @@ Two new GPT-OSS-120B runs on the Spark produced 24 adapters. Each layout used th
 ## 2026-12-30 · Apply the opposite torque from the changed state
 
 [The reversal test](rim-reversal.md) fixes seventeen histories and up to 231 new relaxed states. First check whether a matching negative pulse restores the earlier shape. Separately require two alternating cycles and control trials that leave the new shape unchanged. The Spark verified all 34 input references, including reused initial states. Tests passed 110 checks, with the final state comparison pending. The reports preserve the distinction between an unavailable observation and a measured third state.
+
+## 2026-12-30 · Find a lighter repair by removing three chains together
+
+[The two-chain repair](five-chains.md#how-many-chains-were-necessary) cut the mass of the previous passing pair by 174.202 Da. Of 32 subsets the two passes were CD and ABCDE. All nine admissible lighter candidates missed. All three unresolved cases were heavier. The Spark reproduced 255 states and four prior controls. All 28 focused tests passed. The [drawing](../examples/assembly/chains.html) checked every subset and reproduced the earlier five-chain illustration exactly. A margin of just 0.087 millidegrees makes CD a candidate for a separate comparison of force models.
