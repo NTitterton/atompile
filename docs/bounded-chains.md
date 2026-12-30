@@ -129,3 +129,21 @@ python scripts/workshop/try_bounded.py --inventory gear.json --gpu --checkpoints
 ```
 
 An individual live call can have different batch boundaries. For a bit-for-bit check of every recorded vote, use `scripts/workshop/replay_bounded.py` with the matching Chain Players and Bounded Players downloads, CUDA environment, checkpoint and replay receipt. The script reads the guided controls from Chain Players. The individual bounded designer does not need the guided weights.
+
+## Which proposals changed?
+
+The two GPU paths both repeated exactly. The [public choices](../reports/bounded-choices.json) and [score arrays](../reports/bounded-scores.json.gz) freeze 471,504 readouts over 2,508 unique descriptions. The two paths can still disagree with each other. The independent contexts are the primary comparison.
+
+| Self-play designer | Changes of proposal when reusing the shared prefix, out of 288 |
+| --- | ---: |
+| Unrestricted | 90 |
+| Limited after training | 18 |
+| Limited throughout | 18 |
+
+The three seeds answer the **same 96 questions**. With independent contexts the three newly trained designers changed the physical prior’s proposal on 48, 42 and 43 drawings. A more stable choice need not be a better choice. Compare the rewards per drawing before interpreting the changes.
+
+To check the saved proposals without the GPU, run this command from a checkout.
+
+```sh
+python scripts/workshop/bounded_players.py check --picks 9c417da4c8bf57cd775dbf428d38244b51ccf01f710df80234769a696eee9cdb
+```

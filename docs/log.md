@@ -4961,3 +4961,7 @@ Published Exchange Loads, Gear Recovery and Repeated Loads as separate public br
 ## 2026-12-30 · Replaying bounded decisions
 
 Added a CPU reader for the bounded chain proposals, a live GPT-OSS path and a package verifier for all three training seeds, two controls per seed and the paired testers. The release reader checks a move against the actual sites and legal pairs. The audit covers source digests, model weights and the full choice table. The focused Spark check passed 146 tests and skipped five awaiting experiment outputs. The GPU ballot is still in progress. The separate child response files remain sealed.
+
+## 2026-12-30 · Choices on the new interiors
+
+Both GPT-OSS paths repeated the full 471,504 readouts on the Spark. For the three runs with a learned opponent, switching the prefix calculation changed 90 of 288 proposals with unrestricted updates and 18 of 288 with the limit during training. Independent contexts remain primary. The decision report SHA-256 is `9c417da4c8bf57cd775dbf428d38244b51ccf01f710df80234769a696eee9cdb`. The CPU check verified this receipt and the focused tests passed 36 checks with the unopened response table skipped. This checkpoint precedes any reading of the outcomes for the 1,920 possible edits.
