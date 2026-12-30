@@ -232,6 +232,23 @@ done
 
 Set `FINE` to a new folder separate from both the training runs and the fields. The measurements depend only on the submissions. Joining them with the primary comparison requires the published 20 fs grade. Use `check` alone to score the archived fine masks.
 
+### Which wins survived both steps?
+
+**The table still leads.** Counting only starts that pass at both 5 and 1.25 fs, it added 424 on the 128 new drawings. The self-play ensemble added 291. Their mean difference, ensemble minus table, was −1.039 starts per drawing with paired percentiles −1.508 and −0.555. Here we compared the single combined decision, separately from the initial test that averaged three designers’ results.
+
+| Estimated starts | Draft passes | Table gains before / after fallback | Ensemble gains before / after fallback |
+| --- | ---: | ---: | ---: |
+| 20 fs | 13,472 | 347 / 425 | 202 / 321 |
+| 5 fs | 13,505 | 320 / 387 | 161 / 286 |
+| 1.25 fs | 13,521 | 331 / 398 | 128 / 277 |
+| Both finer steps | 13,323 | 357 / 424 | 143 / 291 |
+
+These are totals. The table’s net gain changed by only one start from 20 fs to the last row. Yet only 74 of its 88 original wins remained wins. Eleven became losses, three became ties and another 21 repairs now helped. For the ensemble, 52 of 74 wins persisted, 15 became losses, seven became ties and 18 other edits now helped. An accurate total can hide a costly mistake on a particular drawing.
+
+Of the table’s 424 additional starts, 411 came from torque control. Its accepted repairs gained 740 previously failing starts and lost 316 passing ones. The ensemble gained 589 and lost 298, for 272 additional torque starts and 19 speed starts. Fallback here re-evaluates the proposal and draft at the same resolution. Keeping every change that looked promising on the coarse screen would give different results.
+
+The [full grid comparison](../reports/launch-refinement.json) and [launch masks](../reports/launch-refinement.json.gz) include the separate uniform example. Across 356 distinct drawings the Spark repeated 91,136 runs in reverse order. The two time steps disagreed on 997 of 45,568 start labels. The first test drawing changed from 109 passes to 110 with the table and 108 with the ensemble. Both edits reduced the 111 passes of the uniform example. The next check replaces spatial interpolation with direct contact forces.
+
 ## Does the change hold up with direct contact forces?
 
 The [two cases](../configs/launch-repair.json) are `2131122110022231`, the first unseen drawing, and `0000000000000000`, the uniform example. Keep them separate. Neither the 20 fs grade nor the full-grid comparison can change these choices.

@@ -5089,3 +5089,7 @@ The best constant action on 512 training drafts matches the most frequent evalua
 ## 2026-12-30 · Measure the gain from one tooth change
 
 The Spark repeated all 884,736 estimates in reverse order. On 128 new drawings the [training table](launch-repair.md#did-self-play-beat-the-table) recovered 425 passing starts with one proposal apiece. Self-play recovered 952 over three seeds, an average of 2.479 per drawing against the table’s 3.320. The paired difference remained negative after omitting any one draft. Supervised GPT-OSS gained 2.135, the fixed tester mix 2.500 and the original model 1.391. Even winning changes frequently caused new failures.
+
+## 2026-12-30 · Compare both shorter launch steps
+
+On 128 new drawings the training table gained 424 starts under the [two-step rule](launch-repair.md#which-wins-survived-both-steps) and the self-play ensemble 291. The latter kept 52 of its 74 earlier wins. Fifteen reversed, seven tied and 18 others became wins. The Spark matched 91,136 runs in reverse. The two integration steps disagreed on 997 of 45,568 labels including the separate uniform example. The direct force comparison remains separate.
