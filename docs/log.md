@@ -4347,3 +4347,7 @@ Hold the paths and all directional winners fixed. Measure the 4,096 angles at th
 ## 2026-12-30 · Portable checks for the next twelve designers
 
 The [Best Reply replay](best-reply.md#try-a-best-reply-designer) checks both prompts at the common evaluation width and requires agreement with all six supervised controls. The portable format reuses the Load Feedback tables. Its two objectives have separate inference paths and share the proposal decoder. Of the related checks, 113 passed and thirteen await measurements, choices or releases.
+
+## 2026-12-30 · A smoother gear or a favorable set of angles?
+
+In [Angle Transfer](angle-transfer.md#did-the-advantage-survive) the original unrestricted winners lost to the corresponding repeated cuts on 462 of 480 between-angle comparisons. Increasing the design grid from 16 to 64 points per pitch produced 480 wins on a common test with an average advantage of just 0.0706%. The maximum over eight loads improved in 152. Reproduced all 224 blocks, checked both search directions and passed 25 tests on the Spark.

@@ -52,6 +52,52 @@ For each distinct word, `scores` gives eight rows in order of phase. A row holds
 
 Before opening the seven new sets of measurements, we tested [the grader](../src/nanollm/workshop/angle_transfer.py) by repeating the original measurements at all eight phases. All 22 original summaries including three averages over seeds returned unchanged. On a real archived panel, both optimization directions also returned the same designs and scores for all 15 bands. These are software checks. They do not tell us which pattern will perform better on new angles.
 
+## Did the advantage survive?
+
+**It reversed.** The unrestricted optimizer lowered mean squared torque error on all 480 original requests. At the seven added positions per interval the same designs lost to the corresponding repeated cut on 462 requests. The mean changed from **2.60% lower** at the original positions to **5.03% higher** at the new ones. Group the overlapping requests by mounting and the unrestricted gears still lost at 31 of 32. The average worst-load error was 4.40% higher at the new positions.
+
+The [results](../reports/angle-transfer.json) separate this test of the previous drawings from a second question. Can we choose more reliable shapes by using more angles in the first place? Train three times and keep the **same four odd phases** for all three checks. Each row compares the two winners chosen on its own design grid, then measured on that common test grid. A negative difference favors the unrestricted drawing. Both cost columns are means in (pN nm)².
+
+| Design angles per pitch | Design difference | Unrestricted test cost | Repeated test cost | Test difference | Lower unrestricted cost |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 16 | -2.6016% | 31,878.93 | 30,636.04 | +4.0569% | 18/480 |
+| 32 | -0.1790% | 30,666.54 | 30,634.48 | +0.1047% | 328/480 |
+| 64 | -0.0705% | 30,612.57 | 30,634.18 | -0.0706% | 480/480 |
+
+At 32 angles, many small wins still gave a loss in total. At 64 angles the improvement generalized to all 480 comparisons, with 28 different unrestricted winners. **433 of the 480** used all sixteen teeth before repeating. All 480 also beat the respective period-four winners, by 0.0396% on average. These are exact comparisons within the interpolated contact tables.
+
+A better **mean** can still leave a worse load. At 64 angles the unrestricted gear had the lower **maximum across eight loads** on only 152 of 480 reserved comparisons. Its average maximum was 32,244.22 against 32,259.37 for the repeated cut. There were no missed or clipped observations on the selected designs. Doubling the resolution again gives a 0.0705% mean advantage on all angles, including those used for design.
+
+## What about the language model?
+
+Rescore the unchanged [Whole Pattern proposals](whole-pattern.md#did-self-play-improve-the-complete-gear). These are the original and seven new phases from the primary test. Each learned row averages three seeds. Only the last two rows had access to the original evaluation measurements for each request.
+
+| Drawing | Mean, original | Mean, new | Worst, original | Worst, new |
+| --- | ---: | ---: | ---: | ---: |
+| GPT-OSS-120B | 29,988.31 | 30,738.52 | 33,284.54 | 32,611.36 |
+| Supervised | 32,862.27 | 32,567.17 | 35,734.17 | 34,918.35 |
+| Uniform opponent | 31,240.85 | 31,198.51 | 33,890.71 | 33,431.95 |
+| Self-play | 31,787.77 | 31,476.27 | 34,510.53 | 33,813.45 |
+| Single fixed cut | 29,981.03 | 30,727.84 | 33,306.89 | 32,571.08 |
+| Repeated cut chosen for each request | 29,955.90 | 30,733.17 | 33,018.03 | 32,828.78 |
+| Sixteen cuts chosen for each request | 29,176.57 | 32,280.54 | 31,866.03 | 34,273.93 |
+
+Self-play still improves on its supervised starting point and still trails the uniform opponent and unchanged base. The lower mean error for the fixed cut than for the unrestricted optimizer on the new phases illustrates the cost of fitting a coarse reward. The torque bands stayed fixed throughout this comparison.
+
+### Check the result
+
+Both traversals produced the same [224 new blocks](../reports/angle-tables.json). At two phases with direct full-assembly references, the largest differences from interpolation were 0.334 and 0.252 pN nm, with no change in stop status among 131,072 comparisons. This checks interpolation at those angles only. Neither method resolves the continuous maximum between samples.
+
+The first command checks the [saved scores](../reports/angle-transfer.json.gz). The second also needs the original and new angle tables and repeats the optimization in reverse order.
+
+```sh
+plan=b9864bd97c5df31415e3d979ffd52209be87fcb190129889d1c1379a0af5a338
+tables=81bb42743c1221e06b1ce48869f77867cc3edc1ddfdd194a2b5a0a2074ba28ac
+script=scripts/workshop/angle_transfer.py
+python "$script" --plan "$plan" --tables "$tables" --check
+python "$script" --plan "$plan" --tables "$tables" --verify --root "$ANGLES" --prior "$ORIGINAL"
+```
+
 ## Try a different set of angles
 
 The Rim Angles archive is in preparation. This walkthrough uses the completed edition. First try the original measurements. For the first installation and load band, the best repeated cut is 1, at **23,600.18** (pN nm)². The gear `1111011111210110` reaches **23,388.89** on the same grid. Each number is the mean over eight loads, then rounded. We can reproduce both from the phase-four contact assignments alone. The original grid is also available in [Whole Pattern](pattern-tables.md).

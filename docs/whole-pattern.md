@@ -250,6 +250,8 @@ The trained tester almost always chose the negative load of greatest magnitude. 
 
 ## Did the teeth need to repeat?
 
+**Sensitivity to the angle grid.** These costs use 16 positions per pitch. [Between those positions](angle-transfer.md#did-the-advantage-survive) the unrestricted optimizer lost its advantage. Increasing the design grid to 64 per pitch retained a much smaller improvement on separate angles.
+
 With the test measurements available, choosing the teeth independently reduced mean squared error by **2.60%** against the best repeated tooth. Each row below optimizes the mean over eight loads. We also measured the resulting worst load.
 
 | Hindsight choice | Average cost | Worst-load cost | Distinct patterns |
