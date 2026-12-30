@@ -3983,3 +3983,7 @@ The [crossed input check](probe-swaps.md#recompute-the-crossed-choices) preserve
 ## 2026-12-30 · Require one rim to work across the full tolerance range
 
 Pinned [five levels of symmetry](fixed-rim.md), the new grid and a worst-condition comparison before fitting. The search accounts for every 16-tooth word and checks the smallest tied design in either direction. Synthetic tests cover the seam, balance exclusions, tied costs and a challenger that forces a compromise. The Spark passed 18 checks. One awaits the training comparison.
+
+## 2026-12-30 · Commit one rim before testing new displacements
+
+The best [fixed drawing](fixed-rim.md#what-did-the-training-search-choose) changed five teeth within six consecutive positions. The worst training cost fell 2.40% below the best shorter repeat. Eight real settings already suffice to prove the optimum on all 2,432. Both search directions agreed and all 19 checks passed. Keep the 45 entries including identical drawings before launching the fresh comparison.

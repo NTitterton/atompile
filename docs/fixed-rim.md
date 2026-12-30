@@ -43,3 +43,19 @@ Install the [simulation dependencies](../AGENTS.md#checks) and download the [Who
 ```sh
 python scripts/workshop/fixed_rim.py --verify
 ```
+
+## What did the training search choose?
+
+**Five teeth in one region broke the symmetry.** The fixed winner `3000000000033303` changes teeth 11, 12, 13, 15 and 0. The positions wrap around at the seam. Even with an eight-tooth pattern available, the best shorter repeat used cut 0 everywhere. As usual, the digit specifies which row to omit. It does not remove the tooth.
+
+| Longest allowed pattern | Worst cost with one fixed gear | Worst cost with a gear per register |
+| ---: | ---: | ---: |
+| 1 | 46,586.63 | 46,586.63 |
+| 2 | 46,586.63 | 46,586.63 |
+| 4 | 46,586.63 | 46,586.63 |
+| 8 | 46,586.63 | 45,126.01 |
+| 16 | **45,470.38** | **42,936.62** |
+
+Costs are in (pN nm)². Both columns maximize across the entire training grid. With one gear, the free rim reduced the worst cost by 2.40%. Both the repeated and free winners were worst at register 5 under −1,150 pN nm with 0.300 Å extra axial offset and no change in shaft spacing. All eight settings in the final lower-bound calculation used this same load.
+
+The [45 decisions](../reports/fixed-rim-designs.json) reduce to 20 distinct drawings. Both search directions agreed on every [challenge and intermediate drawing](../reports/fixed-rim-proof.json.gz). We also checked 10,640 costs directly from the signed training readings. The result on fresh settings is a separate test.
