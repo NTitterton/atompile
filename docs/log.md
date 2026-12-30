@@ -3945,3 +3945,7 @@ The [Two Rims protocol](two-rims.md) crosses all twelve earlier AIREBO passes wi
 ## 2026-12-30 · Freeze the 46 combinations of geometry and interaction
 
 Reconstructed the [lineup and forecasts](two-rims.md#reproduce-the-comparison) twice on the Spark. Proposals 506 and 279 satisfy both extra balance checks at each diameter. Kept every other geometrically eligible drawing on the primary list. The [plan](../reports/two-rims-plan.json) pins each known control and retains the rejected transfer separately.
+
+## 2026-12-30 · Commit both sets of gear decisions together
+
+Before grading either experiment, two reads on the Spark agreed on all 1,290,240 output scores across [Tooth Combinations](tooth-combinations.md#what-did-the-designers-submit) and [One Tooth](one-tooth.md#which-repairs-did-the-designers-choose). The ranked shortcut extended to all 69,120 held-out tooth decisions from nine trained policies. The guided self-play repairs agreed with the additive choice on 54, 64 and 62 of 480 requests. All six repair testers picked the strongest negative load every time. Twelve submission checks passed.

@@ -188,6 +188,14 @@ done
 
 Use `--record` first for probes on a new experiment. An independent run should keep its own submission receipts. Timing and allocator statistics can change even when all scores match.
 
+## What did the designers submit?
+
+All nine trained [ranked designers](../reports/combination-choices-ranked.json) reproduced the Independent rule on **every one of the 7,680 held-out tooth positions**. That is 69,120 decisions across policies and seeds. Each produced the same 45 distinct patterns across the 480 questions. The unadapted model with that layout returned the same entire gear on only 23 requests.
+
+No trained [physical-order designer](../reports/combination-choices-physical.json) matched Independent on an entire gear. They agreed with it on between 3,439 and 3,894 of 7,680 teeth. Different choices alone do not tell us which design will have the lower torque error.
+
+Both GPU passes on the Spark agreed exactly on the 322,560 scores per layout. The [physical](../reports/combination-logits-physical.json.gz) and [ranked](../reports/combination-logits-ranked.json.gz) score arrays fix the decisions before grading. The [one-tooth proposals](one-tooth.md#which-repairs-did-the-designers-choose) use the same observations.
+
 ## Compare all 27 proposals
 
 Keep the seven controls, the two unadapted prompt layouts, and three seeds for each encoding and training method. Each tester plays the self-play designer with the same layout and seed. Tester regret is the extra cost the strongest of the eight available loads would have imposed, averaged over requests. A tester gets credit for any tie for the highest cost on an informative request.

@@ -112,6 +112,12 @@ python "$job" "$@" --output runs/one-tooth-read-1 --repeat runs/one-tooth-read-2
 
 Use `--record` before verification to create a fresh commitment. The [public decoder](../src/atompile/one_tooth_actions.py) subtracts the frozen logits in single precision before comparing alternatives in double precision. We check its actions against the training decoder and report how often the resulting drawing was already among the 49 probes.
 
+## Which repairs did the designers choose?
+
+The [submitted moves](../reports/one-tooth-choices.json) and [score arrays](../reports/one-tooth-logits.json.gz) cover 480 requests. Two fresh runs on the Spark agreed on all 645,120 scores. Each self-play designer changed one tooth on every request. The additive rule left six gears alone. The three plain self-play designers chose the same action as the additive rule 24, 25 and 28 times. The three guided ones agreed 54, 64 and 62 times. All six self-play testers chose the highest negative torque every time.
+
+The [complete gear submissions](tooth-combinations.md#what-did-the-designers-submit) were frozen at the same time. The 49 possible repairs around the independent gear had zero overlap with the 49 measured examples for every request. None of these counts uses the costs of the proposed repairs.
+
 ## Grade the repairs
 
 The scorer requires the two published Tooth Combinations commitments as well as the joint One Tooth predictions. The two studies keep separate scores. Every drawing in the repair set is checked against all signed angular errors and its exact window sum, including the candidates nobody chose. The verification pass reverses the order of placements, bands and phases.
