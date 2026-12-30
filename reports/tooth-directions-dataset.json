@@ -1,0 +1,89 @@
+{
+  "kind": "dataset",
+  "sha256": "f3dd2540f563837be71a4921851c8918893d08a03355baca438c7ce00042b434",
+  "files": 53,
+  "bytes": 5747419,
+  "counts": {
+    "rotors": {
+      "geometry": 3
+    },
+    "edits": {
+      "geometry": 224
+    },
+    "layouts": {
+      "size": 40,
+      "mixed": 21
+    },
+    "excluded": {
+      "geometry": 17619
+    },
+    "questions": {
+      "search": 25
+    },
+    "solutions": {
+      "search": 25
+    },
+    "contacts": {
+      "search": 4096
+    },
+    "candidates": {
+      "search": 27851
+    },
+    "roles": {
+      "search": 4
+    },
+    "changes": {
+      "search": 19
+    },
+    "settings": {
+      "verification": 25
+    },
+    "signed": {
+      "previous": 2048,
+      "interpolated": 28672,
+      "refined": 57344,
+      "quarter": 36864
+    }
+  },
+  "card": "f9b8dbf17eb5d0acbcaa1a449be782505e7049775e246254ba72990e58d18133",
+  "package": "482149735a0131ffe0565c22ed2d57458373d76f82bcaf9a2e47fe7519bf1821",
+  "scripts": {
+    "atompile.tooth_directions": "a53908395ce4383c46c2508c40b1feb14474b9d642e72ce8796f12e5b0897847",
+    "atompile.reversible_results": "64ee1ab0c8d52466b2121d15c3b06b08a00698f179f0ca235bf92f557c982119",
+    "atompile.reversible_teeth": "7db23218b393706e401c5e5d87772b4a01402c307dba030c51d4d25ab6de3d69",
+    "atompile.angle_results": "718c2e49aef62fa5a0bf68d29710b20c536f3bb9d9ddfabd924496dc03731c9c",
+    "atompile.angular_resolution": "ec2e281b6debc0ffbaed9d24b972476e77ce7331076e7f015700dd2270f27cc3",
+    "atompile.pattern_costs": "00497db8ae577f9d13e6c927907fec2d2eac574ac0c7949ad3a25177fb7425ca",
+    "atompile.tooth_patterns": "ee5f9d61f04e5ad07b9c6d07e6831b06b1027e222e58a78018c4a7ee7c5bc4de",
+    "atompile.pattern_tables": "307e3000c28ff3976b45be6ebd723beb3cad54c75c769011449b9c3fd3ed039b",
+    "nanollm.workshop.angle_search": "3ef9318ba61e13e024254d8d04f013a33d2ca4cad5a2b28073f38336fbea0c28",
+    "nanollm.workshop.angle_validation": "fc96747528b33815b12a33d8bf4004c56dbbb10e362395680f4b2e94217272fc",
+    "nanollm.workshop.reversible_search": "39ba5fb7af5f55fd8680c71554bf5319daafc42f01cd668912914fba4228ef7d",
+    "nanollm.workshop.reversible_trials": "f52bb5013695001a3b20dfc3c3212942a2f8d48ab46064371b1797df218d48d1",
+    "nanollm.workshop.pattern_archive": "1f1167f2781923d5eb38d4ba64b9b6dd20b6cb7a611bce4857f40824a22325c3",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834"
+  },
+  "sources": {
+    "direction-changes.json": "24d31816798ffb5a814c650ba00a383301838cbd0ee2faa449147832554590cc",
+    "angle-library.json": "36441e12f9c859d228e8ff37f10620d7c8a13c06e36b65aecb84280d394ce70a",
+    "angle-designs.json": "eb3a1b66d7dc415e131ca7e916fbb901ed4a179136f184453725441f43dd4e74",
+    "tooth-scan.json": "1d2294cb159239f713c4e0c97d2f15c9711f2a1bed4225428d032bb76ef4b671",
+    "angle-validation.json": "dbd19b63dccd2ff31fa42f3ba55dedbd205216c1f1f04bd5abed65a523257bdb",
+    "angular-resolution.json": "91164dc153893b3bb39b0cfb16b0e1b472d4d2c59f086fafb16867c88e6509c5",
+    "reversible-teeth-plan.json": "036b30e6291d98c033b84364daa7d5d92689fef41d386fc832f74ce1e0ad5ae9",
+    "reversible-teeth.json": "34dd769d2ff714a38148703b054a55bdd7440ab560582180f076d07e7e95c582",
+    "whole-pattern-dataset.json": "3557aeac979b9202a436656d13dc152caf84eae8a8f9d4c9628c01bd9c8ba612",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "angular-rules.json": "2e05a5360f138cd68b287883a97eb0b33d2da9b63875ce69b78ae3816859cc1c",
+    "reversible-rules.json": "68335e77cd0933043b739ee07a202008790e79c60a0567b408ef69bf6d21d490"
+  },
+  "raw": {
+    "angle-library.json.gz": "1314c0907b07ef899f5d2331fe1f0c92213bfe1664a35f4b528b606f4d0b144f",
+    "tooth-scan.json.gz": "ec34149b3feed9ddf0b43132f3fd06b6f1d2651da6ac9f76bc7ff5005ebb4076",
+    "angle-validation.json.gz": "39320f14f59196d5cdbfd41b17f817abdb593fe02a1887402d4c94e4368b5e21",
+    "reversible-teeth-list.json.gz": "39fb7e21aec2304725eada9cc889cb6548b845558d7b65fd614e87dd06c73f41",
+    "reversible-trials.json.gz": "544b4d641b47fde8ef307400ceffe47f920a738f26ad503a11ab150045ded32c"
+  }
+}

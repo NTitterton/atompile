@@ -4483,3 +4483,7 @@ The [single change](reversible-teeth.md#did-a-single-tooth-still-help-on-new-ang
 ## 2026-12-30 · Find edits that win only after reading both orders
 
 The [pooled designer](two-orders.md#when-did-combining-scores-change-the-proposal) proposed a third trade in 399 of 1,320 self-play cases. No combined maximum was tied. Checked both original submissions and the two-view combinations. Passed 33 tests with two waiting for grades.
+
+## 2026-12-30 · Choose a rim for the direction of the load
+
+Built the [Tooth Directions tables](../cards/tooth-directions.md) and replayed the optimization. The two Spark audits checked 25 choices, 500,192 local readings and 479,232 signed readings across four grids. The 53 files occupy 5,747,419 bytes. All 54 focused tests passed. The quarters between earlier samples remain a check on static torque and say nothing about motion during a reversal.
