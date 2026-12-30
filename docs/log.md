@@ -3967,3 +3967,7 @@ The first export stopped before writing a release because only the test grid had
 ## 2026-12-30 · Exercise the last two-phase installation
 
 The first full archive audit caught a second issue before release. An Arrow batch length overwrote the number of phases between reading the first and second grids. That left site zero intact but broke the offset for later sites. A new test reads site 31 in multiple batches and checks every angular sample and each reconstructed observation. It passed with 23 other checks on the Spark. Three release checks were pending. We retained the initial draft separately to compare the rebuilt manifest.
+
+## 2026-12-30 · Separate the value of measurements from a preference for one cut
+
+The unadapted designer favored cut 0 on 85.9% of teeth. Pinned the [fixed designs and matched swaps](probe-swaps.md) before scoring them. This diagnostic uses the same cases that motivated it. Synthetic checks exercise all 1,440 ordered pairs and a rule that reads only the measurements. The original submissions and their costs agree with the input files. Seven checks passed and one awaits the fixed controls.

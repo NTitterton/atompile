@@ -1,0 +1,45 @@
+# Does the designer use the measurements?
+
+Unadapted GPT-OSS-120B in physical cut order had the lowest average worst-load cost among the [submitted methods](tooth-combinations.md#did-the-120b-designer-use-combinations). It picked cut 0 for 6,595 of 7,680 teeth and never picked cut 2. A useful default could explain some of its advantage. This follow-up asks two questions.
+
+1. Can we get the same performance by always submitting one drawing?
+2. Does matching the feedback to the actual installation help when the *written* placement stays correct?
+
+This is a diagnostic on the original answers and the same 480 requests. We chose the questions after seeing the scores. The benchmark will need other geometries for an independent test. We hold the checkpoint, adapters and decoder fixed.
+
+## Which drawing would a fixed rule use?
+
+Try each of the four repeated cuts, including any that perform poorly. For each policy, also try its most frequent full word and the drawing built from its most frequent cut at **each** tooth. Break ties by the smaller word or cut ID. These last two controls know the distribution of the policy's test outputs. Neither uses the answer labels to select its drawing.
+
+As a check on sensitivity to the installation, submit the previously recorded design from each of the other three displacements. Restrict these transfers to the same shaft register, load band and starting drawing. This also changes the placement printed in the prompt. It cannot isolate the influence of the sensor readings.
+
+## How do we isolate the effect of feedback?
+
+At a fixed register and load band, the designer sees one of four shaft displacements and a set of 49 measurements. They describe the starting gear and all 48 one-tooth changes. Take two displacements A and B and evaluate the following drawings **at A**.
+
+| Printed placement | Source of measurements | What changed |
+| --- | --- | --- |
+| A | A | Original decision |
+| A | B | Only feedback |
+| B | A | Only printed coordinates |
+| B | B | Both, as in the transfer above |
+
+Measure the cost of **A,B minus A,A** first. A positive difference means matching the feedback helped. Report both directions of every pair. Treat the two other differences as checks. An artificial mismatch can make a prompt physically inconsistent. Harm from swapping values could reflect sensitivity to that mismatch. A gain does not establish a learned model of the forces.
+
+This gives 120 groups of 16 prompts and 1,440 ordered pairs. The three alternatives reuse each decision. Keep the 32 installation means and four displacement means visible. Report the count of changed designs and changed teeth separately from changes in cost. Repeated loads and neighboring offsets are correlated.
+
+The intervention replaces the single-edit ranks and gaps, the robust single-edit choices and the eight starting costs together. It must preserve the starting word, register, load band, token positions of all 17 queries, physical cut order and batch order. Use four cyclic shifts of the measurement source. Each pass includes every original request once. We require that the zero shift reproduces the original hidden-state digest, raw scores and decisions. Require two matching passes for all four shifts. Publish the new choices before measuring their costs.
+
+The primary designer here is unadapted GPT-OSS-120B. Show all three seeds for each trained method as secondary comparisons. Include Independent and Greedy as checks. They should respond only to the feedback because neither rule reads the printed coordinates. The separate ranked decoder would change the physical meaning of a digit under the swap. Leave it out.
+
+## How is each drawing scored?
+
+Use the [same two-phase tables](combination-tables.md) and center-of-mass limits as Tooth Combinations. Each comparison averages the maximum of the eight load costs per drawing, in (pN nm)². Hold the target constant within each pair. Keep illegal designs, missed angles and clipped errors with their original penalties. Sum integer ticks before dividing. Require exact agreement between the stored window sums and a separate reading of each signed rotation. Check every original submission against its earlier score and repeat in reverse installation and drawing order.
+
+## Reproduce the fixed controls
+
+Use the [Tooth Combinations snapshot](combination-tables.md#rebuild-and-check-the-archive) and the reports in this checkout. The control run needs only a CPU. As with the original studies, `--record` requires a fresh destination.
+
+```sh
+python scripts/workshop/score_probe_swaps.py --controls --verify
+```
