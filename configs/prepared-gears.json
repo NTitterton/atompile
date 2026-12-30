@@ -1,0 +1,43 @@
+{
+  "version": "prepared-gears-1",
+  "inputs": {
+    "reports/service-loads-plan.json": "c4f4255efa288cc5b50ee2bcbddee6efbb1e76089bdcc46c850ce3ead7c0ffa9",
+    "reports/service-loads.json": "3dbf5a7fbbdee93cea0ba767eb64ab6ae5b222ab664fd4c574808a44400f9272",
+    "reports/service-loads.json.gz": "f725115c02e99ce6b0a83c4d840fb477a8dfd65990aac1eb29702f26f54fd742",
+    "src/atompile/service_loads.py": "e21f6c8a0a18455e146842a287e09aacb890d2e8324c6aa2bd0c60a74833c5bb",
+    "scripts/workshop/service_loads.py": "5bc4191c7f2da42c8c2752cfa9fd6e7ab11b9ed61340cfacc3f91ef2508d1513",
+    "configs/service-loads.json": "4394a64357f11ced24fca9fde61114cf222aca16ea588951452802ab49dea522",
+    "src/atompile/conditioned_rim.py": "9d8b46d8a38b0b526023e009072acf18694f868d3652dca62d34ed16a67bf4b5",
+    "src/atompile/free_states.py": "9ead6f76d54400cc7897d44d0586a59322f2b03d815b80c8b999d825f140bd0d",
+    "scripts/workshop/opposed_loads.py": "6577156e752d2aa57ee8d73232b5f21732d4ca0392d37c6f911e494364852b2d"
+  },
+  "bodies": {
+    "repeated": "158736c47ebd1b0b81affb5231cf5b4963978dae6d34be32b21a109532e46bbb",
+    "light": "189b405f79e01a5a68564a0e404a89d2bc81d7fb21e0989b5902c8f983090557",
+    "primary": "4835ab90a956524039d39da00cb2226fb5c9ca9854c978b8dacf7be32af8d621",
+    "solid": "reference"
+  },
+  "initial_sha256": {
+    "repeated": "a9a486bd71c2c614b276dfe5907bfed2c0abc340a2b5c7e8ff090553ebcb15de",
+    "light": "23fa30ca397721f13e1dec589c6b4e6109abc79a4f32673fa928972c4d5c1e46",
+    "primary": "311731dac31ca5152478a0317e5a29cc248ddf07663378b5837c4c88ed3cc050",
+    "solid": "5f47e756244c43f3e7612c9e8f3ec9864f070b11ecabac6f662a7d45754a0010"
+  },
+  "preparation": {
+    "level": "high",
+    "pair": "04",
+    "sign": -1,
+    "torque_pN_nm": -1265,
+    "cycles": 1
+  },
+  "service_pN_nm": [
+    875,
+    1070,
+    1265
+  ],
+  "selection": "Retrospective. Keep the ten light nominees and their untreated measurements in the original score. Use the only light gear with all 24 deflections in range and exactly one missed return. Compare the repeated design under the same 96 percent cap, the lightest design that passed both lower settings and the intact control.",
+  "question": "Can the original 23 of 24 design pass every setting after one deliberate preparation? Use the exact released state of the previous negative push at sectors 0 and 4 at the largest service torque as the common zero. Retain all loading sites, atom indices and force directions.",
+  "requirements": "Every one of the 24 push and release pairs must pass the unchanged Service Loads criteria against the new zero. Keep the commissioning displacement distinct from the residuals after preparation. Count that preparation as an additional cycle and repeat its load as a normal scored trial. One missed load, release or unresolved case disqualifies the gear.",
+  "controls": "Compare changes in outcome and maximum deflection separately at each torque. Keep both signs for each sector pair. Check whether the solid control remains qualified. A success from a new zero cannot replace a failure on the original test.",
+  "limits": "The 24 trials start independently from the prepared state. A pass does not establish fatigue life or predict a sequence of different loads. The service levels and first pulse were chosen after inspecting the untreated trials."
+}

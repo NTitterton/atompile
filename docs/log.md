@@ -4407,3 +4407,7 @@ The [benchmark plan](../project-design.md#what-belongs-in-the-benchmark) now dis
 ## 2026-12-30 · Release the flexible contact data
 
 [Loaded Mesh](loaded-mesh.md#read-an-atomic-state) includes 1,017 scored and unscored endpoint structures, the 15,792-atom calibration state and all seven early stops. Recovered the signed moments and compared every atom array on the Spark. All 60 tests passed. The 83-file archive contains 14,131,752 atom records.
+
+## 2026-12-30 · Preserve the new zero separately
+
+After the missed return, 952 atoms lay over 0.01 Å from their original positions, including 553 carbons. [Prepared Gears](prepared-gears.md) uses that released state as a common zero for a new full panel. Freeze one pulse for all four drawings. Both sets of original coordinates and forces passed the Spark check. Passed 38 tests with two skips, including the pending comparison.

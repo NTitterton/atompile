@@ -99,3 +99,5 @@ The lighter 92% free gear returned successfully on all 24 cycles. Six of the eig
 The forecasts predicted 18 complete passes in 30 design and load combinations. Nine passed. There were nine false passes and no false failures. Mean absolute angle error rose from 0.00514 millidegrees on the two controls to 1.53402 on 211 valid pushes across the ten nominees. Of 240 requested pushes, 198 gave a valid return and 114 passed the full test. The estimate assumed that every drawing would recover. That assumption alone hid the failure of the leading high-load candidate.
 
 The [scores](../reports/service-loads.json) and [measurements](../reports/service-loads.json.gz) include both controls and the unresolved cases. Both traversals on the Spark agreed. Compare only within these preselected shapes and settings. This static calculation leaves the response to repeated service, rotation and intermediate loads open.
+
+[After the first load](prepared-gears.md) asks whether that single missed return leads to a stable operating shape. The prepared test leaves these results intact.
