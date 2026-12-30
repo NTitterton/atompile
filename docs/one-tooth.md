@@ -42,6 +42,35 @@ Teach the best single repair for four epochs. Continue for six epochs against un
 
 The [primary comparison](../configs/one-tooth.json) is guided self-play against the additive estimate, pairing choices on worst-load cost. Also check how often a revision helps or hurts, compare the plain and supervised models, and try copying the action number at the nearest training request. This is a stationary torque exercise. A result here leaves motion, contact under deformation and delivered work open.
 
+## How often did training help?
+
+The guided self-play designer had the lowest average worst-load cost of the learned policies on **training**. It gave a worse result than the additive rule on more than half of the questions. The large improvements were concentrated at one installation.
+
+| Decoder | Policy | Worst cost | Mean cost | Better than additive | Tied | Worse |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Plain | Keep | 32,292.80 | 29,737.63 | 138 | 3 | 883 |
+| Plain | Supervised | 32,728.39 | 30,229.77 | 56 | 63 | 905 |
+| Plain | Uniform opponent | 32,285.32 | 29,748.01 | 125 | 18 | 881 |
+| Plain | Self-play | 32,276.82 | 29,800.88 | 129 | 9 | 886 |
+| Guided | Additive | 32,130.32 | 29,990.75 | 0 | 1,024 | 0 |
+| Guided | Supervised | 32,096.30 | 30,009.14 | 157 | 418 | 449 |
+| Guided | Uniform opponent | 32,140.76 | 29,813.59 | 145 | 167 | 712 |
+| Guided | Self-play | 32,076.11 | 29,971.09 | 174 | 331 | 519 |
+
+All costs are in (pN nm)². For each request, first measure each seed's drawing, then average its cost over the three seeds. Compare that average with the additive choice on the same request. The [plain](../reports/one-tooth-fit-plain.json) and [guided](../reports/one-tooth-fit-guided.json) fits share the same ranked prompts, prefix states and unmodified readouts. Every policy keeps its own decision. There is no voting or selection of the best seed.
+
+Guided self-play saved **517.77** on average where it won and lost **66.61** where it lost. The mean saving was 54.22, closing 33.1% of the 163.63 gap between the additive rule and the best single repair in hindsight. The median result was a loss of 3.40.
+
+The [paired analysis](../reports/repair-effects.json) is a diagnostic chosen after training. Across 64 installations, self-play improved the mean on 15, tied on seven and lost on 42. Installation 20, which contains [question 333](repair-tables.md#play-one-request), contributed about 94% of the net gain. Leave out its 16 bands and the saving falls to **3.14**. Removing the 15 most favorable individual questions would erase the lead. All questions remain in the primary comparison.
+
+All six testers picked the largest negative load on every training example. The hardest load was always in the last pair across the 50,176 possible answers. The negative direction was worse on 38,843 and the positive direction on 11,333, without ties. This makes a constant tester a useful comparison. The designer still faced a worst-load term in the objective even when the tester guessed wrong.
+
+The two runs took 1,028 and 995 seconds of timed training on the Spark. All 6,144 optimizer steps passed the CPU objective check. The largest absolute discrepancy in a logged mean was below 9 × 10⁻¹⁶. To recover this table and the site sensitivity after fitting, run the [comparison](../scripts/workshop/repair_effects.py) below. Substitute `--package artifacts/experiments/tooth-repairers` for `--models runs` to read the exported training scores.
+
+```sh
+python scripts/workshop/repair_effects.py --models runs --verify
+```
+
 ## Reproduce the training checks
 
 Use the [Whole Pattern training tables](whole-pattern.md), the ranked prefix directory from [Tooth Combinations](tooth-combinations.md#can-the-two-encodings-use-the-same-training-run) and the same pinned weights and numerical libraries. The label check only needs the tables and the published files. Use `--record` before verification to create reports in a fresh experiment.

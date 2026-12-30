@@ -3869,3 +3869,7 @@ The [paired submission and scoring checks](one-tooth.md#submit-before-scoring) p
 ## 2026-12-30 · Put every single revision in reach of a CPU reader
 
 The [One Tooth table contract](repair-tables.md) separates the measured probes from the 49 possible answers and the two model submissions. On training game 333 the estimate and the best answer altered the same tooth. The predicted cut raised worst cost by 11.86%, while a different cut reduced it by 1.10%. This is the largest training loss from following the estimate. The Spark passed 52 tests and skipped seven pending predictions, scores and archives. Both player layouts and the receipt checks are ready for verification after submission.
+
+## 2026-12-30 · Check who benefited from guided self-play
+
+[Both GPT-OSS-120B fits](one-tooth.md#how-often-did-training-help) completed on the Spark with the same ranked prefix and frozen base readouts. All 6,144 optimizer steps matched the CPU objective check. Guided self-play lowered worst-load cost by 54.22 (pN nm)² on average against the additive rule in training. It won 174 requests, tied 331 and lost 519 after averaging the three seed costs per request. Omitting the most favorable installation reduces the gain to 3.14. The [diagnostic](../reports/repair-effects.json) keeps every question. The Spark passed 47 focused tests. Four await the joint submissions and grades. Both test input sets remain sealed.
