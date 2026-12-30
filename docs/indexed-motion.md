@@ -65,3 +65,20 @@ python "$script" check --fields "$HASH"
 For each sampled pose save the common contact terms and the alternatives at each active tooth. To reduce resolution drop patches whose original angle or lag would be skipped, keeping the order of the remaining additions. All 16 choices still contribute to the gear’s **moment of inertia** even if only one tooth is currently touching.
 
 The [candidate code](../src/nanollm/workshop/indexed_candidates.py) starts from a complete body with the first choice at every position. For a changed tooth, add the change in its first moment divided by the finished mass to the transverse center shift. Add the change in its sum of mass times radius squared to the polar moment. Balance uses the full shift, including the previous body edit. This avoids rebuilding thousands of identical atomic neighborhoods. The shortlist needs an independent check against complete assemblies and another score with the full inertia. A small difference in the last digit of the inertia can change a trajectory.
+
+## Did the screen catch a bad start?
+
+At the shortest step it caught **173 of the 188 failures** across both motors and rejected three passing starts. All four estimates classified every one of the 576 speed-controlled starts correctly, including the seven failures. All the errors came under steady input torque.
+
+There are 395 paired passes and 181 failures on the torque motor. Compare its 576 estimates to those outcomes. The last two columns give mean absolute errors relative to the 1.25 fs full-contact reference. Late speed is the average over the second half as a percentage of nominal speed. Torque is effective mean output torque in pN nm.
+
+| Setting | Predicted passes | False passes | False rejections | Late speed error, points | Torque error |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Coarse | 407 | 37 | 25 | 1.739 | 9.106 |
+| Medium | 409 | 27 | 13 | 1.289 | 6.138 |
+| Fine | 408 | 25 | 12 | 0.915 | 4.316 |
+| Short step | 407 | 15 | 3 | 0.764 | 3.642 |
+
+The [paired estimates](../reports/indexed-motion-pilot.json.gz) repeated exactly when we reversed both the case order and the launch order. All 4,608 estimates completed. Of the 18 mistakes at 5 fs, fourteen came in reverse, split evenly between starting from rest and starting in motion. On the repeated cut 0 the estimated and direct counts both came to 111, but matching totals alone cannot establish agreement on every start. Across the nine earlier gears this setting overestimated the pass count by zero to four starts.
+
+The two finest settings use the same spatial field. Dropping the maximum step from 10 fs to 5 fs roughly halved the number of disagreement cases. The [full comparison](../reports/indexed-motion-pilot.json) retains every gear separately. This pilot gives us a reason to screen new tooth patterns in motion. Its results also suggest that an apparent gain of a few starts may disappear under the original two-step test.

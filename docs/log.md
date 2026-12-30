@@ -4359,3 +4359,7 @@ The [Rim Histories reader](rim-histories.md) covers 17 shifts in six gear bodies
 ## 2026-12-30 · Check each field against the complete gear
 
 Reversed the contact table and recovered 6,413,690 variable contributions. The largest scaled difference on 44,864 direct comparisons was 1.36 × 10⁻¹¹ or less. Rebuilt six gears to check screening for center shift and inertia. The Spark passed 32 checks before the final grid and pilot. Updated the benchmark plan to isolate angular overfitting and cold reverse starts.
+
+## 2026-12-30 · Calibrate the moving gear screen
+
+The [four resolutions](indexed-motion.md#did-the-screen-catch-a-bad-start) all agreed with all 576 speed-controlled reference starts. At 5 fs the estimate caught 166 of 181 torque failures and rejected three torque passes. All 4,608 predictions repeated in reverse order. Checked the separate paired scoring implementation on the original 2,560 starts including the earlier control. The 45 related checks passed.
