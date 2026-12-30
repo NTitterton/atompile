@@ -4475,3 +4475,7 @@ After seeing changes in the submitted choices we added a [separate two-request t
 ## 2026-12-30 · Give each designer identical test settings
 
 Both versions of the [960 questions](../reports/load-feedback-tokens.json) have the same action vocabulary, placement and request order. The Spark verified all token boundaries in two passes. The trained branches and their comparison rules were already committed.
+
+## 2026-12-30 · Check the reversible designs between previous angles
+
+The [single change](reversible-teeth.md#did-a-single-tooth-still-help-on-new-angles) improved the entire 40–60% mixture on all three shaft spacings. Its smallest advantage at the initial spacing was just 0.000216 pN nm. Neither challenger won on both pure directions. All 73,728 readings repeated. Passed 53 tests with the data archive pending.

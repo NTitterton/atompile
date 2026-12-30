@@ -137,3 +137,19 @@ for offset in (0, -50, 50):
     data = t.direct(db, "quarter", "0000000000100000", offset, index=roster)
     print(offset, t.results.summary(data[:, 0]), t.results.summary(data[:, 1]))
 ```
+
+## Did a single tooth still help on new angles?
+
+**Yes, by a very small amount.** At the original spacing, changing one tooth reduced the RMS error at both ends of the specified 40–60% interval. At 40% positive load the error fell from 173.568693 to 173.568477 pN nm. The difference, **0.000216 pN nm**, is smaller than the 0.001 pN nm rounding increment for one reading. The average uses thousands of readings. The ordering is exact on that rounded table, but the small gap makes a physical advantage uncertain.
+
+The entries below are percentage changes from repeated cut 0 at the same spacing and mixture. Negative means less RMS error. Every starting angle is new to both the search and the earlier midpoint check.
+
+| Spacing | Single edit at 40% | At 50% | At 60% | Seven edits at 40% | At 50% | At 60% |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 8.145 nm | −0.000135% | −0.003867% | −0.007640% | −0.383970% | −0.195844% | −0.006004% |
+| 8.150 nm | −0.000124% | −0.003837% | −0.007589% | −0.321127% | −0.142406% | +0.037892% |
+| 8.155 nm | −0.000087% | −0.003782% | −0.007515% | −0.251272% | −0.083206% | +0.086322% |
+
+Moving the shafts closer by 0.005 nm made the seven-edit design competitive across this whole interval. At the other two spacings it still beat the single edit for equal shares but lost even to the repeated cut at 60% positive load. Neither challenger improved both pure directions. This is a comparison of mixtures of stationary loads. It does not measure the transient when a moving gear reverses.
+
+All 73,728 [direct readings](../reports/reversible-trials.json.gz) resolved and agreed across two passes on the Spark. The [complete results](../reports/reversible-teeth.json) include signed errors, exact squared-error ratios and comparisons against both reference choices.
