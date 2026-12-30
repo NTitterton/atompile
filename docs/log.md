@@ -4823,3 +4823,7 @@ Repeated all 170,816 input tokens in a fresh process. Each site has eight levels
 ## 2026-12-30 · How much freedom should GPT-OSS have?
 
 The earlier guided models can override even a very strong physical preference. Fixed a new experiment with the same data and optimizer but a bounded correction during learning. Compare that with the earlier players and an inference-only limit. Pilot geometry checks on 48 seeds per family found 6 spiral, 5 vault and 7 fork drawings that cleared the existing build checks. The prospective test uses different seeds and no previous pair masses.
+
+## 2026-12-30 · Freeze the three new generators
+
+On the Spark, sixteen checks passed, including a pilot drawing reconstructed in both move orders and the removal of a candidate when its inverse was possible on another gear. The check that reads the final menus waits for their creation. No new loads have been measured.
