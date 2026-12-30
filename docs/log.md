@@ -4855,3 +4855,7 @@ The second attempt stopped at an input guard after completing 72 of 192 candidat
 ## 2026-12-30 · Large estimates stay in the sample
 
 The new validator sends an estimate-free copy of each inventory to the solver and verifies unchanged swap locations. The model receives the original bins including 999 for saturation. On the Spark 15 checks passed with four pending reports, including agreement over the original range and a large-value regression test.
+
+## 2026-12-30 · Hold the repaired shape through successive releases
+
+Carry both the atom positions and a running reference through the same two paths as Load Sequences. Track the local patch as well as the full shape, energy, forces and twist. Match every first response to Steady Patch. The Spark verified the four inventories and passed thirteen tests, with two waiting on sequence reports.

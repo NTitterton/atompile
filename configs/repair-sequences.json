@@ -1,0 +1,25 @@
+{
+  "version": "repair-sequences-1",
+  "sources": {
+    "configs/steady-patch.json": "bed3642a3b002c2b235dca4316f81876b1e1fb8ff45af8f91a464c92229eb93b",
+    "reports/steady-patch.json": "3fdd2a0c97a4d0ef8e710f70bd8bae90b348da497a75800f1466070c4844460e",
+    "reports/steady-patch.json.gz": "7c82dc75eae14ac1f52041ffdbf3aaa2c632434c7c9d90b90e70f0ea290f39aa",
+    "src/atompile/steady_patch.py": "0338b87a76a4bb895356d9a73e27d02a629f28bb21335f8856f304db4b4aada1",
+    "scripts/workshop/steady_patch.py": "429574f7ef381b0055c3d15468f352cfc5a2d67649a766e1de04f653ceb72376",
+    "configs/load-sequences.json": "fc3a5a66457bd8051e6502606685c5b916187e8da9f99e8e6ba36db759725411",
+    "src/atompile/load_sequences.py": "517fbfe2f260e7408cc9f53727fcb6e5e6eddb666aa023ecd1b8f60b0ff12bdf",
+    "scripts/workshop/load_sequences.py": "e7c5de83d265d6d621c758444c87604c65011d241520f5cc2ff6d889258274d6"
+  },
+  "question": "Which of the four equal-mass repairs that held their shape on all independent tests can do so for two ordered paths without intermediate resets?",
+  "timing": "After the Steady Patch and Prepared Gears results. The earlier six Load Sequences calculations had finished, but had not been graded. All four screening discoveries are included. No model receives credit.",
+  "gears": {
+    "edit-16": "828941f18914acd1f62ee6c8875c60a5ecff7c9f1296bcf6e3768299319c328b",
+    "edit-19": "785fe528124b007a75c23c9f8fb58c068f160dbe5a035c2ac9562b899ead00e4",
+    "edit-20": "fb786421b28c58b4221656c7e5232d1ab21f3d77660b03ef2c3f7e06fc075243",
+    "edit-87": "40b795d841ef594f72ca0d9365b323da738d4d9790d8adeb4150947deca47131"
+  },
+  "masses_mDa": 130736706,
+  "plan": "Use the unaltered Load Sequences order, starting from a fresh equilibrium for each path. One path processes negative then positive for 04,15,26,37 at 1265,1070 and 875 pN nm. The other reverses all 24 actions. No conditioning pulse. For each resolved release carry the exact atom positions to the next request, even after a missed limit. An unresolved step stops that path and the remaining steps count as failures.",
+  "pass": "All 48 scheduled cycles must pass for each repair, both against the preceding zero and the first zero as required by Load Sequences. Additionally the same 29-atom core must be within one quarter of the starting-to-displaced separation from shape A at both starts and all releases. Record the loaded shape too. Keep the ordinary path score separate. Do not aggregate different gears as independent samples of industrial reliability.",
+  "checks": "Require the identical first signed response and release from the matching Steady Patch case for each path. Repeat with the order of complete paths reversed. Verify every available coordinate, atom identifier, force and 29-site digest. Record the peak displacement against the initial state and the peak total energy change. No speed or motion criterion."
+}
