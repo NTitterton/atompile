@@ -79,6 +79,8 @@ The first attempt stopped before writing the split because the code read the sea
 
 Each request includes the sixteen original cuts and the 128 pass bits for that draft. Read across each line for the sixteen openings. The eight lines give the starting conditions. Each logit query occurs **after** the full report. No target digits or alternate measured starts appear between queries. The trainer can see the alternate outcomes on the training split. The evaluation code receives only the starting report for a new draft.
 
+[Tokenizing every request twice](../reports/launch-tokens.json) gave 357 tokens per request before padding to 384. The training inputs total 182,784 tokens. The 128 new requests and 16 examples add 51,408. All 17 markers address the same relative positions across all 656 prompts. [AtomBench](atombench-transfer.md) preserves the same cuts and starts, then asks for one numbered move in JSON. The trained policy scores token choices directly, so compare physical decisions separately from response formatting.
+
 Use the [GPT-OSS-120B checkpoint](whole-pattern.md) and the same 17 query positions as Whole Pattern. Set `CHECKPOINTS` to the local model directory and `CACHE` to a new folder on the training machine. Run these commands from the project directory after preparing the inputs. The two CPU passes retokenize every legal continuation and compare their positions. A fresh run writes the receipts. If these are already present, run only the verification pass.
 
 ```sh

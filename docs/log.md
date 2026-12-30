@@ -4993,3 +4993,7 @@ Regenerated all 128 prompts from the training archive and the observed starts of
 ## 2026-12-30 · Run the tests from the public tree alone
 
 From commit f6be76f, matched all 4,649 regular files against the Git blob IDs, rebuilt the native libraries and ran the suite in private temporary storage on the Spark. There were 4,674 passes, 186 skips, ten PettingZoo warnings about asymmetric roles and one failure. A 480-byte fixture had inherited the production 12 GB free space check. Simulated capacity just below and exactly at the cutoff in that one test. All five joint scan tests passed afterward. The scan implementation and storage requirement are unchanged.
+
+## 2026-12-30 · Verify each input to the tooth policies
+
+Encoded all 656 original requests on the Spark and independently regenerated the tokenizer record. Each has 357 tokens before padding. Checked the 17 causal query markers against the same legal token vocabulary, after the full set of starting observations. No alternative outcome enters a withheld prompt. Thirty-two tests passed. The remaining one needs fitted weights.
