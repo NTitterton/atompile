@@ -29,7 +29,7 @@ For every distinct composition choose two designs, which can coincide.
 
 Use the [published rules](../configs/balanced-rim.json) for ties and unresolved solves. Each chosen drawing gets the same [two static cycles](compliance.md#the-design-brief) in both directions at 1,000 pN nm magnitude. Repeat every state and independently check the forces and energy derivative. A passing follower has to deflect by 20–40 millidegrees at each load and return within tolerance. Keep incomplete trials visible.
 
-The diameter is approximately 10.4155 nm, measured over atom centers. This fixture clamps the rim as one piece and holds the hub fixed. Separate motion tests are needed to tell whether a pair can drive a brake. A pass here cannot establish how long a device would operate or whether it could be built.
+The diameter is approximately 10.4155 nm, measured over atom centers. This fixture clamps the rim as one piece and holds the hub fixed. [Compact Drive](compact-drive.md) selects three drawings by mass, spring coefficient or their earlier repair history and tests each one against a brake. A pass here cannot establish how long a device would operate or whether it could be built.
 
 ## How many drawings reach the load test?
 

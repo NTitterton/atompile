@@ -4061,3 +4061,9 @@ The [gallery](../examples/assembly/README.md) follows the changes in the spokes,
 The [Combination Players](../reports/combination-players-replay.json) and [Tooth Repairers](../reports/tooth-repairers-replay.json) reproduced **24,960 decisions and 1,290,240 scores** after reloading all 48 adapters on the Spark. Each package replayed twice. The two experiments share 480 test requests. The first allows a complete drawing and the second allows at most one change.
 
 Rechecked the 32,768 contact panels and all 73,696 alternative repairs in the CPU archives. Verified the four export receipts, read the same example with both procedures and passed 138 focused checks. Two further checks need the public archives or the new probe submissions. The recorded designer can repair the gear on request 16. Its success on this example coexists with an average loss against the additive rule.
+
+## 2026-12-30 · Select three compact pairs for motion
+
+The [Compact Drive](compact-drive.md) challenge combines the static cycles and rigid motor requirements on the same drawings. Of the 36 finalists within both the mass and alignment budgets, 17 use new interiors. Select the lightest and the one with the largest spring coefficient, plus the two-chain repair CD. The load results have no role in these choices.
+
+On the Spark, the exterior coordinates matched exactly beyond 3.2 nm and the two mounting geometries met the envelope and clearance checks for internal edits. All 21 available tests passed, including a case where each motor works only on a different mounting. Three more need the plan or measured results.
