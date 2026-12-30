@@ -1,5 +1,7 @@
 """Prompt privacy, causal alignment and bounded serialization for Open Exchange."""
 
+import gzip
+from collections import Counter
 from copy import deepcopy
 
 import pytest
@@ -124,3 +126,28 @@ def test_public_record():
         assert plan["inventory"] == e.digest(e.g.PLAN)
         assert plan["tokens"]["longest"] <= e.WIDTH and plan["tokens"]["queries"] == 192
         assert plan["microbatch"] == 1 and plan["batch"] == (16 if key == "train" else 1)
+
+
+def test_public_description_collisions():
+    if not e.RECEIPT.exists():
+        pytest.skip("Tokenization pending")
+    with gzip.open(e.g.INVENTORY) as stream:
+        inventory = e.json.load(stream)
+    saved = e.json.loads(e.RECEIPT.read_bytes())["orders"]
+    for part, key, affected, trades in (
+        ("train", "train", 198, 8030),
+        ("test", "original", 124, 2727),
+    ):
+        duplicate = extra = parents = ambiguous = 0
+        for row in inventory[part]:
+            marks = e.prompt.markers(row, "original")[:-1]
+            options = Counter((marks[a], marks[b]) for a, b in row["pairs"])
+            duplicate += len(marks) - len(set(marks))
+            extra += len(row["pairs"]) - len(options)
+            parents += len(options) != len(row["pairs"])
+            ambiguous += sum(n for n in options.values() if n > 1)
+            assert max(options.values()) <= 3
+        assert (duplicate, extra) == tuple(
+            saved[key]["tokens"][k] for k in ["duplicate_endpoints", "duplicate_descriptions"]
+        )
+        assert (parents, ambiguous) == (affected, trades)

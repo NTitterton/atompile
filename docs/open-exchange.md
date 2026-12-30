@@ -118,6 +118,22 @@ python scripts/workshop/exchange_prefix.py cache --record --inventory "$INVENTOR
     --tokens "$TOKENS" --cache "$CACHE" --checkpoints "$CHECKPOINTS"
 ```
 
+## Can the designer tell the chains apart?
+
+All 996 training prompts were distinct. So were the 440 test prompts in each order. Within one inventory, **different physical moves can have the same pair of descriptions**. A designer might still use position and earlier entries as clues. Reversing the inventory changes both.
+
+| Measurement | Training | Evaluation, either order |
+| --- | ---: | ---: |
+| Non-padding tokens | 629,796 | 287,294 |
+| Prompt length in tokens | 262–1,216 | 394–814 |
+| Chain entries | 83,386 | 38,349 |
+| Entries beyond the first with the same description on that drawing | 237 | 218 |
+| Trades beyond the first with both descriptions the same | 4,046 | 1,519 |
+| All trades sharing their descriptions with another | 8,030 | 2,727 |
+| Drawings with at least one such pair | 198 of 996 | 124 of 440 |
+
+The [tokenizer record](../reports/exchange-tokens.json) accounts for every marker and its allowed next tokens in the actual prompt. The [recount](../tests/test_exchange_prefix.py) compares physical choices before considering token position. At most three legal trades in a drawing share the same descriptions. Keep every trade separate when computing rewards.
+
 ## Train both players
 
 For a removal `i` and restoration `j`, let `z` be the difference between the A and B logits at each chain. The designer’s weight on a legal trade is proportional to `exp(z[i] + z[j])`. Every other pair has weight zero. The mask couples the two decisions. A popular source with only one legal destination need not have a large marginal probability.

@@ -3897,3 +3897,7 @@ The [Balanced Gears reader](balanced-gears.md#compare-the-same-mass-under-two-in
 ## 2026-12-30 · Compare two ways to change shape
 
 [Shape Change](shape-change.md) retains the same seventeen pairs of unloaded shapes as Rim Reversal. They share eight distinct starting states. For each pair, sample a straight interpolation and a path through seven constrained relaxations. Compare the peak energy at 65 positions on each path. Also subtract the work done by a forward or reverse push at each position. These peaks describe the chosen paths. The Spark reproduced the starting coordinates and force fields from the previous experiments, recovered the analytic answer on an asymmetric quadratic test and passed 115 checks. Two await the new measurements.
+
+## 2026-12-30 · Count the choices hidden by rounded descriptions
+
+The [Open Exchange prompts](open-exchange.md#can-the-designer-tell-the-chains-apart) fit within 1,280 tokens. The Spark checked 629,796 training tokens and 287,294 tokens in each test order, including every allowed continuation. Of the 114,207 legal evaluation trades, 2,727 share their pair of descriptions with a different legal trade in the same drawing. They occur on 124 of 440 starting geometries. All physical choices retain their own entries. The original and reversed orders have identical counts. There were 36 passing checks and one pending submission.
