@@ -39,13 +39,18 @@ for key, kind in [("mask", INT), ("diameter_A", FLOAT), ("follower", TEXT), ("fi
     TRIALS = TRIALS.append(pa.field(key, kind))
 READINGS = p.READINGS.append(pa.field("audit_json", TEXT))
 ROOTS = dict(
-    chains="five-chains", compact="balanced-rim", forces="force-choices", pairs="paired-chains"
+    chains="five-chains",
+    compact="balanced-rim",
+    forces="force-choices",
+    pairs="paired-chains",
+    transfer="two-rims",
 )
 GROUPS = dict(
     chains="five-chains-results",
     compact="balanced-rim",
     forces="force-choices",
     pairs="paired-chains",
+    transfer="two-rims",
 )
 
 
@@ -152,6 +157,19 @@ def layouts(choices, small):
                 pair["follower"],
                 dict(gear=name, chains=pair["mask"]),
             )
+    transfer = choices["transfer"]
+    for field, name in transfer["order"]:
+        rec = transfer["drawings"][name]
+        yield (
+            "transfer",
+            field + "." + name,
+            rec["mask"],
+            transfer["cuts"][rec["body"]],
+            field,
+            rec["mass_mDa"],
+            rec["follower"],
+            dict(gear=name, **rec),
+        )
     force = choices["forces"]
     for name, (mask, ids) in profiles(choices).items():
         info = force["drawings"][name]
@@ -236,7 +254,7 @@ def records(study):
         prefix = GROUPS[study]
         source = compressed(p.R / (prefix + ".json.gz"), 12_000_000)
         raw = {k + "." + name: t for k, g in source.items() for name, t in g.items()}
-        results = p.report(prefix)["drawings"]
+        results = p.report(prefix)["measurements" if study == "transfer" else "drawings"]
         scores = {k + "." + name: t["grade"] for k, g in results.items() for name, t in g.items()}
         return raw, p.report(prefix + "-audit")["records"], scores
     raise ValueError("Wrong experiment")

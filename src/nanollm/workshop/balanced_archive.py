@@ -39,12 +39,16 @@ REPORTS = (
     "paired-chains-plan",
     "paired-chains-audit",
     "paired-chains",
+    "two-rims-plan",
+    "two-rims-audit",
+    "two-rims",
 )
 RAW = (
     "balanced-rim-cuts.json.gz",
     "balanced-rim-loads.json.gz",
     "force-choices.json.gz",
     "paired-chains.json.gz",
+    "two-rims.json.gz",
 )
 
 
@@ -70,6 +74,7 @@ def details():
         api.five,
         api.five.r,
         api.forces,
+        api.two_rims,
         api.rims,
         api.rims.geo,
         api.rims.carve,
@@ -192,7 +197,7 @@ def check(folder, sha, public=False):
         expected.update((label, study) for label in ("trials", "readings", "states"))
     if (
         expected != {(v["config"], v["split"]) for v in db.tables()}
-        or len(seen["followers"]) != 103
+        or len(seen["followers"]) != 123
     ):
         raise ValueError("Different measured designs")
     return dict(

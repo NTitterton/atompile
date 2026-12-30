@@ -3949,3 +3949,7 @@ Reconstructed the [lineup and forecasts](two-rims.md#reproduce-the-comparison) t
 ## 2026-12-30 · Commit both sets of gear decisions together
 
 Before grading either experiment, two reads on the Spark agreed on all 1,290,240 output scores across [Tooth Combinations](tooth-combinations.md#what-did-the-designers-submit) and [One Tooth](one-tooth.md#which-repairs-did-the-designers-choose). The ranked shortcut extended to all 69,120 held-out tooth decisions from nine trained policies. The guided self-play repairs agreed with the additive choice on 54, 64 and 62 of 480 requests. All six repair testers picked the strongest negative load every time. Twelve submission checks passed.
+
+## 2026-12-30 · Add the diameter transfers to Balanced Gears
+
+The [fifth split](balanced-gears.md#which-smaller-gears-still-meet-the-limits) now takes the inventory to 209 assignments on 123 distinct follower drawings. Checked the atom mapping to the intact rotor, center shifts, all 17 control histories and recovery of the forecast before entering any new results. The Spark suite passed 62 checks. Five checks await complete mechanical trials.

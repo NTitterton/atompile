@@ -15,14 +15,15 @@ Use the [reader](../src/atompile/balanced_gears.py) and the trusted digest of th
 | Tables | Split | Contents |
 | --- | --- | --- |
 | `rotors` and `edits` | `geometry` | Driver, intact H16, reference follower and two sets of 16 tooth edits |
-| `rules` and `plans` | `settings` and `selection` | Five rule sets and four selection records, including exclusions |
+| `rules` and `plans` | `settings` and `selection` | Six rule sets and five selection records, including exclusions |
 | `attempts` | `compact` | All 5,741 proposed changes, including rejections, repetitions and spring estimates |
 | `trials`, `readings` and `states` | `chains` | 30 admissible subsets of five chains |
 | Same three tables | `compact` | 68 distinct smaller drawings covering the 28 controls and 24 composition groups |
 | Same three tables | `forces` | Seven shapes under five force settings |
 | Same three tables | `pairs` | Six equal-mass two-chain subsets under the same five settings |
+| Same three tables | `transfer` | 23 drawings on two tooth profiles, each measured under both primary models |
 
-A proposal’s `cut` is a list of carbon chains to delete. Its `fill` restores a chain. Both use indices on the 963 reference. A subset mask such as `A--D-` restores the two named chains to the parent. The [inventory replay](../src/nanollm/workshop/balanced_drawings.py) checks every proposed set of deletions and repeats the selection using the saved spring scores. The 163 assignments cover **103 distinct follower geometries**. The hash in `carbon_sha256` identifies the interior deletion set only. Use `follower` for the whole drawing. Group by `field` as well when comparing equilibrium results.
+A proposal’s `cut` is a list of carbon chains to delete. Its `fill` restores a chain. Both use indices on the 963 reference. A subset mask such as `A--D-` restores the two named chains to the parent. The [inventory replay](../src/nanollm/workshop/balanced_drawings.py) checks every proposed set of deletions and repeats the selection using the saved spring scores. The 209 assignments cover **123 distinct follower geometries**. The hash in `carbon_sha256` identifies the interior deletion set only. Use `follower` for the whole drawing. Group by `field` as well when comparing equilibrium results.
 
 ## Compare the same mass under two interactions
 
@@ -36,6 +37,23 @@ print(panel["order"]["reversals"])        # Pairs whose peak ordering changed
 ```
 
 Use the `rules`, `plans`, and the `pairs` split of `trials` and `readings` with the same reader and manifest as below. Larger and smaller peak deflections can both be out of range. Distinguish a reversal in peak order from a change in passing status.
+
+## Which smaller gears still meet the limits?
+
+[Two Rims](two-rims.md) keeps each body’s carbon cuts fixed and rebuilds the caps after changing the teeth. The `transfer` split covers all 12 original bodies with profile 963 and 11 with profile 975. Check the missing drawing in the plan. The per-edit center limit excluded it before measurement.
+
+Use the rules, plans and scalar `trials` and `readings` for both `forces` and `transfer`. The four resolved 963 controls from `forces` calibrate a prediction. Seventeen earlier results have to repeat exactly, including three from AIREBO-M. The reader reproduces the forecast from the controls before scoring any new measurements.
+
+```python
+result = gears.summaries(db, "transfer")
+for condition in ("all", "balanced"):
+    small = result["leaders"][condition]["975"]
+    print(condition, small["lightest"], small["minimum_mDa"])
+    print(small["forecast"]["eligible"]["lightest"])
+    print(small["forecast"]["actual"]["lightest"])
+```
+
+The first line uses all measured drawings at the smaller diameter under the chosen balance requirement. The next two compare prediction with measurement after excluding both previously exposed bodies. A missing minimum means no eligible pair. Always check the number of candidates and the separate count of unresolved trials.
 
 ## Inspect a loaded state
 

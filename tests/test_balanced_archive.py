@@ -14,7 +14,7 @@ g, api = data.g, data.api
 @pytest.fixture(scope="module")
 def drawings():
     records = data.selections()
-    assert len(records) == 163 and len({q["follower"] for q in records}) == 103
+    assert len(records) == 209 and len({q["follower"] for q in records}) == 123
     return records
 
 
@@ -136,3 +136,36 @@ def test_compare_rankings():
     del panel["original"]["CD"]
     with pytest.raises(ValueError, match="equal-mass"):
         api.rankings(panel)
+
+
+def test_blind_transfer(drawings):
+    from nanollm.workshop import two_rims as model
+
+    cfg = g.settings()
+    baseline = g.p.report("force-choices")
+    plans = g.plans()
+    plan = plans["transfer"]
+    records = [d for d in drawings if d["study"] == "transfer"]
+    assert len(records) == 46
+    known, _prior, _ = model.controls(cfg["compliance"], model.choices())
+    # A fixture for the 29 unseen cycles. Their values cannot affect forecasts.
+    example = known["original", "963.ring"]
+    groups = {field: {} for field in api.two_rims.FIELDS}
+    missing = 0
+    for r in records:
+        field, name = r["id"].split(".", 1)
+        prev = known.get((field, name))
+        if prev is None:
+            missing += 1
+            assert r["id"] not in plan["controls"]
+            prev = example
+        else:
+            assert api.five.r.fingerprint(prev) == plan["controls"][r["id"]]
+        groups[field][name] = prev
+    assert missing == 29
+    reconstructed = api.transfer_scores(cfg, plan, groups, baseline)
+    assert len(reconstructed["by_size"]) == 11
+    assert reconstructed["leaders"]["balanced"]["975"]["candidates"] == 2
+    plan["forecast"]["ratio"] += 0.00001
+    with pytest.raises(ValueError, match="forecast"):
+        api.transfer_scores(cfg, plan, groups, baseline)

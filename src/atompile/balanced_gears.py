@@ -21,22 +21,23 @@ from . import elastic_gears as e
 from . import five_chains as five
 from . import force_choices as forces
 from . import gear_rims as rims
-from . import regrow_results, rim_responses, tables
+from . import regrow_results, rim_responses, tables, two_rims
 from .shim_results import rows
 from .snapshot import Snapshot
 
 DIRECTORY = tables.DEFAULT / "balanced-gears"
-FIELDS_STUDIES = ("forces", "pairs")
+FIELDS_STUDIES = ("forces", "pairs", "transfer")
 PAIRS = tuple("".join(subset) for subset in combinations("ABCD", 2))
 STUDIES = ("chains", "compact", *FIELDS_STUDIES)
-COUNTS = dict(chains=30, compact=68, forces=35, pairs=30)
+COUNTS = dict(chains=30, compact=68, forces=35, pairs=30, transfer=46)
 SHAPES = ("reference", "ring", "lighter", "thinner", "traded", "reinforced", "small")
-RULES = ("compliance", "five-chains", "balanced-rim", "force-choices", "paired-chains")
+RULES = ("compliance", "five-chains", "balanced-rim", "force-choices", "paired-chains", "two-rims")
 PLANS = dict(
     chains="five-chains",
     compact="balanced-rim-plan",
     forces="force-choices-plan",
     pairs="paired-chains-plan",
+    transfer="two-rims-plan",
 )
 FIELDS = forces.MODES
 TOOTH = (963, 975)
@@ -97,6 +98,33 @@ def inputs(db):
             or item["mass_mDa"] != settings["paired-chains"]["mass_mDa"]
         ):
             raise ValueError("Inconsistent pair assignment")
+    transfer = plans["transfer"]
+    spec = settings["two-rims"]
+    labels = list(transfer["drawings"])
+    fixed = transfer["order"]
+    if (
+        len(labels) != 23
+        or len(transfer["cuts"]) != 12
+        or len(transfer["controls"]) != 17
+        or set(transfer["stops"]) & set(labels)
+        or transfer["stops"] != spec["geometry_stops"]
+        or transfer["driver"] != plans["forces"]["driver"]
+        or transfer["library"] != plans["forces"]["library"]
+        or tuple(spec["conditions"]) != two_rims.FIELDS
+        or set(labels) | set(transfer["stops"])
+        != {f"{mask}.{body}" for body in transfer["cuts"] for mask in TOOTH}
+        or len(fixed) != COUNTS["transfer"]
+        or set(map(tuple, fixed)) != {(field, k) for field in two_rims.FIELDS for k in labels}
+    ):
+        raise ValueError("Changed two-rim inventory")
+    for uid, v in transfer["drawings"].items():
+        if (
+            uid != f"{v['mask']}.{v['body']}"
+            or v["carbon_sha256"] != five.r.stamp(transfer["cuts"][v["body"]])
+            or v["balanced"]
+            != (max(v["combined_A"], v["shaft_A"]) <= settings["balanced-rim"]["maximum_shift_A"])
+        ):
+            raise ValueError("Different balance assignment")
     return settings, plans
 
 
@@ -265,6 +293,27 @@ class Stock:
             or not math.isclose(2 * part.radius, r["diameter_A"], abs_tol=1e-9, rel_tol=0)
         ):
             raise ValueError("Different physical drawing")
+        if r["study"] == "transfer":
+            meta = json.loads(r["metadata_json"])
+            center = rims.carve.centered(part.atoms)[1][:2]
+            before = rims.carve.centered(self.teeth[r["mask"]].part.atoms)[1][:2]
+            if (
+                meta["intact_sha256"] != five.r.stamp(self.teeth[963].retained[ids].tolist())
+                or meta["removed"] != len(ids)
+                or not math.isclose(
+                    meta["interior_A"],
+                    float(np.linalg.norm(center - before)),
+                    rel_tol=0,
+                    abs_tol=1e-10,
+                )
+                or not math.isclose(
+                    meta["combined_A"], result.total_shift_A, rel_tol=0, abs_tol=1e-10
+                )
+                or not math.isclose(
+                    meta["shaft_A"], float(np.linalg.norm(center)), rel_tol=0, abs_tol=1e-10
+                )
+            ):
+                raise ValueError("Changed transferred cut or mass center")
         return result
 
 
@@ -339,11 +388,24 @@ def rankings(records):
     )
 
 
+def transfer_scores(cfg, plan, groups, calibration):
+    """Use only the named larger controls to recover the published forecast."""
+    rule = cfg["compliance"]
+    previous = {
+        name: forces.describe(rule, groups["original"]["963." + name]) for name in plan["cuts"]
+    }
+    forecast = two_rims.forecast(rule, cfg["two-rims"], plan["drawings"], previous, calibration)
+    if forecast != plan["forecast"]:
+        raise ValueError("Different forecast")
+    return two_rims.score(rule, cfg["two-rims"], plan, groups)
+
+
 def summaries(db, study):
     cfg, plans = inputs(db)
     plan = plans[study]
     grades = {}
-    groups = {field: {} for field in FIELDS}
+    modes = two_rims.FIELDS if study == "transfer" else FIELDS
+    groups = {field: {} for field in modes}
     for r in trials(db, study):
         t = raw(r, list(e.subset(db, "readings", r)))
         k = r["id"]
@@ -352,16 +414,29 @@ def summaries(db, study):
             raise ValueError("Different pass decision")
         grades[k] = q
         if study in FIELDS_STUDIES:
-            field, name = k.split(".")
+            field, name = k.split(".", 1)
             v = plan["drawings"][name]
+            if study == "transfer":
+                pin = plan["controls"].get(k)
+            else:
+                pin = v["control"] if field == "original" else None
             if (
                 r["field"] != field
                 or v["follower"] != r["follower"]
                 or v["mass_mDa"] != r["pair_mDa"]
                 or study == "pairs"
                 and (r["carbon_sha256"] != v["carbon_sha256"] or r["mask"] != 963)
-                or field == "original"
-                and five.r.fingerprint(t) != v["control"]
+                or field not in modes
+                or study == "transfer"
+                and (
+                    r["mask"] != v["mask"]
+                    or r["sites"] != v["sites"]
+                    or r["carbon_sha256"] != v["carbon_sha256"]
+                    or r["body_carbons"] != plan["cuts"][v["body"]]
+                    or json.loads(r["metadata_json"]) != dict(gear=name, **v)
+                )
+                or pin is not None
+                and five.r.fingerprint(t) != pin
             ):
                 raise ValueError("Different parameter comparison")
             groups[field][name] = t
@@ -373,6 +448,8 @@ def summaries(db, study):
             or plan["finalists"][k]["follower"] != r["follower"]
         ):
             raise ValueError("Changed compact shape")
+    if study == "transfer":
+        return transfer_scores(cfg, plan, groups, summaries(db, "forces"))
     if study in FIELDS_STUDIES:
         scored = forces.score(cfg["compliance"], plan, groups)
         if study == "pairs":
