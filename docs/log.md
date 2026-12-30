@@ -4287,3 +4287,7 @@ The [Best Reply](best-reply.md#check-the-training-calculation) code verified all
 ## 2026-12-30 · All three Open Exchange runs completed
 
 Both independent CPU checks on the Spark recovered all 3,024 optimizer steps of [Open Exchange](open-exchange.md#what-did-the-players-learn-on-the-training-drawings). On the 996 training drawings across three seeds, 57.60% passed after supervision, 66.13% after training with a uniform sector and 66.63% after self-play. Each of 12 GPT-OSS-120B adapters has 331,776 trainable parameters. All three runs stay in the evaluation.
+
+## 2026-12-30 · Check the paired score before the decisions
+
+[Best Reply scoring](best-reply.md#score-the-same-choice-in-the-same-installation) shares the Load Feedback measurements and checks the digest for all 1,129 drawings on each of 960 requests. Artificial panels tested identity, fallback, direction grouping, matched gains and totals beyond the range of a signed 64-bit integer. Spark checks passed 37 tests with six pending measured inputs.

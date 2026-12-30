@@ -69,3 +69,20 @@ reply_moves --verify --repeat "$ROOT/best-reply-play-2"
 ```
 
 Each pass contains 8,309,760 scores including the base and supervised references. The [decision code](../src/atompile/reply_actions.py) subtracts the checkpoint score at each marker and adds the same physical prior as in training. It checks the reference logits against Load Feedback and the drawing against the physical pair at that index. The [second decoder](../src/nanollm/workshop/reply_players.py) checks the selected action using the training implementation. Publish `reports/best-reply-choices.json` before opening the trials.
+
+## Score the same choice in the same installation
+
+Run both studies in the order above. After sealing the choices and scoring Load Feedback, put the SHA-256 of `reports/best-reply-choices.json` in `CHOICES`, that of `reports/load-feedback-results.json` in `EARLIER` and the path to the signed angle tables in `TABLES`.
+
+```sh
+reply_grade() {
+    python scripts/workshop/grade_reply.py --choices "$CHOICES" --earlier "$EARLIER" "$@"
+}
+reply_grade --record --root "$TABLES"
+reply_grade --verify --root "$TABLES"
+reply_grade --verify
+```
+
+The [scorer](../src/atompile/reply_results.py) uses the previous results for any move already measured at that placement. It saves the cost at each of the eight loads, the missed and clipped angle counts and the balance check for each additional move. Both full measurements require the same neighborhood digest for each request as Load Feedback, including unchosen moves. The last command recomputes the comparison using the two published sets of trial records alone with the frozen submissions and single edits.
+
+For each of 2,880 matched decisions, subtract the reference designer’s gain from the challenger’s. Include every zero, even on a request where no move could help. In `primary`, `total_units` divided by `denominator` gives the exact signed average in (pN nm)². `wins` counts positive differences. `request_wins` counts requests with a positive sum over all three seeds. `same` counts identical proposed moves even when both were rejected. Conditional means among different moves, requests with a possible improvement and cases where either designer found one appear separately. An empty subset has a null mean.
