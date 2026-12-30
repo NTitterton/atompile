@@ -4811,3 +4811,7 @@ The WIP tooth-launches branch at 0a6d8b170b8545b5c417c1723c1b365a91a8a7b3 is pub
 ## 2026-12-30 · Probe the location shortcut
 
 The first guided self-play player chose eight-carbon moves on 439 of 440 test drawings. Its median estimated fill gain fell from 26,397.5 ppm in training to 244 on evaluation. Locked a diagnostic that varies just the strength field at 157 observed positions before running the new prompts. This is an exploratory follow-up to the published grades.
+
+## 2026-12-30 · Hold the other 135 tokens fixed
+
+The tokenizer changed exactly one token within each set of eight prompts. Checked the variance calculation on additive, constant, pure interaction and decreasing examples. The synthetic archive test initially supplied an invalid zero reserve. Corrected the fixture to the minimum 1 GB and verified round-trip and tamper checks. The Spark passed 30 tests with two later checks deferred.
