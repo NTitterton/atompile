@@ -45,3 +45,28 @@ selection=$(sha256sum reports/flexible-exchange-parents.json | cut -d' ' -f1)
 choices=$(sha256sum reports/exchange-choices.json | cut -d' ' -f1)
 python "$job" nominate --selection "$selection" --choices "$choices" --verify
 ```
+
+## Reproduce the load and return tests
+
+Use the [same serial LAMMPS build](bevel-flex.md#reproduce-the-comparison) with `NANOLLM_LMP` pointing at the binary and `NANOLLM_CH` at its `CH.airebo` file. Supply the matching shared library as `LIB`. Use an empty, private working directory `WORK`. The six starting drawings, old returns and fresh choices must be present before the first new measurement.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+runner=scripts/workshop/measure_exchange.py
+plan=$(sha256sum reports/flexible-exchange-plan.json | cut -d' ' -f1)
+set -- --plan "$plan" --library "$LIB" --root "$WORK/flexible-exchange"
+python "$runner" measure "$@" --workers 2
+python "$runner" repeat "$@" --workers 2
+```
+
+Each independent run writes up to 17 sets of atomic positions and internal forces per drawing. A worker can resume at a completed drawing. To parallelize across processes use disjoint `--start` and `--end` intervals of distinct drawings, with the upper bound excluded. Retain the same simulator and host for an exact repeat. Keep failed solves in the record with their available files.
+
+For the full check supply the raw equilibria from [Open Exchange](open-exchange.md). Use `pack` before `verify` when generating a fresh report. Each pass matches the two runs, recovers every force in the original atom order, checks contacts and compares each drawing with the spring estimate for that same edit.
+
+```sh
+spring=$(sha256sum reports/exchange-test.json | cut -d' ' -f1)
+python "$runner" verify "$@" --exchange "$spring" --exchange-root "$WORK/open-exchange"
+python "$runner" check --plan "$plan" --exchange "$spring"
+```
+
+The shorter `check` command recalculates the grades from the compressed measurements without rerunning LAMMPS. It still verifies the choice records. The public measurements contain hashes of the full states, force audit results, energy, displacement and contact summaries. Regenerate the positions and forces with the first two commands.

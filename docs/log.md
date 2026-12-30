@@ -4227,3 +4227,7 @@ The [Flexible Exchange comparison](flexible-exchange.md) fixes six starting whee
 ## 2026-12-30 · Rebuild the original six wheels
 
 Twice reproduced the [Flexible Exchange inputs](../reports/flexible-exchange-parents.json) on the Spark before model submissions. Matched all six original parents including the previous failure to recover. Across those cases there are 1,603 allowed carbon exchanges. The selection file contains no child response.
+
+## 2026-12-30 · Validate the flexible exchange fixture before nominations
+
+The new reader reproduced the force, contact and return checks on all 102 saved states of the six original flexible gears on the Spark. Using each original as its own control gave zero gain in all 24 stiffness comparisons and five complete recoveries. We used temporary copies of those states. We have yet to measure the new nominees. The focused checks passed 57 tests and skipped three that require later records.
