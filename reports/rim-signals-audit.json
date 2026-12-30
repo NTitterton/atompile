@@ -1,0 +1,116 @@
+{
+  "dataset": "17b824acfe95ab1982a3f3bfe1aaf7d269aa5155d51dbff9a442be385a88e77d",
+  "counts": {
+    "branches": {
+      "transient": 126
+    },
+    "cycles": {
+      "shared": 15
+    },
+    "endpoints": {
+      "transient": 126
+    },
+    "loads": {
+      "shared": 30
+    },
+    "plans": {
+      "settings": 2
+    },
+    "rotors": {
+      "geometry": 4
+    },
+    "samples": {
+      "transient": 19026
+    },
+    "starts": {
+      "shared": 3,
+      "transient": 3
+    },
+    "states": {
+      "shared": 60
+    }
+  },
+  "package": "b5899dec89a8900976d01ea7df2061eb0d81a554e6f0c539a3056683cc09674c",
+  "sources": {
+    "rules-warm-rim.json": "186b74a3b1fe8c1064122fe58f314ee0de276155ac511e6204ed8af8dd9de7e4",
+    "rules-shared-load.json": "2fc54446c2c858e870635c4bb9dbcce0ec8e96b9566d6ceaf97fb367d8dc5422",
+    "rules-rim-arcs.json": "0803b4b35c189867c1e357a965858b483c7858887375670a001bc4cc4a97e296",
+    "rules-sector-flex.json": "3c77e2d4a4d52d2739e4e57e8c788fcc61c5498872781c82e3a79c5e402c4036",
+    "warm-rim-plan.json": "dc1d196b222d0490991cc05a0f20dcb9e5969944be21beafc484e064d3f1d730",
+    "warm-rim-audit.json": "7d5610e464a03e68d54f773ff2d240e9286057eb93cee440a2e02d1e9187fa87",
+    "warm-rim.json": "cb9adc117724e0adb5444f893b0936ce363cfe2aa6839f22ab23b92d37e53dcb",
+    "shared-load-plan.json": "eb8e2019bef4780cac8a7c78d81fe942179080fdfd345e606d6aac237c0ac987",
+    "shared-load.json": "1e228cda6325c97e5021c0f249ca30ba6f463223880b69133594b3497d5a7a84",
+    "rim-arcs-plan.json": "6a10b332b89b7733660ef20a1a4ed2119a4a2ba3a681c85be5177706e6cc59dc",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.rim_signals": "08a45fcaadd7ea8faebbe77d88b77d7d953cb4005892d01acff4880006091342",
+    "atompile.rim_traces": "1369a035147cc41f90178a20f0c20c0f0c7c4b8d75940f621e7e5247cdddec3b",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "atompile.warm_rim": "af3cc2180cf21b40ac3db8cf13ae48b136476070cfd188ac6698a726038a8aa6",
+    "atompile.shared_states": "da5c8fca62f81709112575c73c983d3536f640acbd3b2dcfa5d297f30ecc1e0f",
+    "atompile.rim_recovery": "e2dae931a4a5e3b4c68054e1d9e78d54447a4d651a960b6dca7320205baf3084",
+    "atompile.rim_arcs": "a3600b2b5983313e3423b1e4c91a4757d91dc5b6322ce778c644b2555e942165",
+    "atompile.shared_load": "1e064e2475d6d99a3580586c4611fb97ec4a042132d12478b4924267e302a15d",
+    "atompile.free_states": "9ead6f76d54400cc7897d44d0586a59322f2b03d815b80c8b999d825f140bd0d",
+    "atompile.rim_responses": "81424ee304565f5a58128db7390f29dba0f2d2a6abc144bc690a21bc1999c458",
+    "nanollm.workshop.signal_rows": "0676a1dc338ff9b93d2ff41ff1c80e562e1331bc918f8ef6d71767f68f4b76d6",
+    "nanollm.workshop.shared_load": "1eb89f3a4253077de8cb982408fb9ee1bc82dec4f5fcbe84d0079f77073441fa",
+    "nanollm.workshop.response_points": "b52205fb6271d3bfcde5393d76bc9ad885e9f2dde4f612ec0a534dc7f7bad11c",
+    "nanollm.workshop.warm_steps": "d4ba67ce9038ee314bea229bda7a2ed0e41063b97193aa5c5d5f5b5947cbb0a6",
+    "nanollm.workshop.warm_starts": "b7ad176d88ab6ead7d072ad64b0958559885468d6c769df16fb26f5a3b508cef",
+    "nanollm.workshop.warm_rim": "5759380bcff49a4a8493201226ea72ba59cbbfd3bc76ee5b5216f8785949e7b8",
+    "nanollm.workshop.elastic_archive": "b2ad895ad4be0c0f8d4c1398f98d5bf8dfce4542e7cd13bc6e6c66fca4dd6c6b",
+    "nanollm.workshop.elastic_points": "cb71b4daf58f528a183b50935e57466d8f09943d8e8b5929847b55d4f26d5177",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b"
+  },
+  "raw": {
+    "shared-load.json.gz": "2cbd0352794db69fd692f6aff161fdf6d70f4c825c4cb0fc598cd9f8d5836e31",
+    "warm-rim-samples.jsonl.gz": "3b687e5c32892b40a12b212051193825d622116c6d9f0cd7464d75e3ac32a5f1"
+  },
+  "matches": {
+    "lighter": "previous",
+    "reinforced": "reinforced"
+  },
+  "transient": {
+    "endpoints": 126,
+    "sites": 1249164,
+    "observer": {
+      "stock": {
+        "directions": 16,
+        "correct": 10,
+        "preparations": 8,
+        "both": 2
+      },
+      "lighter": {
+        "directions": 16,
+        "correct": 8,
+        "preparations": 8,
+        "both": 0
+      },
+      "reinforced": {
+        "directions": 16,
+        "correct": 8,
+        "preparations": 8,
+        "both": 0
+      }
+    },
+    "steps": 882000
+  },
+  "shared": {
+    "states": 60,
+    "unique": 48,
+    "sites": 552040,
+    "assignments": 12,
+    "loads": 30,
+    "returns": 30,
+    "passed": 0
+  },
+  "states": 186,
+  "atom_records": 1801204
+}

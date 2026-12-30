@@ -4583,3 +4583,7 @@ The [4 ps fit](torque-reading.md#did-fitting-the-curve-help) gained two of the 2
 ## 2026-12-30 · Keep the thermal start fixed on each gear
 
 The first energy check changed both preparation and drive step. To separate them, [reuse the same saved positions and velocities](same-temperature.md) for the three first-seed tests. Add 0.125 and 0.0625 fs drives with independent repeats. Use the same seven observers and retain both energy and motion differences.
+
+## 2026-12-30 · Recover both observers from the archive
+
+The Spark compared 19,026 sampled records, 126 dynamic endpoints and 60 static states in [Rim Signals](rim-signals.md). Reading the Parquet data produced exactly the original predictions of all seven observers. The 47 files total 117,317,852 bytes. All 96 focused tests passed. Publication still requires an independent read from the public branch.
