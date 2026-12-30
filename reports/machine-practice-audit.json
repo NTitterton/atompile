@@ -1,0 +1,83 @@
+{
+  "dataset": "fba6262fc6313ee4780a831e3ed2a85b8ca6cc59935f484b42762dc4f5c3d649",
+  "counts": {
+    "answers": {
+      "practice": 384
+    },
+    "decisions": {
+      "original": 11136,
+      "rotated": 8352
+    },
+    "options": {
+      "practice": 2304
+    },
+    "questions": {
+      "original": 384,
+      "rotated": 288
+    }
+  },
+  "sources": {
+    "practice-questions.json": "0cae5470beff5c361b679e22690029a0821515550eeaf90b87eb4cc10cff2985",
+    "practice-players.json": "de27942e578a821d3607458b1af3d784008f0e74ce215edbd869fbae06bbbd20",
+    "practice-replay.json": "ca7891ca35b747fd91120c6a319c7e7a7fbeb5e2fec7b7b1368dbdd4bfcf72a1",
+    "inkling-practice.json": "bc77c448c5f2c1158c72e6ccbeb3dee5cd75bccd8e2fb0d387723d1637390e84",
+    "inkling-practice-replay.json": "5dbcc9b7cb6e997244bd97bbd3e9c33b42f663a2324af73bac662e8bb73a9ddd",
+    "practice-answers.json": "a5371e7d49a79830d275bc3765c29b6f577439f5efc165457bce9efc8b73eceb",
+    "practice-scores.json": "ad5e29d0b99318de9d3b1ff9eb637ed1cc4460879167486c39a0042d5698f26f",
+    "inkling-practice-scores.json": "955878e6307f909dc47b793c6d2a1f9429403f3d69cdb7d3cc50b5b97f64db2c",
+    "machine-practice.json": "1d4bb8fd7ad8cba2c81edd812263b804a650eaa400959dfd8014a125d0184666",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "inkling-settings.json": "abf52d423fffc11acc34c3a28adf04d15e02a42be2610df92b29d3e63dee11e3"
+  },
+  "scripts": {
+    "atompile.practice": "909b6f02353315ee1e1fb46e26107edf67b0896f0bcf7d10a7c4e1e10d5939a4",
+    "atompile.practice_scores": "0c6dcb5290046e1ecf7ab74a2c5d5bab5a4f3370db4f11e03c5d239fb44ff37e",
+    "atompile.practice_compare": "cacbae5fc59cc1406fdcbcb59def98ac5cd794381325acb375c82a75c901c0cb",
+    "atompile.inkling_practice": "52d34581ba7227ddfdf47ba33c82eead69eed9fd859a5afd4bf2e9ee4cfb47b0",
+    "atompile.practice_tables": "ea9d8ee01a72a2f2f000594f27c8f555f88aab3d3fe79887ec3e5d32f01c4739",
+    "atompile.practice_pairs": "5845255a36403b9e40e2fe2b73fa462a270414254b23f19688706eafeb1a23a3"
+  },
+  "package": "f088888f1e82330efb191ecbefb4f97e187ef5ddc5d56a1577c1a628ab16c340",
+  "questions": "0cae5470beff5c361b679e22690029a0821515550eeaf90b87eb4cc10cff2985",
+  "key": "849250534eeccea324ee7cbd7752417d47baa91b81f18dadec5ee82a858fc0db",
+  "predictions": "f323ea24806a50b3532b2109f8c36512d98ace00a98b8687c1bae6e6039d325d",
+  "roster": [
+    "base",
+    "shims.2731503-supervised",
+    "shims.2731503-direct",
+    "shims.2731503-league",
+    "shims.2731504-supervised",
+    "shims.2731504-direct",
+    "shims.2731504-league",
+    "shims.2731505-supervised",
+    "shims.2731505-direct",
+    "shims.2731505-league",
+    "rebuild.2731503-supervised",
+    "rebuild.2731503-direct",
+    "rebuild.2731503-league",
+    "rebuild.2731504-supervised",
+    "rebuild.2731504-direct",
+    "rebuild.2731504-league",
+    "rebuild.2731505-supervised",
+    "rebuild.2731505-direct",
+    "rebuild.2731505-league",
+    "sectors.2731503-supervised",
+    "sectors.2731503-direct",
+    "sectors.2731503-league",
+    "sectors.2731504-supervised",
+    "sectors.2731504-direct",
+    "sectors.2731504-league",
+    "sectors.2731505-supervised",
+    "sectors.2731505-direct",
+    "sectors.2731505-league",
+    "inkling"
+  ],
+  "prompts": 672,
+  "players": 29,
+  "decisions": 19488,
+  "logits": 116928,
+  "options": 2304,
+  "summary_sha256": "02582b1fa7c48ce3b3c3c634a7f32975867066007d1e5370f944c0f762816c5b"
+}

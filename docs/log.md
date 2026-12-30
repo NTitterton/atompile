@@ -4463,3 +4463,7 @@ The [vote](return-exchange.md#which-edits-did-the-models-choose) produced one sh
 ## 2026-12-30 · Small and indexed teeth in one archive
 
 [Gear Rims](gear-rims.md) connects editable geometry, 53,760 stationary measurements, all 360 elastic states and two launch grids with 128 shared starts. The Spark checked 3,571,704 atomic records and the 12,160 distinct launch cases. Passed 71 related tests.
+
+## 2026-12-30 · Keep questions and measured answers separate
+
+The [practice archive](practice-tables.md) holds 672 prompts, 2,304 measured options and 19,488 submissions. Verified both scoring passes and the transferred files. The Spark passed 75 checks in the checkout and the additional archive test on the staged volume.
