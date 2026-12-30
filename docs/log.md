@@ -4203,3 +4203,7 @@ The extra line in [Load Feedback](load-feedback.md) puts 269 of 1,024 training p
 ## 2026-12-30 · Check that the only intervention is feedback
 
 On the Spark CPU, regenerated all 3,538,944 training costs, the 1,024 best actions, the 442,368 prior scores and the incumbent costs from the original [trial](pair-trial.md). Confirmed the same digests before fitting the [informed policies](load-feedback.md). The 1,024 prompts now total 392,975 tokens including all markers. The training code uses the existing optimizer and adds position checks for the longer context.
+
+## 2026-12-30 · Keep hidden pair costs out of the prompts
+
+The [input builder](load-feedback.md#what-reaches-the-players) reads only the starting gear and single substitutions into the observation archive. Tested a synthetic case at the seam between teeth 15 and 0. Changing the response requiring both edits left every public measurement unchanged. The same response changed the observations when it belonged to the draft instead. On Spark, 26 checks passed and three await the full training and measurement runs.

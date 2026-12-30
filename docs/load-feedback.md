@@ -90,3 +90,19 @@ python "$job" "$@" --verify
 ```
 
 Use a fresh output path for fitting. Record a new run in a checkout without a fit report. To check an existing training folder against its report, use only the last command. The [CPU audit](../src/nanollm/workshop/feedback_audit.py) reconstructs every objective from saved logits. It checks the unmodified first batch, the two branches’ common initialization, the training order and the total number of examples and updates. Wall time and hardware readings belong to the run that produced the weights.
+
+## What reaches the players?
+
+Collect the known costs after both sets of angular measurements agree. For each placement look up only the draft and its 48 single substitutions. Check the sums in a second implementation that reads the drawings in physical order and the two phases in reverse order. For adjacent bands, six signed readings per drawing have to agree.
+
+Use the [input builder](../scripts/workshop/feedback_inputs.py) on the resulting files. Only the first step reads the contact tables. The second accepts a digest of the observations and a checkpoint directory. It constructs both sets of prompts. All adapters get the same 960 requests in the same order. The observation archive has no response to any of the 432 possible trials.
+
+```sh
+job=scripts/workshop/feedback_inputs.py
+tables=$(sha256sum reports/load-feedback-grid.json | cut -d' ' -f1)
+python "$job" singles --tables "$tables" --root "$WORK/load-feedback" --verify
+inputs=$(sha256sum reports/load-feedback-inputs.json | cut -d' ' -f1)
+python "$job" tokens --inputs "$inputs" --checkpoints "$CK" --verify
+```
+
+Use `--record` on a new collection. That also checks every legal continuation using the complete prompts.
