@@ -4921,3 +4921,7 @@ The frozen self-play submission on the 96% rim missed the target. Supervision an
 ## 2026-12-30 · Freeze the portable transfer prompts
 
 The two transfer designs retain their original research protocols. Added a portable numbered menu and a separate standard-library implementation of the Interiors reward before retrieving any new designer votes or reading any child stiffness results. Checked every printed feature against the frozen encodings by reconstructing all 2,611 markers. The 96 prompts contain only the rounded descriptions and move numbers. Thirteen checks passed, with one waiting for the actual results. The transfer work is separate from the seven public practice events.
+
+## 2026-12-30 · Exchange Loads archive
+
+Rebuilt and audited all 612 states for six starting drawings and the 30 distinct edits. Each includes a relaxed reference, eight loaded states and eight releases. The Spark reproduced the selections and state hashes, including failures. The 62 files contain 6,139,567 atom records. A second check after transfer matched the full 249,551,087 bytes. Eighty-eight tests passed.

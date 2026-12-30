@@ -1,0 +1,88 @@
+{
+  "kind": "dataset",
+  "sha256": "d7de0d7b376b1a0d6bd4ae09b554ae21c8a7f212cac4b6c497195e4862a5b35b",
+  "files": 62,
+  "bytes": 249551087,
+  "counts": {
+    "coefficients": {
+      "train": 1
+    },
+    "decisions": {
+      "test": 6
+    },
+    "edits": {
+      "test": 30
+    },
+    "games": {
+      "test": 6
+    },
+    "nominations": {
+      "test": 36
+    },
+    "readings": {
+      "direct": 612
+    },
+    "rotors": {
+      "geometry": 3
+    },
+    "rules": {
+      "settings": 1
+    },
+    "states": {
+      "direct": 612
+    },
+    "trials": {
+      "direct": 36
+    }
+  },
+  "card": "a91fd323dde23fd71ca121d41264d0af36987a7d59ba39596e13f607cf7a0584",
+  "protocol": "8a88c873a9838de10a1e81bfe7f22e22de8ab183e332c65dba52137365d2cba8",
+  "package": "74b1df92256135c8d663fe3f68385ee066327488ed0f1ad1c9e3fd4d682e9cf3",
+  "sources": {
+    "rules-flexible-exchange.json": "8a88c873a9838de10a1e81bfe7f22e22de8ab183e332c65dba52137365d2cba8",
+    "rules-open-exchange.json": "686c5461fa89226613cd2f52f979dc4de8191c4a69fcec072da693ebb5dce452",
+    "rules-sector-flex.json": "3c77e2d4a4d52d2739e4e57e8c788fcc61c5498872781c82e3a79c5e402c4036",
+    "flexible-exchange-parents.json": "5a644750084ca8393c1590e5e359bdb0edc18ac1e1c637bebc0a4b498d96d0a5",
+    "flexible-exchange-plan.json": "3dfa8ba24151ecc11e603d035ac7030a0ac9c987b77f61a37342f3769dcb8977",
+    "flexible-exchange.json": "63c72c7c6f95f5ef44931ce3a59dff56ce98eedae4a2366a61332584c2ef150f",
+    "exchange-parents.json": "e7757a661b38f943ba8f8346dddd049f4fb3fcc25aa883c4aa7496d3da3ef8dd",
+    "exchange-choices.json": "b4d5ce1536361d48f56b7d722c925ef342d7b0981da32741374ea65ccfc773ba",
+    "exchange-fit.json": "8559bb7a32e6927bd92a83aa331ec0c09e48436f373d905fedc144a94e60908e",
+    "exchange-test.json": "8ea8d1948ba693538803c80c06032e7c2d3b8c00d62e750457717ce05d36cdc9",
+    "sector-flex.json": "f9638d8cb43910901c4454626226731fdfee63012b693903e45b460b018855f3",
+    "rim-recovery.json": "385cce23b67f8c46f2766e919f9a2e0e0ad57d0d9d2de857abc383e3fef2b268",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.exchange_loads": "56d6cbecbb0e1c400a0fca24ee8235caad3ca57f8afbc6ffe4ead2b96aeace29",
+    "atompile.exchange_tables": "d8ea0edd178fe7695ac7b477acb79c945f2f6fa40455f5b63efa5c62e8640f19",
+    "atompile.flexible_exchange": "69e8b330beafccbacdc3cb13cb8c32621bb78d4f4b427cf4338e66d4f8fa4ac1",
+    "atompile.exchange_choices": "ade1ddb34aec46b55d50f4a6946038474223b3ff0b0a7ecf44b16ee0efc9ae0e",
+    "atompile.exchange_panels": "c700d4cd9514a2438ce64ea5e871da441ead236abfec206372519f822be833ee",
+    "atompile.exchange_strategy": "63e9e63a7c1a587946bc4b8bbc588258fc684413b1ae7ef1535a79087047756f",
+    "atompile.open_exchange": "8c62d46c92289d608a556928ae731018a7c7c97a7bc14b6787f02c29509b08c3",
+    "atompile.rim_responses": "81424ee304565f5a58128db7390f29dba0f2d2a6abc144bc690a21bc1999c458",
+    "atompile.elastic_gears": "4bebdc884cb1b83268f9b1ea6dbc0541a31677dde82e0e6c70f2fd7778ab599f",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "atompile.free_states": "9ead6f76d54400cc7897d44d0586a59322f2b03d815b80c8b999d825f140bd0d",
+    "atompile.gear_bodies": "af88a563c3f50c42f78fbb4ad6a282d37c9d19cbd15e8eb58d5d60935b4de470",
+    "atompile.sector_flex": "342ae6d9bc719fdeb9035614569dd8425d4cc59a6dc702dcb4b34cd81eccf998",
+    "atompile.rim_recovery": "e2dae931a4a5e3b4c68054e1d9e78d54447a4d651a960b6dca7320205baf3084",
+    "nanollm.workshop.exchange_loads": "7454688d101c4740f3fd1fbcd32ccc489782fa67343dabb9c3ac675b37705e29",
+    "nanollm.workshop.exchange_archive": "bf95515048dbf2b7cc5f9ffc1e751ef03164ac023c26d24651408220cf01b7fc",
+    "nanollm.workshop.response_points": "b52205fb6271d3bfcde5393d76bc9ad885e9f2dde4f612ec0a534dc7f7bad11c",
+    "nanollm.workshop.elastic_points": "cb71b4daf58f528a183b50935e57466d8f09943d8e8b5929847b55d4f26d5177",
+    "nanollm.workshop.flexible_exchange": "62a5ebbfffff1557f948e3fc0b7b0c40e202ede95cbb968553891d7a362b521d",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.workshop.elastic_archive": "b2ad895ad4be0c0f8d4c1398f98d5bf8dfce4542e7cd13bc6e6c66fca4dd6c6b",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b"
+  },
+  "raw": {
+    "flexible-exchange.json.gz": "00396f0649018b41b506d1de5bf9c30ae21dcc9676f5479ce991319cb54d614e",
+    "exchange-parents.json.gz": "c348a2bd2fd59ae571d71b58782dad459c4efa514a0ce334acf4874aee448d65",
+    "exchange-logits.json.gz": "a7306b4def39d8ee6b3a5a330ce17ee24335c091f6f36f0f3c11f374af94e89f"
+  }
+}
