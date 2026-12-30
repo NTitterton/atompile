@@ -11,7 +11,13 @@ Two experiments start from those same coordinates.
 
 ## Follow one push
 
-The reader is in preparation. These examples are for the completed snapshot. The [small reader installation](data.md#install-just-the-reader) suffices for the first two examples. Select the [gear with a large shift](rim-recovery.md#one-large-shift) and the experiment that began with a positive torque of 1,000 pN nm in sector zero. All the steps of a branch retain their own load, state digest and starting digest.
+Get the [public rim-histories tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/rim-histories) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py rim-histories
+```
+
+The [small reader installation](data.md#install-just-the-reader) suffices for the first two examples. Select the [gear with a large shift](rim-recovery.md#one-large-shift) and the experiment that began with a positive torque of 1,000 pN nm in sector zero. All the steps of a branch retain their own load, state digest and starting digest.
 
 ```python
 from pathlib import Path

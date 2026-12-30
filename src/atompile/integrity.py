@@ -27,6 +27,7 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "rim-histories",
     "pair-trial",
     "fixed-rim",
     "one-tooth",

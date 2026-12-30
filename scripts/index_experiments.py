@@ -3566,6 +3566,128 @@ def pair_trial_games(folder, reports, record, receipt):
     pair_releases.dataset(folder, reports, record, receipt)
 
 
+def rim_histories(folder, reports, record, receipt):
+    rules = ("sector-flex", "rim-reversal", "shape-change")
+    docs = (
+        "rim-responses-dataset",
+        "rim-responses-audit",
+        "sector-flex-audit",
+        "sector-restarts-audit",
+        "rim-release-plan",
+        "rim-release-audit",
+        "rim-recovery",
+        "shape-change-plan",
+        "rim-reversal",
+        "shape-change",
+    )
+    paths = {
+        **{"rules-" + k + ".json": Path("configs") / (k + ".json") for k in rules},
+        **{k + ".json": reports / (k + ".json") for k in docs},
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {k + ".json.gz": digest(reports / (k + ".json.gz")) for k in rules[1:]}
+    scripts = rebuild_digests("""
+        atompile.rim_histories atompile.history_states atompile.rim_reversal atompile.rim_recovery
+        atompile.shape_change atompile.rim_signals atompile.rim_responses atompile.elastic_gears
+        atompile.gear_states atompile.free_states nanollm.workshop.history_rows nanollm.workshop.history_forces
+        nanollm.workshop.signal_rows nanollm.workshop.elastic_points nanollm.workshop.elastic_archive
+        nanollm.workshop.body_archive nanollm.rival.package nanollm.gears.turn_live
+    """)
+    parent = "4484e7d4b6ca0cf3ebbe507b624c02497935391a7d28d6b75c487048b0aa32b7"
+    first = read(paths["rim-reversal.json"])
+    second = read(paths["shape-change.json"])
+    schedule = read(paths["shape-change-plan.json"])
+    headers = schedule["trials"]
+    proof = read(reports / "rim-histories-audit.json")
+    sizes = dict(cycle=8, hold=1, write=2, other=2, strong=2)
+    attempts = pulses = sites = knots = path_sites = 0
+    for uid, ref in headers.items():
+        trial = first["trials"][uid]
+        arms = trial["arms"]
+        ng = ref["sites"]
+        if set(arms) != set(sizes) - ({"strong"} if ref["torque"] == 1000 else set()) or any(
+            trial[k] != ref[k] for k in ("initial", "changed")
+        ):
+            raise ValueError("Unexpected reversal schedule")
+        for arm, branch in arms.items():
+            stop = branch["stop"]
+            num = sizes[arm] if stop is None else stop["index"] + 1
+            count = num - int(stop is not None and stop["reason"] == "stopped")
+            attempts += num
+            pulses += count
+            sites += count * ng
+        if second["histories"][uid]["stop"] is None:
+            knots += 65
+            path_sites += 65 * ng
+    measures = dict(
+        origin=(51, 511224),
+        pulse=(pulses, sites),
+        straight=(knots, path_sites),
+        bent=(knots, path_sites),
+    )
+    panels = proof["panels"]
+    if (
+        set(panels) != set(measures)
+        or panels["origin"]["unique"] != 42
+        or any(
+            (v["states"], v["sites"]) != measures[k]
+            or not (0 if not v["states"] else 1) <= v["unique"] <= v["states"]
+            for k, v in panels.items()
+        )
+        or not max(z["unique"] for z in panels.values())
+        <= proof["unique_states"]
+        <= sum(z["unique"] for z in panels.values())
+    ):
+        raise ValueError("Wrong signed or sampled state counts")
+    counts = dict(
+        trials=dict(histories=17),
+        rules=dict(settings=1),
+        rotors=dict(geometry=6),
+        pulses=dict(branches=attempts),
+        states={k: n for k, (n, m) in measures.items() if n},
+    )
+    if knots:
+        counts["samples"] = dict(straight=knots, bent=knots)
+    details = dict(
+        package=digest(Path("src/nanollm/workshop/history_archive.py")),
+        parent=parent,
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+        counts=counts,
+    )
+    expected = dict(
+        **details,
+        dataset=receipt["sha256"],
+        panels=panels,
+        unique_states=proof["unique_states"],
+        outcomes=dict(pulses=first["counts"], paths=second["counts"]),
+        states=sum(counts["states"].values()),
+        atom_records=sum(v["sites"] for v in panels.values()),
+    )
+    if (
+        record != dict(**receipt, **details, card=digest(Path("cards/rim-histories.md")))
+        or proof != expected
+        or read(folder / "manifest.json")["counts"] != counts
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+        or first["raw"] != raw["rim-reversal.json.gz"]
+        or first["study"] != sources["rules-rim-reversal.json"]
+        or second["samples"] != raw["shape-change.json.gz"]
+        or second["plan"] != sources["shape-change-plan.json"]
+        or schedule["study"] != sources["rules-shape-change.json"]
+        or schedule["base"] != first["study"]
+        or len(headers) != 17
+        or set(headers) != set(first["trials"])
+        or set(headers) != set(second["histories"])
+        or 3 * sum(q["sites"] for q in headers.values()) != 511224
+        or read(paths["rim-responses-dataset.json"])["sha256"] != parent
+    ):
+        raise ValueError("Changed preparation, histories or release counts")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -3581,6 +3703,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "rim-histories": read(reports / "rim-histories-dataset.json"),
         "pair-trial": read(reports / "pair-trial-dataset.json"),
         "fixed-rim": read(reports / "fixed-rim-dataset.json"),
         "one-tooth": read(reports / "one-tooth-dataset.json"),
@@ -3674,6 +3797,7 @@ def index(root, reports):
     one_tooth_games(root / "one-tooth", reports, records["one-tooth"], out["one-tooth"])
     fixed_rim(root / "fixed-rim", reports, records["fixed-rim"], out["fixed-rim"])
     pair_trial_games(root / "pair-trial", reports, records["pair-trial"], out["pair-trial"])
+    rim_histories(root / "rim-histories", reports, records["rim-histories"], out["rim-histories"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}
