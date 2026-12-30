@@ -4367,3 +4367,7 @@ The [four resolutions](indexed-motion.md#did-the-screen-catch-a-bad-start) all a
 ## 2026-12-30 · Use two step sizes when screening candidates
 
 The [matched interpolator](indexed-motion.md#match-both-step-limits) missed 11 failures and rejected five good starts among 1,152 development cases. Locked the population search, primary comparison and four selection criteria before running the search. All six new direct checks will include all 128 openings and both step sizes. The Spark passed 28 checks with one waiting for the proposed designs.
+
+## 2026-12-30 · What reversed the ranking of the two gears?
+
+Across four combinations of loads and shaft placements, the [five edits](fixed-rim.md#the-ranking-follows-the-angle-samples) won on the original phase and lost on every other phase. The crossed comparison assigns 98.4% of the change in the gap to angular sampling. Both orders gave identical results for 19,398,656 readings each. All 75,776 full-assembly checks agreed. Passed 67 related tests.

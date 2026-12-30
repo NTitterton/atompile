@@ -221,3 +221,20 @@ python "$script" check
 ```
 
 Use a fresh output directory and a checkout without the two destination reports to record new results. For a published run the last command needs only the checked-in files.
+
+### The ranking follows the angle samples
+
+On the original shaft placements and loads, changing only the angles turned a win of 1,116.25 into a loss of 4,420.82 (pN nm)². Changing both the placement and load sets while keeping the original angles still gave a win of 971.71. The same pattern holds in all four rows. Here a negative entry means the edits helped.
+
+| Placement | Loads | Original phase 0 | Phase 1 | Phase 2 | Phase 3 | Fresh phases 1 + 3 | All four phases |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | Original | −1,116.25 | +2,445.54 | +1,214.86 | +1,668.47 | +4,420.82 | +4,198.56 |
+| Original | Fresh | −1,094.19 | +2,420.46 | +1,210.59 | +1,666.49 | +4,403.81 | +4,178.28 |
+| Fresh | Original | −993.29 | +1,974.47 | +1,161.84 | +1,742.04 | +4,469.75 | +4,101.20 |
+| Fresh | Fresh | −971.71 | +1,958.72 | +1,157.66 | +1,740.05 | +4,451.10 | +4,081.77 |
+
+Each separate phase uses the same number of angles. Even shifting by one sample on the 1,024-point grid was enough to reverse the ranking. Combining phases can give a larger gap because each design's worst setting can move. Taking the mean of the four gaps would answer a different question.
+
+Of the 5,567.35 change in the gap between published endpoints, the six-order average assigns 5,480.13 (98.4%) to angular sampling, 85.32 to placement and 1.90 to load. The angle contribution consists of a 5,389.68 drop in the repeated gear's maximum and a 90.45 increase in the edited gear's maximum. These proportions describe these two designs and these grids. The [separate search at several angular resolutions](angle-transfer.md) checks how to choose new edits.
+
+The [crossed results](../reports/rim-cross.json) and [phase sums](../reports/rim-cross-phases.json.gz) cover 19,398,656 signed readings per pass. Both orders agreed. All 3,604,480 readings in the two original studies matched their archived values. All 75,776 full-assembly checks matched exactly.
