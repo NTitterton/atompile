@@ -4153,3 +4153,7 @@ Passed 97 checks including loss aggregation across phases and the signed and cli
 The [Balanced Gears reader](balanced-gears.md#does-a-gear-that-bends-also-turn) can recover both endpoints of the new comparison. Rebuilt all three selected followers from their carbon lists. Each matched the recorded atom order, mass and moment of inertia. Read back a 768-row launch table using copies of an earlier stock control, checked both time grids and rejected altered labels and missing starts. This was a format check. The repeated compact motion and static trials are still running.
 
 The Spark passed 97 checks. Seven are waiting for the new simulations or the release.
+
+## 2026-12-30 · Freeze the extra simulations
+
+Committed [6,720 choices by 14 rules and designers](../reports/pair-trial-choices.json) on the 480 Pair Trial requests before grading. Two GPT-OSS-120B passes on the Spark returned identical scores. The training decoder and the separate NumPy reader agreed on every designer action. Saved the [floating point scores](../reports/pair-trial-logits.json.gz) and each tester’s load choice. The nearest and median rules both use the original training installations.
