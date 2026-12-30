@@ -1,0 +1,789 @@
+{
+  "rows": [
+    {
+      "budget_per_seed": {
+        "direct": {
+          "examples": 9216,
+          "order_recorded": false,
+          "tokens": 3192168,
+          "updates": 576
+        },
+        "league": {
+          "examples": 9216,
+          "order_recorded": false,
+          "tokens": 3192168,
+          "updates": 576
+        },
+        "supervised": {
+          "examples": 5396,
+          "order_recorded": false,
+          "tokens": 1868720,
+          "updates": 340
+        }
+      },
+      "fit_report": "shims-fit",
+      "fit_sha256": "2aa11efe6d32775046d7009c4793234fd068b72ff8c300ee963b6faff3117e27",
+      "higher_is_better": true,
+      "means": {
+        "direct": 0.4228515625,
+        "league": 0.410888671875,
+        "supervised": 0.4228515625
+      },
+      "metric": "game",
+      "protocol": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15",
+      "requests": 256,
+      "score_report": "shims",
+      "self_play_advantage": {
+        "direct": {
+          "better": 0,
+          "mean": -0.011962890625,
+          "per_seed": [
+            -0.012939453125,
+            -0.009521484375,
+            -0.013427734375
+          ],
+          "tied": 0,
+          "worse": 3
+        },
+        "supervised": {
+          "better": 0,
+          "mean": -0.011962890625,
+          "per_seed": [
+            -0.012939453125,
+            -0.009521484375,
+            -0.013427734375
+          ],
+          "tied": 0,
+          "worse": 3
+        }
+      },
+      "study": "shims",
+      "values": {
+        "direct": [
+          0.4228515625,
+          0.4228515625,
+          0.4228515625
+        ],
+        "league": [
+          0.409912109375,
+          0.413330078125,
+          0.409423828125
+        ],
+        "supervised": [
+          0.4228515625,
+          0.4228515625,
+          0.4228515625
+        ]
+      },
+      "view": null
+    },
+    {
+      "budget_per_seed": {
+        "direct": {
+          "examples": 8448,
+          "order_recorded": false,
+          "tokens": 3204912,
+          "updates": 528
+        },
+        "league": {
+          "examples": 8448,
+          "order_recorded": false,
+          "tokens": 3204912,
+          "updates": 528
+        },
+        "supervised": {
+          "examples": 2576,
+          "order_recorded": false,
+          "tokens": 976984,
+          "updates": 164
+        }
+      },
+      "fit_report": "rebuild-fit",
+      "fit_sha256": "858e72b243031a01e1ecc44d82d329f6736fc4a473816fbedd1d56514bbbd218",
+      "higher_is_better": true,
+      "means": {
+        "direct": 0.43701171875,
+        "league": 0.43793402777777773,
+        "supervised": 0.4348958333333333
+      },
+      "metric": "game",
+      "protocol": "0b3961b4289fb8e8c6c3c180bf7fd66f1222dddf551afbeb645fe1e115e0b086",
+      "requests": 384,
+      "score_report": "rebuild",
+      "self_play_advantage": {
+        "direct": {
+          "better": 1,
+          "mean": 0.0009223090277777716,
+          "per_seed": [
+            0.0,
+            0.0035807291666666297,
+            -0.0008138020833333148
+          ],
+          "tied": 1,
+          "worse": 1
+        },
+        "supervised": {
+          "better": 3,
+          "mean": 0.0030381944444444384,
+          "per_seed": [
+            0.002278645833333315,
+            0.00504557291666663,
+            0.0017903645833333703
+          ],
+          "tied": 0,
+          "worse": 0
+        }
+      },
+      "study": "rebuild",
+      "values": {
+        "direct": [
+          0.4363606770833333,
+          0.4366861979166667,
+          0.43798828125
+        ],
+        "league": [
+          0.4363606770833333,
+          0.4402669270833333,
+          0.4371744791666667
+        ],
+        "supervised": [
+          0.43408203125,
+          0.4352213541666667,
+          0.4353841145833333
+        ]
+      },
+      "view": null
+    },
+    {
+      "budget_per_seed": {
+        "direct": {
+          "examples": 5976,
+          "order_recorded": false,
+          "tokens": 2033670,
+          "updates": 378
+        },
+        "league": {
+          "examples": 5976,
+          "order_recorded": false,
+          "tokens": 2033670,
+          "updates": 378
+        },
+        "supervised": {
+          "examples": 3832,
+          "order_recorded": false,
+          "tokens": 1304860,
+          "updates": 240
+        }
+      },
+      "fit_report": "sector-fit",
+      "fit_sha256": "7e0d6d906ecc6320d54b9b35aff9f866989195e26d1ce2626e956b0fe7d1e969",
+      "higher_is_better": true,
+      "means": {
+        "direct": 0.48622159090909095,
+        "league": 0.48636363636363633,
+        "supervised": 0.46955492424242423
+      },
+      "metric": "game",
+      "protocol": "15f8040d7d5b95cde1384436198d25b71f91bd3de29600f441889b555554221c",
+      "requests": 440,
+      "score_report": "sectors",
+      "self_play_advantage": {
+        "direct": {
+          "better": 1,
+          "mean": 0.00014204545454543638,
+          "per_seed": [
+            -0.002840909090909116,
+            0.0066761363636363424,
+            -0.003409090909090917
+          ],
+          "tied": 0,
+          "worse": 2
+        },
+        "supervised": {
+          "better": 3,
+          "mean": 0.0168087121212121,
+          "per_seed": [
+            0.023863636363636365,
+            0.018181818181818132,
+            0.008380681818181801
+          ],
+          "tied": 0,
+          "worse": 0
+        }
+      },
+      "study": "sectors",
+      "values": {
+        "direct": [
+          0.4955965909090909,
+          0.49048295454545454,
+          0.4725852272727273
+        ],
+        "league": [
+          0.4927556818181818,
+          0.4971590909090909,
+          0.46917613636363636
+        ],
+        "supervised": [
+          0.46889204545454544,
+          0.47897727272727275,
+          0.46079545454545456
+        ]
+      },
+      "view": null
+    },
+    {
+      "budget_per_seed": {
+        "direct": {
+          "examples": 5976,
+          "order_recorded": false,
+          "tokens": 6617262,
+          "updates": 378
+        },
+        "league": {
+          "examples": 5976,
+          "order_recorded": false,
+          "tokens": 6617262,
+          "updates": 378
+        },
+        "supervised": {
+          "examples": 3832,
+          "order_recorded": false,
+          "tokens": 4244004,
+          "updates": 240
+        }
+      },
+      "fit_report": "ranking-fit",
+      "fit_sha256": "6727b5c5bd597baf4efc19720bbe0ca7a48c099f8c65dccc6424879137c29424",
+      "higher_is_better": true,
+      "means": {
+        "direct": 0.5497512437810945,
+        "league": 0.561318407960199,
+        "supervised": 0.5309701492537314
+      },
+      "metric": "game",
+      "protocol": "2e470d0f07fd365dfe218a05fe1a97618a186c7bc897c742b5f096bb1b79e1d8",
+      "requests": 335,
+      "score_report": "edit-ranking",
+      "self_play_advantage": {
+        "direct": {
+          "better": 3,
+          "mean": 0.011567164179104491,
+          "per_seed": [
+            0.010634328358208989,
+            0.015485074626865658,
+            0.008582089552238825
+          ],
+          "tied": 0,
+          "worse": 0
+        },
+        "supervised": {
+          "better": 2,
+          "mean": 0.03034825870646766,
+          "per_seed": [
+            -0.008208955223880543,
+            0.01492537313432829,
+            0.08432835820895523
+          ],
+          "tied": 0,
+          "worse": 1
+        }
+      },
+      "study": "edit-ranking",
+      "values": {
+        "direct": [
+          0.5076492537313433,
+          0.557276119402985,
+          0.5843283582089552
+        ],
+        "league": [
+          0.5182835820895523,
+          0.5727611940298507,
+          0.5929104477611941
+        ],
+        "supervised": [
+          0.5264925373134328,
+          0.5578358208955224,
+          0.5085820895522388
+        ]
+      },
+      "view": "plain"
+    },
+    {
+      "budget_per_seed": {
+        "direct": {
+          "examples": 5976,
+          "order_recorded": false,
+          "tokens": 7047534,
+          "updates": 378
+        },
+        "league": {
+          "examples": 5976,
+          "order_recorded": false,
+          "tokens": 7047534,
+          "updates": 378
+        },
+        "supervised": {
+          "examples": 3832,
+          "order_recorded": false,
+          "tokens": 4519908,
+          "updates": 240
+        }
+      },
+      "fit_report": "ranking-fit",
+      "fit_sha256": "6727b5c5bd597baf4efc19720bbe0ca7a48c099f8c65dccc6424879137c29424",
+      "higher_is_better": true,
+      "means": {
+        "direct": 0.6085199004975125,
+        "league": 0.6020522388059701,
+        "supervised": 0.6012437810945274
+      },
+      "metric": "game",
+      "protocol": "2e470d0f07fd365dfe218a05fe1a97618a186c7bc897c742b5f096bb1b79e1d8",
+      "requests": 335,
+      "score_report": "edit-ranking",
+      "self_play_advantage": {
+        "direct": {
+          "better": 2,
+          "mean": -0.0064676616915422995,
+          "per_seed": [
+            -0.038992537313432885,
+            0.0020522388059701635,
+            0.01753731343283582
+          ],
+          "tied": 0,
+          "worse": 1
+        },
+        "supervised": {
+          "better": 1,
+          "mean": 0.0008084577114427782,
+          "per_seed": [
+            -0.010634328358208989,
+            -0.013246268656716409,
+            0.026305970149253732
+          ],
+          "tied": 0,
+          "worse": 2
+        }
+      },
+      "study": "edit-ranking",
+      "values": {
+        "direct": [
+          0.6578358208955224,
+          0.5736940298507462,
+          0.5940298507462687
+        ],
+        "league": [
+          0.6188432835820895,
+          0.5757462686567164,
+          0.6115671641791045
+        ],
+        "supervised": [
+          0.6294776119402985,
+          0.5889925373134328,
+          0.5852611940298508
+        ]
+      },
+      "view": "ranked"
+    },
+    {
+      "budget_per_seed": {
+        "direct": {
+          "examples": 6144,
+          "order_recorded": true,
+          "tokens": 2007552,
+          "updates": 384
+        },
+        "league": {
+          "examples": 6144,
+          "order_recorded": true,
+          "tokens": 2007552,
+          "updates": 384
+        },
+        "supervised": {
+          "examples": 4096,
+          "order_recorded": true,
+          "tokens": 1338368,
+          "updates": 256
+        }
+      },
+      "fit_report": "pattern-fit",
+      "fit_sha256": "6320dba707f2a0999de44dea04d5fca35ba72d8880fa9b7c2f5ed481d888b0ce",
+      "higher_is_better": false,
+      "means": {
+        "direct": 33890.7090884196,
+        "league": 34510.526816897145,
+        "supervised": 35734.1742045737
+      },
+      "metric": "worst_squared_torque_error",
+      "protocol": "621d019812a355fef35300e38a8edcfa1a5aa7b4ff3afb262933d44ca709dcda",
+      "requests": 480,
+      "score_report": "whole-pattern",
+      "self_play_advantage": {
+        "direct": {
+          "better": 0,
+          "mean": -619.8177284775423,
+          "per_seed": [
+            -1761.6867994950371,
+            -18.463423701599822,
+            -79.30296223598998
+          ],
+          "tied": 0,
+          "worse": 3
+        },
+        "supervised": {
+          "better": 3,
+          "mean": 1223.647387676557,
+          "per_seed": [
+            645.1410077094552,
+            1332.6895028720173,
+            1693.1116524481986
+          ],
+          "tied": 0,
+          "worse": 0
+        }
+      },
+      "study": "whole-pattern",
+      "values": {
+        "direct": [
+          33867.917168521446,
+          33913.39653750613,
+          33890.813559231225
+        ],
+        "league": [
+          35629.60396801648,
+          33931.85996120773,
+          33970.116521467215
+        ],
+        "supervised": [
+          36274.74497572594,
+          35264.54946407975,
+          35663.22817391541
+        ]
+      },
+      "view": null
+    },
+    {
+      "budget_per_seed": {
+        "direct": {
+          "examples": 6144,
+          "order_recorded": true,
+          "tokens": 2203776,
+          "updates": 384
+        },
+        "league": {
+          "examples": 6144,
+          "order_recorded": true,
+          "tokens": 2203776,
+          "updates": 384
+        },
+        "supervised": {
+          "examples": 4096,
+          "order_recorded": true,
+          "tokens": 1469184,
+          "updates": 256
+        }
+      },
+      "fit_report": "combination-fit-physical",
+      "fit_sha256": "d7cb86a2388416856b5b8f046b67ff15d65f417ee5a6fc894693c987034057e2",
+      "higher_is_better": false,
+      "means": {
+        "direct": 32685.774925898233,
+        "league": 33626.98706031671,
+        "supervised": 34765.67935993037
+      },
+      "metric": "worst_squared_torque_error",
+      "protocol": "ad3cae54c74b4d43523799e7de8717c77b708dae32456c3713d36a6f134c5fb0",
+      "requests": 480,
+      "score_report": "tooth-combinations",
+      "self_play_advantage": {
+        "direct": {
+          "better": 0,
+          "mean": -941.2121344184743,
+          "per_seed": [
+            -874.1427385961579,
+            -662.3551288192139,
+            -1287.1385358400512
+          ],
+          "tied": 0,
+          "worse": 3
+        },
+        "supervised": {
+          "better": 3,
+          "mean": 1138.6922996136611,
+          "per_seed": [
+            1549.3630912612425,
+            1169.4220569253375,
+            697.2917506544036
+          ],
+          "tied": 0,
+          "worse": 0
+        }
+      },
+      "study": "tooth-combinations",
+      "values": {
+        "direct": [
+          32903.62403855499,
+          32647.600933130798,
+          32506.09980600891
+        ],
+        "league": [
+          33777.76677715115,
+          33309.95606195001,
+          33793.23834184896
+        ],
+        "supervised": [
+          35327.12986841239,
+          34479.37811887535,
+          34490.530092503366
+        ]
+      },
+      "view": "physical"
+    },
+    {
+      "budget_per_seed": {
+        "direct": {
+          "examples": 6144,
+          "order_recorded": true,
+          "tokens": 2203776,
+          "updates": 384
+        },
+        "league": {
+          "examples": 6144,
+          "order_recorded": true,
+          "tokens": 2203776,
+          "updates": 384
+        },
+        "supervised": {
+          "examples": 4096,
+          "order_recorded": true,
+          "tokens": 1469184,
+          "updates": 256
+        }
+      },
+      "fit_report": "combination-fit-ranked",
+      "fit_sha256": "e83cd9bbe7363b45a0fcba08c225be22527de5ea7ae1661c30b8c4193a6f2acc",
+      "higher_is_better": false,
+      "means": {
+        "direct": 32779.33361803917,
+        "league": 32779.33361803917,
+        "supervised": 32779.33361803917
+      },
+      "metric": "worst_squared_torque_error",
+      "protocol": "ad3cae54c74b4d43523799e7de8717c77b708dae32456c3713d36a6f134c5fb0",
+      "requests": 480,
+      "score_report": "tooth-combinations",
+      "self_play_advantage": {
+        "direct": {
+          "better": 0,
+          "mean": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tied": 3,
+          "worse": 0
+        },
+        "supervised": {
+          "better": 0,
+          "mean": 0.0,
+          "per_seed": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tied": 3,
+          "worse": 0
+        }
+      },
+      "study": "tooth-combinations",
+      "values": {
+        "direct": [
+          32779.33361803917,
+          32779.33361803917,
+          32779.33361803917
+        ],
+        "league": [
+          32779.33361803917,
+          32779.33361803917,
+          32779.33361803917
+        ],
+        "supervised": [
+          32779.33361803917,
+          32779.33361803917,
+          32779.33361803917
+        ]
+      },
+      "view": "ranked"
+    },
+    {
+      "budget_per_seed": {
+        "direct": {
+          "examples": 6144,
+          "order_recorded": true,
+          "tokens": 2203776,
+          "updates": 384
+        },
+        "league": {
+          "examples": 6144,
+          "order_recorded": true,
+          "tokens": 2203776,
+          "updates": 384
+        },
+        "supervised": {
+          "examples": 4096,
+          "order_recorded": true,
+          "tokens": 1469184,
+          "updates": 256
+        }
+      },
+      "fit_report": "one-tooth-fit-plain",
+      "fit_sha256": "803007bac8bc7f1cf41a454261a4146a749d1963209106860d71422db6fc5716",
+      "higher_is_better": false,
+      "means": {
+        "direct": 32777.569352029335,
+        "league": 32776.72648112427,
+        "supervised": 33111.56571893197
+      },
+      "metric": "worst_squared_torque_error",
+      "protocol": "bdf636d43a8a8d07d90693ea3d136a173b1fc6c6142648882dc118f97005e1a0",
+      "requests": 480,
+      "score_report": "one-tooth-results",
+      "self_play_advantage": {
+        "direct": {
+          "better": 1,
+          "mean": 0.8428709050567704,
+          "per_seed": [
+            -4.545318554126425,
+            8.110971926966158,
+            -1.0370406576694222
+          ],
+          "tied": 0,
+          "worse": 2
+        },
+        "supervised": {
+          "better": 3,
+          "mean": 334.8392378076969,
+          "per_seed": [
+            326.84991432259267,
+            382.8406901349226,
+            294.82710896557546
+          ],
+          "tied": 0,
+          "worse": 0
+        }
+      },
+      "study": "one-tooth",
+      "values": {
+        "direct": [
+          32777.443843984525,
+          32779.87343899279,
+          32775.39077311068
+        ],
+        "league": [
+          32781.98916253865,
+          32771.762467065826,
+          32776.42781376835
+        ],
+        "supervised": [
+          33108.839076861244,
+          33154.60315720075,
+          33071.254922733926
+        ]
+      },
+      "view": "plain"
+    },
+    {
+      "budget_per_seed": {
+        "direct": {
+          "examples": 6144,
+          "order_recorded": true,
+          "tokens": 2203776,
+          "updates": 384
+        },
+        "league": {
+          "examples": 6144,
+          "order_recorded": true,
+          "tokens": 2203776,
+          "updates": 384
+        },
+        "supervised": {
+          "examples": 4096,
+          "order_recorded": true,
+          "tokens": 1469184,
+          "updates": 256
+        }
+      },
+      "fit_report": "one-tooth-fit-guided",
+      "fit_sha256": "5cc8fb6eaf3be55eba31081db6c17e29bf6b653b2d12c2ff7786c2a141314fd5",
+      "higher_is_better": false,
+      "means": {
+        "direct": 32707.023943208536,
+        "league": 32760.383247753893,
+        "supervised": 32782.52691583693
+      },
+      "metric": "worst_squared_torque_error",
+      "protocol": "bdf636d43a8a8d07d90693ea3d136a173b1fc6c6142648882dc118f97005e1a0",
+      "requests": 480,
+      "score_report": "one-tooth-results",
+      "self_play_advantage": {
+        "direct": {
+          "better": 0,
+          "mean": -53.359304545358704,
+          "per_seed": [
+            -46.198782193612715,
+            -83.98119636643605,
+            -29.897935076027352
+          ],
+          "tied": 0,
+          "worse": 3
+        },
+        "supervised": {
+          "better": 3,
+          "mean": 22.143668083033845,
+          "per_seed": [
+            5.188233315926482,
+            29.825832044465642,
+            31.41693888870941
+          ],
+          "tied": 0,
+          "worse": 0
+        }
+      },
+      "study": "one-tooth",
+      "values": {
+        "direct": [
+          32700.761086763716,
+          32695.074088638055,
+          32725.23665422383
+        ],
+        "league": [
+          32746.95986895733,
+          32779.05528500449,
+          32755.134589299858
+        ],
+        "supervised": [
+          32752.148102273255,
+          32808.88111704896,
+          32786.55152818857
+        ]
+      },
+      "view": "guided"
+    }
+  ],
+  "seeds": [
+    2731503,
+    2731504,
+    2731505
+  ],
+  "sources": {
+    "edit-ranking": "0ec5a8b13d80bf1efb91040372963571397339c72d121939212eab1106d2c472",
+    "one-tooth-results": "0cf30b8f0ffbcedd970130c17f9711ba36febf9b4af38fba6295f064d4226c7c",
+    "rebuild": "abceb420690d74817f401694b561a9350cc8f315a04e9fe0337df3399c6cd379",
+    "sectors": "1039a9f6f5468f24487b34d0bb4c44c50516b0e50a1166ad74b953b6b39b17a0",
+    "shims": "9f2320819650e8ffdd062c0130c80f00c39943482117683beb2c34f1dbd0641a",
+    "tooth-combinations": "157667ebe16ddd87387f9ecd007b68bcabe71f1ae2415647fc9a8768a25123aa",
+    "whole-pattern": "51ddc3da763766e2cad803352bbf95eaaa03d1230a6ea6af60c701fb6bf87887"
+  },
+  "version": "tester-effect-1"
+}

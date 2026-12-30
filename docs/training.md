@@ -79,6 +79,40 @@ A player is a GPT-OSS-120B adapter and its decision rule. Start with the **measu
 
 Read scores within each row. Shaft corrections are judged by rigid launches. The material exchanges use springs. The tooth games compare squared torque error on a stationary angular grid. Reused drawings and neighboring load ranges limit how much independent evidence these trials provide.
 
+### Does training the tester help?
+
+**For a whole gear, training against a uniform tester gave the better result in all three seeds.** Relative to stopping after supervision, self-play reduced the mean worst-load cost by 3.42%. The same number of designer updates against uniform loads reduced it by **5.16%**. The choice of comparison changes the conclusion.
+
+We went back through seven published games. Each seed has a supervised designer after four passes and two branches trained for another six. In one branch each of the eight test conditions has the same weight. In the other the opponent learns to emphasize difficult conditions. Both branches keep the worst-case part of the reward. The uniform tester can still teach robustness.
+
+The first five rows use a game score from 0 to 1. **Higher is better.** The last column counts seeds where self-play finished ahead of, tied or trailed the uniform branch. Updates refer to the designer in each branch after supervision.
+
+| Game and inputs | Cases | Updates | Supervised | Uniform | Self-play | Ahead / tied / behind |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Shims](shims.md) | 256 | 576 | 0.42285 | 0.42285 | 0.41089 | 0 / 0 / 3 |
+| [Rebuild](rebuild.md) | 384 | 528 | 0.43490 | 0.43701 | 0.43793 | 1 / 1 / 1 |
+| [Sectors](sectors.md) | 440 | 378 | 0.46956 | 0.48622 | 0.48636 | 1 / 0 / 2 |
+| [Edit Ranking, plain](edit-ranking.md) | 335 | 378 | 0.53097 | 0.54975 | 0.56132 | 3 / 0 / 0 |
+| Edit Ranking, with counts | 335 | 378 | 0.60124 | 0.60852 | 0.60205 | 2 / 0 / 1 |
+
+Shims and Rebuild use the 5 fs evaluation. Rebuild includes cases where the original machine was retained. The three material tests use the original sectors and the threshold of 2,000 ppm. We include both new Edit Ranking encodings here. Its additional comparison with the existing Sectors adapters reuses a training run.
+
+The last five rows use the mean of each request’s largest squared torque error, in (pN nm)². **Lower is better.** Rankings between games would be misleading. They allow different moves and provide different measurements.
+
+| Game and inputs | Cases | Updates | Supervised | Uniform | Self-play | Ahead / tied / behind |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Whole Pattern](whole-pattern.md) | 480 | 384 | 35,734.17 | 33,890.71 | 34,510.53 | 0 / 0 / 3 |
+| [Tooth Combinations, physical order](tooth-combinations.md) | 480 | 384 | 34,765.68 | 32,685.77 | 33,626.99 | 0 / 0 / 3 |
+| Tooth Combinations, ranked | 480 | 384 | 32,779.33 | 32,779.33 | 32,779.33 | 0 / 3 / 0 |
+| [One Tooth, plain](one-tooth.md) | 480 | 384 | 33,111.57 | 32,777.57 | 32,776.73 | 1 / 0 / 2 |
+| One Tooth, guided | 480 | 384 | 32,782.53 | 32,707.02 | 32,760.38 | 0 / 0 / 3 |
+
+Across the rows, self-play improved on supervision on average eight times. Against a uniform tester it won **8 of the 30 seed comparisons**, tied four and lost 18. Only plain Edit Ranking won all three. Giving that designer the comparison counts helped more than training the tester, and the simple net-gain rule scored 0.758 on the same cases.
+
+This is a retrospective diagnostic. Several rows share machines, loads, prompts or supervision. The counts describe the recorded runs and carry no independent-trial confidence interval. Matching updates and examples does not equalize total compute. The learning opponent needs its own gradients. Future comparisons should retain a uniform tester, publish the engineering rule and test the chosen designs on fresh geometries.
+
+Run `python -IS scripts/workshop/tester_effect.py` in the checkout. The [reader](../scripts/workshop/tester_effect.py) verifies the seven original reports, their configurations and all nine training reports, including both views in one Edit Ranking report. It checks update, example and token counts by epoch, plus training order hashes where recorded. The [per-seed results](../reports/tester-effect.json) use seeds 2731503, 2731504 and 2731505 in order. In that file, `direct` means uniform testing and `league` means self-play. Positive paired differences favor self-play in either scoring system.
+
 ### Replay one choice before loading weights
 
 With the [training dependencies](#execution) installed, these commands read the saved GPT-OSS scores in a checkout. Both start from the same 49 measurements for test request 16. One chooses all the cuts and the other chooses at most one deviation from the individual winners.

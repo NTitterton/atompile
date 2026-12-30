@@ -4093,3 +4093,9 @@ Used synthetic outcomes and synthetic decisions to test all four tables together
 Prepared a [separate review](../examples/benchmark/README.md#review-after-an-attempt) using the same progress reader as the blind practice form. The builder checks every outcome mapping against the two prompt orders. It will reproduce the published model scores before displaying them.
 
 In an independent Spark directory, the two synthetic checks passed. A third will run once the review contains the measured answers. Verified all 13 event and order combinations in a browser DOM test with made-up scores. Checked six saved attempts ranging from one to 672 answers against the standard Python scorer. Every primary score matched, including forfeited repairs.
+
+## 2026-12-30 · Compare self-play with the same number of designer updates
+
+Checked the [ten comparisons](training.md#does-training-the-tester-help) from seven published games. Both branches matched on updates, examples and token counts at every epoch in all 30 runs. Self-play beat its uniform branch eight times, tied four times and trailed 18 times. The only sweep for self-play was Edit Ranking with plain inputs. Whole Pattern improved from 35,734.17 after supervision to 34,510.53 under self-play, while the uniform branch reached 33,890.71. Lower costs are better.
+
+The Spark reproduced the summary twice and passed six checks, including changes to one branch’s training order, token, update or example count. This is a retrospective comparison across related experiments. There is no pooled score across physical objectives.
