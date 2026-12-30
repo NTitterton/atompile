@@ -1,0 +1,27 @@
+# Does GPT-OSS use the launch report?
+
+On **60 of 128** new drawings, the [Launch Repair ensemble](launch-repair.md#how-often-did-the-designers-agree) chose action 31. This changes tooth 10, counting from zero, to the middle of its three legal alternatives. A position preference can work if the same tooth often causes trouble. It does not show whether the player uses the report of which starts failed.
+
+The [diagnostic plan](../configs/launch-feedback.json) came **after seeing the submitted actions**. The launch simulations had started. We had not seen their outcomes. Nothing here revises the original players, the primary comparison against the training table or the AtomBench tasks.
+
+## Fix the index or break its link to the drawing
+
+1. Always choose index 31. This control uses the most frequent ensemble choice on the 128 evaluation drafts.
+2. Always choose one index learned from training. Maximize total additional starts after fallback on the 512 training drafts. Retain the first index in a tie.
+3. Give each draft a uniformly reassigned action from the same player's 128 submissions. Take the exact mean over permutations. Each index still occurs just as often. Only its relationship to a particular drawing is lost. This control allows the legal digit to depend on the original cut at that position.
+
+For the third comparison, one draft's expected gain is the sum of its gains for 48 actions, each multiplied by the fraction of submissions choosing that action. Under a uniform permutation each of the 128 entries is equally likely at each position. The mean of these expectations is exact even though the action assignments are dependent. Compare each player to its own frequencies. Keeping a useful link to the drawing could reflect the original digits, the launch feedback or both.
+
+## Change the evidence but keep the drawing
+
+Change only the 128 pass bits. Keep the original options, prompts, order, batches, model and decision rule. A trained designer uses its score relative to GPT-OSS on that same altered input. Each decision still costs one attempt. Grade the chosen repair against the **real** outcomes at the 20 fs screening step.
+
+| Feedback | What changes? | What is preserved? |
+| --- | --- | --- |
+| Next drawing | Borrow the complete report from the next of 128 drafts, wrapping at the end | Set of measured reports |
+| Opposite openings | Shift each row by eight positions | Passes within each of the eight starting conditions |
+| All pass | Set every flag to one | Length, formatting and cut digits |
+
+Load GPT-OSS-120B twice for each check. The 16 familiar examples at the end retain their original inputs. Require their readouts to agree with the original run and exclude them from the comparisons. Keep all three training seeds together within each new drawing.
+
+A changed choice tells us the input affected the decision. A lost gain tells us that change mattered under this simulator. One permutation provides one comparison, and fictitious reports may be unfamiliar. These checks cannot prove the system has learned the dynamics of the gear.

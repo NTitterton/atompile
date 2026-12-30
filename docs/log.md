@@ -5073,3 +5073,7 @@ The [tables](exchange-tables.md) and [twelve adapters](open-exchange.md#try-an-e
 ## 2026-12-30 · Choose the launch repairs
 
 Two independent passes through GPT-OSS-120B reproduced all 96,768 readouts on 128 new drafts and 16 separate examples. The three self-play designers agreed on 72 new drawings. Their ensemble and the training-only table chose the same alternative on 31. The [choices](launch-repair.md#how-often-did-the-designers-agree) and training digests fix the edits for the shorter time steps and direct-contact checks. The new repairs still need to be measured.
+
+## 2026-12-30 · Separate tooth preference from feedback
+
+After seeing the [committed edits](launch-repair.md#how-often-did-the-designers-agree), we set up [three input checks and three controls](launch-feedback.md). The alternatives are in simulation. No outcomes have been read. This secondary analysis leaves the initial comparison and scoring rule unchanged.

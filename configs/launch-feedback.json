@@ -1,0 +1,27 @@
+{
+  "version": "launch-feedback-1",
+  "study": "Secondary controls for Launch Repair suggested by the concentration of submitted moves. The first test is already running. Its reported comparison and the AtomBench track stay unchanged.",
+  "picks": "9f219fc5a1eeac26f0be7c60bd0dc35be54c5f1805ae8261523c0f9446d4cc31",
+  "fit": "26063a178a33cc2fffc732a048352f089a213e1fab8b039dd560a0e8fab30f61",
+  "inputs": "7296c87b2a8ef0e8e28c98c6336a71740839980a667ea3e6046a3c857677a973",
+  "fresh": 128,
+  "example": 16,
+  "modes": [
+    "next",
+    "opposite",
+    "ones"
+  ],
+  "sentinel": "Preserve the original 144-drawing order and untouched 16 familiar examples as a numerical check. Every example logit must match the original in every run. Exclude them from all contrasts.",
+  "interventions": [
+    "For row i of the 128 fresh drafts, display all readings from (i+1) mod 128.",
+    "For each draft and condition rotate the 16 openings by eight positions. Each row retains the original pass count.",
+    "Show all 128 starts as passing, retaining the drawing. This is a deliberately uninformative input and can be outside the distribution."
+  ],
+  "decisions": "Keep all sixteen draft digits and all model and decoder settings fixed. Subtract the new base logits for that same input from each trained model. Repeat each pass from the full checkpoint and require matching scores. Compare changes in the one chosen move, with changes in tester condition reported separately.",
+  "fixed": {
+    "mode": 31,
+    "training": "Select one constant action index with the greatest total gain with fallback on the 512 training drafts. Earliest index wins a tie.",
+    "mixture": "For each original policy, average its gain over a uniform random permutation of its 128 selected action indices among drafts. Compute the expectation exactly, retaining the same action histogram. Rank refers to the three legal cuts at a position."
+  },
+  "scoring": "Score submitted actions on actual outcomes, never on the altered input. Use only the 20 fs estimate. Record mean gain with fallback, raw changes and paired comparisons. Average seeds within a draft. Evaluate all conditions and report gains and losses. No changes to the registered primary comparison and no selection using test outcomes."
+}
