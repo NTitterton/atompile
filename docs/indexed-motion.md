@@ -149,3 +149,11 @@ The [search history](../reports/motion-search.json.gz) covers 6,656 patterns and
 | Mixed, control | `0000000000100000` | 111 | 47 | 109 |
 
 The primary candidate has a predicted advantage of eight starts over repeating cut 0, all in the same 128-start panel. The two **estimated** fine steps are 5 and 1.25 fs. A separate direct calculation at these steps determines whether the improvement survives. Only the first pattern can win the registered comparison.
+
+### Which version produced the launch records?
+
+The first runs use the [measurement driver](https://github.com/NTitterton/atompile/blob/704a2212758c9f9252d39a36e40155d6963d1c35/src/nanollm/workshop/motion_trials.py) with SHA-256 `8d571a8c28927183c4ddda38baf9b50278873746dbc7985c0e5c8291169dcc95`. We found a reporting mistake while the finer launches were running. The original code tried to combine two fields named `reference`, which would raise an exception when assembling the summary. The integration, admission criteria, predictions and scoring functions are unchanged.
+
+The [updated writer](../src/nanollm/workshop/motion_trials.py) keeps the control report digest in `reference` and the sixteen-digit control in `reference_pattern`. `driver` identifies the acquisition code and `reporting` identifies the code that wrote the summary. Every raw group, including its repeat, must agree on the exact acquisition driver.
+
+For a fresh run use one version through both passes and `record` into an empty output location. To match the collection identity of the initial measurements, use the linked version for `measure` and `repeat`, then the updated writer for `record`, `verify` and `check`. The verifier accepts only the known initial driver or the current driver. It still compares every other source, configuration and measurement without an exception.

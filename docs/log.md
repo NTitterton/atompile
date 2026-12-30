@@ -4563,3 +4563,7 @@ While the final refined trial repeats, [specify a second observer](torque-readin
 ## 2026-12-30 · Measure one angle history at a time
 
 The new [observer and scorer](torque-reading.md#run-one-observer) accept only 151 relative angle measurements and their times. A stored copy of each rule must match its stateless evaluation through the portable reader. Checked the fits against independent least squares and exact synthetic spring responses. The Spark passed 92 tests. Four checks await complete samples or export.
+
+## 2026-12-30 · Keep both control identities in the launch report
+
+While assembling the reader I found two fields named `reference` that would collide in the direct report. The [correction](indexed-motion.md#which-version-produced-the-launch-records) keeps both values and both software digests. Tested it in a separate Spark directory with 1,536 earlier launches in place of the six proposals. The suite passed 35 checks. One awaits the new direct results. The running driver, original control panel and published predictions were left intact.

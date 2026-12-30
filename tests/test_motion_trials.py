@@ -1,6 +1,7 @@
 """Locks, reversed groups, prediction bits and the 128-start comparison."""
 
 from copy import deepcopy
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -99,3 +100,50 @@ def test_replay_direct_launches():
         assert word in report["names"]
         total = sum(sum(q.values()) for q in r["starts"]["passed"].values())
         assert total == r["versus_reference"]["both"]["passed_candidate"]
+
+
+def test_separate_motion_references():
+    control = {"reference": t.CONTROL, "driver": t.ORIGINAL_DRIVER}
+    chosen = {"roles": {"primary": "1" * 16}}
+    score = {"reference": t.grade.REFERENCE, "primary": {"change": 1}}
+    x = t.combine(control, chosen, score)
+    assert x["reference"] == control["reference"] and x["reference_pattern"] == score["reference"]
+    assert x["improved"] and x["driver"] == t.ORIGINAL_DRIVER
+    assert x["reporting"] == t.digest(Path(t.__file__)) and x["reporting"] != x["driver"]
+    with pytest.raises(ValueError):
+        t.combine(control, chosen, {**score, "reference": "2" * 16})
+    stamp = {"driver": x["reporting"], "reference": t.CONTROL}
+    assert t.collection(stamp, t.ORIGINAL_DRIVER) == control
+    assert t.collection(stamp, x["reporting"]) == stamp
+    with pytest.raises(ValueError):
+        t.collection(stamp, "f" * 64)
+
+
+def test_control_grid_as_standin(monkeypatch):
+    """Exercise the actual merge with 128-start controls in place of the pending new runs."""
+    if not t.m.REPORT.exists():
+        pytest.skip("Control not available")
+    spec = t.m.f.settings()
+    plan, records = t.m.archive("check", None, None)
+    candidates = sorted(t.grade.old.unpack(plan, spec, records))
+    words = [k for k in candidates if k != t.grade.REFERENCE][:6]
+    subset = [r for r in records if r["key"][2] in words]
+    drawings = {k: plan["drawings"][k]["drawing"] for k in words}
+    sample = dict(drawings=drawings, roles={"primary": words[0]})
+    # Use the real assemblies and both complete integration steps. Keep the
+    # original reference alone in the comparison to avoid reusing candidates.
+    first = t.grade.old.unpack
+
+    def reference(*args):
+        data = first(*args)
+        return {t.grade.REFERENCE: data[t.grade.REFERENCE]}
+
+    monkeypatch.setattr(t.grade.old, "unpack", reference)
+    monkeypatch.setattr(
+        t, "predictions", lambda _: {w: {"paired": np.ones(128, dtype=bool)} for w in words}
+    )
+    stamp = {"names": words, "driver": t.ORIGINAL_DRIVER, "reference": t.CONTROL}
+    report = t.evaluate(stamp, sample, subset)
+    assert report["recorded"] == 1536 and report["reference"] == t.CONTROL
+    assert report["reference_pattern"] == "0" * 16
+    assert report["primary"]["total"] == 128 and report["primary"]["passed_reference"] == 111

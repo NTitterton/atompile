@@ -15,6 +15,9 @@ PHASES = m.PHASES
 SUMMARY = Path("reports/motion-trials.json")
 RECORDS = Path("reports/motion-trials.json.gz")
 CONTROL = "8743ee007f2768696f2f1f7386367be680f76a664072063df3f435377c75540f"
+# The initial collection preceded a fix to the summary field names. The
+# collection and the scorer have separate identities. Never mix drivers.
+ORIGINAL_DRIVER = "8d571a8c28927183c4ddda38baf9b50278873746dbc7985c0e5c8291169dcc95"
 
 
 def prepare(pin, simulate):
@@ -113,7 +116,28 @@ def evaluate(stamp, selection, rows):
     primary = outcome["primary"]
     if primary["total"] != 128 or primary["passed_reference"] != 111:
         raise ValueError("Changed reference launches")
-    return dict(**info, roles=selection["roles"], improved=primary["change"] > 0, **outcome)
+    return combine(info, selection, outcome)
+
+
+def combine(info, selection, outcome):
+    if info["reference"] != CONTROL or outcome["reference"] != grade.REFERENCE:
+        raise ValueError("Changed control report or tooth pattern")
+    fields = dict(outcome)
+    fields["reference_pattern"] = fields.pop("reference")
+    return dict(
+        **info,
+        reporting=digest(Path(__file__)),
+        roles=selection["roles"],
+        improved=fields["primary"]["change"] > 0,
+        **fields,
+    )
+
+
+def collection(stamp, captured):
+    """Pin every group to the same acquisition source, independent of reporting."""
+    if captured not in (stamp["driver"], ORIGINAL_DRIVER):
+        raise ValueError("Unknown motion trial driver")
+    return {**stamp, "driver": captured}
 
 
 def archive(phase, root, pin, reserve, summary=SUMMARY, records=RECORDS):
@@ -128,6 +152,14 @@ def archive(phase, root, pin, reserve, summary=SUMMARY, records=RECORDS):
     if recording and (summary.exists() or records.exists()):
         raise ValueError("Use fresh output paths")
     stamp, selection = prepare(pin, False)
+    if phase == "check":
+        driver = search.load(summary)["driver"]
+    else:
+        # Read only the driver identity here. collect checks every byte of
+        # every group against the complete stamp, including this first group.
+        first = next(iter(grade.old.cases(stamp["names"])))
+        driver = m.common.read(m.path(root, PHASES[0], first), m.f.LIMIT)["run"]["driver"]
+    stamp = collection(stamp, driver)
     rows = m.common.read(records, m.common.LIMIT) if phase == "check" else m.collect(root, stamp)
     result = evaluate(stamp, selection, rows)
     if recording:
