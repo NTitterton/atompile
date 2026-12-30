@@ -4195,3 +4195,7 @@ Reproduced the [Load Feedback schedule](../reports/load-feedback-plan.json) twic
 ## 2026-12-30 · Pair Trial data and adapters
 
 Published the [trial tables](pair-tables.md) and [twelve GPT-OSS-120B adapters](training.md) as the public Hugging Face branches `pair-trial` and `pair-designers`. Replayed 2,088,960 stored scores, verified both downloads and recovered the same policy choices and training measurements. Across the follow-up branches the [file audit](../reports/hub-research-check.json) now covers 3,121 files and 13,889,892,532 bytes. The [table guide](../examples/data/tables.html) passed the mobile and desktop checks on all 695 splits. The original release is unchanged.
+
+## 2026-12-30 · Keep the last query in view
+
+The extra line in [Load Feedback](load-feedback.md) puts 269 of 1,024 training prompts over the old 384-token limit. Verified all 450,560 legal continuations on Spark with a 400-token input. The longest actual prompt takes 386 positions. The new test will use the same width for both formats. The answer vocabulary and causal markers match Pair Trial. No text was shortened or removed.

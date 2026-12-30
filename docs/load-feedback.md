@@ -57,3 +57,20 @@ python "$job" pack "$@" --verify
 ```
 
 Reverse both angular and load order for the repeat. The entire signed table and stop codes must agree exactly after restoring order. At four angles in each table, compare an assembled gear against the calculation using local contributions. Require identical stop codes and at most one tick of rounding difference on the other readings. The 18,432 full-gear checks include one draft and three changing drawings per table. These are two runs on one host.
+
+## What fits in the context?
+
+The new training prompts use 383 to 386 tokens through the final marker. The previous 384-position array would exclude 269 rows. Keep the wording fixed and pad on the right to 400 positions for the informed training run and for **both** prompts in the test. The earlier weights were trained with padding to 384. The extra padding comes after every readout. We keep the model, batch size and update counts fixed. The new training run processes more tokens.
+
+The [query check](../scripts/workshop/feedback_queries.py) verifies every legal continuation with the GPT-OSS tokenizer. Each of 16 starting positions has 27 possible pair codes. The tester has eight load codes. No answer is inserted before another question.
+
+Use the [CUDA setup](training.md) with the same GPT-OSS-120B checkpoint. Run from the repository root. Supply a fresh cache folder under `$WORK` to create the hidden states. For a new set of prompts, generate the manifest with `--record` before running verification.
+
+```sh
+job=scripts/workshop/feedback_queries.py
+python "$job" tokens --checkpoints "$CK" --verify
+tokens=$(sha256sum reports/load-feedback-training.json | cut -d' ' -f1)
+set -- --checkpoints "$CK" --tokens "$tokens" --cache "$WORK/load-feedback-prefix"
+python "$job" prefix "$@" --record
+python "$job" prefix "$@" --verify
+```
