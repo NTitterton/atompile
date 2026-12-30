@@ -5081,3 +5081,7 @@ After seeing the [committed edits](launch-repair.md#how-often-did-the-designers-
 ## 2026-12-30 · Check the intervention inputs
 
 The best constant action on 512 training drafts matches the most frequent evaluation choice, index 31. Both controls will give the same number. The Spark tokenized each [altered report](launch-feedback.md#check-the-inputs) and checked the 16 familiar examples remained unchanged. The CPU comparison agrees with an exhaustive permutation test on a small fixture. An initial test applied the half-turn to the untouched examples as well. Restricting that assertion to the 128 intended rows restored the check. No altered model submissions have run yet.
+
+## 2026-12-30 · Place a gear pair from the installed package
+
+[Replay the first placement](training.md#try-the-placement-model) or propose one by hand. The Spark matched 19 scalar fields on all 11,700 settings against both AtomPile and Machines. The five-proposal design and 15,824 coordinates matched the existing workflow byte for byte. Code 302 passed 15/36. The best of five, 301, passed 16 and ranked fourth by utility. The 75-way comparison happens after selection. The best possible count on this brief was 18. A clean wheel ran the CPU replay, the manual choice and the comparison without Torch. Live inference remains a separate check.

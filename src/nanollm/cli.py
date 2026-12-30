@@ -16,7 +16,7 @@ MODELS = Path("weights")
 CACHE = Path(".local")
 
 
-START = ("demo", "turns", "joint", "bevel", "compose", "query")
+START = ("demo", "place", "turns", "joint", "bevel", "compose", "query")
 MORE = {
     "Design a pair": "design cuts carve synthesize",
     "Revise a design": "repair rebuild steady optimize retrofit engineer revise",
@@ -70,7 +70,12 @@ def parser():
         "--workers", type=int, default=2, help="Concurrent challenge trials from 1 to 12"
     )
 
-    for name in dict.fromkeys((*START[1:], *product.COMMANDS)):
+    from . import placement
+
+    placement.configure(command)
+    for name in dict.fromkeys((*START, *product.COMMANDS)):
+        if name not in product.COMMANDS:
+            continue
         product.configure(command(name, product.COMMANDS[name]), name)
 
     for name in ("bearing-control", "ask"):
@@ -190,7 +195,11 @@ def build(args):
 def run(args):
     from dataclasses import asdict
 
-    if args.cmd == "demo":
+    if args.cmd == "place":
+        from .placement import run as place
+
+        place(args)
+    elif args.cmd == "demo":
         from .demo import run as demo
 
         demo(args.dest, args.program, args.challenge, args.workers)

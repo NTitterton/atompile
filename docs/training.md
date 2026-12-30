@@ -295,6 +295,50 @@ Ran a separate [three-seed CPU replay](../reports/format-probe.json) on the same
 
 Selected 0.10 for the attention league. This preserves the original data, opponent schedule, supervised loss and selection weights. The projection comparison and its self-play control remain unchanged. Rerun the probe with `OMP_NUM_THREADS=1 python scripts/format_probe.py --root runs/format-cpu`. To reproduce the original decoder plan, supply `--config configs/continuation.json` and a separate output directory to the decoder scripts.
 
+## Try the placement model
+
+**Can you beat 15 passes in 36 starts?** Put an eight-tooth gear on a parallel shaft beside a sixteen-tooth gear. Choose the spacing, axial offset and starting tooth offset. The same setting has to work under small placement errors, two loads and two speeds. These are warm, two-pitch tests from the S8–S16 training family. This example is for learning the tool.
+
+The installed package includes the recorded GPT-OSS decision, Tom Moore’s two parts and 11,700 measurements in [a compact table](../examples/drive/placement.npz). Start with a fresh output directory. The first two commands run offline without Torch or a C compiler. Choose your own three digits before opening `menu.json` from the last command.
+
+```sh
+nanollm place first --no-xyz
+nanollm place mine --opening 220 --no-xyz
+nanollm place five --budget 5 --compare-all
+```
+
+Read the prompt in `first/design.json`. For [this request](../configs/beam.json), X increases spacing from 78.25 Å in 0.50 Å steps. Y increases axial offset from −4 Å in 2 Å steps. X and Y each range from 0 to 4. Z selects 0, 1 or 3 follower teeth with digits 0, 1 or 2. Keep leading zeros. `220` repeats the trial in the prompt. Replace it and choose a new folder to try again.
+
+| Who chose | Code | Passes at the nominal setting | Passes across 36 settings | Rank by utility |
+| --- | --- | --- | ---: | ---: |
+| Trial shown to the model | 220 | No | 3 | 65 |
+| GPT-OSS with the placement adapter | 302 | No | 15 | 28 |
+| Best utility among its first five proposals | 301 | Yes | 16 | 4 |
+| Best utility across all 75 choices | 440 | Yes | 18 | 1 |
+
+Twenty-five placements pass at the nominal setting. **None passes all 36.** The model sees the trial, never the alternatives’ scores. `--compare-all` writes the complete menu after selecting a design. Utility gives the worst score half the weight, the nominal score a quarter and the mean score a quarter. Ranking by the number of passing cases can give a different answer.
+
+- `design.json` records each attempt, the chosen placement, proposal probabilities when present and whether it passed every condition.
+- `conditions.json` reports each launch, including collisions and missing readings. The 36 settings cross three spans, three axial offsets, two loads and two speeds. The command looks up earlier simulations and recomputes the score.
+- With a C11 compiler and without `--no-xyz`, the command seats the chosen pair and writes `design.xyz` in Å when seating succeeds. The selected five-proposal drawing contains 15,824 atoms. A loaded, stationary pose does not guarantee motion.
+
+### Make a fresh prediction
+
+Use a free GPU and the [CUDA environment](#execution). The pinned GPT-OSS-120B base files occupy 65.28 GB on disk. In the checkout, download only those files if missing. Verify the adapter independently before inference. Set the offline flags **after** downloads. Make the include and Triton cache paths absolute as in the setup instructions.
+
+```sh
+export PYTHONPATH="$PWD/src"
+python scripts/models.py gpt-oss --weights --max-gb 66 --reserve-gb 100
+export HF_HUB_OFFLINE=1 USE_HUB_KERNELS=0
+python -m nanollm.cli place live --adapter artifacts/snapshots/v1/nanollm --budget 5 --compare-all
+```
+
+The path above assumes the [original adapter](#v1-adapter-snapshots). Pass `--checkpoints PATH` if the parent of `gpt-oss/REVISION` is elsewhere. On a prepared CUDA host the live command needs the placement adapter and base model, with no separate AtomPile checkout. The worker loads a single local checkpoint and uses the same 75-action prompt as the recording.
+
+For another task, copy the `brief` object from [beam.json](../configs/beam.json), change `goal` to `reaction` or `tracking`, and pass `--brief request.json` with `--adapter` or `--opening`. Keep S8–S16. The included table also covers signed loads ±360 and ±810 pN nm and both 18 and 54 ps per pitch. A changed request requires a new prediction or a manual move. Use [the full workspace](data.md#run-a-design-episode-from-a-snapshot) for other gear pairs.
+
+To verify the offline measurements, run `python scripts/placement_table.py PATH_TO_MACHINES` in a checkout with nanoLLM installed. It checks the three source hashes, reads all trajectories and compares each entry in 19 arrays. Add `--write new.npz` to rebuild the extract. On the Spark, [the original command](#replay-the-proposals-on-a-cpu) and the compact five-proposal run produced byte-identical design reports and coordinates.
+
 ## Run one design on the Spark
 
 On a prepared Spark, start in the checkout with a free GPU, the pinned GPT-OSS checkpoint under `.local/checkpoints`, the [GPU environment](#execution), the reference parts and the [motor adapter](#v1-adapter-snapshots). The 120B checkpoint uses much of the Spark’s unified memory. Run it separately from other large model servers. A [timed session](../reports/session.json) spent about six minutes loading the backbone. For a quick test, [replay the existing prediction on a CPU](library.md#watch-both-motors-on-the-same-clock).

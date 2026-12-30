@@ -166,6 +166,9 @@ exclude = ["**/*.so", "**/*.dylib", "**/*.pyd", "**/*.pyc", "**/__pycache__/**"]
 "weights/gear-lookup.json.gz" = "atompile/_assets/weights/gear-lookup.json.gz"
 "weights/gear-motor-lookup.json.gz" = "atompile/_assets/weights/gear-motor-lookup.json.gz"
 "configs/beam.json" = "atompile/_assets/configs/beam.json"
+"examples/drive/placement.npz" = "atompile/_assets/examples/drive/placement.npz"
+"configs/models.json" = "atompile/_assets/configs/models.json"
+"examples/recordings/drive.json" = "atompile/_assets/examples/recordings/drive.json"
 "third_party/Diamond_Machine_Parts.LICENSE" = "atompile/_assets/third_party/Diamond_Machine_Parts.LICENSE"
 
 [build-system]
