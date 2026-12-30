@@ -4531,3 +4531,7 @@ The [Gear Recovery reader](gear-recovery.md) keeps the 96 earlier service cycles
 ## 2026-12-30 · Carry each release into the next push
 
 The [sequence experiment](load-sequences.md) will use the original missed return, the extra preparation and the shared GPT-OSS choice of edit 63. Track departures from the previous zero and from the first one. Keep all 48 cycles in the score, even if a failure stops a path early. The prepared and edited comparison panels are still under way. Their grades did not inform this plan.
+
+## 2026-12-30 · The cue changes designs but leaves every top load at seven
+
+Both passes on the Spark agreed on 15,866,880 [Load Feedback](load-feedback.md#which-choices-changed-before-scoring) outputs. In the matched self-play runs the proposed trial changed in 1,057 of 2,880 comparisons. The tester named the same load in all four crossings. There were 46 passing tests and one awaiting scores. Freeze Best Reply decisions on the same requests before using the trial data.

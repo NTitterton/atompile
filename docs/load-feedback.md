@@ -166,3 +166,18 @@ Self-play with the cue improved the original training score for one seed and los
 The Spark spent 1,000 seconds encoding the new training prefix and 1,076 seconds fitting the three seeds. Each adapter has 331,776 trainable parameters. The audit recomputed the recorded objectives across all 3,072 update steps with a maximum absolute difference in the checked means of 4.45 × 10⁻¹⁶ or less. [Original training record](../reports/pair-trial-fit.json) · [New training record](../reports/load-feedback-fit.json)
 
 [What did the testers learn?](load-incentives.md#did-anything-change-when-the-top-choice-stayed-the-same) A comparison of their full distributions against the best constant response and a different optimal response to each designer explains why the top choice alone is an incomplete measure.
+
+## Which choices changed before scoring?
+
+We froze the [submitted designs and load choices](../reports/load-feedback-choices.json) on 960 requests. All 15,866,880 float32 outputs agreed exactly on two Spark passes, including the base model and the crossed prompts. No designer tied at its best trial. There are 2,880 self-play decisions per row when pooling the three seeds.
+
+| Training prompt | Prompt at test | Different from additive | Different from uniform opponent | Tester chose load 7 |
+| --- | --- | ---: | ---: | ---: |
+| Plain | Plain | 2,276 | 233 | 2,880 |
+| Plain | With cue | 2,231 | 283 | 2,880 |
+| With cue | Plain | 2,279 | 227 | 2,880 |
+| With cue | With cue | 2,315 | 279 | 2,880 |
+
+Switching from the plain design and plain prompt to both trained and prompted with the cue changed **1,057** of the 2,880 self-play proposals. Holding the weights fixed and changing only the prompt changed 986 decisions with plain training and 1,068 with cue training. The tester’s most likely load never changed. Whether the probability distribution became more useful requires the physical results.
+
+The [Best Reply comparison](best-reply.md) uses the same prompts and training starts. Freeze its choices too before opening trial scores.
