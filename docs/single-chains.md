@@ -175,7 +175,14 @@ python scripts/workshop/try_chain.py --index 439 --player isolated-direct-273150
 
 ## Predict an exchange on a new drawing
 
-The adapter edition is in preparation. The following commands describe how to use the finished release.
+Download the [24 adapters and score dictionary](https://huggingface.co/nicktitterton/nanollm/tree/chain-players). The CPU lookup only needs the chain package. For the training and evaluation replay also fetch the original Open Exchange tables.
+
+```sh
+python scripts/download_experiments.py chain-players
+export MODEL=3c03bb89abf51354fecf40005ae11162befc40dc0cbe6cc563b6368f0b7b63be
+# To replay the training and evaluation audit
+python scripts/download_experiments.py open-exchange
+```
 
 Save one [Open Exchange inventory](exchange-tables.md) as `gear.json`. It lists the admissible chains, their estimates and the legal pairs in physical order. The proposer accepts this inventory as input. Check the physical validity of those pairs separately.
 

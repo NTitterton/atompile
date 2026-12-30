@@ -407,6 +407,7 @@ HEADS = {
     "joint-head": JOINT_HEAD,
     "motor-repair": MOTOR_EDIT,
     "drive-selector": DRIVE_SELECTOR,
+    "chain-players": CHAIN_PLAYERS,
     "exchange-players": EXCHANGE_PLAYERS,
     "feedback-designers": FEEDBACK_DESIGNERS,
     "pair-designers": PAIR_DESIGNERS,

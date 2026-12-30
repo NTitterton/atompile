@@ -5161,3 +5161,7 @@ Installed a wheel in a clean directory on the Spark. Restored nine editions from
 The [offline gallery](../site/README.md) now has 28 pairs. Added seven measured drawings, 56 static trials and 14 motion replays. The [new samples](gallery-motion.md#the-trimmed-gears) repeated on the Spark and matched the full records. Moves 42 and 163 fill the same six sites. The enlarged chains show which six were removed.
 
 The browser recovered all atoms and bonds from all 28 downloads, checked 392 signed grades and matched all 50 launches in both graphics modes. We checked the new comparison down to 320 pixels wide. One packaging test first reported that the isolated copy lacked the existing trim study page. It passed with that page present. All 29 gallery and motion tests passed.
+
+## 2026-12-30 · Release Chain Players for independent use
+
+Published [Chain Players](https://huggingface.co/nicktitterton/nanollm/tree/chain-players) as a research edition. Verified the complete anonymous download, all 24 adapters and the score lookup. The [paired results](single-chains.md) preserve a strong negative finding. The fixed estimate reached the required stiffness increase on 318 of 440 test drawings. Guided self-play reached it on 38 of 1,320 attempts. All 96 release checks passed and the browser reproduced the same 911 table splits at both screen widths.
