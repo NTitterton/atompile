@@ -58,6 +58,14 @@ The endpoints may no longer tie, so measure the extra RMS error above the **wors
 
 For a second test, include the entire [set of optima](../reports/direction-changes.json) and [three reversible candidates](../reports/reversible-teeth-plan.json) in the trial. The union contains 25 distinct gears. At each whole percentage from 0 to 100, compare the original prediction against the best measured gear among all 25. Repeat for the two uniform candidates and compare the original recommendations with each other. Record ties, misses and the largest penalty from using a prediction. These 101 settings share the same contact data.
 
+### Did the two-edit shortcut transfer?
+
+**Yes, on the eight endpoint combinations.** The two endpoints separated slightly, at 172.770236 and 172.770308 pN nm. Relative to the higher error, moving one tooth at a time raised the peak by 0.769849 pN nm. Allowing two simultaneous changes cut that rise to **0.005862 pN nm**, a reduction of 99.24%. The earlier paths still attained the lowest peaks among these eight drawings. Three changes can move directly between the endpoints. The [record](../reports/path-transfer.json) includes `fraction_saved` on the squared cost scale. The percentage here uses the RMS increases.
+
+All 204,800 equilibrium readings across the 25 complete gears resolved and [matched in reverse order](../reports/path-transfer.json.gz) on the Spark. Each of the 101 earlier predictions with freely chosen teeth still tied or beat every measured challenger at its assigned load mixture. The corresponding constrained prediction always matched the better of the two uniform candidates.
+
+At positive shares from 0% through 59%, independent cuts beat the uniform choice. From 60% through 100% the two recommendations were identical. The largest reduction in RMS error was **1.21%**, from 175.387 to 173.266 pN nm, when every load was negative. Those 101 comparisons reuse numerical measurements from the same gears. They test selection within the fixed panel and say nothing about whether a different design would transmit useful torque in motion.
+
 ### Repeat the full-gear check
 
 Set `FRESH` to a new work directory. Use the [compiled contact kernel](../AGENTS.md#checks) and the script below. Use `record` before `verify` only for fresh report destinations. The final `check` reads the released measurements.

@@ -5093,3 +5093,7 @@ The Spark repeated all 884,736 estimates in reverse order. On 128 new drawings t
 ## 2026-12-30 · Compare both shorter launch steps
 
 On 128 new drawings the training table gained 424 starts under the [two-step rule](launch-repair.md#which-wins-survived-both-steps) and the self-play ensemble 291. The latter kept 52 of its 74 earlier wins. Fifteen reversed, seven tied and 18 others became wins. The Spark matched 91,136 runs in reverse. The two integration steps disagreed on 997 of 45,568 labels including the separate uniform example. The direct force comparison remains separate.
+
+## 2026-12-30 · Remeasure the edit paths on a new angular grid
+
+The Spark repeated 204,800 full-gear readings with no missed equilibrium. The [one-tooth path](tooth-path.md#did-the-two-edit-shortcut-transfer) rose 0.769849 pN nm above the worse endpoint. Two changes together reduced the peak increase to 0.005862. Across 101 load mixtures the old choices still minimized error within the measured panel. Independent cuts improved on the uniform recommendation at 60 mixtures and matched it on the others.
