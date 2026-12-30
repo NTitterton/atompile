@@ -4659,3 +4659,7 @@ Added exact two-player updates over all 384 legal edit and tester pairs per ques
 ## 2026-12-30 · Keep the original local shape
 
 Fixed a separate exploratory test of edits 16, 19, 20 and 87. The [four exceptions](steady-patch.md) passed the known cycle and looked like A both before the push and after release. Use 92 new cases and four checks. No change to the original shortlist. Pilot reproduced both reference shapes and all four geometries.
+
+## 2026-12-30 · A compact static pass
+
+[Balanced Rim](balanced-rim.md) completed both traversals and independent checks for 68 drawings. Four passed. Only CD passed within both the 82.5% mass cap and 0.05 Å shaft limit. It weighs 112,412.754 Da as a pair, with a 39.91450 millidegree peak. Six trials remained unresolved.

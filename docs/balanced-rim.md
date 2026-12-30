@@ -67,3 +67,24 @@ Each proposed edit starts from the same full repair. The [reconstruction code](.
 ## Which changes come from the teeth?
 
 With the carbon deletions held fixed, 28 of the 32 controls have valid versions with **both** rim profiles. [Pair those versions](balanced-gears.md#how-to-compare-teeth-at-fixed-interior) using the carbon labels on profile 963. Check both decisions, then compare signed deflections among pairs with complete measurements.
+
+## One repair clears both limits
+
+**CD**, the control that restores just chains C and D, was the lightest static pass in the [tested set](../reports/balanced-rim.json). The pair weighed **112,412.754 Da** at a follower diameter of 10.4155 nm. That is 82.453% of the reference pair. The center was 0.04927 Å from the shaft and 0.02354 Å from the original center. Its peak twist over four pushes was 39.91450 millidegrees, just 0.08550 below the upper limit.
+
+| Filter on the 68 measurements | Tested | Passed | Failed | Unresolved |
+| --- | ---: | ---: | ---: | ---: |
+| Original and combined drawing limits | 68 | 4 | 58 | 6 |
+| Also within mass budget | 57 | 3 | 49 | 5 |
+| Also within shaft limit, any mass | 37 | 2 | 31 | 4 |
+| Within both mass and shaft limits | 36 | 1 | 31 | 4 |
+
+Every resolved failure bent too far at least once. There is no basis for calling CD the lightest possible design. We measured only 68 of 1,289 admissible drawings.
+
+### What would a spring or balance ranking have picked?
+
+At the same mass and composition as CD, the best spring estimate selected a drawing that twisted 40.00346 millidegrees, just outside the limit. Its center was also too far from the shaft. The best centered drawing had a 0.02554 Å offset and twisted 40.10579 millidegrees.
+
+Across 24 compositions both rules picked the same drawing four times. Two other pairs had unresolved results. Among the 18 distinct fully resolved pairs, the spring selection twisted less 13 times, with a median difference of −0.171 millidegrees. Only the spring pick passed in one pair, only the shaft pick in one other, and neither in the remaining sixteen.
+
+See the [raw cycles](../reports/balanced-rim-loads.json.gz), [load summary](../reports/balanced-rim-loads.json) and [independent checks](../reports/balanced-rim-audit.json). The [drive comparison](compact-drive.md#what-happened-on-the-brake) asks what happens when CD has to turn against a brake.

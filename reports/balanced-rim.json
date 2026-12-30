@@ -1,0 +1,1450 @@
+{
+  "version": "balanced-rim-result-1",
+  "rules": "4df7790bf758c96d729ee46ff001f4f5492f6eb8897e46c6928ddbefcbf2a1a7",
+  "plan": "58e862173f8ec8a21dd14f16f4941dd57858d3319cc01a121dbaac651e961d0c",
+  "loads": "8fe3f00e7a161f93a4639dbd9fc3706ec2bc121d91ccb4c464e07716c3352bd9",
+  "audit": "05d398cbe08aa7bf070a84c06e1d833db223cb08f6c497636ef8956e30fb7659",
+  "leaders": {
+    "all": {
+      "any": {
+        "total": 68,
+        "passed": 4,
+        "failed": 58,
+        "unresolved": 6,
+        "minimum_mDa": 112412754,
+        "lightest": [
+          "a476211db4e8d26af1299d8f55e90bcfef063f8d6f44b519cae26abfdfc90e2b"
+        ]
+      },
+      "budget": {
+        "total": 57,
+        "passed": 3,
+        "failed": 49,
+        "unresolved": 5,
+        "minimum_mDa": 112412754,
+        "lightest": [
+          "a476211db4e8d26af1299d8f55e90bcfef063f8d6f44b519cae26abfdfc90e2b"
+        ]
+      },
+      "shaft": {
+        "total": 37,
+        "passed": 2,
+        "failed": 31,
+        "unresolved": 4,
+        "minimum_mDa": 112412754,
+        "lightest": [
+          "a476211db4e8d26af1299d8f55e90bcfef063f8d6f44b519cae26abfdfc90e2b"
+        ]
+      },
+      "both": {
+        "total": 36,
+        "passed": 1,
+        "failed": 31,
+        "unresolved": 4,
+        "minimum_mDa": 112412754,
+        "lightest": [
+          "a476211db4e8d26af1299d8f55e90bcfef063f8d6f44b519cae26abfdfc90e2b"
+        ]
+      }
+    },
+    "controls": {
+      "any": {
+        "total": 28,
+        "passed": 1,
+        "failed": 25,
+        "unresolved": 2,
+        "minimum_mDa": 112412754,
+        "lightest": [
+          "--CD-"
+        ]
+      },
+      "budget": {
+        "total": 21,
+        "passed": 1,
+        "failed": 18,
+        "unresolved": 2,
+        "minimum_mDa": 112412754,
+        "lightest": [
+          "--CD-"
+        ]
+      },
+      "shaft": {
+        "total": 19,
+        "passed": 1,
+        "failed": 16,
+        "unresolved": 2,
+        "minimum_mDa": 112412754,
+        "lightest": [
+          "--CD-"
+        ]
+      },
+      "both": {
+        "total": 19,
+        "passed": 1,
+        "failed": 16,
+        "unresolved": 2,
+        "minimum_mDa": 112412754,
+        "lightest": [
+          "--CD-"
+        ]
+      }
+    },
+    "nominated": {
+      "any": {
+        "total": 44,
+        "passed": 3,
+        "failed": 37,
+        "unresolved": 4,
+        "minimum_mDa": 112414770,
+        "lightest": [
+          "7322e23f70146b23ca09044f7d37cbb364fe027f5939a7c26e3be82f6279f653"
+        ]
+      },
+      "budget": {
+        "total": 37,
+        "passed": 2,
+        "failed": 32,
+        "unresolved": 3,
+        "minimum_mDa": 112414770,
+        "lightest": [
+          "7322e23f70146b23ca09044f7d37cbb364fe027f5939a7c26e3be82f6279f653"
+        ]
+      },
+      "shaft": {
+        "total": 19,
+        "passed": 1,
+        "failed": 16,
+        "unresolved": 2,
+        "minimum_mDa": 112586956,
+        "lightest": [
+          "dc54afc205057122871562d4e6e00d96a00a181296dc065addd45f07f635bd10"
+        ]
+      },
+      "both": {
+        "total": 18,
+        "passed": 0,
+        "failed": 16,
+        "unresolved": 2,
+        "minimum_mDa": null,
+        "lightest": []
+      }
+    }
+  },
+  "comparison": {
+    "groups": 24,
+    "drawings": 44,
+    "outcomes": {
+      "same": 4,
+      "missing_spring": 0,
+      "unresolved": 2,
+      "both": 0,
+      "spring_only": 1,
+      "shaft_only": 1,
+      "neither": 16
+    },
+    "comparable": 18,
+    "smaller": 13,
+    "larger": 5,
+    "equal": 0,
+    "median_mdeg": -0.17058764529662085,
+    "peak_spring_minus_shaft_mdeg": {
+      "112304655": 2.315162275579155,
+      "112316666": -0.36650094056659555,
+      "112340688": 0.0788246020299539,
+      "112352699": 0.08107137004600418,
+      "112364710": -0.3424678364106626,
+      "112376721": -2.415129590980655,
+      "112388732": 1.9464625728453484,
+      "112400743": -0.30205804177535356,
+      "112402759": -2.5774401515628824,
+      "112412754": -0.10233287875649921,
+      "112414770": -0.2762182685241896,
+      "112438792": -0.09973151453965556,
+      "112448787": -0.04218458135642322,
+      "112460798": -0.31825752930120643,
+      "112474825": -0.0026412407325437925,
+      "112486836": -0.23884241183674249,
+      "112512874": -0.24009724276896804,
+      "112586956": 2.0808218180549147
+    }
+  },
+  "drawings": {
+    "076103a8de914d7bad8849b23cfffa7ef60198e780674cbb7027c137ace6c174": {
+      "mass_mDa": 112400743,
+      "composition": [
+        5821,
+        3136,
+        10074
+      ],
+      "shaft_A": 0.045093582642,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.10114643532319,
+        40.130087648593474,
+        40.10100630829055,
+        40.130220850525916
+      ],
+      "peak_mdeg": 40.130220850525916
+    },
+    "0a8d428c2eaee8e9db60b6da6aa492f2ef24833c52e8d00dc3ddb7d8c31bd990": {
+      "mass_mDa": 112364710,
+      "composition": [
+        5818,
+        3136,
+        10068
+      ],
+      "shaft_A": 0.016167289054,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.11676422469668,
+        40.17045324082159,
+        40.11648653163553,
+        40.17031223601845
+      ],
+      "peak_mdeg": 40.17045324082159
+    },
+    "0ebccf197c44eec5126f86fb6d842a8b03c6feb93ebe20447d7d42f161774ba7": {
+      "mass_mDa": 112438792,
+      "composition": [
+        5824,
+        3138,
+        10079
+      ],
+      "shaft_A": 0.03740808209,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.26380011168345,
+        42.56639444914941,
+        37.887618618565284,
+        42.566429049003034
+      ],
+      "peak_mdeg": 42.566429049003034
+    },
+    "143d775ec0c843033916e2d145701e574505e42dde41ab014e0f6ca1ca411592": {
+      "mass_mDa": 112438792,
+      "composition": [
+        5824,
+        3138,
+        10079
+      ],
+      "shaft_A": 0.04820516584,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.08208857254033,
+        42.427674201203274,
+        37.720149831981644,
+        42.4278363226789
+      ],
+      "peak_mdeg": 42.4278363226789
+    },
+    "1c280f415835b0c3c226f2a3ae6c49e5b35bd9ca59b30d95d85dea4acbe86c4b": {
+      "mass_mDa": 112412754,
+      "composition": [
+        5822,
+        3136,
+        10076
+      ],
+      "shaft_A": 0.052390761491,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.06972427197513,
+        42.39077327546005,
+        37.70491146398092,
+        42.39094940338282
+      ],
+      "peak_mdeg": 42.39094940338282
+    },
+    "2b3338d099176d21aa674f0c2650be2542871cc25ac0d29011aca03a7f7d92da": {
+      "mass_mDa": 112264590,
+      "composition": [
+        5810,
+        3132,
+        10054
+      ],
+      "shaft_A": 0.003475264759,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.32371534660001,
+        40.43824935864069,
+        40.32388938536786,
+        40.43829530617802
+      ],
+      "peak_mdeg": 40.43829530617802
+    },
+    "2d2a6f58a63684592a4509512225c49e09e3cafb6782274edbf0b7cb9cbc8087": {
+      "mass_mDa": 112438792,
+      "composition": [
+        5824,
+        3138,
+        10079
+      ],
+      "shaft_A": 0.044498313963,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.06208305735004,
+        42.39400228728505,
+        37.700601145501025,
+        42.394497452874475
+      ],
+      "peak_mdeg": 42.394497452874475
+    },
+    "3514fd8fbe2518f83aa5dd28f39ec26aa307c42965191eef05b5db9d8ba64f32": {
+      "mass_mDa": 112486836,
+      "composition": [
+        5828,
+        3138,
+        10087
+      ],
+      "shaft_A": 0.050422921472,
+      "within_budget": false,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        39.91969903223821,
+        42.22463161104639,
+        37.55977411888199,
+        42.22390112365093
+      ],
+      "peak_mdeg": 42.22463161104639
+    },
+    "4237ed11fea6c4cd223d4df4d7051eb2b522c452bfd28a696fcea91f7fbd0d2c": {
+      "mass_mDa": 112438792,
+      "composition": [
+        5824,
+        3138,
+        10079
+      ],
+      "shaft_A": 0.035616131344,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.09692990430068,
+        40.101364556122235,
+        40.09642360567659,
+        40.10150081540644
+      ],
+      "peak_mdeg": 40.10150081540644
+    },
+    "426bb09252aaf2470e368975352baa8468d726324d79b1d92249783cc30a4b9b": {
+      "mass_mDa": 112412754,
+      "composition": [
+        5822,
+        3136,
+        10076
+      ],
+      "shaft_A": 0.045827981704,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.10061088727525,
+        40.10240950492397,
+        40.096561473931104,
+        40.10244387885524
+      ],
+      "peak_mdeg": 40.10244387885524
+    },
+    "45d479f099e9640497943cb32b6455ac1a019f598fff921d77fbd0f8b065033a": {
+      "mass_mDa": 112376721,
+      "composition": [
+        5819,
+        3136,
+        10070
+      ],
+      "shaft_A": 0.044633727361,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.31657756164924,
+        42.67483040182361,
+        37.938300531669256,
+        42.674905447675314
+      ],
+      "peak_mdeg": 42.674905447675314
+    },
+    "481c1647a7833883441abfeabf811fe26cf414244b1b53a211ee8d680e72f626": {
+      "mass_mDa": 112340688,
+      "composition": [
+        5816,
+        3136,
+        10064
+      ],
+      "shaft_A": 0.053863212456,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.185454293343014,
+        42.570220559806955,
+        37.76470229242983,
+        42.570142139579445
+      ],
+      "peak_mdeg": 42.570220559806955
+    },
+    "4fe0f5ccddea0077c2eaa59f7d1d6c68934fdf8466079ca729dcd83871270acc": {
+      "mass_mDa": 112352699,
+      "composition": [
+        5817,
+        3136,
+        10066
+      ],
+      "shaft_A": 0.034756828449,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.5395901657302,
+        40.594775771505795,
+        40.539541000213376,
+        40.595183724240144
+      ],
+      "peak_mdeg": 40.595183724240144
+    },
+    "526ac18270c30eb88c0e17796ed9b6fcb3db971710e58440563d13f9cbb6e82d": {
+      "mass_mDa": 112316666,
+      "composition": [
+        5814,
+        3136,
+        10060
+      ],
+      "shaft_A": 0.069915475735,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.00309697168706,
+        40.10615678031854,
+        40.00340759025329,
+        40.1052464381396
+      ],
+      "peak_mdeg": 40.10615678031854
+    },
+    "58931b10f6b47f5293491e6d777c35f7b9192eb69be4016ef1104f828d88edc6": {
+      "mass_mDa": 112364710,
+      "composition": [
+        5818,
+        3136,
+        10068
+      ],
+      "shaft_A": 0.013881240168,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.389046639073115,
+        40.5081793337273,
+        40.38959819545363,
+        40.5081241301537
+      ],
+      "peak_mdeg": 40.5081793337273
+    },
+    "59bf3040369f3ec58cb14b2437c087d643bb7b40386e7dd0bcb69960b4545bc0": {
+      "mass_mDa": 112364710,
+      "composition": [
+        5818,
+        3136,
+        10068
+      ],
+      "shaft_A": 0.071670461358,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.15537592689731,
+        40.165711497316636,
+        40.15550056720673,
+        40.16500310842167
+      ],
+      "peak_mdeg": 40.165711497316636
+    },
+    "65490ecf680d0eacfa8da8c933ee2e250c2818290eb717bf91b3a2e41f77ef34": {
+      "mass_mDa": 112512874,
+      "composition": [
+        5830,
+        3140,
+        10090
+      ],
+      "shaft_A": 0.059852079618,
+      "within_budget": false,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        39.91214761711046,
+        42.22724421629698,
+        37.56031624726273,
+        42.226895582987936
+      ],
+      "peak_mdeg": 42.22724421629698
+    },
+    "65e5c247eb2c29c70bd57e7ce99c3f792f54629cc00abcd2c8733a50ed05825c": {
+      "mass_mDa": 112402759,
+      "composition": [
+        5821,
+        3138,
+        10073
+      ],
+      "shaft_A": 0.063766505156,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.25145049965636,
+        40.256622004505004,
+        40.25137884019858,
+        40.256676096087176
+      ],
+      "peak_mdeg": 40.256676096087176
+    },
+    "6a2f2ad2c361cbcb3529527ea90c30ffc35f3388fdcd650b291194442a321643": {
+      "mass_mDa": 112412754,
+      "composition": [
+        5822,
+        3136,
+        10076
+      ],
+      "shaft_A": 0.069400719748,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        39.938763456787854,
+        40.00345653531576,
+        39.93836062283401,
+        40.00343616986851
+      ],
+      "peak_mdeg": 40.00345653531576
+    },
+    "6e27f481c2eb4ba937ccd19cd923a14f107f553a93b0bcbbe89adb5b7091dc6f": {
+      "mass_mDa": 112364710,
+      "composition": [
+        5818,
+        3136,
+        10068
+      ],
+      "shaft_A": 0.020265185501,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.24248450446635,
+        40.252693183836584,
+        40.24238827661139,
+        40.252625159131526
+      ],
+      "peak_mdeg": 40.252693183836584
+    },
+    "7322e23f70146b23ca09044f7d37cbb364fe027f5939a7c26e3be82f6279f653": {
+      "mass_mDa": 112414770,
+      "composition": [
+        5822,
+        3138,
+        10075
+      ],
+      "shaft_A": 0.059985265943,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "passed",
+      "loaded_mdeg": [
+        39.82627962644955,
+        39.894434503944694,
+        39.82599920413435,
+        39.89401434057248
+      ],
+      "peak_mdeg": 39.894434503944694
+    },
+    "7a149d5d7645f439d0d4ce8cdf7e5e5186413163ab4a50093984965911a278a7": {
+      "mass_mDa": 112328677,
+      "composition": [
+        5815,
+        3136,
+        10062
+      ],
+      "shaft_A": 0.030184747658,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.36447309837581,
+        42.72296239488435,
+        37.97948088336824,
+        42.72260397274442
+      ],
+      "peak_mdeg": 42.72296239488435
+    },
+    "7bf9b55fe77ad5cf1a926b45e0983ab147085714a7820bcfa775bf536d745663": {
+      "mass_mDa": 112426781,
+      "composition": [
+        5823,
+        3138,
+        10077
+      ],
+      "shaft_A": 0.033291960264,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "unresolved",
+      "loaded_mdeg": [
+        42.05929177816853,
+        38.78940893229776,
+        42.06030218858052,
+        38.789394269189984
+      ],
+      "peak_mdeg": null
+    },
+    "7d9345f414850b6a1ac24c59287024a4ae47a9760e9fb407b34f736ef7f0a919": {
+      "mass_mDa": 112412754,
+      "composition": [
+        5822,
+        3136,
+        10076
+      ],
+      "shaft_A": 0.025539408717,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.10221873840055,
+        40.10532444383159,
+        40.09939231401495,
+        40.10578941407226
+      ],
+      "peak_mdeg": 40.10578941407226
+    },
+    "82706cd0620272890dcaf9c03728ab166119e7051964f8196b14934b48354a0b": {
+      "mass_mDa": 112486836,
+      "composition": [
+        5828,
+        3138,
+        10087
+      ],
+      "shaft_A": 0.077682468008,
+      "within_budget": false,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        39.63906243357803,
+        41.98578919920965,
+        37.29869721096293,
+        41.98453257103375
+      ],
+      "peak_mdeg": 41.98578919920965
+    },
+    "896012c5066ff7b2e8153821fd5185cb83dffb6975606dd162bf2bbf5d99714d": {
+      "mass_mDa": 112352699,
+      "composition": [
+        5817,
+        3136,
+        10066
+      ],
+      "shaft_A": 0.011040502719,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.44342677099081,
+        40.51411235419414,
+        40.44267111518644,
+        40.513719508588736
+      ],
+      "peak_mdeg": 40.51411235419414
+    },
+    "8989f70dde4b5908944bcc6cad1711a0d577eba62431b049ee25ae25c71e79fd": {
+      "mass_mDa": 112460798,
+      "composition": [
+        5826,
+        3136,
+        10084
+      ],
+      "shaft_A": 0.050218458082,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.01081835251756,
+        42.30800890037813,
+        37.5617394267162,
+        42.309533610501205
+      ],
+      "peak_mdeg": 42.309533610501205
+    },
+    "8a9d01880636b7e6a1f6f051d8e5a3d886cffcac27d2434e70f053c412ba1e75": {
+      "mass_mDa": 112474825,
+      "composition": [
+        5827,
+        3138,
+        10085
+      ],
+      "shaft_A": 0.066624810073,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.082718979572235,
+        40.08962975826694,
+        40.08285342111981,
+        40.08940935747711
+      ],
+      "peak_mdeg": 40.08962975826694
+    },
+    "8b5bbd09b1b94edaf59ed8d64d9e01e2dabc98a0e18fdee84bf08b40ac490462": {
+      "mass_mDa": 112426781,
+      "composition": [
+        5823,
+        3138,
+        10077
+      ],
+      "shaft_A": 0.03631037617,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.10061859068435,
+        40.12850870268164,
+        40.10062126699222,
+        40.1286462874985
+      ],
+      "peak_mdeg": 40.1286462874985
+    },
+    "8fcefc87069ca0522f6e6675466baddfef84598d52814738be7ca107b7e79c6e": {
+      "mass_mDa": 112340688,
+      "composition": [
+        5816,
+        3136,
+        10064
+      ],
+      "shaft_A": 0.032833949469,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.124829734904495,
+        42.4912316370187,
+        37.759276750364336,
+        42.491395957777
+      ],
+      "peak_mdeg": 42.491395957777
+    },
+    "8fe5bef95623fbd62ce10bed78a468d7f9281c59781cccd1b3436fbbcd23e788": {
+      "mass_mDa": 112338672,
+      "composition": [
+        5816,
+        3134,
+        10065
+      ],
+      "shaft_A": 0.030651685182,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.23666965453009,
+        40.24632662038732,
+        40.23603622313931,
+        40.246536382834904
+      ],
+      "peak_mdeg": 40.246536382834904
+    },
+    "974479e5a31cd98958810112ec7d5bc8ae7569841821df19be2592ca871dd91f": {
+      "mass_mDa": 112338672,
+      "composition": [
+        5816,
+        3134,
+        10065
+      ],
+      "shaft_A": 0.027112406111,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.24317422660954,
+        40.253641508257886,
+        40.243093941320296,
+        40.25347158109582
+      ],
+      "peak_mdeg": 40.253641508257886
+    },
+    "987c2485febe6ebfcc46562f3ae670c47124a4d5c8607f66bf61e701974d933a": {
+      "mass_mDa": 112486836,
+      "composition": [
+        5828,
+        3138,
+        10087
+      ],
+      "shaft_A": 0.069663655662,
+      "within_budget": false,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        39.91190729713128,
+        42.17089826053484,
+        37.61637920791645,
+        42.17086418010928
+      ],
+      "peak_mdeg": 42.17089826053484
+    },
+    "9d08a6d4561c5f6a8d12faf704f9beb47eecc7d114a97d95fdc8be1f2f43deab": {
+      "mass_mDa": 112316666,
+      "composition": [
+        5814,
+        3136,
+        10060
+      ],
+      "shaft_A": 0.049303342284,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.471298172218496,
+        40.47265772088514,
+        40.47126809918785,
+        40.47165778330975
+      ],
+      "peak_mdeg": 40.47265772088514
+    },
+    "a2565ce01c5c9181ac3d00fd88d3f4f832676cc15423a1abd377da96ae3e333f": {
+      "mass_mDa": 112448787,
+      "composition": [
+        5825,
+        3136,
+        10082
+      ],
+      "shaft_A": 0.056617071973,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.08827414465844,
+        40.09341303368183,
+        40.08452730881004,
+        40.0937717843633
+      ],
+      "peak_mdeg": 40.0937717843633
+    },
+    "a476211db4e8d26af1299d8f55e90bcfef063f8d6f44b519cae26abfdfc90e2b": {
+      "mass_mDa": 112412754,
+      "composition": [
+        5822,
+        3136,
+        10076
+      ],
+      "shaft_A": 0.049274083852,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "passed",
+      "loaded_mdeg": [
+        39.90370981478759,
+        39.91449949178565,
+        39.90406874969398,
+        39.91379462365626
+      ],
+      "peak_mdeg": 39.91449949178565
+    },
+    "a53f8419088ca11a0dd38c7534fc70a29290bbe11164da4384351921db8a13bd": {
+      "mass_mDa": 112412754,
+      "composition": [
+        5822,
+        3136,
+        10076
+      ],
+      "shaft_A": 0.049307328933,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.277418216382785,
+        42.54824157868222,
+        37.893071889964745,
+        42.54783557564548
+      ],
+      "peak_mdeg": 42.54824157868222
+    },
+    "a6e1c76496fb23aed449195c673763811af8d6e992a5c9ebd75f18d8e604515e": {
+      "mass_mDa": 112512874,
+      "composition": [
+        5830,
+        3140,
+        10090
+      ],
+      "shaft_A": 0.062172808916,
+      "within_budget": false,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.01542646670134,
+        42.40055327921448,
+        37.6579549355838,
+        42.40286567727031
+      ],
+      "peak_mdeg": 42.40286567727031
+    },
+    "a74b6f7066f03191cf9b6f0963d7a4a7ec6d3b55c2d1af098c227d5bd95468b4": {
+      "mass_mDa": 112388732,
+      "composition": [
+        5820,
+        3136,
+        10072
+      ],
+      "shaft_A": 0.076875798025,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        39.8549692278832,
+        42.13992366037348,
+        37.49885298763439,
+        42.13929735235752
+      ],
+      "peak_mdeg": 42.13992366037348
+    },
+    "ace776436e68336612e3d4aa42e0a61c027e4053d82beeda9402c6507084b3f7": {
+      "mass_mDa": 112390748,
+      "composition": [
+        5820,
+        3138,
+        10071
+      ],
+      "shaft_A": 0.077814072529,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.20392962505315,
+        40.20119350185087,
+        40.20389357807119,
+        40.201178894301734
+      ],
+      "peak_mdeg": 40.20392962505315
+    },
+    "af022f164bc1b3f367ecb29b8c521486bbe22489291ccdc94b3e5a423622b834": {
+      "mass_mDa": 112414770,
+      "composition": [
+        5822,
+        3138,
+        10075
+      ],
+      "shaft_A": 0.056942188867,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.08522285162036,
+        40.17027845370262,
+        40.07964817826229,
+        40.170652772468884
+      ],
+      "peak_mdeg": 40.170652772468884
+    },
+    "b0fa8dd4a030106d46c51bec9dc61697b7c8964292b71cd0b75501944bd3eea6": {
+      "mass_mDa": 112438792,
+      "composition": [
+        5824,
+        3138,
+        10079
+      ],
+      "shaft_A": 0.039627998917,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "unresolved",
+      "loaded_mdeg": [],
+      "peak_mdeg": null
+    },
+    "b14c9b2f57dc0fae129558e76ee8be416ae12bbd84861d507c9568a4a9ae850f": {
+      "mass_mDa": 112512874,
+      "composition": [
+        5830,
+        3140,
+        10090
+      ],
+      "shaft_A": 0.064732521222,
+      "within_budget": false,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.039762713199934,
+        42.429437559090445,
+        37.67853322462901,
+        42.43152415361686
+      ],
+      "peak_mdeg": 42.43152415361686
+    },
+    "b934392ecba648efb69c859abee4b9cd73711929e4d7abb8fe7985e4bf54ddaf": {
+      "mass_mDa": 112448787,
+      "composition": [
+        5825,
+        3136,
+        10082
+      ],
+      "shaft_A": 0.047151560843,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.1281676346361,
+        40.13595636571972,
+        40.12887297980848,
+        40.13515365863299
+      ],
+      "peak_mdeg": 40.13595636571972
+    },
+    "b9e8f7fd426343c99ddd0939d510d9ef2c71e3329501fe0d6a9ff9dd24b7e33c": {
+      "mass_mDa": 112424765,
+      "composition": [
+        5823,
+        3136,
+        10078
+      ],
+      "shaft_A": 0.07339139435,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "unresolved",
+      "loaded_mdeg": [],
+      "peak_mdeg": null
+    },
+    "bd92f4213fea3b285e72b80f0f2589f7e27655ad4549f910c542f563e7f1c183": {
+      "mass_mDa": 112412754,
+      "composition": [
+        5822,
+        3136,
+        10076
+      ],
+      "shaft_A": 0.047388757449,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.28157307688912,
+        42.55921168290723,
+        37.89733340695227,
+        42.559094080173395
+      ],
+      "peak_mdeg": 42.55921168290723
+    },
+    "c0da6f5cb09debcd8c82edf3d5e9d447fb1f2cd2153b2ad501aebe48e2159d52": {
+      "mass_mDa": 112436776,
+      "composition": [
+        5824,
+        3136,
+        10080
+      ],
+      "shaft_A": 0.071636244876,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "passed",
+      "loaded_mdeg": [
+        39.84542690179558,
+        39.85990886874447,
+        39.845247621148644,
+        39.86036512449863
+      ],
+      "peak_mdeg": 39.86036512449863
+    },
+    "c19957bdea9621b625d94aa6633f29f6ea8362f9f79e4ef59a20ab10f027142b": {
+      "mass_mDa": 112364710,
+      "composition": [
+        5818,
+        3136,
+        10068
+      ],
+      "shaft_A": 0.014641829474,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.271639607305985,
+        40.275961435015404,
+        40.27127097097474,
+        40.27576736335118
+      ],
+      "peak_mdeg": 40.275961435015404
+    },
+    "c20017202e8791a13dd358ea94f1056adbdbfcc360facb451076f1b933372bbd": {
+      "mass_mDa": 112388732,
+      "composition": [
+        5820,
+        3136,
+        10072
+      ],
+      "shaft_A": 0.046402232401,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.085802974789544,
+        40.192888799909326,
+        40.086090816910655,
+        40.193461087528135
+      ],
+      "peak_mdeg": 40.193461087528135
+    },
+    "d2f8e875f8b77583f6018b8500f1287a8f254c7a5336966afe80c87c65978bca": {
+      "mass_mDa": 112338672,
+      "composition": [
+        5816,
+        3134,
+        10065
+      ],
+      "shaft_A": 0.024913997504,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.271378529351864,
+        40.27682786734516,
+        40.27151108347033,
+        40.27678673995757
+      ],
+      "peak_mdeg": 40.27682786734516
+    },
+    "d536576b62e23235443a72f2c73d29943aa9414b3f6c82286fd29408b4f9a0b7": {
+      "mass_mDa": 112376721,
+      "composition": [
+        5819,
+        3136,
+        10070
+      ],
+      "shaft_A": 0.072769562209,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.25480567414843,
+        40.25977585669466,
+        40.24928600994127,
+        40.259283524183445
+      ],
+      "peak_mdeg": 40.25977585669466
+    },
+    "d5e763ba05143c121ae9c21ebea3304b25be406a1ad7bce8b747c73ad1fbd85b": {
+      "mass_mDa": 112338672,
+      "composition": [
+        5816,
+        3134,
+        10065
+      ],
+      "shaft_A": 0.023897879684,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.11735268515315,
+        40.17155775592374,
+        40.11752386400309,
+        40.171970629136865
+      ],
+      "peak_mdeg": 40.171970629136865
+    },
+    "db34191fa752736d847810bb9881de0240c6eab052d875bfb495d09aa56d36ea": {
+      "mass_mDa": 112438792,
+      "composition": [
+        5824,
+        3138,
+        10079
+      ],
+      "shaft_A": 0.040961464637,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "unresolved",
+      "loaded_mdeg": [
+        40.043144645015104,
+        42.132962866190155,
+        37.68336936768026,
+        42.133008693880015
+      ],
+      "peak_mdeg": null
+    },
+    "db3ca0acfb4f8795eb3e364882aa28aaeed66816cf1af3260a268c4cc1c61ddf": {
+      "mass_mDa": 112304655,
+      "composition": [
+        5813,
+        3136,
+        10058
+      ],
+      "shaft_A": 0.044403898229,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.66896411886461,
+        40.67255995711679,
+        40.66895616845824,
+        40.67279037934952
+      ],
+      "peak_mdeg": 40.67279037934952
+    },
+    "dc54afc205057122871562d4e6e00d96a00a181296dc065addd45f07f635bd10": {
+      "mass_mDa": 112586956,
+      "composition": [
+        5836,
+        3142,
+        10101
+      ],
+      "shaft_A": 0.049720129585,
+      "within_budget": false,
+      "near_shaft": true,
+      "status": "passed",
+      "loaded_mdeg": [
+        39.774396646050775,
+        39.780935508884454,
+        39.77447061515494,
+        39.780753491296764
+      ],
+      "peak_mdeg": 39.780935508884454
+    },
+    "dc5ef45836920ffeb6299c99b622822602d128892ba0fdea702f8d83d2985b17": {
+      "mass_mDa": 112438792,
+      "composition": [
+        5824,
+        3138,
+        10079
+      ],
+      "shaft_A": 0.064337546097,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        39.93860322869972,
+        40.00167283992141,
+        39.9385241321836,
+        40.00176930086678
+      ],
+      "peak_mdeg": 40.00176930086678
+    },
+    "dddbc2eea91bdff838d2e6365546ec313d16ef25d5e123d55fa1066a0c8547ed": {
+      "mass_mDa": 112402759,
+      "composition": [
+        5821,
+        3138,
+        10073
+      ],
+      "shaft_A": 0.05767380145,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.42810432988739,
+        42.83411624765006,
+        38.04592890202065,
+        42.83391941659545
+      ],
+      "peak_mdeg": 42.83411624765006
+    },
+    "e43138cefe40bddda2751df573f6abbd23fb2b530fc51383500d05fe1b7dc575": {
+      "mass_mDa": 112512874,
+      "composition": [
+        5830,
+        3140,
+        10090
+      ],
+      "shaft_A": 0.069500341562,
+      "within_budget": false,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        39.63226067815384,
+        41.986137655434845,
+        37.2958300538092,
+        41.98714697352801
+      ],
+      "peak_mdeg": 41.98714697352801
+    },
+    "e45e1a4b5559eb82188c9b81c13f6d7fa400b50f00d56df9c8028aa089fa543a": {
+      "mass_mDa": 112412754,
+      "composition": [
+        5822,
+        3136,
+        10076
+      ],
+      "shaft_A": 0.055706518684,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.08883542518225,
+        42.42547894080474,
+        37.723239039740406,
+        42.42593214134075
+      ],
+      "peak_mdeg": 42.42593214134075
+    },
+    "e4bb53bb00525859c024db39fcebeee52e1ce12379000525996ed8aac4ae68ef": {
+      "mass_mDa": 112400743,
+      "composition": [
+        5821,
+        3136,
+        10074
+      ],
+      "shaft_A": 0.022769708463,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.425307662591194,
+        40.43198844760036,
+        40.42539357771068,
+        40.43227889230127
+      ],
+      "peak_mdeg": 40.43227889230127
+    },
+    "e5bd81a8bb572bea0e5682ccfcf3a26e1761e7927f30911b2f5105a2a4e7d2cc": {
+      "mass_mDa": 112328677,
+      "composition": [
+        5815,
+        3136,
+        10062
+      ],
+      "shaft_A": 0.049253752388,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "unresolved",
+      "loaded_mdeg": [],
+      "peak_mdeg": null
+    },
+    "f3fe68f25d21319eee977b9803c70209fa409248c3da55f0d2e5dab74e7d8e86": {
+      "mass_mDa": 112460798,
+      "composition": [
+        5826,
+        3136,
+        10084
+      ],
+      "shaft_A": 0.069913637529,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        39.65375740574092,
+        41.9912760812,
+        37.3160602020821,
+        41.99097710408563
+      ],
+      "peak_mdeg": 41.9912760812
+    },
+    "f514d0c72df03173ba0c2b42ab81bc1c581e5ef2bd19f436731d5fc0c1a64122": {
+      "mass_mDa": 112586956,
+      "composition": [
+        5836,
+        3142,
+        10101
+      ],
+      "shaft_A": 0.07301189882,
+      "within_budget": false,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        39.60332870413646,
+        41.86175732693937,
+        37.267618051681666,
+        41.86149886439091
+      ],
+      "peak_mdeg": 41.86175732693937
+    },
+    "f6c5c6f12d5c0091cad795fad5f409b753c83520dfb958d634971989e5011924": {
+      "mass_mDa": 112304655,
+      "composition": [
+        5813,
+        3136,
+        10058
+      ],
+      "shaft_A": 0.0725489161,
+      "within_budget": true,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.628061940700775,
+        42.987320670477175,
+        38.23321673920634,
+        42.98795265492868
+      ],
+      "peak_mdeg": 42.98795265492868
+    },
+    "f6f4234852609486bd12f1a773ad234b69622a9d30d647b0ee96e45f420490c7": {
+      "mass_mDa": 112486836,
+      "composition": [
+        5828,
+        3138,
+        10087
+      ],
+      "shaft_A": 0.071768843774,
+      "within_budget": false,
+      "near_shaft": false,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.0143370695539,
+        42.405656148151195,
+        37.65533588381646,
+        42.408152255303946
+      ],
+      "peak_mdeg": 42.408152255303946
+    },
+    "fbfce9f087e725090162bd3466899b3d91ddd07eb655fad345f2f11fe9908443": {
+      "mass_mDa": 112364710,
+      "composition": [
+        5818,
+        3136,
+        10068
+      ],
+      "shaft_A": 0.02450660171,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.23493980399547,
+        40.24534526813511,
+        40.23493648078215,
+        40.2465815778462
+      ],
+      "peak_mdeg": 40.2465815778462
+    },
+    "fcf248d5e0b24f91e73c9ed861bc6b3455a9941a16abea36f52e8972227f2668": {
+      "mass_mDa": 112500863,
+      "composition": [
+        5829,
+        3140,
+        10088
+      ],
+      "shaft_A": 0.056594965637,
+      "within_budget": false,
+      "near_shaft": false,
+      "status": "unresolved",
+      "loaded_mdeg": [
+        40.235280546274225,
+        42.306520340488305,
+        37.86492722844349,
+        42.30606364593194
+      ],
+      "peak_mdeg": null
+    },
+    "ff45e0041ff9d9fe155e7c6f6798cc6f366f7f790c08b1af6e581a8857e5ffc8": {
+      "mass_mDa": 112474825,
+      "composition": [
+        5827,
+        3138,
+        10085
+      ],
+      "shaft_A": 0.046788813475,
+      "within_budget": true,
+      "near_shaft": true,
+      "status": "failed",
+      "loaded_mdeg": [
+        40.08420773397603,
+        40.09227099899948,
+        40.08421322575202,
+        40.09222379516416
+      ],
+      "peak_mdeg": 40.09227099899948
+    }
+  }
+}
