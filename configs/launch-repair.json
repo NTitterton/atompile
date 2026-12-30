@@ -1,0 +1,72 @@
+{
+  "version": "launch-repair-1",
+  "goal": "Try one changed tooth on a moving gear. Keep the new drawing if it passes strictly more starts than the parent. Compare GPT-OSS supervised, direct and self-play updates with a fixed statistical repair.",
+  "protocol": "fb5e0cef3be0d3ede007e29ff1361df6227b628f98ebacd5c3c6a4b0bf9a19be",
+  "fields": "10153a86b400e3c025bde6b9b823ef7c2828fc22084337e5f4c2be1d9b8edb51",
+  "grid": [
+    2,
+    2,
+    20
+  ],
+  "seed": 71003427,
+  "train": 512,
+  "test": 128,
+  "example": [
+    "0000000000000000",
+    "0000000000100000",
+    "0010001000100010",
+    "0011100033101000",
+    "0101002331323203",
+    "0110011001100110",
+    "0123012301230123",
+    "0232313320010103",
+    "1111111111111111",
+    "1333331022111133",
+    "2121011122020131",
+    "2222222222222222",
+    "3010100233132320",
+    "3311010333011133",
+    "3313100033131000",
+    "3333333333333333"
+  ],
+  "position_mask": 128,
+  "actions": 48,
+  "attempts": 49,
+  "max_shift_A": 0.05,
+  "load_pN_nm": 925,
+  "forbid_distance": 2,
+  "split": "Draw 32 bits at a time with Python random.Random(seed).getrandbits(32). The most significant pair encodes tooth zero. Take the first 512 accepted words for training and the next 128 for evaluation. Reject any draft with an unbalanced parent or edit, or within two replacements of any cyclic rotation of another accepted draft or of any of the 6,656 earlier population search drawings. The sixteen familiar examples are outside the new evaluation.",
+  "order": "Trial 0 is the given draft. Then take tooth 0 through 15. For each take the other three cuts in increasing order. A tester picks a start type in the original motion order. Each type covers the sixteen openings.",
+  "supervision": "Maximize the total number of passing starts. Break a tie by highest minimum change among the eight types, then count passing with reserve, then earliest action. The parent is not an action.",
+  "payoff": "Let g be max(0, total change) and d the change on one start type. Pay (g + 0.5 * clip(d,-g,g)) / 4. Uniform training averages all eight types. The simultaneous tester minimizes expected payoff with a penalty for departing from uniform. Both designers pay a penalty for moving away from the supervised player.",
+  "fit": {
+    "seeds": [
+      2731503,
+      2731504,
+      2731505
+    ],
+    "batch": 16,
+    "clip": 1,
+    "supervised_epochs": 4,
+    "game_epochs": 6,
+    "supervised_lr": 0.00015,
+    "game_lr": 0.00005,
+    "tester_lr": 0.00005,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-8,
+    "weight_decay": 0.01,
+    "designer_kl": 0.025,
+    "tester_kl": 0.05
+  },
+  "policy": "For a legal change use the replacement digit logit minus that of the unmodified checkpoint in the same batch, normalized across the 48 actions. Adjust the eight tester logits the same way. Break all choice ties by action order. For an unmodified raw baseline use the unadjusted logits.",
+  "selection": "In addition to the primary score, compare supervised training, uniform-opponent training, raw base logits, the exact expected gain of an action drawn uniformly, and the best of all actions in hindsight. The last two are expectations or upper bounds. No credit for any start gained without a net improvement after the trial.",
+  "table": "For each legal action use the mean training gain among drafts with the same original cut on that tooth. Use equal weight for every matched draft. Break ties by action order.",
+  "repeat": "Reverse case and launch traversal within measurement blocks on a second pass. Calculate starting feedback before prediction. Commit proposals before calculating test alternatives. Store all pass and margin masks.",
+  "direct": "Use sixteen copies of cut 0 and the first fresh test drawing. For each try the repair chosen by mean self-play log probability over seeds, and the training table. Also measure the fresh parent. Deduplicate and reuse any previously published 5 fs and 1.25 fs direct launches. The reliable count requires both step limits. Report both starting drawings separately.",
+  "scope": "Within one S8-H16 family. Labels from the 20 fs interpolated estimate are provisional. Test decisions use no new trial labels or simulator access. The nominal setting and feedback convention are familiar. Direct integration still holds each rotor rigid.",
+  "grading": "On all 128 fresh questions, score every method at 20 fs. Show seed means, ties and individual results. On each fresh drawing and the uniform reference, run 5 fs and 1.25 fs estimates on the parent and proposals from the table and the three-seed self-play ensemble. Use the reconstructed full inertia. Require both estimated steps to pass. Count improvements after testing and disclose changes without fallback too.",
+  "primary": "On the 128 new designs, compare rise in estimated starts after one trial and fallback for self-play versus the training-only table. Compare the three seeds within each question before averaging. Require a positive difference. Treat all tests at finer steps and with direct forces as separate checks."
+}

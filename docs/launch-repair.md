@@ -1,0 +1,47 @@
+# Can GPT-OSS fix a gear that struggles to start?
+
+Give the designer a drawing and the outcomes of 128 launches. Let it change **one tooth** and pay for one new test. Keep the new gear only if more starts pass. A tester in self-play tries to expose a starting condition that the repair neglects.
+
+The [earlier search](indexed-motion.md#choose-for-motion-first) spent thousands of simulations on one design. Here the question is how much of the available improvement a designer can find in one try on a new drawing. We wrote these [rules](../configs/launch-repair.json) with the earlier estimates visible. The direct trials of six previous nominees were still in progress.
+
+## Which drawings can the model see?
+
+Start from the [same hollow follower and S8 driver](mixed-teeth.md#what-is-allowed-to-change), a 115,570.736 Da pair. The designer gets a string of sixteen digits for the sixteen tooth cuts. Each has three alternatives of the same mass. A draft qualifies only when it and **all 48 edits** meet the 0.05 Å centering limit. Verify this against all 17,619 excluded patterns.
+
+Draw uniform 32-bit integers, two bits per tooth. Reject a new draft if two edits or fewer can turn it into any cyclic rotation of a previous draft or of any drawing in the earlier 6,656-pattern population. This keeps the entire one-edit neighborhoods separate, even after rotation. The split measures new patterns on the same gear family.
+
+| Group | Drafts | Information available before inference |
+| --- | ---: | --- |
+| Training | 512 | All 49 drawings per request with all 128 estimated starts |
+| New | 128 | Draft and its 128 estimates only |
+| Examples | 16 | Same input as for new drawings. These patterns have appeared in previous work |
+
+Use the first 512 accepted words for training and the next 128 as the new group. The examples include the earlier nine development drawings, six nominees and `0123` repeated four times. Keep them out of the main comparison.
+
+## What did the gear do?
+
+At the nominal brake of 925 pN nm, use both motors, both directions and both starting speeds. Each of these eight conditions has 16 starting tooth pairs. The model sees a binary result for each start. It receives no measurement of the alternatives at decision time.
+
+Use the [20 fs interpolated estimates](indexed-motion.md#did-the-screen-catch-a-bad-start) with every second angular sample and every second lag. This makes it feasible to try all 48 edits on every training gear. Repeat with reversed traversal. Before any new choices, compute 3,229,696 estimates per pass, including the 144 new and familiar **drafts only**. Release all choices before measuring the other 884,736 starts per pass.
+
+## One move and one opposing choice
+
+Supervised GPT-OSS-120B learns the edit with most successes. Break ties by the greatest minimum change among the eight conditions, then the number of passes with a safety margin and finally the first action. Actions are ordered by tooth and then by the replacement digit.
+
+Starting with the same supervised weights, train two designers. Give one the eight starting conditions with equal probability. Train the other against a separate GPT-OSS tester that picks a condition simultaneously. Neither sees the other player’s choice before answering. Use all 48 × 8 outcomes to evaluate the expected rewards for the two distributions.
+
+Let `g` be the increase in the number of successful starts, floored at zero. Let `d` be the signed change among the sixteen openings in the tester’s condition. The designer earns
+
+```text
+(g + 0.5 × clip(d, −g, g)) / 4
+```
+
+This reduces the reward when a net improvement costs starts in the challenged group. A change with no overall gain earns zero against every tester. Apply the [fixed penalties](../configs/launch-repair.json) for departing from the supervised designer and for departing from a uniform tester. Run four supervised epochs and six epochs per branch on each of three seeds. No selection among epochs or seeds.
+
+## How much did a single trial buy?
+
+**Main comparison.** At 20 fs, compare self-play with a table of average training gains for each tooth, original digit and replacement. Give each one trial with the same fallback. Average the three self-play gains for each new drawing before subtracting the table’s gain. Report the mean over 128 requests, including all zeroes. A win needs a positive difference. Include the other designers, unmodified model, uniform random expectation and the best possible gain in hindsight.
+
+**Finer estimates.** For each new drawing and the repeated cut 0, compare the parent, table repair and the repair with the highest average log probability over self-play seeds. Use the complete rebuilt inertia and the full spatial grid. A start needs both 5 fs and 1.25 fs to pass. Show changes with and without fallback.
+
+**Direct check.** Use the first new draft and sixteen copies of cut 0. Measure the same three entries for each by direct contact integration with the original two-step rules. Reuse earlier direct measurements only for an identical drawing and launch. Show each draft separately. These two examples cannot establish the success rate of the designer on other drawings. Even a direct pass leaves the flexible behavior untested.

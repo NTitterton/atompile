@@ -4635,3 +4635,7 @@ Only loads 6 and 7 were hardest on any incumbent in the original 1,024 games. Sa
 ## 2026-12-30 · A two-row table beat the learned tester on average
 
 On the matched prompt with an incumbent cue, the [training-only table](load-incentives.md#which-tester-transferred) lowered the tester objective by 2.526 (pN nm)². It won fewer requests on all three seeds. All four direction omissions favored the table, though one direction by itself favored the learned tester. This leaves the actual installed gear untouched. All 35 checks passed.
+
+## 2026-12-30 · New patterns, one tooth and one trial
+
+Specify [Launch Repair](launch-repair.md) before generating the training set. Compare a supervised designer and two reinforcement learning branches on 128 fresh drafts. Reject overlaps between whole one-edit neighborhoods, including rotations. The principal result uses estimated launches and a training-only baseline. Keep the finer estimates and two direct checks separate.
