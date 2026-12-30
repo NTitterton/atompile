@@ -4871,3 +4871,7 @@ The third pass reached all 192 screenings, but my import cleanup removed a helpe
 ## 2026-12-30 · Freeze the transfer score
 
 The primary difference uses one mean per wheel and keeps ties exact. The secondary results identify changes caused by applying the limit and those due to training with it. A test label was corrected to include the opponent name on both sides. The synthetic 96-wheel panel and related checks passed on the Spark, 34 passed and six waiting on new artifacts.
+
+## 2026-12-30 · Feedback designer replay
+
+On the Spark, the exported designers reproduced all 48,000 decisions and 15,866,880 logits in two independent checks. Ninety tests passed. One test awaits the two hosted repositories. This verifies the export and does not change the feedback experiment's score.
