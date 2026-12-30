@@ -30,3 +30,22 @@ Use the same three seeds, GPT-OSS-120B starting weights and rank-16 adapters in 
 The main comparison is **guided self-play against the fixed prior alone**. For a gain `x` in parts per million in the weakest sector, score `x / (2000 + abs(x))`. An unresolved force solve earns −1. Compare the three seeds on each drawing first. A pass requires at least 0.2% improvement in each of the eight directions.
 
 Report results on the shifted sector centers too. Compare the isolated run, both supervised starts, both uniform opponents, the earlier self-play method and the engineering estimates. Check scores after reversing the list and after presenting odd indices before even indices. Identical choices across presentations only establish consistent formatting. A high spring score still requires [a separate flexible test](flexible-exchange.md).
+
+## Reproduce the inputs
+
+The [token receipt](../reports/single-tokens.json) pins the GPT-OSS revision, the full instruction tokens, the dictionary order, every input and the mapping to physical chains. Among the 4,109 distinct test descriptions, 358 appeared in training. Those 358 account for 8,150 of the 38,349 listed test chains. The exclusions apply to **pairs of actual paths**. A previously seen code is possible even when a legal transfer is new.
+
+Use the [GPU environment](../AGENTS.md#checks) with the pinned checkpoint root in `CHECKPOINTS`. The token check only needs the tokenizer. Run `tokens` once without `--verify` when building a missing receipt.
+
+```sh
+python scripts/workshop/single_prefix.py tokens --checkpoints "$CHECKPOINTS" --verify
+TOKENS=97029f091992ffb5bd075c6268523532166073037e7e1d6dc54cb07ae2d20cda
+python scripts/workshop/single_prefix.py train --checkpoints "$CHECKPOINTS" \
+    --tokens "$TOKENS" --cache "$CACHE"
+python scripts/workshop/single_prefix.py train --checkpoints "$CHECKPOINTS" \
+    --tokens "$TOKENS" --cache "$CACHE" --verify
+```
+
+`CACHE` must be a fresh private directory. The frozen layers compute keys and values once per instruction, then use the same 127 positions for every independent continuation. Before the final layer, one copy per distinct training description would take 5,005,208 tokens. The shared computation uses 331,354 positions plus a separate numerical check on six complete prompts. The saved BF16 tensors use 1,913,299,200 bytes.
+
+[Check the gradients](../tests/test_single_player.py) against full attention and [verify that no chain can see another](../tests/test_single_prefix.py). The small tests use synthetic tensors. The complete GPU run also measures differences against unshared native computations. Changing how matrix products are grouped can affect numerical rounding.

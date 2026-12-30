@@ -4507,3 +4507,7 @@ The [Trimmed Gears reader](trimmed-gears.md) follows both 68 and 71 accepted edi
 ## 2026-12-30 · Follow the winners as the direction changes
 
 The public CC BY 4.0 [Tooth Directions edition](reversible-teeth.md#choose-your-own-mix) includes the 27,851 candidates, the single- and sixteen-tooth ranges and the direct off-grid measurements. Repeated the optimization from the public tables, checked 979,424 readings, recovered all 25 choices and checked every transfer estimate on two screen sizes. This brings the supplemental index to 53 datasets and 18 sets of adapters. All 4,035 files verified on the Spark.
+
+## 2026-12-30 · Test the independent attention computation
+
+Both [input passes](single-chains.md#reproduce-the-inputs) gave identical token receipts for 40,912 distinct descriptions counted separately by split. Only 358 codes occurred in both. The shared instruction reduces the training prefill from 5,005,208 to 331,354 positions before numerical checks. All 39 checks passed, including comparisons of synthetic input and parameter gradients against full attention. No model scores have been measured for the new method.
