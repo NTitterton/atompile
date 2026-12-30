@@ -4081,3 +4081,9 @@ The Spark passed 42 focused checks. The paired grade check still needs the answe
 Released [Tooth Combinations](combination-tables.md) and [One Tooth](repair-tables.md) as public practice tables with their 48 GPT-OSS-120B adapters. On the Spark, downloaded all four packages without credentials. Started with one selected shard from each dataset and reproduced the full comparisons from the published tables. The downloaded players matched the model receipts and training checks. The [worked example](training.md#replay-one-choice-before-loading-weights) now uses the same request to show the difference between selecting every tooth and reconsidering one. It reproduced the three worst costs of 27,607.90, 27,578.12 and 27,288.33 (pN nm)².
 
 The [post-v1 index](data.md#what-came-after-v1) covers 44 datasets and 17 experimental model releases. Verified 2,841 files and all 13,584,354,670 bytes in the combined local collection on the Spark. The rebuilt table guide retains all 646 previous splits and now includes 670. Both mobile and desktop layouts matched 1,462 transfer estimates. All 96 release checks passed. The v1 files are unchanged.
+
+## 2026-12-30 · Separate the practice questions from the answers
+
+The [new AtomPile reader](practice-tables.md) can recover the original and reordered prompt files without any predictions. The Spark also reconstructed the 29 submissions from 60 Parquet files of questions and decisions. Both question files matched their original bytes. Each player has a separate file per order. The check reproduced 19,488 choices and all 116,928 letter scores from the recorded runs.
+
+Used synthetic outcomes and synthetic decisions to test all four tables together. All 11 available checks passed in an isolated Spark directory. One check requires the finished release. No physical scores entered this rehearsal. The complete benchmark archive will follow the pending launch checks.

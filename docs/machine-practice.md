@@ -8,6 +8,8 @@ For the full comparison, start with the [384 questions](../examples/benchmark/qu
 
 There is also a [standalone repair question](../examples/assembly/tooth-puzzle.md) using five measured settings. Choose the new cuts yourself, then [check the remaining margin](distant-teeth.md#check-the-practice-problem). It is outside the seven scored events and their fixed question order.
 
+The [AtomPile reader](practice-tables.md) keeps question files separate from measured outcomes and predictions. Its one-player shards let you recover a submission from six letter scores without loading a checkpoint.
+
 ## What counts?
 
 | Event | Cases | Goal | Main measurements |
