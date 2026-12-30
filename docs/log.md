@@ -4883,3 +4883,7 @@ Both guided training methods picked 123 on step 34 and 60 on step 39. Two native
 ## 2026-12-30 · Fresh gear inventory
 
 Two passes on the same 192 candidates produced identical menus. Of 185 eligible wheels, 32 from each of the spiral, vaulted and branching families enter the [test](bounded-chains.md#which-gears-reached-the-test). Six menus include unusually large estimates. The protocol keeps them and also asks for their separate scores. Thirty-five tests passed and five await later stages.
+
+## 2026-12-30 · Familiar endpoints on new interiors
+
+Verified all 2,508 distinct input strings in two passes. There are 424 matches to training and 52 matches to the earlier test. These counts concern individual chain descriptions. The [inventory](bounded-chains.md#how-much-of-each-prompt-is-new) still excludes every earlier whole exchange. Sixteen tests passed.

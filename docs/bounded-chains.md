@@ -74,3 +74,16 @@ python "$script" check
 ```
 
 Use `record` before `verify` only in a checkout without either output file. The test uses inventory SHA-256 `07f16e06f2e30ffacf20df61e6e5e914eaffe4078131636c19918975f4983580`.
+
+## How much of each prompt is new?
+
+The 96 test wheels use 2,611 chain descriptions, of which 2,508 are distinct. The [token audit](../reports/bounded-inputs.json) found 424 unique descriptions in common with training, accounting for 499 instances. An independent comparison with the earlier test gives 52 descriptions and 59 instances. The same encoding can occur at different physical sites. Matching inputs measure familiarity with a description, even when the complete swaps and the host gears are new.
+
+Each independent context has 127 shared tokens and a nine-token ending. This makes 341,088 tokens for one full pass, compared with 22,699 when the shared portion runs once. The comparison keeps the two calculations separate.
+
+To verify the dictionary, point `CHECKPOINTS` to the same GPT-OSS-120B directory used for [Single Chains](single-chains.md). As with the inventory, create any missing report with `record` before verifying.
+
+```sh
+PLAN=07f16e06f2e30ffacf20df61e6e5e914eaffe4078131636c19918975f4983580
+python scripts/workshop/bounded_inputs.py verify --plan "$PLAN" --checkpoints "$CHECKPOINTS"
+```
