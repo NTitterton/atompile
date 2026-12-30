@@ -35,6 +35,44 @@ Compare **starts passing at both steps** for the two mass winners. Keep individu
 
 For each motor and both together, find the lightest drawing passing both the eight static cases and every required launch. At each mass cap find the highest guaranteed mean torque, taking the minimum over starts and both steps. A lighter drawing counts at every cap it fits. Leave the result empty if no entry qualifies. Keep both calibration controls outside the competition. A guarantee here only covers this finite set of starts and integration steps.
 
+## Which designs started?
+
+**Free 92 and Ring 94 passed exactly the same 112 of 128 starts.** The irregular Free 92 kept the 2.11% mass advantage it had in the [static test](service-loads.md#which-design-worked-across-loads). Both gears passed all 64 launches at prescribed speed. Neither could reliably start from rest with the torque drive.
+
+| Starts at 1,070 pN nm | Free 92 | Ring 94 | Solid control |
+| --- | ---: | ---: | ---: |
+| Prescribed speed, all | 64/64 | 64/64 | 64/64 |
+| Steady torque, already moving | 32/32 | 32/32 | 31/32 |
+| Steady torque, forward from rest | 11/16 | 11/16 | 11/16 |
+| Steady torque, reverse from rest | 5/16 | 5/16 | 5/16 |
+
+In both lighter gears all 16 misses exceeded the 8 nN support limit. Eleven also came too close at the contact. The same starts missed at both step sizes. Both gears gained one reverse start from motion over the solid control at position 13 and lost none. The control has a solid interior and the same profile 963 teeth.
+
+On the 112 shared passes Free 92 delivered slightly less torque, averaging **1,025.62 versus 1,026.94 pN nm** using the lower measurement for each launch. It also drew less energy. At 1.25 fs, average brake work was 45.56 versus 45.82 eV and supply was 57.12 versus 57.60 eV. The differences are small. The [comparison table](../reports/service-motion.json) gives both steps for each method and budget.
+
+## What can a mass budget buy?
+
+Every pair passed all 64 speed-controlled launches. The middle two counts below require passing at both steps. The mean uses the lower torque of the two steps on each success and zero on every failure across all 128 starts. The last column gives the minimum speed-drive torque over starts and steps only for drawings that passed all eight static cases. Torques are in pN nm.
+
+| Pair | Mass (Da) | Static /8 | Torque drive /64 | Combined /128 | Mean with zeros | Speed floor |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Free 90 | 122,592.568 | 0 | 48 | 112 | 895.81 | — |
+| Free 92 | 125,077.509 | 8 | 48 | 112 | 897.42 | 1,015.41 |
+| Free 94 | 128,132.420 | 4 | 48 | 112 | 898.10 | — |
+| Free 96 | 130,736.706 | 8 | 47 | 111 | 890.16 | 1,015.52 |
+| Free 98 | 133,564.574 | 0 | 46 | 110 | 882.43 | — |
+| Ring 90 | 122,328.156 | 0 | 48 | 112 | 896.68 | — |
+| Ring 92 | 124,663.512 | 0 | 47 | 111 | 891.03 | — |
+| Ring 94 | 127,773.596 | 8 | 48 | 112 | 898.57 | 1,016.00 |
+| Ring 96 | 130,548.392 | 8 | 48 | 112 | 898.10 | 1,016.58 |
+| Ring 98 | 132,154.344 | 6 | 46 | 110 | 882.85 | — |
+| Solid control | 136,335.168 | 8 | 47 | 111 | 890.16 | 1,015.74 |
+| Spring control | 122,643.563 | 0 | 48 | 112 | 896.97 | — |
+
+Of the ten competing entries, **Free 92 is the lightest that passes the static and speed tests**. The 90% cap admits none. Free 92 sets the best floor at 92%, Ring 94 at 94% and Ring 96 at both 96% and 98%. These caps use the mass of the solid control. No pair met the full torque-drive requirement, so every combined guarantee is empty. [Changing the teeth](crossed-gears.md#did-the-launch-advantage-transfer) gives a different ranking.
+
+All 3,072 integrations finished. The two steps disagreed on one launch of Free 98 and one of Ring 98. Neither receives credit. Repeating all 1,040,256,000 integration steps in reverse block traversal on the Spark gave the same [per-launch records](../reports/service-motion.json.gz). The winners and floors apply to this fixture and finite panel, with a rigid contact calculation and a separate static test of compliance.
+
 ## Reproduce the drive check
 
 Use a checkout with the reference geometries and [compiled contact kernels](../AGENTS.md#which-native-code-do-i-need). Check the [static records](service-loads.md) first. The validation pass reconstructs each follower and repeats the static grading from the stored trials. It checks the full atomic drawings and verifies exact agreement of the **4,768 exterior atoms** beyond a 32 Å radius. At this installation an atom at that radius stays at least 15.55 Å from any driver atom, outside the 10.2 Å cutoff.

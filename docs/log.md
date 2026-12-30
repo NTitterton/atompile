@@ -5013,3 +5013,7 @@ The [crossed launches](crossed-gears.md#did-the-launch-advantage-transfer) repea
 ## 2026-12-30 · Check every rim excerpt against the follower
 
 The Spark reconstructed 4,270,448 atom records in 392 saved states, including 388 distinct state hashes. It recovered all 192 passes using only the compact tables and checked every patch against the full coordinates. Two audits agreed. The focused tests passed 157 checks and skipped one that needs the original conditioned gear directory. Fixed the small examples in both sequence guides to use the default table directory. Ran the Repeated Loads command in a fresh directory and recovered 24 releases from one Parquet file.
+
+## 2026-12-30 · The same 112 launches
+
+Free 92 retains its 2.11% mass saving over Ring 94 and passes [the same 112 launches](service-motion.md#which-designs-started) at both steps. Both pass every prescribed-speed launch. Neither passes the 16 remaining torque starts from rest. Each miss exceeds the support limit. On the shared passes, Free 92 delivered 1.31 pN nm less mean torque using the lower reading for each launch. At 1.25 fs it drew 0.48 eV less supply per start. All twelve drawings repeated exactly across 3,072 integrations and 1,040,256,000 steps per traversal on the Spark. Thirty-six tests passed.
