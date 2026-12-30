@@ -278,6 +278,12 @@ Use separate events for predicting, choosing, generating and repairing. For exam
 
 ### How to compare current LLMs
 
+Three results from the [public practice set](docs/machine-practice.md#what-did-the-models-get-right) affect the proposed evaluation.
+
+* **Separate the requirements.** A gear can [pass compliance and miss every launch](docs/small-rim.md#did-the-smaller-gears-work-in-motion). Give credit for the property requested. If the brief requires a transmission, a good isolated spring is insufficient. Keep empty leaderboards when no design qualifies.
+* **Score failures explicitly.** Of 96 forecasts, 72 launches passed. Inkling called all 96 passes and every GPT-OSS player called all 96 failures. Both have 50% balanced accuracy. Keep both class recalls and compare predicted probabilities with an estimate fixed using training cases only.
+* **Change the presentation.** On Exchange the advantage of self-play over supervision fell from 0.0534 to 0.0035 when options moved. Record scores for each order, preserve the mapping to physical designs and [compare preferences for the same two machines](docs/practice-pairs.md#which-machines-did-the-models-prefer). A combined choice costs two requests. Compare like budgets.
+
 For the design and repair events, compare a single submission for a specified load and tolerance with one revision after seeing a draft’s measured failures. Use the same machine representation, information, tool access and simulation budget within each task. Score selecting an offered design separately from proposing new geometry.
 
 1. Publish practice cases and an offline scorer. Our [first 384 public questions](docs/machine-practice.md) cover seven events with a second prompt order for six of them. Hold out fresh installations by [group](docs/installation-groups.md) and reserve different geometry families for a transfer test. Exclude training repeats, gallery examples and public demonstration answers from the scored set.

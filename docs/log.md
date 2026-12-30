@@ -4487,3 +4487,7 @@ The [pooled designer](two-orders.md#when-did-combining-scores-change-the-proposa
 ## 2026-12-30 · Choose a rim for the direction of the load
 
 Built the [Tooth Directions tables](../cards/tooth-directions.md) and replayed the optimization. The two Spark audits checked 25 choices, 500,192 local readings and 479,232 signed readings across four grids. The 53 files occupy 5,747,419 bytes. All 54 focused tests passed. The quarters between earlier samples remain a check on static torque and say nothing about motion during a reversal.
+
+## 2026-12-30 · What to carry into the scored benchmark
+
+Connected the public questions, event scores, reordered choices and reader to the [project overview](../README.md#what-worked). Recorded why the [prospective evaluation](../project-design.md#how-to-compare-current-llms) needs a separate failure measure, paired presentation checks and a joint pass whenever the brief requires both compliant and moving gears.
