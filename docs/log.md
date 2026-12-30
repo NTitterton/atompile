@@ -4763,3 +4763,7 @@ Keep the primary and all measured trims, even when their static test fails. Scor
 ## 2026-12-30 · Two mass-neutral transfer tests
 
 The Spark counted 389 candidate swaps on step 34 and 357 on step 39. Exclude 129 per parent that appeared as possible trades during training. No training body has either pair mass. Compare guided self-play, a uniform opponent, the fixed prior and a net estimate with a separate spring sweep. Freeze the criteria before seeing new outcomes on either trial.
+
+## 2026-12-30 · Fixed mass on new wheels
+
+Locked the reconstruction and exclusion rules before measuring these exchanges. The Spark passed 25 focused tests with one check waiting for the two completed inventories. Each proposed swap has to rebuild a connected, balanced wheel at the original atom count. The spring calculation ranks proposals and leaves actual return compliance to the signed loads.

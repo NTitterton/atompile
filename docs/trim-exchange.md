@@ -22,3 +22,7 @@ Exclude every pair that was possible on the 996 training drawings, even if the o
 * **Full spring search** can afford four new spring solutions per child. It chooses the largest predicted minimum distance to either twist limit across the eight signed tests at 1,070 pN nm. This expensive control has more information than the other methods.
 
 Keep the unchanged gear as a separate control. The main question is whether the self-play nominee passes **all eight** independent static tests and returns after each one. Compare it directly to its own starting shape and to the net estimate. Score all other nominees and keep overlaps visible. No preconditioning. Use the same AIREBO solver, twist and release limits, opposite traversal and full failure accounting as [the original window](trim-service.md#two-different-tests).
+
+## Rebuild both inventories
+
+Run `python scripts/workshop/trim_exchange.py record --reserve-gb 750 --workers 3` in a fresh checkout without the output file. Use `verify` for an independent reconstruction and `check` for the checks that use the saved geometry and forecasts. Keep the same CPU numerical libraries across hosts for bitwise verification. Only the static tests can establish whether the selected edits actually meet the twist and release requirements.
