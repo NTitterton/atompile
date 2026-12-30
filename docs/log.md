@@ -3905,3 +3905,7 @@ The [Open Exchange prompts](open-exchange.md#can-the-designer-tell-the-chains-ap
 ## 2026-12-30 · Publish only the allowed draft observations before prediction
 
 The [observation phase](tooth-combinations.md#which-drawings-were-available-before-the-test) passed both orders of measurement on 32 installations with two angular grids each. The independent whole-gear check on the first one matched all 73,728 signed values. All seven sets of control choices are frozen. Every independent drawing differs from the draft in five to twelve positions, so none of the 49 candidate single repairs is among the 49 measured probes for that request. The public report includes both fitted model digests. Keep all other measurements private until the paired GPU submissions are complete.
+
+## 2026-12-30 · A distributed load concealed eight failures
+
+The [Opposed Loads comparison](opposed-loads.md#which-designs-passed-on-all-four-axes) gave a single pass, the solid reference. Repeated openings met both eight-sector checks at 1,000 pN nm but exceeded 40 millidegrees on all eight opposing pushes. The free-cut control had an unresolved zero. The stiffness comparison between free and repeated openings is inconclusive. Both traversals on the Spark gave the same 84 atomic states. All 34 focused tests passed. The reference and repeated openings will set the Service Loads grid.

@@ -57,4 +57,25 @@ Apply the [carbon spring model](sector-flex.md) to these same four loads. Larger
 | Varied openings | 129.56 | 143.04 | 155.46 | 140.70 | 153.09 |
 | Free cuts | 182.74 | 196.17 | 206.12 | 187.56 | 213.37 |
 
-On the [frozen drawings](../reports/opposed-loads-plan.json), the regular openings have about 3.1% more stiffness than the free cuts in their weakest directions. Look at all eight sectors together and the free cuts lead by about 0.6%. We will check whether the relative order reverses in the atomistic results as well. Fewer atoms do not necessarily make a lighter part. The free cuts in this set leave 150 fewer atoms than the repeated openings and still weigh 24.848 Da more, counting hydrogen.
+On the [frozen drawings](../reports/opposed-loads-plan.json), the regular openings have about 3.1% more stiffness than the free cuts in their weakest directions. Look at all eight sectors together and the free cuts lead by about 0.6%. An atomistic comparison of the same two designs could test this reversal if both reference shapes converge. Fewer atoms do not necessarily make a lighter part. The free cuts in this set leave 150 fewer atoms than the repeated openings and still weigh 24.848 Da more, counting hydrogen.
+
+## Which designs passed on all four axes?
+
+**Only the solid reference passed.** The repeated openings could meet the specification with all eight sectors loaded. They bent too far under **every** opposing pair, in both directions. All ten pushes on that body returned to the starting shape. Spreading the torque across the rim would have hidden this failure.
+
+| Interior | Pair mass, Da | Opposing pairs, mdeg | Successful pushes | Spread, mdeg | Successful pushes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Solid | 136,335.168 | 27.599–30.268 | 8/8 | 24.618–24.625 | 2/2 |
+| Repeated openings | 122,643.563 | 41.068–43.671 | 0/8 | 37.689–37.696 | 2/2 |
+| Varied openings | 122,318.586 | 54.609–57.599 | 0/8 | 50.854–50.885 | 0/2 |
+| Free cuts | 122,668.411 | Unresolved | 0/8 | Unresolved | 0/2 |
+
+Ranges give the minimum and maximum deflection in the direction of loading. A qualifying reading must be between 20 and 40 millidegrees inclusive. Across the first three gears the largest site displacement after release was below 0.0000008 Å. The repeated openings bent less than the varied openings on all four axes, as the spring model predicted. Even the solid and repeated designs were most compliant under the 2 and 6 pair, although the spring model put both at their weakest elsewhere.
+
+### Why does one row have no angles?
+
+The zero of `updated-240318` stopped when refinement would have left its local region. Its residual norm was 0.000937 eV/Å. The acceptance limit was 0.0000011 eV/Å. All ten loaded minimizations converged. The starting shape still fails the test, so none gives a valid relative angle. **The predicted reversal between free cuts and repeated holes remains untested.**
+
+There was a difference between directions. All five positive pulses led to unresolved zero-load calculations. All five negative ones led to resolved releases at about 0.031016 eV below the starting energy and up to 0.60223 Å away. A new experiment can start from a converged zero to test whether the behavior persists. The original run stays in the record.
+
+The Spark reproduced all 84 atomic states in reverse trial order. See the [outcomes](../reports/opposed-loads.json) and [complete readings](../reports/opposed-loads.json.gz). The two converged calibration shapes now set the three torques for [Service Loads](service-loads.md). The results on the lightweight nominees play no role in that calibration.
