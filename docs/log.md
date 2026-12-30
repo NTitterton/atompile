@@ -4391,3 +4391,7 @@ The [direct motion test](indexed-motion.md#test-the-six-drawings-in-motion) comp
 ## 2026-12-30 · Try both mounts and both drives
 
 [Compact Drive](compact-drive.md#what-happened-on-the-brake) measured 768 starts twice. Moving the shafts closer raised the best count from zero to 21 of 64 on both steps. The torque motor passed just once across three gears. In a test of deliberately corrupted data, crossing motor types hit the missing speed schedule before the label check. The tests now cover each rejection separately. Passed 23 checks with one joint result pending.
+
+## 2026-12-30 · Find the missed return
+
+At [875 pN nm](service-loads.md#which-design-worked-across-loads) the repeated openings won on mass. At 1,070 the free design saved 2.11% against the best repeated pattern. None of the nominees qualified at 1,265. One free design passed 23 of 24 signed cycles and missed only the release after a negative push on sectors 0 and 4. Counted every failure and verified both traversals. The Spark passed 103 related tests, with three archive checks awaiting their data.

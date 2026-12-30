@@ -66,3 +66,36 @@ python "$script" check --plan "$plan"
 ```
 
 Only the last command is needed to check the grades from the reports.
+
+## Which design worked across loads?
+
+Only the intact control worked at all three loads. **The mass winner changed with the load.** The design cut from six evenly spaced circles at the 92% budget won at 875 pN nm. The nine uneven openings from the same budget could handle 1,070 at just 413.997 Da more. At that setting they beat the lightest passing repeated design by 2,696.087 Da (2.11%). That same free design was also lightest at 1,000 in the [separate Load Paths test](load-paths.md).
+
+Each cell counts successful push and return cycles out of eight. A single missed direction disqualifies the drawing at that setting. Here the percentages are the mass limits used to nominate each gear, and the three torques are nominal loads in pN nm.
+
+| Pattern | Budget | Actual pair mass (Da) | 875 | 1,070 | 1,265 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Repeated | 90% | 122,328.156 | 0 | 0 | 0 |
+| Free | 90% | 122,592.568 | 2 | 0 | 0 |
+| Repeated | 92% | 124,663.512 | **8** | 0 | 0 |
+| Free | 92% | 125,077.509 | **8** | **8** | 2 |
+| Repeated | 94% | 127,773.596 | **8** | **8** | 0 |
+| Free | 94% | 128,132.420 | 4 | 4 | 3 |
+| Repeated | 96% | 130,548.392 | **8** | **8** | 2 |
+| Free | 96% | 130,736.706 | **8** | **8** | 7 |
+| Repeated | 98% | 132,154.344 | 7 | 6 | 5 |
+| Free | 98% | 133,564.574 | 0 | 0 | 0 |
+| Control with openings | — | 122,643.563 | **8** | 0 | 0 |
+| Intact control | — | 136,335.168 | **8** | **8** | **8** |
+
+### The missing return
+
+The 96% free gear came closest with **23 of 24**. At 1,265 its eight deflections ranged from 36.36704 to 39.83021 millidegrees. All met the limit. On the negative push at sectors 0 and 4, the unloaded structure settled 0.040299 eV below the initial energy and one atom ended up 0.22262 Å from its initial position. Even though the solver converged and detected no broken bonds, the return failed. Counting deflection alone would have declared this design the winner.
+
+The lighter 92% free gear returned successfully on all 24 cycles. Six of the eight deflections at 1,265 exceeded the upper limit. On the 98% free design even the unloaded relaxation remained unresolved. Its trials count as failures, with no measured angles.
+
+### Did the two calibration gears suffice?
+
+The forecasts predicted 18 complete passes in 30 design and load combinations. Nine passed. There were nine false passes and no false failures. Mean absolute angle error rose from 0.00514 millidegrees on the two controls to 1.53402 on 211 valid pushes across the ten nominees. Of 240 requested pushes, 198 gave a valid return and 114 passed the full test. The estimate assumed that every drawing would recover. That assumption alone hid the failure of the leading high-load candidate.
+
+The [scores](../reports/service-loads.json) and [measurements](../reports/service-loads.json.gz) include both controls and the unresolved cases. Both traversals on the Spark agreed. Compare only within these preselected shapes and settings. This static calculation leaves the response to repeated service, rotation and intermediate loads open.
