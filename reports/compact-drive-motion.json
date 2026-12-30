@@ -1,0 +1,616 @@
+{
+  "version": "compact-drive-motion-1",
+  "plan": "336420905e661ba8be9956e2945b0696353d383c3c0d8f79ef8c6f4ba4c065bc",
+  "launches": 768,
+  "repeated": 768,
+  "payload": "3c734cd2a279a39f005a845450c2db1c51b0c67ba17b81823fc6edfaf4c019bf",
+  "steps": 245241083,
+  "summary": {
+    "light": {
+      "fixed": {
+        "speed": {
+          "starts": 32,
+          "passing_both": 0,
+          "first_passed": 0,
+          "second_passed": 0,
+          "first_over_cap": 0,
+          "second_over_cap": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "guaranteed_pN_nm": null,
+          "mean_with_zeros_pN_nm": 0.0,
+          "min_shared_power_nW": null,
+          "max_shared_input_eV": null,
+          "qualified": false,
+          "first_ok": 0,
+          "second_ok": 0,
+          "first_status": {
+            "collision": 13,
+            "completed": 19
+          },
+          "second_status": {
+            "collision": 13,
+            "completed": 19
+          },
+          "minimum_shared_work_eV": null,
+          "mean_work_with_zeros_eV": 0.0,
+          "vs_reference": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0,
+            "neither": 32
+          }
+        },
+        "torque": {
+          "starts": 32,
+          "passing_both": 0,
+          "first_passed": 0,
+          "second_passed": 0,
+          "first_over_cap": 0,
+          "second_over_cap": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "guaranteed_pN_nm": null,
+          "mean_with_zeros_pN_nm": 0.0,
+          "min_shared_power_nW": null,
+          "max_shared_input_eV": null,
+          "qualified": false,
+          "first_ok": 0,
+          "second_ok": 0,
+          "first_status": {
+            "completed": 32
+          },
+          "second_status": {
+            "completed": 32
+          },
+          "minimum_shared_work_eV": null,
+          "mean_work_with_zeros_eV": 0.0,
+          "vs_reference": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0,
+            "neither": 32
+          }
+        },
+        "both": {
+          "starts": 64,
+          "passing_both": 0,
+          "first_passed": 0,
+          "second_passed": 0,
+          "first_over_cap": 0,
+          "second_over_cap": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "guaranteed_pN_nm": null,
+          "mean_with_zeros_pN_nm": 0.0,
+          "min_shared_power_nW": null,
+          "max_shared_input_eV": null,
+          "qualified": false,
+          "first_ok": 0,
+          "second_ok": 0,
+          "first_status": {
+            "collision": 13,
+            "completed": 51
+          },
+          "second_status": {
+            "collision": 13,
+            "completed": 51
+          },
+          "minimum_shared_work_eV": null,
+          "mean_work_with_zeros_eV": 0.0,
+          "vs_reference": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0,
+            "neither": 64
+          }
+        }
+      },
+      "closer": {
+        "speed": {
+          "starts": 32,
+          "passing_both": 18,
+          "first_passed": 18,
+          "second_passed": 18,
+          "first_over_cap": 0,
+          "second_over_cap": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "guaranteed_pN_nm": null,
+          "mean_with_zeros_pN_nm": 510.25008359124985,
+          "min_shared_power_nW": 9.896509274151047,
+          "max_shared_input_eV": 66.84741136121339,
+          "qualified": false,
+          "first_ok": 18,
+          "second_ok": 18,
+          "first_status": {
+            "completed": 32
+          },
+          "second_status": {
+            "completed": 32
+          },
+          "minimum_shared_work_eV": 42.80602264098851,
+          "mean_work_with_zeros_eV": 24.66740362608386,
+          "vs_fixed": {
+            "gained": 18,
+            "lost": 0,
+            "shared": 0,
+            "neither": 14
+          },
+          "vs_reference": {
+            "gained": 0,
+            "lost": 3,
+            "shared": 18,
+            "neither": 11
+          }
+        },
+        "torque": {
+          "starts": 32,
+          "passing_both": 1,
+          "first_passed": 2,
+          "second_passed": 1,
+          "first_over_cap": 0,
+          "second_over_cap": 0,
+          "first_only": 1,
+          "second_only": 0,
+          "guaranteed_pN_nm": null,
+          "mean_with_zeros_pN_nm": 25.7056867769387,
+          "min_shared_power_nW": 7.682767084411227,
+          "max_shared_input_eV": 32.710813555000975,
+          "qualified": false,
+          "first_ok": 2,
+          "second_ok": 1,
+          "first_status": {
+            "completed": 32
+          },
+          "second_status": {
+            "completed": 32
+          },
+          "minimum_shared_work_eV": 32.2237846387438,
+          "mean_work_with_zeros_eV": 1.0069932699607438,
+          "vs_fixed": {
+            "gained": 1,
+            "lost": 0,
+            "shared": 0,
+            "neither": 31
+          },
+          "vs_reference": {
+            "gained": 1,
+            "lost": 0,
+            "shared": 0,
+            "neither": 31
+          }
+        },
+        "both": {
+          "starts": 64,
+          "passing_both": 19,
+          "first_passed": 20,
+          "second_passed": 19,
+          "first_over_cap": 0,
+          "second_over_cap": 0,
+          "first_only": 1,
+          "second_only": 0,
+          "guaranteed_pN_nm": null,
+          "mean_with_zeros_pN_nm": 267.97788518409425,
+          "min_shared_power_nW": 7.682767084411227,
+          "max_shared_input_eV": 66.84741136121339,
+          "qualified": false,
+          "first_ok": 20,
+          "second_ok": 19,
+          "first_status": {
+            "completed": 64
+          },
+          "second_status": {
+            "completed": 64
+          },
+          "minimum_shared_work_eV": 32.2237846387438,
+          "mean_work_with_zeros_eV": 12.837198448022303,
+          "vs_fixed": {
+            "gained": 19,
+            "lost": 0,
+            "shared": 0,
+            "neither": 45
+          },
+          "vs_reference": {
+            "gained": 1,
+            "lost": 3,
+            "shared": 18,
+            "neither": 42
+          }
+        }
+      }
+    },
+    "CD": {
+      "fixed": {
+        "speed": {
+          "starts": 32,
+          "passing_both": 0,
+          "first_passed": 0,
+          "second_passed": 0,
+          "first_over_cap": 0,
+          "second_over_cap": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "guaranteed_pN_nm": null,
+          "mean_with_zeros_pN_nm": 0.0,
+          "min_shared_power_nW": null,
+          "max_shared_input_eV": null,
+          "qualified": false,
+          "first_ok": 0,
+          "second_ok": 0,
+          "first_status": {
+            "collision": 10,
+            "completed": 22
+          },
+          "second_status": {
+            "collision": 10,
+            "completed": 22
+          },
+          "minimum_shared_work_eV": null,
+          "mean_work_with_zeros_eV": 0.0
+        },
+        "torque": {
+          "starts": 32,
+          "passing_both": 0,
+          "first_passed": 0,
+          "second_passed": 0,
+          "first_over_cap": 0,
+          "second_over_cap": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "guaranteed_pN_nm": null,
+          "mean_with_zeros_pN_nm": 0.0,
+          "min_shared_power_nW": null,
+          "max_shared_input_eV": null,
+          "qualified": false,
+          "first_ok": 0,
+          "second_ok": 0,
+          "first_status": {
+            "completed": 32
+          },
+          "second_status": {
+            "completed": 32
+          },
+          "minimum_shared_work_eV": null,
+          "mean_work_with_zeros_eV": 0.0
+        },
+        "both": {
+          "starts": 64,
+          "passing_both": 0,
+          "first_passed": 0,
+          "second_passed": 0,
+          "first_over_cap": 0,
+          "second_over_cap": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "guaranteed_pN_nm": null,
+          "mean_with_zeros_pN_nm": 0.0,
+          "min_shared_power_nW": null,
+          "max_shared_input_eV": null,
+          "qualified": false,
+          "first_ok": 0,
+          "second_ok": 0,
+          "first_status": {
+            "collision": 10,
+            "completed": 54
+          },
+          "second_status": {
+            "collision": 10,
+            "completed": 54
+          },
+          "minimum_shared_work_eV": null,
+          "mean_work_with_zeros_eV": 0.0
+        }
+      },
+      "closer": {
+        "speed": {
+          "starts": 32,
+          "passing_both": 21,
+          "first_passed": 21,
+          "second_passed": 21,
+          "first_over_cap": 0,
+          "second_over_cap": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "guaranteed_pN_nm": null,
+          "mean_with_zeros_pN_nm": 596.0554436396708,
+          "min_shared_power_nW": 9.908169557317805,
+          "max_shared_input_eV": 67.32343082434144,
+          "qualified": false,
+          "first_ok": 21,
+          "second_ok": 21,
+          "first_status": {
+            "completed": 32
+          },
+          "second_status": {
+            "completed": 32
+          },
+          "minimum_shared_work_eV": 42.85645763088341,
+          "mean_work_with_zeros_eV": 28.80032085211713,
+          "vs_fixed": {
+            "gained": 21,
+            "lost": 0,
+            "shared": 0,
+            "neither": 11
+          }
+        },
+        "torque": {
+          "starts": 32,
+          "passing_both": 0,
+          "first_passed": 0,
+          "second_passed": 1,
+          "first_over_cap": 0,
+          "second_over_cap": 0,
+          "first_only": 0,
+          "second_only": 1,
+          "guaranteed_pN_nm": null,
+          "mean_with_zeros_pN_nm": 0.0,
+          "min_shared_power_nW": null,
+          "max_shared_input_eV": null,
+          "qualified": false,
+          "first_ok": 0,
+          "second_ok": 1,
+          "first_status": {
+            "completed": 32
+          },
+          "second_status": {
+            "completed": 32
+          },
+          "minimum_shared_work_eV": null,
+          "mean_work_with_zeros_eV": 0.0,
+          "vs_fixed": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0,
+            "neither": 32
+          }
+        },
+        "both": {
+          "starts": 64,
+          "passing_both": 21,
+          "first_passed": 21,
+          "second_passed": 22,
+          "first_over_cap": 0,
+          "second_over_cap": 0,
+          "first_only": 0,
+          "second_only": 1,
+          "guaranteed_pN_nm": null,
+          "mean_with_zeros_pN_nm": 298.0277218198354,
+          "min_shared_power_nW": 9.908169557317805,
+          "max_shared_input_eV": 67.32343082434144,
+          "qualified": false,
+          "first_ok": 21,
+          "second_ok": 22,
+          "first_status": {
+            "completed": 64
+          },
+          "second_status": {
+            "completed": 64
+          },
+          "minimum_shared_work_eV": 42.85645763088341,
+          "mean_work_with_zeros_eV": 14.400160426058566,
+          "vs_fixed": {
+            "gained": 21,
+            "lost": 0,
+            "shared": 0,
+            "neither": 43
+          }
+        }
+      }
+    },
+    "stiff": {
+      "fixed": {
+        "speed": {
+          "starts": 32,
+          "passing_both": 0,
+          "first_passed": 0,
+          "second_passed": 0,
+          "first_over_cap": 0,
+          "second_over_cap": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "guaranteed_pN_nm": null,
+          "mean_with_zeros_pN_nm": 0.0,
+          "min_shared_power_nW": null,
+          "max_shared_input_eV": null,
+          "qualified": false,
+          "first_ok": 0,
+          "second_ok": 0,
+          "first_status": {
+            "collision": 12,
+            "completed": 20
+          },
+          "second_status": {
+            "collision": 12,
+            "completed": 20
+          },
+          "minimum_shared_work_eV": null,
+          "mean_work_with_zeros_eV": 0.0,
+          "vs_reference": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0,
+            "neither": 32
+          }
+        },
+        "torque": {
+          "starts": 32,
+          "passing_both": 0,
+          "first_passed": 0,
+          "second_passed": 0,
+          "first_over_cap": 0,
+          "second_over_cap": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "guaranteed_pN_nm": null,
+          "mean_with_zeros_pN_nm": 0.0,
+          "min_shared_power_nW": null,
+          "max_shared_input_eV": null,
+          "qualified": false,
+          "first_ok": 0,
+          "second_ok": 0,
+          "first_status": {
+            "completed": 32
+          },
+          "second_status": {
+            "completed": 32
+          },
+          "minimum_shared_work_eV": null,
+          "mean_work_with_zeros_eV": 0.0,
+          "vs_reference": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0,
+            "neither": 32
+          }
+        },
+        "both": {
+          "starts": 64,
+          "passing_both": 0,
+          "first_passed": 0,
+          "second_passed": 0,
+          "first_over_cap": 0,
+          "second_over_cap": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "guaranteed_pN_nm": null,
+          "mean_with_zeros_pN_nm": 0.0,
+          "min_shared_power_nW": null,
+          "max_shared_input_eV": null,
+          "qualified": false,
+          "first_ok": 0,
+          "second_ok": 0,
+          "first_status": {
+            "collision": 12,
+            "completed": 52
+          },
+          "second_status": {
+            "collision": 12,
+            "completed": 52
+          },
+          "minimum_shared_work_eV": null,
+          "mean_work_with_zeros_eV": 0.0,
+          "vs_reference": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0,
+            "neither": 64
+          }
+        }
+      },
+      "closer": {
+        "speed": {
+          "starts": 32,
+          "passing_both": 20,
+          "first_passed": 20,
+          "second_passed": 20,
+          "first_over_cap": 0,
+          "second_over_cap": 0,
+          "first_only": 0,
+          "second_only": 0,
+          "guaranteed_pN_nm": null,
+          "mean_with_zeros_pN_nm": 567.9808211496929,
+          "min_shared_power_nW": 9.92218095471111,
+          "max_shared_input_eV": 66.96138569532158,
+          "qualified": false,
+          "first_ok": 20,
+          "second_ok": 20,
+          "first_status": {
+            "completed": 32
+          },
+          "second_status": {
+            "completed": 32
+          },
+          "minimum_shared_work_eV": 42.9170620498189,
+          "mean_work_with_zeros_eV": 27.41242016573929,
+          "vs_fixed": {
+            "gained": 20,
+            "lost": 0,
+            "shared": 0,
+            "neither": 12
+          },
+          "vs_reference": {
+            "gained": 0,
+            "lost": 1,
+            "shared": 20,
+            "neither": 11
+          }
+        },
+        "torque": {
+          "starts": 32,
+          "passing_both": 0,
+          "first_passed": 1,
+          "second_passed": 0,
+          "first_over_cap": 0,
+          "second_over_cap": 0,
+          "first_only": 1,
+          "second_only": 0,
+          "guaranteed_pN_nm": null,
+          "mean_with_zeros_pN_nm": 0.0,
+          "min_shared_power_nW": null,
+          "max_shared_input_eV": null,
+          "qualified": false,
+          "first_ok": 1,
+          "second_ok": 0,
+          "first_status": {
+            "completed": 32
+          },
+          "second_status": {
+            "completed": 32
+          },
+          "minimum_shared_work_eV": null,
+          "mean_work_with_zeros_eV": 0.0,
+          "vs_fixed": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0,
+            "neither": 32
+          },
+          "vs_reference": {
+            "gained": 0,
+            "lost": 0,
+            "shared": 0,
+            "neither": 32
+          }
+        },
+        "both": {
+          "starts": 64,
+          "passing_both": 20,
+          "first_passed": 21,
+          "second_passed": 20,
+          "first_over_cap": 0,
+          "second_over_cap": 0,
+          "first_only": 1,
+          "second_only": 0,
+          "guaranteed_pN_nm": null,
+          "mean_with_zeros_pN_nm": 283.99041057484646,
+          "min_shared_power_nW": 9.92218095471111,
+          "max_shared_input_eV": 66.96138569532158,
+          "qualified": false,
+          "first_ok": 21,
+          "second_ok": 20,
+          "first_status": {
+            "completed": 64
+          },
+          "second_status": {
+            "completed": 64
+          },
+          "minimum_shared_work_eV": 42.9170620498189,
+          "mean_work_with_zeros_eV": 13.706210082869646,
+          "vs_fixed": {
+            "gained": 20,
+            "lost": 0,
+            "shared": 0,
+            "neither": 44
+          },
+          "vs_reference": {
+            "gained": 0,
+            "lost": 1,
+            "shared": 20,
+            "neither": 43
+          }
+        }
+      }
+    }
+  }
+}

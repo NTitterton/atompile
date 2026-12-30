@@ -4387,3 +4387,7 @@ The [direct motion test](indexed-motion.md#test-the-six-drawings-in-motion) comp
 ## 2026-12-30 · Archive the measurements between design angles
 
 [Rim Angles](angle-transfer.md) combines the 480 requests and 13,440 scored choices with a separate test of two fixed gears. The Spark checked the 299-file archive against the signed measurements under both protocols. Passed 101 related tests.
+
+## 2026-12-30 · Try both mounts and both drives
+
+[Compact Drive](compact-drive.md#what-happened-on-the-brake) measured 768 starts twice. Moving the shafts closer raised the best count from zero to 21 of 64 on both steps. The torque motor passed just once across three gears. In a test of deliberately corrupted data, crossing motor types hit the missing speed schedule before the label check. The tests now cover each rejection separately. Passed 23 checks with one joint result pending.

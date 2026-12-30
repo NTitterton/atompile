@@ -140,8 +140,16 @@ def test_recompute_compact_runs():
     result = m.confirm(plan, stamp, rigs, rows)
     assert result["launches"] == result["repeated"] == 768
     m.check(m.MOTION, result)
-    rows[0]["records"].reverse()
-    with pytest.raises(ValueError):
+    # A bad label on an intact speed record reaches the group equality check.
+    first = rows[0]["records"]
+    label = first[0]["start"]
+    first[0]["start"] = first[1]["start"]
+    with pytest.raises(ValueError, match="start labels"):
+        m.confirm(plan, stamp, rigs, rows)
+    first[0]["start"] = label
+    # Swapping motor types fails earlier. Torque records have no speed schedule.
+    first.reverse()
+    with pytest.raises(KeyError, match="pitch_ps"):
         m.confirm(plan, stamp, rigs, rows)
 
 

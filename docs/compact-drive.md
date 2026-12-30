@@ -57,3 +57,20 @@ python "$script" grade --plan "$plan" --verify \
   --motion "$(compact_digest reports/compact-drive-motion.json)" \
   --balance "$(compact_digest reports/balanced-rim.json)"
 ```
+
+## What happened on the brake?
+
+None of the three gears met the 64-start requirement. Moving the shafts 0.218 nm closer eliminated early collisions, but the torque motor could rarely keep a steady speed within the mechanical limits. The best combined result was **21 of 64** for CD. The only torque-driven start to pass at both timesteps was on Light, opening 1, already moving in reverse.
+
+| Drawing | Spacing (nm) | Speed drive / 32 | Torque drive / 32 | Combined / 64 |
+| --- | ---: | ---: | ---: | ---: |
+| Light | 8.1500 | 0 | 0 | 0 |
+| CD | 8.1500 | 0 | 0 | 0 |
+| Stiff | 8.1500 | 0 | 0 | 0 |
+| Light | 7.9320 | 18 | 1 | 19 |
+| CD | 7.9320 | 21 | 0 | 21 |
+| Stiff | 7.9320 | 20 | 0 | 20 |
+
+At the larger spacing, 35 of the 96 speed-driven starts ended in collisions at each timestep. All 61 that finished missed the clearance, phase and support requirements. At the closer setting every speed-driven start finished. All 37 failures there missed the clearance requirement and 25 also exceeded the support limit. On torque drive at the closer setting, 88 of 96 missed the settling requirement at 5 fs and 91 of 96 at 1.25 fs. These counts include starts with several faults. No start failed the energy cap alone.
+
+The [launch report](../reports/compact-drive-motion.json) and [all raw starts](../reports/compact-drive.json.gz) cover 768 launches and 245,241,083 integration steps per pass. The reverse group order reproduced all records exactly. Even a perfect result in the separate bending test would leave every drawing short of the joint target.
