@@ -4255,3 +4255,7 @@ On the 1,024 training requests no proposal could improve the incumbent in 523 ca
 ## 2026-12-30 · Nine uneven openings passed all eight static loads
 
 The Spark reproduced all 208 saved states and the one stop in [Load Paths](load-paths.md#which-gear-was-lightest-after-the-load-test). Each search placed two designs in range with recovery on all eight trials. The lightest free pair weighed 125,077.509 Da, 2.11% below the lightest passing regular pair. Only the regular nominee passed at 94% and only the free nominee passed at 92%. The fixed hub and single nominal torque limit the claim. Verified all ten coordinate exports and updated the gallery with the scores. The combined load and angle suite passed 45 checks. Used the Spark and existing resources.
+
+## 2026-12-30 · The finer search transferred to new angles in aggregate
+
+[Angular resolution](angular-resolution.md#did-the-finer-grid-help) checked seven complete gears at six signed loads and 8,192 angles. All 344,064 readings repeated on the Spark. The finest search chose `0011100033101000`. Against a repeated zero at ±925 pN nm, midpoint RMS fell by 0.1424%. The negative side improved 1.0206%, while the positive side worsened 0.7753%. Weighting positive torque above 57.91% of the trials favors the uniform gear. The same tradeoff held at the two transfer loads. The 16-sample winner increased the midpoint RMS by 5.23%. These are stationary rigid tests at one mounting.

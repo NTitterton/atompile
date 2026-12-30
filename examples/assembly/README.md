@@ -64,7 +64,7 @@ Each of the five edits makes the worst error larger on its own. Together they re
 
 [Try the puzzle](tooth-puzzle.md) · [Test all 32 combinations](five-teeth.html) · [Inspect the worst load](../../docs/fixed-rim.md#which-of-the-five-teeth-matter)
 
-A warning from a [different pattern](patterns.html) illustrates why the grid matters. Its RMS error was **3.09% lower** than a repeating tooth at the sampled angles and **5.24% higher** when the test used four times as many angles. [Inspect the points between samples](../../docs/mixed-teeth.md#what-happened-between-the-sampled-angles).
+A warning from a [different pattern](patterns.html) illustrates why the grid matters. Its RMS error was **3.09% lower** than a repeating tooth at the sampled angles and **5.24% higher** when the test used four times as many angles. [Inspect the points between samples](../../docs/mixed-teeth.md#what-happened-between-the-sampled-angles). In a [finer search](../../docs/angular-resolution.md#did-the-finer-grid-help) the pattern `0011100033101000` cut midpoint error by 0.14% overall. It improved one direction and worsened the other.
 
 ---
 

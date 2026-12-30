@@ -89,4 +89,38 @@ The [winning assignments](../reports/angle-designs.json) changed twice. **The th
 | 128 | `0011100033101000` | 173.11059 | 172.86427 | 0.1423% |
 | 256 | `0011100033101000` | 173.11086 | 172.86444 | 0.1423% |
 
-The primary irregular follower has 9,362 atoms, including caps. It uses three types of tooth and has a full period of 16. Its center moved laterally by 0.04538 Å, below the 0.05 Å limit. This design differs from the one chosen at 16 angles. The independently measured midpoints will tell us whether its 0.1423% advantage persists. The union of all specified checks requires seven distinct drawings.
+The primary irregular follower has 9,362 atoms, including caps. It uses three types of tooth and has a full period of 16. Its center moved laterally by 0.04538 Å, below the 0.05 Å limit. This design differs from the one chosen at 16 angles. The union of all specified checks gave seven distinct drawings.
+
+## Did the finer grid help?
+
+**Yes, by 0.1424% on the unseen angles.** At ±925 pN nm the best irregular gear from the 256-sample search gave 172.86453 pN nm of RMS error on 4,096 midpoints. The best uniform gear gave 173.11104 pN nm. Both held the load at every midpoint. The largest absolute error also fell, from 919.806 to 787.460 pN nm.
+
+Compare all seven designs on those same midpoints with refined lag estimates. Period is the shortest repeating block of teeth in each drawing. Tooth 0 is on the left. Errors are in pN nm. Pooling means squaring the errors over both signs, then taking the square root of their mean.
+
+| Pattern | Period | RMS at +925 | RMS at −925 | Pooled RMS | Peak absolute error |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `0000000000000000` | 1 | 170.80454 | 175.38722 | 173.11104 | 919.806 |
+| `1010101010101010` | 2 | 170.32660 | 175.84841 | 173.10952 | 919.313 |
+| `0010001000100010` | 4 | 170.56388 | 175.60779 | 173.10420 | 919.313 |
+| `0011100000111000` | 8 | 170.37138 | 175.75126 | 173.08222 | 919.313 |
+| `3010100233132320` | 16 | 183.54717 | 180.78400 | 182.17082 | 1,023.039 |
+| `0010100033101010` | 16 | 172.17809 | 173.55839 | 172.86962 | 787.460 |
+| `0011100033101000` | 16 | 172.12879 | 173.59715 | **172.86453** | 787.460 |
+
+A sparse search can get the sign wrong. The 16-sample winner increased midpoint error by 5.2335%. The 32-sample winner reduced it by 0.1395%. The 64-, 128- and 256-sample searches all selected the final row.
+
+The [matched checks](../reports/angular-resolution.json) cover 57,344 signed readings at the search angles. The local factors and complete gears agreed on every interpolated value. At the same angles, switching from interpolation to bisection moved individual errors by at most 0.062 pN nm. It changed the pooled RMS of each of the seven designs by less than 0.0003 pN nm at the finest resolution. The reversal for the early design came from sampling different positions.
+
+### Does it help in both directions?
+
+**No.** The final irregular drawing did worse for positive loads and better for negative ones at all three magnitudes. Below, positive numbers mean higher RMS error than the uniform design on the same midpoint grid. The last column is a follow-up calculation using the measured sums of squared error.
+
+| Absolute output torque, pN nm | Positive | Negative | Equally weighted | Positive share at break-even |
+| ---: | ---: | ---: | ---: | ---: |
+| 750 | +0.8363% | −1.0354% | −0.1176% | 56.27% |
+| 925 | +0.7753% | −1.0206% | −0.1424% | 57.91% |
+| 1,100 | +0.7211% | −1.0175% | −0.1691% | 59.69% |
+
+For example, with 60% of the trials at +925 and 40% at −925, the **uniform gear** has the lower pooled error. Let $P$ and $N$ be the changes in squared error summed separately for positive and negative torque. Each sign has the same number of angles. The positive share that gives equality is $-N/(P-N)$. The two values are in `results.pairs.256.odd.signed` of the report under `squared_ticks_change`.
+
+All seven designs held all six signed loads at all 8,192 positions. The Spark reproduced all 344,064 refined readings with the batch size halved and order reversed within each block. See the [receipt](../reports/angle-validation.json) and [readings](../reports/angle-validation.json.gz). These checks use a single rigid mounting at rest. They cannot establish an advantage in useful work while turning.
