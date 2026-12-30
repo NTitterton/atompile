@@ -19,6 +19,9 @@ from atompile.fetch import digest
 from . import body_topology as edit
 from . import chain_pairs as cp
 from . import exchange_forces as f
+from . import tooth_scan
+
+storage = tooth_scan
 
 
 def generate(body, family, seed):

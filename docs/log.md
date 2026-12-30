@@ -4863,3 +4863,7 @@ Carry both the atom positions and a running reference through the same two paths
 ## 2026-12-30 · Three decoders on the same questions
 
 Prepare the original guided players and the bounded replacements on identical inputs. Keep raw scores for all 26 readouts. Apply the same bound to existing guided scores as a separate control. The CPU fixture verifies both sets of 12 adapter routes and a decision where the unrestricted correction overrules a strong prior. On the Spark 31 checks passed with five waiting for the corresponding outputs.
+
+## 2026-12-30 · Restore the inventory writer
+
+The third pass reached all 192 screenings, but my import cleanup removed a helper used by other modules at the report writing boundary. No inventory was saved. Restore that reference and test matching and conflicting copies on the Spark before repeating both passes. No sampling or measurement rule changed.

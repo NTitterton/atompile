@@ -89,3 +89,13 @@ def test_refusal(monkeypatch, kind):
     monkeypatch.setattr(w.cp.p, "estimate", bad)
     with pytest.raises(ValueError, match="Different problem"):
         w.valid_start(parent, None, None)
+
+
+def test_writer_round_trip(tmp_path):
+    path = tmp_path / "inventories.gz"
+    payload = b"repeated"
+    w.storage.write_once(path, payload, False)
+    w.storage.write_once(path, payload, True)
+    assert path.read_bytes() == payload
+    with pytest.raises(ValueError):
+        w.storage.write_once(path, b"changed", True)
