@@ -64,3 +64,20 @@ python "$script" check --plan "$PLAN"
 ```
 
 For a new experiment, use `pack --record` once before verifying. The final command uses the released readings. The [grader](../src/atompile/edge_results.py) separates the two new paths from the four mass-matched selections. A success in the matched comparison cannot stand in for a missing trimmed winner.
+
+## Which drawings will face the atomistic test?
+
+Both paths reached all four limits, with identical decisions in reverse candidate order. Of 2,604 proposed cuts across both [histories](../reports/edge-trimming-search.json.gz), 728 would unbalance the gear. The other 1,876 received a spring calculation. A chain that remains available can appear at multiple steps.
+
+| Limit | Path | Cuts | Pair mass, Da | Weakest axis, Å² | Weakest shifted axis, Å² |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 91% | Weakest | 16 | 124,000.296 | 255.34 | 245.96 |
+| 91% | Mean | 16 | 123,976.274 | 254.45 | 245.23 |
+| 90% | Weakest | 31 | 122,612.813 | 235.30 | 226.64 |
+| 90% | Mean | 30 | 122,698.906 | 237.06 | 230.21 |
+| 89% | Weakest | 48 | 121,317.386 | 194.19 | 189.12 |
+| 89% | Mean | 48 | 121,317.386 | 194.01 | 192.34 |
+| 88% | Weakest | 68 | 119,967.867 | 148.65 | 150.69 |
+| 88% | Mean | 71 | 119,925.786 | 150.98 | 151.34 |
+
+At the 90% limit the earlier regular and uneven drawings scored 174.13 and 150.45 Å² on their weakest axes. The two new entries score above 235 Å², though both use a little more mass. At 89% the two drawings have identical mass and nearly identical minimum stiffness. Rotating the load reveals a larger separation. The [frozen roster](../reports/edge-trimming-plan.json) contains these eight drawings plus four earlier selections for the matched comparison. None of these spring estimates establishes a pass.
