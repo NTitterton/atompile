@@ -87,6 +87,14 @@ do
 done
 ```
 
+On a long run, the [range helper](../scripts/workshop/repeat_exchanges.py) can repeat completed parents while the first pass measures later ones. It uses the original solver, sorts by decreasing number of legal trades with ties in inventory order, and rejects a range with any unfinished drawing. After the first 88 training parents in this order have finished, for example, run the following in the same environment.
+
+```sh
+python scripts/workshop/repeat_exchanges.py train --inventory "$INVENTORY" --start 0 --end 88 --workers 2
+```
+
+The end is exclusive. Use disjoint ranges and finish them before the full repeat. Always run the full repeat and check above to verify every row and the exact inventory. No range can write the training or evaluation report.
+
 ## What does the model see?
 
 The [instruction](../src/atompile/exchange_prompt.py) fits on one line.

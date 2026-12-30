@@ -3925,3 +3925,7 @@ Following the unresolved free-cut zero, registered a [matched comparison](condit
 ## 2026-12-30 · Keep the preparation history with the original trial
 
 Added a sixth panel to the [Rim Limits reader](rim-limits.md#which-way-does-the-rim-move). The two new starting states have to match the exact releases from the earlier trials. This adds 20 signed tests and up to 42 state records, including both repeated zeros. After updating the original five-panel count test, 98 checks passed on the Spark and eight skipped. The separate run with the load library and prior releases supplied already exercised the initial force check.
+
+## 2026-12-30 · Recheck the largest exchange menus first
+
+The [per-drawing replay](open-exchange.md#check-the-numerical-error-where-it-matters-most) can start while the main solver measures later drawings. All ranges use the same digests and worker. The second pass still compares the bytes of every drawing. Checked incomplete, reordered, altered and unsealed inputs on the Spark. 24 tests passed with the final inventory check pending.
