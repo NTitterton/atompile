@@ -59,3 +59,25 @@ python scripts/workshop/fixed_rim.py --verify
 Costs are in (pN nm)². Both columns maximize across the entire training grid. With one gear, the free rim reduced the worst cost by 2.40%. Both the repeated and free winners were worst at register 5 under −1,150 pN nm with 0.300 Å extra axial offset and no change in shaft spacing. All eight settings in the final lower-bound calculation used this same load.
 
 The [45 decisions](../reports/fixed-rim-designs.json) reduce to 20 distinct drawings. Both search directions agreed on every [challenge and intermediate drawing](../reports/fixed-rim-proof.json.gz). We also checked 10,640 costs directly from the signed training readings. The result on fresh settings is a separate test.
+
+## Which of the five teeth matter?
+
+After fitting, before the new measurements, we added a separate diagnostic. Start with the repeated tooth and apply every subset of the changes at teeth 0, 11, 12, 13 and 15. This gives 32 drawings including the endpoints. Check that each satisfies the original mass and balance limits. Report the consequences of removing each change from the winner and of making that change alone. The remaining combinations can reveal interactions and shortcuts. **Keep the committed winner even if another subset beats it.**
+
+Each test uses a full, physically assembled gear. Check atoms, mass, center shifts and surface codes for every drawing before measuring it. During evaluation, reuse the force and torque from atoms that all drawings share. A point is safely out of contact if its distance to the opposite axis exceeds the opposite radius plus the 10.2 Å force cutoff and its greatest possible displacement across the lag sweep. We use arc length as a conservative bound. Keep minimum clearance separately. Find the stationary response only after combining the contributing fields for the chosen cuts, including the rim material common to all versions. The interior stays beyond the cutoff.
+
+Compare this calculation to the direct full-assembly evaluation. For each committed design at each installation take eight angles spread around the rotation, four from each grid. For each additional diagnostic drawing take one angle per installation. Check all 36 loads. Require the same failure code and at most one tick (0.001 pN nm) difference for a numerical error. Also repeat **all** readings in a second process on the same host, reversing angle and load order. Require exact agreement of every signed tick.
+
+## Run the new grid
+
+Start from the published drawing file. The first verification builds all geometries and checks the [registered test settings](../configs/fixed-rim.json) without evaluating them. Use `plan --record` in place of `plan --verify` when creating a fresh roster. Run from a checkout with the [native contact kernel](../AGENTS.md#which-native-code-do-i-need) built. This study checks the kernel identity.
+
+```sh
+fixed_digest() { shasum -a 256 "$1" | cut -d' ' -f1; }
+fixed_grid() { python scripts/workshop/fixed_rim_measures.py "$@"; }
+DESIGNS=$(fixed_digest reports/fixed-rim-designs.json)
+fixed_grid plan --verify --designs "$DESIGNS"
+PLAN=$(fixed_digest reports/fixed-rim-plan.json)
+fixed_grid measure --designs "$DESIGNS" --plan "$PLAN" --workers 2
+fixed_grid repeat --designs "$DESIGNS" --plan "$PLAN" --workers 2
+```

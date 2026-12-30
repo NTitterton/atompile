@@ -3991,3 +3991,7 @@ The best [fixed drawing](fixed-rim.md#what-did-the-training-search-choose) chang
 ## 2026-12-30 · Check the simplest repeated tooth against every submitted policy
 
 The [fixed drawing comparison](probe-swaps.md#what-happened-with-one-fixed-drawing) reversed the ranking once a simpler control entered. Repeating cut 0 beat the best average method on 348 requests and lost on 103 with 29 ties. Both traversals of the signed table agreed for all 27,148 request and drawing combinations, including the original choices. This is a post hoc result.
+
+## 2026-12-30 · Check the five changed teeth in isolation and together
+
+Added every [subset of the five edits](fixed-rim.md#which-of-the-five-teeth-matter) as a diagnostic without changing the primary comparison. All 32 subsets met the balance limit. Compared shared contacts with direct assembly under the old nominal mounting and all 38 training torques. The Spark passed 24 checks, with one waiting for the roster. The new test conditions remain unmeasured.
