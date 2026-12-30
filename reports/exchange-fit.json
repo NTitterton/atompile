@@ -1,0 +1,1506 @@
+{
+  "version": "exchange-fit-1",
+  "protocol": "686c5461fa89226613cd2f52f979dc4de8191c4a69fcec072da693ebb5dce452",
+  "inventory": "e7757a661b38f943ba8f8346dddd049f4fb3fcc25aa883c4aa7496d3da3ef8dd",
+  "rows": 996,
+  "training": "d457450d5dd333a2497a5ae1326e5131212c92782cbab37156e8e08d76ae3bcb",
+  "tokens": "dfcf2dd41ac1d3b231302ec84518d13e111d982aa2f7d75b832b164199c400df",
+  "run": {
+    "protocol": "686c5461fa89226613cd2f52f979dc4de8191c4a69fcec072da693ebb5dce452",
+    "inventory": "e7757a661b38f943ba8f8346dddd049f4fb3fcc25aa883c4aa7496d3da3ef8dd",
+    "training": "d457450d5dd333a2497a5ae1326e5131212c92782cbab37156e8e08d76ae3bcb",
+    "tokens": "dfcf2dd41ac1d3b231302ec84518d13e111d982aa2f7d75b832b164199c400df",
+    "ids": "adc09efb2eba5f59e216f4a241d3a4fa596a5141e530997629a774d40b223c21",
+    "prefix_plan": {
+      "mode": "train",
+      "protocol": "686c5461fa89226613cd2f52f979dc4de8191c4a69fcec072da693ebb5dce452",
+      "inventory": "e7757a661b38f943ba8f8346dddd049f4fb3fcc25aa883c4aa7496d3da3ef8dd",
+      "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+      "tokenizer": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+      "tokens": {
+        "observations": "e48d4897847240d2d3c8c204ef6176147b163d4426bf826aa6a99aab2f7fc8b3",
+        "inputs": "85b8968a42b76db76f46bd059583e26fd27c2b5a8ea0805e90361d64295c43d0",
+        "positions": "e28ba4125ab2d9955defc114c034934faf9a7b6b321851cca866a8831e58f25c",
+        "header": [
+          200006,
+          17360,
+          200008,
+          3575,
+          553,
+          17554,
+          162016,
+          11,
+          261,
+          4410,
+          6439,
+          2359,
+          22203,
+          656,
+          7788,
+          17527,
+          558,
+          87447,
+          100594,
+          25,
+          220,
+          1323,
+          19,
+          12,
+          3218,
+          198,
+          6576,
+          3521,
+          25,
+          220,
+          1323,
+          21,
+          12,
+          899,
+          12,
+          858,
+          279,
+          30377,
+          289,
+          25,
+          4465,
+          279,
+          2,
+          13888,
+          18403,
+          25,
+          8450,
+          11,
+          49159,
+          11,
+          1721,
+          13,
+          21030,
+          2804,
+          413,
+          7360,
+          395,
+          1753,
+          3176,
+          13,
+          200007,
+          200006,
+          1428,
+          200008,
+          65185,
+          262,
+          290,
+          180760,
+          16805,
+          11207,
+          13,
+          41250,
+          533,
+          9804,
+          483,
+          12629,
+          659,
+          12413,
+          13,
+          5405,
+          5517,
+          40335,
+          220,
+          17,
+          11,
+          16538,
+          306,
+          220,
+          20,
+          18210,
+          11,
+          21090,
+          326,
+          579,
+          10,
+          3234,
+          306,
+          220,
+          15,
+          13,
+          16,
+          13631,
+          11,
+          2142,
+          6266,
+          503,
+          11621,
+          13,
+          30262,
+          355,
+          14531,
+          418,
+          860,
+          13,
+          55008,
+          11207,
+          220,
+          15,
+          12,
+          22,
+          13,
+          200007,
+          200006,
+          173781,
+          200005,
+          17196,
+          200008
+        ],
+        "shortest": 262,
+        "longest": 1216,
+        "tokens": 629796,
+        "vocabulary": {
+          "A": 32,
+          "B": 33,
+          "C": 34,
+          "D": 35,
+          "E": 36,
+          "F": 37,
+          "0": 15,
+          "1": 16,
+          "2": 17,
+          "3": 18,
+          "4": 19,
+          "5": 20,
+          "6": 21,
+          "7": 22
+        },
+        "unique": 996,
+        "rows": 996,
+        "width": 1280,
+        "queries": 192,
+        "bytes": 7343308800,
+        "endpoints": 83386,
+        "trades": 541980,
+        "duplicate_endpoints": 237,
+        "duplicate_descriptions": 4046
+      },
+      "microbatch": 1,
+      "final_batch": 4,
+      "batch": 16,
+      "source": {
+        "shims.py": "a535c4c70757920c33fa7017e0052b1efb96c69119dbcf7e432523573f323117",
+        "blocks.py": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+        "cache.py": "7690e6085c6ced9921dbc5046588c5aeb670aea4191f40f915e938e3ab83b3a9",
+        "stream.py": "5d26c3a2dc6fe3533a84c86720629dcd7870fcdc9b285d4226400331643aa1dd",
+        "text.py": "23a69816a72ab487438647e07a48c5d82860d57dd40dce6e121406c05b5dd4a4",
+        "backbone.py": "6bb791bb06ba2880eaeb5543a7b4a08d9093f344e8595bf73c3a5ec66d0394f6",
+        "packed.py": "e03ef054c6776dfcdfbb9c6bd41f06981078141ceef32884eaf116f6ee82020b",
+        "shim_prefix.py": "75d8ad834fa88aaa4042a96d7393af26e6acecd538643560c22537ba9fee70dd",
+        "open_exchange.py": "8c62d46c92289d608a556928ae731018a7c7c97a7bc14b6787f02c29509b08c3",
+        "sector_inputs.py": "536792abd94521f1b4c4dcbda77c54317cf43436a503c89156769a732b92fc14",
+        "patches.py": "ea3978f18f921b1e66dc0d93903e603a415716753cf8e503f00201751d2c44a6",
+        "body_cuts.py": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+        "body_response.py": "a25a67e85c122068962a6fbbc21cba2e51413cd1fc2ebd79d28461718398d64e",
+        "body_limit.py": "69401874cc7cf3ab7c6c4d1b41ea14cb89fa9047e999ab1d126ac5ecf106cf5c",
+        "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+        "chain_pairs.py": "a92b29ff3f616f81038f87cfff87d0052b150dcda999ba84084cabc76e8a7a4e",
+        "atompile.exchange_panels": "c700d4cd9514a2438ce64ea5e871da441ead236abfec206372519f822be833ee",
+        "atompile.exchange_prompt": "884c31a7e08a1ae8c81d480c5c82b2671bd46795bcf01392de6136b8a34ce6fb",
+        "nanollm.workshop.rebuild_fit": "ead2fcdc082ac83fda2e6d85450173701cd27fcffbeddaa43368d6c377b967ef",
+        "nanollm.workshop.shim_fit": "72490dcf18a7b2803eac03f9edbbe686954a49fc939686cdc4abba2c56bfee83",
+        "nanollm.workshop.exchange_prefix": "3cd65da32c6641a5752b4f7ec3ecaad2f1b3a245c9ce4268df5c38b8db3811f7"
+      }
+    },
+    "source": {
+      "open_exchange.py": "8c62d46c92289d608a556928ae731018a7c7c97a7bc14b6787f02c29509b08c3",
+      "sector_inputs.py": "536792abd94521f1b4c4dcbda77c54317cf43436a503c89156769a732b92fc14",
+      "patches.py": "ea3978f18f921b1e66dc0d93903e603a415716753cf8e503f00201751d2c44a6",
+      "body_cuts.py": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+      "body_response.py": "a25a67e85c122068962a6fbbc21cba2e51413cd1fc2ebd79d28461718398d64e",
+      "body_limit.py": "69401874cc7cf3ab7c6c4d1b41ea14cb89fa9047e999ab1d126ac5ecf106cf5c",
+      "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+      "chain_pairs.py": "a92b29ff3f616f81038f87cfff87d0052b150dcda999ba84084cabc76e8a7a4e",
+      "nanollm.workshop.exchange_forces": "f1f0861091dbb644d87545d96220af6413b998aa5a8fc8ef821cb310883dc611",
+      "nanollm.workshop.sector_answers": "ec5e5d3e604a558131b5c350e24d8ff8f605a392cefafea79dde2802782906bc",
+      "nanollm.workshop.chain_response": "442f6a869e5c8a27b845d642aaa3fb7631631ad7f72e29caec079ea68bcc134f",
+      "nanollm.workshop.sectors": "ec5d854a89fcb3165621a4487c324faa7c43f3dc0c0284ea460a1a1fae208b14",
+      "atompile.exchange_panels": "c700d4cd9514a2438ce64ea5e871da441ead236abfec206372519f822be833ee",
+      "nanollm.workshop.exchange_jobs": "1a52ae73fd2c2217369ae529999861210ec168310e8a6be29fc88ac3ee5bf4f5",
+      "shims.py": "a535c4c70757920c33fa7017e0052b1efb96c69119dbcf7e432523573f323117",
+      "blocks.py": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+      "cache.py": "7690e6085c6ced9921dbc5046588c5aeb670aea4191f40f915e938e3ab83b3a9",
+      "stream.py": "5d26c3a2dc6fe3533a84c86720629dcd7870fcdc9b285d4226400331643aa1dd",
+      "text.py": "23a69816a72ab487438647e07a48c5d82860d57dd40dce6e121406c05b5dd4a4",
+      "backbone.py": "6bb791bb06ba2880eaeb5543a7b4a08d9093f344e8595bf73c3a5ec66d0394f6",
+      "packed.py": "e03ef054c6776dfcdfbb9c6bd41f06981078141ceef32884eaf116f6ee82020b",
+      "shim_prefix.py": "75d8ad834fa88aaa4042a96d7393af26e6acecd538643560c22537ba9fee70dd",
+      "atompile.exchange_prompt": "884c31a7e08a1ae8c81d480c5c82b2671bd46795bcf01392de6136b8a34ce6fb",
+      "nanollm.workshop.rebuild_fit": "ead2fcdc082ac83fda2e6d85450173701cd27fcffbeddaa43368d6c377b967ef",
+      "nanollm.workshop.shim_fit": "72490dcf18a7b2803eac03f9edbbe686954a49fc939686cdc4abba2c56bfee83",
+      "nanollm.workshop.exchange_prefix": "3cd65da32c6641a5752b4f7ec3ecaad2f1b3a245c9ce4268df5c38b8db3811f7",
+      "nanollm.workshop.drive_selection": "b6e8ad4cdbfe6453d0748dc36a372c13dbddc7abd5b8a5bedacedd4c8369dd62",
+      "nanollm.workshop.blocks": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+      "nanollm.workshop.head": "09fac57c4246deb91c8e453bb484a55298fa2dc1d343b7cfc2d437ce65e703f4",
+      "nanollm.workshop.stream": "5d26c3a2dc6fe3533a84c86720629dcd7870fcdc9b285d4226400331643aa1dd",
+      "nanollm.workshop.cache": "7690e6085c6ced9921dbc5046588c5aeb670aea4191f40f915e938e3ab83b3a9",
+      "nanollm.posttrain.decoder": "9c027ad58f3c63897a08266e55c4d6ca843958e38f4925a994b44792dabb6fed",
+      "nanollm.posttrain.packed": "e03ef054c6776dfcdfbb9c6bd41f06981078141ceef32884eaf116f6ee82020b",
+      "nanollm.posttrain.text": "23a69816a72ab487438647e07a48c5d82860d57dd40dce6e121406c05b5dd4a4",
+      "atompile.drive_choices": "a571b105b3fea1312acc44884a06c792141c442555e7da77664b73bd5782ddde",
+      "nanollm.workshop.drive_fit": "d0911ca80e169e2e7490c5b6f67d294956609fe6be3dfc9e9163523d74f9db03",
+      "nanollm.workshop.shim_prefix": "75d8ad834fa88aaa4042a96d7393af26e6acecd538643560c22537ba9fee70dd",
+      "nanollm.workshop.exchange_reward": "45c64c3110021056ec9ce698b610ee27a57f32fbe4d656ffe2ca70378ea8fbb7",
+      "atompile.exchange_strategy": "63e9e63a7c1a587946bc4b8bbc588258fc684413b1ae7ef1535a79087047756f",
+      "nanollm.workshop.shim_audit": "1c1c37d49acef6754c178da13457b6d49bb6950c13d9f53232d25b444c751026",
+      "nanollm.rival.league": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+      "nanollm.workshop.exchange_fit": "36e0133a76211f9a7ff321523302033224d1bc5d9f4f00e43a4c7e9948669b46"
+    },
+    "prefix": {
+      "plan": {
+        "mode": "train",
+        "protocol": "686c5461fa89226613cd2f52f979dc4de8191c4a69fcec072da693ebb5dce452",
+        "inventory": "e7757a661b38f943ba8f8346dddd049f4fb3fcc25aa883c4aa7496d3da3ef8dd",
+        "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+        "tokenizer": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+        "tokens": {
+          "observations": "e48d4897847240d2d3c8c204ef6176147b163d4426bf826aa6a99aab2f7fc8b3",
+          "inputs": "85b8968a42b76db76f46bd059583e26fd27c2b5a8ea0805e90361d64295c43d0",
+          "positions": "e28ba4125ab2d9955defc114c034934faf9a7b6b321851cca866a8831e58f25c",
+          "header": [
+            200006,
+            17360,
+            200008,
+            3575,
+            553,
+            17554,
+            162016,
+            11,
+            261,
+            4410,
+            6439,
+            2359,
+            22203,
+            656,
+            7788,
+            17527,
+            558,
+            87447,
+            100594,
+            25,
+            220,
+            1323,
+            19,
+            12,
+            3218,
+            198,
+            6576,
+            3521,
+            25,
+            220,
+            1323,
+            21,
+            12,
+            899,
+            12,
+            858,
+            279,
+            30377,
+            289,
+            25,
+            4465,
+            279,
+            2,
+            13888,
+            18403,
+            25,
+            8450,
+            11,
+            49159,
+            11,
+            1721,
+            13,
+            21030,
+            2804,
+            413,
+            7360,
+            395,
+            1753,
+            3176,
+            13,
+            200007,
+            200006,
+            1428,
+            200008,
+            65185,
+            262,
+            290,
+            180760,
+            16805,
+            11207,
+            13,
+            41250,
+            533,
+            9804,
+            483,
+            12629,
+            659,
+            12413,
+            13,
+            5405,
+            5517,
+            40335,
+            220,
+            17,
+            11,
+            16538,
+            306,
+            220,
+            20,
+            18210,
+            11,
+            21090,
+            326,
+            579,
+            10,
+            3234,
+            306,
+            220,
+            15,
+            13,
+            16,
+            13631,
+            11,
+            2142,
+            6266,
+            503,
+            11621,
+            13,
+            30262,
+            355,
+            14531,
+            418,
+            860,
+            13,
+            55008,
+            11207,
+            220,
+            15,
+            12,
+            22,
+            13,
+            200007,
+            200006,
+            173781,
+            200005,
+            17196,
+            200008
+          ],
+          "shortest": 262,
+          "longest": 1216,
+          "tokens": 629796,
+          "vocabulary": {
+            "A": 32,
+            "B": 33,
+            "C": 34,
+            "D": 35,
+            "E": 36,
+            "F": 37,
+            "0": 15,
+            "1": 16,
+            "2": 17,
+            "3": 18,
+            "4": 19,
+            "5": 20,
+            "6": 21,
+            "7": 22
+          },
+          "unique": 996,
+          "rows": 996,
+          "width": 1280,
+          "queries": 192,
+          "bytes": 7343308800,
+          "endpoints": 83386,
+          "trades": 541980,
+          "duplicate_endpoints": 237,
+          "duplicate_descriptions": 4046
+        },
+        "microbatch": 1,
+        "final_batch": 4,
+        "batch": 16,
+        "source": {
+          "shims.py": "a535c4c70757920c33fa7017e0052b1efb96c69119dbcf7e432523573f323117",
+          "blocks.py": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+          "cache.py": "7690e6085c6ced9921dbc5046588c5aeb670aea4191f40f915e938e3ab83b3a9",
+          "stream.py": "5d26c3a2dc6fe3533a84c86720629dcd7870fcdc9b285d4226400331643aa1dd",
+          "text.py": "23a69816a72ab487438647e07a48c5d82860d57dd40dce6e121406c05b5dd4a4",
+          "backbone.py": "6bb791bb06ba2880eaeb5543a7b4a08d9093f344e8595bf73c3a5ec66d0394f6",
+          "packed.py": "e03ef054c6776dfcdfbb9c6bd41f06981078141ceef32884eaf116f6ee82020b",
+          "shim_prefix.py": "75d8ad834fa88aaa4042a96d7393af26e6acecd538643560c22537ba9fee70dd",
+          "open_exchange.py": "8c62d46c92289d608a556928ae731018a7c7c97a7bc14b6787f02c29509b08c3",
+          "sector_inputs.py": "536792abd94521f1b4c4dcbda77c54317cf43436a503c89156769a732b92fc14",
+          "patches.py": "ea3978f18f921b1e66dc0d93903e603a415716753cf8e503f00201751d2c44a6",
+          "body_cuts.py": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+          "body_response.py": "a25a67e85c122068962a6fbbc21cba2e51413cd1fc2ebd79d28461718398d64e",
+          "body_limit.py": "69401874cc7cf3ab7c6c4d1b41ea14cb89fa9047e999ab1d126ac5ecf106cf5c",
+          "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+          "chain_pairs.py": "a92b29ff3f616f81038f87cfff87d0052b150dcda999ba84084cabc76e8a7a4e",
+          "atompile.exchange_panels": "c700d4cd9514a2438ce64ea5e871da441ead236abfec206372519f822be833ee",
+          "atompile.exchange_prompt": "884c31a7e08a1ae8c81d480c5c82b2671bd46795bcf01392de6136b8a34ce6fb",
+          "nanollm.workshop.rebuild_fit": "ead2fcdc082ac83fda2e6d85450173701cd27fcffbeddaa43368d6c377b967ef",
+          "nanollm.workshop.shim_fit": "72490dcf18a7b2803eac03f9edbbe686954a49fc939686cdc4abba2c56bfee83",
+          "nanollm.workshop.exchange_prefix": "3cd65da32c6641a5752b4f7ec3ecaad2f1b3a245c9ce4268df5c38b8db3811f7"
+        }
+      },
+      "torch": "2.12.1+cu130",
+      "cuda": "13.0",
+      "sha256": "6a9ee0c76bb4d2f6db6a51b9836b81e4c3fcceae3e31a16981f1fe34b89d9109",
+      "seconds": 4255.78366803308,
+      "resources": {
+        "peak": 2647092224,
+        "reserved": 3248488448,
+        "available": 50840584192
+      }
+    },
+    "base": "4c749e7f07f559c95e74109fbc597604535be08bbd57ad6210a442fb6546815e",
+    "seeds": {
+      "2731503": {
+        "seed": 2731503,
+        "training": "d457450d5dd333a2497a5ae1326e5131212c92782cbab37156e8e08d76ae3bcb",
+        "activations": "6a9ee0c76bb4d2f6db6a51b9836b81e4c3fcceae3e31a16981f1fe34b89d9109",
+        "source": {
+          "nanollm.workshop.drive_selection": "b6e8ad4cdbfe6453d0748dc36a372c13dbddc7abd5b8a5bedacedd4c8369dd62",
+          "nanollm.workshop.blocks": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+          "nanollm.workshop.head": "09fac57c4246deb91c8e453bb484a55298fa2dc1d343b7cfc2d437ce65e703f4",
+          "nanollm.workshop.stream": "5d26c3a2dc6fe3533a84c86720629dcd7870fcdc9b285d4226400331643aa1dd",
+          "nanollm.workshop.cache": "7690e6085c6ced9921dbc5046588c5aeb670aea4191f40f915e938e3ab83b3a9",
+          "nanollm.posttrain.decoder": "9c027ad58f3c63897a08266e55c4d6ca843958e38f4925a994b44792dabb6fed",
+          "nanollm.posttrain.packed": "e03ef054c6776dfcdfbb9c6bd41f06981078141ceef32884eaf116f6ee82020b",
+          "nanollm.posttrain.text": "23a69816a72ab487438647e07a48c5d82860d57dd40dce6e121406c05b5dd4a4",
+          "atompile.drive_choices": "a571b105b3fea1312acc44884a06c792141c442555e7da77664b73bd5782ddde",
+          "nanollm.workshop.drive_fit": "d0911ca80e169e2e7490c5b6f67d294956609fe6be3dfc9e9163523d74f9db03",
+          "nanollm.workshop.shim_prefix": "75d8ad834fa88aaa4042a96d7393af26e6acecd538643560c22537ba9fee70dd",
+          "nanollm.workshop.shim_fit": "72490dcf18a7b2803eac03f9edbbe686954a49fc939686cdc4abba2c56bfee83"
+        },
+        "exchange": {
+          "open_exchange.py": "8c62d46c92289d608a556928ae731018a7c7c97a7bc14b6787f02c29509b08c3",
+          "sector_inputs.py": "536792abd94521f1b4c4dcbda77c54317cf43436a503c89156769a732b92fc14",
+          "patches.py": "ea3978f18f921b1e66dc0d93903e603a415716753cf8e503f00201751d2c44a6",
+          "body_cuts.py": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+          "body_response.py": "a25a67e85c122068962a6fbbc21cba2e51413cd1fc2ebd79d28461718398d64e",
+          "body_limit.py": "69401874cc7cf3ab7c6c4d1b41ea14cb89fa9047e999ab1d126ac5ecf106cf5c",
+          "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+          "chain_pairs.py": "a92b29ff3f616f81038f87cfff87d0052b150dcda999ba84084cabc76e8a7a4e",
+          "nanollm.workshop.exchange_forces": "f1f0861091dbb644d87545d96220af6413b998aa5a8fc8ef821cb310883dc611",
+          "nanollm.workshop.sector_answers": "ec5e5d3e604a558131b5c350e24d8ff8f605a392cefafea79dde2802782906bc",
+          "nanollm.workshop.chain_response": "442f6a869e5c8a27b845d642aaa3fb7631631ad7f72e29caec079ea68bcc134f",
+          "nanollm.workshop.sectors": "ec5d854a89fcb3165621a4487c324faa7c43f3dc0c0284ea460a1a1fae208b14",
+          "atompile.exchange_panels": "c700d4cd9514a2438ce64ea5e871da441ead236abfec206372519f822be833ee",
+          "nanollm.workshop.exchange_jobs": "1a52ae73fd2c2217369ae529999861210ec168310e8a6be29fc88ac3ee5bf4f5",
+          "shims.py": "a535c4c70757920c33fa7017e0052b1efb96c69119dbcf7e432523573f323117",
+          "blocks.py": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+          "cache.py": "7690e6085c6ced9921dbc5046588c5aeb670aea4191f40f915e938e3ab83b3a9",
+          "stream.py": "5d26c3a2dc6fe3533a84c86720629dcd7870fcdc9b285d4226400331643aa1dd",
+          "text.py": "23a69816a72ab487438647e07a48c5d82860d57dd40dce6e121406c05b5dd4a4",
+          "backbone.py": "6bb791bb06ba2880eaeb5543a7b4a08d9093f344e8595bf73c3a5ec66d0394f6",
+          "packed.py": "e03ef054c6776dfcdfbb9c6bd41f06981078141ceef32884eaf116f6ee82020b",
+          "shim_prefix.py": "75d8ad834fa88aaa4042a96d7393af26e6acecd538643560c22537ba9fee70dd",
+          "atompile.exchange_prompt": "884c31a7e08a1ae8c81d480c5c82b2671bd46795bcf01392de6136b8a34ce6fb",
+          "nanollm.workshop.rebuild_fit": "ead2fcdc082ac83fda2e6d85450173701cd27fcffbeddaa43368d6c377b967ef",
+          "nanollm.workshop.shim_fit": "72490dcf18a7b2803eac03f9edbbe686954a49fc939686cdc4abba2c56bfee83",
+          "nanollm.workshop.exchange_prefix": "3cd65da32c6641a5752b4f7ec3ecaad2f1b3a245c9ce4268df5c38b8db3811f7",
+          "nanollm.workshop.drive_selection": "b6e8ad4cdbfe6453d0748dc36a372c13dbddc7abd5b8a5bedacedd4c8369dd62",
+          "nanollm.workshop.blocks": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+          "nanollm.workshop.head": "09fac57c4246deb91c8e453bb484a55298fa2dc1d343b7cfc2d437ce65e703f4",
+          "nanollm.workshop.stream": "5d26c3a2dc6fe3533a84c86720629dcd7870fcdc9b285d4226400331643aa1dd",
+          "nanollm.workshop.cache": "7690e6085c6ced9921dbc5046588c5aeb670aea4191f40f915e938e3ab83b3a9",
+          "nanollm.posttrain.decoder": "9c027ad58f3c63897a08266e55c4d6ca843958e38f4925a994b44792dabb6fed",
+          "nanollm.posttrain.packed": "e03ef054c6776dfcdfbb9c6bd41f06981078141ceef32884eaf116f6ee82020b",
+          "nanollm.posttrain.text": "23a69816a72ab487438647e07a48c5d82860d57dd40dce6e121406c05b5dd4a4",
+          "atompile.drive_choices": "a571b105b3fea1312acc44884a06c792141c442555e7da77664b73bd5782ddde",
+          "nanollm.workshop.drive_fit": "d0911ca80e169e2e7490c5b6f67d294956609fe6be3dfc9e9163523d74f9db03",
+          "nanollm.workshop.shim_prefix": "75d8ad834fa88aaa4042a96d7393af26e6acecd538643560c22537ba9fee70dd",
+          "nanollm.workshop.exchange_reward": "45c64c3110021056ec9ce698b610ee27a57f32fbe4d656ffe2ca70378ea8fbb7",
+          "atompile.exchange_strategy": "63e9e63a7c1a587946bc4b8bbc588258fc684413b1ae7ef1535a79087047756f",
+          "nanollm.workshop.shim_audit": "1c1c37d49acef6754c178da13457b6d49bb6950c13d9f53232d25b444c751026",
+          "nanollm.rival.league": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+          "nanollm.workshop.exchange_fit": "36e0133a76211f9a7ff321523302033224d1bc5d9f4f00e43a4c7e9948669b46"
+        },
+        "history": {
+          "supervised": [
+            {
+              "epoch": 1,
+              "updates": 63,
+              "examples": 996,
+              "order": "4acc2fd93742fa6e24b87eea083201bf72eb8913e53e9fcaa77379d4516bcc0d",
+              "tokens": 629796,
+              "norms": [
+                2.8825452081740846
+              ],
+              "loss": 6.269516164881602
+            },
+            {
+              "epoch": 2,
+              "updates": 63,
+              "examples": 996,
+              "order": "c6d81e5d901e9241081cbdafbf9d32b8fd32a02cb6b9e1aa9bba84ebb55825c3",
+              "tokens": 629796,
+              "norms": [
+                12.979371774764287
+              ],
+              "loss": 5.63065484076366
+            },
+            {
+              "epoch": 3,
+              "updates": 63,
+              "examples": 996,
+              "order": "22371fdbf73fe2c05d830877ea7ac23d68c8b7b5dc87e6a2f30ccce8c79d51d5",
+              "tokens": 629796,
+              "norms": [
+                39.24114287845672
+              ],
+              "loss": 4.798271315053486
+            },
+            {
+              "epoch": 4,
+              "updates": 63,
+              "examples": 996,
+              "order": "60a0361c42b9783818f47b534ab6514795486ddd58ecb36f78fa6065ff9349a2",
+              "tokens": 629796,
+              "norms": [
+                48.07841712709457
+              ],
+              "loss": 4.325700971679251
+            }
+          ],
+          "direct": [
+            {
+              "epoch": 1,
+              "updates": 63,
+              "examples": 996,
+              "order": "def7a7f9a59b30c8283c921e965875cadd904b3a25024b161372b01724746210",
+              "tokens": 629796,
+              "norms": [
+                7.411074912737286
+              ],
+              "loss": -0.30172413928416897,
+              "reward": 0.3107983001178605,
+              "kl": 0.3629664333476612
+            },
+            {
+              "epoch": 2,
+              "updates": 63,
+              "examples": 996,
+              "order": "f76d3172b226e23fb6d285d783d25bac196babe40d681d96992279d327104e60",
+              "tokens": 629796,
+              "norms": [
+                7.507388695837959
+              ],
+              "loss": -0.3626923947495384,
+              "reward": 0.3847149233638311,
+              "kl": 0.8809011445717077
+            },
+            {
+              "epoch": 3,
+              "updates": 63,
+              "examples": 996,
+              "order": "646a27956879ffd830a53afa2499033dfcc61f3631dc424c92e2ce0e21f94d4f",
+              "tokens": 629796,
+              "norms": [
+                8.296079964864822
+              ],
+              "loss": -0.38075088263119106,
+              "reward": 0.40734344841005093,
+              "kl": 1.063702631154393
+            },
+            {
+              "epoch": 4,
+              "updates": 63,
+              "examples": 996,
+              "order": "df74883a3248e2d2b3ae7e1423e157164a70599188aa2e8f21cd0a99f6f6a533",
+              "tokens": 629796,
+              "norms": [
+                11.011523466261606
+              ],
+              "loss": -0.38856617916458497,
+              "reward": 0.4197033867330295,
+              "kl": 1.2454883027377814
+            },
+            {
+              "epoch": 5,
+              "updates": 63,
+              "examples": 996,
+              "order": "985b382b4396bd42bb9c1d01b10420756a444a4cf1d5296b5c6276ff63e6dbbf",
+              "tokens": 629796,
+              "norms": [
+                9.08862066458142
+              ],
+              "loss": -0.40566881230054075,
+              "reward": 0.4400227354364042,
+              "kl": 1.3741569254345396
+            },
+            {
+              "epoch": 6,
+              "updates": 63,
+              "examples": 996,
+              "order": "a6e3b36cea4f03bb71a07c4d0c557df6212197ba2a252ed20b80e11aa30f80ff",
+              "tokens": 629796,
+              "norms": [
+                9.577434780105712
+              ],
+              "loss": -0.413748089618104,
+              "reward": 0.44936844750427407,
+              "kl": 1.4248143154468014
+            }
+          ],
+          "league": [
+            {
+              "epoch": 1,
+              "updates": 63,
+              "examples": 996,
+              "order": "def7a7f9a59b30c8283c921e965875cadd904b3a25024b161372b01724746210",
+              "tokens": 629796,
+              "norms": [
+                7.4742975518816985,
+                0.04782391524326706
+              ],
+              "loss": -0.3011964507867513,
+              "tester_loss": 0.31054159139189014,
+              "reward": 0.31030652191623664,
+              "kl": 0.3644028451794147,
+              "tester_kl": 0.004701389513069812
+            },
+            {
+              "epoch": 2,
+              "updates": 63,
+              "examples": 996,
+              "order": "f76d3172b226e23fb6d285d783d25bac196babe40d681d96992279d327104e60",
+              "tokens": 629796,
+              "norms": [
+                7.488306229076688,
+                0.06935212087063562
+              ],
+              "loss": -0.36145468415223725,
+              "tester_loss": 0.3838054676766975,
+              "reward": 0.38336653414512484,
+              "kl": 0.8764739997155032,
+              "tester_kl": 0.008778670631452516
+            },
+            {
+              "epoch": 3,
+              "updates": 63,
+              "examples": 996,
+              "order": "646a27956879ffd830a53afa2499033dfcc61f3631dc424c92e2ce0e21f94d4f",
+              "tokens": 629796,
+              "norms": [
+                8.059690078099568,
+                0.07243398650889359
+              ],
+              "loss": -0.38408871399043965,
+              "tester_loss": 0.4115300289984443,
+              "reward": 0.41110132424314694,
+              "kl": 1.080504410108292,
+              "tester_kl": 0.00857409510594759
+            },
+            {
+              "epoch": 4,
+              "updates": 63,
+              "examples": 996,
+              "order": "df74883a3248e2d2b3ae7e1423e157164a70599188aa2e8f21cd0a99f6f6a533",
+              "tokens": 629796,
+              "norms": [
+                9.178089732215518,
+                0.09415447596637976
+              ],
+              "loss": -0.3944211874975096,
+              "tester_loss": 0.4258969087583193,
+              "reward": 0.42521852304962426,
+              "kl": 1.2318934220845876,
+              "tester_kl": 0.01356771417390111
+            },
+            {
+              "epoch": 5,
+              "updates": 63,
+              "examples": 996,
+              "order": "985b382b4396bd42bb9c1d01b10420756a444a4cf1d5296b5c6276ff63e6dbbf",
+              "tokens": 629796,
+              "norms": [
+                8.934298392326113,
+                0.09090029974541966
+              ],
+              "loss": -0.40709655771406117,
+              "tester_loss": 0.4422170274284311,
+              "reward": 0.44149306282169565,
+              "kl": 1.3758602043053816,
+              "tester_kl": 0.01447929213470809
+            },
+            {
+              "epoch": 6,
+              "updates": 63,
+              "examples": 996,
+              "order": "a6e3b36cea4f03bb71a07c4d0c557df6212197ba2a252ed20b80e11aa30f80ff",
+              "tokens": 629796,
+              "norms": [
+                8.680450337273733,
+                0.09716185282856699
+              ],
+              "loss": -0.4158366997625783,
+              "tester_loss": 0.45253194462632507,
+              "reward": 0.45173033646450533,
+              "kl": 1.4357454680770836,
+              "tester_kl": 0.01603216323639416
+            }
+          ]
+        },
+        "files": {
+          "supervised.safetensors": "e5703f259506a49a67b4e865efe765b38a55866f08af26a0187c6321d2ca2c45",
+          "direct.safetensors": "74de7d5c24edfea30608b60abd956d186dd5353ddb0920e2bbefc585c48fe079",
+          "league.safetensors": "ffb680bb05e2163b114e0d137cfc75b523504534337eb71815c569ca594f18f2",
+          "tester.safetensors": "2e47795d4ca5ddcf4a492b2673564e9431ace99e3a9ebc1ce8f5355d97ddb06f",
+          "trace.safetensors": "bbe63a01f6511696555fbd6b6bca594155b479cbbbb52b5e73cd7d1ccd9993fc",
+          "scores.safetensors": "82effe09225db0fc9041c227ff4c36f48211ae349ceb8e32e2663b6b055cec5e"
+        }
+      },
+      "2731504": {
+        "seed": 2731504,
+        "training": "d457450d5dd333a2497a5ae1326e5131212c92782cbab37156e8e08d76ae3bcb",
+        "activations": "6a9ee0c76bb4d2f6db6a51b9836b81e4c3fcceae3e31a16981f1fe34b89d9109",
+        "source": {
+          "nanollm.workshop.drive_selection": "b6e8ad4cdbfe6453d0748dc36a372c13dbddc7abd5b8a5bedacedd4c8369dd62",
+          "nanollm.workshop.blocks": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+          "nanollm.workshop.head": "09fac57c4246deb91c8e453bb484a55298fa2dc1d343b7cfc2d437ce65e703f4",
+          "nanollm.workshop.stream": "5d26c3a2dc6fe3533a84c86720629dcd7870fcdc9b285d4226400331643aa1dd",
+          "nanollm.workshop.cache": "7690e6085c6ced9921dbc5046588c5aeb670aea4191f40f915e938e3ab83b3a9",
+          "nanollm.posttrain.decoder": "9c027ad58f3c63897a08266e55c4d6ca843958e38f4925a994b44792dabb6fed",
+          "nanollm.posttrain.packed": "e03ef054c6776dfcdfbb9c6bd41f06981078141ceef32884eaf116f6ee82020b",
+          "nanollm.posttrain.text": "23a69816a72ab487438647e07a48c5d82860d57dd40dce6e121406c05b5dd4a4",
+          "atompile.drive_choices": "a571b105b3fea1312acc44884a06c792141c442555e7da77664b73bd5782ddde",
+          "nanollm.workshop.drive_fit": "d0911ca80e169e2e7490c5b6f67d294956609fe6be3dfc9e9163523d74f9db03",
+          "nanollm.workshop.shim_prefix": "75d8ad834fa88aaa4042a96d7393af26e6acecd538643560c22537ba9fee70dd",
+          "nanollm.workshop.shim_fit": "72490dcf18a7b2803eac03f9edbbe686954a49fc939686cdc4abba2c56bfee83"
+        },
+        "exchange": {
+          "open_exchange.py": "8c62d46c92289d608a556928ae731018a7c7c97a7bc14b6787f02c29509b08c3",
+          "sector_inputs.py": "536792abd94521f1b4c4dcbda77c54317cf43436a503c89156769a732b92fc14",
+          "patches.py": "ea3978f18f921b1e66dc0d93903e603a415716753cf8e503f00201751d2c44a6",
+          "body_cuts.py": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+          "body_response.py": "a25a67e85c122068962a6fbbc21cba2e51413cd1fc2ebd79d28461718398d64e",
+          "body_limit.py": "69401874cc7cf3ab7c6c4d1b41ea14cb89fa9047e999ab1d126ac5ecf106cf5c",
+          "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+          "chain_pairs.py": "a92b29ff3f616f81038f87cfff87d0052b150dcda999ba84084cabc76e8a7a4e",
+          "nanollm.workshop.exchange_forces": "f1f0861091dbb644d87545d96220af6413b998aa5a8fc8ef821cb310883dc611",
+          "nanollm.workshop.sector_answers": "ec5e5d3e604a558131b5c350e24d8ff8f605a392cefafea79dde2802782906bc",
+          "nanollm.workshop.chain_response": "442f6a869e5c8a27b845d642aaa3fb7631631ad7f72e29caec079ea68bcc134f",
+          "nanollm.workshop.sectors": "ec5d854a89fcb3165621a4487c324faa7c43f3dc0c0284ea460a1a1fae208b14",
+          "atompile.exchange_panels": "c700d4cd9514a2438ce64ea5e871da441ead236abfec206372519f822be833ee",
+          "nanollm.workshop.exchange_jobs": "1a52ae73fd2c2217369ae529999861210ec168310e8a6be29fc88ac3ee5bf4f5",
+          "shims.py": "a535c4c70757920c33fa7017e0052b1efb96c69119dbcf7e432523573f323117",
+          "blocks.py": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+          "cache.py": "7690e6085c6ced9921dbc5046588c5aeb670aea4191f40f915e938e3ab83b3a9",
+          "stream.py": "5d26c3a2dc6fe3533a84c86720629dcd7870fcdc9b285d4226400331643aa1dd",
+          "text.py": "23a69816a72ab487438647e07a48c5d82860d57dd40dce6e121406c05b5dd4a4",
+          "backbone.py": "6bb791bb06ba2880eaeb5543a7b4a08d9093f344e8595bf73c3a5ec66d0394f6",
+          "packed.py": "e03ef054c6776dfcdfbb9c6bd41f06981078141ceef32884eaf116f6ee82020b",
+          "shim_prefix.py": "75d8ad834fa88aaa4042a96d7393af26e6acecd538643560c22537ba9fee70dd",
+          "atompile.exchange_prompt": "884c31a7e08a1ae8c81d480c5c82b2671bd46795bcf01392de6136b8a34ce6fb",
+          "nanollm.workshop.rebuild_fit": "ead2fcdc082ac83fda2e6d85450173701cd27fcffbeddaa43368d6c377b967ef",
+          "nanollm.workshop.shim_fit": "72490dcf18a7b2803eac03f9edbbe686954a49fc939686cdc4abba2c56bfee83",
+          "nanollm.workshop.exchange_prefix": "3cd65da32c6641a5752b4f7ec3ecaad2f1b3a245c9ce4268df5c38b8db3811f7",
+          "nanollm.workshop.drive_selection": "b6e8ad4cdbfe6453d0748dc36a372c13dbddc7abd5b8a5bedacedd4c8369dd62",
+          "nanollm.workshop.blocks": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+          "nanollm.workshop.head": "09fac57c4246deb91c8e453bb484a55298fa2dc1d343b7cfc2d437ce65e703f4",
+          "nanollm.workshop.stream": "5d26c3a2dc6fe3533a84c86720629dcd7870fcdc9b285d4226400331643aa1dd",
+          "nanollm.workshop.cache": "7690e6085c6ced9921dbc5046588c5aeb670aea4191f40f915e938e3ab83b3a9",
+          "nanollm.posttrain.decoder": "9c027ad58f3c63897a08266e55c4d6ca843958e38f4925a994b44792dabb6fed",
+          "nanollm.posttrain.packed": "e03ef054c6776dfcdfbb9c6bd41f06981078141ceef32884eaf116f6ee82020b",
+          "nanollm.posttrain.text": "23a69816a72ab487438647e07a48c5d82860d57dd40dce6e121406c05b5dd4a4",
+          "atompile.drive_choices": "a571b105b3fea1312acc44884a06c792141c442555e7da77664b73bd5782ddde",
+          "nanollm.workshop.drive_fit": "d0911ca80e169e2e7490c5b6f67d294956609fe6be3dfc9e9163523d74f9db03",
+          "nanollm.workshop.shim_prefix": "75d8ad834fa88aaa4042a96d7393af26e6acecd538643560c22537ba9fee70dd",
+          "nanollm.workshop.exchange_reward": "45c64c3110021056ec9ce698b610ee27a57f32fbe4d656ffe2ca70378ea8fbb7",
+          "atompile.exchange_strategy": "63e9e63a7c1a587946bc4b8bbc588258fc684413b1ae7ef1535a79087047756f",
+          "nanollm.workshop.shim_audit": "1c1c37d49acef6754c178da13457b6d49bb6950c13d9f53232d25b444c751026",
+          "nanollm.rival.league": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+          "nanollm.workshop.exchange_fit": "36e0133a76211f9a7ff321523302033224d1bc5d9f4f00e43a4c7e9948669b46"
+        },
+        "history": {
+          "supervised": [
+            {
+              "epoch": 1,
+              "updates": 63,
+              "examples": 996,
+              "order": "d2d122ab2a73a5bc49b46ec5f74f0516a8e3e3e05017243d15a0410fa3daa978",
+              "tokens": 629796,
+              "norms": [
+                2.959803753428989
+              ],
+              "loss": 6.267100744576275
+            },
+            {
+              "epoch": 2,
+              "updates": 63,
+              "examples": 996,
+              "order": "6dcc89c2834f2098aa0a31cea070f0415bc36ff5f8d023d983b9b5138916f42d",
+              "tokens": 629796,
+              "norms": [
+                20.12432429147145
+              ],
+              "loss": 5.792506740032778
+            },
+            {
+              "epoch": 3,
+              "updates": 63,
+              "examples": 996,
+              "order": "fe079d8e243ff357834d2526357ef8edf513ddec7d10b10f8013766bfdbfbe4c",
+              "tokens": 629796,
+              "norms": [
+                35.649747348967054
+              ],
+              "loss": 5.337940964964469
+            },
+            {
+              "epoch": 4,
+              "updates": 63,
+              "examples": 996,
+              "order": "19afa9015b613ce0d83e15ef02c522c75f3ed1c57ae87fe0e8fd3cc954dac7f7",
+              "tokens": 629796,
+              "norms": [
+                41.84934024205283
+              ],
+              "loss": 4.7759459226350485
+            }
+          ],
+          "direct": [
+            {
+              "epoch": 1,
+              "updates": 63,
+              "examples": 996,
+              "order": "0fbdc16c28796ac932ab9ab73063f180620daf8f965ae7de2d065b8b4478e02e",
+              "tokens": 629796,
+              "norms": [
+                6.990422754060654
+              ],
+              "loss": -0.23087649309014244,
+              "reward": 0.24539670583941392,
+              "kl": 0.5808085099708582
+            },
+            {
+              "epoch": 2,
+              "updates": 63,
+              "examples": 996,
+              "order": "8ab3d9b91380bd66f5752ed56367f68ca1b29ff8d273fdf29d2f0da14d2267f7",
+              "tokens": 629796,
+              "norms": [
+                7.9048194487889605
+              ],
+              "loss": -0.302263144096105,
+              "reward": 0.33300938987281653,
+              "kl": 1.229849831068465
+            },
+            {
+              "epoch": 3,
+              "updates": 63,
+              "examples": 996,
+              "order": "e66f542066bb218f0309fdca6b4d156d5ed5fb3989ef88e18de472af5b4d9031",
+              "tokens": 629796,
+              "norms": [
+                8.125977852987864
+              ],
+              "loss": -0.333669339889572,
+              "reward": 0.37015069823341507,
+              "kl": 1.4592543337537247
+            },
+            {
+              "epoch": 4,
+              "updates": 63,
+              "examples": 996,
+              "order": "bf0ec25721809e23c4aece5c2a3ff1c94f4377d3a1e9f786ae4e0a1da79f67a1",
+              "tokens": 629796,
+              "norms": [
+                9.000004915964036
+              ],
+              "loss": -0.3538480362811705,
+              "reward": 0.3946459897037689,
+              "kl": 1.6319181369039362
+            },
+            {
+              "epoch": 5,
+              "updates": 63,
+              "examples": 996,
+              "order": "155121532680a9b2e6baa928dbdc8c2489dc39ae8e07a0738e5c794b5b8c7b1e",
+              "tokens": 629796,
+              "norms": [
+                9.124221411962358
+              ],
+              "loss": -0.36728249834877674,
+              "reward": 0.4106893603877482,
+              "kl": 1.7362744815588573
+            },
+            {
+              "epoch": 6,
+              "updates": 63,
+              "examples": 996,
+              "order": "870a150f797a85ca185189ce989239b0c801b574681037beba418095efe3fa21",
+              "tokens": 629796,
+              "norms": [
+                11.384805760686358
+              ],
+              "loss": -0.37980129483107333,
+              "reward": 0.4262113269411199,
+              "kl": 1.8564012844018651
+            }
+          ],
+          "league": [
+            {
+              "epoch": 1,
+              "updates": 63,
+              "examples": 996,
+              "order": "0fbdc16c28796ac932ab9ab73063f180620daf8f965ae7de2d065b8b4478e02e",
+              "tokens": 629796,
+              "norms": [
+                6.957685027803693,
+                0.03832852311195835
+              ],
+              "loss": -0.2301531018437031,
+              "tester_loss": 0.2447484580343892,
+              "reward": 0.2446398361530792,
+              "kl": 0.5794693723750434,
+              "tester_kl": 0.002172437626199421
+            },
+            {
+              "epoch": 2,
+              "updates": 63,
+              "examples": 996,
+              "order": "8ab3d9b91380bd66f5752ed56367f68ca1b29ff8d273fdf29d2f0da14d2267f7",
+              "tokens": 629796,
+              "norms": [
+                8.166100375236025,
+                0.06025388467288206
+              ],
+              "loss": -0.30238554438373305,
+              "tester_loss": 0.33358766308366383,
+              "reward": 0.3332374524020118,
+              "kl": 1.2340763207311527,
+              "tester_kl": 0.00700421363303979
+            },
+            {
+              "epoch": 3,
+              "updates": 63,
+              "examples": 996,
+              "order": "e66f542066bb218f0309fdca6b4d156d5ed5fb3989ef88e18de472af5b4d9031",
+              "tokens": 629796,
+              "norms": [
+                7.921751243727547,
+                0.07266274499633009
+              ],
+              "loss": -0.3306339408954028,
+              "tester_loss": 0.36850306945786604,
+              "reward": 0.3681648661557103,
+              "kl": 1.5012370104123007,
+              "tester_kl": 0.006764066043114398
+            },
+            {
+              "epoch": 4,
+              "updates": 63,
+              "examples": 996,
+              "order": "bf0ec25721809e23c4aece5c2a3ff1c94f4377d3a1e9f786ae4e0a1da79f67a1",
+              "tokens": 629796,
+              "norms": [
+                9.992360635409279,
+                0.07375481148206052
+              ],
+              "loss": -0.352282719552916,
+              "tester_loss": 0.3938376138181561,
+              "reward": 0.3935209425390199,
+              "kl": 1.6495289194441578,
+              "tester_kl": 0.0063334255827232995
+            },
+            {
+              "epoch": 5,
+              "updates": 63,
+              "examples": 996,
+              "order": "155121532680a9b2e6baa928dbdc8c2489dc39ae8e07a0738e5c794b5b8c7b1e",
+              "tokens": 629796,
+              "norms": [
+                8.92374951309628,
+                0.08606764074001047
+              ],
+              "loss": -0.3657455598278282,
+              "tester_loss": 0.4087596496069145,
+              "reward": 0.4082973600397399,
+              "kl": 1.7020720084764684,
+              "tester_kl": 0.009245791343493657
+            },
+            {
+              "epoch": 6,
+              "updates": 63,
+              "examples": 996,
+              "order": "870a150f797a85ca185189ce989239b0c801b574681037beba418095efe3fa21",
+              "tokens": 629796,
+              "norms": [
+                11.35412009178646,
+                0.11241631978561008
+              ],
+              "loss": -0.3743497009393501,
+              "tester_loss": 0.42013479368058687,
+              "reward": 0.41964221507953964,
+              "kl": 1.811700565607582,
+              "tester_kl": 0.009851572020943665
+            }
+          ]
+        },
+        "files": {
+          "supervised.safetensors": "ae41fb7a0c6e651f11972e55672060d0508bb37aad1775cf1e0d0f9d41ee1d36",
+          "direct.safetensors": "034c902076d3463f85c6796ace2fb544c28497da65620d6a74bd8d2eb2df35eb",
+          "league.safetensors": "cf7f77de0ffd98a86f5cc96db452aea5773bec0552a0702481349a0af97df256",
+          "tester.safetensors": "a44f9a35f91ed4e1d5e0fca69971bffd02be2de8c52e0157b67f6282fc840454",
+          "trace.safetensors": "1d2848989c8925d5aa03405dac0e58e9266a2c392687a48d6113e41f2f23b022",
+          "scores.safetensors": "cf291f46d7bf3dbf48418ca650f58c5ab5035d939ddf09edb68238317f62975d"
+        }
+      },
+      "2731505": {
+        "seed": 2731505,
+        "training": "d457450d5dd333a2497a5ae1326e5131212c92782cbab37156e8e08d76ae3bcb",
+        "activations": "6a9ee0c76bb4d2f6db6a51b9836b81e4c3fcceae3e31a16981f1fe34b89d9109",
+        "source": {
+          "nanollm.workshop.drive_selection": "b6e8ad4cdbfe6453d0748dc36a372c13dbddc7abd5b8a5bedacedd4c8369dd62",
+          "nanollm.workshop.blocks": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+          "nanollm.workshop.head": "09fac57c4246deb91c8e453bb484a55298fa2dc1d343b7cfc2d437ce65e703f4",
+          "nanollm.workshop.stream": "5d26c3a2dc6fe3533a84c86720629dcd7870fcdc9b285d4226400331643aa1dd",
+          "nanollm.workshop.cache": "7690e6085c6ced9921dbc5046588c5aeb670aea4191f40f915e938e3ab83b3a9",
+          "nanollm.posttrain.decoder": "9c027ad58f3c63897a08266e55c4d6ca843958e38f4925a994b44792dabb6fed",
+          "nanollm.posttrain.packed": "e03ef054c6776dfcdfbb9c6bd41f06981078141ceef32884eaf116f6ee82020b",
+          "nanollm.posttrain.text": "23a69816a72ab487438647e07a48c5d82860d57dd40dce6e121406c05b5dd4a4",
+          "atompile.drive_choices": "a571b105b3fea1312acc44884a06c792141c442555e7da77664b73bd5782ddde",
+          "nanollm.workshop.drive_fit": "d0911ca80e169e2e7490c5b6f67d294956609fe6be3dfc9e9163523d74f9db03",
+          "nanollm.workshop.shim_prefix": "75d8ad834fa88aaa4042a96d7393af26e6acecd538643560c22537ba9fee70dd",
+          "nanollm.workshop.shim_fit": "72490dcf18a7b2803eac03f9edbbe686954a49fc939686cdc4abba2c56bfee83"
+        },
+        "exchange": {
+          "open_exchange.py": "8c62d46c92289d608a556928ae731018a7c7c97a7bc14b6787f02c29509b08c3",
+          "sector_inputs.py": "536792abd94521f1b4c4dcbda77c54317cf43436a503c89156769a732b92fc14",
+          "patches.py": "ea3978f18f921b1e66dc0d93903e603a415716753cf8e503f00201751d2c44a6",
+          "body_cuts.py": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+          "body_response.py": "a25a67e85c122068962a6fbbc21cba2e51413cd1fc2ebd79d28461718398d64e",
+          "body_limit.py": "69401874cc7cf3ab7c6c4d1b41ea14cb89fa9047e999ab1d126ac5ecf106cf5c",
+          "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+          "chain_pairs.py": "a92b29ff3f616f81038f87cfff87d0052b150dcda999ba84084cabc76e8a7a4e",
+          "nanollm.workshop.exchange_forces": "f1f0861091dbb644d87545d96220af6413b998aa5a8fc8ef821cb310883dc611",
+          "nanollm.workshop.sector_answers": "ec5e5d3e604a558131b5c350e24d8ff8f605a392cefafea79dde2802782906bc",
+          "nanollm.workshop.chain_response": "442f6a869e5c8a27b845d642aaa3fb7631631ad7f72e29caec079ea68bcc134f",
+          "nanollm.workshop.sectors": "ec5d854a89fcb3165621a4487c324faa7c43f3dc0c0284ea460a1a1fae208b14",
+          "atompile.exchange_panels": "c700d4cd9514a2438ce64ea5e871da441ead236abfec206372519f822be833ee",
+          "nanollm.workshop.exchange_jobs": "1a52ae73fd2c2217369ae529999861210ec168310e8a6be29fc88ac3ee5bf4f5",
+          "shims.py": "a535c4c70757920c33fa7017e0052b1efb96c69119dbcf7e432523573f323117",
+          "blocks.py": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+          "cache.py": "7690e6085c6ced9921dbc5046588c5aeb670aea4191f40f915e938e3ab83b3a9",
+          "stream.py": "5d26c3a2dc6fe3533a84c86720629dcd7870fcdc9b285d4226400331643aa1dd",
+          "text.py": "23a69816a72ab487438647e07a48c5d82860d57dd40dce6e121406c05b5dd4a4",
+          "backbone.py": "6bb791bb06ba2880eaeb5543a7b4a08d9093f344e8595bf73c3a5ec66d0394f6",
+          "packed.py": "e03ef054c6776dfcdfbb9c6bd41f06981078141ceef32884eaf116f6ee82020b",
+          "shim_prefix.py": "75d8ad834fa88aaa4042a96d7393af26e6acecd538643560c22537ba9fee70dd",
+          "atompile.exchange_prompt": "884c31a7e08a1ae8c81d480c5c82b2671bd46795bcf01392de6136b8a34ce6fb",
+          "nanollm.workshop.rebuild_fit": "ead2fcdc082ac83fda2e6d85450173701cd27fcffbeddaa43368d6c377b967ef",
+          "nanollm.workshop.shim_fit": "72490dcf18a7b2803eac03f9edbbe686954a49fc939686cdc4abba2c56bfee83",
+          "nanollm.workshop.exchange_prefix": "3cd65da32c6641a5752b4f7ec3ecaad2f1b3a245c9ce4268df5c38b8db3811f7",
+          "nanollm.workshop.drive_selection": "b6e8ad4cdbfe6453d0748dc36a372c13dbddc7abd5b8a5bedacedd4c8369dd62",
+          "nanollm.workshop.blocks": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+          "nanollm.workshop.head": "09fac57c4246deb91c8e453bb484a55298fa2dc1d343b7cfc2d437ce65e703f4",
+          "nanollm.workshop.stream": "5d26c3a2dc6fe3533a84c86720629dcd7870fcdc9b285d4226400331643aa1dd",
+          "nanollm.workshop.cache": "7690e6085c6ced9921dbc5046588c5aeb670aea4191f40f915e938e3ab83b3a9",
+          "nanollm.posttrain.decoder": "9c027ad58f3c63897a08266e55c4d6ca843958e38f4925a994b44792dabb6fed",
+          "nanollm.posttrain.packed": "e03ef054c6776dfcdfbb9c6bd41f06981078141ceef32884eaf116f6ee82020b",
+          "nanollm.posttrain.text": "23a69816a72ab487438647e07a48c5d82860d57dd40dce6e121406c05b5dd4a4",
+          "atompile.drive_choices": "a571b105b3fea1312acc44884a06c792141c442555e7da77664b73bd5782ddde",
+          "nanollm.workshop.drive_fit": "d0911ca80e169e2e7490c5b6f67d294956609fe6be3dfc9e9163523d74f9db03",
+          "nanollm.workshop.shim_prefix": "75d8ad834fa88aaa4042a96d7393af26e6acecd538643560c22537ba9fee70dd",
+          "nanollm.workshop.exchange_reward": "45c64c3110021056ec9ce698b610ee27a57f32fbe4d656ffe2ca70378ea8fbb7",
+          "atompile.exchange_strategy": "63e9e63a7c1a587946bc4b8bbc588258fc684413b1ae7ef1535a79087047756f",
+          "nanollm.workshop.shim_audit": "1c1c37d49acef6754c178da13457b6d49bb6950c13d9f53232d25b444c751026",
+          "nanollm.rival.league": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f",
+          "nanollm.workshop.exchange_fit": "36e0133a76211f9a7ff321523302033224d1bc5d9f4f00e43a4c7e9948669b46"
+        },
+        "history": {
+          "supervised": [
+            {
+              "epoch": 1,
+              "updates": 63,
+              "examples": 996,
+              "order": "30810b47daef6139169ac13e7bce1a3de45c426f5e865e54db713e76e7858a50",
+              "tokens": 629796,
+              "norms": [
+                2.6772852681931996
+              ],
+              "loss": 6.236684356758763
+            },
+            {
+              "epoch": 2,
+              "updates": 63,
+              "examples": 996,
+              "order": "9d193d0127a163ffb7e76621d347e12d52a09600f751daec14e59fb4b54bfbae",
+              "tokens": 629796,
+              "norms": [
+                14.407402326190281
+              ],
+              "loss": 5.68837143529447
+            },
+            {
+              "epoch": 3,
+              "updates": 63,
+              "examples": 996,
+              "order": "8688b41bd5d9b58f658ddfe1cab728982e9fab753635c7b29f65744f737949aa",
+              "tokens": 629796,
+              "norms": [
+                30.7748206759256
+              ],
+              "loss": 4.9932312273053086
+            },
+            {
+              "epoch": 4,
+              "updates": 63,
+              "examples": 996,
+              "order": "b7eecc28d5f0c0fd5eff88c668279491fa5844b528f674a6345b4be1e04c8acb",
+              "tokens": 629796,
+              "norms": [
+                38.103904512193466
+              ],
+              "loss": 4.283276295610062
+            }
+          ],
+          "direct": [
+            {
+              "epoch": 1,
+              "updates": 63,
+              "examples": 996,
+              "order": "f595b2dd06836cd8376802db5c2cd334c9378ed0d1c2894919e27c46bd93069d",
+              "tokens": 629796,
+              "norms": [
+                6.959659092010013
+              ],
+              "loss": -0.3038379939590201,
+              "reward": 0.31307174172515356,
+              "kl": 0.3693499106453368
+            },
+            {
+              "epoch": 2,
+              "updates": 63,
+              "examples": 996,
+              "order": "ea279464c18f3bf3658ba973fc105d3a4d80fa44ac08bbf26ba82b9f39aae517",
+              "tokens": 629796,
+              "norms": [
+                8.514433107678851
+              ],
+              "loss": -0.3582686279702868,
+              "reward": 0.3790643837652999,
+              "kl": 0.8318302318005226
+            },
+            {
+              "epoch": 3,
+              "updates": 63,
+              "examples": 996,
+              "order": "fa6ad5bce45208b5381a9740b07c554e2d13a9cd67276055eb17157f91ab0214",
+              "tokens": 629796,
+              "norms": [
+                7.804698658367943
+              ],
+              "loss": -0.3810190665519313,
+              "reward": 0.40584051409462324,
+              "kl": 0.9928579017076776
+            },
+            {
+              "epoch": 4,
+              "updates": 63,
+              "examples": 996,
+              "order": "a18230d10ed3fc391a26e594c4befa91785da5939f5998e5a5b7b34440524390",
+              "tokens": 629796,
+              "norms": [
+                9.899636463513449
+              ],
+              "loss": -0.3968989072473537,
+              "reward": 0.4262651889328113,
+              "kl": 1.174651267418303
+            },
+            {
+              "epoch": 5,
+              "updates": 63,
+              "examples": 996,
+              "order": "b322979530995b32f0d086e8797ef19a2ee2974e0d407063bcc9020afd8fb734",
+              "tokens": 629796,
+              "norms": [
+                10.819784527733212
+              ],
+              "loss": -0.4056227496187399,
+              "reward": 0.43823347189095396,
+              "kl": 1.304428890888562
+            },
+            {
+              "epoch": 6,
+              "updates": 63,
+              "examples": 996,
+              "order": "699457e9ac9e84b6a34bd2939d869f5a07fb32cc2370eb10b3b320e9766d0ff3",
+              "tokens": 629796,
+              "norms": [
+                10.686493803584385
+              ],
+              "loss": -0.41863913054730845,
+              "reward": 0.4548272111647747,
+              "kl": 1.44752322469865
+            }
+          ],
+          "league": [
+            {
+              "epoch": 1,
+              "updates": 63,
+              "examples": 996,
+              "order": "f595b2dd06836cd8376802db5c2cd334c9378ed0d1c2894919e27c46bd93069d",
+              "tokens": 629796,
+              "norms": [
+                7.064507647166176,
+                0.03007224228765283
+              ],
+              "loss": -0.30341332118271014,
+              "tester_loss": 0.31260371158615147,
+              "reward": 0.3125540567854706,
+              "kl": 0.36562942411042126,
+              "tester_kl": 0.0009930960136160763
+            },
+            {
+              "epoch": 2,
+              "updates": 63,
+              "examples": 996,
+              "order": "ea279464c18f3bf3658ba973fc105d3a4d80fa44ac08bbf26ba82b9f39aae517",
+              "tokens": 629796,
+              "norms": [
+                8.355157604293217,
+                0.05004833609102264
+              ],
+              "loss": -0.3569971292049942,
+              "tester_loss": 0.37819552402013307,
+              "reward": 0.3778427866924163,
+              "kl": 0.8338262994968806,
+              "tester_kl": 0.0070547465543361705
+            },
+            {
+              "epoch": 3,
+              "updates": 63,
+              "examples": 996,
+              "order": "fa6ad5bce45208b5381a9740b07c554e2d13a9cd67276055eb17157f91ab0214",
+              "tokens": 629796,
+              "norms": [
+                7.4026455689990325,
+                0.051825496442024666
+              ],
+              "loss": -0.38041684410618953,
+              "tester_loss": 0.4059986622093921,
+              "reward": 0.40567963371911575,
+              "kl": 1.0105115845170478,
+              "tester_kl": 0.006380569805527874
+            },
+            {
+              "epoch": 4,
+              "updates": 63,
+              "examples": 996,
+              "order": "a18230d10ed3fc391a26e594c4befa91785da5939f5998e5a5b7b34440524390",
+              "tokens": 629796,
+              "norms": [
+                9.841723987034388,
+                0.07202396497485183
+              ],
+              "loss": -0.3962026765854912,
+              "tester_loss": 0.42634762760456574,
+              "reward": 0.4259240458700994,
+              "kl": 1.1888547713843283,
+              "tester_kl": 0.008471634689326768
+            },
+            {
+              "epoch": 5,
+              "updates": 63,
+              "examples": 996,
+              "order": "b322979530995b32f0d086e8797ef19a2ee2974e0d407063bcc9020afd8fb734",
+              "tokens": 629796,
+              "norms": [
+                10.47944300515311,
+                0.07732699081183425
+              ],
+              "loss": -0.4064872226401562,
+              "tester_loss": 0.4397465752938507,
+              "reward": 0.43935329023128367,
+              "kl": 1.3146427036450998,
+              "tester_kl": 0.007865701251338886
+            },
+            {
+              "epoch": 6,
+              "updates": 63,
+              "examples": 996,
+              "order": "699457e9ac9e84b6a34bd2939d869f5a07fb32cc2370eb10b3b320e9766d0ff3",
+              "tokens": 629796,
+              "norms": [
+                10.612188802825079,
+                0.0889885537030678
+              ],
+              "loss": -0.41881926269009767,
+              "tester_loss": 0.4566747254484436,
+              "reward": 0.45606564855594367,
+              "kl": 1.489855434633836,
+              "tester_kl": 0.012181537849998644
+            }
+          ]
+        },
+        "files": {
+          "supervised.safetensors": "4ebf0afe5fb9ccfd67ea507bb2650e5c819128a59acfecd23893760bdd285169",
+          "direct.safetensors": "c645ffd50218688607f2760b44b93ef66ef6c98f19fe9c5236ed3db6e5826834",
+          "league.safetensors": "3eec39ff2d9651334d803340e7259d1bd600cf5af3b0e8b8ee2963e92a868d89",
+          "tester.safetensors": "a6db4dad613430845a71f25ee82a1ab6d1ad0adb85a50f19c128d659eb24d176",
+          "trace.safetensors": "83d702608821a4052ecdc4068f887ac3294827647763c291aeb7b3f7dd92ea03",
+          "scores.safetensors": "fe3f5abdf9a7f08b8a8a9f13f1fe3b2c29e2f8cc20f5a7351fbda7c788eebacf"
+        }
+      }
+    },
+    "parameters": 331776,
+    "resources": {
+      "peak": 14278681600,
+      "reserved": 14636023808,
+      "available": 43872055296
+    },
+    "seconds": 3098.6509430480655
+  },
+  "audit": "8e2b109abd1f6d2d071fc91909cb9de6bc558f1a7ada41cdd9fb58f23a32370b",
+  "checks": {
+    "2731503": {
+      "supervised_population": 996,
+      "examples": 15936,
+      "games": 11952,
+      "steps": 1008,
+      "max_mean_error": 8.881784197001252e-16
+    },
+    "2731504": {
+      "supervised_population": 996,
+      "examples": 15936,
+      "games": 11952,
+      "steps": 1008,
+      "max_mean_error": 8.881784197001252e-16
+    },
+    "2731505": {
+      "supervised_population": 996,
+      "examples": 15936,
+      "games": 11952,
+      "steps": 1008,
+      "max_mean_error": 8.881784197001252e-16
+    }
+  },
+  "training_metrics": {
+    "base": {
+      "rows": 996,
+      "mean_worst": -0.2091060021148046,
+      "median_gain_ppm": -3.0,
+      "unresolved": 0,
+      "passed": 80,
+      "oracle_match": 3
+    },
+    "direct-2731503": {
+      "rows": 996,
+      "mean_worst": 0.386334075155209,
+      "median_gain_ppm": 3576.0,
+      "unresolved": 0,
+      "passed": 657,
+      "oracle_match": 97
+    },
+    "league-2731503": {
+      "rows": 996,
+      "mean_worst": 0.3870107741172717,
+      "median_gain_ppm": 3600.5,
+      "unresolved": 0,
+      "passed": 664,
+      "oracle_match": 108
+    },
+    "supervised-2731503": {
+      "rows": 996,
+      "mean_worst": 0.24763400210882053,
+      "median_gain_ppm": 3191.5,
+      "unresolved": 0,
+      "passed": 594,
+      "oracle_match": 89
+    },
+    "tester-2731503": {
+      "frequency": [
+        1,
+        678,
+        134,
+        68,
+        18,
+        16,
+        64,
+        17
+      ],
+      "mean_peak": 0.15827557955717655
+    },
+    "direct-2731504": {
+      "rows": 996,
+      "mean_worst": 0.357116329441743,
+      "median_gain_ppm": 3531.0,
+      "unresolved": 0,
+      "passed": 658,
+      "oracle_match": 109
+    },
+    "league-2731504": {
+      "rows": 996,
+      "mean_worst": 0.3536123857830016,
+      "median_gain_ppm": 3545.0,
+      "unresolved": 0,
+      "passed": 658,
+      "oracle_match": 105
+    },
+    "supervised-2731504": {
+      "rows": 996,
+      "mean_worst": 0.1494886697567773,
+      "median_gain_ppm": 2604.0,
+      "unresolved": 0,
+      "passed": 533,
+      "oracle_match": 71
+    },
+    "tester-2731504": {
+      "frequency": [
+        5,
+        522,
+        165,
+        23,
+        60,
+        77,
+        141,
+        3
+      ],
+      "mean_peak": 0.15212489034695284
+    },
+    "direct-2731505": {
+      "rows": 996,
+      "mean_worst": 0.393856585086335,
+      "median_gain_ppm": 3596.0,
+      "unresolved": 0,
+      "passed": 661,
+      "oracle_match": 114
+    },
+    "league-2731505": {
+      "rows": 996,
+      "mean_worst": 0.40485653387735837,
+      "median_gain_ppm": 3711.0,
+      "unresolved": 0,
+      "passed": 669,
+      "oracle_match": 120
+    },
+    "supervised-2731505": {
+      "rows": 996,
+      "mean_worst": 0.2374711819129148,
+      "median_gain_ppm": 3240.0,
+      "unresolved": 0,
+      "passed": 594,
+      "oracle_match": 101
+    },
+    "tester-2731505": {
+      "frequency": [
+        1,
+        579,
+        230,
+        18,
+        22,
+        24,
+        106,
+        16
+      ],
+      "mean_peak": 0.15493335641229383
+    }
+  }
+}

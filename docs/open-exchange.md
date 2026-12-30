@@ -236,3 +236,17 @@ done
 ```
 
 The twelve adapters are independent. Use `architecture.json` to find each one by seed and role. The [audit](../src/nanollm/workshop/exchange_package.py) reloads all PEFT factors, rebuilds training inputs and payoffs from the archive, rechecks optimizer traces, and reproduces the submitted moves and grades on CPU. The GPU replay recomputes both presentations from the original GPT-OSS weights and compares unrounded scores, frozen activations, and a separate one-drawing request.
+
+## What did the players learn on the training drawings?
+
+The [training record](../reports/exchange-fit.json) covers three seeds with 996 drawings each. The threshold requires at least 0.2% more stiffness on each of the eight loads. Mean score takes the bounded reward above on the weakest gain. The unmodified model met the threshold 80 times in 996 choices with a mean of −0.2091.
+
+| Training | Passes, 2731503 | 2731504 | 2731505 | Pass rate | Mean score |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Supervised | 594 | 533 | 594 | 57.60% | 0.2115 |
+| Uniform sector | 657 | 658 | 661 | 66.13% | 0.3791 |
+| Learned tester | 664 | 658 | 669 | 66.63% | 0.3818 |
+
+Both forms of reinforcement learning raised the pass count over supervision in each seed. Self-play gained just 15 passes overall compared with the uniform sector, with one tie between methods at the seed level. The learned testers put the highest probability on sector 1 for 678, 522 and 579 drawings, respectively. Across drawings each selected all eight sectors at least once. The mean probability of the favorite in each run stayed between 15% and 16%. Training used the whole distribution.
+
+The Spark ran 3,024 optimizer steps across the three seeds. The two passes over the saved training traces agreed with the recorded objective means within 9 × 10⁻¹⁶. These counts describe moves on training drawings. Generalization to new trades and transfer to flexible carbon are separate questions.

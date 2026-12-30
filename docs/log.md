@@ -4283,3 +4283,7 @@ The [Best Reply](best-reply.md#check-the-training-calculation) code verified all
 ## 2026-12-30 · Separate predictions from trial outcomes
 
 [Best Reply decisions](best-reply.md#choose-a-drawing-blind) check each matched base and supervised output against the Load Feedback submissions. A second decoder checks every trial index. On the Spark 30 checks passed, four await measured runs. Both studies need their decisions recorded before either one is scored.
+
+## 2026-12-30 · All three Open Exchange runs completed
+
+Both independent CPU checks on the Spark recovered all 3,024 optimizer steps of [Open Exchange](open-exchange.md#what-did-the-players-learn-on-the-training-drawings). On the 996 training drawings across three seeds, 57.60% passed after supervision, 66.13% after training with a uniform sector and 66.63% after self-play. Each of 12 GPT-OSS-120B adapters has 331,776 trainable parameters. All three runs stay in the evaluation.
