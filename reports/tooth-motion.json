@@ -1,0 +1,128 @@
+{
+  "version": "mixed-motion-v1",
+  "patterns": "8ab47c0bda843fd3fff4a8881b5546b4b8ac46781e8b5db8fa514bf3dddf31b6",
+  "service": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+  "request": "6ac8b30fbd6c4d8190efb0eb3b3724a3ef0d0f1e9ae9118074dd8d82c70fb9f6",
+  "names": [
+    "0000000000000000",
+    "0010001000100010",
+    "0101002331323203",
+    "0232313320010103",
+    "1111111111111111",
+    "2222222222222222",
+    "3010100233132320",
+    "3313100033131000",
+    "3333333333333333",
+    "mask963"
+  ],
+  "positions": [
+    [
+      0,
+      5,
+      5
+    ],
+    [
+      1,
+      5,
+      4
+    ],
+    [
+      2,
+      5,
+      3
+    ],
+    [
+      3,
+      5,
+      2
+    ],
+    [
+      4,
+      5,
+      1
+    ],
+    [
+      5,
+      5,
+      0
+    ],
+    [
+      6,
+      5,
+      15
+    ],
+    [
+      7,
+      5,
+      14
+    ],
+    [
+      0,
+      13,
+      13
+    ],
+    [
+      1,
+      13,
+      12
+    ],
+    [
+      2,
+      13,
+      11
+    ],
+    [
+      3,
+      13,
+      10
+    ],
+    [
+      4,
+      13,
+      9
+    ],
+    [
+      5,
+      13,
+      8
+    ],
+    [
+      6,
+      13,
+      7
+    ],
+    [
+      7,
+      13,
+      6
+    ]
+  ],
+  "kernels": {
+    "speed": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1",
+    "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+    "contacts": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2"
+  },
+  "code": {
+    "atompile.tooth_motion": "81696ec712a61eb201ffeffbad591c3d3c74f1eba27915556f2a3a85783fbd44",
+    "atompile.five_loads": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "atompile.brake": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+    "nanollm.workshop.tooth_scan": "b5ab755eb3bd3b4e1c18adbbe9aa01066db85ed6f603be98ee6719c477f0d8ba",
+    "nanollm.workshop.tooth_patterns": "c42f353c0e5d2d3381f613b9dcaa9fc5ea1e1f90be998edc3ccceb6229aa1b2f",
+    "nanollm.workshop.five_loads": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8",
+    "nanollm.workshop.mixed_teeth": "e2759e24c25d5284fdda31a53a14c17d22be26dc1acbd917309ca06263b24f39",
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "nanollm.workshop.tooth_rows": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+    "nanollm.gears.duty": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+    "nanollm.transmission.torque": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+    "nanollm.gears.tandem": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+    "nanollm.gears.dynamics": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+    "nanollm.workshop.small_rim_drive": "7b2e28ad5e109e03e71c8b43e1fa6941d4dc7ec5bd01a3fa33bc8f9ef2b5d02e",
+    "nanollm.workshop.tooth_motion": "38b44d8b1e27c682ff876fad204cc744e94157e3ef2b7753e43d9594e1de2cc2"
+  },
+  "steps": 866880000,
+  "recorded": 2560,
+  "repeated": 2560,
+  "payload": "ea8cad018b071aeeb2e06ca832aed6825de7c246e065f20b8408c94c482457d0",
+  "archive": "c5b4a72eb0207a00c360c32ec9d8ab0c6128c84363cd0f5c5247a80f8a54dd93"
+}

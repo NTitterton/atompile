@@ -267,3 +267,36 @@ The lag calculation explains less than 0.001 percentage point of the change at t
 At 13.59375 driver pitches and +925 pN nm the uniform drawing missed the ideal input reaction by +76.067 pN nm. The indexed drawing missed it by −929.510 pN nm. This angle sits exactly halfway between two original samples. All ten largest increases in squared error occurred off the original grid. Together they account for 78.04% of the **net** increase, including improvements elsewhere in the denominator. The [checks](../tests/test_tooth_refinement.py) reconstruct the comparison. The dense-grid change was +7.47% on positive loads and +3.08% on negative loads.
 
 This is a failure of the selected pattern to generalize across angles. Its optimality for the original finite grid still holds. The phase-shifted test in [Whole Pattern](whole-pattern.md) and the [flexible pair](loaded-mesh.md) keep their earlier rules. The latter uses only the original input angles. Any success at those particular angles must be interpreted with this sensitivity in mind.
+
+## Did the irregular teeth help the gears turn?
+
+**Only with the speed controller.** At a nominal load of 925 pN nm, the indexed pattern passed 103 of 128 starts at both integration steps. Repeating cut 0 passed 111. They shared 101 good starts. The indexed pattern rescued two launches and lost ten. All ten losses occurred under steady torque.
+
+| Drive | Repeated cut 0 | Indexed pattern | Gained | Lost | Both passed | Change in torque, pN nm |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Prescribed speed | 63 / 64 | 64 / 64 | 1 | 0 | 63 | +0.248 |
+| Steady torque | 48 / 64 | 39 / 64 | 1 | 10 | 38 | −7.023 |
+| Combined | 111 / 128 | 103 / 128 | 2 | 10 | 101 | −2.488 |
+
+Torque compares the common passes. Use each start’s lower delivered torque across the two steps, then average the paired differences. For a prescribed speed, the controller can supply the torque needed to maintain the specified motion. With constant input torque the machine can slow down, reducing the load at the viscous brake.
+
+At the 1.25 fs step, **every lost start ran too slowly in the second half**. Average output speed on those starts ranged from 81.52% to 89.98% of the target. The minimum allowed is 90%. Eight losses had no other failing check. One also missed the clearance requirement, and one missed both clearance and support force. Four of these ten passed with the coarser step alone. The [launch check](../tests/test_mixed_launches.py) reconstructs each case from the [raw trajectories’ summary records](../reports/tooth-motion.json.gz).
+
+### Other ways to arrange the teeth
+
+These counts are descriptive. The [primary comparison](../reports/mixed-results.json) used the best stationary assignments at periods 1 and 16, fixed before any launches.
+
+| Pattern | Speed passes | Torque passes | Total |
+| --- | ---: | ---: | ---: |
+| `0000000000000000` | 63 | 48 | 111 |
+| `1111111111111111` | 62 | 49 | 111 |
+| `2222222222222222` | 64 | 47 | 111 |
+| `3333333333333333` | 63 | 42 | 105 |
+| `0010001000100010` | 64 | 48 | 112 |
+| `3313100033131000` | 63 | 48 | 111 |
+| `3010100233132320` | 64 | 39 | 103 |
+| `0101002331323203` | 63 | 33 | 96 |
+| `0232313320010103` | 63 | 41 | 104 |
+| Original profile 963 | 63 | 49 | 112 |
+
+All ten drawings completed every integration. None passed every required start, so none earned a guaranteed torque for the combined service. Both passes over [2,560 launches](../reports/tooth-motion.json) on the Spark agreed, including 866,880,000 integration steps per pass. This is one rigid installation with a fixed drive and brake. It illustrates why a stationary torque score alone cannot select a reliable moving gear.
