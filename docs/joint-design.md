@@ -330,10 +330,9 @@ After measuring and verifying `test` and `refine`, run `python scripts/joint_res
 
 Use `nanollm joint` after installing the core package. No Torch or GPU is needed for the 320 saved S8–H16 observations. The selector replays the first-stage placement network against the estimated motions of all 15 programs. It then evaluates the joint designer and tester for the eight programs in one menu. The test outcomes are never inputs to this command.
 
-In a source checkout, all three files are already present. With a wheel, run `nanollm joint fetch` once. It downloads up to 19,135,573 bytes from [a pinned GitHub revision](https://github.com/NTitterton/atompile/tree/965ac521d6537108a71360159c1e84a4d9c283ad) to `$XDG_CACHE_HOME/nanollm/joint` (default `~/.cache/nanollm/joint`). Each file is checked for byte length and SHA-256 before use. To supply the two policies yourself, use `fetch --table-only` and pass `--weights` to the commands below. The selection and simulation commands always work offline once the inputs are present.
+The 1.0 wheel and source checkout include both policies and the motion table. You can run the commands below offline. The first checks the files against their byte lengths and SHA-256 hashes. In an older installation with missing files, `nanollm joint fetch` can recover up to 19,135,573 bytes from [a pinned GitHub revision](https://github.com/NTitterton/atompile/tree/965ac521d6537108a71360159c1e84a4d9c283ad) into the user cache. To supply the two policies yourself, use `fetch --table-only` and pass `--weights` to the chooser.
 
 ```sh
-nanollm joint fetch
 nanollm joint fetch --verify
 nanollm joint choose --index 1
 nanollm joint choose --index 1 --library matched --policy direct

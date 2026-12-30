@@ -1,5 +1,7 @@
 # Try the machine questions
 
+[**AtomBench**](../../docs/atombench.md) runs the same seven events from a wheel or a single Python file. You can [connect your own model](../../docs/atombench.md#run-your-model) and replay all 29 recorded players from any folder.
+
 [**Try seven questions offline**](practice.html) · [Original questions](questions.jsonl) · [Reordered questions](rotated.jsonl) · [What counts in each event](../../docs/machine-practice.md)
 
 Play the designer. Read each prompt independently. Choose one displayed letter A through F. The six letters are local to a question. You may change your answer between different questions. Keep each set of answers separate and make only one attempt per prompt, without tools, additional examples, or feedback between attempts.

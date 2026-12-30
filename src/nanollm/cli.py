@@ -6,6 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from atompile.version import __version__
+
 from . import commands as product
 from .geometry import Bearing, Tube
 
@@ -37,6 +39,7 @@ def parser():
         + "\n\nUse nanollm COMMAND --help for options. For AtomPile use atompile --help."
         + "\nSee docs/INDEX.md for study guides and docs/training.md for 120B training.",
     )
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = p.add_subparsers(required=True, dest="cmd", title="Start here", metavar="COMMAND")
 
     def command(name, help):

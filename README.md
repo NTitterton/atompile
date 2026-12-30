@@ -1,6 +1,6 @@
 # nanoLLM
 
-[**AtomPile on Hugging Face**](https://huggingface.co/datasets/nicktitterton/atompile) · [**GPT-OSS adapters**](https://huggingface.co/nicktitterton/nanollm) · [**Editions and licenses**](RELEASE.md) · [**Study index**](docs/INDEX.md)
+[**AtomPile on Hugging Face**](https://huggingface.co/datasets/nicktitterton/atompile) · [**GPT-OSS adapters**](https://huggingface.co/nicktitterton/nanollm) · [**AtomBench**](docs/atombench.md) · [**Editions and licenses**](RELEASE.md) · [**Study index**](docs/INDEX.md)
 
 nanoLLM trains **GPT-OSS-120B** to design hydrocarbon gears and nanotube bearings. Give it a load, speed and mounting limits. It chooses parts, edits the teeth and places the shafts. In self-play a second policy looks for installations that make the design fail. The simulator builds the atoms and bonds and measures how much work reaches the load.
 
@@ -24,7 +24,7 @@ The viewers work offline. Open the HTML files from a local checkout. The gears c
 | **AtomPile** | Explore 36 million structures drawn from 2.268 TB of verified inputs, train on worked designs or learn from duels | [Find a table](examples/data/tables.html) · [Interactive breakdown](examples/data/breakdown.html) · [Reader and training guide](docs/data.md) · [After v1](docs/data.md#what-came-after-v1) |
 | **Designer** | Run GPT-OSS-120B with a trained adapter, or replay its saved predictions on a CPU | [Model comparison](docs/comparison.md) · [Choose a game](docs/training.md#which-game-should-i-start-with) · [Training pipeline](docs/training.md#how-the-seven-adapters-fit-together) · [Run sizes](docs/training.md#how-much-training-ran-on-the-spark) · [Use the Spark](docs/training.md#run-one-design-on-the-spark) |
 | **Environment** | Play against frozen policies, revise a mounting after a failed test or design both rotors | [Repair a machine](docs/repairs.md#make-two-edits-on-a-cpu) · [Test a motor on CPU](docs/motor-league.md#test-a-repair-with-a-constant-motor) · [Inspect closest contact](examples/assembly/contact.html) · [Live assembly game](examples/drive/README.md#simulate-your-own-assemblies-during-play) · [Gymnasium and PettingZoo](examples/drive/README.md#gymnasium-and-pettingzoo) · [Designer vs tester](docs/stress-play.md#play-the-training-game-from-machines-v1) · [Right-angle bearings](docs/bevel.md#play-the-bearing-game) · [Geometry programs](docs/synthesis.md) · [Motion tests](docs/motion.md) |
-| **Practice benchmark** | Choose a light gear, drive a load under a mass budget, predict a launch or repair a failure | [Try seven questions offline](examples/benchmark/README.md#try-it-yourself) · [All 384 prompts](examples/benchmark/questions.jsonl) · [Read the rules](docs/machine-practice.md#what-counts) · [Compare the results](docs/machine-practice.md#what-did-the-models-get-right) · [Replay a prediction](docs/practice-tables.md#replay-one-player-without-loading-weights) |
+| [**AtomBench**](docs/atombench.md) | Choose a light gear, drive a load under a mass budget, predict a launch or repair a failure | [Try seven questions offline](examples/benchmark/README.md#try-it-yourself) · [All 384 prompts](examples/benchmark/questions.jsonl) · [Read the rules](docs/machine-practice.md#what-counts) · [Compare the results](docs/machine-practice.md#what-did-the-models-get-right) · [Replay a prediction](docs/practice-tables.md#replay-one-player-without-loading-weights) |
 
 ## What worked
 
@@ -281,7 +281,7 @@ To test one transmission in both directions with two drives, run `uv run --isola
 
 ### Choose the teeth and mounting together
 
-Use a [saved GPT-OSS observation](docs/joint-design.md#ask-for-an-edited-assembly) and the new policy to select a gear edit, write out the atoms and compare it with the intact pair on one installation. A checkout contains the required inputs. If you installed a wheel, run `nanollm joint fetch` once to retrieve the additional 19.14 MB.
+Use a [saved GPT-OSS observation](docs/joint-design.md#ask-for-an-edited-assembly) and the new policy to select a gear edit, write out the atoms and compare it with the intact pair on one installation. The 1.0 wheel and source checkout both contain the required inputs.
 
 ```sh
 uv run --isolated --frozen --no-dev nanollm joint choose --index 1

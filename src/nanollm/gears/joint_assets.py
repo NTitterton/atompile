@@ -1,4 +1,4 @@
-"""Keep the optional tooth policies outside the wheel. Only 'joint fetch' contacts GitHub."""
+"""Check the bundled tooth policies. Only an explicit fetch can recover missing files."""
 
 from __future__ import annotations
 

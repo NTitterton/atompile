@@ -5,6 +5,8 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
+from atompile.version import __version__
+
 from . import grade
 from .catalog import Catalog
 from .fetch import GB, Budget, atomic_json, fetch_all, gigabytes
@@ -18,6 +20,7 @@ DATA = Path("artifacts/atompile")
 
 def parser():
     p = argparse.ArgumentParser(prog="atompile", description=__doc__)
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     p.add_argument("--sources", type=Path, default=SOURCES, help="Override the bundled source lock")
     sub = p.add_subparsers(required=True, dest="command")
     from . import (

@@ -1,6 +1,7 @@
 [project]
 name = "nanollm"
-version = "0.3.0"
+version = "1.0.0"
+license-files = ["LICENSE", "NOTICE.md", "third_party/*", "weights/NOTICE.md"]
 description = "AtomPile, atomistic machine design and simulator-grounded self-play"
 requires-python = ">=3.11,<3.14"
 dependencies = [
@@ -10,6 +11,12 @@ dependencies = [
     "pyarrow>=18,<26",
     "safetensors>=0.5,<1",
 ]
+
+[project.urls]
+Source = "https://github.com/NTitterton/atompile"
+Documentation = "https://github.com/NTitterton/atompile/blob/main/docs/INDEX.md"
+Dataset = "https://huggingface.co/datasets/nicktitterton/atompile"
+Models = "https://huggingface.co/nicktitterton/nanollm"
 
 [project.optional-dependencies]
 ase = ["ase==3.30.0"]
@@ -29,13 +36,34 @@ dev = ["pytest>=8,<10", "ruff>=0.12,<1", "torch>=2.9.1,<2.10"]
 [project.scripts]
 nanollm = "nanollm.cli:main"
 atompile = "atompile.cli:main"
+atombench = "atombench.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/atompile", "src/nanollm"]
+packages = ["src/atompile", "src/nanollm", "src/atombench"]
 # Local simulator builds target one CPU. Keep the C sources in the portable wheel.
 exclude = ["**/*.so", "**/*.dylib", "**/*.pyd", "**/*.pyc", "**/__pycache__/**"]
 
 [tool.hatch.build.targets.wheel.force-include]
+"weights/joint-matched.safetensors" = "atompile/_assets/weights/joint-matched.safetensors"
+"weights/joint-suggested.safetensors" = "atompile/_assets/weights/joint-suggested.safetensors"
+"examples/drive/joint-estimates.parquet" = "atompile/_assets/examples/drive/joint-estimates.parquet"
+"reports/practice-questions.json" = "atombench/_data/reports/practice-questions.json"
+"reports/practice-answers.json" = "atombench/_data/reports/practice-answers.json"
+"reports/practice-players.json" = "atombench/_data/reports/practice-players.json"
+"reports/practice-replay.json" = "atombench/_data/reports/practice-replay.json"
+"reports/practice-predictions.json.gz" = "atombench/_data/reports/practice-predictions.json.gz"
+"reports/practice-scores.json" = "atombench/_data/reports/practice-scores.json"
+"reports/inkling-practice-scores.json" = "atombench/_data/reports/inkling-practice-scores.json"
+"examples/benchmark/questions.jsonl" = "atombench/_data/examples/benchmark/questions.jsonl"
+"examples/benchmark/rotated.jsonl" = "atombench/_data/examples/benchmark/rotated.jsonl"
+"examples/benchmark/key.json" = "atombench/_data/examples/benchmark/key.json"
+"examples/benchmark/practice.html" = "atombench/_data/examples/benchmark/practice.html"
+"examples/benchmark/review.html" = "atombench/_data/examples/benchmark/review.html"
+"examples/benchmark/answers.jsonl" = "atombench/_data/examples/benchmark/answers.jsonl"
+"examples/benchmark/reordered.jsonl" = "atombench/_data/examples/benchmark/reordered.jsonl"
+"examples/benchmark/inkling.jsonl" = "atombench/_data/examples/benchmark/inkling.jsonl"
+"examples/benchmark/inkling-rotated.jsonl" = "atombench/_data/examples/benchmark/inkling-rotated.jsonl"
+"LICENSE" = "atombench/_data/LICENSE"
 "reports/table-guide.json" = "atompile/_assets/reports/table-guide.json"
 "reports/drive-selector-choices.json" = "atompile/_assets/reports/drive-selector-choices.json"
 "configs/rivals.json" = "atompile/_assets/configs/rivals.json"
