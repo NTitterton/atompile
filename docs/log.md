@@ -4215,3 +4215,7 @@ Committed the [inference runner](load-feedback.md#submit-the-trials) and decisio
 ## 2026-12-30 · Fix the load and designer comparisons
 
 The [Load Feedback scorer](load-feedback.md#score-a-locked-submission) pools seeds before aggregating the eight displacements. Dropping one direction always drops both radii. Count testers on a common set of proposals and separately on their own accepted trials. Validate all four combinations of prompt and adapters against the published Pair Trial cost and fallback checks. The Spark passed 42 checks with five waiting for live measurements, weights or decisions. This stage used fabricated outcomes to check the paired scores.
+
+## 2026-12-30 · Every internal peak fell between the relaxed positions
+
+Two independent traversals on the Spark reproduced 2,210 AIREBO samples along [paths between unloaded shapes](shape-change.md#did-bending-lower-the-peak). Bending lowered all 15 resolved internal peaks. With a positive load that held only for three histories of one drawing. Two more histories failed the same projected force check and stay unresolved. On the largest displacement, the highest interior knot was 1.98 meV above the start. A point between knots reached 5.48 meV. Passed 116 checks with one waiting for the separate pulse study.

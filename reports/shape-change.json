@@ -1,0 +1,984 @@
+{
+  "version": "shape-change-1",
+  "plan": "5b8679e9e5582d5abd993e22bd7e05287c95880ca373fd4d20c45f53352dc4e0",
+  "samples": "4dbfc74d76e8c6f258b628c47911b8416c4873245945b931aa8739a2bd1390d9",
+  "counts": {
+    "total": 17,
+    "resolved": 15,
+    "unresolved": 2,
+    "comparisons": {
+      "internal": {
+        "lower": 15,
+        "tied": 0,
+        "higher": 0,
+        "median_eV": 4.573900514515117e-05
+      },
+      "forward": {
+        "lower": 3,
+        "tied": 0,
+        "higher": 12,
+        "median_eV": -0.00047220163275333264
+      },
+      "reverse": {
+        "lower": 15,
+        "tied": 0,
+        "higher": 0,
+        "median_eV": 0.0007448446703630859
+      },
+      "opposite": {
+        "lower": 14,
+        "tied": 0,
+        "higher": 1,
+        "median_eV": 0.0005429160974363655
+      }
+    }
+  },
+  "histories": {
+    "direct.fixed.240317.0420.parent.0.500": {
+      "resolved": true,
+      "changes_eV": {
+        "internal": 4.5740009227301925e-05,
+        "forward": -0.0004135858425927769,
+        "reverse": 0.000456110880951998,
+        "opposite": 0.00026611952777349027
+      },
+      "paths": {
+        "straight": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.00025045684742508456,
+            "forward": 5.815785122009065e-05,
+            "reverse": 0.016769295932175778,
+            "opposite": 0.01742253781771438
+          },
+          "at": {
+            "internal": 13,
+            "forward": 11,
+            "reverse": 15,
+            "opposite": 14
+          },
+          "peak_from_B_eV": 0.017546726288856007,
+          "maximum_A": 0.0,
+          "longest_relative": 0.0,
+          "initial_energy_eV": -56935.705772399946,
+          "final_energy_eV": -56935.72306866939
+        },
+        "bent": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.00020471683819778264,
+            "forward": 0.00047174369381286756,
+            "reverse": 0.01631318505122378,
+            "opposite": 0.01715641828994089
+          },
+          "at": {
+            "internal": 2,
+            "forward": 2,
+            "reverse": 1,
+            "opposite": 1
+          },
+          "peak_from_B_eV": 0.017500986279628705,
+          "maximum_A": 0.13117044192447286,
+          "longest_relative": 1.093127221635855,
+          "initial_energy_eV": -56935.705772399946,
+          "final_energy_eV": -56935.72306866939
+        }
+      },
+      "stop": null
+    },
+    "direct.fixed.240317.0420.parent.0.1000": {
+      "resolved": true,
+      "changes_eV": {
+        "internal": 4.573900514515117e-05,
+        "forward": -0.000738769749675035,
+        "reverse": 0.0007299137907340811,
+        "opposite": 0.00031935462041809276
+      },
+      "paths": {
+        "straight": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.00025045607617357746,
+            "forward": 0.0,
+            "reverse": 0.01601870863258703,
+            "opposite": 0.017298763872097462
+          },
+          "at": {
+            "internal": 13,
+            "forward": 0,
+            "reverse": 17,
+            "opposite": 14
+          },
+          "peak_from_B_eV": 0.017546723945997655,
+          "maximum_A": 0.0,
+          "longest_relative": 0.0,
+          "initial_energy_eV": -56935.705772399946,
+          "final_energy_eV": -56935.723068667816
+        },
+        "bent": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.0002047170710284263,
+            "forward": 0.000738769749675035,
+            "reverse": 0.01528879484185295,
+            "opposite": 0.01697940925167937
+          },
+          "at": {
+            "internal": 2,
+            "forward": 2,
+            "reverse": 0,
+            "opposite": 0
+          },
+          "peak_from_B_eV": 0.017500984940852504,
+          "maximum_A": 0.13117056215467088,
+          "longest_relative": 1.093125615659048,
+          "initial_energy_eV": -56935.705772399946,
+          "final_energy_eV": -56935.723068667816
+        }
+      },
+      "stop": null
+    },
+    "direct.fixed.240317.0420.parent.4.1000": {
+      "resolved": true,
+      "changes_eV": {
+        "internal": 4.5736494939774275e-05,
+        "forward": -0.0005609739331912211,
+        "reverse": 0.0003193527018800525,
+        "opposite": 0.0007299126043675414
+      },
+      "paths": {
+        "straight": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.00025045478105312213,
+            "forward": 0.00018609273696812173,
+            "reverse": 0.017298763285911505,
+            "opposite": 0.016018712140236292
+          },
+          "at": {
+            "internal": 13,
+            "forward": 13,
+            "reverse": 14,
+            "opposite": 17
+          },
+          "peak_from_B_eV": 0.0175467246590415,
+          "maximum_A": 0.0,
+          "longest_relative": 0.0,
+          "initial_energy_eV": -56935.705772399946,
+          "final_energy_eV": -56935.723068669824
+        },
+        "bent": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.00020471828611334786,
+            "forward": 0.0007470666701593428,
+            "reverse": 0.016979410584031452,
+            "opposite": 0.015288799535868751
+          },
+          "at": {
+            "internal": 2,
+            "forward": 2,
+            "reverse": 0,
+            "opposite": 0
+          },
+          "peak_from_B_eV": 0.017500988164101727,
+          "maximum_A": 0.1311702714263441,
+          "longest_relative": 1.0931230564398553,
+          "initial_energy_eV": -56935.705772399946,
+          "final_energy_eV": -56935.723068669824
+        }
+      },
+      "stop": null
+    },
+    "direct.fixed.240317.0420.A.0.500": {
+      "resolved": false,
+      "changes_eV": null,
+      "paths": {
+        "straight": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.0004567207070067525,
+            "forward": 0.00020741370840168238,
+            "reverse": 0.016557696351732525,
+            "opposite": 0.017183006955652835
+          },
+          "at": {
+            "internal": 16,
+            "forward": 14,
+            "reverse": 18,
+            "opposite": 16
+          },
+          "peak_from_B_eV": 0.0173416028774227,
+          "maximum_A": 0.0,
+          "longest_relative": 0.0,
+          "initial_energy_eV": -56935.40324973291,
+          "final_energy_eV": -56935.42013461508
+        },
+        "bent": {
+          "damaged": [],
+          "unresolved": [
+            8
+          ],
+          "valid": false,
+          "peak_eV": {
+            "internal": 5.461184628074989e-05,
+            "forward": 0.0,
+            "reverse": 0.01600924688891546,
+            "opposite": 0.016759548595381805
+          },
+          "at": {
+            "internal": 8,
+            "forward": 0,
+            "reverse": 8,
+            "opposite": 8
+          },
+          "peak_from_B_eV": 0.0169394940166967,
+          "maximum_A": 0.1145958683316778,
+          "longest_relative": 0.9947134339818806,
+          "initial_energy_eV": -56935.40324973291,
+          "final_energy_eV": -56935.42013461508
+        }
+      },
+      "stop": null
+    },
+    "direct.fixed.240317.0420.A.0.1000": {
+      "resolved": false,
+      "changes_eV": null,
+      "paths": {
+        "straight": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.000456719339126721,
+            "forward": 0.0,
+            "reverse": 0.015800954820299563,
+            "opposite": 0.01702561069791827
+          },
+          "at": {
+            "internal": 16,
+            "forward": 0,
+            "reverse": 19,
+            "opposite": 17
+          },
+          "peak_from_B_eV": 0.01734160214982694,
+          "maximum_A": 0.0,
+          "longest_relative": 0.0,
+          "initial_energy_eV": -56935.40324973291,
+          "final_energy_eV": -56935.42013461572
+        },
+        "bent": {
+          "damaged": [],
+          "unresolved": [
+            8
+          ],
+          "valid": false,
+          "peak_eV": {
+            "internal": 5.467086157295853e-05,
+            "forward": 0.0,
+            "reverse": 0.01506976227599544,
+            "opposite": 0.016566566701102826
+          },
+          "at": {
+            "internal": 7,
+            "forward": 0,
+            "reverse": 8,
+            "opposite": 8
+          },
+          "peak_from_B_eV": 0.016939553672273178,
+          "maximum_A": 0.11459587551154186,
+          "longest_relative": 0.9947148890425007,
+          "initial_energy_eV": -56935.40324973291,
+          "final_energy_eV": -56935.42013461572
+        }
+      },
+      "stop": null
+    },
+    "direct.fixed.240317.0420.B.0.500": {
+      "resolved": true,
+      "changes_eV": {
+        "internal": 4.322185122873634e-05,
+        "forward": -0.00041833630845631035,
+        "reverse": 0.0004635240278555476,
+        "opposite": 0.00027124253947545876
+      },
+      "paths": {
+        "straight": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.00026004981191363186,
+            "forward": 6.445334224870343e-05,
+            "reverse": 0.016765411234396867,
+            "opposite": 0.017419186633994974
+          },
+          "at": {
+            "internal": 14,
+            "forward": 11,
+            "reverse": 15,
+            "opposite": 14
+          },
+          "peak_from_B_eV": 0.01754354245349532,
+          "maximum_A": 0.0,
+          "longest_relative": 0.0,
+          "initial_energy_eV": -56935.936589424244,
+          "final_energy_eV": -56935.953872916885
+        },
+        "bent": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.00021682796068489552,
+            "forward": 0.00048278965070501376,
+            "reverse": 0.01630188720654132,
+            "opposite": 0.017147944094519516
+          },
+          "at": {
+            "internal": 2,
+            "forward": 2,
+            "reverse": 1,
+            "opposite": 1
+          },
+          "peak_from_B_eV": 0.017500320602266584,
+          "maximum_A": 0.131522345852026,
+          "longest_relative": 1.0869575548613577,
+          "initial_energy_eV": -56935.936589424244,
+          "final_energy_eV": -56935.953872916885
+        }
+      },
+      "stop": null
+    },
+    "direct.fixed.240317.0420.B.0.1000": {
+      "resolved": true,
+      "changes_eV": {
+        "internal": 4.322423046687618e-05,
+        "forward": -0.000748750771515452,
+        "reverse": 0.0007448446703630859,
+        "opposite": 0.00032968963905646506
+      },
+      "paths": {
+        "straight": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.00026005089603131637,
+            "forward": 0.0,
+            "reverse": 0.016015029348973506,
+            "opposite": 0.017294831390960278
+          },
+          "at": {
+            "internal": 14,
+            "forward": 0,
+            "reverse": 17,
+            "opposite": 14
+          },
+          "peak_from_B_eV": 0.017543541187478695,
+          "maximum_A": 0.0,
+          "longest_relative": 0.0,
+          "initial_energy_eV": -56935.936589424244,
+          "final_energy_eV": -56935.953872914535
+        },
+        "bent": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.0002168266655644402,
+            "forward": 0.000748750771515452,
+            "reverse": 0.01527018467861042,
+            "opposite": 0.016965141751903813
+          },
+          "at": {
+            "internal": 2,
+            "forward": 2,
+            "reverse": 0,
+            "opposite": 0
+          },
+          "peak_from_B_eV": 0.01750031695701182,
+          "maximum_A": 0.13152230834467102,
+          "longest_relative": 1.086956213976436,
+          "initial_energy_eV": -56935.936589424244,
+          "final_energy_eV": -56935.953872914535
+        }
+      },
+      "stop": null
+    },
+    "direct.fixed.240317.0420.B.4.1000": {
+      "resolved": true,
+      "changes_eV": {
+        "internal": 4.3225234549026936e-05,
+        "forward": -0.0005597318682925362,
+        "reverse": 0.0003296896984455143,
+        "opposite": 0.0007448482893354317
+      },
+      "paths": {
+        "straight": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.00026005129620898515,
+            "forward": 0.00019470338020352248,
+            "reverse": 0.017294834594398817,
+            "opposite": 0.016015036378736094
+          },
+          "at": {
+            "internal": 14,
+            "forward": 13,
+            "reverse": 14,
+            "opposite": 17
+          },
+          "peak_from_B_eV": 0.017543543173815124,
+          "maximum_A": 0.0,
+          "longest_relative": 0.0,
+          "initial_energy_eV": -56935.936589424244,
+          "final_energy_eV": -56935.95387291612
+        },
+        "bent": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.00021682606165995821,
+            "forward": 0.0007544352484960587,
+            "reverse": 0.016965144895953303,
+            "opposite": 0.015270188089400663
+          },
+          "at": {
+            "internal": 2,
+            "forward": 2,
+            "reverse": 0,
+            "opposite": 0
+          },
+          "peak_from_B_eV": 0.017500317939266097,
+          "maximum_A": 0.13152240448045774,
+          "longest_relative": 1.0869622729039081,
+          "initial_energy_eV": -56935.936589424244,
+          "final_energy_eV": -56935.95387291612
+        }
+      },
+      "stop": null
+    },
+    "direct.fixed.240317.0420.D.0.1000": {
+      "resolved": true,
+      "changes_eV": {
+        "internal": 0.026002689643064514,
+        "forward": 0.022602526826572905,
+        "reverse": 0.029426362587629436,
+        "opposite": 0.02907637384840311
+      },
+      "paths": {
+        "straight": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.03148228453210322,
+            "forward": 0.022602526826572905,
+            "reverse": 0.05326375726888222,
+            "opposite": 0.045700930135599976
+          },
+          "at": {
+            "internal": 30,
+            "forward": 28,
+            "reverse": 31,
+            "opposite": 33
+          },
+          "peak_from_B_eV": 0.06364159370423295,
+          "maximum_A": 0.0,
+          "longest_relative": 0.0,
+          "initial_energy_eV": -56935.53616449718,
+          "final_energy_eV": -56935.56832380635
+        },
+        "bent": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.005479594889038708,
+            "forward": 0.0,
+            "reverse": 0.02383739468125278,
+            "opposite": 0.016624556287196866
+          },
+          "at": {
+            "internal": 27,
+            "forward": 0,
+            "reverse": 27,
+            "opposite": 27
+          },
+          "peak_from_B_eV": 0.03763890406116843,
+          "maximum_A": 0.19075525996969517,
+          "longest_relative": 0.12727290936913088,
+          "initial_energy_eV": -56935.53616449718,
+          "final_energy_eV": -56935.56832380635
+        }
+      },
+      "stop": null
+    },
+    "direct.fixed.240317.0420.D.4.500": {
+      "resolved": true,
+      "changes_eV": {
+        "internal": 0.026002683989645448,
+        "forward": 0.023641069174609928,
+        "reverse": 0.027356023500281816,
+        "opposite": 0.027641989537040366
+      },
+      "paths": {
+        "straight": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.031482276994211134,
+            "forward": 0.023641069174609928,
+            "reverse": 0.05448775173226205,
+            "opposite": 0.05838013530408043
+          },
+          "at": {
+            "internal": 30,
+            "forward": 28,
+            "reverse": 31,
+            "opposite": 30
+          },
+          "peak_from_B_eV": 0.06364158649375895,
+          "maximum_A": 0.0,
+          "longest_relative": 0.0,
+          "initial_energy_eV": -56935.53616449718,
+          "final_energy_eV": -56935.56832380668
+        },
+        "bent": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.005479593004565686,
+            "forward": 0.0,
+            "reverse": 0.027131728231980234,
+            "opposite": 0.03073814576704006
+          },
+          "at": {
+            "internal": 27,
+            "forward": 0,
+            "reverse": 27,
+            "opposite": 27
+          },
+          "peak_from_B_eV": 0.0376389025041135,
+          "maximum_A": 0.1907553405784128,
+          "longest_relative": 0.12727305336633524,
+          "initial_energy_eV": -56935.53616449718,
+          "final_energy_eV": -56935.56832380668
+        }
+      },
+      "stop": null
+    },
+    "direct.fixed.240317.0420.D.4.1000": {
+      "resolved": true,
+      "changes_eV": {
+        "internal": 0.026002689693996217,
+        "forward": 0.01620192325922537,
+        "reverse": 0.029076383183291546,
+        "opposite": 0.02942637303646243
+      },
+      "paths": {
+        "straight": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.03148228087229654,
+            "forward": 0.01620192325922537,
+            "reverse": 0.04570092357563836,
+            "opposite": 0.05326374878690362
+          },
+          "at": {
+            "internal": 30,
+            "forward": 26,
+            "reverse": 33,
+            "opposite": 31
+          },
+          "peak_from_B_eV": 0.06364158937503817,
+          "maximum_A": 0.0,
+          "longest_relative": 0.0,
+          "initial_energy_eV": -56935.53616449718,
+          "final_energy_eV": -56935.56832380568
+        },
+        "bent": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.005479591178300325,
+            "forward": 0.0,
+            "reverse": 0.016624540392346815,
+            "opposite": 0.02383737575044119
+          },
+          "at": {
+            "internal": 27,
+            "forward": 0,
+            "reverse": 27,
+            "opposite": 27
+          },
+          "peak_from_B_eV": 0.03763889968104195,
+          "maximum_A": 0.19075535573924393,
+          "longest_relative": 0.12727295363123733,
+          "initial_energy_eV": -56935.53616449718,
+          "final_energy_eV": -56935.56832380568
+        }
+      },
+      "stop": null
+    },
+    "direct.fixed.240319.0488.C.6.1000": {
+      "resolved": true,
+      "changes_eV": {
+        "internal": 0.00012094467820134014,
+        "forward": -0.0003786645398020595,
+        "reverse": 0.0008566414024207738,
+        "opposite": -9.264909244066297e-05
+      },
+      "paths": {
+        "straight": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.0015189201076282188,
+            "forward": 0.0003139899760786276,
+            "reverse": 0.015040588330972582,
+            "opposite": 0.018013206518824022
+          },
+          "at": {
+            "internal": 22,
+            "forward": 17,
+            "reverse": 25,
+            "opposite": 21
+          },
+          "peak_from_B_eV": 0.017533452904899605,
+          "maximum_A": 0.0,
+          "longest_relative": 0.0,
+          "initial_energy_eV": -56737.89115656298,
+          "final_energy_eV": -56737.90717109578
+        },
+        "bent": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.0013979754294268787,
+            "forward": 0.0006926545158806871,
+            "reverse": 0.014183946928551808,
+            "opposite": 0.018105855611264685
+          },
+          "at": {
+            "internal": 11,
+            "forward": 11,
+            "reverse": 11,
+            "opposite": 11
+          },
+          "peak_from_B_eV": 0.017412508226698264,
+          "maximum_A": 0.1331244101138259,
+          "longest_relative": 0.43331392008710906,
+          "initial_energy_eV": -56737.89115656298,
+          "final_energy_eV": -56737.90717109578
+        }
+      },
+      "stop": null
+    },
+    "restarted.fixed.240317.0420.parent.0.1000": {
+      "resolved": true,
+      "changes_eV": {
+        "internal": 0.0001347644065390341,
+        "forward": -0.00037412146260543274,
+        "reverse": 0.0007453294353308333,
+        "opposite": 0.0004386887489503527
+      },
+      "paths": {
+        "straight": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.0007759015934425406,
+            "forward": 0.00019035584242663574,
+            "reverse": 0.016684613084424,
+            "opposite": 0.017993200430382543
+          },
+          "at": {
+            "internal": 18,
+            "forward": 15,
+            "reverse": 21,
+            "opposite": 19
+          },
+          "peak_from_B_eV": 0.018261457822518423,
+          "maximum_A": 0.0,
+          "longest_relative": 0.0,
+          "initial_energy_eV": -56935.462418729156,
+          "final_energy_eV": -56935.479904285385
+        },
+        "bent": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.0006411371869035065,
+            "forward": 0.0005644773050320685,
+            "reverse": 0.015939283649093167,
+            "opposite": 0.01755451168143219
+          },
+          "at": {
+            "internal": 10,
+            "forward": 10,
+            "reverse": 10,
+            "opposite": 10
+          },
+          "peak_from_B_eV": 0.01812669341597939,
+          "maximum_A": 0.11853455954188716,
+          "longest_relative": 0.8751288997490516,
+          "initial_energy_eV": -56935.462418729156,
+          "final_energy_eV": -56935.479904285385
+        }
+      },
+      "stop": null
+    },
+    "restarted.fixed.240317.0420.A.0.1000": {
+      "resolved": true,
+      "changes_eV": {
+        "internal": 0.00015170414553722367,
+        "forward": -0.00050522935386448,
+        "reverse": 0.0008008868967628105,
+        "opposite": 0.0005429160974363655
+      },
+      "paths": {
+        "straight": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.0009709643854876049,
+            "forward": 0.00031307425051086443,
+            "reverse": 0.016539900332949553,
+            "opposite": 0.017792375445753354
+          },
+          "at": {
+            "internal": 19,
+            "forward": 16,
+            "reverse": 22,
+            "opposite": 20
+          },
+          "peak_from_B_eV": 0.018150203010009136,
+          "maximum_A": 0.0,
+          "longest_relative": 0.0,
+          "initial_energy_eV": -56935.09381448469,
+          "final_energy_eV": -56935.11099372331
+        },
+        "bent": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.0008192602399503812,
+            "forward": 0.0008183036043753444,
+            "reverse": 0.015739013436186743,
+            "opposite": 0.017249459348316988
+          },
+          "at": {
+            "internal": 10,
+            "forward": 11,
+            "reverse": 10,
+            "opposite": 10
+          },
+          "peak_from_B_eV": 0.017998498864471912,
+          "maximum_A": 0.11758330946565629,
+          "longest_relative": 0.9731998534917391,
+          "initial_energy_eV": -56935.09381448469,
+          "final_energy_eV": -56935.11099372331
+        }
+      },
+      "stop": null
+    },
+    "restarted.fixed.240318.0348.A.1.500": {
+      "resolved": true,
+      "changes_eV": {
+        "internal": 4.5683693315368146e-05,
+        "forward": -0.000504293365108663,
+        "reverse": 0.0006475973361297141,
+        "opposite": 0.0003088144248806317
+      },
+      "paths": {
+        "straight": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.000656186522974167,
+            "forward": 0.00025741315024296684,
+            "reverse": 0.018320409049468942,
+            "opposite": 0.019156882523172526
+          },
+          "at": {
+            "internal": 17,
+            "forward": 15,
+            "reverse": 19,
+            "opposite": 18
+          },
+          "peak_from_B_eV": 0.01947823203954613,
+          "maximum_A": 0.0,
+          "longest_relative": 0.0,
+          "initial_energy_eV": -57332.83599179938,
+          "final_energy_eV": -57332.8548138449
+        },
+        "bent": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.0006105028296587989,
+            "forward": 0.0007617065153516298,
+            "reverse": 0.017672811713339228,
+            "opposite": 0.018848068098291895
+          },
+          "at": {
+            "internal": 2,
+            "forward": 2,
+            "reverse": 2,
+            "opposite": 2
+          },
+          "peak_from_B_eV": 0.01943254834623076,
+          "maximum_A": 0.13054076331063827,
+          "longest_relative": 0.5056660179823614,
+          "initial_energy_eV": -57332.83599179938,
+          "final_energy_eV": -57332.8548138449
+        }
+      },
+      "stop": null
+    },
+    "restarted.fixed.240318.0348.A.1.1000": {
+      "resolved": true,
+      "changes_eV": {
+        "internal": 4.568457370623946e-05,
+        "forward": -0.0009129095381315217,
+        "reverse": 0.0012934950520025676,
+        "opposite": 0.0005787597608694281
+      },
+      "paths": {
+        "straight": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.0006561878035427071,
+            "forward": 0.0,
+            "reverse": 0.017206566816242674,
+            "opposite": 0.01884234910340987
+          },
+          "at": {
+            "internal": 17,
+            "forward": 0,
+            "reverse": 21,
+            "opposite": 18
+          },
+          "peak_from_B_eV": 0.01947823508817237,
+          "maximum_A": 0.0,
+          "longest_relative": 0.0,
+          "initial_energy_eV": -57332.83599179938,
+          "final_energy_eV": -57332.854813846665
+        },
+        "bent": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.0006105032298364677,
+            "forward": 0.0009129095381315217,
+            "reverse": 0.015913071764240106,
+            "opposite": 0.01826358934254044
+          },
+          "at": {
+            "internal": 2,
+            "forward": 2,
+            "reverse": 2,
+            "opposite": 2
+          },
+          "peak_from_B_eV": 0.01943255051446613,
+          "maximum_A": 0.13054068572918193,
+          "longest_relative": 0.505665049998637,
+          "initial_energy_eV": -57332.83599179938,
+          "final_energy_eV": -57332.854813846665
+        }
+      },
+      "stop": null
+    },
+    "restarted.fixed.240318.0348.A.5.1000": {
+      "resolved": true,
+      "changes_eV": {
+        "internal": 4.5684646465815604e-05,
+        "forward": -0.00047220163275333264,
+        "reverse": 0.0005787572098780169,
+        "opposite": 0.001293490074809292
+      },
+      "paths": {
+        "straight": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.0006561893751495518,
+            "forward": 0.0004320322110072068,
+            "reverse": 0.018842356831357012,
+            "opposite": 0.017206578329075246
+          },
+          "at": {
+            "internal": 17,
+            "forward": 16,
+            "reverse": 18,
+            "opposite": 21
+          },
+          "peak_from_B_eV": 0.01947823727823561,
+          "maximum_A": 0.0,
+          "longest_relative": 0.0,
+          "initial_energy_eV": -57332.83599179938,
+          "final_energy_eV": -57332.85481384728
+        },
+        "bent": {
+          "damaged": [],
+          "unresolved": [],
+          "valid": true,
+          "peak_eV": {
+            "internal": 0.0006105047286837362,
+            "forward": 0.0009042338437605395,
+            "reverse": 0.018263599621478995,
+            "opposite": 0.015913088254265954
+          },
+          "at": {
+            "internal": 2,
+            "forward": 2,
+            "reverse": 2,
+            "opposite": 2
+          },
+          "peak_from_B_eV": 0.019432552631769795,
+          "maximum_A": 0.13054060906251141,
+          "longest_relative": 0.5056689533131761,
+          "initial_energy_eV": -57332.83599179938,
+          "final_energy_eV": -57332.85481384728
+        }
+      },
+      "stop": null
+    }
+  }
+}
