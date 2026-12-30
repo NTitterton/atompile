@@ -52,3 +52,24 @@ The [locked plan](../reports/crossed-gears-plan.json) repeated exactly on the Sp
 | Search 296 | 9,362 | 84.35–109.45 | 84.44–109.46 |
 
 The estimate uses the calibration load of 1,000 pN nm. The later static test uses 1,070. All sixteen predictions for the search body extrapolate beyond the controls. None of the 32 others does. The wide gap between bodies and tiny gap between tooth patterns are predictions of the spring model. The atomistic tests can show whether that ordering holds.
+
+## Repeat the two experiments
+
+Give `LOADS` and `DRIVE` separate fresh private locations. Set `LIBRARY` to the pinned LAMMPS shared object. Use the same single-thread libraries and potentials as in [Service Loads](service-loads.md). The runners check the plan and simulation settings before measuring.
+
+```sh
+for phase in measure repeat verify
+do
+    python scripts/workshop/crossed_loads.py "$phase" --root "$LOADS" --library "$LIBRARY" --workers 2
+    python scripts/workshop/crossed_motion.py "$phase" --root "$DRIVE" --workers 2
+done
+```
+
+Run `record` before `verify` when creating new archives. Each launch block contains eight starts. For the two concurrent motion jobs on the Spark use `--start 0 --end 96` and `--start 96 --end 192` in each measurement pass. Verify the combined output without these flags. In each block reverse the order of the groups for the second traversal. In the static test reverse the ordering of the drawings, the four diameters and the signs.
+
+The `check` commands below use the public measurements. They verify the stored records and scores. Repeating numerical integration or the energy minimizations requires the commands above.
+
+```sh
+python scripts/workshop/crossed_loads.py check
+python scripts/workshop/crossed_motion.py check
+```

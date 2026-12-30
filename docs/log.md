@@ -4711,3 +4711,7 @@ Fixed a [six-drawing crossover](crossed-gears.md) for 1,070 pN nm. The patterns 
 ## 2026-12-30 · Six crossed drawings reconstructed
 
 The repeated Spark build produced identical fixture records for each word across the three interiors. The initial test counted four fields and omitted the distributed calibration field. After checking the names of all five fields, 35 tests passed. Only the four opposite pairs enter the signed trials. At the 1,000 pN nm calibration point the spring estimate extrapolates on all sixteen directions of the original search gear and neither new interior.
+
+## 2026-12-30 · Separate compliance from driving
+
+Added [signed load and motion drivers](crossed-gears.md#repeat-the-two-experiments) for the locked drawings. Reuse each measured fixture within its tooth program. Evaluate the torque and speed drives separately and require gains on both of the new interiors. The Spark passed 41 checks. Two archive tests await the measurements.
