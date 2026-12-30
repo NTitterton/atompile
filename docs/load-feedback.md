@@ -222,3 +222,5 @@ All twelve learned testers chose load 7. On the fixed additive proposals they ea
 On the accepted proposals of the corresponding self-play designers, load 7 succeeded on 738 of 1,270 plain trials and 706 of 1,222 with the cue. The incumbent’s worst load succeeded on 1,051 and 996, respectively. These denominators include three seeds. The accepted drawings differ between players.
 
 The Spark checked 1,083,840 drawing evaluations and 4,439,408,640 angle and load readings. Reversing the calculation reproduced the integer sums. No local evaluation was illegal, missed or clipped. The [compact measurements](../reports/load-feedback-results.json.gz) retain all decisions needed to reproduce the comparisons. These are stationary contact scores.
+
+[What if the designer trains against the best reply?](best-reply.md#did-a-stronger-opponent-help-on-new-installations) The effect was small and changed sign with displacement. Checking the proposed drawing before installation mattered more.

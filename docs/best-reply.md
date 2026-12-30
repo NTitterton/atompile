@@ -131,3 +131,35 @@ The [saved choices](../reports/best-reply-choices.json) cover 960 requests. Each
 | Load cue | Improvement alone | 266 | 2,282 |
 
 The two new objectives disagreed with each other 262 times on the plain prompt and 242 times with the load cue. The Spark repeated all 8,309,760 output logits exactly. No top choice tied across the twelve designers. The [earlier submissions](load-feedback.md#which-choices-changed-before-scoring) and these choices were committed before using any new test scores.
+
+## Did a stronger opponent help on new installations?
+
+A little on average. On the original prompt, the best-reply designer gained **83.500** against **83.037** for self-play with a learned tester. The additional reduction of **0.463 (pN nm)²** was positive for each seed. It changed sign at the larger displacement radius and when direction 3 was left out. Training with a uniformly drawn load gave **84.377**, the best mean of these controls.
+
+The [complete results](../reports/best-reply.json) use the same 960 requests as [Load Feedback](load-feedback.md#did-the-load-cue-improve-the-installed-gear). Each number is the mean reduction in the final gear’s worst squared torque error in (pN nm)². Higher is better. No credit for a rejected trial. The best possible reduction with all costs available was 157.150.
+
+| Method | Plain | With cue |
+| --- | ---: | ---: |
+| Additive | 79.420 | 79.420 |
+| Supervised | 73.148 | 72.312 |
+| Uniform opponent | **84.377** | **80.077** |
+| Learned tester | 83.037 | 78.208 |
+| Improvement alone | 84.070 | 78.018 |
+| Best reply | 83.500 | 78.461 |
+
+The same comparison with the cue gave a gain of 0.253 over self-play. That version lost on the middle seed and at the larger radius. Neither best-reply player led its column.
+
+### How sensitive was the result?
+
+Each entry is the best-reply gain minus the learned-tester gain. In the last row, remove both radii of just one direction, keeping every register and load band for the others.
+
+| Group | Plain | With cue |
+| --- | --- | --- |
+| Three seeds in order | +0.057, +0.979, +0.353 | +0.864, −1.325, +1.222 |
+| Half and full radius | +1.289, −0.363 | +0.716, −0.210 |
+| Directions 1 through 4 | −0.193, −0.917, +2.440, +0.523 | −0.250, +0.519, −0.591, +1.336 |
+| Omit each direction | +0.682, +0.923, −0.196, +0.443 | +0.421, +0.165, +0.535, −0.108 |
+
+The original-prompt designers made the same proposal on 2,631 of 2,880 matched decisions. Of the 249 changes, 53 benefited the deployed gear and 33 hurt it relative to self-play. The other 163 did not change the resulting score. Average the three seeds on each request and there are 46 wins, 27 losses and 887 ties. With the cue there are 39 wins, 55 losses and 866 ties. The gains were large enough to give a small positive mean despite more losses in the latter case.
+
+**Keeping the better gear mattered more than the opponent.** On the plain prompt the best-reply designer improved on the incumbent 1,279 times. Accepting every proposal would have increased the worst cost by 135.500 on average. Checking the new trial and rejecting the other 1,601 was part of the task. All 28 [additional measurements](../reports/best-reply.json.gz) beyond the shared record passed the independent replay. The task concerns stationary torque at eight offsets, with no test of sustained rotation.

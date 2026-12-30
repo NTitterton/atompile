@@ -4603,3 +4603,7 @@ The [Rim Signals branch](https://huggingface.co/datasets/nicktitterton/atompile/
 ## 2026-12-30 · The extra load information hurt the final drawing on average
 
 The [Load Feedback comparison](load-feedback.md#did-the-load-cue-improve-the-installed-gear) found a cost increase of 4.829 (pN nm)² on 960 requests, averaged over three seeds. Each seed and each direction omission retained the sign. For the fixed trial the tester hit 582 times, versus 734 by reusing the original hardest load. The Spark replayed all 4,439,408,640 angle and load readings and passed 47 checks.
+
+## 2026-12-30 · Gains against a learned opponent changed sign with displacement
+
+The [best-reply designer](best-reply.md#did-a-stronger-opponent-help-on-new-installations) gained 0.463 (pN nm)² over the learned opponent and lost 0.878 to uniform training. The advantage over self-play reversed at the full radius. Adopting every Best Reply proposal would have made the final gear worse. The Spark checked both full traversals and the smaller record. The suite passed 42 tests and skipped one pending tester distributions.
