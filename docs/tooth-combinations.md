@@ -123,7 +123,7 @@ Use `--record` for a fresh set of fit reports. Preserve previously published rep
 
 ## Did the designer learn a combination or a shortcut?
 
-**Every trained designer in the ranked layout picked the first option at every tooth of every training example.** That reproduces the Independent rule exactly. It gets the right cut at 85.31% of sites, but the entire mean-optimal drawing only 173 times in 1,024. It cannot resolve a case where two individually good edits get in each other’s way.
+**Every trained designer in the ranked layout picked the first option at every tooth of every training example.** That reproduces the Independent rule exactly. It gets the right cut at 85.31% of sites, but the entire mean-optimal drawing only 173 times in 1,024. It cannot resolve a case where two individually good edits get in each other’s way. [One Tooth](one-tooth.md) tests whether a designer can fix one such mistake.
 
 We checked [all 147,456 decisions](../reports/combination-ranks.json) for the nine ranked designers. There were no ties for first. Before training, the ranked base model made 2,096 choices different from Independent. Those affected 963 of the 1,024 drawings. The nine designers trained with physical indices never produced a complete Independent drawing. They never exactly reproduced a target drawing either.
 

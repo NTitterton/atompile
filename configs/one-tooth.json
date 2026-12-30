@@ -1,0 +1,29 @@
+{
+  "version": "one-tooth-1",
+  "question": "Can a learned policy repair the independent combination by changing at most one tooth? Can it improve on taking that step by adding local effects?",
+  "study": "ad3cae54c74b4d43523799e7de8717c77b708dae32456c3713d36a6f134c5fb0",
+  "ledger": "0447b807536f27e7ba96630f2225309509a7001512a5b1314fca05fde5093491",
+  "feedback": "df7bbdb91f0a21ae8dbc60aeb38cf0f39a46f233320f6257fa6b53c49290d0e6",
+  "markers": "3c9a8f79648afe74efae147b7066d92d338970d0747feb057ae647cfd64d12d9",
+  "calibration": "The 1,024 in-sample training positions and their drafts were studied before fixing this protocol. Use their complete stationary cost tables for supervision. The held-out comparison shares its placements, 480 questions, 49 probes and two angular grids with Tooth Combinations. Freeze every adapter, opponent, scoring rule and control before publishing the test probes. Record all submissions for both studies before inspecting grades. This is a separate task on the same four displacement pairs.",
+  "choices": "Action 0 keeps the lowest mean-cost probe cut at each position. Actions 1+3*i+r-1 change only position i to probe rank r, i in 0..15 and r in 1..3. The best action minimizes the highest of the eight squared torque costs, including balance penalties and missing poses, then the action number. All candidates keep the original geometry and mass rules.",
+  "observations": "Use the exact same ranked prompts, causal digit markers, batches and GPT-OSS-120B checkpoint as the rank response experiment. The model reads the draft and probe summaries. The decoder is restricted to a single edit. No revised cost is given before submission. A separate guided decoder also has the additive estimate derived from the same 49 unrounded observations.",
+  "controls": [
+    "keep",
+    "additive",
+    "nearest"
+  ],
+  "competitors": "Keep action zero. Select the least predicted worst cost among all actions by adding measured single effects relative to the probe draft, including known imbalance. Also copy the action index, in rank space, of the optimal single repair on the nearest training request under the distance and tie rules in Tooth Combinations.",
+  "layouts": [
+    "plain",
+    "guided"
+  ],
+  "prior_temperature": 150,
+  "prior_floor": -8,
+  "logits": "Subtract the unmodified model outputs in float32 within the same batch. In double precision take the remaining logit at the proposed rank minus that at rank zero on its tooth. Staying has residual zero. Plain uses these 49 scores directly. Guided adds the negative difference between each predicted worst cost and the smallest predicted worst, divided by 150 and floored at -8. Both use one softmax over all 49 actions. Take the first largest score. Before training these decoders reproduce Keep and Additive respectively.",
+  "training": "Use the identical 3 seeds, rank-16 adapter targets, optimizer, batch schedule, 4 supervised epochs, and 6 epochs for each fork in Whole Pattern. Start each from unmodified weights. Fit the best actual worst-load action by cross entropy. Train one fork directly against uniform signed loads, another against a trainable tester. Use the same offsets from frozen logits during fitting and prediction. Keep every seed at the final epoch.",
+  "payoff_scale": 500,
+  "reward": "Minimize one half the selected action's largest cost and one half its cost at the opponent's chosen signed load. Center on the unedited worst cost and divide by 500 (pN nm)^2. Use the exact expectation over all 49 by 8 actions. Retain designer KL to the supervised distribution and tester KL to uniform and the unmodified model subtraction for the tester. Detach the other player for each gradient.",
+  "primary": "Guided self-play minus Additive on worst load. Pair before averaging equally over seeds and then requests. Lower is better. Include all cases, including failures. Show all four placements. Report the other controls and branches, errors corrected and introduced versus Keep, mean-load costs, action matches, missed and clipped poses, imbalance, tester decisions and the attainable minimum in hindsight. Do not infer a second independent replication from sharing the same 480 conditions.",
+  "checks": "Compare the ranked action table with the raw signed angular errors for all candidate drawings in both splits. Replay each training step on CPU from scores, repeat all test predictions and verify decoding before grading. Compare complete test windows with direct signed readings in a second traversal. Publish sufficient data for CPU rescoring. Static in-family costs only."
+}

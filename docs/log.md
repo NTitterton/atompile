@@ -3845,3 +3845,7 @@ The [ten load-path drawings](load-paths.md#did-a-repeating-shape-emerge-on-its-o
 ## 2026-12-30 · Measure simultaneous pushes
 
 [Shared Load](shared-load.md#how-well-did-the-predictions-travel) confirmed the predicted failure of the uniform eight-sector split. The peak reading fell from 108.14 to 97.79 millidegrees on selecting the four force-balanced pushes. The limit is 40. All 30 pushes and returns reproduced on the Spark. The largest absolute error in the frozen estimates was 0.231 millidegrees. The Spark passed 34 focused checks with two awaiting the boundary trial and final viewer.
+
+## 2026-12-30 · Give the model one tooth to change
+
+[One Tooth](one-tooth.md) narrows the action to keeping the combined gear or revising one position. The 1,024 training cases motivated the experiment. Adding individual effects won 883 times, tied three times and lost 138 times against keeping the gear. The best single repair in hindsight won 1,018 times. All 50,176 drawings matched the signed angular readings on the Spark twice. The trainer passed 26 checks. Two await model training. Keep the joint test observations sealed through both new fits and commit both sets of submissions before grading.
