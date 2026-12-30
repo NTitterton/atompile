@@ -4945,3 +4945,7 @@ The Spark repeated 48 signed static pushes at 1,070 pN nm. Both tooth patterns o
 ## 2026-12-30 · Portable Launch scorer
 
 Reimplemented the tooth menu, pass masks, fallback, accepted losses and tie handling in the standard library. Each of the 128 possible single-bit patterns reproduced the original prompt body. Synthetic outcomes also reproduced the reference counters and kept the 16 examples separate. The Spark passed 23 tests with one awaiting the full experiment. The experiment still uses its original evaluator.
+
+## 2026-12-30 · Bound each change to the prior
+
+The Spark trained three sets of four adapters on the original 996 drawings. Each audit reproduced 1,008 optimizer updates. Training passes with the learned tester were 669, 684 and 688. All three testers ranked sector index 1 highest on every training drawing. The protocol keeps the complete distributions during learning. The focused suite passed 23 tests. Held-out responses remain sealed pending the choices.

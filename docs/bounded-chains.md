@@ -87,3 +87,21 @@ To verify the dictionary, point `CHECKPOINTS` to the same GPT-OSS-120B directory
 PLAN=07f16e06f2e30ffacf20df61e6e5e914eaffe4078131636c19918975f4983580
 python scripts/workshop/bounded_inputs.py verify --plan "$PLAN" --checkpoints "$CHECKPOINTS"
 ```
+
+## What did the designers learn on the original wheels?
+
+The [training run](../reports/bounded-fit.json) used the frozen GPT-OSS-120B prompt states from Single Chains on the Spark. Each new adapter has 331,776 trainable parameters. Each seed ran four epochs of supervision, then two independent continuations of six epochs from that same supervised adapter. The entire optimizer run took 46.5 minutes. This excludes the earlier computation of the shared prefix and the upcoming inference on new wheels.
+
+| Seed | Supervised passes | Uniform opponent | Learned opponent | Mean largest opponent probability |
+| --- | ---: | ---: | ---: | ---: |
+| 2731503 | 680 | 670 | 669 | 14.61% |
+| 2731504 | 663 | 686 | 684 | 15.16% |
+| 2731505 | 692 | 690 | 688 | 16.41% |
+
+The prior alone passed 660 of 996 training drawings. The learned opponents placed the highest probability on the second sector for **every training drawing**. Their distributions still assigned substantial mass to the other seven sectors. For each seed the resulting designer passed one or two fewer training cases than the corresponding uniform-opponent designer. A better fit to the training examples says little about the new interiors.
+
+The independent audit reconstructed 1,008 updates per seed. Its largest absolute discrepancy in the checked means was below 2 × 10⁻¹⁵. No individual correction exceeded 0.25. To check a saved run use the original chain data and frozen feature directory. `MODELS` holds the twelve new adapters, their training traces and the frozen logits.
+
+```sh
+python scripts/workshop/bounded_fit.py verify --root "$EXCHANGE" --output "$MODELS" --checkpoints "$CHECKPOINTS"
+```
