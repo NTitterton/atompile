@@ -8,9 +8,9 @@ from functools import cache, cached_property
 
 from atompile.practice import parse
 
-from . import files, interiors, transfer
+from . import files, interiors, launch, transfer
 
-NAMES = (interiors.NAME,)
+NAMES = (interiors.NAME, launch.NAME)
 
 
 def _archive(name):
@@ -217,8 +217,105 @@ class _Interiors(_Track):
         )
 
 
+class _Launch(_Track):
+    game = launch
+    name = game.NAME
+    penalty = "Missing, duplicated and invalid choices receive zero gain. The draft stays in the denominator."
+    objective = "Mean increase in passing starts after reverting proposals without a net gain."
+
+    @cached_property
+    def _starts(self):
+        data = files.report("launch-training")
+        _pinned(data, dict(plan="launch-repair-plan.json", archive="launch-training.json.gz"))
+        return launch.inventory(
+            files.report("launch-repair-plan"), data, _archive("launch-training")
+        )
+
+    @cached_property
+    def _questions(self):
+        return _prompt_check(self.game, launch.prepare(self._starts))
+
+    @cached_property
+    def _answers(self):
+        result = files.report("launch-repair")
+        _pinned(
+            result,
+            dict(
+                plan="launch-repair-plan.json",
+                inputs="launch-training.json",
+                choices="launch-picks.json",
+                answers="launch-transfer.json",
+                details="launch-repair.json.gz",
+            ),
+        )
+        report = files.report("launch-transfer")
+        _pinned(report, dict(proposals="launch-picks.json", archive="launch-transfer.json.gz"))
+        matrix = launch.measurements(self._starts, report, _archive("launch-transfer"))
+        detail = parse(gzip.decompress(_archive("launch-repair")))
+        choices = files.report("launch-picks")["picks"]
+        votes = {name: seq[: launch.N] for name, seq in choices["moves"].items()}
+        votes["best"] = []
+        if len(detail) != launch.N + 16 or set(votes) != set(result["test"]["methods"]):
+            raise ValueError("Unexpected launch comparison")
+        for i, (_, word, mask) in enumerate(self._starts):
+            if detail[i]["draft"] != word:
+                raise ValueError("Draft changed")
+            moves = launch.edits(word)
+            votes["best"].append(launch.best(mask, matrix[i]))
+            for k, v in votes.items():
+                index = v[i]
+                if k != "best" and choices["edited"][k][i] != moves[index]:
+                    raise ValueError("Submitted tooth changed")
+                counts = launch.breakdown(mask, matrix[i][index][0])
+                if detail[i]["methods"][k] != dict(**counts, action=index, word=moves[index]):
+                    raise ValueError("Individual repair differs from study")
+        return result, matrix, votes
+
+    def votes(self, shared=False):
+        if shared:
+            raise ValueError("Launch uses one presentation")
+        return self._answers[2]
+
+    def evaluate(self, moves):
+        return dict(test=launch.evaluate(self._starts, self._answers[1], moves))
+
+    def compare(self, player, scores, shared):
+        expected = self._answers[0]["test"]
+        _check_values(scores["test"], expected, ("requests", "improvable", "initial"))
+        methods = expected["methods"][player]
+        _check_values(scores["test"], methods, methods)
+
+    def compact(self, result):
+        t = result["test"]
+        return dict(
+            gain=t["mean"],
+            before_fallback=t["mean_raw"],
+            better=t["better"],
+            worse=t["worse"],
+            lost_starts=t["accepted_losses"],
+        )
+
+    def explain(self, key):
+        i, q = self.question(key)
+        _, word, mask = self._starts[i]
+        options = self._answers[1][i]
+        rows = [
+            dict(move=j, word=v, **launch.breakdown(mask, options[j][0]))
+            for j, v in enumerate(launch.edits(word))
+        ]
+        return dict(
+            **q,
+            initial=mask.bit_count(),
+            conditions=launch.CONDITIONS,
+            options=rows,
+            best=self.votes()["best"][i],
+        )
+
+
 @cache
 def track(name):
     if name == interiors.NAME:
         return _Interiors()
+    if name == launch.NAME:
+        return _Launch()
     raise ValueError(f"Unknown transfer test {name}")

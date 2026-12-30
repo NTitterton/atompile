@@ -26,4 +26,12 @@ SHA256 = {
     "reports/bounded-choices.json": "9c417da4c8bf57cd775dbf428d38244b51ccf01f710df80234769a696eee9cdb",
     "reports/bounded-chains.json": "484b49c77f670149f6c8882b2db790c9a493f97a4c78984e5a6d8b63858c3d8f",
     "reports/bounded-chains.json.gz": "67ca950a0100ab95b920c740bbb2cd8c9563a9d3bb056eb24e3014b98d5912c3",
+    "reports/launch-repair-plan.json": "1431bf8f44e3cd6158a7782db53b1a26d694f75f56ef6172764fc9d7adce1421",
+    "reports/launch-training.json": "7296c87b2a8ef0e8e28c98c6336a71740839980a667ea3e6046a3c857677a973",
+    "reports/launch-training.json.gz": "5bb39f552f96e8cef8d884e9ab01f29abed77ee9b1fbf6db970d61735277687f",
+    "reports/launch-transfer.json": "fab94437a9a0d977113ca1c8807cbc24fcc31469df0b66a6789d92fb1b01752d",
+    "reports/launch-transfer.json.gz": "f3a695dc4e538089ff2a89e39d7eea092ca9c9f0e5ea9915428adc5deafdff35",
+    "reports/launch-picks.json": "9f219fc5a1eeac26f0be7c60bd0dc35be54c5f1805ae8261523c0f9446d4cc31",
+    "reports/launch-repair.json": "82396924f90deb64af9bba5b5269ea151e56b32d10891f012982ce250f14b72d",
+    "reports/launch-repair.json.gz": "fa52d6114c9becf3053f220643775b14172c82b6e2d920e4f25960807146d88a",
 }

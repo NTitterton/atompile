@@ -37,7 +37,7 @@ Each of the 384 questions is public. The 288 design questions also appear with t
 
 The original participants used public and overlapping research tasks. Use these questions for practice, regression testing and comparisons with the saved players. The [new tooth patterns](launch-repair.md#which-drawings-can-the-model-see) and [unfamiliar gear interiors](bounded-chains.md#what-changes-in-the-test) have their own splits and scoring rules. They measure transfers that the public questions cannot establish. Once exposed, none of these problems is a blind exam for a later model.
 
-To try a transfer task, use `atombench interiors show spiral.000`, then [submit one exchange per drawing](atombench-transfer.md#try-one-wheel-offline). These prompts use numbered moves. The letter format below is for practice only.
+For the transfer tests, use `atombench interiors show spiral.000` to [move a carbon chain](atombench-transfer.md#try-one-wheel-offline) or `atombench launch show launch.000` to [change one tooth](atombench-transfer.md#try-one-repair-offline). These prompts use numbered moves. The letter format below is for practice only.
 
 ## Submit two answer files
 

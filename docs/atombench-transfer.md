@@ -52,6 +52,27 @@ Keep the 16 repeated examples out of this comparison. Check [which words and rot
 
 The input file contains 107,136 bytes of UTF-8 JSON Lines with sorted keys, no extra spaces and a final newline. Its SHA-256 is `9e971311db6f73af353668d46aad9e20264c197402efef89528109020ca292f9`. We froze those bytes from the [original observations](../reports/launch-training.json) before recording the players’ choices and running any test edits. The drafts initially pass 13,472 of 16,384 starts.
 
+### Try one repair offline
+
+Use a new directory for every export or set of answer files.
+
+```sh
+atombench launch list
+atombench launch show launch.000
+atombench launch export fresh-starts
+atombench launch replay table --save table-moves
+atombench launch score table-moves/answers.jsonl --strict
+atombench launch replay ensemble
+atombench launch board
+atombench launch verify
+```
+
+Give the player only the prompt from each row of `fresh-starts/questions.jsonl`. For example, return `{"move":31}` for action 31. A saved answer must also carry the ID, as in `{"id":"launch.000","move":31}`. Use the same [transport settings](atombench.md#run-your-model) with `atombench launch run`. After committing your answers, try `atombench launch explain launch.000` to inspect the original drawing, all 48 alternatives and their changes by starting condition.
+
+Count the number of starts that pass after the change, subtract the count for the original drawing and keep the larger of this difference and zero. Average over **128 drawings**, including invalid, repeated and missing decisions as zero gain. The report also gives the signed change before fallback. A winning proposal can still cause a new failure. `accepted_losses` counts previously successful starts that stopped working even among the accepted repairs. The player called `best` sees all the outcomes in advance.
+
+On the [original 20 fs test](launch-repair.md#did-self-play-beat-the-table), the training table gained 3.320 starts per drawing. Self-play averaged 2.479 across three training seeds. Its ensemble, which chooses a single move after combining model scores, gained 2.508. The original base model gained 1.391. Use the table as a reference when reporting a new model’s result. The benchmark scores these estimates even when a finer test changes the outcome.
+
 ## Evidence and reuse
 
 Both studies freeze decisions before reading the measurements used for grading. In Interiors, the independent force calculations can run while the designers train. In Launch, only draft measurements are available on the withheld split before the choices are published. Use [the exact experimental rules for Interiors](../configs/bounded-chains-3.json) and [Launch](../configs/launch-repair.json) when reconstructing the original comparisons.

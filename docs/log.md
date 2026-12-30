@@ -5097,3 +5097,7 @@ On 128 new drawings the training table gained 424 starts under the [two-step rul
 ## 2026-12-30 · Remeasure the edit paths on a new angular grid
 
 The Spark repeated 204,800 full-gear readings with no missed equilibrium. The [one-tooth path](tooth-path.md#did-the-two-edit-shortcut-transfer) rose 0.769849 pN nm above the worse endpoint. Two changes together reduced the peak increase to 0.005862. Across 101 load mixtures the old choices still minimized error within the measured panel. Independent cuts improved on the uniform recommendation at 60 mixtures and matched it on the others.
+
+## 2026-12-30 · Put the launch repairs in AtomBench
+
+The public [Launch track](atombench-transfer.md#try-one-repair-offline) reconstructs 6,144 alternatives from the simulation records and checks 1,536 submitted choices on 128 new drawings. The questions matched the earlier frozen file. Separate runs on the Spark made byte-identical 3,754,231-byte standalone programs. The wheel and the standard-library program both graded the training table and replayed the original studies. Keep improvements in passing starts separate from the Interiors reward.
