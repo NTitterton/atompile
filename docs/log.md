@@ -3841,3 +3841,7 @@ The [ten load-path drawings](load-paths.md#did-a-repeating-shape-emerge-on-its-o
 ## 2026-12-30 · Compare six repairs with identical mass and composition
 
 [Paired Chains](paired-chains.md) keeps all six earlier trials of the 113,662.578 Da designs. The AIREBO control on CD passed by 0.087 millidegrees. Check every control, then compare the change to AIREBO-M and three diagnostic interaction settings. The setup and checks of the force gradient passed 34 tests on the Spark. Two tests await both panels of measurements.
+
+## 2026-12-30 · Measure simultaneous pushes
+
+[Shared Load](shared-load.md#how-well-did-the-predictions-travel) confirmed the predicted failure of the uniform eight-sector split. The peak reading fell from 108.14 to 97.79 millidegrees on selecting the four force-balanced pushes. The limit is 40. All 30 pushes and returns reproduced on the Spark. The largest absolute error in the frozen estimates was 0.231 millidegrees. The Spark passed 34 focused checks with two awaiting the boundary trial and final viewer.

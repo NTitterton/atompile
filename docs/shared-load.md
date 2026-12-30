@@ -2,7 +2,7 @@
 
 A gear bent by [39.61–39.69 millidegrees](reinforce.md#how-much-material-did-the-lightest-pass-need) with its outer rim held together. When we freed the rim and [pushed on just one eighth](rim-arcs.md#what-changed-when-we-released-the-rim) at a time, it moved by **118–165 millidegrees**. The brief asks for 20–40. Is it enough to distribute the force more widely, while leaving every atom of the outer rim free?
 
-Keep the three earlier drawings. Hold the same hub carbons. Give each drawing the same **nominal torque of 1,000 pN nm** in each direction. Now vary how we apply the force. The [main test](../configs/shared-load.json) is equal sharing over all eight sectors of the reinforced follower. We will also measure the parent before reinforcement and the earlier, slightly heavier design.
+Keep the three earlier drawings. Hold the same hub carbons. Give each drawing the same **nominal torque of 1,000 pN nm** in each direction. Now vary how we apply the force. The [main test](../configs/shared-load.json) is equal sharing over all eight sectors of the reinforced follower. We also test the parent before reinforcement and the earlier, slightly heavier design.
 
 [![Top views of the reinforced H16 with one sector, all sectors, or the four selected sectors loaded. Their projected responses are 165.23, 108.05 and 97.80 millidegrees.](../examples/assembly/sharing.png)](../examples/assembly/sharing.png)
 
@@ -48,7 +48,7 @@ Even the fitted rotation contributed far more than the 40 millidegree ceiling. T
 
 **When allowed up to eight sectors, the optimizer chose four on every gear.** It chose sectors 1, 2, 5 and 6 on all three drawings. These are two pairs of neighboring sectors on opposite sides. The fraction assigned to each depends on the body. For example, the reinforced gear gets about 23.84%, 25.91%, 27.53% and 22.73% respectively, rounded separately. The fixed cross instead pushes on sectors 0, 2, 4 and 6.
 
-The [frozen predictions](../reports/shared-load-plan.json) below give the expected reading in millidegrees at a total of 1,000 pN nm. They use the responses to single loads at half that magnitude. The first three columns are fixed assignments. The last two use selected force-balanced weights. The results for four and eight are the same selected load on each body. We will run both and check that they agree.
+The [frozen predictions](../reports/shared-load-plan.json) below give the expected reading in millidegrees at a total of 1,000 pN nm. They use the responses to single loads at half that magnitude. The first three columns are fixed assignments. The last two use selected force-balanced weights. The results for four and eight are the same selected load on each body. The trial includes both to check that they agree.
 
 | Follower | Opposite | Cross | Uniform | Up to four | Up to eight |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -56,7 +56,23 @@ The [frozen predictions](../reports/shared-load-plan.json) below give the expect
 | Reinforced | 128.62 | 110.16 | 108.05 | 97.80 | 97.80 |
 | Previous lightest pass | 114.50 | 97.75 | 96.03 | 87.25 | 87.25 |
 
-At half load the largest difference between a push and reading in the reverse order was 0.237 millidegrees when scaled to the full torque. The largest change between the two estimates of any matrix entry from the two amplitudes was 0.254 millidegrees. All three symmetrized half-load matrices were positive definite. Even dropping the net force requirement, the [lowest predicted reading](../src/atompile/shared_load.py) on the reinforced body was 97.53 millidegrees. A failure of the equal eight-way split is the prediction. The simultaneous atomistic check will tell us how well this linear model worked.
+At half load the largest difference between a push and reading in the reverse order was 0.237 millidegrees when scaled to the full torque. The largest change between the two estimates of any matrix entry from the two amplitudes was 0.254 millidegrees. All three symmetrized half-load matrices were positive definite. Even dropping the net force requirement, the [lowest predicted reading](../src/atompile/shared_load.py) on the reinforced body was 97.53 millidegrees. A failure of the equal eight-way split is the prediction. [Read the simultaneous atomistic check](#how-well-did-the-predictions-travel).
+
+## How well did the predictions travel?
+
+**The choice of sectors mattered more than using all eight.** On the reinforced gear the four selected sectors cut peak deflection by 9.57% relative to the uniform split. Neither reached the 20–40 millidegree target. With uniform sharing the primary drawing moved 107.82 millidegrees in the positive direction and 108.14 in the negative direction. The same four sectors also improved on a fixed cross by 12.43 millidegrees.
+
+Each entry is the larger reading along the applied load out of two directions, in millidegrees. The last column shows how far the most mobile individual sector moved with the selected load. It can exceed the weighted reading.
+
+| Follower | Opposite | Cross | Uniform | Selected four | Largest sector with selected four |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Parent | 136.51 | 116.47 | 114.47 | 102.95 | 115.68 |
+| Reinforced | 128.62 | 110.22 | 108.14 | 97.79 | 106.99 |
+| Earlier lightweight | 114.48 | 97.77 | 96.08 | 87.22 | 97.99 |
+
+The two passes agreed on [all 30 pushes](../reports/shared-load.json) and [their releases](../reports/shared-load.json.gz). The four- and eight-sector searches gave the same answers at every measurement, leaving **12 distinct assignments** across the three gears. Counting the repeats of those assignments as planned, the mean absolute prediction error was 0.078 millidegrees. The worst error was 0.231. Absolute torque after relaxation ranged from 972.24 to 992.10 pN nm. All 30 cleared the contact and convergence tests, all missed the band on the high side, and all returned. The largest displacement left after release was under one millionth of an ångström.
+
+For a design brief this leaves two separate questions. [How much torque can the current design carry](rim-thresholds.md) with these forces? What would we have to change in the gear itself to carry more? The four-sector solution optimizes one particular loading arrangement. It assumes the contacts exist and imposes no cost for providing them.
 
 ## Reproduce the predictions
 
@@ -116,6 +132,6 @@ $$
 
 Both terms are nonnegative. The first is positive for every different split. This certifies the unique minimum for each fitted matrix. The [twelve calculations](../reports/shared-load-bounds.json) include the exact shares, multipliers, unused-sector residuals and values at both consecutive loads. Run `python scripts/workshop/rim_bounds.py --verify` to check the arithmetic.
 
-The guarantee concerns the stored response matrix. It cannot rule out nonlinear behavior in the full atomistic model. At a boundary a fraction of a millidegree can change the answer. The new trial will measure the selected distribution again at nearby loads, including the predicted limit and the next increment.
+The guarantee concerns the stored response matrix. It cannot rule out nonlinear behavior in the full atomistic model. At a boundary a fraction of a millidegree can change the answer. [The boundary trial](rim-thresholds.md) measures the selected distribution again at nearby loads, including the predicted limit and the next increment.
 
 </details>
