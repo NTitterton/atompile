@@ -4743,3 +4743,7 @@ Recreated the thirteen follower geometries, moments, exterior and opposed loads 
 ## 2026-12-30 · Static trim sweep
 
 Publish the load driver and negative checks before either traversal. Require the same state identities, grades and release audits after reversing the measurement order. All 23 applicable tests passed on the Spark. The last check awaits the actual archive.
+
+## 2026-12-30 · Repeated Loads reader
+
+Use independent reset controls and two 24-step trajectories per role. Retain the unattempted steps after a stop and keep the four separately selected patch checks outside the model results. The Spark rebuilt all 10 drawings (102,437 atoms), then checked three earlier endpoint arrays for each of the two main starting conditions. A test missed the shared load_tables dependency in the expected count. The corrected inventory covers all 38 distinct modules. The focused suite passed 140 checks with seven skipped for measurements, packaging or fixture availability. The reader still needs the full result audit.
