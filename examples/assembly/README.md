@@ -38,7 +38,7 @@ For a different failure, [watch a rim after release](return.html). The sector op
 
 ## Put the gears to work
 
-[Find a gear under a mass and size budget](../../docs/machine-catalog.md) or ask which measured pairs pass both an elastic test and a prescribed-speed launch.
+[Choose a mass and size budget](limits.html) and inspect the measured pairs that fit. Follow [the example](../../docs/machine-catalog.md) to find the lightest assembly that passed the static flex test and every prescribed-speed start at one brake setting.
 
 ![Eight-tooth driver in blue, sixteen-tooth follower in orange and hydrogen caps on the surface.](adjusted.png)
 

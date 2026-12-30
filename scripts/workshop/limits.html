@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Which gear fits? · nanoLLM</title>
+<style>
+:root{
+ color-scheme:light dark;
+ --ink:light-dark(#18313a,#e9f2f2);
+ --sub:light-dark(#4d636a,#abc1c6);
+ --paper:light-dark(#faf9f5,#10191e);
+ --field:light-dark(#ffffff,#1c2931);
+ --line:light-dark(#c6cfcc,#3b5056);
+ --rule:light-dark(#95a6a8,#698386);
+ --active:light-dark(#086252,#7be1ba);
+ --soft:light-dark(#e2f2eb,#103b36);
+ --warn:light-dark(#893609,#ffb47e);
+ --blue:light-dark(#12628c,#84bfe9);
+ --orange:light-dark(#98430d,#ffb366);
+ --face:light-dark(#ecf1f0,#16252d);
+ --accent:light-dark(#e9eaeb,#223537);
+ --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+ font:15px/1.45 system-ui,sans-serif;
+ font-variant-numeric:tabular-nums;
+ color:var(--ink);
+ background:var(--paper);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,figure,fieldset,dl,dd{margin:0}
+body{padding:0 clamp(14px,4vw,60px) 50px}
+main{width:100%;max-width:1260px;margin:auto}
+header,.mast,nav,.line,.caption,footer,summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--rule);padding:19px 0 13px}
+header strong{letter-spacing:-.02em;font-size:1.06rem}
+header svg{vertical-align:middle;margin-right:8px}
+nav{gap:18px;font-size:.88rem}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:4px}
+a:hover{color:var(--active);text-decoration-color:currentColor}
+h1,h2{font:500 clamp(2.45rem,4vw,3.5rem)/1.02 Georgia,serif;letter-spacing:-.039em}
+h2{font-size:1.72rem;letter-spacing:-.025em}
+.mast{align-items:end;padding:22px 0 20px;gap:10px 30px}
+.mast p{max-width:560px}
+.kicker{font:600 .77rem/1.4 var(--mono);letter-spacing:.075em;text-transform:uppercase;color:var(--sub)}
+.mast small{display:block;font-size:.85rem;color:var(--sub);margin-top:3px}
+main,.viewer,.side,.flex,.list,.field,label{min-width:0}
+form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px 18px;padding:14px 0 18px;border-block:1px solid var(--line)}
+label{display:block;font-weight:520;font-size:.87rem}
+button,input,select{font:inherit;color:inherit;padding:7px 9px;background:var(--field);border:1px solid var(--rule);border-radius:5px;max-width:100%;font-variant-numeric:tabular-nums}
+input:not([type=checkbox]),select{display:block;margin-top:4px;width:100%;min-width:0;font-size:1rem;font-weight:420;height:38px}
+button,select,input[type=checkbox],summary{cursor:pointer}
+button{font-weight:530;font-size:.9rem}
+button:hover{background:var(--soft);color:var(--active)}
+button[aria-pressed=true]{border-color:var(--active);color:var(--active);background:var(--soft)}
+:disabled{cursor:default;opacity:.64}
+input:invalid{border-color:var(--warn)}
+input::placeholder{color:var(--sub);opacity:.9}
+input[type=checkbox]{margin:0;width:18px;height:18px;accent-color:var(--active);flex:none}
+.check{display:flex;align-items:center;align-self:end;gap:9px;min-height:38px;font-size:.92rem;font-weight:550}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(365px,1fr);gap:clamp(20px,3vw,38px);align-items:start;padding-top:20px}
+.viewer{display:grid;gap:9px;grid-template-columns:100%}
+.line{gap:7px 12px}
+.field{background:var(--face);border-radius:5px;overflow:hidden}
+canvas{display:block;width:100%;aspect-ratio:1.48;height:auto}
+.caption{font-size:.81rem;gap:5px 12px;color:var(--sub)}
+.caption b,.side strong{color:var(--ink)}
+.caption .driver{color:var(--blue)}
+.caption .follower{color:var(--orange)}
+.controls{display:flex;flex-wrap:wrap;gap:6px}
+.controls button{padding:6px 10px;font-size:.84rem}
+.side h2,.viewer h2,.name{overflow-wrap:anywhere}
+.side h2{margin:3px 0 8px}
+.side p,.small,footer,article p{font-size:.9rem;color:var(--sub)}
+#fit{font-size:.96rem;margin:6px 0;color:var(--ink);line-height:1.5}
+#fit[data-fail],#feedback{color:var(--warn)}
+#feedback:empty{display:none}
+#feedback{font-weight:550;padding:12px 0}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 15px;margin-top:14px}
+dl div{border-top:1px solid var(--line);padding-top:8px;min-width:0}
+dt{color:var(--sub);font-size:.83rem}
+dd{font-size:1.14rem;font-weight:570;letter-spacing:-.014em;overflow-wrap:anywhere}
+dd small{font-size:.78rem;font-weight:450;letter-spacing:0}
+section.list,article{margin-top:24px;padding:18px 0 0;border-top:1px solid var(--rule)}
+section.list p{margin-block:7px}
+.table{width:100%;font-size:.91rem;border-spacing:0;text-align:right}
+.table td,.table th{padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+.table th{font-size:.8rem;color:var(--sub);font-weight:550}
+.table td:first-child,.table th:first-child{padding-left:2px;text-align:left;white-space:normal}
+.table td:last-child,.table th:last-child{padding-right:2px}
+.table tr.chosen{background:var(--soft)}
+.table button{background:transparent;border:0;padding:6px 2px;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px;text-align:left}
+.table button[aria-pressed=true]{text-decoration:none;font-weight:680}
+.table button::before{content:"";display:inline-block;width:11px}
+.table button[aria-pressed=true]::before{content:"›"}
+.table button span{font-size:.75rem;color:var(--sub)}
+.table .number{font-weight:600}
+.table .read{display:none}
+.table .fail,.fail{color:var(--warn)}
+.pass{color:var(--active)}
+.table .ok{color:var(--active);font-weight:580}
+#scan{margin-top:16px}
+#scan h3{font-size:.93rem;font-weight:570;margin-bottom:5px}
+#scan .table td,#scan .table th{font-size:.81rem;padding:5px 3px}
+.track{height:5px;background:var(--line);display:block;width:100%;margin-top:5px}
+.track i{display:block;height:100%;background:var(--sub)}
+.ok .track i{background:var(--active)}
+article h2{margin:0 0 10px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 26px}
+.notes b{color:var(--ink);font-weight:600}
+footer{border-top:1px solid var(--rule);margin-top:25px;padding-top:15px;gap:12px 18px}
+details{margin-top:16px}
+summary{display:list-item;font-weight:550;cursor:pointer}
+pre{font:.79rem/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.layout.empty{grid-template-columns:100%}
+@media(min-width:941px){
+ form.extended{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(135px,.95fr)}
+ form.extended .check{grid-row:1/3;grid-column:5;align-self:center}
+}
+@media(max-width:940px){
+ .layout{grid-template-columns:minmax(0,1.05fr) minmax(298px,1fr);gap:18px}
+ form{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ .table{font-size:.86rem}
+ .table td,.table th{padding:6px 4px}
+ .notes{grid-template-columns:1fr}
+ .mast{padding:17px 0}
+ .mast p{max-width:none}
+ dl{margin-top:10px;gap:8px}
+ dd{font-size:1.02rem}
+}
+@media(max-width:760px){
+ body{padding-inline:14px}
+ .layout{grid-template-columns:100%}
+ form{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}
+ .check{grid-column:1/-1;min-height:30px}
+ .check{order:2}
+ .mast{gap:6px}
+ .mast p{font-size:.91rem}
+ .table .extra{display:none}
+ .table .read{display:inline}
+ #scan .table td,#scan .table th{font-size:.88rem}
+ .viewer{gap:7px}
+ .caption,.small,.side p{font-size:.84rem}
+ dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:530px){
+ nav{gap:12px}
+ .table .narrow{display:none}
+ dl{grid-template-columns:1fr 1fr}
+ .table td,.table th{padding:6px 3px}
+ .table button{font-size:.82rem;overflow-wrap:anywhere}
+ header{padding:12px 0}
+ h2{font-size:1.45rem}
+ .kicker{font-size:.74rem}
+ .controls button{padding:6px}
+ .viewer .line{align-items:baseline}
+}
+@media(max-width:365px){
+ body{padding-inline:11px}
+ form{gap:9px 8px}
+ label{font-size:.8rem}
+ .table button{font-size:.79rem}
+ .table td,.table th{font-size:.78rem}
+ .table .tiny{display:none}
+ #scan .table td,#scan .table th{font-size:.78rem}
+}
+@media(pointer:coarse){
+ select,input:not([type=checkbox]),button,.check{min-height:44px}
+ input:not([type=checkbox]),select{font-size:16px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<strong><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3L24 9V20L14 25L4 20V9Z M14 3V14L24 20 M4 20L14 14"/></g><circle cx="14" cy="14" r="3.5" fill="currentColor"/></svg>nanoLLM &nbsp; / &nbsp; Machines</strong>
+<nav><a href="README.md">Gallery</a><a href="../../docs/machine-catalog.md">Methods</a><a href="#measurements">Results</a></nav>
+</header>
+<div class="mast">
+<h1>Which gear fits?</h1>
+<div><p>Choose a motor, set a budget and compare measured designs.</p>
+<small id="scope"></small></div>
+</div>
+<form id="criteria" novalidate>
+<label>Job
+<select id="service">
+<option value="speed">Driven speed</option>
+<option value="torque">Steady torque</option>
+<option value="both">Both motors</option>
+<option value="flex">Flex only</option>
+</select></label>
+<label>Find the
+<select id="goal">
+<option value="torque">Most torque</option>
+<option value="power">Most power</option>
+<option value="mass" selected>Lightest pair</option>
+<option value="diameter">Smallest wheel</option>
+</select></label>
+<label>Brake · pN nm
+<select id="brake">
+<option value="">Any tested</option>
+<option>650</option><option>787.5</option><option>925</option><option>1062.5</option><option>1200</option>
+</select></label>
+<label id="mountLabel">Shaft spacing
+<select id="mount">
+<option value="">Either</option>
+<option value="fixed">8.15 nm</option>
+<option value="closer">7.932 nm</option>
+</select></label>
+<label class="check"><input type="checkbox" checked id="elastic">Require flex &amp; return</label>
+<label>Max mass · Da
+<input type="number" id="mass" placeholder="Any" value="122701.6512" min="0" step="any" inputmode="decimal"></label>
+<label>Max diameter · nm
+<input type="number" id="diameter" placeholder="Any" min="0" step="any" inputmode="decimal"></label>
+<label>Max width · nm
+<input type="number" id="width" placeholder="Any" min="0" step="any" inputmode="decimal"></label>
+<label>Min torque · pN nm
+<input type="number" id="minimum" placeholder="Any" min="0" step="any" inputmode="decimal"></label>
+</form>
+<p id="feedback" role="alert"></p>
+<div class="layout" id="reading">
+<figure class="viewer">
+<div class="line">
+<span class="kicker" id="drawing"></span>
+<div class="controls" role="group" aria-label="Drawing">
+<button type="button" data-view="plan" aria-pressed="true">Face</button>
+<button type="button" data-view="tilt" aria-pressed="false">Tilt</button>
+<button type="button" data-view="cut" aria-pressed="false">Section</button>
+</div>
+</div>
+<div class="field"><canvas width="962" height="650" id="gears" role="img" aria-label="Selected gear pair">Atomic drawing of the selected driver and follower.</canvas></div>
+<figcaption class="caption">
+<span><b class="driver">S8 driver</b> &nbsp;·&nbsp; <b class="follower">H16 follower</b> &nbsp;·&nbsp; Pale H</span>
+<span id="sites"></span>
+</figcaption>
+<p class="small" id="orientation"></p>
+</figure>
+<div class="side">
+<div role="status" aria-live="polite" aria-atomic="true">
+<div class="kicker" id="relation"></div>
+<h2 class="name" id="selection"></h2>
+<p id="fit"></p>
+<p id="relax"></p>
+</div>
+<dl id="facts"></dl>
+<div id="scan">
+<h3 id="scanTitle"></h3>
+<table class="table" aria-labelledby="scanTitle">
+<thead><tr><th scope="col" id="setting">Brake</th><th scope="col">Starts</th><th scope="col">pN nm</th><th scope="col">nW</th></tr></thead>
+<tbody id="series"></tbody>
+</table>
+<p id="gridNote"></p>
+</div>
+</div>
+</div>
+<section id="measurements" class="list">
+<div class="line">
+<h2 id="qualifiers">Qualifying designs</h2>
+<button type="button" id="save">Save drawing</button>
+</div>
+<p class="small" id="counts"></p>
+<table class="table" id="rankings" aria-labelledby="qualifiers">
+<thead><tr><th scope="col">Follower</th><th scope="col" id="primary">Mass · Da</th><th scope="col" class="narrow" id="alt">Torque</th><th scope="col" class="extra" id="dim">Diameter</th><th scope="col" class="extra" id="pos">Spacing</th><th scope="col" class="tiny" id="verdict">Flex</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<details id="misses"><summary id="missCount">Other results</summary><p class="small">Best observed starts under the selected limits. These options failed at least one requirement.</p>
+<table class="table" aria-label="Excluded results within size and mass limits"><thead><tr><th scope="col">Follower</th><th scope="col" class="tiny">Pair mass</th><th scope="col">Why excluded</th></tr></thead><tbody id="other"></tbody></table>
+</details>
+</section>
+<article>
+<h2>How to read the trials</h2>
+<div class="notes">
+<p><b>Two gears, all atoms.</b> The mass includes hydrogen caps. Width spans both rotors and diameter refers to the follower. Dimensions use the swept atom centers. Fixtures, housing and clearance are extra.</p>
+<p><b>Every start counts.</b> Each motor has 32 starts. Both step sizes must pass, with at most 80 eV input per launch. Each score uses the lowest mean across the starts. Power counts brake work, including changes in speed.</p>
+<p><b>Separate tests.</b> In the flex test the isolated follower must bend and return. The launch tests use rigid teeth. These simulations cannot establish durability or how the gears move while bending.</p>
+</div>
+</article>
+<details><summary>Sources and drawing license</summary>
+<pre id="sources"></pre>
+<pre>{{NOTICE}}</pre>
+</details>
+<footer><span>AtomPile &nbsp; / &nbsp; Simulated S8–H16 assemblies</span><a href="../../docs/five-loads.md">Compare the five brake settings</a></footer>
+</main>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+"use strict";
+const $=key=>document.getElementById(key);
+const data=JSON.parse($("data").textContent), {art,inventory}=data;
+const degrees={speed:32,torque:32,both:64};
+const words={speed:"Prescribed speed",torque:"Steady torque",both:"Both motors",flex:"Isolated flex"};
+const label={mass:"Mass · Da",diameter:"Ø · nm",power:"Power · nW",torque:"Torque · pN nm"};
+const mountNames={fixed:"8.15",closer:"7.932"};
+const formats={};
+function fmt(x,n=0){
+ if(x===null || x===undefined)return "—";
+ formats[n]??=new Intl.NumberFormat("en-US",{minimumFractionDigits:n,maximumFractionDigits:n});
+ return formats[n].format(x);
+}
+const pretty=x=>Number.isInteger(x)?fmt(x):fmt(x,1);
+const mass=r=>r.mass_mDa/1000;
+const diameter=r=>r.envelope_A[1]/10;
+const width=r=>r.envelope_A[0]/10;
+const key=r=>r.follower;
+const distinct=a=>[...new Map(a.map(r=>[key(r),r])).values()];
+const torque=(r,s)=>s==="flex"?null:r.service[s].torque_pN_nm;
+const power=(r,s)=>s==="flex"?null:r.service[s].power_nW;
+function metric(r,c,k=c.goal){
+ switch(k){
+  case "mass":return mass(r);
+  case "diameter":return diameter(r);
+  case "power":return power(r,c.service);
+  case "torque":return torque(r,c.service);
+ }
+}
+function score(r,c,k=c.goal){
+ const value=metric(r,c,k);
+ return k==="mass"||k==="diameter"?value:-value;
+}
+function order(a,b,c){
+ return score(a,c)-score(b,c)||mass(a)-mass(b)||diameter(a)-diameter(b)||
+    torque(b,c.service)-torque(a,c.service)||width(a)-width(b)||
+    (a.name<b.name?-1:a.name>b.name?1:0)||a.load_pN_nm-b.load_pN_nm;
+}
+function eligibility(r,c){
+ return !c.compliant||r.compliance==="passed";
+}
+function fully(r,c){
+ const q=torque(r,c.service);
+ return eligibility(r,c)&&(c.service==="flex"||q!==null&&q>=c.minimum);
+}
+function domain(r,c){
+ return (!c.brake||r.load_pN_nm===c.brake)&&(!c.mount||r.mount===c.mount)&&
+   mass(r)<=c.mass&&diameter(r)<=c.diameter&&width(r)<=c.width;
+}
+function rejection(r,c){
+ if(!eligibility(r,c))return "Flex "+r.compliance;
+ if(c.service==="flex")return "";
+ const test=r.service[c.service];
+ if(test.count<test.starts)return test.count+"/"+test.starts+" starts";
+ if(test.torque_pN_nm<c.minimum)return "Below torque";
+ return "";
+}
+function scan(c){
+ const available=data.rows.filter(r=>domain(r,c));
+ const meets=available.filter(r=>eligibility(r,c));
+ const valid=meets.filter(r=>fully(r,c)).sort((a,b)=>order(a,b,c));
+ const best=new Map();
+ for(const r of valid)if(!best.has(key(r)))best.set(key(r),r);
+ const winners=[...best.values()];
+ const excluded=available.filter(r=>!best.has(key(r)));
+ const count=r=>c.service==="flex"?0:r.service[c.service].count;
+ excluded.sort((a,b)=>eligibility(b,c)-eligibility(a,c)||count(b)-count(a)||
+   torque(b,c.service)-torque(a,c.service)||mass(a)-mass(b)||width(a)-width(b)||a.load_pN_nm-b.load_pN_nm);
+ for(const r of excluded)if(!best.has(key(r)))best.set(key(r),r);
+ const others=[...best.values()].slice(winners.length);
+ const tied=winners.filter(r=>score(r,c)===score(winners[0],c)).length;
+ return {available,meets,valid,winners,others,tied};
+}
+function relax(c){
+ const changes=[];
+ function add(field,next,minimize,describe){
+  const options=data.rows.filter(r=>domain(r,next)&&fully(r,next));
+  if(!options.length)return;
+  options.sort((a,b)=>minimize(a)-minimize(b)||order(a,b,next));
+  const r=options[0];
+  changes.push(describe(r)+" for "+r.name+".");
+ }
+ const ceil=(number,d=5)=>fmt(Math.ceil(number*10**d)/10**d,d);
+ if(isFinite(c.mass))add("mass",{...c,mass:Infinity},mass,r=>"Raise mass to "+fmt(mass(r),3)+" Da");
+ if(isFinite(c.diameter))add("diameter",{...c,diameter:Infinity},diameter,r=>"Allow a diameter of "+ceil(diameter(r))+" nm");
+ if(isFinite(c.width))add("width",{...c,width:Infinity},width,r=>"Allow a width of "+ceil(width(r))+" nm");
+ if(c.minimum>0)add("minimum",{...c,minimum:0},r=>-torque(r,c.service),r=>"Lower torque to "+fmt(Math.floor(1000*torque(r,c.service))/1000,3)+" pN nm");
+ if(c.brake)add("brake",{...c,brake:0},r=>Math.abs(r.load_pN_nm-c.brake),r=>"Try the "+pretty(r.load_pN_nm)+" pN nm brake");
+ if(c.mount)add("mount",{...c,mount:""},()=>0,r=>"Try "+mountNames[r.mount]+" nm spacing");
+ return changes[0]??"No single change to the numeric limits or mounting qualified a measured design.";
+}
+let view="plan",state=null;
+function number(id,fallback){
+ const field=$(id);
+ if(field.validity.badInput||field.value!==""&&!field.validity.valid)throw new Error("Enter a finite, nonnegative value or leave the limit blank.");
+ return field.value===""?fallback:field.valueAsNumber;
+}
+function read(){
+ const service=$("service").value;
+ const flex=service==="flex";
+ for(const option of $("goal").options)option.disabled=flex&&["torque","power"].includes(option.value);
+ if(flex&&["torque","power"].includes($("goal").value))$("goal").value="mass";
+ $("elastic").disabled=flex;
+ $("brake").disabled=flex;
+ $("minimum").disabled=flex;
+ $("elastic").parentElement.hidden=flex;
+ return {
+   service,goal:$("goal").value,brake:flex?0:Number($("brake").value),mount:$("mount").value,
+   compliant:flex||$("elastic").checked,mass:number("mass",Infinity),diameter:number("diameter",Infinity),
+   width:number("width",Infinity),minimum:flex?0:number("minimum",0)
+ };
+}
+function bytes(s){
+ const chars=atob(s);
+ return Uint8Array.from(chars,c=>c.charCodeAt(0));
+}
+function unpack(s){
+ const dv=new DataView(bytes(s).buffer),rows=[];
+ for(let i=0;i<dv.byteLength;i+=8)rows.push([
+   dv.getInt16(i,true),dv.getInt16(i+2,true)/art.ticks,
+   dv.getInt16(i+4,true)/art.ticks,dv.getInt16(i+6,true)/art.ticks
+ ]);
+ return rows;
+}
+const driver=unpack(art.driver), points=unpack(art.points);
+function color(key){
+ const swatch=document.createElement("span");
+ swatch.style.color="var(--"+key+")";
+ document.body.append(swatch);
+ const ink=getComputedStyle(swatch).color;
+ swatch.remove();
+ return ink;
+}
+const dark=matchMedia("(prefers-color-scheme:dark)");
+function sphere(palette){
+ const chip=document.createElement("canvas");
+ chip.width=chip.height=32;
+ const g=chip.getContext("2d");
+ const light=g.createRadialGradient(11,9,1,15,15,16);
+ [0,.37,.76,1].forEach((stop,i)=>light.addColorStop(stop,palette[i]));
+ g.fillStyle=light;
+ g.beginPath();g.arc(16,16,15.8,0,Math.PI*2);g.fill();
+ return chip;
+}
+const palette={
+ blue:["#bcf1ff","#5eb7e9","#1b6c9f","#0b324c"],
+ amber:["#fff2c3","#f5ae56","#bd5a16","#68260d"],
+ h:["#fffefd","#f4f2e7","#b5bdc0","#667b82"]
+};
+const sprites=Object.fromEntries(Object.entries(palette).map(([k,v])=>[k,sphere(v)]));
+function draw(r){
+ const board=$("gears");
+ const w=Math.max(260,Math.floor(board.getBoundingClientRect().width||640));
+ const scale=Math.min(3,Math.max(2,1200/w));
+ const h=w/1.48;
+ board.width=Math.round(scale*w);board.height=Math.round(scale*h);
+ const g=board.getContext("2d");
+ g.setTransform(scale,0,0,scale,0,0);
+ g.fillStyle=color("face");g.fillRect(0,0,w,h);
+ const k=w/185,middle=(r.span_A+(diameter(r)*5-33.946))/2;
+ const cx=w/2-middle*k, cy=h/2;
+ const tilt=view==="tilt" ? .57 : 0;
+ const c=Math.cos(tilt),s=Math.sin(tilt);
+ const axial=art.axial;
+ const text=Math.min(14,Math.max(11,w/52));
+ const mask=bytes(art.masks[key(r)]);
+ const atoms=[];
+ function append(list,dx,dz,mat,mask){
+  let count=0;
+  for(let j=0;j<list.length;j++){
+   if(mask&&!(mask[j>>3]&(1<<(j&7))))continue;
+   const [element,x,y,z]=list[j];
+   count++;
+   if(view==="cut"&&z>0)continue;
+   const vertical=c*y-s*(z+dz);
+   const depth=s*y+c*(z+dz);
+   atoms.push([depth,cx+(x+dx)*k,cy-vertical*k,element===1?"h":mat]);
+  }
+  return count;
+ }
+ const total=append(driver,0,0,"blue")+append(points,r.span_A,axial,"amber",mask);
+ if(total!==r.atoms)throw new Error("Site count differs from the measurement.");
+ atoms.sort((a,b)=>a[0]-b[0]);
+ g.lineWidth=1;
+ g.strokeStyle=color("line");g.fillStyle=color("sub");
+ for(const [x,radius] of [[cx,33.946],[cx+r.span_A*k,diameter(r)*5]]){
+  g.setLineDash([2,4]);
+  g.beginPath();
+  g.ellipse(x,cy+(x===cx?0:s*axial*k),radius*k,radius*k*c,0,0,Math.PI*2);
+  g.stroke();
+  g.setLineDash([]);
+ }
+ g.beginPath();
+ for(const [x,offset] of [[cx,0],[cx+r.span_A*k,s*axial*k]]){
+  const y=cy+offset;
+  g.moveTo(x-3*k,y);g.lineTo(x+3*k,y);
+  g.moveTo(x,y-3*k);g.lineTo(x,y+3*k);
+ }
+ g.stroke();
+ for(const [,x,y,mat] of atoms){
+  const size=(mat==="h"?1.18:1.94)*k;
+  g.drawImage(sprites[mat],x-size/2,y-size/2,size,size);
+ }
+ const x=Math.round(w*.046),y=h-14;
+ g.fillStyle=color("ink");g.strokeStyle=color("ink");g.lineWidth=1.35;
+ g.beginPath();g.moveTo(x,y-4);g.lineTo(x,y);g.lineTo(x+20*k,y);
+ g.lineTo(x+20*k,y-4);g.stroke();
+ g.font="500 "+text+"px system-ui";g.fillText("2 nm",x,y-8);
+ g.textAlign="right";g.fillStyle=color("sub");g.font=text+"px ui-monospace,monospace";
+ g.fillText("S8 / H16",w-12,20);
+ board.setAttribute("aria-label",r.name+" with an eight-tooth driver at "+mountNames[r.mount]+" nm shaft spacing. "+fmt(total)+" atoms before sectioning.");
+ $("sites").textContent=fmt(atoms.length)+(view==="cut"?" of "+fmt(total)+" atoms shown":" atoms");
+ $("orientation").textContent=({plan:"Axial view",tilt:"Tilted view",cut:"Section through each wheel’s own midplane"})[view]+" · Register 5, nominal pose before the start. Dotted lines show swept radii.";
+}
+function save(){
+ const r=state.active;
+ if(!r)return;
+ const src=$("gears"), dst=document.createElement("canvas");
+ const u=src.width/1200;
+ dst.width=src.width;dst.height=src.height+Math.round(162*u);
+ const g=dst.getContext("2d");
+ g.fillStyle=color("paper");g.fillRect(0,0,dst.width,dst.height);
+ g.drawImage(src,0,0);
+ g.scale(u,u);
+ g.fillStyle=color("ink");g.font="600 30px system-ui";
+ const start=src.height/u;
+ g.fillText(r.name+"   /   "+fmt(mass(r),3)+" Da",38,start+48);
+ g.fillStyle=color("sub");g.font="23px system-ui";
+ g.fillText("S8 + H16   ·   "+mountNames[r.mount]+" nm spacing   ·   "+fmt(diameter(r),5)+" nm diameter   ·   "+view,38,start+93);
+ g.font="19px system-ui";
+ g.fillText("nanoLLM    /    Based on Tom Moore’s Diamond Machine Parts    /    Nominal geometry, simulated",38,start+134);
+ dst.toBlob(blob=>{
+   if(!blob){$("feedback").textContent="This browser could not encode a PNG.";return}
+   const dest=URL.createObjectURL(blob);
+   const a=document.createElement("a");
+   a.href=dest;a.download=r.name+"-"+r.mount+"-"+view+".png";a.click();
+   setTimeout(()=>URL.revokeObjectURL(dest),20000);
+ });
+}
+function cell(row,tag,value,cls){
+ const element=document.createElement(tag);
+ if(cls)element.className=cls;
+ if(typeof value==="string")element.textContent=value;
+ if(value instanceof Node)element.append(value);
+ row.append(element);
+ return element;
+}
+function figureFacts(r,c){
+ $("facts").replaceChildren();
+ function fact(title,value,unit=""){
+  const entry=cell($("facts"),"div");
+  cell(entry,"dt",title);
+  const stat=cell(entry,"dd",value);
+  if(unit)cell(stat,"small"," "+unit);
+ }
+ const test=r.service[c.service];
+ fact("Moving mass",fmt(mass(r),3),"Da");
+ fact("Diameter",fmt(diameter(r),5),"nm");
+ fact("Swept width",fmt(width(r),5),"nm");
+ fact("Shaft spacing",mountNames[r.mount],"nm");
+ if(test){
+  fact("Torque floor",fmt(test.torque_pN_nm,3),test.torque_pN_nm===null?"":"pN nm");
+  fact("Power floor",fmt(test.power_nW,4),test.power_nW===null?"":"nW");
+  fact("Most input",fmt(test.input_eV,3),test.input_eV===null?"":"eV");
+ }
+ fact("Isolated flex",r.compliance);
+ $("scan").hidden=!test;
+ if(!test)return;
+ const series=data.rows.filter(v=>key(v)===key(r)&&v.mount===r.mount);
+ $("scanTitle").textContent=words[c.service]+" · measured brakes";
+ $("setting").textContent="Set · pN nm";
+ $("series").replaceChildren();
+ for(const choice of series){
+  const q=choice.service[c.service];
+  const tr=cell($("series"),"tr",null,r===choice?"chosen":"");
+  cell(tr,"td",(r===choice?"› ":"")+pretty(choice.load_pN_nm));
+  const hits=cell(tr,"td",q.count+"/"+q.starts,q.count===q.starts?"ok":null);
+  const track=cell(hits,"span",null,"track");track.setAttribute("aria-hidden","true");
+  cell(track,"i").style.width=(q.count*100/q.starts)+"%";
+  cell(tr,"td",fmt(q.torque_pN_nm,3));
+  cell(tr,"td",fmt(q.power_nW,4));
+ }
+ const changes=test.coarse_only+test.fine_only;
+ $("gridNote").textContent=(series.length>1?"Same mounting, all measured brakes. ":"This mounting was tested at one brake. ")+
+  (changes?changes+" starts passed at only one step size for the selected brake.":"Both step sizes agreed at the selected brake.");
+}
+function metricText(r,c,k){
+ return fmt(metric(r,c,k),({diameter:5,mass:3,power:4,torque:4})[k]);
+}
+function showChoice(r,c,list){
+ const active=key(r)===key(state.active);
+ const b=document.createElement("button");
+ b.type="button";b.textContent=r.name;
+ b.setAttribute("aria-pressed",String(active));
+ b.dataset.follower=key(r);
+ b.addEventListener("click",()=>{
+   state.active=r;
+   updateDetail();
+   for(const x of document.querySelectorAll("[data-follower]")){
+     const selected=x.dataset.follower===key(r);
+     x.setAttribute("aria-pressed",String(selected));
+     x.closest("tr").classList.toggle("chosen",selected);
+   }
+   $("reading").scrollIntoView({block:"start"});
+ });
+ const tr=cell($(list),"tr",null,active?"chosen":"");
+ cell(tr,"td",b);
+ return tr;
+}
+function updateList(){
+ const {c,result}=state;
+ const {winners,others,available,tied,valid}=result;
+ $("misses").hidden=others.length===0;
+ $("missCount").textContent="Inspect "+others.length+" excluded "+(others.length===1?"design":"designs");
+ $("rankings").hidden=!winners.length;
+ $("qualifiers").textContent=winners.length+" qualifying "+(winners.length===1?"design":"designs");
+ $("counts").textContent=distinct(available).length+" shapes within the selected dimensions, mass and setup. "+
+   (c.service==="flex"?"Only the original elastic verdict counts. ":
+      valid.length+" of "+available.length+" measured settings met every requirement. ")+
+   (winners.length?"Best setting per shape. "+(tied>1?tied+" tie on the primary score. ":"")+"Choose a row to see its atoms.":"");
+ $("rows").replaceChildren();$("other").replaceChildren();
+ const alternate=c.goal==="mass"?(c.service==="flex"?"diameter":"torque"):"mass";
+ const third=c.service==="flex"?null:c.goal==="diameter"?"torque":"diameter";
+ $("primary").textContent=label[c.goal];
+ $("alt").textContent=label[alternate];
+ $("dim").textContent=third?label[third]:"Width · nm";
+ $("pos").textContent="Spacing · nm";
+ for(const r of winners){
+  const tr=showChoice(r,c,"rows");
+  cell(tr,"td",metricText(r,c,c.goal),"number");
+  cell(tr,"td",metricText(r,c,alternate),"narrow");
+  cell(tr,"td",third?metricText(r,c,third):fmt(width(r),5),"extra");
+  cell(tr,"td",mountNames[r.mount],"extra");
+  cell(tr,"td",r.compliance,(r.compliance==="passed"?"pass ":"")+"tiny");
+ }
+ for(const r of others){
+  const tr=showChoice(r,c,"other");
+  cell(tr,"td",fmt(mass(r),3),"tiny");
+  cell(tr,"td",rejection(r,c),"fail");
+ }
+}
+function updateDetail(){
+ const {active:r,c,result}=state;
+ const index=result.winners.indexOf(r);
+ const empty=!r;
+ const finalist=index>=0;
+ $("drawing").textContent=empty?"No drawing within limits":r.name+" / "+(c.service==="flex"?"flex":pretty(r.load_pN_nm)+" pN nm");
+ $("selection").textContent=empty?"No matching geometry":r.name;
+ $("relation").textContent=empty?"Outside measured range":finalist?
+   (index===0?"Best match":("Rank "+(index+1)))+" · "+result.winners.length+" qualifying":
+     "Excluded · "+(result.winners.length?"inspecting a failure":"no qualifying design");
+ $("fit").toggleAttribute("data-fail",!finalist);
+ $("fit").textContent=empty?"No drawing was tested inside this combination of limits.":finalist?
+   (c.service==="flex"?"Passed the isolated elastic cycle. No motion test required.":
+     "Passed all "+degrees[c.service]+" starts at both step sizes with the "+pretty(r.load_pN_nm)+" pN nm brake.") :
+      "Did not qualify. "+rejection(r,c)+".";
+ $("relax").textContent=result.winners.length?"":relax(c);
+ $("gears").parentElement.hidden=empty;
+ $("gears").closest("figure").hidden=empty;
+ $("facts").hidden=empty;$("scan").hidden=empty;
+ $("save").disabled=empty;
+ $("reading").classList.toggle("empty",empty);
+ if(empty)return;
+ draw(r);figureFacts(r,c);
+}
+function refresh(){
+ let c;
+ try{c=read()}catch(err){
+  $("feedback").textContent=err.message;$("reading").hidden=$("measurements").hidden=true;
+  state=null;return;
+ }
+ $("feedback").textContent="";
+ $("reading").hidden=$("measurements").hidden=false;
+ const result=scan(c);
+ state={c,result,active:result.winners[0]||result.others[0]||null};
+ updateList();updateDetail();
+}
+$("criteria").addEventListener("input",refresh);
+$("criteria").addEventListener("submit",event=>{event.preventDefault();refresh()});
+for(const b of document.querySelectorAll("[data-view]")){
+ b.addEventListener("click",()=>{
+  view=b.dataset.view;
+  for(const other of document.querySelectorAll("[data-view]"))other.setAttribute("aria-pressed",String(other===b));
+  if(state?.active)draw(state.active);
+ });
+}
+$("save").addEventListener("click",save);
+$("scope").textContent=inventory.shapes+" shapes · "+inventory.mountings+" mountings · "+fmt(inventory.launches)+" simulated launches";
+$("sources").textContent=Object.entries(data.sources).map(([name,sha])=>name+".json  "+sha).join("\n");
+$("mountLabel").hidden=!data.rows.some(r=>r.mount==="closer");
+$("criteria").classList.toggle("extended",!$("mountLabel").hidden);
+refresh();
+let frame=null;
+function repaint(){
+ if(frame)cancelAnimationFrame(frame);
+ frame=requestAnimationFrame(()=>{frame=null;if(state?.active)draw(state.active)});
+}
+dark.addEventListener("change",repaint);
+new ResizeObserver(repaint).observe($("gears").parentElement);
+</script>
+</body>
+</html>

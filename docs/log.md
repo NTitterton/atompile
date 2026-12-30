@@ -4169,3 +4169,9 @@ Every learned tester put its highest probability on load 7 throughout the test. 
 The [machine catalog](machine-catalog.md) now answers torque, power, mass, diameter and pass questions from the original 7,680 rigid launches. It can require a separate elastic pass. Under a 122,701.6512 Da budget five compliant designs transmitted at least 1,100 pN nm at prescribed speed. Spring-varied was lightest. Ring ranked first for power. The differences in power and torque were small.
 
 Checked every published number in the new example on the Spark. Passed 43 tests including conflicting shared controls, unmeasured and unresolved states, mixing placements, rounding at a size limit and a case with 31 of 32 starts. Three tests await the smaller gears’ new launch results or their matched grades.
+
+## 2026-12-30 · Look inside a qualifying machine
+
+The [gear comparison](../examples/assembly/limits.html) opens with the lightest compliant design in the 90% example. Select a follower to inspect the assembly, check each measured brake or see which condition knocked it out. A cut through the middle of the gears reveals the open areas behind the surface atoms.
+
+Built the file twice on the Spark and matched the displayed sites against the original coordinates. Verified all 12 pairs in the page. Separately reconstructed the nominal geometry for all 53 planned pairs, including the two overlapping controls, without reading any additional outcomes. Checked the viewer in light and dark modes, an infeasible limit, the 925 pN nm failure and the change of leader for power. Passed 44 tests with three still waiting for measurements.

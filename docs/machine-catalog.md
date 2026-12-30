@@ -4,6 +4,10 @@ Give the [catalog](../scripts/workshop/machine_catalog.py) a moving mass, a spac
 
 These are simulated outcomes for a finite set of drawings. They can tell you whether a measured gear meets a brief and which tested alternatives do better. The [practice benchmark](machine-practice.md) asks players to make some of those decisions without seeing all the outcomes.
 
+[![The S8 driver in blue beside spring-varied in orange, with irregular openings around its hub.](../examples/assembly/spring-varied.png)](../examples/assembly/limits.html)
+
+[Open the comparison offline](../examples/assembly/limits.html). Download the file and open it in a browser. Set limits, inspect passing and excluded shapes, tilt the assembly or cut it at each wheel’s midplane. The picture uses the nominal pose before launch. The marks on the curves trace swept radii. A score is based on the entire run.
+
 ## Try a mass limit
 
 Allow 90% of the [Shims](shims.md) reference mass. Require a prescribed-speed drive, the original static compliance test and at least 1,100 pN nm delivered. Which assembly weighs least?
@@ -58,6 +62,14 @@ print(small["ranked"][0])
 ```
 
 The [reader](../src/atompile/machine_catalog.py) pins the [drawings](../reports/five-loads-plan.json), [launch scores](../reports/five-loads.json) and [elastic verdicts](../reports/compliance.json). Five Loads measures 12 shapes at one spacing and five brake settings. Each of the 60 settings covers 64 starts at two step sizes, or 7,680 launches. The [geometry tables](gear-bodies.md) provide the atom lists and individual launch records.
+
+## Rebuild the comparison
+
+Use the [project environment](../AGENTS.md#checks) for this step. Rebuild each body and check the atom and bond digests, pair mass, swept box and shaft placement. The [drawing script](../scripts/workshop/limits.py) rounds positions to 0.002 Å for display and stores a mask of occupied sites for each follower. The numerical comparison reads the unrounded study measurements. Tom Moore’s license travels with the rendered page.
+
+```sh
+python scripts/workshop/limits.py --verify
+```
 
 ## Adding smaller followers
 
