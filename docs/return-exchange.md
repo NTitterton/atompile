@@ -1,0 +1,34 @@
+# Can a mass-neutral edit fix a missed return?
+
+One of the free rims in [Service Loads](service-loads.md) passed 23 out of 24 cycles. A negative 1,265 pN nm push on sectors 0 and 4 gave an acceptable twist. After release one atom still sat 0.223 Å from its original site. The gear reached a lower energy, which makes this a useful case for testing whether the same part can repeatedly find its starting position.
+
+[Prepared Gears](prepared-gears.md) tries taking that first excursion before the test. Here the pair has to work from a fresh relaxation. Keep the same two gears, teeth, fixture, load sites and atom counts. Rearrange the interior of the driven gear once. The pair must weigh exactly 130,736.706 Da.
+
+## Choose before measuring
+
+Use the [Open Exchange](open-exchange.md) players as trained. They learned to improve the weakest stiffness gain in a spring model. Recovery after unloading is a different objective. There is only **one starting drawing** in this test. Success would give us a candidate to examine, with no estimate of how often the policy can do this on other machines.
+
+A geometry pilot found 154 possible trades of equal length. Of these, 49 failed balance checks and 17 of the remaining 105 occurred among the available training moves in one direction or the other. Keep all 88 others. Check the carbon and hydrogen counts and reverse each edit. Save four spring estimates for each finalist. The estimates serve in the later analysis. The players receive the same kind of prompt as in training, with no information from new load cycles.
+
+Choose six ways using the original order of the endpoint list.
+
+* Use the base GPT-OSS-120B and the supervised, uniform-opponent and self-play designers. Use the same three-seed vote and ties as in [Flexible Exchange](flexible-exchange.md).
+* Include the estimated gain and the linear predictor fitted on the Open Exchange training set.
+* Repeat with reversed endpoint lists and record every seed. Freeze all six original choices before measuring any new cycle. If two players choose one drawing, it counts for both.
+
+## A test for the designer and a second chance for the gear
+
+First put every trade through the one cycle the original missed. Include the return. Retain invalid runs and unresolved starts as failures. Repeat in reverse order on the same Spark and compare the measurements exactly.
+
+Use that table to nominate up to three extra designs, one at a time, excluding already chosen drawings. Among passing trades take the largest margin inside the permitted twist range, then the smallest maximum displacement on return, then the stiffest weakest opposed sector in the spring estimate. Break ties by the lower physical index. Commit these choices before running any other loads. The extra designs have seen a result from the machine and are scored separately.
+
+Test the original choices even if they failed the first cycle. Each unique finalist faces four pairs of sectors, both signs and three torque magnitudes of 875, 1,070 and 1,265 pN nm. Use a fresh reference at each magnitude. Compare the repeated high-load cycle with its first measurement. The main question is whether the self-play choice passes **all 24**. Report both recovered and newly lost cycles. These are independent, quasistatic force-field tests. They do not establish fatigue life or torque delivered through a rotating assembly.
+
+The [protocol](../configs/return-exchange.json) pins the original design and load records. To check a published inventory after [setup](../AGENTS.md#checks), run
+
+```sh
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+python scripts/workshop/return_exchange.py check
+```
+
+For a new build use a clean output path at `reports/return-exchange-plan.json` and run `record` and `verify` instead. Verification builds the inventory again in the opposite order.

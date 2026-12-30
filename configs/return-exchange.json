@@ -1,0 +1,38 @@
+{
+  "version": "return-exchange-1",
+  "sources": {
+    "reports/exchange-parents.json": "e7757a661b38f943ba8f8346dddd049f4fb3fcc25aa883c4aa7496d3da3ef8dd",
+    "reports/exchange-fit.json": "8559bb7a32e6927bd92a83aa331ec0c09e48436f373d905fedc144a94e60908e",
+    "reports/service-loads-plan.json": "c4f4255efa288cc5b50ee2bcbddee6efbb1e76089bdcc46c850ce3ead7c0ffa9",
+    "reports/service-loads.json": "3dbf5a7fbbdee93cea0ba767eb64ab6ae5b222ab664fd4c574808a44400f9272",
+    "reports/load-paths-plan.json": "f6304b5c2d283a233d3ac35655468ac83e7b323609bc9c981c79570e8e27f912",
+    "scripts/workshop/service_loads.py": "5bc4191c7f2da42c8c2752cfa9fd6e7ab11b9ed61340cfacc3f91ef2508d1513",
+    "src/atompile/service_loads.py": "e21f6c8a0a18455e146842a287e09aacb890d2e8324c6aa2bd0c60a74833c5bb",
+    "src/nanollm/workshop/chain_pairs.py": "a92b29ff3f616f81038f87cfff87d0052b150dcda999ba84084cabc76e8a7a4e",
+    "src/nanollm/workshop/exchange_players.py": "eaf1e23a50e9dcb9ac1fed87d1949d68ac86d58358fdd236cbe54e0d5b3051f5",
+    "src/atompile/exchange_choices.py": "ade1ddb34aec46b55d50f4a6946038474223b3ff0b0a7ecf44b16ee0efc9ae0e",
+    "src/atompile/flexible_exchange.py": "69e8b330beafccbacdc3cb13cb8c32621bb78d4f4b427cf4338e66d4f8fa4ac1",
+    "src/nanollm/workshop/patches.py": "ea3978f18f921b1e66dc0d93903e603a415716753cf8e503f00201751d2c44a6"
+  },
+  "base": "4835ab90a956524039d39da00cb2226fb5c9ca9854c978b8dacf7be32af8d621",
+  "mass_mDa": 130736706,
+  "role": "service.free.96",
+  "failed_load": {
+    "level": "high",
+    "sectors": "04",
+    "sign": -1,
+    "nominal_pN_nm": -1265
+  },
+  "levels_pN_nm": [
+    875,
+    1070,
+    1265
+  ],
+  "question": "Can one mass-preserving interior exchange recover a missed return without losing any other successful cycle? The starting drawing passed 23 of 24 service cycles. Retain its teeth, fixture, torque schedule, load sites and complete carbon and hydrogen counts. No preparation.",
+  "construction": "List all 154 pairs of chains at the starting drawing. Reverse-check each exchange and enforce every material and balance requirement. The pilot counted 105 geometric options. Exclude every potential training pair of the Open Exchange players in either direction. The pilot found 17 overlaps among the 105 legal pairs. Leave 88 new options. The previous public evaluation drawings and their choices are not a training set.",
+  "comparison": "Use the three original Open Exchange seeds and the same ordering, vote and tie rules as Flexible Exchange. Check both inventory presentations. Require exact repeated readouts. Nominate the base, supervised, uniform-opponent, self-play, estimated and linear players on the original presentation. Report per-seed choices too. These are transfer tests of policies trained for stiffness, with no release measurements in the prompt.",
+  "screen": "Test all 88 legal options at the failed load. Each candidate starts from its own fresh relaxation, receives the negative high load on sectors 0 and 4 and must pass the push and its return. Repeat the whole set in the opposite order. Count invalid and unresolved cases as failures. No policy receives this table before its choice is public.",
+  "primary": "Does the self-play nomination pass all 24 cycles without a preparation? Compare every nominated design on all three torques even when it fails the first test. Repeat the prior single failed cycle as part of the complete test and check its measurements against the corresponding single-cycle test. Keep shared nominations, shifts in pass counts and all rejected states. This single starting gear cannot estimate generalization across machines.",
+  "follow_up": "Before grading any new responses, commit every choice. Among single-cycle passes, nominate up to three additional designs not already selected by a player. Take the largest deflection margin at the failed load, then the smallest maximum residual displacement, then the largest minimum of the four opposed-sector carbon stiffnesses. Exclude each winner before choosing the next and break ties with lower physical option index. Commit this shortlist before the other 23 loads. These extra designs benefit from direct feedback and are reported separately.",
+  "solver": "Use the original Service Loads solver, axes, deflection range, hub and recovery requirements. Fresh zero per load level, independent signed pushes, full repeat and exact state verification on one Spark. No claims about fatigue or running torque."
+}

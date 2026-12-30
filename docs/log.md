@@ -4415,3 +4415,7 @@ After the missed return, 952 atoms lay over 0.01 Å from their original position
 ## 2026-12-30 · Public torque samples
 
 The [Rim Angles archive](https://huggingface.co/datasets/nicktitterton/atompile/tree/rim-angles) is available for reuse. Checked anonymous downloads, regraded the original questions from the tables and reproduced the measured ranking reversal. The updated table guide agrees with the reader on 1,564 transfer requests at both display sizes.
+
+## 2026-12-30 · One trade for the failed cycle
+
+[Return Exchange](return-exchange.md) fixes the policy comparison and an additional search with direct feedback. A geometry pilot found 88 mass-neutral trades after balance and training exclusions. Freeze the original choices before the first push and the extra choices before the other 23. Passed 21 tests with two awaiting published records.
