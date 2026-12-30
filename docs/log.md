@@ -4723,3 +4723,7 @@ Published the [joint scorer](crossed-gears.md#what-can-win-a-mass-budget) during
 ## 2026-12-30 · Join gear service tests at the drawing level
 
 Prepared the [Gear Service reader and builder](gear-service.md) while the new tests run. Recovered all 19 original and crossed rotor geometries, 193,262 atoms. The Spark verified all 96 earlier service loads and replayed the repeated tooth at 111 of 128 starts through Parquet. The I/O test uses a second existing uniform gear as a stand-in so no pending trial enters it. After correcting the test selection, 42 checks passed. Four wait for results or the release. The eventual tables keep 925 and 1,070 pN nm apart.
+
+## 2026-12-30 · Grow uneven openings past the 90% target
+
+The two repeated [Edge Trimming tests](edge-trimming.md#did-growing-the-openings-work) produced three passes among eight trims. At 1,000 pN nm the lightest passing pair was 122,612.813 Da. The mean-stiffness path passed four signed trials at 90% and missed all four positive releases. The matched 92% free gear passed all eight with less mass than the regular gear, which passed none. The matched 94% regular gear did better. All 43 checks passed on the Spark. These are separate static calculations.
