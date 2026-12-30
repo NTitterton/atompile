@@ -38,3 +38,14 @@ python scripts/workshop/trim_service.py verify
 ## The boundary predicted by the springs
 
 The [frozen plan](../reports/trim-service-plan.json) contains all deletion lists. For each sign take `1.07 × deflection_mdeg` from its calibration. The largest predicted response of step 33 is **39.994 millidegrees**, just inside the ceiling of 40. Step 34 is the first to beat the regular drawing's actual mass, by 33.677 Da, but its forecast is **40.502 millidegrees**. The 39th cut ends at 121,972.113 Da. The model of springs alone does not tell us whether a displaced atom will come back.
+
+## Replay the flexible tests
+
+Use the [pinned LAMMPS build and force field](bevel-flex.md#reproduce-the-comparison). Keep the first and second state directories. A fresh directory is required to recreate the states. After publication use `check` to regrade from the compact reports alone. It does not recover the original coordinate arrays.
+
+```sh
+python scripts/workshop/trim_loads.py measure --workers 4
+python scripts/workshop/trim_loads.py repeat --workers 4
+python scripts/workshop/trim_loads.py verify
+python scripts/workshop/trim_loads.py check
+```
