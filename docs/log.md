@@ -4683,3 +4683,7 @@ The [launch repair comparison](launch-repair.md) now has a second test. Count a 
 ## 2026-12-30 · Direct contact test for one edit
 
 The [two direct cases](launch-repair.md#does-the-change-hold-up-with-direct-contact-forces) come from the original rules. Count starts at both steps, list every gain and loss and compare torque on common successes. A replay of the earlier uniform gear recovered 111 of 128 paired starts. The new edits remain unmeasured until the players commit.
+
+## 2026-12-30 · Download and replay Balanced Gears
+
+[Balanced Gears](balanced-gears.md#which-files-do-i-need) is public on AtomPile. An anonymous download of nine tables took 1,915,445 bytes. All 22 splits reproduced 1,842 states, 17,155,476 atom records and the earlier compact drive comparison. Checked 1,775 transfer requests across 811 splits in both browser layouts. The follow-up index now covers 55 datasets and 18 model packages. Reverified the 4,338 indexed files on the Spark.

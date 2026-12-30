@@ -4409,6 +4409,171 @@ def rim_signals(folder, reports, record, receipt):
         raise ValueError("Different transient or shared force records")
 
 
+def balanced_gears(folder, reports, record, receipt):
+    rules = (
+        "compliance",
+        "five-chains",
+        "balanced-rim",
+        "force-choices",
+        "paired-chains",
+        "two-rims",
+    )
+    docs = (
+        "five-chains",
+        "five-chains-loads",
+        "five-chains-audit",
+        "five-chains-results",
+        "balanced-rim-plan",
+        "balanced-rim-loads",
+        "balanced-rim-audit",
+        "balanced-rim",
+        "force-choices-plan",
+        "force-choices-audit",
+        "force-choices",
+        "small-rim-plan",
+        "paired-chains-plan",
+        "paired-chains-audit",
+        "paired-chains",
+        "two-rims-plan",
+        "two-rims-audit",
+        "two-rims",
+        "compact-drive-plan",
+        "compact-drive-motion",
+        "compact-drive",
+    )
+    paths = {
+        **{"rules-" + k + ".json": Path("configs") / (k + ".json") for k in rules},
+        **{k + ".json": reports / (k + ".json") for k in docs},
+        "rules-five-loads.json": Path("configs/five-loads.json"),
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k: digest(reports / k)
+        for k in (
+            "balanced-rim-cuts.json.gz",
+            "balanced-rim-loads.json.gz",
+            "force-choices.json.gz",
+            "paired-chains.json.gz",
+            "two-rims.json.gz",
+            "compact-drive.json.gz",
+        )
+    }
+    scripts = rebuild_digests("""
+        atompile.balanced_gears atompile.balanced_rim atompile.five_chains atompile.reinforce
+        nanollm.workshop.balanced_launches nanollm.workshop.rim_measurements nanollm.workshop.compact_drive
+        atompile.balanced_motion atompile.rim_results atompile.compact_drive atompile.small_rim atompile.five_loads
+        atompile.force_choices atompile.two_rims atompile.gear_rims atompile.rebuild_geometry nanollm.gears.carve
+        nanollm.workshop.body_cuts atompile.regrow_results atompile.rim_responses
+        atompile.elastic_gears atompile.compliance atompile.gear_states atompile.sector_tables
+        nanollm.workshop.elastic_archive nanollm.workshop.elastic_points nanollm.workshop.balanced_drawings
+        nanollm.workshop.rim_drawings nanollm.workshop.small_rim nanollm.workshop.five_loads
+        nanollm.workshop.body_archive nanollm.rival.package nanollm.gears.turn_live
+    """)
+    proof = read(reports / "balanced-gears-audit.json")
+    findings = proof["findings"]
+    x = read(paths["five-chains-loads.json"])
+    y = read(paths["balanced-rim-loads.json"])
+    z = read(paths["force-choices.json"])
+    p = read(paths["paired-chains.json"])
+    t = read(paths["two-rims.json"])
+    tp = read(paths["two-rims-plan.json"])
+    trials = dict(chains=30, compact=68, forces=35, pairs=30, transfer=46)
+    states = dict(
+        chains=sum(len(i["readings"]) for i in x["trials"].values()),
+        compact=y["points"],
+        forces=z["states"],
+        pairs=p["states"],
+        transfer=t["states"],
+    )
+    counts = dict(
+        rotors=dict(geometry=3),
+        edits=dict(geometry=32),
+        trials=trials,
+        readings=states,
+        states=states,
+        rules=dict(settings=6),
+        plans=dict(selection=5),
+        attempts=dict(compact=5741),
+        drive=dict(compact=1),
+        launches=dict(compact=768),
+    )
+    details = dict(
+        package=digest(Path("src/nanollm/workshop/balanced_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+        counts=counts,
+    )
+    pairs = proof["paired"]
+    plan = read(paths["compact-drive-plan.json"])
+    motion = read(paths["compact-drive-motion.json"])
+    joint = read(paths["compact-drive.json"])
+    drive = dict(
+        plan=sources["compact-drive-plan.json"],
+        payload=motion["payload"],
+        starts=motion["launches"],
+        steps=motion["steps"],
+        poses=proof["drive"]["poses"],
+        winners=joint["winners"],
+    )
+    intersection = set(x["judgments"]) & set(y["judgments"])
+    if (
+        record != dict(**receipt, **details, card=digest(Path("cards/balanced-gears.md")))
+        or proof
+        != dict(
+            **details,
+            dataset=receipt["sha256"],
+            findings=findings,
+            states=sum(states.values()),
+            unique_states=proof["unique_states"],
+            atom_records=sum(i["sites"] for i in findings.values()),
+            unique_drawings=123,
+            paired=pairs,
+            drive=drive,
+        )
+        or read(folder / "manifest.json")["counts"] != counts
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+        or trials != {k: v["trials"] for k, v in findings.items()}
+        or states != {k: v["states"] for k, v in findings.items()}
+        or not 1 <= proof["unique_states"] <= sum(states.values())
+        or t["plan"] != sources["two-rims-plan.json"]
+        or tp["rules"] != sources["rules-two-rims.json"]
+        or t["audit"] != sources["two-rims-audit.json"]
+        or t["trials"] != raw["two-rims.json.gz"]
+        or len(tp["drawings"]) != 23
+        or len(tp["controls"]) != 17
+        or len(t["labels"]) != 23
+        or len(t["by_size"]) != 11
+        or sum(t["leaders"]["all"][k]["forecast"]["n"] for k in ("963", "975")) != 19
+        or plan["nominations"] != sources["balanced-rim-plan.json"]
+        or plan["service"] != sources["rules-five-loads.json"]
+        or plan["schedule"] != scripts["nanollm.workshop.compact_drive"]
+        or motion["plan"] != drive["plan"]
+        or joint["plan"] != drive["plan"]
+        or drive["plan"] != "336420905e661ba8be9956e2945b0696353d383c3c0d8f79ef8c6f4ba4c065bc"
+        or drive["starts"] != 768
+        or motion["repeated"] != 768
+        or not 0 <= drive["poses"] <= 48
+        or joint["motion"] != sources["compact-drive-motion.json"]
+        or joint["balance"] != sources["balanced-rim.json"]
+        or set(joint["drawings"]) != set(plan["drawings"])
+        or set(plan["drawings"]) != {"light", "stiff", "CD"}
+        or pairs["matched"] != 28
+        or len(pairs["matches"]) != 28
+        or pairs["resolved"] != pairs["lower"] + pairs["tied"] + pairs["higher"]
+        or any(
+            q["carbon_sha256"] not in intersection
+            or q["saved_mDa"] != 1249824
+            or q["status"] != [r["judgments"][q["carbon_sha256"]]["status"] for r in (x, y)]
+            for q in pairs["matches"].values()
+        )
+    ):
+        raise ValueError("Different force or balance reports")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -4424,6 +4589,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "balanced-gears": read(reports / "balanced-gears-dataset.json"),
         "rim-signals": read(reports / "rim-signals-dataset.json"),
         "tooth-directions": read(reports / "tooth-directions-dataset.json"),
         "machine-practice": read(reports / "machine-practice-dataset.json"),
@@ -4537,6 +4703,9 @@ def index(root, reports):
         root / "tooth-directions", reports, records["tooth-directions"], out["tooth-directions"]
     )
     rim_signals(root / "rim-signals", reports, records["rim-signals"], out["rim-signals"])
+    balanced_gears(
+        root / "balanced-gears", reports, records["balanced-gears"], out["balanced-gears"]
+    )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

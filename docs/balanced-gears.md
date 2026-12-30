@@ -10,6 +10,12 @@ For each matched pair report both decisions. Include unresolved cases as their o
 
 ## Which files do I need?
 
+Get the [public balanced-gears tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/balanced-gears) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py balanced-gears
+```
+
 Use the [reader](../src/atompile/balanced_gears.py) and the trusted digest of the **archive** manifest. Each table is independent. Use `trials` to see decisions and saved counts, then select the other tables needed for the question. Splits are studies on related designs. Keep all loading steps and controls for a design together when splitting data for a model.
 
 | Tables | Split | Contents |
@@ -58,12 +64,12 @@ The first line uses all measured drawings at the smaller diameter under the chos
 
 ## Inspect a loaded state
 
-Set `folder` to the directory containing the checked manifest and the selected tables. This example uses only the two geometry tables and the three tables for the compact study.
+The reader looks up the checked manifest in the table guide. Supply a different local directory as its first argument if needed. This example uses only the two geometry tables and the three tables for the compact study.
 
 ```python
 from atompile import balanced_gears as gears
 
-db = gears.evidence(folder, sha256=manifest_digest)
+db = gears.evidence("artifacts/experiments/balanced-gears")
 stock = gears.Stock.read(db)
 trial = next(t for t in gears.trials(db, "compact") if t["saved"] >= 2)
 drawing = stock.drawing(trial)

@@ -56,6 +56,12 @@
       "files": 15,
       "bytes": 117635911
     },
+    "balanced-gears": {
+      "kind": "dataset",
+      "sha256": "ccc745dca3a783678fd144a087b0fd09d217debd106bf663cc2346b1e294bf1c",
+      "files": 256,
+      "bytes": 677925287
+    },
     "rim-signals": {
       "kind": "dataset",
       "sha256": "17b824acfe95ab1982a3f3bfe1aaf7d269aa5155d51dbff9a442be385a88e77d",
@@ -453,6 +459,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 4082,
-  "bytes": 16784288668
+  "files": 4338,
+  "bytes": 17462213955
 }
