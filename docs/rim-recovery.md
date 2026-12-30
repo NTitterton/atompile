@@ -43,3 +43,30 @@ python scripts/workshop/grade_rim_release.py --plan "$PLAN" --audit "$AUDIT" --v
 ```
 
 When creating new reports, use `--record` with missing outputs before `--verify`. The [measurement](../scripts/workshop/release_rim.py) verifies the starting file hashes. The [audit](../scripts/workshop/check_rim_release.py) checks the hub and recomputes forces, displacements and moments. The [analysis](../src/atompile/rim_recovery.py) compares three geometry arrays at once. Even when the two sides move in opposite directions, signed displacements must add from the initial to the final state.
+
+## Which gears returned?
+
+**One torque direction accounted for every missed return.** With the sign convention and coordinates in this experiment, every negative push returned to the starting shape. After 17 positive pushes the energy fell below its original value and at least one atom stayed more than 0.15 Å away. The signed measurements reuse drawings, contacts and initial states. They are not independent samples of manufactured parts.
+
+| Initial path | −1,000 | −500 | +500 | +1,000 | All signed releases | Both signs and magnitudes on an arc | All eight on a complete drawing |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Direct | 80/80 | 80/80 | 76/80 | 72/80 | 308/320 | 72/80 | 35/40 |
+| Two-stage | 24/24 | 24/24 | 23/24 | 20/24 | 91/96 | 20/24 | 9/12 |
+
+Torque columns give nominal moments in pN nm. Two more direct drawings stopped in the original experiment. Counting them as misses gives 35 full returns in 42 submitted drawings. On the eleven drawings that completed on both paths, both paths gave the same all-eight verdict in every case. The actual jumps could differ.
+
+All the new releases passed the convergence, contact and bond checks. The largest residual distance on a successful return was 0.00000431 Å or less. The smallest miss exceeded 0.158 Å. Changing the distance tolerance from 0.001 to 0.1 Å did not change any verdict. Every miss reduced the internal energy by 0.0160–0.0322 eV.
+
+### One large shift
+
+On `fixed.240317.0420.D` after +1,000 pN nm at sector 0, carbon 206 stayed 1.469 Å from its previous position. Hydrogen 9680 stayed 1.552 Å away. These indices start at zero in the finished follower. A total of **2,434 carbon and 1,755 hydrogen sites** remained more than 0.1 Å away. The energy fell by 0.03216 eV. Both positive loads in the opposite sector produced nearly the same distances and energies.
+
+This is a change of relaxed state under a particular sequence of force minimizations. The tests do not measure an energy barrier, demonstrate irreversible damage or establish a useful mechanical latch. To check whether the change can be undone, apply a reverse load **starting from the new zero**. The earlier negative tests always started at the original zero.
+
+### Did the energy check give a warning?
+
+Yes, on these drawings. In the earlier loaded measurements, the positive and negative members of a torque pair together can depart from the energy change expected for a linear spring. Every one of the twelve direct and five two-stage pairs with a discrepancy above 10% had a failed return on the positive side. All 191 remaining pairs returned on both sides. A negative sum of the two energy changes alone would have caught eight direct and two two-stage failures. This is an exploratory check motivated by the prior observations.
+
+Of the seven direct edits that improved stiffness on both arcs, six also recovered on every trial along with their respective parents. `fixed.240317.0420.B` was the exception. Of the six edits retested after the two-stage relaxation, one met both stiffness and recovery requirements. The original stiffness scores stand.
+
+See the [returned-state checks](../reports/rim-release-audit.json), [verdicts](../reports/rim-recovery.json), [independent recount](../tests/test_rim_return.py) and [coordinate reader](rim-responses.md#read-one-release). The two passes ran on the same Spark. The field convention is defined by [the initial carbon sites](../src/atompile/free_states.py).

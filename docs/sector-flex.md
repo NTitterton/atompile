@@ -158,6 +158,6 @@ The two game-trained branches chose the same six letters under all three seeds. 
 
 Of 80 usable pairs of drawing and arc, 13 changed their secant by more than 2% between amplitudes. Of the 160 signed pairs of endpoints, twelve differed by over 10% from the harmonic energy relation. Eight had a **negative** sum of internal energy changes relative to the unloaded state. This can happen if relaxation under force takes the atoms into another region of the energy landscape. The endpoints alone cannot establish the path.
 
-Each of the twelve large energy discrepancies occurred in the first or third fixed search. We kept all resolved cases in the original comparison. We [fixed a follow-up](rim-recovery.md) to test whether the same atoms return to their initial relaxed positions when we remove the load.
+Each of the twelve large energy discrepancies occurred in the first or third fixed search. We kept all resolved cases in the original comparison. The [unloading test](rim-recovery.md#did-the-energy-check-give-a-warning) found that all twelve positive members of those pairs failed to return. All twelve negative members returned.
 
 The [new tests](../tests/test_flex_panel_results.py) recompute both-arc counts, all measured comparisons and the separate [second relaxation](sector-restarts.md#what-changed-with-the-initial-state) from the corresponding response files.

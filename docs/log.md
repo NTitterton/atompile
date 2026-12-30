@@ -3817,3 +3817,7 @@ Two new GPT-OSS-120B runs on the Spark produced 24 adapters. Each layout used th
 ## 2026-12-30 · Compare two ways to place the same carbon budget
 
 [Ten Load Paths nominations](load-paths.md#which-shapes-reached-the-atomistic-test) came from 2,304 proposals. Both passes agreed on all six histories. Free cuts led the spring comparison at four limits, including after rotating the contacts one tooth. At 92% of reference mass the free winner was 26.38% stiffer than the best design with regular openings. We also tried limiting the free design to the mass of that specific competitor. The advantage then fell to 18.41%. At the tightest limit the regular openings won. The extra comparison leaves the atomistic nominations unchanged. Spark checks passed 28 tests. Two wait for the physical results.
+
+## 2026-12-30 · Release a local torque and compare each atom with its own starting position
+
+[The gear failed to return](rim-recovery.md#which-gears-returned) in 12 of 320 direct releases and five of 96 after a two-stage relaxation. Every miss followed a positive applied torque in a pair with an earlier energy discrepancy above 10%. In each case the unloaded energy dropped, though the contact and bond checks passed. These observations do not show whether another push can restore the earlier shape. The two original incomplete drawings remain in the record. On the Spark the two new passes agreed on all 416 endpoints and 106 focused checks passed.
