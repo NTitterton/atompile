@@ -4895,3 +4895,7 @@ The [gallery](../examples/assembly/README.md#can-a-repair-keep-the-original-shap
 ## 2026-12-30 · Why the exchange scores reversed
 
 A [retrospective cross-check](site-preference.md#did-the-model-choose-the-wrong-cut-or-the-wrong-fill) of all three seeds attributes 804 of 916 lost passes to the fill scores when both substitution orders have equal weight. On training drawings those same scores account for 293 of the 305 additional passes. Replaying the two staged snapshots reproduced the complete report twice. Forty tests passed and one awaits the controlled GPU comparison.
+
+## 2026-12-30 · Change only the gain
+
+[The strength field explained more variation than location](site-preference.md#did-the-model-put-too-much-weight-on-position). At a fixed site the guided self-play players preferred 255 ppm to 8,191 ppm in 432 of 471 comparisons. They preferred 32,767 to zero in every comparison. The two repeats matched on all 118,064 readouts. Forty-one tests passed.

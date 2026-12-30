@@ -76,3 +76,19 @@ python scripts/workshop/chain_diagnosis.py
 ```
 
 Use `--record` with a fresh target to rebuild the report.
+
+## Did the model put too much weight on position?
+
+The specific prediction failed. Across the three guided self-play seeds, the strength field explained **50.7%** of variation in the total score. Position explained **41.4%**, a difference of −9.28 percentage points in the planned order. Their interaction accounted for the remaining 7.8%. The percentages average the three separate decompositions and are rounded.
+
+The bigger surprise was **which gain it preferred**. Keep the location identical and compare an estimate of 255 ppm with one of 8,191 ppm. In 432 of 471 comparisons the guided self-play score favored the smaller number. The supervised versions made that choice 103 times. Moving the two options to different sites did little to fix this.
+
+| Guided training | Position share | Strength share | Smaller estimate wins at same site, out of 471 | Smaller estimate wins at different sites, out of 73,476 |
+| --- | ---: | ---: | ---: | ---: |
+| Supervision only | 32.4% | 62.1% | 103 | 25,734 |
+| Uniform opponent | 41.0% | 51.2% | 457 | 59,439 |
+| Self-play | 41.4% | 50.7% | 432 | 57,187 |
+
+Every one of these three methods preferred 32,767 ppm to zero in all 471 comparisons. None increased strictly at every step on any of the 157 sites in any seed. A designer can respond strongly to the estimated gain and still rank intermediate estimates in the wrong order relative to the physical prior. These are controlled input changes. A whole-rim estimate can be wrong about the weakest sector, and some hypothetical inputs may never occur on a realizable gear.
+
+Two independent runs on the Spark gave identical values for all 118,064 logits. See the [complete decomposition](../reports/site-preference.json) and [exact scores](../reports/site-scores.json.gz).
