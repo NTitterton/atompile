@@ -4327,3 +4327,7 @@ Locked the pilot before running the estimator. Verified all 1,152 paired outcome
 ## 2026-12-30 · A lighter interior holds up on two rims
 
 Proposal 506 passes both static force models on both diameters. At 117,508.624 Da on 975 it saves 3.14% against the regular ring on that rim. Six outcomes remain unresolved. Verified all 414 states twice, reproduced 17 control cycles and checked the original report bytes after restoring field order on replay. All 29 related tests pass.
+
+## 2026-12-30 · How often does the best tooth pattern change?
+
+Recorded every exact transition as the share of positive loads varies, using all eligible assignments and two orders of tooth elimination. The uniform family switches once and individual teeth switch the winning pattern sixteen times. Verified 500,192 signed local measurements and recovered the 405,504 available full-gear readings through the portable tables. The separate shifted checks are still running. The related tests passed 53 checks with one release check pending.
