@@ -4403,3 +4403,7 @@ At [875 pN nm](service-loads.md#which-design-worked-across-loads) the repeated o
 ## 2026-12-30 · Keep torque coverage and recovery in the scorecard
 
 The [benchmark plan](../project-design.md#what-belongs-in-the-benchmark) now distinguishes the number of usable poses from torque error on the common subset, and requires a stated preparation before a return test. [Rim Limits](rim-limits.md) combines six studies, 2,304 design attempts and 1,005 saved states. Checked 10,556,203 atom records in the archive. Passed 104 tests with two thermal checks still waiting.
+
+## 2026-12-30 · Release the flexible contact data
+
+[Loaded Mesh](loaded-mesh.md#read-an-atomic-state) includes 1,017 scored and unscored endpoint structures, the 15,792-atom calibration state and all seven early stops. Recovered the signed moments and compared every atom array on the Spark. All 60 tests passed. The 83-file archive contains 14,131,752 atom records.
