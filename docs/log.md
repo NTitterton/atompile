@@ -4207,3 +4207,7 @@ On the Spark CPU, regenerated all 3,538,944 training costs, the 1,024 best actio
 ## 2026-12-30 · Keep hidden pair costs out of the prompts
 
 The [input builder](load-feedback.md#what-reaches-the-players) reads only the starting gear and single substitutions into the observation archive. Tested a synthetic case at the seam between teeth 15 and 0. Changing the response requiring both edits left every public measurement unchanged. The same response changed the observations when it belonged to the draft instead. On Spark, 26 checks passed and three await the full training and measurement runs.
+
+## 2026-12-30 · Compare the two sets of weights on both prompts
+
+Committed the [inference runner](load-feedback.md#submit-the-trials) and decision checks. The runner reads no pair measurements on the 64 held-out installations. For each prompt it shares one base readout among six testers and 18 designers. Compare the resulting 41 methods, including both uncorrected base results and three engineering rules. Exercise the 480-row boundary, timing-independent agreement between repeats, altered or missing scores, changed controls and swapped proposals. Passed 34 checks on the Spark with four awaiting the runs.

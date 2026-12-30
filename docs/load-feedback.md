@@ -106,3 +106,29 @@ python "$job" tokens --inputs "$inputs" --checkpoints "$CK" --verify
 ```
 
 Use `--record` on a new collection. That also checks every legal continuation using the complete prompts.
+
+## Submit the trials
+
+Give both sets of weights each of the two prompts. Each prompt needs one pass through the frozen layers, shared across all 24 adapters. Recompute the readouts with each adapter. Each position in a proposal is an index in the alternatives for the particular draft. Decode to physical cuts before comparing drawings.
+
+The [decoder](../src/atompile/feedback_moves.py) subtracts the same prompt’s frozen scores for the same batch. It adds the original prior to the designers’ residuals. A separate raw policy uses the unadjusted frozen scores. The [runner](../scripts/workshop/feedback_players.py) has no argument for the directory of contact measurements. It needs the two sets of model weights, the prompts and the checkpoint. Sealing a submission needs the training costs for the lookup baselines.
+
+```sh
+job=scripts/workshop/feedback_players.py
+fit=$(sha256sum reports/load-feedback-fit.json | cut -d' ' -f1)
+tt=$(sha256sum reports/load-feedback-tokens.json | cut -d' ' -f1)
+set -- --fit "$fit" --tokens "$tt"
+for i in 1 2
+do
+  for view in plain informed
+  do
+    python "$job" "$@" --play "$view" --output "$WORK/load-feedback-play-$i" \
+      --plain "$WORK/pair-trial-models" --informed "$WORK/load-feedback-models" \
+      --checkpoints "$CK"
+  done
+done
+python "$job" "$@" --record --output "$WORK/load-feedback-play-1" \
+  --repeat "$WORK/load-feedback-play-2" --labels "$WORK/pair-trial-labels.i64"
+```
+
+Use `--verify` in the last command to check existing run directories against their decision file. It compares every tensor on both passes, then recomputes the choices in NumPy and checks them against the PyTorch training decoder. The compact record keeps a SHA-256 digest per score array, every proposed drawing and the exact eight residuals for each tester. Each learned entry is labeled by **training prompt / testing prompt / role and seed**.
