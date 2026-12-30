@@ -109,3 +109,27 @@ python "$trainer" --verify "$@"
 ```
 
 Set `MODELS` to a fresh directory separate from `CACHE`. Only the first command trains. The last two read the saved weights, scores, training data and traces with no GPU. The CPU replay checks what the recorded outputs imply about the objectives. It cannot prove that a future training run will produce identical gradients.
+
+## Submit without any new repair labels
+
+Run each model twice, loading the complete 120B checkpoint in a separate process for each pass. Keep all 144 questions in the same batches. This checks repeatability for **this ordering**. It does not test regrouping sensitivity. Require the same prefix digest and exactly matching readouts for all 96,768 logits, including unused replacement digits. The base has 72 per question, nine designers have 64 each, and three testers have eight each.
+
+The base chooses the highest raw legal replacement score. Each trained designer uses the change from the frozen score on that same digit and tooth. A tester uses the same subtraction on its eight condition scores. For the separate fine checks, average the three self-play designers’ log probabilities and choose the highest. Keep all individual proposals in the main comparison. Ties go to the earliest legal choice. The table always uses only training data.
+
+```sh
+play=scripts/workshop/launch_players.py
+fit=$(sha256sum reports/launch-fit.json | cut -d' ' -f1)
+set -- --fit "$fit" --checkpoints "$CHECKPOINTS"
+for out in "$FIRST" "$SECOND"
+do
+    python "$play" predict --models "$MODELS" --output "$out" "$@"
+done
+for mode in record verify
+do
+    python "$play" "$mode" --output "$FIRST" --repeat "$SECOND" "$@"
+done
+picks=$(sha256sum reports/launch-picks.json | cut -d' ' -f1)
+python "$play" check --picks "$picks"
+```
+
+Set `FIRST` and `SECOND` to separate new prediction folders. Use `record` only for a fresh release. The final check recalculates the legal edit set and submitted drawings from the scores, with no checkpoint or GPU.
