@@ -160,3 +160,40 @@ def test_public_repeat():
         assert result["grades"][name]["methods"]["unloaded"]["passing"] == sum(
             run.grid.launches.matched(panel)
         )
+
+
+def test_near_side_transfer():
+    """Apply the prediction from step 33 without using move 42 for fitting."""
+    angle = json.loads(run.PLAN.read_bytes())
+    trials = json.loads(run.exchange.OUT.read_bytes())
+    assert run.digest(run.exchange.RAW) == trials["archive"]
+    scans = angle["scans"][r.TRANSFER]
+    assert scans == angle["scans"][r.PRIMARY]
+    decisions = {}
+    for j, entry in enumerate(scans):
+        zero, negative, positive, _, _ = entry["equilibria"]
+        assert abs(zero - positive) != abs(zero - negative)
+        reverse = abs(zero - negative) < abs(zero - positive)
+        for idx, label in enumerate(r.COLD):
+            decisions[j, label] = reverse == bool(idx)
+    assert [j for (j, s), ok in decisions.items() if ok and s == "cold_reverse"] == [
+        2,
+        5,
+        10,
+        11,
+        13,
+    ]
+    observed = {step: {} for step in r.motion.PANELS}
+    for row in run.store.read(run.exchange.RAW, run.store.LIMIT):
+        step, j, name = row["key"]
+        if name != r.TRANSFER:
+            continue
+        for case in row["records"]:
+            label = case["start"]
+            if case["drive"] != "torque" or label not in r.COLD:
+                continue
+            data = case["result"]
+            assert data["status"] == "completed" and (j, label) not in observed[step]
+            assert data["positive_work_ev"] + max(0, -data["delta_energy_ev"]) <= 80
+            observed[step][j, label] = data["admissible"]
+    assert all(scores == decisions for scores in observed.values()) and len(decisions) == 32

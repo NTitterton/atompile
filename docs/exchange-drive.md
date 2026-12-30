@@ -33,4 +33,32 @@ python "$task" repeat --workers 5
 python "$task" verify
 ```
 
-Once the results are available, `python scripts/workshop/exchange_drive.py check` regrades the compact records without rerunning the integrator. Rebuilding the geometry still requires the reference data. These short launches give no evidence of lifetime under repeated loading.
+Use `python scripts/workshop/exchange_drive.py check` to regrade the compact records without rerunning the integrator. Rebuilding the geometry still requires the reference data. These short launches give no evidence of lifetime under repeated loading.
+
+## Did the six-carbon repair pass?
+
+**Yes under speed control.** Move 42 passed all eight static signs and all 64 prescribed-speed starts. Its smallest mean braking torque over those starts and the two step sizes was **1,015.42 pN nm**. At 122,294.479 Da it saves 4.29% against Ring 94, the lightest regular pattern that passed both tests, and 2.23% against Free 92. It weighs 122.126 Da less than [step 33](trim-service.md#did-removing-more-carbon-improve-the-design) and 33.677 Da less than Ring 90, which failed all eight static checks.
+
+| Step 34 | Static /8 | Speed /64 | Torque /64 | Passes both steps /128 | Mean torque with misses scored zero, pN nm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 5 | 64 | 48 | 112 | 895.84 |
+| Move 42 | 8 | 64 | 48 | 112 | 895.90 |
+| Move 123 | 6 | 64 | 48 | 112 | 896.60 |
+| Move 163 | 6 | 64 | 48 | 112 | 895.92 |
+
+**The repair improved static compliance and preserved the set of successful launches.** All four pairs passed exactly the same starts as Free 92 and Ring 90. The learned change had the largest mean with misses scored zero. Its two failed static signs exclude it under this protocol.
+
+Under steady torque every gear passed all 32 moving starts, 11 forward starts from rest and five reverse starts from rest. Each miss exceeded 8 nN. Nine also violated clearance. The finer step flagged one additional settling fault on an already failed start for move 42. There were no changes to pass decisions. No drawing qualified for steady torque or for both drives together.
+
+### What changed on the shared successes?
+
+Average the smaller of the two mean torque measurements for each of the 112 shared successes. For work and supply use the 1.25 fs trial on those same starts. The [paired results](../reports/exchange-drive.json) include both steps.
+
+| Drawing | Torque, pN nm | Brake work, eV | Supply, eV |
+| --- | ---: | ---: | ---: |
+| Unchanged step 34 | 1,023.81 | 45.29 | 56.44 |
+| Move 42 | 1,023.88 | 45.30 | 56.45 |
+| Ring 90 | 1,024.78 | 45.48 | 56.98 |
+| Free 92 | 1,025.62 | 45.56 | 57.12 |
+
+The torque difference between move 42 and the unchanged drawing even switched sign under step refinement. Treat the tiny change cautiously. All 1,024 integrations repeated in reverse group order on the Spark, giving the same [records](../reports/exchange-drive.json.gz) across 346,752,000 steps per traversal. The [angle experiment](start-angle.md#did-the-nearer-side-predict-the-outcome) investigates why the cold failures persist.

@@ -52,3 +52,9 @@ python "$task" repeat --root "$RUNS" --workers 4 --plan "$fixed"
 ```
 
 Use `verify` on both traversals with the same `--root` and `--plan` plus `--exchange` and the SHA-256 of the Exchange Drive report. The `record` phase creates new output files. The `check` phase uses the compressed launch summaries and sampled paths without rerunning the integrator.
+
+## Did the nearer side predict the outcome?
+
+**All 32 predictions agreed** with the [original cold torque starts on move 42](exchange-drive.md#did-the-six-carbon-repair-pass). Each position again passed on just one side. The [prediction](https://github.com/NTitterton/atompile/blob/bd09451b0f1b4b9e9e0a43ea0937e83bc3841e5f/docs/start-angle.md#which-side-does-the-unloaded-gear-touch) was recorded while the original drive study was finishing, before reading its results. The [replay test](../tests/test_start_angle_run.py) checks the near-side rule against the signed launch records.
+
+This transfer is narrow. The surface atoms match and the scanned contacts at each tooth pair are identical. A copy of the earlier pass pattern would also be right on every start. Changing the angle itself is a stronger test of the explanation.
