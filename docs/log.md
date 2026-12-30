@@ -4199,3 +4199,7 @@ Published the [trial tables](pair-tables.md) and [twelve GPT-OSS-120B adapters](
 ## 2026-12-30 · Keep the last query in view
 
 The extra line in [Load Feedback](load-feedback.md) puts 269 of 1,024 training prompts over the old 384-token limit. Verified all 450,560 legal continuations on Spark with a 400-token input. The longest actual prompt takes 386 positions. The new test will use the same width for both formats. The answer vocabulary and causal markers match Pair Trial. No text was shortened or removed.
+
+## 2026-12-30 · Check that the only intervention is feedback
+
+On the Spark CPU, regenerated all 3,538,944 training costs, the 1,024 best actions, the 442,368 prior scores and the incumbent costs from the original [trial](pair-trial.md). Confirmed the same digests before fitting the [informed policies](load-feedback.md). The 1,024 prompts now total 392,975 tokens including all markers. The training code uses the existing optimizer and adds position checks for the longer context.

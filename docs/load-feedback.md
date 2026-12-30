@@ -74,3 +74,19 @@ set -- --checkpoints "$CK" --tokens "$tokens" --cache "$WORK/load-feedback-prefi
 python "$job" prefix "$@" --record
 python "$job" prefix "$@" --verify
 ```
+
+## Reproduce the training comparison
+
+Use the [Pair Trial training labels](pair-trial.md) in their original order. Regenerate the costs of 432 proposals per request, the target action and the additive prior. The [training driver](../src/nanollm/workshop/feedback_fit.py) compares their digests with the earlier run before replacing its prompt. Each of the three seeds starts with four supervised passes. Fork a copy of those weights for each of two branches. Give each branch another six passes with the same ordering, learning rate and number of steps. Only one branch trains its own tester.
+
+```sh
+job=scripts/workshop/feedback_fit.py
+training=$(sha256sum reports/pair-trial-training.json | cut -d' ' -f1)
+set -- --checkpoints "$CK" --tokens "$tokens" --training "$training" \
+       --labels "$WORK/pair-trial-labels.i64" --output "$WORK/load-feedback-models"
+python "$job" "$@" --cache "$WORK/load-feedback-prefix" --fit
+python "$job" "$@" --record
+python "$job" "$@" --verify
+```
+
+Use a fresh output path for fitting. Record a new run in a checkout without a fit report. To check an existing training folder against its report, use only the last command. The [CPU audit](../src/nanollm/workshop/feedback_audit.py) reconstructs every objective from saved logits. It checks the unmodified first batch, the two branches’ common initialization, the training order and the total number of examples and updates. Wall time and hardware readings belong to the run that produced the weights.
