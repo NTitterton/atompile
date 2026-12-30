@@ -4937,3 +4937,7 @@ Rebuilt 987 states with 10,739,424 atom records into 156 files (491,613,077 byte
 ## 2026-12-30 · Archive the load sequences
 
 Built and checked 125 files on the Spark (359,195,566 bytes). Recovered 726 states and 7,896,598 atom records, all six path totals, the 96 independent measurements for the additional edits, and each missing step. Rechecked the transferred package digest. The suite passed 146 checks and the separate engine replay passed too. Clarified in the preceding entry that all 88 moves are real edits. The untreated control is outside the menu.
+
+## 2026-12-30 · Change the teeth and keep the interior
+
+The Spark repeated 48 signed static pushes at 1,070 pN nm. Both tooth patterns on Free 92 and Ring 94 passed all eight tests per drawing. Search 296 recovered in every case but always twisted too far, with a minimum of 96.30 mdeg against the upper limit of 40. Free 92 is 2,696.087 Da lighter than Ring 94 for each pattern. This test isolates static compliance. The motion jobs are still running. The suite passed 42 checks with one waiting for the separate motion archive.

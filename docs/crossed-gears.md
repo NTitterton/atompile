@@ -83,3 +83,15 @@ For every start take the smaller measured mean output torque at the two step siz
 The report gives separate rankings for all six drawings, the four new combinations, their two profile 963 parents, and the last two groups together. It keeps exact ties and records a null value for any unsolved budget. Compare each parent to both tooth swaps. Also pair the two earlier drawings on body 296 with their own trials at the higher brake setting. Changes in delivered torque across different brake settings reflect the added load.
 
 To rebuild the joint scores from the individual public receipts run `python scripts/workshop/grade_crossed.py check`. Run the four independent checks on the [925 pN nm proposals](indexed-motion.md), [service parents](service-motion.md), crossed loads and crossed motion before interpreting a new result.
+
+## Which gears returned?
+
+All 48 [signed load tests](../reports/crossed-loads.json) resolved and returned to their starting positions within tolerance. To pass, a gear also has to twist **between 20 and 40 millidegrees**. Each range below uses the deflection in the direction of the applied 1,070 pN nm load, across four opposing sector pairs and both signs.
+
+| Interior | Uniform teeth, mdeg | Indexed teeth, mdeg | Within range, each pattern |
+| --- | ---: | ---: | ---: |
+| Free 92 | 33.66–36.90 | 33.57–36.92 | 8/8 |
+| Ring 94 | 36.38–39.20 | 36.29–39.22 | 8/8 |
+| Search 296 | 96.60–122.08 | 96.30–121.95 | 0/8 |
+
+The same indexed teeth that worked well on Search 296 in a launch test can fit either of the two stiffer interiors without failing these static tests. Free 92 with either tooth pattern saves 2,696.087 Da over Ring 94 and leaves at least 3.08 millidegrees of headroom to the upper limit. Search 296 exceeds that limit even at its smallest deflection. The static result alone cannot tell us whether the launch advantage survives a change of interior.
