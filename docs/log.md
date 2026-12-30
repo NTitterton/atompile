@@ -4427,3 +4427,7 @@ All 795,140 GPT-OSS scores [reproduced exactly](open-exchange.md#does-the-order-
 ## 2026-12-30 · Measure shared nominations once per pass
 
 The [Flexible Exchange vote](flexible-exchange.md#six-starting-gears-and-thirty-edits) produced 30 distinct drawings in 36 submissions. On one gear all trained designer families voted for the same move. Verified both reconstructions and passed 59 tests. One check awaits flexible measurements.
+
+## 2026-12-30 · Keep the trained players fixed
+
+The [new transfer prompt](return-exchange.md#recreate-the-nominations) uses the same weights, answer vocabulary and fitted linear predictor. Checked the inventory, exact scoring and vote reconstruction on the Spark. Passed 38 checks with the GPU decision record pending.

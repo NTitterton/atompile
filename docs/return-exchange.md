@@ -36,3 +36,19 @@ For a new build use a clean output path at `reports/return-exchange-plan.json` a
 ### Material held fixed
 
 The [inventory](../reports/return-exchange-plan.json) contains 28 chain endpoints and 88 distinct resulting drawings. Each retains 7,310 carbons, 3,584 hydrogens and 12,828 carbon–carbon bonds in the follower. Its weakest opposed-sector spring stiffness ranges from 278.327 to 279.418 Å² over these choices. The two builds on the Spark reproduced every carbon index and all 352 rounded spring estimates.
+
+## Recreate the nominations
+
+Use [the same weights and tokenizer](open-exchange.md) as in the original experiment. Leave the initial choices file at its published path to supply the fitted linear coefficients. In a fresh run set `EXCHANGE` to the directory containing `models/fit.json` and set `CHECKPOINTS` to the local checkpoint directory. The two commands for inference load the original model independently and reverse the order of the two requests. They compare the complete record including the unrounded scores and hashes of the cached model states.
+
+```sh
+plan=$(sha256sum reports/return-exchange-plan.json | cut -d' ' -f1)
+job=scripts/workshop/return_players.py
+for mode in record repeat
+do
+    python "$job" "$mode" --plan "$plan" --root "$EXCHANGE" --checkpoints "$CHECKPOINTS"
+done
+python "$job" check --plan "$plan"
+```
+
+The last command alone reconstructs the vote from the recorded scores on CPU. It requires no model files. The entire prompt depends on the parent and the endpoint list. The spring estimates for children enter only the later choice among successful candidates.
