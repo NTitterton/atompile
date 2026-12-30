@@ -124,3 +124,9 @@ python "$script" audit --folder "$folder" --verify \
 ```
 
 Omit `--verify` to generate the first audit in a new checkout.
+
+## Six starting gears and thirty edits
+
+The [published selections](../reports/flexible-exchange-plan.json) cover all six methods on each gear. Of the 36 submissions, 30 give distinct edited gears. In three of the six cases self-play and the uniform opponent proposed the same trade. On `fixed.240319.0488` all three trained designer families proposed the same change. Count each agreement in the per-method totals and once in the number of physical tests.
+
+The three self-play seeds agreed unanimously on one gear. On three gears two seeds picked the same change. On the remaining two, the summed scores broke the tie. Those decisions use only the original list. The [order check](open-exchange.md#does-the-order-of-choices-matter) applies separately to the complete spring test.

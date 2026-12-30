@@ -4423,3 +4423,7 @@ The [Rim Angles archive](https://huggingface.co/datasets/nicktitterton/atompile/
 ## 2026-12-30 · Test the effect of reordering the available repairs
 
 All 795,140 GPT-OSS scores [reproduced exactly](open-exchange.md#does-the-order-of-choices-matter) for matching prompts. With the list reversed the learned-opponent designers chose the same move 181 times across 1,320 comparisons. Committed both presentations and all controls before the grade. The Spark passed 122 checks with four waiting for results or exports.
+
+## 2026-12-30 · Measure shared nominations once per pass
+
+The [Flexible Exchange vote](flexible-exchange.md#six-starting-gears-and-thirty-edits) produced 30 distinct drawings in 36 submissions. On one gear all trained designer families voted for the same move. Verified both reconstructions and passed 59 tests. One check awaits flexible measurements.

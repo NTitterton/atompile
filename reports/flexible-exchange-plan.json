@@ -1,0 +1,1214 @@
+{
+  "version": "flexible-exchange-plan-1",
+  "rules": "8a88c873a9838de10a1e81bfe7f22e22de8ab183e332c65dba52137365d2cba8",
+  "source": {
+    "atompile.flexible_exchange": "69e8b330beafccbacdc3cb13cb8c32621bb78d4f4b427cf4338e66d4f8fa4ac1",
+    "atompile.exchange_strategy": "63e9e63a7c1a587946bc4b8bbc588258fc684413b1ae7ef1535a79087047756f",
+    "atompile.open_exchange": "8c62d46c92289d608a556928ae731018a7c7c97a7bc14b6787f02c29509b08c3",
+    "atompile.exchange_choices": "ade1ddb34aec46b55d50f4a6946038474223b3ff0b0a7ecf44b16ee0efc9ae0e",
+    "atompile.exchange_panels": "c700d4cd9514a2438ce64ea5e871da441ead236abfec206372519f822be833ee",
+    "atompile.sector_flex": "342ae6d9bc719fdeb9035614569dd8425d4cc59a6dc702dcb4b34cd81eccf998",
+    "atompile.rim_recovery": "e2dae931a4a5e3b4c68054e1d9e78d54447a4d651a960b6dca7320205baf3084",
+    "nanollm.workshop.flex_panel": "b0c85fced61e7a310b4226ea22ad916e1941086b820c685e13c4340e09c000a6",
+    "nanollm.workshop.chain_pairs": "a92b29ff3f616f81038f87cfff87d0052b150dcda999ba84084cabc76e8a7a4e",
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "nanollm.workshop.patches": "ea3978f18f921b1e66dc0d93903e603a415716753cf8e503f00201751d2c44a6",
+    "nanollm.workshop.sector_inputs": "536792abd94521f1b4c4dcbda77c54317cf43436a503c89156769a732b92fc14",
+    "nanollm.workshop.flexible_exchange": "62a5ebbfffff1557f948e3fc0b7b0c40e202ede95cbb968553891d7a362b521d"
+  },
+  "selector": "eaf1e23a50e9dcb9ac1fed87d1949d68ac86d58358fdd236cbe54e0d5b3051f5",
+  "selection": "5a644750084ca8393c1590e5e359bdb0edc18ac1e1c637bebc0a4b498d96d0a5",
+  "choices": "b4d5ce1536361d48f56b7d722c925ef342d7b0981da32741374ea65ccfc773ba",
+  "models": "8559bb7a32e6927bd92a83aa331ec0c09e48436f373d905fedc144a94e60908e",
+  "submitted": [
+    {
+      "id": "fixed.240317.0420",
+      "moves": {
+        "base": 105,
+        "supervised": 231,
+        "direct": 226,
+        "league": 213,
+        "estimate": 211,
+        "linear": 2
+      },
+      "votes": {
+        "supervised": {
+          "move": 231,
+          "nominations": [
+            233,
+            231,
+            212
+          ],
+          "votes": 1,
+          "summed_logits": [
+            23.36396872997284,
+            24.525643587112427,
+            24.160035133361816
+          ]
+        },
+        "direct": {
+          "move": 226,
+          "nominations": [
+            226,
+            231,
+            213
+          ],
+          "votes": 1,
+          "summed_logits": [
+            75.27457904815674,
+            72.65174150466919,
+            71.8348445892334
+          ]
+        },
+        "league": {
+          "move": 213,
+          "nominations": [
+            213,
+            24,
+            213
+          ],
+          "votes": 2,
+          "summed_logits": [
+            70.38281536102295,
+            67.03745079040527,
+            70.38281536102295
+          ]
+        }
+      },
+      "changes": {
+        "2": {
+          "move": 2,
+          "remove": [
+            44,
+            45,
+            52,
+            56,
+            274,
+            275,
+            281,
+            285
+          ],
+          "fill": [
+            2584,
+            2585,
+            2588,
+            2591,
+            2592,
+            2595,
+            2596,
+            2598
+          ],
+          "carbon_sha256": "8a54fab3636b981e75a1d88ccf1ac4dd361e3cadd6e9c9afb0199b58424fdb08",
+          "drawing": {
+            "numbers": "686d2f3bfbc95d9b401070ae71c68598d36eee7b74f079b1cc66641c3930c539",
+            "xyz": "c48fa1863ae3390fd1268f22bd9042a686f7edd9c64ea16f88ca908b7c90fc96",
+            "bonds": "1ca4d1ed9d3fc29e59468b570c97bb41643481b878cf9123f450e9d02bbb7d4e"
+          }
+        },
+        "105": {
+          "move": 105,
+          "remove": [
+            1506,
+            1512
+          ],
+          "fill": [
+            2945,
+            2948
+          ],
+          "carbon_sha256": "34c726027e5d7a7d3cec2ef0bd88cad5905ea99cc4545c753c180ea79dc60aeb",
+          "drawing": {
+            "numbers": "686d2f3bfbc95d9b401070ae71c68598d36eee7b74f079b1cc66641c3930c539",
+            "xyz": "c9946f1c465e4cbb51fa3d2a1fb6c14cd4e61bf5a96d20e52d91cfcd3f4f7ef8",
+            "bonds": "2b8bf020eee710af1fc5f7d82808d18384d8bb7ef091d341a8f4e72fe1eb65ee"
+          }
+        },
+        "211": {
+          "move": 211,
+          "remove": [
+            1762,
+            1763,
+            1769,
+            1773,
+            1936,
+            1937,
+            1944,
+            1948
+          ],
+          "fill": [
+            2840,
+            2841,
+            2844,
+            2846,
+            2850,
+            2851,
+            2853,
+            2855
+          ],
+          "carbon_sha256": "a66b47ac1ad62797999b47bf4ff70bc05c1cc663b3fc0f362674299244b34578",
+          "drawing": {
+            "numbers": "686d2f3bfbc95d9b401070ae71c68598d36eee7b74f079b1cc66641c3930c539",
+            "xyz": "e36ef19c3b6a923162d6c7e07477d145b9d9248488b4a3f2eb75b378cb8b1191",
+            "bonds": "6bc384c400bc570d95a8cd473b3a65b1caebbaf4eec5e2eeed17a25ce7eb15d1"
+          }
+        },
+        "213": {
+          "move": 213,
+          "remove": [
+            1828,
+            1829,
+            1830,
+            1831,
+            1834,
+            1835,
+            1838,
+            1839
+          ],
+          "fill": [
+            144,
+            145,
+            146,
+            147,
+            150,
+            151,
+            154,
+            155
+          ],
+          "carbon_sha256": "bf4a55d75eb18e273ef0e5e7c19bb376ffc7a05ef239a3fd8b5bf2819aa324af",
+          "drawing": {
+            "numbers": "686d2f3bfbc95d9b401070ae71c68598d36eee7b74f079b1cc66641c3930c539",
+            "xyz": "a2d4cdd76d594180b6b84e1729292fa057b26eadde5d460c653b194ad9d15b0d",
+            "bonds": "93860906988722946f1a6a7db6a22724f3c757318032025fe4e7e5d6977bccaa"
+          }
+        },
+        "226": {
+          "move": 226,
+          "remove": [
+            2032,
+            2033,
+            2034,
+            2035,
+            2038,
+            2039,
+            2042,
+            2043
+          ],
+          "fill": [
+            144,
+            145,
+            146,
+            147,
+            150,
+            151,
+            154,
+            155
+          ],
+          "carbon_sha256": "a6dcd969ae41f77f8475b02e249f900db9e8d2107f1e1524641a30aba00bd2c0",
+          "drawing": {
+            "numbers": "686d2f3bfbc95d9b401070ae71c68598d36eee7b74f079b1cc66641c3930c539",
+            "xyz": "8167346c5c6743ec6e558ac28591360dbaa2f206e568b901db6992c2196f9a41",
+            "bonds": "517b4ae7d3826fb1907965932cdc59c2f8dbc5d58182f9049400cc99c8319588"
+          }
+        },
+        "231": {
+          "move": 231,
+          "remove": [
+            2032,
+            2033,
+            2034,
+            2035,
+            2038,
+            2039,
+            2042,
+            2043
+          ],
+          "fill": [
+            2206,
+            2207,
+            2213,
+            2217,
+            2225,
+            2226,
+            2230,
+            2235
+          ],
+          "carbon_sha256": "174eff00d8c3ad26977f6395d72758fdb920c4610bc397ebe7f96ea7f943d3fa",
+          "drawing": {
+            "numbers": "686d2f3bfbc95d9b401070ae71c68598d36eee7b74f079b1cc66641c3930c539",
+            "xyz": "d04b150f9dff2fa806e538ebe419b0c942a82aac9991ce92a78feb10ddd8498f",
+            "bonds": "1c4df9ee8f0c70241f7d5987b4e244bc0dea64efc0bf15093868a4017caa14a0"
+          }
+        }
+      }
+    },
+    {
+      "id": "fixed.240318.0348",
+      "moves": {
+        "base": 322,
+        "supervised": 325,
+        "direct": 257,
+        "league": 257,
+        "estimate": 15,
+        "linear": 33
+      },
+      "votes": {
+        "supervised": {
+          "move": 325,
+          "nominations": [
+            325,
+            367,
+            266
+          ],
+          "votes": 1,
+          "summed_logits": [
+            23.466230511665344,
+            18.918232321739197,
+            23.39602494239807
+          ]
+        },
+        "direct": {
+          "move": 257,
+          "nominations": [
+            324,
+            257,
+            108
+          ],
+          "votes": 1,
+          "summed_logits": [
+            66.28128051757812,
+            72.52624225616455,
+            71.68056011199951
+          ]
+        },
+        "league": {
+          "move": 257,
+          "nominations": [
+            321,
+            257,
+            257
+          ],
+          "votes": 2,
+          "summed_logits": [
+            64.83256578445435,
+            72.34971380233765,
+            72.34971380233765
+          ]
+        }
+      },
+      "changes": {
+        "15": {
+          "move": 15,
+          "remove": [
+            144,
+            145,
+            146,
+            147,
+            150,
+            151,
+            154,
+            155
+          ],
+          "fill": [
+            1610,
+            1611,
+            1617,
+            1621,
+            1629,
+            1630,
+            1634,
+            1639
+          ],
+          "carbon_sha256": "3ed8e9f677a817cf6972dbc4e1c06296260ceeee56a378c632ff219a244c67c5",
+          "drawing": {
+            "numbers": "85dfbf403ad211d081a28b9096264a932c5152d01b4d9ba002b542aea15cdb27",
+            "xyz": "bcdcb1b5d6d3bd90fb3584e58368b6497ea279cdff2d4b93b21ed3249cca5b90",
+            "bonds": "38bb2c42513a829d881c829d86896de72048f4d3299dfb3d9867d69392732313"
+          }
+        },
+        "33": {
+          "move": 33,
+          "remove": [
+            172,
+            173,
+            180,
+            184,
+            434,
+            435,
+            441,
+            445
+          ],
+          "fill": [
+            2728,
+            2729,
+            2736,
+            2740,
+            2748,
+            2751,
+            2755,
+            2758
+          ],
+          "carbon_sha256": "296144790761366d71929364d6cc2cb0176f40299da30e0daefcb05eb7f598c8",
+          "drawing": {
+            "numbers": "85dfbf403ad211d081a28b9096264a932c5152d01b4d9ba002b542aea15cdb27",
+            "xyz": "bd25f73cfdd9ad4962d15d0b16f6541b2f384e50f2389c0a90f70a0ee62e68e6",
+            "bonds": "aa1b00633cca2f29fa9d7e0dd19102a761d665d1c707782e3e72778788ae9044"
+          }
+        },
+        "257": {
+          "move": 257,
+          "remove": [
+            1762,
+            1763,
+            1769,
+            1773,
+            1936,
+            1937,
+            1944,
+            1948
+          ],
+          "fill": [
+            752,
+            753,
+            756,
+            759,
+            760,
+            763,
+            764,
+            766
+          ],
+          "carbon_sha256": "a4a4e7b4aa3036e2c6d0b6c571bd6b3f276b495e6519c6e53c5940c9e47bb7af",
+          "drawing": {
+            "numbers": "85dfbf403ad211d081a28b9096264a932c5152d01b4d9ba002b542aea15cdb27",
+            "xyz": "4cc1c1f0fa3e1fd86986f34e5c54e384419ca72e5fe1207dc4e0885ee48ed48a",
+            "bonds": "99a27fdf8c755b13e6ce6860987eabd8d26a2f4101308d7532fa343306b3652b"
+          }
+        },
+        "322": {
+          "move": 322,
+          "remove": [
+            2220,
+            2221,
+            2224,
+            2227,
+            2228,
+            2231,
+            2232,
+            2234
+          ],
+          "fill": [
+            176,
+            177,
+            178,
+            179,
+            182,
+            183,
+            186,
+            187
+          ],
+          "carbon_sha256": "9c7389336397a98007802daca0770b940541e75f662c186c14f45b97075df71d",
+          "drawing": {
+            "numbers": "85dfbf403ad211d081a28b9096264a932c5152d01b4d9ba002b542aea15cdb27",
+            "xyz": "d78500e89277c38c8eefb16de4004f6bdc01482b9cfb57d422d7c137e501902f",
+            "bonds": "8a0dfd7036e23759b5d4c7fd9547d6eec29633e65c1767d16935989793e6a688"
+          }
+        },
+        "325": {
+          "move": 325,
+          "remove": [
+            2220,
+            2221,
+            2224,
+            2227,
+            2228,
+            2231,
+            2232,
+            2234
+          ],
+          "fill": [
+            928,
+            929,
+            936,
+            940,
+            948,
+            951,
+            955,
+            958
+          ],
+          "carbon_sha256": "1499ec5b363aa90961de3f37277c9aaded026203bf801378d75441749005a631",
+          "drawing": {
+            "numbers": "85dfbf403ad211d081a28b9096264a932c5152d01b4d9ba002b542aea15cdb27",
+            "xyz": "460490043b121542bb7375b55aab1550275bb0b502fff5108f44d46d45056920",
+            "bonds": "bdbf10e21a60b9d9d2ae5628ac9240b7fd2d0e5bc71c4446615180b98e8912d1"
+          }
+        }
+      }
+    },
+    {
+      "id": "fixed.240319.0488",
+      "moves": {
+        "base": 190,
+        "supervised": 136,
+        "direct": 136,
+        "league": 136,
+        "estimate": 158,
+        "linear": 9
+      },
+      "votes": {
+        "supervised": {
+          "move": 136,
+          "nominations": [
+            136,
+            136,
+            136
+          ],
+          "votes": 3,
+          "summed_logits": [
+            25.954142212867737,
+            25.954142212867737,
+            25.954142212867737
+          ]
+        },
+        "direct": {
+          "move": 136,
+          "nominations": [
+            136,
+            130,
+            136
+          ],
+          "votes": 2,
+          "summed_logits": [
+            76.37832164764404,
+            73.81180238723755,
+            76.37832164764404
+          ]
+        },
+        "league": {
+          "move": 136,
+          "nominations": [
+            136,
+            130,
+            136
+          ],
+          "votes": 2,
+          "summed_logits": [
+            74.04349422454834,
+            68.7299132347107,
+            74.04349422454834
+          ]
+        }
+      },
+      "changes": {
+        "9": {
+          "move": 9,
+          "remove": [
+            174,
+            175,
+            181,
+            185,
+            1856,
+            1857,
+            1864,
+            1868
+          ],
+          "fill": [
+            400,
+            401,
+            408,
+            412,
+            642,
+            643,
+            649,
+            653
+          ],
+          "carbon_sha256": "82f45437644169d8707a41adbf93bc3c1d4be1f3551eb9e6ffb2a477a88121d8",
+          "drawing": {
+            "numbers": "ab0ad061e4f2c5c2b73038be4276b72cc0890b1423ae9d2c8a718363c0b21c10",
+            "xyz": "47848b81333732f7f09f0a32b1ba00dd35ea7b846fb1f6e23d93ab87649efdbd",
+            "bonds": "cf39f1501fffb44f05b1fb1f2c41372fd04001745a2fbb9f2800a013492a2d82"
+          }
+        },
+        "136": {
+          "move": 136,
+          "remove": [
+            2014,
+            2015,
+            2021,
+            2025,
+            2033,
+            2034,
+            2038,
+            2043
+          ],
+          "fill": [
+            140,
+            141,
+            148,
+            152,
+            402,
+            403,
+            409,
+            413
+          ],
+          "carbon_sha256": "ea3ebf37d0b8b9ea44e92d3852eb4779cc97e32ae96911b1fa2a7dc4bb969590",
+          "drawing": {
+            "numbers": "ab0ad061e4f2c5c2b73038be4276b72cc0890b1423ae9d2c8a718363c0b21c10",
+            "xyz": "545945167961a6fc9375ecee1da7d8e4b6978859824ad6eb95db642f6a4f747a",
+            "bonds": "7497880409a292d54f0533ab47e24bd628ea879d513be3ce5daa19171a83bd18"
+          }
+        },
+        "158": {
+          "move": 158,
+          "remove": [
+            2032,
+            2033,
+            2034,
+            2035,
+            2038,
+            2039,
+            2042,
+            2043
+          ],
+          "fill": [
+            1594,
+            1595,
+            1597,
+            1598,
+            1601,
+            1602,
+            1605,
+            1607
+          ],
+          "carbon_sha256": "34f117531bd8216868a553352d272f48b3adf80aebdb0800a9034f93327f9f9b",
+          "drawing": {
+            "numbers": "ab0ad061e4f2c5c2b73038be4276b72cc0890b1423ae9d2c8a718363c0b21c10",
+            "xyz": "f7d2755678b3b00607c2020e2563d16aba46549913c0711a83500abf0d7631c8",
+            "bonds": "d32378fde3f8c1e9851121f2dec7b217d7d0d318b3340f3040d6d5f52254b2ea"
+          }
+        },
+        "190": {
+          "move": 190,
+          "remove": [
+            2952,
+            2953,
+            2954,
+            2955,
+            2956,
+            2957,
+            2958,
+            2959
+          ],
+          "fill": [
+            1748,
+            1749,
+            1750,
+            1751,
+            1754,
+            1755,
+            1758,
+            1759
+          ],
+          "carbon_sha256": "b5983654669430685a7475b72f3f34cc4fbe0d252db0adf2f2b36d9cf08e6a15",
+          "drawing": {
+            "numbers": "7a5ec5e02a1d26529302e0d6b4de03fdf3a8ed97c2e5d89dd80e3421dfe86ffa",
+            "xyz": "75ef16a4da2cdce06c8aad3708930f805f3ad588c742aa94ccc69f68c102efa9",
+            "bonds": "9df93923579c2422c5947d55a39e772413a5b4613a11908070a15e2fdfb9320b"
+          }
+        }
+      }
+    },
+    {
+      "id": "updated.240317.0412",
+      "moves": {
+        "base": 11,
+        "supervised": 94,
+        "direct": 26,
+        "league": 94,
+        "estimate": 187,
+        "linear": 201
+      },
+      "votes": {
+        "supervised": {
+          "move": 94,
+          "nominations": [
+            235,
+            94,
+            218
+          ],
+          "votes": 1,
+          "summed_logits": [
+            15.943108797073364,
+            17.515889704227448,
+            15.615494012832642
+          ]
+        },
+        "direct": {
+          "move": 26,
+          "nominations": [
+            26,
+            94,
+            235
+          ],
+          "votes": 1,
+          "summed_logits": [
+            52.395193099975586,
+            42.81231915950775,
+            46.699148416519165
+          ]
+        },
+        "league": {
+          "move": 94,
+          "nominations": [
+            170,
+            94,
+            16
+          ],
+          "votes": 1,
+          "summed_logits": [
+            38.44120740890503,
+            40.04774034023285,
+            38.73027420043945
+          ]
+        }
+      },
+      "changes": {
+        "11": {
+          "move": 11,
+          "remove": [
+            400,
+            401,
+            408,
+            412,
+            420,
+            423,
+            427,
+            430
+          ],
+          "fill": [
+            176,
+            177,
+            178,
+            179,
+            182,
+            183,
+            186,
+            187
+          ],
+          "carbon_sha256": "4317b634bf67957b5e3e7441feacd9291c57bc088883610439ea62b100fe6e0e",
+          "drawing": {
+            "numbers": "14746f4dbd41941268fe69457470d5a52d0a7dd86eac23da60c45f36e4f99e45",
+            "xyz": "6908335e024a090def9f434484db0bda7f50eefb0589eaa40ee95c4ae69d4fcd",
+            "bonds": "28fd2b08bbca437833e48a2bee1c442f020f168825ef8887aafa486cd0eb19a9"
+          }
+        },
+        "26": {
+          "move": 26,
+          "remove": [
+            516,
+            523
+          ],
+          "fill": [
+            1701,
+            1704
+          ],
+          "carbon_sha256": "ac2c072e95e67d44fb3d8093dd29f75c4db946c31e2f9f53af93fc7a596ad9bb",
+          "drawing": {
+            "numbers": "72cd3219c03157444b4889bb9a8ccd89f61339fc324afd0d55444c6a60c02d57",
+            "xyz": "9ab4e814bc8f3a09a3f61de341f1b4f8fc28223b631d4438bd4154bbebd3dc3a",
+            "bonds": "62c4ae128b99e3571d967524fb2f7621ff5f56752dfbe9d1ed1231a1df65b87b"
+          }
+        },
+        "94": {
+          "move": 94,
+          "remove": [
+            912,
+            913,
+            920,
+            924,
+            932,
+            935,
+            939,
+            942
+          ],
+          "fill": [
+            656,
+            657,
+            664,
+            668,
+            676,
+            679,
+            683,
+            686
+          ],
+          "carbon_sha256": "c5612818f909af3486bb77e1f13d3372c026995c984f0d100381a2c18e3b768a",
+          "drawing": {
+            "numbers": "14746f4dbd41941268fe69457470d5a52d0a7dd86eac23da60c45f36e4f99e45",
+            "xyz": "a31e99e2e0745fe41d5352092f86087212d56706385ac06acbe4c515c6809d08",
+            "bonds": "4f502a66a654231d108972e430cc8d1d9719dd21f10d15c6f940fc687ecc0c20"
+          }
+        },
+        "187": {
+          "move": 187,
+          "remove": [
+            1938,
+            1939,
+            1941,
+            1942,
+            1945,
+            1946,
+            1949,
+            1951
+          ],
+          "fill": [
+            290,
+            291,
+            297,
+            301,
+            309,
+            310,
+            314,
+            319
+          ],
+          "carbon_sha256": "828d81eb998ff6ad963eaa236b4b2f46cf7a4f29a58ddc08930d5d616147e516",
+          "drawing": {
+            "numbers": "14746f4dbd41941268fe69457470d5a52d0a7dd86eac23da60c45f36e4f99e45",
+            "xyz": "279f015dfcfb60f5e4217bb85445d0396f849813798b25ca5e5f4cc7f65989d0",
+            "bonds": "7bacc24b9b8a90e82e069304c968a2aa40c30a3294abc4132b6b551ec78b81ea"
+          }
+        },
+        "201": {
+          "move": 201,
+          "remove": [
+            2030,
+            2031,
+            2037,
+            2041,
+            2049,
+            2050,
+            2054,
+            2059
+          ],
+          "fill": [
+            418,
+            419,
+            421,
+            422,
+            425,
+            426,
+            429,
+            431
+          ],
+          "carbon_sha256": "9bdce77c12d1ed42802d8ee79ab58973266b1d428ae3df7814ccca7b7c68b4ac",
+          "drawing": {
+            "numbers": "14746f4dbd41941268fe69457470d5a52d0a7dd86eac23da60c45f36e4f99e45",
+            "xyz": "b44be93029fd66963b09fd8aedecdefce77371481111ac983796fd37979c7735",
+            "bonds": "c850bd6d18fa832ca99c6620dd6a0297f543fc3fa89230da7e912b7804530f67"
+          }
+        }
+      }
+    },
+    {
+      "id": "updated.240318.0134",
+      "moves": {
+        "base": 0,
+        "supervised": 1,
+        "direct": 83,
+        "league": 83,
+        "estimate": 21,
+        "linear": 21
+      },
+      "votes": {
+        "supervised": {
+          "move": 1,
+          "nominations": [
+            1,
+            1,
+            1
+          ],
+          "votes": 3,
+          "summed_logits": [
+            23.14690351486206,
+            23.14690351486206,
+            23.14690351486206
+          ]
+        },
+        "direct": {
+          "move": 83,
+          "nominations": [
+            1,
+            83,
+            83
+          ],
+          "votes": 2,
+          "summed_logits": [
+            51.76527690887451,
+            56.00331926345825,
+            56.00331926345825
+          ]
+        },
+        "league": {
+          "move": 83,
+          "nominations": [
+            83,
+            83,
+            83
+          ],
+          "votes": 3,
+          "summed_logits": [
+            54.47516465187073,
+            54.47516465187073,
+            54.47516465187073
+          ]
+        }
+      },
+      "changes": {
+        "0": {
+          "move": 0,
+          "remove": [
+            30,
+            31,
+            37,
+            41,
+            49,
+            50,
+            54,
+            59
+          ],
+          "fill": [
+            92,
+            93,
+            100,
+            104,
+            322,
+            323,
+            329,
+            333
+          ],
+          "carbon_sha256": "92367f722c73bd7a19de5f7584705dc7c5ab78b8c517cf1f7ff436fb5ae0d86d",
+          "drawing": {
+            "numbers": "f703ef6ce447ca8ce2739f69469955fd731cf39d4d4b51b457376d2f8a60b803",
+            "xyz": "f71f79d3c68713a57d743640d2657db1e23e2116a8f571230fe4fd6ead46462e",
+            "bonds": "f35ac4eed00d93fb13aba990b1d6f032c4ccd995c70566cf94ba26e72a34992d"
+          }
+        },
+        "1": {
+          "move": 1,
+          "remove": [
+            30,
+            31,
+            37,
+            41,
+            49,
+            50,
+            54,
+            59
+          ],
+          "fill": [
+            94,
+            95,
+            101,
+            105,
+            1776,
+            1777,
+            1784,
+            1788
+          ],
+          "carbon_sha256": "7282ac8b191a743430fd9a0182d1b204d21a9afc2dcd91a9570f862efa2a49be",
+          "drawing": {
+            "numbers": "f703ef6ce447ca8ce2739f69469955fd731cf39d4d4b51b457376d2f8a60b803",
+            "xyz": "3ca56dc6f0bc946a24c03b9f1f5885017ef30c076315d5709085189f0d766575",
+            "bonds": "84fcc0a71f1fa14211886f820a6923e485b4e3cc9e6802bddd4c94ab469e0335"
+          }
+        },
+        "21": {
+          "move": 21,
+          "remove": [
+            174,
+            185,
+            1856,
+            1857,
+            1864,
+            1868,
+            1876,
+            1883
+          ],
+          "fill": [
+            656,
+            657,
+            664,
+            668,
+            676,
+            679,
+            683,
+            686
+          ],
+          "carbon_sha256": "c36ec90b1eabb9ab66fba8f95e75e162c44e18aa1d077565b16de096e8522e2e",
+          "drawing": {
+            "numbers": "f703ef6ce447ca8ce2739f69469955fd731cf39d4d4b51b457376d2f8a60b803",
+            "xyz": "6cf759c48769607646988868a9db1c7f141f1caefa1cf4730e965a1cc01a45c8",
+            "bonds": "1c5edcb0b80374d6257a00711b93c4f04fb42266712f20242f3a21d19d125d43"
+          }
+        },
+        "83": {
+          "move": 83,
+          "remove": [
+            1296,
+            1297,
+            1304,
+            1308,
+            1316,
+            1319,
+            1323,
+            1326
+          ],
+          "fill": [
+            94,
+            95,
+            101,
+            105,
+            1776,
+            1777,
+            1784,
+            1788
+          ],
+          "carbon_sha256": "478f1dbc5dda5158d5c353351f970dfb7dd50a9752d88a0fe96769f7bd8ac695",
+          "drawing": {
+            "numbers": "f703ef6ce447ca8ce2739f69469955fd731cf39d4d4b51b457376d2f8a60b803",
+            "xyz": "d50b0e9bf59ab702eff4cfbf5608db5121126297ff369412d433bd43f18a923b",
+            "bonds": "0ce8971e929ed9d670c83ef5e284df45799ac4233febf52016fa39d0d0956609"
+          }
+        }
+      }
+    },
+    {
+      "id": "updated.240319.0164",
+      "moves": {
+        "base": 72,
+        "supervised": 44,
+        "direct": 61,
+        "league": 264,
+        "estimate": 99,
+        "linear": 9
+      },
+      "votes": {
+        "supervised": {
+          "move": 44,
+          "nominations": [
+            44,
+            85,
+            44
+          ],
+          "votes": 2,
+          "summed_logits": [
+            22.14204168319702,
+            17.45152723789215,
+            22.14204168319702
+          ]
+        },
+        "direct": {
+          "move": 61,
+          "nominations": [
+            61,
+            260,
+            282
+          ],
+          "votes": 1,
+          "summed_logits": [
+            55.504390478134155,
+            50.08949565887451,
+            48.604811668395996
+          ]
+        },
+        "league": {
+          "move": 264,
+          "nominations": [
+            61,
+            264,
+            282
+          ],
+          "votes": 1,
+          "summed_logits": [
+            52.080875396728516,
+            53.57900404930115,
+            45.72536873817444
+          ]
+        }
+      },
+      "changes": {
+        "9": {
+          "move": 9,
+          "remove": [
+            108,
+            109,
+            116,
+            120,
+            338,
+            339,
+            345,
+            349
+          ],
+          "fill": [
+            1922,
+            1923,
+            1925,
+            1926,
+            1929,
+            1930,
+            1933,
+            1935
+          ],
+          "carbon_sha256": "b2ef82ef3c078ca34ce317bccce14090e58ad6d3d0710f7cbb972cb16caffaf9",
+          "drawing": {
+            "numbers": "89cfd80f5637adc469abdda9d399d4ca5aa6fe7e0c4ccf44374f6bb65be822a3",
+            "xyz": "3177a80ff0a5dc8d8110347a6d8c7b41b4c109bc2856600e466435d21116407d",
+            "bonds": "dca1696073cf7c894286bbec59ff339169dfaf15510e44aec5cd4ad0911023ac"
+          }
+        },
+        "44": {
+          "move": 44,
+          "remove": [
+            252,
+            253,
+            254,
+            255,
+            261,
+            262,
+            266,
+            271
+          ],
+          "fill": [
+            2316,
+            2317,
+            2324,
+            2328,
+            2336,
+            2339,
+            2343,
+            2346
+          ],
+          "carbon_sha256": "4c6911bf1b434a830e0a79c1f349b085e834699144bfe5adab232d30a69eb294",
+          "drawing": {
+            "numbers": "5d2aff23eb94f43fb10755524217368ed3bd8c644fdb7794ca46ccdf821abaea",
+            "xyz": "c6dfb5d58bcea60f985e2612377e0df76b612d30ef16c1be5a427386ae7f5659",
+            "bonds": "4a3a0ac9b0168020484c1407ec3683b4cfbe48d5ed791c1be07c1759737090d2"
+          }
+        },
+        "61": {
+          "move": 61,
+          "remove": [
+            252,
+            255,
+            259,
+            261,
+            262,
+            265,
+            266,
+            271
+          ],
+          "fill": [
+            2224,
+            2225,
+            2226,
+            2227,
+            2230,
+            2231,
+            2234,
+            2235
+          ],
+          "carbon_sha256": "939cdb0ef016a429f1acb606ac7fc89644c0a614fc77feabf395ce9ded74dc33",
+          "drawing": {
+            "numbers": "fecc378f83dbe87ea6108dbe02ad99aead70b357b7d0eb4e74d8f66671e26676",
+            "xyz": "ca289e80aa5ed076691e0b05732072bf4233a1c10aad80d1ba42a33087545c86",
+            "bonds": "b0e30e8399417bd4036449e62a8f2b50b4770a1c66421ec1d536c7ea64279eb3"
+          }
+        },
+        "72": {
+          "move": 72,
+          "remove": [
+            253,
+            254,
+            258,
+            261,
+            262,
+            266,
+            269,
+            271
+          ],
+          "fill": [
+            544,
+            545,
+            552,
+            556,
+            754,
+            755,
+            761,
+            765
+          ],
+          "carbon_sha256": "107c2b8b7be8da68a430e9cec4ad19192369d959d47584c05b551e9dd3735c74",
+          "drawing": {
+            "numbers": "fecc378f83dbe87ea6108dbe02ad99aead70b357b7d0eb4e74d8f66671e26676",
+            "xyz": "3dc98be002f011b32e1b56417ca2739ae90ffc5d8ce879cfa696391e2d3d6d4e",
+            "bonds": "d3d296209bf5f803b1cf41c937b8c6be9a11715844b2250de376644280864531"
+          }
+        },
+        "99": {
+          "move": 99,
+          "remove": [
+            258,
+            259,
+            261,
+            262,
+            265,
+            266,
+            269,
+            271
+          ],
+          "fill": [
+            2108,
+            2109,
+            2116,
+            2120,
+            2128,
+            2131,
+            2135,
+            2138
+          ],
+          "carbon_sha256": "b05cc187a15d199eefec9d8829dd01d75acc83fe70c97ffa724c4985d859102b",
+          "drawing": {
+            "numbers": "89cfd80f5637adc469abdda9d399d4ca5aa6fe7e0c4ccf44374f6bb65be822a3",
+            "xyz": "c593e1ba3b833d66f8015710a1950e0585550c1a51bf0bac9a4bfb27bb2a7cc2",
+            "bonds": "a21d399b69999a51d1fff07b4d6f21401b8f46c62ba3cd8067273ac1ef6e09f3"
+          }
+        },
+        "264": {
+          "move": 264,
+          "remove": [
+            2008,
+            2009,
+            2010,
+            2011,
+            2204,
+            2205,
+            2212,
+            2216
+          ],
+          "fill": [
+            9766,
+            9767,
+            9768,
+            9769,
+            9771,
+            9772,
+            9774,
+            9775
+          ],
+          "carbon_sha256": "bc105ac74d0efb05af2821e9f8621298b6bb7ed4e3b500c6fa06cbbde07a9717",
+          "drawing": {
+            "numbers": "c09d892b4d50922624692196846c0a440206968baea1e3d850e32b036c58a399",
+            "xyz": "d7c2364cd1036feafa362290bf95af5ec1e5a987db6e18e44bd0b35a0ca428e3",
+            "bonds": "2013da7170b8e7722c9a5be5cc3f47b2e20595e7c029039a3a3f51a8c28bf1fd"
+          }
+        }
+      }
+    }
+  ],
+  "distinct": 30
+}
