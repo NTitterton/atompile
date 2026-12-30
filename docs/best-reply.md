@@ -118,3 +118,16 @@ The [twelve new adapters](../reports/best-reply-fit.json) each ran 384 updates. 
 | With the load cue | 49.269 | 60.869 | 61.077 | 61.045 | 61.194 |
 
 All entries use (pN nm)² averaged over 1,024 training requests and three seeds. Rejected edits count as zero. The difference between reinforcement objectives was small beside the improvement over supervision. These figures cover training requests only. The comparison on unfamiliar shaft and phase settings is a separate test.
+
+## Which proposals changed?
+
+The [saved choices](../reports/best-reply-choices.json) cover 960 requests. Each row below compares the same prompt and seed on each request across all three seeds, giving 2,880 decisions. These are counts of **different edits proposed**, before the acceptance test. A request can change its proposal without changing the installed gear.
+
+| Prompt | Reward | Different from self-play | Different from additive |
+| --- | --- | ---: | ---: |
+| Plain | Best reply | 249 | 2,266 |
+| Plain | Improvement alone | 229 | 2,248 |
+| Load cue | Best reply | 331 | 2,267 |
+| Load cue | Improvement alone | 266 | 2,282 |
+
+The two new objectives disagreed with each other 262 times on the plain prompt and 242 times with the load cue. The Spark repeated all 8,309,760 output logits exactly. No top choice tied across the twelve designers. The [earlier submissions](load-feedback.md#which-choices-changed-before-scoring) and these choices were committed before using any new test scores.

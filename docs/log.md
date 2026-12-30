@@ -4591,3 +4591,7 @@ The Spark compared 19,026 sampled records, 126 dynamic endpoints and 60 static s
 ## 2026-12-30 · Recover the same atoms, velocities and internal forces
 
 The [restart check](same-temperature.md#reproduce-the-drive-comparison) recovered the exact generalized and Cartesian starting states on all three heated gears. It agreed on the initial energy, projected moment and velocities as well. The Spark passed 100 tests, including a stopped synthetic branch and the earlier step comparison in place of a new measurement. One test awaits both passes of the shorter drives.
+
+## 2026-12-30 · A stronger training opponent changes about one edit in ten
+
+The [twelve new policies](best-reply.md#which-proposals-changed) chose 95 distinct gear patterns over the 960 requests. Best reply changed 580 of 5,760 proposals relative to self-play, pooling both prompts. Store all choices before grading. The two traversals agreed exactly on the Spark. There were 40 passing tests and three waiting for grades.
