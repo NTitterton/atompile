@@ -250,3 +250,11 @@ The [training record](../reports/exchange-fit.json) covers three seeds with 996 
 Both forms of reinforcement learning raised the pass count over supervision in each seed. Self-play gained just 15 passes overall compared with the uniform sector, with one tie between methods at the seed level. The learned testers put the highest probability on sector 1 for 678, 522 and 579 drawings, respectively. Across drawings each selected all eight sectors at least once. The mean probability of the favorite in each run stayed between 15% and 16%. Training used the whole distribution.
 
 The Spark ran 3,024 optimizer steps across the three seeds. The two passes over the saved training traces agreed with the recorded objective means within 9 × 10⁻¹⁶. These counts describe moves on training drawings. Generalization to new trades and transfer to flexible carbon are separate questions.
+
+## Does the order of choices matter?
+
+The [submitted choices](../reports/exchange-choices.json) cover all 440 evaluation drawings. Each of 10 designers and three testers answered twice, once per presentation. Running the two presentations again reproduced all 795,140 individual scores exactly on the Spark. No designer had a tied best move.
+
+Reversing the list changes the chosen **physical** trade on most drawings. Out of 1,320 comparisons across the three seeds, the supervised designer kept its choice 140 times, the uniform-opponent designer 177 times and the self-play designer 181 times. The base model kept just **one** of its 440 choices. The testers kept the same sector 745 times in 1,320 comparisons. A different trade may still perform as well, so measure gains in each presentation separately.
+
+The [saved scores](../reports/exchange-logits.json.gz) and the 5,483 requested direct checks fix the agenda before solving the evaluation springs.

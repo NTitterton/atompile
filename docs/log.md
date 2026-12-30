@@ -4419,3 +4419,7 @@ The [Rim Angles archive](https://huggingface.co/datasets/nicktitterton/atompile/
 ## 2026-12-30 · One trade for the failed cycle
 
 [Return Exchange](return-exchange.md) fixes the policy comparison and an additional search with direct feedback. A geometry pilot found 88 mass-neutral trades after balance and training exclusions. Freeze the original choices before the first push and the extra choices before the other 23. Passed 21 tests with two awaiting published records.
+
+## 2026-12-30 · Test the effect of reordering the available repairs
+
+All 795,140 GPT-OSS scores [reproduced exactly](open-exchange.md#does-the-order-of-choices-matter) for matching prompts. With the list reversed the learned-opponent designers chose the same move 181 times across 1,320 comparisons. Committed both presentations and all controls before the grade. The Spark passed 122 checks with four waiting for results or exports.
