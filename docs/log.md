@@ -3809,3 +3809,7 @@ The [Opposed Loads receipt](../reports/opposed-loads-plan.json) reproduced twice
 ## 2026-12-29 · Look at the same rim with different loads
 
 [The three-way illustration](../examples/assembly/sharing.png) uses the original 9,170 sites of the reinforced gear. It shows projected readings at 1,000 pN nm. The drawing checks on the Spark included every site and unit load, together with the measurements behind the 48 individual-sector comparisons. The preview controls reproduced all 48 settings, including both signs. There were 33 passing tests. Three checks are waiting for the combined pushes and the integer boundary trials.
+
+## 2026-12-30 · Compare trained policies with an option-order shortcut
+
+Two new GPT-OSS-120B runs on the Spark produced 24 adapters. Each layout used three seeds, 1,024 training examples, four supervised epochs, six epochs against a uniform opponent and six in self-play. CPU replay covered all 6,144 optimizer steps. [Every ranked designer](tooth-combinations.md#did-the-designer-learn-a-combination-or-a-shortcut) took the best individual edit at each tooth. They matched Independent in all 147,456 training decisions without a single tied first score. Physical numbering gave different drawings in all 9,216 cases. This is a training observation. The planned test and primary comparison stay unchanged. All 37 available tests passed, with three pending measurements, submissions and grades.

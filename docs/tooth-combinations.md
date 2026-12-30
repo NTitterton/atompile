@@ -121,6 +121,34 @@ done
 
 Use `--record` for a fresh set of fit reports. Preserve previously published reports for comparison. The last two commands check the factors and replay the losses on CPU from the saved training scores, physical teacher and integer payoffs. Independent forward passes of the held-out questions are a separate test.
 
+## Did the designer learn a combination or a shortcut?
+
+**Every trained designer in the ranked layout picked the first option at every tooth of every training example.** That reproduces the Independent rule exactly. It gets the right cut at 85.31% of sites, but the entire mean-optimal drawing only 173 times in 1,024. It cannot resolve a case where two individually good edits get in each other’s way.
+
+We checked [all 147,456 decisions](../reports/combination-ranks.json) for the nine ranked designers. There were no ties for first. Before training, the ranked base model made 2,096 choices different from Independent. Those affected 963 of the 1,024 drawings. The nine designers trained with physical indices never produced a complete Independent drawing. They never exactly reproduced a target drawing either.
+
+These numbers cover only the **training** requests. They use the draft built on all training locations, so the relevant control is the in-sample column of the [control report](../reports/combination-controls.json). Costs are mean squared torque errors in (pN nm)² including any balance penalty. For each request take the largest of eight costs before averaging in the last column.
+
+| Answer layout | Designer | Correct cuts | Mean cost | Worst-load cost |
+| --- | --- | ---: | ---: | ---: |
+| Physical index | Base | 37.79% | 31,289.22 | 34,960.76 |
+| Physical index | Supervised | 46.05% | 32,206.94 | 35,752.54 |
+| Physical index | Uniform opponent | 41.95% | 31,152.16 | 34,727.36 |
+| Physical index | Self-play | 42.30% | 31,035.34 | 34,277.82 |
+| Ranked | Base | 75.46% | 30,018.05 | 32,791.32 |
+| Ranked | Each trained method | 85.31% | 29,737.63 | 32,292.80 |
+
+The [physical](../reports/combination-fit-physical.json) and [ranked](../reports/combination-fit-ranked.json) runs used identical labels, training payoffs and seeds. Each layout produced 12 adapters including the testers. Across the six fits the CPU replay checked 6,144 optimizer steps. The largest discrepancy between mean objectives was below 2 × 10⁻¹⁵. The tester chose the last load in 3,070 of 3,072 physical training games at final evaluation, and all 3,072 ranked games.
+
+The main test still compares ranked self-play with Independent on fresh measurements and installations. Record every policy regardless of the training outcome. In particular, use the physical cuts when comparing a proposal with the independent rule. The same output digit can mean a different cut on the next tooth.
+
+To check the result, give the [position check](../scripts/workshop/combination_ranks.py) either the parent of the two training directories or the exported adapter folder. This reads only training scores and training observations.
+
+```sh
+python scripts/workshop/combination_ranks.py --models runs --verify
+python scripts/workshop/combination_ranks.py --package artifacts/experiments/combination-players --verify
+```
+
 ## Submit both encodings
 
 The [submission command](../scripts/workshop/combination_players.py) takes the 49 observations and the frozen models. It has no option to supply a force table. In each of two fresh GPU processes it rebuilds the test activations from the checkpoint and scores the 480 prompts. The recording step checks the activation digests and every byte of the 322,560 output logits per encoding. It converts each ranked column back to the corresponding cut by two independent indexing methods. For example, if two output columns tie for first, the order of the **physical cuts** breaks the tie.
