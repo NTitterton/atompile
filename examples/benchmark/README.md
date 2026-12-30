@@ -1,6 +1,6 @@
 # Try the machine questions
 
-[Original questions](questions.jsonl) · [Reordered questions](rotated.jsonl) · [What counts in each event](../../docs/machine-practice.md)
+[**Try seven questions offline**](practice.html) · [Original questions](questions.jsonl) · [Reordered questions](rotated.jsonl) · [What counts in each event](../../docs/machine-practice.md)
 
 Play the designer. Read each prompt independently. Choose one displayed letter A through F. The six letters are local to a question. You may change your answer between different questions. Keep each set of answers separate and make only one attempt per prompt, without tools, additional examples, or feedback between attempts.
 
@@ -16,6 +16,18 @@ Save one JSON object per line. The following lines demonstrate the format with a
 Only a forecast may include a probability. It gives the chance of **passing**, regardless of the letter selected. Without it, A implies a chance of one and every other choice implies zero. Missing and invalid submissions earn no credit. Make your choices on the original file before looking at the other order. The full answer key and standalone scoring instructions will follow the remaining simulation checks.
 
 The source drawings derive from Tom Moore’s [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3). Keep the [original notice](../../third_party/Diamond_Machine_Parts.LICENSE). The new practice questions are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Try it yourself
+
+Open [practice.html](practice.html) in a browser from your checkout. You can also [download the single file](https://raw.githubusercontent.com/NTitterton/atompile/main/examples/benchmark/practice.html) and open it locally. It contains the two public question lists. It has no model predictions or answer key. The page does not send responses to any service.
+
+1. Play one example from each event. Each is the first original question of that event. The form moves these seven to the front for human practice. Give models the original files in their published order.
+2. Lock each choice once. For a forecast you may also enter the chance of passing as a percentage. An entry of 30 becomes `"probability":0.3` in the answer file.
+3. To pause, use **Save progress**. Open the page again and choose **Resume from file**. Only locked choices carry over. Closing the page discards unsaved progress.
+4. Use **Export original** for `my-original.jsonl`. You can stop after seven or continue to 384. The export keeps the original order. The remaining 377 count as missing if you stop at seven.
+5. After the original set, try the same physical choices with different letters. Use **Export reordered** for `my-rotated.jsonl`. Keep these files separate, since the same ID can occur in both.
+
+From the repository root, `python scripts/workshop/practice_form.py` checks the form against the two frozen question lists. Add `--write new.html` to build a fresh copy.
 
 ## Read an existing submission
 

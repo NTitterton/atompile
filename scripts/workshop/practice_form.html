@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Machine practice · AtomPile</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f4ef;--ink:#142825;--soft:#435e58;--line:#c1ceca;--paper:#fff;--pick:#d6eee5;--link:#006859;--on:#fff;--alarm:#9b311e;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+@media(prefers-color-scheme:dark){
+ :root{--bg:#0f1b1a;--ink:#ebf6f0;--soft:#b3c7c0;--line:#39534d;--paper:#162523;--pick:#154940;--link:#75e0c5;--on:#05271e;--alarm:#ffac9e}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{max-width:1020px;margin:auto;background:var(--bg);color:var(--ink);font:16px/1.48 system-ui,sans-serif;padding:20px clamp(14px,4vw,42px) 42px}
+header,footer,.row,.meter,.eyebrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+header,footer,.meter,.eyebrow{justify-content:space-between}
+header{padding-bottom:13px;border-bottom:1px solid var(--line);font-weight:650}
+header span,small,footer,.meter,.hint{font-size:.88rem;color:var(--soft);font-weight:400}
+header span{margin-right:auto}
+h1{margin:.2em 0 .5em;font:600 clamp(1.28rem,3.2vw,1.85rem)/1.18 system-ui,sans-serif;letter-spacing:-.035em}
+p{margin:.45em 0;max-width:80ch}
+a{color:var(--link)}
+button,select,input{font:inherit}
+button{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:7px;cursor:pointer;background:var(--paper);font-weight:550;color:var(--ink)}
+button:hover{border-color:var(--link)}
+button:disabled{opacity:.52;cursor:default}
+button.go{background:var(--link);color:var(--on);border-color:var(--link)}
+:focus-visible,.choice:focus-within{outline:3px solid var(--link);outline-offset:3px}
+.meter{padding:18px 0 16px;font-variant-numeric:tabular-nums}
+progress{width:100%;height:6px;accent-color:var(--link)}
+.eyebrow{color:var(--link);font:550 .83rem/1.5 var(--mono);letter-spacing:.035em}
+#brief{margin-bottom:20px}
+#brief p+p{font-size:.94rem;color:var(--soft)}
+#brief .readings{font-family:var(--mono);color:var(--ink);font-size:.91rem;white-space:pre-wrap;overflow-wrap:anywhere}
+fieldset{margin:0;padding:0;border:none;min-inline-size:0}
+legend{padding:0;font-weight:600;margin-bottom:10px}
+#columns{font-size:.875rem;color:var(--soft);margin:0 0 10px}
+.choice{display:grid;grid-template-columns:auto 1.2em minmax(0,1fr);align-items:center;gap:10px;min-height:50px;margin:0 0 6px;padding:9px 14px;cursor:pointer;border-radius:7px;border:1px solid var(--line);background:var(--paper)}
+.choice:hover{border-color:var(--link)}
+.choice:has(input:checked){background:var(--pick);border-color:var(--link)}
+input{accent-color:var(--link)}
+input[type=radio]{margin:0;inline-size:18px;block-size:18px}
+input[type=number]{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:5px;min-height:44px;padding:5px 8px;max-width:6em}
+.choice b{color:var(--link)}
+.values{display:grid;grid-template-columns:var(--cols);gap:4px 9px;text-align:right;font:500 clamp(.85rem,1.8vw,1rem)/1.45 var(--mono);font-variant-numeric:tabular-nums}
+.values span{white-space:nowrap}
+#probability{margin-top:14px}
+#submitRow{margin-top:17px}
+details{margin-top:21px;font-size:.92rem}
+summary{color:var(--link);cursor:pointer;padding:8px 0}
+pre{font:.88rem/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:var(--paper)}
+#pause{padding:24px 0}
+#pause p{margin-bottom:18px}
+footer{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}
+#notice{color:var(--alarm);font-weight:550}
+noscript{display:block;padding-top:18px}
+@media(max-width:780px){
+ .values{display:flex;flex-wrap:wrap;gap:1px 1em;text-align:left}
+ .choice{padding:10px;gap:6px}
+}
+@media(max-width:420px){
+ body{font-size:15px}
+ header{gap:4px 9px}
+ header span{display:none}
+ .choice{grid-template-columns:auto 1em minmax(0,1fr)}
+ #submitRow button{width:100%}
+ .meter{gap:6px 12px}
+}
+@media(forced-colors:active){.choice:has(input:checked){outline:2px solid Highlight}}
+</style>
+</head>
+<body>
+<header>AtomPile <span>Machine practice</span><button id="open" type="button">Resume from file</button>
+<input type="file" id="file" accept=".json,application/json" hidden></header>
+<noscript>Enable JavaScript to use the form, or read questions.jsonl and write your answers by hand.</noscript>
+<main>
+<div class="meter"><span id="stage"></span><span id="count" aria-live="polite"></span>
+<progress aria-label="Questions completed" id="meter" value="0" max="7"></progress></div>
+<p role="alert" id="notice"></p>
+<form id="task" autocomplete="off" hidden>
+<div class="eyebrow"><span id="event"></span><span id="which"></span></div>
+<h1 id="title"></h1>
+<div id="brief"></div>
+<fieldset aria-describedby="columns">
+<legend>Choose one answer as the designer</legend>
+<p id="columns"></p>
+<div id="options"></div>
+</fieldset>
+<div id="probability" hidden>
+<label>Chance of passing <input type="number" id="chance" min="0" max="100" step="any" inputmode="decimal" aria-describedby="explain"> %</label>
+<p class="hint" id="explain">Optional. Leave blank for 100% if you chose A, or 0% for any other choice.</p>
+</div>
+<div id="submitRow" class="row">
+<button class="go" type="submit">Lock answer and continue</button>
+<small>One attempt per question. No feedback between attempts.</small>
+</div>
+<details id="original"><summary>Read the exact model prompt</summary><pre id="raw"></pre></details>
+</form>
+<section id="pause" hidden>
+<h1 id="message"></h1>
+<p id="summary"></p>
+<div class="row"><button type="button" class="go" id="next"></button></div>
+</section>
+</main>
+<footer>
+<div class="row">
+<button type="button" id="save" disabled>Save progress</button>
+<button type="button" id="first" disabled>Export original</button>
+<button type="button" id="again">Export reordered</button>
+</div>
+<p id="hint">Work offline. Save progress before closing. The answer files use JSON Lines and include only locked decisions.</p>
+<p>Use each prompt on its own. No tools, examples or prior answers. See the <a href="https://github.com/NTitterton/atompile/blob/main/examples/benchmark/README.md">entry guide</a> for the scoring rules.</p>
+<p>Practice questions © 2026 Nick Titterton · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Based on Tom Moore’s <a href="https://github.com/NTitterton/atompile/blob/main/third_party/Diamond_Machine_Parts.LICENSE">Diamond Machine Parts</a>.</p>
+</footer>
+<script id="data" type="application/json">__QUESTIONS__</script>
+<script id="session">
+"use strict";
+function practice(packet, saved = null) {
+  const {original, rotated, version} = packet;
+  const sample = original.filter(q => q.id.endsWith(".000"));
+  const ordered = [...sample, ...original.filter(q => !q.id.endsWith(".000")), ...rotated];
+  const total = ordered.length;
+  const first = original.length;
+  const boundaries = [sample.length, first, total];
+  const rows = [];
+
+  function lock(letter, chance) {
+    const q = ordered[rows.length];
+    if (!q || typeof letter !== "string" || !/^[A-F]$/.test(letter))
+      throw Error("Choose one available letter.");
+    const record = {id:q.id, answer:letter};
+    if (chance !== undefined) {
+      if (q.event !== "forecast" || !Number.isFinite(chance) || chance < 0 || chance > 1)
+        throw Error("Enter a chance of passing from 0% through 100%.");
+      record.probability = chance;
+    }
+    rows.push(record);
+  }
+  if (saved !== null) {
+    const state = JSON.parse(saved);
+    if (!state || state.version !== version || !Array.isArray(state.rows) || state.rows.length > total)
+      throw Error("Use a progress file for this question packet.");
+    for (const r of state.rows) {
+      const q = ordered[rows.length];
+      if (!r || q.id !== r.id || Object.keys(r).some(k => !["id","answer","probability"].includes(k)))
+        throw Error("The progress file is out of order.");
+      lock(r.answer, r.probability);
+    }
+  }
+
+  function exportRows(view) {
+    if (!["original", "rotated"].includes(view)) throw Error("Unknown order.");
+    const second = view === "rotated";
+    const answers = second ? rows.slice(first) : rows.slice(0,first);
+    const byID = new Map(answers.map(r => [r.id, r]));
+    return (second ? rotated : original).filter(q => byID.has(q.id))
+      .map(q => JSON.stringify(byID.get(q.id)) + "\n").join("");
+  }
+
+  return {
+    get count(){return rows.length},
+    get question(){return ordered[rows.length]},
+    get stop(){return boundaries.indexOf(rows.length)},
+    first, total, sample:sample.length, lock, exportRows,
+    save(){return JSON.stringify({version,rows})}
+  };
+}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const packet = JSON.parse($("data").textContent);
+let entry = practice(packet);
+const names = {
+  output:"Output torque", light:"Compliant gear mass", diameter:"Follower diameter",
+  forecast:"Launch outcome", mount:"Mounting", repair:"One repair", exchange:"Carbon exchange"
+};
+const pauses = [
+  ["Seven events complete", "These seven choices cover one example per event. You can take a partial submission now or keep going. The full score counts unanswered questions as misses.", "Continue with the full set"],
+  ["All original questions complete", "Export the original answers below. The next 288 questions repeat the physical options in a new order. Forecasts appear only once. Answer again without consulting your previous choices.", "Start the reordered set"],
+  ["Both orders complete", "Export one answer file for each order. Use both files to compare how often you chose the same machine after its letter changed.", ""]
+];
+function el(tag, text){
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
+}
+function showQuestion(q){
+  $("event").textContent = names[q.event];
+  $("which").textContent = q.id;
+  $("raw").textContent = q.prompt;
+  $("original").open = false;
+  $("brief").replaceChildren();
+  $("options").replaceChildren();
+  $("chance").value = "";
+  $("probability").hidden = q.event !== "forecast";
+  $("chance").disabled = $("probability").hidden;
+  const lines = q.prompt.split("\n");
+  const start = lines.findIndex(line => line.startsWith("A "));
+  const caption = {output:1, light:1, diameter:1, forecast:0, mount:1, repair:2, exchange:1}[q.event];
+  $("title").textContent = lines[0];
+  const brief = lines.slice(1, start-caption);
+  $("columns").textContent = caption ? lines[start-caption] : "";
+  $("columns").hidden = !caption;
+  if (q.event === "repair") brief.push(lines[start-1], ...lines.slice(start+6,-1));
+  for (const text of brief){
+    const p = el("p",text);
+    if (/^(start |[01] [01] )/.test(text)) p.className = "readings";
+    $("brief").append(p);
+  }
+  const options = lines.slice(start,start+6);
+  const sizes = [];
+  for (const line of options){
+    const label = el("label","");
+    label.className = "choice";
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "answer";
+    radio.value = line[0];
+    radio.setAttribute("aria-label", line);
+    radio.required = true;
+    const content = line.slice(2);
+    const cell = el("span","");
+    if (/^[-+0-9]/.test(content)){
+      cell.className = "values";
+      content.split(" ").forEach((v,i) => {
+        sizes[i] = Math.max(sizes[i] || 0, v.length);
+        cell.append(el("span",v),document.createTextNode(" "));
+      });
+    }else cell.textContent = content;
+    label.append(radio, el("b",line[0]), cell);
+    $("options").append(label);
+  }
+  $("options").style.setProperty("--cols",sizes.map(n => (n+1)+"fr").join(" "));
+}
+function draw(advance = false, move = true){
+  const n = entry.count, stop = advance ? -1 : entry.stop;
+  const small = n < entry.sample || stop === 0;
+  const second = n > entry.first || (n === entry.first && advance);
+  const done = second ? n-entry.first : n;
+  const target = small ? entry.sample : second ? entry.total-entry.first : entry.first;
+  $("stage").textContent = small ? "Try one of each event" : second ? "Reordered options" : "Original questions";
+  $("count").textContent = done + " of " + target + " answered";
+  $("meter").max = target;
+  $("meter").value = done;
+  $("open").hidden = n > 0;
+  $("first").disabled = $("save").disabled = n === 0;
+  $("again").hidden = n <= entry.first;
+  $("task").hidden = stop >= 0;
+  $("pause").hidden = stop < 0;
+  $("notice").textContent = "";
+  if (stop >= 0){
+    const [message,summary,button] = pauses[stop];
+    $("message").textContent = message;
+    $("summary").textContent = summary;
+    $("next").hidden = !button;
+    $("next").textContent = button;
+  }else showQuestion(entry.question);
+  if (move){
+    const heading = stop >= 0 ? $("message") : $("title");
+    heading.setAttribute("tabindex","-1");
+    heading.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+}
+function download(name, text, mime){
+  const link = document.createElement("a");
+  const url = URL.createObjectURL(new Blob([text],{type:mime}));
+  link.href = url;
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+$("task").addEventListener("submit", e => {
+  e.preventDefault();
+  const probability = $("chance");
+  const choice = document.querySelector("input[name=answer]:checked");
+  if ($("task").hidden || !choice) return;
+  try {
+    entry.lock(choice.value, probability.disabled || probability.value === "" ? undefined : probability.valueAsNumber / 100);
+  }catch (err){
+    $("notice").textContent = err.message;
+    return;
+  }
+  draw();
+});
+$("next").onclick = () => { if (entry.question) draw(true) };
+$("save").onclick = () => download("machine-practice-"+entry.count+".json",entry.save(),"application/json");
+$("first").onclick = () => download("my-original.jsonl",entry.exportRows("original"),"application/x-ndjson");
+$("again").onclick = () => download("my-rotated.jsonl",entry.exportRows("rotated"),"application/x-ndjson");
+$("open").onclick = () => $("file").click();
+$("file").onchange = async e => {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file || entry.count) return;
+  try {
+    if (file.size > 100000) throw Error();
+    const loaded = practice(packet,await file.text());
+    if (entry.count) return;
+    entry = loaded;
+    draw();
+  }catch {
+    $("notice").textContent = "Choose a valid progress file saved from this form. The two answer files are for scoring only.";
+  }
+};
+draw(false,false);
+</script>
+</body>
+</html>

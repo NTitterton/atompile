@@ -4069,3 +4069,9 @@ The [Compact Drive](compact-drive.md) challenge combines the static cycles and r
 On the Spark, the exterior coordinates matched exactly beyond 3.2 nm and the two mounting geometries met the envelope and clearance checks for internal edits. All 21 available tests passed, including a case where each motor works only on a different mounting. Three more need the plan or measured results.
 
 The Spark rebuilt the [three nominees](../reports/compact-drive-plan.json) twice. Their follower moments of inertia span 690,233 to 691,015 Da nm². The plan and geometry checks bring the total to 22 passing checks. The two result checks wait for the launches and the elastic cycles.
+
+## 2026-12-30 · Try a question from each event
+
+The [offline form](../examples/benchmark/README.md#try-it-yourself) starts with seven public examples and offers the remaining questions in both orders. Rebuilt it from just the two question files, their receipt and the template using the command in the entry guide. The scoring rules and original prompts are unchanged.
+
+The Spark passed 42 focused checks. The paired grade check still needs the answer key. A separate browser DOM test exercised all seven event formats, the percentage field, invalid inputs and both end screens. Tested all 672 decisions with synthetic answers and nine saved positions. The Python submission reader accepted both exported files without errors. These checks contain no evidence about player performance.
