@@ -4647,3 +4647,7 @@ The Spark reproduced the [Launch Repair split](launch-repair.md#which-drawings-w
 ## 2026-12-30 · Seven repairs to compare at all loads
 
 Screened 88 equal-mass edits twice. Of 70 resolved runs, 49 recovered and 21 missed the return. Kept 18 unresolved cases in the denominator. Option 63, chosen by all three trained methods, stopped during the push. Kept it alongside the base and two controls and froze three additional candidates selected using the measurements. See [Return Exchange](return-exchange.md).
+
+## 2026-12-30 · Two unloaded shapes explain many missed returns
+
+The [rim patch](rim-patch.md) of 29 sites predicted the first return outcome on 66 of 88 edits. Every resolved miss switched from A to B. Four repairs stayed near A and passed. Retained every stopped and unresolved trial. This comparison is specific to a single starting gear and one load direction.

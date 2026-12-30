@@ -38,3 +38,21 @@ python "$job" table --tables "$TABLES" --manifest "$MANIFEST" "$@"
 ```
 
 Substitute `record` for `verify` for a new measurement report. The last step uses the combined Gear Recovery archive. It checks the identities, forces and grades again and must recover the same table. The abstention and unresolved counts can overlap when the starting coordinates are missing.
+
+## What happened in the first cycle
+
+We could identify the starting patch on 82 of 88 drawings. [The measurements](../reports/rim-patch.json) gave only two shapes at either end of the cycle. The counts stayed the same at all three distance thresholds.
+
+| Unloaded before the push | Unloaded after release | Edits | Passed | Confirmed misses | Unresolved |
+| --- | --- | ---: | ---: | ---: | ---: |
+| B | B | 45 | 45 | 0 | 0 |
+| A | B | 21 | 0 | 21 | 0 |
+| A | A | 5 | 4 | 0 | 1 |
+| A | Missing | 11 | 0 | 0 | 11 |
+| Missing | Missing | 6 | 0 | 0 | 6 |
+
+The starting patch predicted **66 of 88** returns or misses correctly. Always saying return scored 49. The six missing starts were abstentions, already counted in the 18 unresolved results. Those unresolved trials are concentrated on one side of the comparison. Conditioning on a successful solve would hide this.
+
+All 21 confirmed misses went from A to B. On these, 97.25% to 97.37% of the squared shift occurred at the same 952 sites implicated in the original failure. The largest shift was between 0.221 and 0.223 Å. Energy fell by 0.0403 to 0.0404 eV. This is consistent with different edits allowing the same patch to settle at different times.
+
+The exceptions matter. **16, 19, 20 and 87** began near A and successfully returned there. Option 28 also ended near A but did not meet the numerical requirements. All six successful [shortlist](return-exchange.md#shortlist-frozen-before-the-other-cycles) entries already started near B. Entry 63 started near A and its loaded state is missing. The selection rule never used this patch information. We need to test the four exceptions separately to see whether their advantage survives a change in load.
