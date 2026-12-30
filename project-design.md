@@ -218,7 +218,7 @@ A useful result improves the chance of passing every start while retaining deliv
 
 ## A public site for AtomPile and the machines
 
-The next product goal is one site where someone can **see a machine, try it, and trace the result back to its data and model**. This is a roadmap. The first pages can use the public releases and existing simulations while the collection grows.
+The next product goal is one site where someone can **see a machine, try it, and trace the result back to its data and model**. The [machine gallery](examples/assembly/README.md) brings together the drawings, measurements and offline replays for a first set of examples. A hosted version remains on the roadmap.
 
 | Section | What a visitor can do |
 | --- | --- |

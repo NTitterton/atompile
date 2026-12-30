@@ -8,7 +8,7 @@ nanoLLM trains **GPT-OSS-120B** to design hydrocarbon gears and nanotube bearing
 
 *An [assembly of 15,104 atoms](docs/synthesis.md#six-designs-for-one-request) proposed by GPT-OSS-120B after adjusting for how often each tooth cut appeared in training. It passed 9 of 15 simulated stresses on this request.*
 
-[**Compare eight starts**](examples/assembly/drives.html) · [**Place the gears yourself**](examples/drive/lab.html) · [**Run a match**](#run-a-match-in-under-a-minute) · [**Simulate a machine on CPU**](#run-the-gears-on-your-cpu) · [**Read a repair offline**](#explore-atompile-offline)
+[**Machine gallery**](examples/assembly/README.md) · [**Compare eight starts**](examples/assembly/drives.html) · [**Place the gears yourself**](examples/drive/lab.html) · [**Run a match**](#run-a-match-in-under-a-minute) · [**Simulate a machine on CPU**](#run-the-gears-on-your-cpu) · [**Read a repair offline**](#explore-atompile-offline)
 
 <details>
 <summary>More offline examples</summary>

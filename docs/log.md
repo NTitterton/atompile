@@ -4051,3 +4051,7 @@ Added [single-request inference, release checks and replay](pair-tables.md#run-a
 Verified [25,056 pairwise preferences](practice-pairs.md) from the 29 practice players on the Spark. Unmodified GPT-OSS reversed every preference on Repair and Exchange. For the exchange event the supervised Sectors players kept 191 of 432 preferences and the self-play players kept 120.
 
 The combined comparison cancels an additive position preference shared across both prompts. It uses two presentations. The original six-way score remains separate. Published the decisions and grading rules before using the answer key. All 33 available checks passed. The last requires the physical grades.
+
+## 2026-12-30 · Bring the machine drawings together
+
+The [gallery](../examples/assembly/README.md) follows the changes in the spokes, holes, repairs, mounting and teeth. It links the drawings to their measurements, downloadable atoms, offline controls and known failures. The comparison at 92% of the starting mass distinguishes the spring search under a common allowance from the result under the smaller mass actually used by the regular design.
