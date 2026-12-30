@@ -3837,3 +3837,7 @@ Two new GPT-OSS-120B runs on the Spark produced 24 adapters. Each layout used th
 ## 2026-12-30 · Count the regions where the design removed carbon
 
 The [ten load-path drawings](load-paths.md#did-a-repeating-shape-emerge-on-its-own) contained 71 connected regions of removed carbon. Every region touched both sides by the original hydrogen termination test. The free search went from twelve nearly evenly spaced cuts at 94% mass to nine less regular cuts at 92%. The [comparison](../examples/assembly/paths.html) retains every atom and bond for each drawing. The Spark passed 30 checks with two tests awaiting full physics results. All ten XYZ exports preserved the coordinates and site order.
+
+## 2026-12-30 · Compare six repairs with identical mass and composition
+
+[Paired Chains](paired-chains.md) keeps all six earlier trials of the 113,662.578 Da designs. The AIREBO control on CD passed by 0.087 millidegrees. Check every control, then compare the change to AIREBO-M and three diagnostic interaction settings. The setup and checks of the force gradient passed 34 tests on the Spark. Two tests await both panels of measurements.

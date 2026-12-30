@@ -1,0 +1,29 @@
+{
+  "version": "paired-chains-1",
+  "question": "How sensitive is the measured margin of the CD repair to the interaction model, compared to all other repairs at the same mass?",
+  "source": {
+    "configs/force-choices.json": "6a8c4a8e186f51a5f450d074046a7ac7926f58284e0f265e5e09e5df27fcf4c9",
+    "scripts/workshop/force_choices.py": "ac8354b0e1ad03bf7b0bb6423d3537af145c97a3d2e7eb36712a64cca906856a",
+    "src/atompile/force_choices.py": "8862e457ea52854c646bcc2579b9d076af234d761b8865a0d14572320f0f0afd",
+    "src/nanollm/workshop/force_choices.py": "bc9085f32e592f5ad152e13fe780be69deaa02de11a0de542fcf126559d31497",
+    "reports/force-choices-plan.json": "083be7cb0334a718ecdf297d53cc47fbac1d6f33ab120a2b8108105fb1e13f7f",
+    "reports/five-chains.json": "e34800c0d16cab024756bb52f6f1958a49d6e9dd7411c6027094708ee051ae99",
+    "reports/five-chains-loads.json": "4e384b68d84d3479eb6dd73905140489c045844eb188f998e27d8352d8f9ba7f",
+    "reports/five-chains-audit.json": "99728f1f007aa512ba38a320da4f804d5b27fa9871706a879147b5e164863da2",
+    "reports/five-chains-results.json": "dad73df275b47ffc61bb3ba994e3f9f4212a7a9216988322765f101a105bb029"
+  },
+  "choices": [
+    "AB",
+    "AC",
+    "AD",
+    "BC",
+    "BD",
+    "CD"
+  ],
+  "primary": "CD must pass two complete load and release cycles in both AIREBO and AIREBO-M. The AIREBO control has a known result. A numerical interruption or invalid reading is not a pass. No proxy substitution.",
+  "comparisons": "For all 6 bodies report changes in peak deflection, initial angle, largest site shift and return angle over the same signed load sequence. Give the order by peak deflection for each interaction, including the number of comparable designs and any rank reversals for pairs resolved under both primary interactions. Lower deflection only wins if the minimum response and all other requirements are met.",
+  "diagnostics": "Repeat with LJ off, torsion off, and REBO. No diagnostic can change the primary decision. Preserve every equilibrium or encountered numerical failure, the original control hashes, and the repeated energy and force observations.",
+  "mass_mDa": 113662578,
+  "design": "Every two-chain choice from the four six-carbon restorations in Five Chains. Same follower, teeth, hub and rim constraints, hydrogen accounting and signed torque. Exclude the shorter two-carbon E. These are selected comparisons after the original AIREBO measurements, separate from the seven-body force panel.",
+  "repeats": "Independent repeats on the same host in reverse drawing order. Require every site record, initial measurement, re-evaluated force, torque difference check and final grade. Controls are the original Five Chains observations. Never rescore an incomplete run as a deformation failure."
+}

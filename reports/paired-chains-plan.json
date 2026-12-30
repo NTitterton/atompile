@@ -1,0 +1,558 @@
+{
+  "version": "paired-chains-plan-1",
+  "rules": "830feb0689f854d1b314ebba610fc8b6e6fa8806c16d7413f34027395440e952",
+  "runner": "c3c12611c8e30fc6f120963c9196339025a9d92488667cf3baef504e473b7919",
+  "fields": "6a8c4a8e186f51a5f450d074046a7ac7926f58284e0f265e5e09e5df27fcf4c9",
+  "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+  "driver": "8dda0809d3ba7930da08205a4c0b26ef0898ab212f22cf4f033f421a90fe8954",
+  "parameters": {
+    "CH.airebo": "5204da703cce106d3290221d016faa773608c61dd541a4e9efe22f892b0e4bcd",
+    "CH.airebo-m": "fd5bda23807ad3e342def4bd2c80049a9f3bf6dde36fcbed0b5c91d2d4fd86b4",
+    "CH.rebo": "70b77656397c0468631af41883d3b781f30432189f749eb0c3d724141055cbd4"
+  },
+  "force_fields": {
+    "original": [
+      "airebo 3.0 1 1",
+      "CH.airebo"
+    ],
+    "morse": [
+      "airebo/morse 3.0 1 1",
+      "CH.airebo-m"
+    ],
+    "without_lj": [
+      "airebo 3.0 0 1",
+      "CH.airebo"
+    ],
+    "without_torsion": [
+      "airebo 3.0 1 0",
+      "CH.airebo"
+    ],
+    "rebo": [
+      "rebo",
+      "CH.rebo"
+    ]
+  },
+  "drawings": {
+    "AB": {
+      "mask": "AB---",
+      "carbon_sha256": "a53f8419088ca11a0dd38c7534fc70a29290bbe11164da4384351921db8a13bd",
+      "follower": "ab00e403b67d64abdea1cfb85556d4786cdd8fe3b74e3b8d379a7878126d8dad",
+      "sites": 9150,
+      "mass_mDa": 113662578,
+      "control": "5f38d007d9a85d08f9600da376db4dd2e3355978e36200b4179c3daafdb3a338",
+      "previous": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              4,
+              "rotation"
+            ],
+            [
+              4,
+              "site"
+            ],
+            [
+              6,
+              "rotation"
+            ],
+            [
+              6,
+              "site"
+            ],
+            [
+              7,
+              "deflection"
+            ],
+            [
+              8,
+              "rotation"
+            ],
+            [
+              8,
+              "site"
+            ]
+          ],
+          "loaded_mdeg": [
+            40.27754265043035,
+            42.548593740211345,
+            37.89340314835812,
+            42.547822474351676
+          ],
+          "return_mdeg": [
+            8.710290614999394e-05,
+            2.324821878100238,
+            2.324958628029549,
+            2.325039372481058
+          ],
+          "return_site_A": [
+            5.476887870285639e-06,
+            0.2849335254412215,
+            0.2849341543245991,
+            0.28493361470818035
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 363.8245019590547,
+        "peak_mdeg": 42.548593740211345,
+        "return_A": 0.2849341543245991,
+        "return_mdeg": 2.325039372481058
+      }
+    },
+    "AC": {
+      "mask": "A-C--",
+      "carbon_sha256": "bd92f4213fea3b285e72b80f0f2589f7e27655ad4549f910c542f563e7f1c183",
+      "follower": "de3263a186626425afb902a98478aa497e3629e2c0a0473234e4682426518d5f",
+      "sites": 9150,
+      "mass_mDa": 113662578,
+      "control": "19ce8eafe8562bbc98da5395b689023cb77c25d94d970190c6fe7cec08750f42",
+      "previous": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              4,
+              "rotation"
+            ],
+            [
+              4,
+              "site"
+            ],
+            [
+              6,
+              "rotation"
+            ],
+            [
+              6,
+              "site"
+            ],
+            [
+              7,
+              "deflection"
+            ],
+            [
+              8,
+              "rotation"
+            ],
+            [
+              8,
+              "site"
+            ]
+          ],
+          "loaded_mdeg": [
+            40.27303499793027,
+            42.56030579916461,
+            37.89461684188035,
+            42.56182614550079
+          ],
+          "return_mdeg": [
+            0.002480851574830467,
+            2.3306865850963163,
+            2.3318011459863897,
+            2.3305806275362215
+          ],
+          "return_site_A": [
+            0.0001879251311010114,
+            0.285152219668789,
+            0.285153239124398,
+            0.28515219904988814
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 364.5465592059016,
+        "peak_mdeg": 42.56182614550079,
+        "return_A": 0.285153239124398,
+        "return_mdeg": 2.3318011459863897
+      }
+    },
+    "AD": {
+      "mask": "A--D-",
+      "carbon_sha256": "426bb09252aaf2470e368975352baa8468d726324d79b1d92249783cc30a4b9b",
+      "follower": "bd728fe21a23f0e7fee23787f0c2aa771063feae9895783b71f816b942d2402b",
+      "sites": 9150,
+      "mass_mDa": 113662578,
+      "control": "8a0a80b43adaa1c5e21501f3b7cfe32768e818cbab11ac77b6e88840136df66e",
+      "previous": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            40.09980429178751,
+            40.102586668434526,
+            40.0959294045922,
+            40.10321244503308
+          ],
+          "return_mdeg": [
+            0.0002042505132635597,
+            0.001415905631915848,
+            0.0013103344695082342,
+            0.0009633294137074699
+          ],
+          "return_site_A": [
+            3.517745990220962e-06,
+            0.00015526236995851668,
+            0.0001545781066210097,
+            0.00015535997822034459
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 346.07302138808393,
+        "peak_mdeg": 40.10321244503308,
+        "return_A": 0.00015535997822034459,
+        "return_mdeg": 0.001415905631915848
+      }
+    },
+    "BC": {
+      "mask": "-BC--",
+      "carbon_sha256": "e45e1a4b5559eb82188c9b81c13f6d7fa400b50f00d56df9c8028aa089fa543a",
+      "follower": "79055f917b8afd274e3856d4cb78023b5c6235ea47dd3ab3dc19832fd0634489",
+      "sites": 9150,
+      "mass_mDa": 113662578,
+      "control": "861726d72af044c2c89274f24856e418ef4e98ff3ba7704e94eee3a4857e173e",
+      "previous": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              4,
+              "rotation"
+            ],
+            [
+              4,
+              "site"
+            ],
+            [
+              6,
+              "rotation"
+            ],
+            [
+              6,
+              "site"
+            ],
+            [
+              7,
+              "deflection"
+            ],
+            [
+              8,
+              "rotation"
+            ],
+            [
+              8,
+              "site"
+            ]
+          ],
+          "loaded_mdeg": [
+            40.08852807766385,
+            42.42610811936407,
+            37.723005272791,
+            42.425809831394645
+          ],
+          "return_mdeg": [
+            0.00037129425214743605,
+            2.3457884780787595,
+            2.345434022501138,
+            2.3466161465794357
+          ],
+          "return_site_A": [
+            2.0344783456086922e-05,
+            0.28716225088870395,
+            0.28716270205455674,
+            0.2871626113678957
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 374.3931209851495,
+        "peak_mdeg": 42.42610811936407,
+        "return_A": 0.28716270205455674,
+        "return_mdeg": 2.3466161465794357
+      }
+    },
+    "BD": {
+      "mask": "-B-D-",
+      "carbon_sha256": "1c280f415835b0c3c226f2a3ae6c49e5b35bd9ca59b30d95d85dea4acbe86c4b",
+      "follower": "cef01b3e99ef0b4f584e648fc210a347f628e53bb1215955639d9ff1c86e8ba2",
+      "sites": 9150,
+      "mass_mDa": 113662578,
+      "control": "b9808ccc94d98d10087317c3f23ef48e963fe5172eb230eb4a89b2eace6050a6",
+      "previous": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              4,
+              "rotation"
+            ],
+            [
+              4,
+              "site"
+            ],
+            [
+              6,
+              "rotation"
+            ],
+            [
+              6,
+              "site"
+            ],
+            [
+              7,
+              "deflection"
+            ],
+            [
+              8,
+              "rotation"
+            ],
+            [
+              8,
+              "site"
+            ]
+          ],
+          "loaded_mdeg": [
+            40.06921118875215,
+            42.39226103422408,
+            37.70417085771925,
+            42.39157017974827
+          ],
+          "return_mdeg": [
+            0.000493576356518588,
+            2.3392248642485924,
+            2.3382885848035926,
+            2.3387590366589848
+          ],
+          "return_site_A": [
+            1.5047796656854842e-05,
+            0.2866977907956618,
+            0.28669810960879055,
+            0.28669767468715585
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 371.65168634795396,
+        "peak_mdeg": 42.39226103422408,
+        "return_A": 0.28669810960879055,
+        "return_mdeg": 2.3392248642485924
+      }
+    },
+    "CD": {
+      "mask": "--CD-",
+      "carbon_sha256": "a476211db4e8d26af1299d8f55e90bcfef063f8d6f44b519cae26abfdfc90e2b",
+      "follower": "7dad0c1dfae8fdebc91921e47ace0d6cc24e98301e837469052cdb934bc8bf99",
+      "sites": 9150,
+      "mass_mDa": 113662578,
+      "control": "b7ec4c227d024338093072ba62c92a7a770bcacd3ad828c8df0d138307b26087",
+      "previous": {
+        "grade": {
+          "status": "passed",
+          "invalid": [],
+          "failed": [],
+          "loaded_mdeg": [
+            39.90478419470412,
+            39.91286284288225,
+            39.90448156546478,
+            39.913150100289954
+          ],
+          "return_mdeg": [
+            0.0011794930966857464,
+            0.001492363732040758,
+            0.0006545381870637357,
+            0.0014159918641212244
+          ],
+          "return_site_A": [
+            0.00012429661085662072,
+            0.0001247905326449043,
+            0.00012392981325526367,
+            0.00012472651705968386
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 353.65727448667656,
+        "peak_mdeg": 39.913150100289954,
+        "return_A": 0.0001247905326449043,
+        "return_mdeg": 0.001492363732040758
+      }
+    }
+  },
+  "order": [
+    [
+      "original",
+      "AB"
+    ],
+    [
+      "original",
+      "AC"
+    ],
+    [
+      "original",
+      "AD"
+    ],
+    [
+      "original",
+      "BC"
+    ],
+    [
+      "original",
+      "BD"
+    ],
+    [
+      "original",
+      "CD"
+    ],
+    [
+      "morse",
+      "AB"
+    ],
+    [
+      "morse",
+      "AC"
+    ],
+    [
+      "morse",
+      "AD"
+    ],
+    [
+      "morse",
+      "BC"
+    ],
+    [
+      "morse",
+      "BD"
+    ],
+    [
+      "morse",
+      "CD"
+    ],
+    [
+      "without_lj",
+      "AB"
+    ],
+    [
+      "without_lj",
+      "AC"
+    ],
+    [
+      "without_lj",
+      "AD"
+    ],
+    [
+      "without_lj",
+      "BC"
+    ],
+    [
+      "without_lj",
+      "BD"
+    ],
+    [
+      "without_lj",
+      "CD"
+    ],
+    [
+      "without_torsion",
+      "AB"
+    ],
+    [
+      "without_torsion",
+      "AC"
+    ],
+    [
+      "without_torsion",
+      "AD"
+    ],
+    [
+      "without_torsion",
+      "BC"
+    ],
+    [
+      "without_torsion",
+      "BD"
+    ],
+    [
+      "without_torsion",
+      "CD"
+    ],
+    [
+      "rebo",
+      "AB"
+    ],
+    [
+      "rebo",
+      "AC"
+    ],
+    [
+      "rebo",
+      "AD"
+    ],
+    [
+      "rebo",
+      "BC"
+    ],
+    [
+      "rebo",
+      "BD"
+    ],
+    [
+      "rebo",
+      "CD"
+    ]
+  ]
+}

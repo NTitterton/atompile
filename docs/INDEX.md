@@ -51,6 +51,7 @@
 | [Flexible teeth in contact](loaded-mesh.md) | Check whether a pattern that reduces torque variation on rigid bodies keeps the advantage after both gears deform together. |
 | [Five carbon chains](five-chains.md#how-many-chains-were-necessary) | Keeping just C and D gave a passing pair 16.63% lighter than the original. [Inspect all 32 drawings](../examples/assembly/chains.html). |
 | [A smaller rim on a lighter gear](balanced-rim.md) | Can we save 17.5% of pair mass, stay balanced and retain the required deflection? Compare two ways to choose a cut at the same mass. |
+| [Two-chain repairs at equal mass](paired-chains.md) | Does the only AIREBO pass in the set still pass in AIREBO-M? Use all six placements and preserve the original outcomes. |
 | [Sensitivity to the force model](force-choices.md) | Does the 0.31 millidegree margin on a repaired gear survive a change from AIREBO to AIREBO-M? |
 | [Minimum follower diameter](small-rim.md#how-small-could-a-compliant-follower-be) | At 10.4155 nm, 18 of 36 followers passed the isolated compliance test. The lightest passing pair was 16.45% lighter than the reference. Motion is a separate requirement. |
 | [Designing all sixteen teeth](whole-pattern.md#did-self-play-improve-the-complete-gear) | Self-play reduced worst-load cost by 3.42% against supervision. A repeated tooth chosen at the nominal mounting still did better. [Play a round on a CPU](pattern-tables.md). |
