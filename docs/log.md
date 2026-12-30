@@ -4703,3 +4703,7 @@ The [independent chain players](single-chains.md#what-did-the-players-learn-in-t
 ## 2026-12-30 · Try one edit from the observed starts
 
 The [launch policy reader](launch-repair.md#choose-one-tooth-with-a-trained-player) reads the original 128 flags and computes a single legal replacement. It can replay a decision from two tables or use the GPT-OSS checkpoint on a new draft. A synthetic run on the Spark verified all 512 training games and the 17 query markers with both tokenizers. The new adapter files still require the actual training, tests and export checks.
+
+## 2026-12-30 · Can the tooth pattern travel?
+
+Fixed a [six-drawing crossover](crossed-gears.md) for 1,070 pN nm. The patterns are the same cut repeated sixteen times and the predicted winner of the 925 pN nm search. Compare them separately on two service interiors. Keep the original search interior as a control. Geometry and fixture checks on the Spark recovered the old designs and found identical exteriors of 4,832 atoms across interiors within each pattern. New tooth cuts change which sites carry loads. No static grades transfer to the new drawings. The selection used earlier predictions and parent static grades, ahead of the launch results on the parents or 925 pN nm nominees.

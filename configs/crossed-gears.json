@@ -1,0 +1,81 @@
+{
+  "version": "crossed-gears-1",
+  "goal": "Does the tooth pattern selected under a 925 pN nm brake help a different body carry a 1070 pN nm load?",
+  "sources": {
+    "configs/service-motion.json": "59bed7d9acecbe8130f586c97742cf906d8f18c148cdd0fbffa7ae118a313818",
+    "reports/load-paths-plan.json": "f6304b5c2d283a233d3ac35655468ac83e7b323609bc9c981c79570e8e27f912",
+    "reports/service-loads-plan.json": "c4f4255efa288cc5b50ee2bcbddee6efbb1e76089bdcc46c850ce3ead7c0ffa9",
+    "reports/service-loads.json": "3dbf5a7fbbdee93cea0ba767eb64ab6ae5b222ab664fd4c574808a44400f9272",
+    "reports/opposed-loads-plan.json": "8f48bbe30e7a1acd515cfe9028d7137ff294f4bd4b399d46a6a4482b71917410",
+    "reports/tooth-patterns.json": "8ab47c0bda843fd3fff4a8881b5546b4b8ac46781e8b5db8fa514bf3dddf31b6",
+    "reports/motion-proposals.json": "fb5e0cef3be0d3ede007e29ff1361df6227b628f98ebacd5c3c6a4b0bf9a19be",
+    "configs/five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "configs/indexed-motion.json": "da5dde9b6afc7446d79909cd2ba114f872fd87a7789e5d4229a36db088fe298f"
+  },
+  "body": {
+    "free-92": "189b405f79e01a5a68564a0e404a89d2bc81d7fb21e0989b5902c8f983090557",
+    "ring-94": "2fd5e4b6bce58991e1519096212e794a43d9f3a36b1a467af0a9cb9070103652",
+    "search-296": "240317-refresh-296"
+  },
+  "teeth": {
+    "uniform": "0000000000000000",
+    "indexed": "2121011122020131"
+  },
+  "masks": [
+    451,
+    707,
+    835,
+    899
+  ],
+  "load_pN_nm": 1070,
+  "settings": {
+    "span_A": 81.5,
+    "axial_A": -5.75,
+    "register": 5,
+    "pitch_ps": 42,
+    "pitches": 16,
+    "support_nN": 8,
+    "supply_cap_eV": 80,
+    "conditions": [
+      "moving_forward",
+      "moving_reverse",
+      "cold_forward",
+      "cold_reverse"
+    ],
+    "drivers": [
+      "speed",
+      "torque"
+    ],
+    "panels": {
+      "5fs": 0.005,
+      "1.25fs": 0.00125
+    }
+  },
+  "moving_mass_mDa": {
+    "free-92": 125494117,
+    "ring-94": 128190204,
+    "search-296": 115570736
+  },
+  "change_limit_A": 0.05,
+  "preparation": "No load conditioning. Build from the original drawings for both tests. Check the hub and force sites independently for each tooth program. One program must give exactly the same fixtures across interiors.",
+  "primary": "For each of free-92 and ring-94, count starts passing at both steps for the indexed pattern minus the same count for the uniform pattern. Transfer requires a positive difference on each body. Search body 296 is a control only.",
+  "secondary": "Count 64 speed and 64 torque starts separately. Show gains and losses, torque and energy on common successes and results with failures worth zero. Compare how the same tooth pattern fares with different interiors and how the 925 to 1070 rise affects the starting body.",
+  "static": "Pass eight independent pushes on opposite sectors and releases at the middle service torque, retaining the Service Loads twist, solver and recovery checks. Use the current teeth to define the contact sites by the original geometric rule. Report extrapolation from the old two-control spring estimate.",
+  "joint": "Each of the six drawings qualifies only if the static and requested motion tests all pass. Report the lightest pair and the maximum guaranteed mean output torque at each of three moving-mass budgets. Compare the four crossed designs and the original two 963 parents separately at the same nominal setting. Never transfer a static grade between tooth patterns.",
+  "mass_caps_Da": [
+    116000,
+    126000,
+    129000
+  ],
+  "drawings": 6,
+  "independent_loads": 48,
+  "positions": 16,
+  "launches": 1536,
+  "repeats": 1,
+  "steps_fs": [
+    5,
+    1.25
+  ],
+  "traversals": 2,
+  "pilot": "Prior to these tests, a geometry check reconstructed four combinations. A fixture check showed that the same torque rule selects different rim sites on the new teeth. The primary nominee comes from the earlier prediction. Neither the pending motion outcomes on body 296 nor those on either 963 parent were used for selection."
+}
