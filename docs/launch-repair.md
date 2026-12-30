@@ -68,3 +68,26 @@ Use `draw` in place of `validate` only to make a fresh split. Recording needs ne
 The Spark generated the same [split](../reports/launch-repair-plan.json) twice. The distance check rejected 18 of 658 draws. All 658 passed the centering check with every edit. The first fresh test draft is `2131122110022231`. Its direct comparison with two proposed repairs is fixed before generating the training labels.
 
 The first attempt stopped before writing the split because the code read the search history digest from an in-memory summary. The corrected check reads the saved, verified report that contains the digest. The seed, generator and selection rules are unchanged.
+
+## What the model can see
+
+Each request includes the sixteen original cuts and the 128 pass bits for that draft. Read across each line for the sixteen openings. The eight lines give the starting conditions. Each logit query occurs **after** the full report. No target digits or alternate measured starts appear between queries. The trainer can see the alternate outcomes on the training split. The evaluation code receives only the starting report for a new draft.
+
+Use the [GPT-OSS-120B checkpoint](whole-pattern.md) and the same 17 query positions as Whole Pattern. Set `CHECKPOINTS` to the local model directory and `CACHE` to a new folder on the training machine. Run these commands from the project directory after preparing the inputs. The two CPU passes retokenize every legal continuation and compare their positions. A fresh run writes the receipts. If these are already present, run only the verification pass.
+
+```sh
+prefix=scripts/workshop/launch_prefix.py
+plan=$(sha256sum reports/launch-repair-plan.json | cut -d' ' -f1)
+inputs=$(sha256sum reports/launch-training.json | cut -d' ' -f1)
+for flag in "" --verify
+do
+    python "$prefix" tokens --plan "$plan" --inputs "$inputs" --checkpoints "$CHECKPOINTS" $flag
+done
+tokens=$(sha256sum reports/launch-tokens.json | cut -d' ' -f1)
+for flag in "" --verify
+do
+    python "$prefix" train --cache "$CACHE" --tokens "$tokens" --checkpoints "$CHECKPOINTS" $flag
+done
+```
+
+The last two steps create and check the fixed training states. They do not run on held-out prompts.
