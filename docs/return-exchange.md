@@ -84,3 +84,18 @@ trial final verify --screen "$shortlist"
 ```
 
 Use `check` on the published reports to regrade the archived measurements without invoking the force solver. The two `record` steps above require fresh output paths. To compare fresh runs against existing reports, use `verify` alone after each pair of measurements. The complete test also compares the original and repeated zero, push and release of the critical cycle against the initial screening record.
+
+## Which edits did the models choose?
+
+The [submitted choices](../reports/return-exchange-choices.json) gave four distinct repairs. All three fitted methods nominated option **63**, moving eight carbon sites at fixed composition. Two self-play seeds picked it independently. The other trained methods each had a three-way tie and selected it on summed scores. Testing this edit once per pass will check all three nominations, but will not distinguish those three training methods.
+
+| Method | Original order, used in service | Reversed, diagnostic only |
+| --- | ---: | ---: |
+| GPT-OSS base | 6 | 41 |
+| Supervised | 63 | 64 |
+| Uniform opponent | 63 | 58 |
+| Self-play | 63 | 58 |
+| Estimated gain | 51 | 51 |
+| Linear control | 55 | 55 |
+
+Indices start at zero in the physical pair list. Inverting the request order in a separate Spark process recovered all 624 saved scores and both prefix hashes exactly. Reversing the **list** within the request changed all four model nominations. The two engineering controls use the physical inventory directly.

@@ -4447,3 +4447,7 @@ All 9,728 [Small Rim integrations](small-rim.md#did-the-smaller-gears-work-in-mo
 ## 2026-12-30 · Check the stronger training opponents
 
 All 4,608 new optimizer steps are covered in the [Best Reply training record](best-reply.md#did-a-best-reply-change-the-training-result). The best reply gave a slightly larger mean training gain than the learned opponent for both prompts. The Spark passed 38 checks with five waiting for evaluation.
+
+## 2026-12-30 · Freeze the return repairs
+
+The [vote](return-exchange.md#which-edits-did-the-models-choose) produced one shared proposal from the three trained methods and three more from the controls. No force measurements of these edits have entered the choice. Reproduced all 624 scores and passed 39 related checks.
