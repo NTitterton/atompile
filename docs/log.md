@@ -4727,3 +4727,7 @@ Prepared the [Gear Service reader and builder](gear-service.md) while the new te
 ## 2026-12-30 · Grow uneven openings past the 90% target
 
 The two repeated [Edge Trimming tests](edge-trimming.md#did-growing-the-openings-work) produced three passes among eight trims. At 1,000 pN nm the lightest passing pair was 122,612.813 Da. The mean-stiffness path passed four signed trials at 90% and missed all four positive releases. The matched 92% free gear passed all eight with less mass than the regular gear, which passed none. The matched 94% regular gear did better. All 43 checks passed on the Spark. These are separate static calculations.
+
+## 2026-12-30 · Trimmed Gears release candidate
+
+The Spark recovered the two complete boundary walks, all their offered moves and the original measurements. Two loads of the release candidate agreed on 231 states and 2,364,159 atom rows. The 49 files total 110,794,140 bytes. All 76 focused checks passed. Keep the spring trajectories and the subsequent static force checks together when splitting. The candidate has not yet been checked from an anonymous download.
