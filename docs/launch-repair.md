@@ -133,3 +133,24 @@ python "$play" check --picks "$picks"
 ```
 
 Set `FIRST` and `SECOND` to separate new prediction folders. Use `record` only for a fresh release. The final check recalculates the legal edit set and submitted drawings from the scores, with no checkpoint or GPU.
+
+## Grade each proposal
+
+Measure the alternatives **only after publishing the choices**. Use blocks 64 through 81 of the split, both orders. Regrade the choices against all 48 alternatives. Keep gross gains and lost starts separate even when an edit wins. If an edit makes three new starts pass and loses two, it earns one. If it breaks as many starts as it fixes, keep the original drawing. The exact random expectation averages the gains of all 48 edits after applying this same rule. The hindsight upper bound picks the best change for each question and then applies fallback too.
+
+For each new draft subtract the table gain from the mean self-play gain over seeds. Report the signed mean over the 128 drafts including every tie. Also show the range after leaving out each draft in turn. Estimate the 2.5th and 97.5th percentiles of the paired mean by resampling 128 drafts with replacement 10,000 times using seed 7135881. Each resampled unit keeps **all three seeds** and the same competing methods. This describes sensitivity to the choice of drafts. It omits uncertainty from training, simulated physics and transfer to other gear families. These diagnostics don't change the positive-mean decision rule.
+
+```sh
+for mode in measure repeat record verify
+do
+    python scripts/workshop/launch_screen.py "$mode" --split answers \
+        --plan "$plan" --picks "$picks" --root "$RUN" --fields "$FIELD"
+done
+answers=$(sha256sum reports/launch-transfer.json | cut -d' ' -f1)
+for mode in record verify
+do
+    python scripts/workshop/grade_launches.py "$mode" --picks "$picks" --answers "$answers"
+done
+```
+
+Use `record` only when first creating a report. The last `verify` command uses the archived masks, scores and proposals. It needs no live checkpoint or new integration.
