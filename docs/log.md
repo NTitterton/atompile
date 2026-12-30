@@ -4511,3 +4511,7 @@ The public CC BY 4.0 [Tooth Directions edition](reversible-teeth.md#choose-your-
 ## 2026-12-30 · Test the independent attention computation
 
 Both [input passes](single-chains.md#reproduce-the-inputs) gave identical token receipts for 40,912 distinct descriptions counted separately by split. Only 358 codes occurred in both. The shared instruction reduces the training prefill from 5,005,208 to 331,354 positions before numerical checks. All 39 checks passed, including comparisons of synthetic input and parameter gradients against full attention. No model scores have been measured for the new method.
+
+## 2026-12-30 · A starting score for isolated chains
+
+Connected all 996 training drawings to the saved rewards and checked [four controls](single-chains.md#how-strong-is-the-starting-rule). Using the fixed guide alone met the eight-sector target 660 times, compared with 648 using the decoded differences without the nonlinear transformation. The two training branches each call for 3,024 optimizer steps over three seeds. On the Spark 47 tests passed, including complete synthetic schedules with independent objective checks. One test awaits the fit record.

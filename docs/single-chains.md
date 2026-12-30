@@ -49,3 +49,34 @@ python scripts/workshop/single_prefix.py train --checkpoints "$CHECKPOINTS" \
 `CACHE` must be a fresh private directory. The frozen layers compute keys and values once per instruction, then use the same 127 positions for every independent continuation. Before the final layer, one copy per distinct training description would take 5,005,208 tokens. The shared computation uses 331,354 positions plus a separate numerical check on six complete prompts. The saved BF16 tensors use 1,913,299,200 bytes.
 
 [Check the gradients](../tests/test_single_player.py) against full attention and [verify that no chain can see another](../tests/test_single_prefix.py). The small tests use synthetic tensors. The complete GPU run also measures differences against unshared native computations. Changing how matrix products are grouped can affect numerical rounding.
+
+## Supervise the designer and start the game
+
+Use a fresh directory for `MODELS`. The shared training measurements in `GAMES` come from the [original exchange solver](open-exchange.md#check-the-numerical-error-where-it-matters-most). Both branches use the same saved activations in `CACHE`.
+
+```sh
+python scripts/workshop/single_fit.py fit --root "$GAMES" --tokens "$TOKENS" \
+  --cache "$CACHE" --checkpoints "$CHECKPOINTS" --output "$MODELS"
+for step in record verify
+do
+  python scripts/workshop/single_fit.py "$step" --root "$GAMES" --tokens "$TOKENS" \
+    --checkpoints "$CHECKPOINTS" --output "$MODELS"
+done
+```
+
+Each optimizer step uses up to sixteen complete drawings. Within a group of four, compute the score once per distinct description, put the scores back on all chains and form a probability distribution on the legal transfers for **each gear separately**. Two gears that share one descriptor still have different alternatives. Compute the neutral reference on the same group as the learned logits. For the saved supervised distribution, score the full training dictionary in fixed groups of up to 384 endpoints.
+
+The [independent replay](../src/nanollm/workshop/single_audit.py) checks the two starting policies, the common supervised choices at the first update of both reinforcement runs and the initial uniform challenger. It reconstructs every minibatch from the seed. It then computes the designer’s expected gain, both divergence penalties and each epoch objective from the submitted scores and original sector improvements. This checks the recorded decisions and losses without replaying backpropagation.
+
+## How strong is the starting rule?
+
+Before fitting, score each control on all 996 training drawings. Each pass needs at least 2,000 parts per million of improvement in every sector. All four use the same admissible pairs. The linear control is the only one in this table that fits coefficients to these training grades.
+
+| Rule on training drawings | All eight improved by at least 0.2% | Mean score on the weakest sector |
+| --- | ---: | ---: |
+| Linear fit | 413 | 0.27970 |
+| Difference of unrounded estimates | 643 | 0.33752 |
+| Difference after rounding and decoding the bins | 648 | 0.34522 |
+| Fixed score in the guided run | 660 | 0.37948 |
+
+The fixed score alone chose an action tied for the best weakest-sector improvement on 126 of the 996 drawings. Its median weakest gain was 3,597.5 parts per million. These are **training** results. Measuring the added value of learning requires the same comparisons on the reserved pairs.
