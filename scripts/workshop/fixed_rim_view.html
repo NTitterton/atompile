@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Five teeth break the pattern · nanoLLM</title>
+<style>
+:root{
+ color-scheme:light dark;
+ --ground:light-dark(#f9f8f3,#121a1f);
+ --paper:light-dark(#fffef9,#182227);
+ --ink:light-dark(#122e34,#e7f2f2);
+ --sub:light-dark(#4b6265,#b2c5c7);
+ --trace:light-dark(#cad2ce,#435459);
+ --carbon:light-dark(#405960,#aabec3);
+ --bond:light-dark(#73868b,#63787e);
+ --hydrogen:light-dark(#bfcbc9,#73858a);
+ --old:light-dark(#9c491e,#ffae79);
+ --new:light-dark(#006d63,#64dac4);
+ --bad:light-dark(#a23732,#ff9890);
+ --focus:light-dark(#204898,#b2c9ff);
+ font:16px/1.46 system-ui,sans-serif;color:var(--ink);background:var(--ground)
+}
+*{box-sizing:border-box}
+main{margin:auto;max-width:1160px;padding:12px clamp(12px,4vw,48px) 50px}
+body,h1,h2,p,figure,fieldset,legend{margin:0}
+fieldset,legend{border:none;padding:0;min-width:0}
+button,input{font:inherit}
+button{min-height:42px;background:var(--paper);color:var(--ink);border:1px solid var(--trace);border-radius:6px;padding:6px 13px;font-size:.91rem}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+nav,.line,.group{display:flex;align-items:center;justify-content:space-between;gap:8px 15px;flex-wrap:wrap}
+.group{justify-content:start;gap:6px}
+nav{border-bottom:1px solid var(--trace);padding:4px 0 13px;font-size:.87rem;color:var(--sub)}
+a{color:var(--new);text-underline-offset:.2em}
+h1{font-size:clamp(2rem,5.2vw,3.7rem);line-height:1.06;font-weight:580;letter-spacing:-.046em;margin:27px 0 14px}
+h2{font-size:clamp(1.16rem,2.6vw,1.45rem);font-weight:590;letter-spacing:-.025em}
+.intro{color:var(--sub);max-width:80ch;font-size:1.03rem}
+#selectors{margin:24px 0 12px;align-items:end}
+legend,.label{color:var(--sub);font-size:.82rem;font-weight:600;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(330px,1fr);background:var(--paper);border-radius:12px;border:1px solid var(--trace)}
+figure,.results{padding:18px clamp(13px,2.35vw,28px);min-width:0}
+figure{border-right:1px solid var(--trace)}
+canvas{display:block;width:100%;height:auto}
+#wheel{max-width:540px;margin:0 auto}
+#details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:center}
+#details canvas{width:min(100%,175px);margin:auto}
+#details p{font-size:.89rem;font-weight:580}
+.original{color:var(--old)}
+.edited,.better{color:var(--new)}
+.worse{color:var(--bad)}
+figcaption,small,.note,footer,details{font-size:.85rem;color:var(--sub)}
+figcaption{margin-top:13px;padding-top:12px;border-top:1px solid var(--trace)}
+.results,.numbers{font-variant-numeric:tabular-nums}
+code{font: .91rem/1.4 ui-monospace,monospace;letter-spacing:.05em}
+#word,#setup{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:.93rem}
+th,td{padding:8px 0 8px 8px;border-bottom:1px solid var(--trace);font-weight:450}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-size:.8rem;color:var(--sub);font-weight:550;vertical-align:bottom}
+#outcome td:last-child{font-weight:600}
+#status{margin:8px 0 13px}
+#status .note{margin-top:8px}
+#changed{font-size:.88rem;letter-spacing:0;color:var(--sub)}
+#switches th,#switches td{padding-block:0}
+#switches thead th{padding-block:6px}
+#switches label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:.99rem;font-weight:600}
+input[type=checkbox]{height:19px;width:19px;margin:0;accent-color:var(--new)}
+.legend{font-size:.89rem;margin-top:12px;color:var(--sub)}
+#path{border-left:3px solid var(--new);padding-left:13px;margin-top:19px;font-size:.95rem}
+#path strong{color:var(--new)}
+#output{margin-top:14px}
+#save{background:var(--new);border-color:var(--new);color:var(--paper);font-weight:560}
+details{border-top:1px solid var(--trace);margin-top:20px;padding:12px 0}
+details p{max-width:88ch;margin:9px 0}
+summary{font-weight:600;color:var(--ink)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.76rem}
+footer{font-size:.79rem;margin-top:14px}
+[hidden]{display:none}
+@media(max-width:750px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ figure{border-right:none;border-bottom:1px solid var(--trace)}
+ #wheel{max-width:410px}#details{max-width:380px;margin:auto}
+ #details canvas{max-width:132px}
+ #selectors{justify-content:start}
+}
+@media(max-width:410px){
+ main{padding-inline:9px}
+ h1{margin-top:19px}
+ figure,.results{padding:14px 11px}
+ button{padding-inline:9px;font-size:.87rem}
+ table{font-size:.86rem}
+ th,td{padding-left:4px}
+ nav{font-size:.78rem}
+ #switches label{gap:7px}
+}
+@media(pointer:coarse){button{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<nav><span>nanoLLM &nbsp; / &nbsp; Machine studies</span><a href="https://github.com/NTitterton/atompile/blob/main/docs/fixed-rim.md">Methods &amp; data ↗</a></nav>
+<h1>Five teeth break the pattern</h1>
+<p class="intro">One gear has to work across every shaft offset, load and mounting angle. Which changes reduce its worst torque error? Try the five edits that a search across 4.29 billion possible drawings chose on the training grid.</p>
+<div class="line" id="selectors">
+ <fieldset><legend>Start from a drawing</legend>
+  <div class="group" id="presets">
+   <button data-mask="0">Even rim</button><button data-mask="18">First pair</button><button data-mask="31">Five edits</button>
+  </div>
+ </fieldset>
+ <fieldset id="phases" hidden><legend>Measurements</legend>
+  <div class="group"><button data-phase="training">Training</button><button data-phase="test">Fresh test</button></div>
+ </fieldset>
+</div>
+<div class="grid">
+ <figure>
+  <div class="line"><h2>H16 follower</h2><code id="word"></code></div>
+  <canvas id="wheel" width="1320" height="1320" role="img" aria-label="Atomic drawing of the larger gear. The five numbered teeth can change."></canvas>
+  <div id="details">
+   <div><p class="original">Cut 0 · original</p><canvas id="cut0" width="464" height="440" role="img" aria-label="Original tooth seen from the outside, looking toward the shaft"></canvas></div>
+   <div><p class="edited">Cut 3 · edited</p><canvas id="cut3" width="464" height="440" role="img" aria-label="Edited tooth in the same view"></canvas></div>
+  </div>
+  <figcaption>Above, all 9,362 atoms of the follower. Below, the tip of tooth 0 viewed from outside the rim. Only the colored sites differ. Large spheres are carbon, small ones hydrogen.</figcaption>
+ </figure>
+ <section class="results">
+  <h2 id="title">Torque error</h2>
+  <div id="status" aria-live="polite" aria-atomic="true">
+   <p class="note" id="count"></p>
+   <table id="outcome" aria-label="Squared torque error in piconewton nanometers squared">
+    <thead><tr><th>Cost</th><th>Even rim</th><th>Selected</th><th>Change</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">Worst</th><td id="highBase"></td><td id="high"></td><td id="highDiff"></td></tr>
+     <tr><th scope="row">Mean</th><td id="meanBase"></td><td id="mean"></td><td id="meanDiff"></td></tr>
+    </tbody>
+   </table>
+   <p class="note" id="witness"></p>
+   <p class="note" id="setup"></p>
+  </div>
+  <div class="line"><h2>Change a tooth</h2><span id="changed"></span></div>
+  <p class="legend">Check to use cut 3. The last column shows what would happen to the current worst cost if you switched just that tooth. Negative is better.</p>
+  <table id="switches" aria-label="Five individual switches with measured effects">
+   <thead><tr><th>Tooth</th><th>Now</th><th>Switch to</th><th>Cost change</th></tr></thead>
+   <tbody id="teeth"></tbody>
+  </table>
+  <p id="path"><strong>Try the training path.</strong> Every single edit makes the even rim worse on the training grid. Start with teeth 11 and 15 together, then add 12, 13 and 0 in that order.</p>
+  <p class="legend">Every drawing uses the same 115.571 kDa pair. The search chose the five edits before testing. Other combinations are follow-up comparisons.</p>
+ </section>
+</div>
+<div class="line" id="output">
+ <p class="note">Stationary rigid contacts · squared error in (pN nm)² · lower is better</p>
+ <button id="save">Save figure</button>
+</div>
+<details>
+ <summary>How to read the comparison</summary>
+ <p>For each setting, subtract half the signed output torque from the required input torque at every angle, square the differences, then average. The worst cost is the largest such average. The mean gives each setting equal weight. A difficult installation can change when you flip a tooth.</p>
+ <p>There are eight pairs of offsets and eight rotational registers per grid. Changes in shaft spacing and axial offset are relative to 81.500 Å and −5.750 Å. Individual errors are clipped at 3,000 pN nm. A missing pose costs 6,000². The calculation cannot establish power, long-term survival or flexibility.</p>
+ <p>The 16 digits identify the cuts around the rim, starting at tooth 0. A cut number identifies an omitted row, not a missing tooth. Distances in the drawings come from atomic coordinates rounded to 0.002 Å. Spheres are symbols. The small views show only the outer tip.</p>
+ <p id="counts"></p>
+ <pre id="source"></pre>
+</details>
+<details><summary>Geometry and licensing</summary><pre>{{CREDIT}}</pre></details>
+<footer>AtomPile · Fixed Rim &nbsp; / &nbsp; S8 × H16 &nbsp; / &nbsp; Rigid simulation</footer>
+</main>
+<script type="application/json" id="data">{{FIVE}}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("data").textContent),media=matchMedia("(prefers-color-scheme: dark)");
+const pos=data.positions,drawings=data.choices,hasTest=!!drawings[0].test;
+const step=Math.PI/8,camera=-1.5*step;
+let choice=31,phase=hasTest?"test":"training";
+function decode(encoded,signed){
+ const bytes=Uint8Array.from(atob(encoded),v=>v.charCodeAt(0)),view=new DataView(bytes.buffer);
+ return Array.from({length:bytes.length/2},(_,i)=>signed?view.getInt16(2*i,true):view.getUint16(2*i,true));
+}
+function points(x){
+ const a=decode(x,true),out=[];
+ for(let j=0;j<a.length;j+=4)out.push([a[j],a[j+1]/data.scale,a[j+2]/data.scale,a[j+3]/data.scale]);
+ return out;
+}
+const body=points(data.fixed),links=decode(data.bonds,false),edges=[];
+for(let j=0;j<links.length;j+=2)edges.push([links[j],links[j+1]]);
+const bands=data.options.map(row=>{
+ const tips=[points(row[0].x),points(row[3].x)];
+ const shared=tips.map(s=>new Set(s.map(v=>v.join("/"))));
+ return Object.fromEntries([0,3].map((k,j)=>[k,{
+  atoms:tips[j],edges:row[k].edges,
+  changed:tips[j].map(a=>!shared[1-j].has(a.join("/")))
+ }]));
+});
+function restore(word){
+ const atoms=body.slice(),pairs=edges.slice(),mark=new Map();
+ for(let j=0;j<16;j++){
+  const part=bands[j][word[j]];
+  part.changed.forEach((visible,i)=>{if(visible)mark.set(atoms.length+i,j)});
+  atoms.push(...part.atoms);pairs.push(...part.edges);
+ }
+ return {atoms,pairs,mark};
+}
+function colors(){
+ const out={};
+ for(const key of ["ink","sub","trace","paper","ground","carbon","bond","hydrogen","old","new","bad"]){
+  const tag=document.createElement("span");tag.style.color="var(--"+key+")";document.body.append(tag);
+  out[key]=getComputedStyle(tag).color;tag.remove();
+ }
+ return out;
+}
+function circle(context,x,y,r,color){
+ context.beginPath();context.arc(x,y,r,0,Math.PI*2);context.fillStyle=color;context.fill();
+}
+function line(context,x,y,xx,yy,w,color){
+ context.beginPath();context.moveTo(x,y);context.lineTo(xx,yy);
+ context.lineWidth=w;context.strokeStyle=color;context.stroke();
+}
+function text(context,s,x,y,size,color,weight=470,align="left"){
+ context.font=weight+" "+size+"px system-ui, sans-serif";context.fillStyle=color;
+ context.textAlign=align;context.fillText(s,x,y);
+}
+const sprites=new Map();
+function sphere(tint){
+ if(sprites.has(tint))return sprites.get(tint);
+ const canvas=document.createElement("canvas");canvas.width=canvas.height=112;
+ const c=canvas.getContext("2d");
+ circle(c,56,56,55,tint);
+ const g=c.createRadialGradient(35,27,1,49,46,70);
+ g.addColorStop(0,"rgba(255,255,255,.72)");g.addColorStop(.45,"rgba(255,255,255,.08)");
+ g.addColorStop(.59,"rgba(0,0,0,0)");g.addColorStop(.92,"rgba(0,0,0,.38)");g.addColorStop(1,"rgba(0,0,0,.65)");
+ circle(c,56,56,55,g);
+ sprites.set(tint,canvas);return canvas;
+}
+function render(canvas,word,detail,theme){
+ const c=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
+ c.clearRect(0,0,w,h);c.lineCap="round";
+ const scale=detail?w/11.8:w/136,xc=w/2,yc=h*(detail ? .51:.465);
+ const {atoms,pairs,mark}=restore(word),xy=[],scene=[],cs=Math.cos(camera),sn=Math.sin(camera);
+ for(let j=0;j<atoms.length;j++){
+  const [z,x,y,d]=atoms[j];
+  if(detail&&(x<47||Math.abs(y)>5.2||Math.abs(d)>4.94))continue;
+  const u=xc+scale*(detail?y:cs*x-sn*y),v=yc-scale*(detail?d:sn*x+cs*y);
+  const r=scale*(z===6?(detail ? .66:.85):(detail ? .415:.55)),depth=detail?x:d;
+  const k=mark.get(j),edit=k!==undefined&&(detail||pos.includes(k));
+  const tint=edit?(word[k]==="3"?theme.new:theme.old):(z===6?theme.carbon:theme.hydrogen);
+  xy[j]={x:u,y:v,depth};
+  scene.push({x:u,y:v,depth,r,tint});
+ }
+ for(const [i,j] of pairs){
+  const a=xy[i],b=xy[j];if(a&&b)scene.push({a,b,depth:Math.min(a.depth,b.depth)-.01});
+ }
+ scene.sort((a,b)=>a.depth-b.depth);
+ for(const p of scene){
+  if(p.a)line(c,p.a.x,p.a.y,p.b.x,p.b.y,scale*(detail ? .205:.32),theme.bond);
+  else c.drawImage(sphere(p.tint),p.x-p.r,p.y-p.r,2*p.r,2*p.r);
+ }
+ if(detail)return;
+ for(const t of pos){
+  const angle=camera+t*step,dx=Math.cos(angle),dy=-Math.sin(angle);
+  const on=word[t]==="3",tint=on?theme.new:theme.old;
+  const x=xc+dx*scale*65,y=yc+dy*scale*65;
+  line(c,xc+55*scale*dx,yc+55*scale*dy,x,y,w*.003,tint);
+  circle(c,x,y,4.75*scale,tint);
+  if(!on)circle(c,x,y,4.22*scale,theme.paper);
+  text(c,String(t),x,y+scale*1.78,5.1*scale,on?theme.paper:tint,620,"center");
+ }
+ const unit=scale*10;
+ line(c,.04*w,.071*h,.04*w+unit,.071*h,scale*.48,theme.ink);
+ text(c,"1 nm",.04*w,.049*h,scale*4.2,theme.sub,480);
+}
+const number=(x,d=2)=>x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sign=(x,d=2)=>(x<0?"−":x>0?"+":"")+number(Math.abs(x),d);
+const percent=(newValue,base)=>100*(newValue-base)/base;
+function delta(id,x,unit){
+ const node=el(id);
+ node.className=x<0?"better":x>0?"worse":"";
+ node.textContent=(x&&Math.abs(x)<.005?sign(x,4):sign(x))+unit;
+}
+function witness(q){
+ return "Worst at "+sign(q.load,0)+" pN nm, register "+q.register+", spacing "+sign(q.span/1000,3)+" Å, axial shift "+sign(q.axial/1000,3)+" Å.";
+}
+const rows=pos.map((t,i)=>({i,t})).sort((a,b)=>(a.t+5)%16-(b.t+5)%16);
+for(const {i,t} of rows){
+ const tr=document.createElement("tr");
+ const th=document.createElement("th");th.scope="row";
+ const lab=document.createElement("label"),input=document.createElement("input");
+ input.type="checkbox";input.id="c"+i;input.setAttribute("aria-label","Use cut 3 on tooth "+t);
+ input.addEventListener("change",()=>{choice^=1<<i;refresh()});
+ lab.append(input,String(t));th.append(lab);tr.append(th);
+ for(const key of ["now","next","move"]){
+  const td=document.createElement("td");td.id=key+i;tr.append(td);
+ }
+ el("teeth").append(tr);
+}
+function refresh(){
+ const t=colors(),q=drawings[choice],result=q[phase],base=drawings[0][phase];
+ const editCount=q.word.split("3").length-1,training=phase==="training";
+ el("phases").hidden=!hasTest;
+ el("word").textContent=q.word;
+ el("changed").textContent=editCount+" of 5 edited";
+ el("title").textContent=training?"Training grid":"Fresh test grid";
+ el("count").textContent=training?"2,432 settings · 256 angles per setting":"2,304 settings · 512 angles per setting";
+ el("witness").textContent=witness(result);
+ el("setup").textContent="Center shift "+number(q.shift,5)+" Å of 0.050 Å allowed.";
+ el("counts").textContent="Selected drawing on the "+(training?"training":"fresh test")+" grid. "+number(result.missed,0)+" missing angles and "+number(result.clipped,0)+" clipped errors.";
+ for(const metric of ["high","mean"]){
+  el(metric+"Base").textContent=number(base[metric]);
+  el(metric).textContent=number(result[metric]);
+  delta(metric+"Diff",percent(result[metric],base[metric]),"%");
+ }
+ for(const {i,t} of rows){
+  const on=!!(choice&1<<i),next=drawings[choice^1<<i][phase];
+  el("c"+i).checked=on;
+  el("now"+i).className=on?"edited":"original";
+  el("now"+i).textContent="Cut "+q.word[t];
+  el("next"+i).textContent=on?"Cut 0":"Cut 3";
+  delta("move"+i,next.high-result.high,"");
+ }
+ for(const b of document.querySelectorAll("[data-mask]"))b.setAttribute("aria-pressed",String(choice===Number(b.dataset.mask)));
+ for(const b of document.querySelectorAll("[data-phase]"))b.setAttribute("aria-pressed",String(phase===b.dataset.phase));
+ el("wheel").setAttribute("aria-label","Follower with "+(editCount?"cut 3 at teeth "+rows.filter(({i})=>choice&1<<i).map(({t})=>t).join(", "):"cut 0 on every tooth")+".");
+ render(el("wheel"),q.word,false,t);
+}
+function initialize(){
+ const t=colors();
+ render(el("cut0"),drawings[0].word,true,t);
+ render(el("cut3"),drawings[31].word,true,t);
+ refresh();
+}
+function plate(){
+ const t=colors(),sheet=document.createElement("canvas");
+ sheet.width=2080;sheet.height=1420;
+ const c=sheet.getContext("2d"),q=drawings[choice][phase],base=drawings[0][phase];
+ c.fillStyle=t.paper;c.fillRect(0,0,sheet.width,sheet.height);
+ const write=(s,x,y,n,col=t.ink,f=480,a="left")=>text(c,s,x,y,n,col,f,a);
+ write("ATOMPILE    /    S8 × H16    /    FIXED RIM",80,80,27,t.new,630);
+ write(phase==="test"?"FRESH TEST    /    2,304 SETTINGS":"TRAINING    /    2,432 SETTINGS",2000,80,27,t.sub,570,"right");
+ line(c,80,112,2000,112,2,t.trace);
+ write("Five teeth break the pattern",80,214,82,t.ink,590);
+ write("One 115.571 kDa pair across all mounting offsets, registers and signed loads.",82,277,36,t.sub);
+ c.drawImage(el("wheel"),45,305,980,980);
+ write("Two cuts at the same tooth",1090,375,44,t.ink,600);
+ write("View from the rim toward the shaft",1090,427,31,t.sub);
+ c.drawImage(el("cut0"),1125,451,350,332);
+ c.drawImage(el("cut3"),1585,451,350,332);
+ write("Cut 0  ·  original",1300,813,34,t.old,610,"center");
+ write("Cut 3  ·  edited",1760,813,34,t.new,610,"center");
+ line(c,1090,865,2000,865,2,t.trace);
+ write("Squared torque error",1090,939,43,t.ink,590);
+ write("(pN nm)²    /    lower is better",1090,991,31,t.sub);
+ let cols=[1090,1510,1760,1998];
+ ["Cost","Even rim","Selected","Change"].forEach((k,j)=>write(k,cols[j],1066,30,t.sub,530,j?"right":"left"));
+ for(const [i,key] of ["high","mean"].entries()){
+  const y=1135+69*i,change=percent(q[key],base[key]);
+  write(i?"Mean":"Worst",cols[0],y,37,t.ink,560);
+  write(number(base[key]),cols[1],y,37,t.ink,470,"right");
+  write(number(q[key]),cols[2],y,37,t.ink,570,"right");
+  write(sign(change)+"%",cols[3],y,37,change<0?t.new:change>0?t.bad:t.ink,590,"right");
+ }
+ line(c,80,1300,2000,1300,2,t.trace);
+ write("H16    /    "+drawings[choice].word+"    /    9,362 atoms",80,1362,31,t.sub);
+ write("nanoLLM    ·    Rigid contact simulation",2000,1362,31,t.sub,520,"right");
+ return sheet;
+}
+for(const b of document.querySelectorAll("[data-mask]"))b.addEventListener("click",()=>{choice=Number(b.dataset.mask);refresh()});
+for(const b of document.querySelectorAll("[data-phase]"))b.addEventListener("click",()=>{if(hasTest){phase=b.dataset.phase;refresh()}});
+el("save").addEventListener("click",()=>{
+ const name="atompile-"+phase+"-"+drawings[choice].word+".png";
+ plate().toBlob(blob=>{
+  if(!blob)return;
+  const a=document.createElement("a"),url=URL.createObjectURL(blob);
+  a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+ });
+});
+el("source").textContent=Object.entries(data.sources).map(([file,sha])=>file+"\n"+sha).join("\n\n");
+media.addEventListener("change",initialize);
+initialize();
+</script>
+</body>
+</html>

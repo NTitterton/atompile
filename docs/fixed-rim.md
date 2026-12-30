@@ -2,6 +2,10 @@
 
 A gear maker cannot recut every tooth when the shafts shift or the load reverses. The [earlier pattern game](whole-pattern.md#did-the-teeth-need-to-repeat) found 480 different opportunities to improve on a repeating tooth by optimizing for the average load. The gear could change between questions. Here the designer has to live with **one drawing across all conditions**. We want to know whether a shape that breaks symmetry can lower the **worst** cost at fixed mass.
 
+[![The five selected teeth on the H16 follower with a view down each kind of tip. The largest squared torque error falls 2.40% and the mean rises 1.15% on the training grid.](../examples/assembly/five-teeth.png)](../examples/assembly/five-teeth.html)
+
+[Open the offline comparison](../examples/assembly/five-teeth.html) from a local checkout. Toggle the edits at the five marked teeth and inspect all 32 combinations. The drawing uses the same 9,362 follower atoms as the calculation. At each highlighted tip the cut changes the sites occupied by two carbons and six hydrogens. The other eleven teeth and the driver stay fixed.
+
 ## What is held constant?
 
 Use the same S8 and H16 shafts, the hollow `240317-refresh-296` follower and the four [equal-mass cuts](mixed-teeth.md#what-is-allowed-to-change). The pair weighs 115,570.736 Da including the hydrogen caps. Reject any of the 17,619 words that move the center more than 0.05 Å. Keep the same stationary rigid contact and equilibrium calculation. It treats the teeth as rigid. This measures one source of torque variation. Driving a load, energy efficiency, bending and long-term survival need separate tests.
@@ -41,7 +45,7 @@ Use complete balanced drawings to put a ceiling on the search. Skip a group of e
 Install the [simulation dependencies](../AGENTS.md#checks) and download the [Whole Pattern training data](pattern-tables.md). Only the training panels and balance exclusions enter the optimization. To write new records use `--record` with fresh result paths first. The command below checks the published records in the opposite traversal order.
 
 ```sh
-python scripts/workshop/fixed_rim.py --verify
+python scripts/workshop/fixed_rim.py --archive artifacts/experiments/whole-pattern --verify
 ```
 
 ## What did the training search choose?
@@ -92,3 +96,56 @@ fixed_grid check --designs "$DESIGNS" --plan "$PLAN"
 ```
 
 The last check replays the scores from the 36 measured costs per drawing and site. It can run without the simulator. Checking every signed response also needs the binary grids.
+
+## Could a designer find the five edits one at a time?
+
+**Each change alone made the worst case worse. Removing any one from the five made it worse too.** This is a result on the training grid. We chose these five positions after seeing the winning drawing. There may be other paths that change unrelated teeth or add and later reverse an edit.
+
+| Tooth | Change in worst cost when added alone | Change when removed from all five | Helps in how many of 16 contexts? |
+| ---: | ---: | ---: | ---: |
+| 0 | +128.86 | +200.73 | 13 |
+| 11 | +866.45 | +928.02 | 10 |
+| 12 | +2,475.13 | +2,097.39 | 12 |
+| 13 | +1,301.56 | +1,001.59 | 9 |
+| 15 | +760.52 | +219.56 | 13 |
+
+Each context fixes the four other choices and compares cut 3 with cut 0 at this position. Positive cost changes are worse. Across all 32 drawings the training panels supplied [19,922,944 signed readings](../reports/fixed-rim-training.json). None were missing or clipped. The average over the 2,432 settings rose from 31,274.81 to 31,633.27 (pN nm)², a 1.15% cost increase in exchange for a 2.40% improvement in the worst case.
+
+Try all 120 orders of making the five changes once. Even the gentlest path rises at least 494.15 (pN nm)² above the starting cost. Allow two changes together and there is a strictly improving path.
+
+| Change since previous row | Worst cost in (pN nm)² |
+| --- | ---: |
+| Begin with one repeated tooth | 46,586.63 |
+| Change 11 **and** 15 together | 46,577.51 |
+| Add 12 | 46,299.55 |
+| Add 13 | 45,671.11 |
+| Add 0 | 45,470.38 |
+
+### Does the tester simply choose a different load?
+
+The tester changed the worst setting for each single edit. That can make even independent edits appear to interact. We checked this by adding changes in two orders.
+
+1. Add the five individual differences in **worst** cost. This predicts **+5,532.53**.
+2. Add those differences **at each fixed setting**, then take the worst setting. This predicts **+4,598.19**.
+3. Measure the five changes together, then take the worst setting. The actual difference is **−1,116.25**.
+
+The second prediction allows the tester to switch settings. It still gets the sign wrong. The effects interact within a setting. The cost already includes the stationary response, squaring and averaging. These observations alone cannot identify the physical cause.
+
+We then used all ten pair measurements at each setting. For each pair subtract the two single effects and the starting cost from its measured cost. Add these corrections to the second prediction. This picked the right drawing out of 32 and recovered the difference at the maximum. It missed 1,128 of 77,824 individual costs by up to 0.0007 (pN nm)². Including all three-way terms recovered every integer cost. These are [descriptive results](../reports/fixed-rim-interactions.json) for these five positions. The search over all 16 teeth made no such approximation.
+
+Use the same [inclusion and exclusion calculation](../src/atompile/tooth_interactions.py) on the new grid as a secondary check. Record the largest absolute residual, the count of nonzero residuals and the excess measured cost of the drawing selected by each approximation. Count single-edit paths and find the smallest block size allowing strict improvement. We keep the original endpoints even if the new grid favors a different subset.
+
+### Reproduce the training diagnostic
+
+Use the Whole Pattern archive as above. Replace `--verify` with `--record` on the second command when writing the files for the first time. Omit `--verify` on the first command to record its results. Verification of the interaction report re-reads the signed panels instead of the four-tooth cost tables.
+
+```sh
+python scripts/workshop/fixed_rim_view.py --archive artifacts/experiments/whole-pattern --verify
+python scripts/workshop/tooth_interactions.py --archive artifacts/experiments/whole-pattern --verify
+```
+
+The page stores atomic coordinates rounded to 0.002 Å and the measured costs. Its builder checks all 32 complete bonded graphs before rounding. To verify the public copy, use the shell function `fixed_digest` defined above.
+
+```sh
+python scripts/workshop/fixed_rim_view.py --training-sha256 "$(fixed_digest reports/fixed-rim-training.json)" --verify
+```

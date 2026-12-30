@@ -4007,3 +4007,9 @@ The [new angular grid](fixed-rim.md#run-the-new-grid) has 2,192 distinct site an
 ## 2026-12-30 · Repeat the opposing pushes after matching the preparation
 
 Both gears returned to the [prepared state](conditioned-rim.md#what-changed-after-preparation) in all ten trials each. They stayed in the target band only under spread loading. The repeated design bent less in the worst case under both distributions of load. The predicted reversal failed. The free cut's original unresolved zero stays on record. Reverse execution matched all states on the same Spark. Of 106 related checks, 101 passed and five await the remaining trials and archives.
+
+## 2026-12-30 · Why the five changes work together on the training grid
+
+Every [single edit](fixed-rim.md#could-a-designer-find-the-five-edits-one-at-a-time) increased the worst cost on its own. There is a strictly improving path if teeth 11 and 15 change together first. Adding effects at each fixed setting before taking the maximum still predicted the wrong direction. Pair corrections picked the right gear, and three-way terms recovered every cost. This is a follow-up on the fitted design. Apply the same calculations to the fresh grid without changing any submissions.
+
+Added an [offline comparison](../examples/assembly/five-teeth.html) and a [drawing](../examples/assembly/five-teeth.png) from the measured geometries. Reconstructed all 32 bonded graphs and checked every switch against the corresponding pair of outcomes. The Spark passed 47 checks with two waiting for the fresh grid.
