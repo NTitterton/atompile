@@ -48,3 +48,19 @@ python "$script" check
 ```
 
 The final command uses the stored histories. It re-enumerates every removable chain, reconstructs each selected drawing, checks the stiffnesses with another implementation and calculates the shifted responses. It does not rerun the spring solve for every rejected proposal.
+
+## Measure a nominated gear
+
+After locking the plan, use its SHA-256 for `PLAN`, the serial [LAMMPS build](bevel-flex.md#reproduce-the-comparison) for `LIBRARY` and a fresh work directory for `STATES`. Reconstruct each gear from the initial lattice. Compare both orderings of the signed loads and require identical recorded positions and forces.
+
+```sh
+script=scripts/workshop/edge_trials.py
+for phase in measure repeat
+do
+    python "$script" "$phase" --library "$LIBRARY" --workers 2 --plan "$PLAN" --root "$STATES"
+done
+python "$script" pack --verify --root "$STATES" --plan "$PLAN"
+python "$script" check --plan "$PLAN"
+```
+
+For a new experiment, use `pack --record` once before verifying. The final command uses the released readings. The [grader](../src/atompile/edge_results.py) separates the two new paths from the four mass-matched selections. A success in the matched comparison cannot stand in for a missing trimmed winner.

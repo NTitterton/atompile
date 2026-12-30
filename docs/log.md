@@ -4299,3 +4299,7 @@ Both independent CPU checks on the Spark recovered all 3,024 optimizer steps of 
 ## 2026-12-30 · Verify the chain inventory and score
 
 The [Edge Trimming search](edge-trimming.md#follow-a-chain) recovered 24 removable paths on the starting gear and the four earlier free drawings within the regular winners’ actual masses. A direct check on the first proposed cut agreed with the second stiffness solver. The Spark passed 27 checks with one waiting for the completed paths. Each path will repeat with reversed candidate order before any new flexible load test.
+
+## 2026-12-30 · Lock the additional load and release tests
+
+[Edge Trimming](edge-trimming.md#measure-a-nominated-gear) will count the lightest passing pair across the two paths. A separate table compares prior regular controls with free cuts within the actual masses. The synthetic case includes a failed path even when all four controls pass. Of 43 checks on the Spark, 41 passed and two await the packed measurements.
