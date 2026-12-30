@@ -3865,3 +3865,7 @@ The [paired submission and scoring checks](one-tooth.md#submit-before-scoring) p
 ## 2026-12-30 · Recover the split decision from a fresh start
 
 [Torque Precision](torque-precision.md#does-the-split-survive) reached all 16 force targets on both passes. Every loaded comparison preserved the original result. At 409 pN nm the positive push gave 40.001375 millidegrees and the negative one 39.999249 at a force norm below 10⁻⁹ eV/Å. Starting again from the refined unloaded gear changed each result by less than six billionths of a millidegree. Both signs passed at 408. The Spark passed all 43 focused tests.
+
+## 2026-12-30 · Put every single revision in reach of a CPU reader
+
+The [One Tooth table contract](repair-tables.md) separates the measured probes from the 49 possible answers and the two model submissions. On training game 333 the estimate and the best answer altered the same tooth. The predicted cut raised worst cost by 11.86%, while a different cut reduced it by 1.10%. This is the largest training loss from following the estimate. The Spark passed 52 tests and skipped seven pending predictions, scores and archives. Both player layouts and the receipt checks are ready for verification after submission.

@@ -27,7 +27,7 @@
 | [Repairing a gear that bends too far](regrow.md) | All 25 distinct repairs recovered. [The closest](regrow.md#how-close-did-the-repairs-come) still bent 0.407 millidegrees too far. |
 | [Where to push on the gear](sectors.md) | [Ridge regression](sectors.md#what-worked-on-the-new-gear-bodies) chose an all-sector pass on 69.5% of menus, compared to 40.0% for self-play. Only [three of fifteen predicted successes](sector-flex.md#did-the-spring-winners-also-pass-with-a-free-rim) passed both arcs in AIREBO. |
 | [Combining single-tooth edits](tooth-combinations.md) | Can a model use the 49 measurements on a draft and its single changes to choose all sixteen teeth together? |
-| [One Tooth](one-tooth.md) | Choose a single change to the combination. Can a learned correction beat the estimate from adding individual effects? |
+| [One Tooth](one-tooth.md) | Choose a single change to the combination. Can a learned correction beat the estimate from adding individual effects? [Inspect a failure](repair-tables.md). |
 | [Reading one edit at a time](edit-ranking.md#did-the-gears-improve) | On 335 new bodies, separate ratings raised the self-play score from 0.503 to 0.561. Adding counts gave 0.602. The largest estimated net gain gave 0.758. |
 | [Choosing both ends of an edit](open-exchange.md) | Can the model move material to strengthen a gear under local loads when it can choose any legal pair of exposed chains? |
 | [Trading material at fixed mass](material-swaps.md) | What can a shape gain by putting back one chain of carbon and removing another of the same length? |

@@ -4,6 +4,8 @@ The [ranked GPT-OSS designers](tooth-combinations.md#did-the-designer-learn-a-co
 
 **Start from the drawing that shortcut makes.** Keep it, or change one of its sixteen teeth to one of three other cuts. The 49 possible answers have the same mass and size. Aim for the lowest squared torque error on the worst of eight signed loads. A larger mean error can be the price of handling one difficult load better.
 
+[Try a training example on a CPU](repair-tables.md). In question 333 the additive rule and the best answer in hindsight alter the same tooth. Their cuts differ and so do the outcomes.
+
 ## What does the designer know?
 
 There are two sets of 49 drawings. Only the first is visible before a decision.

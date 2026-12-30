@@ -70,6 +70,7 @@ RANKING_PLAYERS = "gpt-oss-ranking-players-v1"
 EXCHANGE_PLAYERS = "gpt-oss-exchange-players-v1"
 PATTERN_PLAYERS = "gpt-oss-pattern-players-v1"
 COMBINATION_PLAYERS = "gpt-oss-combination-players-v1"
+TOOTH_REPAIRERS = "gpt-oss-tooth-repairers-v1"
 # A local bundle must have a known layout before it can enter the public index.
 MODEL_LAYOUTS = {
     SHIM_PLAYERS: {
@@ -252,6 +253,9 @@ MODEL_LAYOUTS[COMBINATION_PLAYERS] = {
         not in {"README.md", "settings.json", "hardware.json", "measurements.json", "results.json"}
     ),
 }
+MODEL_LAYOUTS[TOOTH_REPAIRERS] = {
+    name.replace("ranked/", "plain/") for name in MODEL_LAYOUTS[COMBINATION_PLAYERS]
+} | {"labels.json", "controls.json"}
 MODEL_LAYOUTS[RANKING_PLAYERS] = {
     "README.md",
     "settings.json",
