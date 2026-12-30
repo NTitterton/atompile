@@ -5021,3 +5021,7 @@ Free 92 retains its 2.11% mass saving over Ring 94 and passes [the same 112 laun
 ## 2026-12-30 · What an extra 417 Da buys at prescribed speed
 
 [Free 92](crossed-gears.md#what-fits-and-what-turns) with 963 teeth costs 125,077.509 Da. Switching to uniform 451 adds 416.608 Da. At prescribed speed its lowest mean output torque rises from 1,015.41 to 1,016.60 pN nm and its 64 successes stay the same. The paired mass search found no drawing that cleared the full torque-drive panel. The Spark repeated the ranking, and 47 tests passed. A separate step check afterwards found the same speed winner at each resolution.
+
+## 2026-12-30 · Replay the same loads from the public tables
+
+Published [Repair Cycles](https://huggingface.co/datasets/nicktitterton/atompile/tree/repair-cycles) at `6248b947d941af58143bafd4fb469465a9259470`. From a clean directory on the Spark, the 731,316-byte table selection reproduced all 24 descending steps for edit 19. Six splits totaling 1,507,121 bytes reproduced the compact scores. The full check reopened nine splits without credentials and verified 388 distinct states across 392 observations. Aligned the staging check’s manifest location with the guide builder. The release tests passed 96 checks. The directory covers 887 splits and 1,942 verified transfers per layout.

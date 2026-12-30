@@ -5150,6 +5150,97 @@ def repeated_loads(folder, reports, record, receipt):
         raise ValueError("Changed releases or repeated loading assignments")
 
 
+def repair_cycles(folder, reports, record, receipt):
+    rules = ("repair-sequences",)
+    docs = (
+        "steady-patch",
+        "rim-patch-plan",
+        "opposed-loads-plan",
+        "return-exchange-plan",
+        "service-loads-plan",
+        "repair-sequences",
+    )
+    paths = {
+        **{"rules-" + k + ".json": Path("configs") / (k + ".json") for k in rules},
+        **{k + ".json": reports / (k + ".json") for k in docs},
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k + ".json.gz": digest(reports / (k + ".json.gz"))
+        for k in ("steady-patch", "repair-sequences")
+    }
+    scripts = rebuild_digests("""
+        atompile.repair_cycles atompile.repair_sequences nanollm.workshop.sequence_archive atompile.repeated_loads atompile.load_sequences atompile.steady_patch atompile.rim_patch nanollm.workshop.recovery_archive atompile.gear_recovery atompile.load_tables atompile.prepared_gears atompile.conditioned_rim atompile.return_scores atompile.return_exchange atompile.flexible_exchange atompile.open_exchange atompile.exchange_choices atompile.exchange_strategy atompile.exchange_panels atompile.service_loads atompile.rim_thresholds atompile.rim_arcs atompile.path_results atompile.opposed_loads atompile.rim_limits atompile.rim_signals atompile.limit_states atompile.gear_states atompile.free_states atompile.shared_states nanollm.workshop.limit_rows nanollm.workshop.five_loads nanollm.workshop.body_cuts nanollm.workshop.signal_rows nanollm.workshop.patches nanollm.workshop.signal_archive nanollm.workshop.elastic_archive nanollm.workshop.elastic_points nanollm.workshop.body_archive nanollm.rival.package nanollm.gears.turn_live
+    """)
+    proof = read(reports / "repair-cycles-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/cycle_states.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/repair-cycles.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong repair-cycles inputs or release identity")
+    history = read(reports / "repair-sequences.json")
+    prior = read(reports / "steady-patch.json")
+    trials = proof["counts"]["states"]
+    counts = dict(
+        plans=dict(settings=7),
+        rotors=dict(geometry=5),
+        references=dict(previous=1),
+        trials=dict(ascending=4, descending=4),
+        cycles=dict(ascending=96, descending=96),
+        states=trials,
+    )
+    if (
+        proof["counts"] != counts
+        or set(trials) != {"ascending", "descending"}
+        or not all(0 < x <= 196 for x in trials.values())
+        or not 0 < proof["unique"] <= proof["states"] == sum(trials.values())
+        or proof["atom_records"] != 10894 * proof["states"]
+        or proof["tested"] != history["requests"]
+        or proof["tested"] != 192
+        or prior["tests"] != 96
+        or prior["steady"] != [16, 19, 20, 87]
+        or proof["passes"]
+        != {
+            k: {mode: path["summary"]["passed"] for mode, path in v["paths"].items()}
+            for k, v in history["results"].items()
+        }
+        or proof["full"] != history["full"]
+        or proof["stable"] != history["stable"]
+        or history["protocol"] != sources["rules-repair-sequences.json"]
+        or history["raw"] != raw["repair-sequences.json.gz"]
+        or prior["records"] != raw["steady-patch.json.gz"]
+        or set(proof)
+        != set(base)
+        | {
+            "dataset",
+            "counts",
+            "states",
+            "atom_records",
+            "unique",
+            "tested",
+            "passes",
+            "full",
+            "stable",
+        }
+    ):
+        raise ValueError("Changed repairs or release sequence scores")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -5165,6 +5256,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "repair-cycles": read(reports / "repair-cycles-dataset.json"),
         "repeated-loads": read(reports / "repeated-loads-dataset.json"),
         "gear-recovery": read(reports / "gear-recovery-dataset.json"),
         "exchange-loads": read(reports / "exchange-loads-dataset.json"),
@@ -5302,6 +5394,7 @@ def index(root, reports):
     repeated_loads(
         root / "repeated-loads", reports, records["repeated-loads"], out["repeated-loads"]
     )
+    repair_cycles(root / "repair-cycles", reports, records["repair-cycles"], out["repair-cycles"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

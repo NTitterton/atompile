@@ -27,6 +27,7 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "repair-cycles",
     "repeated-loads",
     "gear-recovery",
     "exchange-loads",

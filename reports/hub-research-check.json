@@ -1,5 +1,5 @@
 {
-  "registry": "b51ce15736f94601ea59b57f0b287b1cf3de636b37b7a50bb899d210885c9e4d",
+  "registry": "63a27dc4ba0a101aec330639fec835be31fae2f6a2e6387ca03457f970f8d619",
   "script": "d4d57dc7ee5b8ac02f70111a7a6fc53bfa4d475bb7517421c0e869a44aa65f37",
   "checks": {
     "robust": {
@@ -90,6 +90,16 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "repair-cycles": {
+      "archive": "92dcff39fe17ed81b82d0cc101240ba1dc6810e7",
+      "public": "6248b947d941af58143bafd4fb469465a9259470",
+      "files": 69,
+      "bytes": 195721943,
+      "git": 12,
+      "lfs": 57,
+      "manifest": "c99f6ec9cde956d38483773e28fdc3106bafb086e3aa6e857913726c38e5dfbb",
       "license_file": "LICENSE.md"
     },
     "repeated-loads": {

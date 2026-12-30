@@ -2,8 +2,6 @@
 
 Each of these four edits moved eight carbon atoms to new sites in a gear. The four wheels passed the same 24 pushes in [independent tests](steady-patch.md). What if each release becomes the starting point of the next push? The [two paths](repair-sequences.md) use exactly the same loads in opposite orders. Both begin without a preparation pulse.
 
-This edition is being prepared. The examples below use the completed release.
-
 ## Track the repaired rim
 
 The smallest download covers 96 pushes. Each row describes one signed torque, including the return after release. Select edit 19, which had the largest twist margin in the independent screen.
@@ -31,6 +29,12 @@ The shape test uses all 406 pair distances between the [same 29 sites](rim-patch
 * To qualify, an edit needs all 48 mechanical passes plus A at both starts and after every release. A stopped path retains its remaining requests as failures.
 
 ## Check both paths
+
+Get the [public repair-cycles tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/repair-cycles) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py repair-cycles
+```
 
 Use the full release for the remaining examples. The full download goes under `artifacts/experiments`. Table downloads stay under `artifacts/tables`. For the first example alone you can omit the drawings and full states. Keep `plans`, `references` and both splits of `trials` and `cycles`. The reader also checks that each path starts with the exact first load and release from the independent experiment.
 
