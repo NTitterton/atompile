@@ -1,0 +1,34 @@
+# AtomBench transfer tests
+
+[Public practice](atombench.md) measures seven skills on familiar machines. These two tests ask whether a player can use one proposed edit on **new drawings**. Each study has its own target and measurement budget. Keep the results separate.
+
+| Test | New starting drawings | Legal edits per drawing | Main comparison |
+| --- | ---: | ---: | --- |
+| [Interiors](bounded-chains.md) | 96 across three families | 20 | Weakest stiffness gain with a bounded reward |
+| [Launch](launch-repair.md) | 128 tooth patterns | 48 | Additional passing starts with fallback |
+
+The models, controls, scoring rules and exclusions were specified in the two study protocols. The portable benchmark recovers their decisions. It also offers a common text interface for new entrants. The recorded GPT-OSS players used task-specific logit comparisons and constrained decoding. They did not answer the text interface as chat models. A new run after publication is a replay on public problems. Original transfer results apply to the recorded participants on the specified physics models.
+
+## Interiors
+
+One drawing, one move. Remove a connected group of carbon atoms and fill another exposed edge, keeping both the composition and tooth geometry fixed. You get a menu of 20 legal swaps, numbered 0–19. Both endpoint descriptions give their angular and radial locations, height and predicted effect on whole-rim stiffness. Read the rounded strength field as `min(999, round(32 × log₂(1 + ppm)))`. Estimates use the original displacement field. They cannot tell you which of the eight sectors will limit the revised wheel.
+
+The three families contribute 32 starting wheels apiece. Openings spiral along the radius, shift through the thickness in a vault, or fork near the outer edge. The test excludes earlier masses and both orientations of previously offered training swaps. It includes the first 32 eligible drawings under each family’s fixed rule. Do not renumber after a failed starting solve. The first missing identifier is `vault.005`.
+
+For each chosen edit, compute the smallest of eight local stiffness changes `g` in parts per million. The main score averages `g / (2,000 + |g|)` over **all 96** drawings. A pass requires `g ≥ 2,000`. An unresolved edit receives −1. A missing, duplicated or invalid answer also receives −1. Record unavailable solutions and unresolved physical results separately. Reuse the same move on a second grid rotated 22.5°. The rotated grid checks sensitivity to load location. Do not give the model another choice.
+
+The recorded designers score individual endpoint codes and add the scores for each allowed pair. The original comparison uses separate contexts and averages the three bounded self-play seeds **within a drawing** before comparing with the prior. The text version presents the same rounded features as explicit move rows. It withholds the unrounded estimate and site IDs. The Estimate engineering control has access to the unrounded initial estimates. The study also checks a second way to evaluate the model context.
+
+The [prompt generator](../src/atombench/interiors.py) builds exactly 96 UTF-8 JSON Lines rows from the [locked menus](../reports/new-wheels.json). Sorted JSON keys, no extra spaces and one newline per row give 131,782 bytes and SHA-256 `a2c2530b8720a7cea06ae2883f94d3de162373507830ae801c320cce257c7d1e`. All 2,611 endpoint descriptions were compared with the frozen player inputs before grading.
+
+## Launch
+
+Start with a sixteen-tooth follower and its 128 estimated outcomes. Change one tooth to one of the other three cuts. Moves are numbered 0–47 by increasing tooth index and then increasing new digit, skipping the current digit. A model may inspect the original result only. It gets one trial. Keep the edit only if the total number of passing starts increases. The score is the mean increase over **all 128** new drafts. Missing, duplicated and invalid answers receive zero gain. Report changes before fallback as well. A useful edit can still lose an opening the old gear had passed.
+
+Keep the 16 repeated examples out of this comparison. Check [which words and rotations were excluded](launch-repair.md#which-drawings-can-the-model-see). The original player sees a bit grid for the draft. The condition choices of the opposing policy inform training. They do not alter which launches the evaluator checks. These scores use 20 fs interpolated estimates. Finer grids and direct contact checks are separate evidence.
+
+## Evidence and reuse
+
+Both studies freeze decisions before reading the measurements used for grading. In Interiors, the independent force calculations can run while the designers train. In Launch, only draft measurements are available on the withheld split before the choices are published. Use [the exact experimental rules for Interiors](../configs/bounded-chains-3.json) and [Launch](../configs/launch-repair.json) when reconstructing the original comparisons.
+
+The starting drawings derive from Tom Moore’s [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3). Retain the [original notice](../third_party/Diamond_Machine_Parts.LICENSE). New prompts, decisions and measurements © 2026 Nick Titterton, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

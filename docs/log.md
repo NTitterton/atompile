@@ -4917,3 +4917,7 @@ Finished both traversals of the 30 distinct nominations on the Spark. Seven pass
 ## 2026-12-30 · All 24 loads after one carbon exchange
 
 The frozen self-play submission on the 96% rim missed the target. Supervision and both reinforcement treatments chose move 63, which passed 22 of 24. The calculation stopped on the original missed push at 1,265 pN nm and was unresolved at 1,070 pN nm in the same direction. The original model chose 6, Estimate 51 and Linear 55. All three passed 24 of 24 from a fresh zero. Three choices after seeing the screen also passed 24 of 24. The repeated Spark measurements cover seven motions of material on one parent. Recovery of a single part under quasistatic loads leaves endurance and motion open. Sixty-two checks passed.
+
+## 2026-12-30 · Freeze the portable transfer prompts
+
+The two transfer designs retain their original research protocols. Added a portable numbered menu and a separate standard-library implementation of the Interiors reward before retrieving any new designer votes or reading any child stiffness results. Checked every printed feature against the frozen encodings by reconstructing all 2,611 markers. The 96 prompts contain only the rounded descriptions and move numbers. Thirteen checks passed, with one waiting for the actual results. The transfer work is separate from the seven public practice events.
