@@ -95,6 +95,12 @@ python scripts/workshop/repeat_exchanges.py train --inventory "$INVENTORY" --sta
 
 The end is exclusive. Use disjoint ranges and finish them before the full repeat. Always run the full repeat and check above to verify every row and the exact inventory. No range can write the training or evaluation report.
 
+## What did the training simulations resolve?
+
+Across 996 training gears there were **541,980** eligible trades. Each one has eight spring responses and eight more at a half-sector shift. A second traversal on the same Spark agreed byte for byte on all 8,671,680 entries including the failure codes.
+
+The [training ledger](../reports/exchange-train.json) records 10,456 direct reconstructions. The largest recorded relative difference in the comparisons was 6.06 × 10⁻¹². No checked improvement needed a change after rounding. All eight unresolved trades came from `opening.0476`. The spring fixture left a mode unrestrained. Those moves stay available and receive the failure payoff. The training ledger supplies the supervised targets and rewards. Test trades remain unmeasured at this stage.
+
 ## What does the model see?
 
 The [instruction](../src/atompile/exchange_prompt.py) fits on one line.

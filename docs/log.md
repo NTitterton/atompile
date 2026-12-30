@@ -4239,3 +4239,7 @@ All three new GPT-OSS testers chose load 7 for every training request. Mean self
 ## 2026-12-30 · Check both prompts without opening a test trial
 
 The [Load Feedback reader](feedback-tables.md) keeps the same training cases as Pair Trial. It separates the new prompts from each set of 432 extra trials and reconstructs both test phases. Verified the prompt, action and angle round trips on controls on the Spark. Focused checks passed 56 tests with five waiting for new records. The public dataset is pending the full experiment.
+
+## 2026-12-30 · Repeat the spring responses on the full training inventory
+
+The two Spark traversals agreed on 996 parents, 541,980 moves and 8,671,680 response entries. Of these moves 10,456 had a direct reconstruction. All eight solver stops involved opening.0476. Keep them as failures. We paused only the launcher between traversals until the last independent range had finished, then resumed it and checked the complete inventory.
