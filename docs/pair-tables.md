@@ -59,3 +59,40 @@ Load 6 pays the designer 111.3742 divided by 150, about 0.7425. The much easier 
 - `rotors`, `edits`, `layouts` and `excluded` give the [same parts and geometry limits](combination-tables.md) used for the contact calculations.
 
 Use `t.rounds(db, "train")` for sequential reading. The [exporter](../src/nanollm/workshop/pair_archive.py) rebuilds each outcome from the signed measurements in Tooth Combinations and verifies both ways of summing them. A reader of these tables needs no second snapshot. Keep neighboring loads and shared assemblies together when splitting. The public questions and answers are practice material.
+
+## Run a designer
+
+The public readout and replay scripts use the [training environment](../AGENTS.md#checks). Once the submissions are recorded, the default command recovers one answer from the saved scores without loading model weights. For live inference set `CK` to the original checkpoint directory and use a verified model snapshot in `MODEL`. Index 0 below refers to a test request. It has two angular phases. The worked training example above uses one.
+
+```sh
+player=scripts/workshop/try_pair.py
+python "$player" --index 0
+python "$player" --index 0 --policy direct --seed 2731504
+python "$player" --index 0 --live --folder "$MODEL" --checkpoints "$CK" \
+  --model-sha256 "$MODEL_SHA"
+```
+
+For a new probe set, supply `--request file.json` in place of the index and keep `--live`. The file needs only the `request` and `feedback` objects in the example schema. The eight loads follow from the first magnitude in steps of 25 pN nm. Supply both signs and both angular phases for the measurements. The call returns one proposed trial. Measuring it and deciding whether to keep it are separate operations.
+
+A published index preserves the original batch of 16. A fresh request runs by itself and may have slightly different numerical scores. Use one adapter for the designer, another for its tester, and unmodified base logits computed in that batch. A language generation call cannot implement this readout. See [the inference code](../src/nanollm/workshop/pair_designer.py) and [the decoder](../src/atompile/pair_moves.py).
+
+## Export and replay
+
+The [data export](../scripts/workshop/pack_pair_trials.py) uses the Tooth Combinations tables as the companion. For a fresh build use a clean export destination and put the prior export and audit receipts aside. `PAIR` holds the new trial data. `WORK` is the training directory used [here](pair-trial.md#train-and-replay). After the build, use `DATA_SHA` and `MODEL_SHA` from the respective manifest files. The model archive carries twelve adapters, the actual scores in both runs, and the training trace for every seed. It omits the frozen 120B base.
+
+```sh
+bundle=scripts/workshop/pack_pair_trials.py
+python "$bundle" build --root "$TABLES" --companion "$COMPANION_SHA" --folder "$PAIR"
+python "$bundle" audit --folder "$PAIR" --sha256 "$DATA_SHA"
+python "$bundle" audit --folder "$PAIR" --sha256 "$DATA_SHA" --verify
+pack=scripts/workshop/export_pair_players.py
+seal=$(sha256sum reports/pair-trial-choices.json | cut -d' ' -f1)
+python "$pack" build --models "$WORK/models" --predictions "$WORK/first" "$WORK/second" \
+  --folder "$MODEL" --seal "$seal" --manifest "$DATA_SHA" --archive "$PAIR"
+set -- --folder "$MODEL" --model-sha256 "$MODEL_SHA" --checkpoints "$CK"
+python "$pack" audit "$@" --archive "$PAIR"
+python "$pack" audit "$@" --archive "$PAIR" --verify
+python scripts/workshop/pair_designer_replay.py "$@" --verify reports/pair-designers-replay.json
+```
+
+The package audit rebuilds the training labels from the game tables, checks the LoRA projections and repeats the objectives on CPU. The last command requires the original GPU software stack and a saved replay. Choose `--record` and a new path for a fresh replay. Require both the raw readout for every position and the first standalone example to match.

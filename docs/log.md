@@ -4041,3 +4041,7 @@ The Spark verified every training cost by two routes in both orders and passed 3
 Committed the [one-trial training and evaluation procedure](pair-trial.md#train-and-replay), including the tester, fallback and all three seeds. Each of the 661,760 legal continuations added exactly one token with the original GPT-OSS tokenizer. The untouched decoder made the same 1,024 decisions as Additive.
 
 A temporary Arrow export on the Spark preserved all 442,368 training trials. The [reader example](pair-tables.md) compares the same request as One Tooth. The best trial looks 187.18 worse than the incumbent before simulation and turns out 111.37 better. The Spark passed 61 checks. Four more await training, play, grading and the final archive.
+
+## 2026-12-30 · Make the one-trial designer portable
+
+Added [single-request inference, release checks and replay](pair-tables.md#run-a-designer) for Pair Trial. On the Spark, all twelve adapter paths and the 35-token vocabulary match the expected layout. The single-request prompts agreed with their batch versions. The release checks passed 34 tests with three more waiting for submissions and the archive. Model export requires the final grades.

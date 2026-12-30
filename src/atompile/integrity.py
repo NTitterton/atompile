@@ -71,6 +71,7 @@ EXCHANGE_PLAYERS = "gpt-oss-exchange-players-v1"
 PATTERN_PLAYERS = "gpt-oss-pattern-players-v1"
 COMBINATION_PLAYERS = "gpt-oss-combination-players-v1"
 TOOTH_REPAIRERS = "gpt-oss-tooth-repairers-v1"
+PAIR_DESIGNERS = "gpt-oss-pair-designers-v1"
 # A local bundle must have a known layout before it can enter the public index.
 MODEL_LAYOUTS = {
     SHIM_PLAYERS: {
@@ -256,6 +257,9 @@ MODEL_LAYOUTS[COMBINATION_PLAYERS] = {
 MODEL_LAYOUTS[TOOTH_REPAIRERS] = {
     name.replace("ranked/", "plain/") for name in MODEL_LAYOUTS[COMBINATION_PLAYERS]
 } | {"labels.json", "controls.json"}
+MODEL_LAYOUTS[PAIR_DESIGNERS] = {
+    name for name in MODEL_LAYOUTS[TOOTH_REPAIRERS] if not name.startswith("plain/")
+}
 MODEL_LAYOUTS[RANKING_PLAYERS] = {
     "README.md",
     "settings.json",
