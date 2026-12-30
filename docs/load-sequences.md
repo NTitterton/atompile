@@ -6,7 +6,7 @@ We chose the [sequence and scoring](../configs/load-sequences.json) with the ori
 
 ## Follow the same gear through every cycle
 
-Start with the 96% irregular gear in its initial equilibrium. For a second entry, give it the extra negative 1,265 pN nm pulse on sectors 0 and 4 and use its earlier released coordinates. A third entry starts fresh after the [edit nominated by GPT-OSS](gear-recovery.md#inspect-the-proposed-repair). All three weigh 130,736.706 Da with their drivers. Compare the 96% repeated pattern, the lighter 92% irregular design and the intact control, each starting from its initial equilibrium.
+Start with the 96% irregular gear in its initial equilibrium. For a second entry, give it the extra negative 1,265 pN nm pulse on sectors 0 and 4 and use its earlier released coordinates. A third entry starts fresh after the [edit nominated by GPT-OSS](gear-recovery.md#inspect-the-proposed-repair). All three weigh 130,736.706 Da with their drivers. Compare the 96% repeated pattern, the lighter 92% irregular design and the solid control with trimmed teeth, each starting from its initial equilibrium.
 
 * **Descending** starts with the high torque, then the middle and finally the low torque. At each setting apply the negative and positive torques on sectors 0 and 4, then 1 and 5, 2 and 6, and 3 and 7.
 * **Ascending** starts again from the original reference for this entry and follows the entire list in reverse. It finishes with the push that shifted the original 96% gear.
@@ -47,3 +47,22 @@ set -- "$@" --prepared "$(sha256sum reports/prepared-gears.json | cut -d' ' -f1)
 python "$job" verify "$@"
 python "$job" check "$@"
 ```
+
+## When did the order matter?
+
+**The prepared gear passed 48 of 48 steps.** Each of its two paths cost one extra push and release before the first scored load. The largest displacement from either prepared reference over all resolved releases was 0.000000801 Å. The largest absolute change in energy was 0.00000000434 eV. The solid gear also passed every step.
+
+| Entry | Pair mass, Da | Descending, out of 24 | Ascending, out of 24 | Local passes, out of 48 |
+| --- | ---: | ---: | ---: | ---: |
+| 96% irregular, prepared | 130,736.706 | 24 | 24 | 48 |
+| 96% irregular, untreated | 130,736.706 | 0 | 23 | 46 |
+| Same mass, trained edit 63 | 130,736.706 | 0 | 15 | 15 |
+| 96% repeated pattern | 130,548.392 | 18 | 18 | 36 |
+| 92% irregular | 125,077.509 | 18 | 18 | 36 |
+| Solid interior, trimmed teeth | 136,335.168 | 24 | 24 | 48 |
+
+**The untreated gear settled on the first descending step.** The negative 1,265 pN nm load on sectors 0 and 4 left an atom 0.22262 Å from its initial site. The energy fell by 0.04030 eV. All 23 remaining steps passed relative to the immediately preceding unloaded state, but none returned to the original coordinates and energy. Checking only one step back would hide the persistent shift. In the other order, the first 23 passed and the last calculation was unresolved.
+
+**Edit 63 stopped early in both orders.** The first descending calculation and the sixteenth ascending calculation were unresolved. Count all unrun steps as misses. This is the same edit the three trained strategies nominated before the [independent load tests](return-exchange.md#did-the-first-choice-fix-all-24-cycles). Its 15 successes here are distinct from its 22 of 24 under resets. The regular and lighter gears missed six high-load steps each way. Their outcomes agreed with the individual trials.
+
+Two traversals on the same Spark reproduced the [full order and grades](../reports/load-sequences.json) and [raw observations](../reports/load-sequences.json.gz). These are sequences of static relaxations in one force field. They do not measure wear over time.

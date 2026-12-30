@@ -4925,3 +4925,7 @@ The two transfer designs retain their original research protocols. Added a porta
 ## 2026-12-30 · Exchange Loads archive
 
 Rebuilt and audited all 612 states for six starting drawings and the 30 distinct edits. Each includes a relaxed reference, eight loaded states and eight releases. The Spark reproduced the selections and state hashes, including failures. The 62 files contain 6,139,567 atom records. A second check after transfer matched the full 249,551,087 bytes. Eighty-eight tests passed.
+
+## 2026-12-30 · Load history changes the return score
+
+Verified two traversals on the Spark of the 288 scheduled steps. One preparation cycle per path let the 96% irregular design pass 48/48. The untreated drawing passed 46 when compared to the last unloaded state and 23 when compared to both the last state and the initial reference. Its first descending push left a shift of 0.22262 Å that persisted throughout that sequence. The solid interior with trimmed teeth also passed 48/48. A solver stop or unresolved calculation ends a path. All remaining steps then count as misses. The focused suite passed 51 checks and skipped one optional engine replay.
