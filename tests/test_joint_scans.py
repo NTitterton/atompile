@@ -3,6 +3,7 @@
 import json
 from copy import deepcopy
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -82,6 +83,13 @@ def test_slabs_are_bound_to_their_locations(script, monkeypatch, tmp_path):
     def run(context, create):
         return script.slab(tmp_path, key, None, context, create)
 
+    # The real scan needs 12 GB free. This miniature slab only writes 480 data bytes.
+    capacity = SimpleNamespace(free=11_999_999_999)
+    monkeypatch.setattr(script, "shutil", SimpleNamespace(disk_usage=lambda _: capacity))
+    with pytest.raises(OSError, match="12 GB"):
+        run("source", True)
+    assert not list(tmp_path.iterdir())
+    capacity.free = 12_000_000_000
     original = run("source", True)
     assert run("source", False) == original
     with pytest.raises(ValueError, match="misfiled"):

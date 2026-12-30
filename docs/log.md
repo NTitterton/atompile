@@ -4989,3 +4989,7 @@ Repeated 3,229,696 launch estimates per pass in reverse traversal. For the 512 t
 ## 2026-12-30 · Publish the exact AtomBench launch inputs
 
 Regenerated all 128 prompts from the training archive and the observed starts of the new drafts, with no test actions or alternate measurements available. Of 16,384 initial starts, 13,472 passed the 20 fs screen. The 107,136 bytes of ordered JSON Lines have SHA-256 `9e971311db6f73af353668d46aad9e20264c197402efef89528109020ca292f9`. The test checks both content and order.
+
+## 2026-12-30 · Run the tests from the public tree alone
+
+From commit f6be76f, matched all 4,649 regular files against the Git blob IDs, rebuilt the native libraries and ran the suite in private temporary storage on the Spark. There were 4,674 passes, 186 skips, ten PettingZoo warnings about asymmetric roles and one failure. A 480-byte fixture had inherited the production 12 GB free space check. Simulated capacity just below and exactly at the cutoff in that one test. All five joint scan tests passed afterward. The scan implementation and storage requirement are unchanged.
