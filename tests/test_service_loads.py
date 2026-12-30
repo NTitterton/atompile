@@ -4,6 +4,7 @@ import math
 from copy import deepcopy
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from atompile import service_loads as a
@@ -68,11 +69,49 @@ def test_schedule():
     assert a.operating_point(121) == 315
     with pytest.raises(ValueError):
         a.schedule(120, 120)
-    with pytest.raises(ValueError):
-        a.schedule(60, 30)
+    assert a.schedule(60, 30) == dict(low=640, middle=960, high=1280)
+    assert a.schedule(43.671268198688544, 30.267979858115876) == dict(
+        low=875, middle=1070, high=1265
+    )
+    for peaks in ((20, 40), (120, 119), (1e6, 1e2)):
+        with pytest.raises(ValueError):
+            a.schedule(*peaks)
     for value in [0, None, math.inf, math.nan, True]:
         with pytest.raises(ValueError):
             a.operating_point(value)
+
+
+def test_signed_torques(lab):
+    old, new = lab.fixed()
+    gear = lab.parts(old, new)["reference"]
+    z, x = gear.atoms.numbers, gear.atoms.xyz
+    shares = a.op.layout("04")
+    base = lab.op.cycles.frame(gear, shares)
+    _, unit = a.rt.state.applied(z, x, shares)
+    zero = np.column_stack((x, np.zeros_like(x)))
+    for m in (875, 1000, 1070, 1265):
+        frame = lab.ServiceFixture(**vars(base), magnitude=m)
+        assert not frame.external(0).any()
+        idx = frame.order
+        for n in (m, -m):
+            data = np.column_stack((x + unit * n * 0.4, -unit * n / a.rt.EV))
+            np.testing.assert_allclose(frame.external(n), -data[idx, 3:], rtol=1e-13, atol=1e-15)
+            row = lab.p.model.diagnostics(frame, x[idx], data[idx, :3], 1.0, data[idx, 3:], n)
+            proof = a.check(z, x, shares, zero, data, row)
+            assert proof["work_eV"] > 0
+            assert proof["axial_pN_nm"] == pytest.approx(n)
+            if m <= 1000:
+                assert proof == a.rt.check(z, x, shares, zero, data, row)
+            else:
+                with pytest.raises(ValueError):
+                    base.external(n)
+                with pytest.raises(ValueError):
+                    a.rt.check(z, x, shares, zero, data, row)
+            with pytest.raises(ValueError):
+                a.check(z, x, shares, zero, data, dict(row, nominal_pN_nm=n + 1))
+        for other in (m + 5, m - 5, float(m), True):
+            with pytest.raises(ValueError):
+                frame.external(other)
 
 
 def test_fit():

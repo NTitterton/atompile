@@ -20,6 +20,14 @@ For each opposing pair, read the carbon-network stiffness $k$ of each familiar g
 
 The choice of controls makes this a transfer test from two familiar shapes to previously nominated ones. The 1,000 pN nm measurements on the new nominees belong to a separate experiment. They have no influence on the torque grid or the prediction.
 
+### Frozen operating points
+
+The [control measurements](../reports/opposed-loads.json) gave peaks of 43.6712682 and 30.2679799 millidegrees. The formula above gives **875, 1,070 and 1,265 pN nm**. The upper two loads require extrapolation in torque for every drawing. The [forecast file](../reports/service-loads-plan.json) retains separate flags for extrapolation in compliance.
+
+The first attempt to generate the plan stopped before writing it. I had carried over a requirement that every service torque be below 1,000 pN nm. That ceiling conflicted with the published formula. The correction keeps the original rules, both calibration bodies and all ten nominees. The service fixture accepts only its planned magnitude in either sign and zero for release. Other experiments retain their original limits. The correction and forecasts precede all service measurements.
+
+Of the ten nominees, the calculation predicts eight complete passes at 875, seven at 1,070 and three at 1,265. It predicts that all three high-load passes will also work at both lower settings. The lightest predicted across all three is the free design from the 96% budget at 130,736.706 Da. The lightest predicted repeated pattern is the 98% entry at 132,154.344 Da. Both designs from the 90% budget lie beyond the measured compliance range in all eight directions. These estimates assume perfect recovery.
+
 ## Count the outcomes
 
 At each torque and for each body start from a new unloaded relaxation. Apply every signed push separately from this zero. The equal shares on opposite sides exert the same nominal torque. Their linear forces need not cancel. Use the displacement along the force, with a positive reading in the direction of loading. Require **both** of the following.

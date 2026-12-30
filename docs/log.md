@@ -3909,3 +3909,7 @@ The [observation phase](tooth-combinations.md#which-drawings-were-available-befo
 ## 2026-12-30 · A distributed load concealed eight failures
 
 The [Opposed Loads comparison](opposed-loads.md#which-designs-passed-on-all-four-axes) gave a single pass, the solid reference. Repeated openings met both eight-sector checks at 1,000 pN nm but exceeded 40 millidegrees on all eight opposing pushes. The free-cut control had an unresolved zero. The stiffness comparison between free and repeated openings is inconclusive. Both traversals on the Spark gave the same 84 atomic states. All 34 focused tests passed. The reference and repeated openings will set the Service Loads grid.
+
+## 2026-12-30 · Set the service torques from the two controls
+
+The published [calibration formula](service-loads.md#frozen-operating-points) yielded 875, 1,070 and 1,265 pN nm. The first plan attempt stopped because I had mistakenly required three levels below 1,000. Kept the config and shared functions pinned. Corrected the service runner and reader before writing the first plan or measuring any service loads. Tested both signs at all three torques and the reference, including rejection of unscheduled loads. The Spark passed 95 checks with five awaiting data. Two builds gave identical forecasts without access to any Load Paths scores. The predicted lightest designs across all three settings differ by 1,417.638 Da in favor of the free search.

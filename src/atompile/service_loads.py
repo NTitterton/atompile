@@ -6,6 +6,8 @@ import math
 from fractions import Fraction
 from statistics import fmean
 
+import numpy as np
+
 from . import path_results as paths
 from . import rim_thresholds as rt
 
@@ -30,8 +32,8 @@ def operating_point(peak):
 def schedule(ring, reference):
     a, b = map(operating_point, (ring, reference))
     mid = ((a + b) // (2 * STEP)) * STEP
-    if not 0 < a < mid < b < NOMINAL:
-        raise ValueError("Need three distinct settings below the calibration torque")
+    if not 0 < a < mid < b:
+        raise ValueError("Need three distinct positive settings in increasing order")
     return dict(zip(LEVELS, (a, mid, b), strict=True))
 
 
@@ -120,13 +122,56 @@ def predict(parent, results, plan):
     return dict(calibration=refs, torques=levels, profiles=profiles)
 
 
+def check(z, x, shares, initial, data, entry):
+    """Rebuild service forces as in rim_thresholds.check, using the five-unit grid."""
+    n = entry["nominal_pN_nm"]
+    if (
+        type(n) is not int
+        or n == 0
+        or n % STEP
+        or data.shape != (len(z), 6)
+        or initial.shape != data.shape
+        or not np.isfinite(data).all()
+        or not np.isfinite(initial).all()
+    ):
+        raise ValueError("Unexpected load or state")
+    hub, field = rt.state.applied(z, x, shares)
+    xyz, force = data[:, :3], data[:, 3:]
+    if not np.array_equal(xyz[hub], x[hub]) or not np.array_equal(initial[hub, :3], x[hub]):
+        raise ValueError("Moved support")
+    delta = xyz - initial[:, :3]
+    load = field * (n / rt.EV)
+    reaction = np.where(hub[:, None], -force, load)
+    axes = rt.design.projections(rt.design.unit(z, x), delta)
+    shift = float(axes @ rt.design.weights(shares)) / rt.design.CONVERT
+    work = math.fsum(np.sum(delta * load, axis=1))
+    rt.close(work, shift * n / rt.EV, 1e-12)
+    stats = dict(
+        shift=shift,
+        axial_pN_nm=float(np.cross(xyz, load)[:, 2].sum() * rt.EV),
+        max_departure_A=float(np.linalg.norm(delta, axis=1).max()),
+        max_relaxation_A=float(np.linalg.norm(xyz - x, axis=1).max()),
+        free_norm_eV_A=float(np.linalg.norm((force + load)[~hub])),
+        internal_net_eV_A=float(np.linalg.norm(force.sum(0))),
+        internal_moment_eV=float(np.linalg.norm(np.cross(xyz, force).sum(0))),
+        balance_eV_A=float(np.linalg.norm(reaction.sum(0))),
+        moment_error_pN_nm=float(np.linalg.norm(np.cross(xyz, reaction).sum(0)) * rt.EV),
+    )
+    for key, val in stats.items():
+        rt.close(val, entry[key], 1e-12 if key == "shift" else 5e-8)
+    net = (load.sum(0) * (10 * rt.EV)).tolist()
+    for measured, saved in zip(net, entry["external_force_pN"], strict=True):
+        rt.close(measured, saved, 1e-8)
+    return dict(**stats, net_pN=net, readings_mdeg=axes.tolist(), work_eV=work)
+
+
 def margin(x):
     lo, hi = arc.BAND
     return min(x - lo, hi - x)
 
 
 def evaluate(row, load, profile, fields, limits):
-    if type(load) is not int or not 0 < load < NOMINAL or load % STEP or row["magnitude"] != load:
+    if type(load) is not int or load <= 0 or load % STEP or row["magnitude"] != load:
         raise ValueError("Unexpected test torque")
     if set(row["loads"]) != {key(*v) for v in AXES}:
         raise ValueError("Need both signs of all four pairs")

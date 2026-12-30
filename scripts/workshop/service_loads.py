@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
 from multiprocessing import get_context
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -16,12 +17,10 @@ from atompile.fetch import digest
 
 if __package__:
     from . import path_trials as access
-    from . import rim_thresholds as limit
 else:
     import path_trials as access
-    import rim_thresholds as limit
 
-op, rt = access.op, a.rt
+op = access.op
 p, rig, encode = op.p, op.rig, op.encode
 ROOT = Path("runs/service-loads")
 SPEC = Path("configs/service-loads.json")
@@ -140,6 +139,45 @@ def inspect(folder, row, size):
         raise ValueError("Changed service files")
 
 
+@dataclass
+class ServiceFixture(p.model.Fixture):
+    """Allow only this planned magnitude in either direction and its release."""
+
+    magnitude: int
+
+    def external(self, nominal):
+        m = self.magnitude
+        if (
+            type(m) is not int
+            or m <= 0
+            or m % a.STEP
+            or type(nominal) is not int
+            or nominal not in (0, m, -m)
+        ):
+            raise ValueError("Unscheduled service torque")
+        return self.load * (nominal / a.rt.EV)
+
+
+def push(engine, library, part, frame, metric, shares, folder, n, ref):
+    tag = str(n)
+    path = folder / (tag + ".bin")
+    try:
+        _, row = p.original.reading(
+            engine, library, frame, metric, ref[1][frame.order, :3], n, path
+        )
+    except ValueError as error:
+        if str(error) not in op.early.sim.lab.FAILURES or path.is_symlink() or path.exists():
+            raise
+        return dict(**op.early.stopped(str(error)), release=None)
+    under = p.positions(folder, path.name, row, len(frame.z))
+    proof = a.check(part.atoms.numbers, part.atoms.xyz, shares, ref[1], under, row)
+    proof.update(p.inspect(engine, library, part, row, under))
+    off, _ = op.cycles.solve(
+        engine, library, part, frame, metric, shares, folder, tag + ".off", 0, ref, (row, under)
+    )
+    return dict(record=row, audit=proof, failure=None, release=off)
+
+
 def trial(job):
     args, name, gear, n, settings, fields, limits = job
     root = args.root / args.level
@@ -159,7 +197,7 @@ def trial(job):
             loads = {}
             for pair in op.ranges(a.PAIRS, reverse):
                 shares = a.op.layout(pair)
-                frame = op.cycles.frame(gear, shares)
+                frame = ServiceFixture(**vars(op.cycles.frame(gear, shares)), magnitude=n)
                 if any(
                     not np.array_equal(getattr(frame, k), getattr(first, k))
                     for k in ("hub", "x", "z", "bonds", "order")
@@ -171,7 +209,7 @@ def trial(job):
                     if base is None:
                         entry = dict(**op.early.stopped("No common zero"), release=None)
                     else:
-                        entry = limit.push(
+                        entry = push(
                             engine,
                             args.library,
                             gear,

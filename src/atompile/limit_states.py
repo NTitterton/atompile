@@ -149,7 +149,9 @@ def checked(trial, rotor, states, allocation=None):
             original, source = refs[base]
             if study == "precision" and source["state_sha256"] != item["zero"]:
                 raise ValueError("Wrong refined unloaded state")
-            if study in ("service", "threshold", "precision"):
+            if study == "service":
+                proof = a.service.check(z, x, w, original, data, obs)
+            elif study in ("threshold", "precision"):
                 proof = rt.check(z, x, w, original, data, obs)
             else:
                 proof = ss.check(z, x, w, original[:, :3], data, obs)
