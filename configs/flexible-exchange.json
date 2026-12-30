@@ -1,0 +1,43 @@
+{
+  "version": "flexible-exchange-1",
+  "question": "Can a GPT-OSS-120B carbon exchange improve the measured stiffness of a flexible rim in both sectors at both amplitudes and return to its starting shape after all eight signed pushes?",
+  "sources": {
+    "configs/open-exchange.json": "686c5461fa89226613cd2f52f979dc4de8191c4a69fcec072da693ebb5dce452",
+    "reports/exchange-parents.json": "e7757a661b38f943ba8f8346dddd049f4fb3fcc25aa883c4aa7496d3da3ef8dd",
+    "configs/sector-flex.json": "3c77e2d4a4d52d2739e4e57e8c788fcc61c5498872781c82e3a79c5e402c4036",
+    "reports/sector-flex-plan.json": "4b560f9a50917ba5bf7c6ad920ea9302f02dac3fefa392edb1145e6a21957277",
+    "reports/sector-flex.json": "f9638d8cb43910901c4454626226731fdfee63012b693903e45b460b018855f3",
+    "configs/rim-recovery.json": "c5608c76f0d9e9eb5e9f6a81e1260d74a0dd385db3a40ab4cd6b58543ac8453c",
+    "reports/rim-recovery.json": "385cce23b67f8c46f2766e919f9a2e0e0ad57d0d9d2de857abc383e3fef2b268"
+  },
+  "population": "All six earlier Sector Flex parent drawings in plan order with their original two opposing sectors and mass, support and loading vectors. Use published direct parent stiffness and return records. No replacements. All six have legal moves, none reused from the six older options. One original parent did not return after all eight pushes.",
+  "methods": [
+    "base",
+    "supervised",
+    "direct",
+    "league",
+    "estimate",
+    "linear"
+  ],
+  "view": "original",
+  "seeds": [
+    2731503,
+    2731504,
+    2731505
+  ],
+  "nomination": "Give each method one move per parent. Keep the GPT-OSS base, exact fixed-field estimate and linear control submissions. For each training role give the move submitted by each seed one vote. Choose the most votes. Among ties use the largest sum of the three original chain-pair logits for that move and then the earliest physical order. Only one of the three actual submissions can win. Do not use any spring outcome, position of the loaded sectors or atomistic result for selection.",
+  "selection": "Publish the draw and scoring rules before predictions. Verify the committed predictions and their raw logits. Build and commit the selected atoms, bonds, force fingerprints and exact inverse move checks before new physical measurements. Measure each distinct choice within a parent just once per traversal. Keep each method and all six parents in the denominator.",
+  "loads": [
+    500,
+    -500,
+    1000,
+    -1000
+  ],
+  "target_ppm": 2000,
+  "max_A": 0.01,
+  "max_eV": 0.00001,
+  "physics": "Repeat the direct free-rim AIREBO experiment with the same original positions, pinned hub, signed nominal torques, limits and projected bond preconditioner. Relax each drawing once at zero. Begin all eight loads from that state. From each loaded shape remove the force and relax separately to check every site and the energy against the initial zero. Recover forces and contact checks in original atom order. Reproduce every available state in an independent calculation on the Spark.",
+  "primary": "Number of parents out of six where the self-play selection raises secant stiffness by at least 2000 ppm in both original sectors at both absolute torques and meets all eight returns, compared with the fixed-field estimate. A stiffness change is relative to this parent's own measured secant at that sector and magnitude. Require valid initial, loaded and released states. A missing, unresolved or damaged case cannot pass. Do not require the original parent itself to recover.",
+  "secondary": "Report all four stiffness gains, each release, the smallest gain among complete pairs and pass counts for every method. Compare methods parent by parent. Separately report the five parents with complete original recovery and the one without. Record the two-sector spring threshold and all eight spring sectors for each chosen drawing after both tests are locked. Do not adjust a nomination from either result.",
+  "scope": "Known gears, new internal exchanges. Static experiments in one potential with opposing sectors tested separately. This does not demonstrate rotating contact, thermal behavior, service life, a specified angle band or transfer to other design families."
+}

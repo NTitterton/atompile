@@ -4219,3 +4219,7 @@ The [Load Feedback scorer](load-feedback.md#score-a-locked-submission) pools see
 ## 2026-12-30 · Every internal peak fell between the relaxed positions
 
 Two independent traversals on the Spark reproduced 2,210 AIREBO samples along [paths between unloaded shapes](shape-change.md#did-bending-lower-the-peak). Bending lowered all 15 resolved internal peaks. With a positive load that held only for three histories of one drawing. Two more histories failed the same projected force check and stay unresolved. On the largest displacement, the highest interior knot was 1.98 meV above the start. A point between knots reached 5.48 meV. Passed 116 checks with one waiting for the separate pulse study.
+
+## 2026-12-30 · Require a stiffer wheel and eight returns
+
+The [Flexible Exchange comparison](flexible-exchange.md) fixes six starting wheels with 185 to 372 legal moves each. Give each of six methods one choice per gear. For each trained strategy vote among three proposals. Compare stiffness and return under AIREBO with no tuning on revised drawings. Rebuilt the six original wheels on the Spark and tested the first legal trade in each for composition, support, load vectors and inverse. No evaluation forces entered the selection. Passed 34 checks with two waiting for the actual submissions.

@@ -36,6 +36,7 @@
 | [One Tooth](one-tooth.md#did-the-training-gain-survive) | Guided self-play beat the additive rule on seven of 32 new installations and lost on 25. [Inspect a failure](repair-tables.md). |
 | [Reading one edit at a time](edit-ranking.md#did-the-gears-improve) | On 335 new bodies, separate ratings raised the self-play score from 0.503 to 0.561. Adding counts gave 0.602. The largest estimated net gain gave 0.758. |
 | [Choosing both ends of an edit](open-exchange.md) | Can the model move material to strengthen a gear under local loads when it can choose any legal pair of exposed chains? |
+| [Do the edits work on a flexible wheel?](flexible-exchange.md) | Compare six methods on six fixed gears. Require a stiffness gain in both sectors and a return to the unloaded shape after all eight pushes. |
 | [Trading material at fixed mass](material-swaps.md) | What can a shape gain by putting back one chain of carbon and removing another of the same length? |
 | [How light can a stiff gear be?](body-limit.md) | At 85% of the starting mass, even the best allowed cut retains at most 75.12% of the spring score. Check the mathematical bound from integer data. |
 | [Resistance to twist](body-response.md#did-the-better-spring-score-predict-the-stiffer-gear) | The spring model found stiffer designs in both families but predicted the wrong winner. |
