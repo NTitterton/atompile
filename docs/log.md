@@ -3857,3 +3857,7 @@ The [paired submission and scoring checks](one-tooth.md#submit-before-scoring) p
 ## 2026-12-30 · Find a case where rounding changes the answer
 
 [The boundary trial](rim-thresholds.md#which-signs-actually-passed) confirmed two of the three integer predictions. The reinforced gear gave 40.00143 millidegrees under positive 409 pN nm and 39.99931 under negative 409. Both signs passed at 408. All 24 releases recovered. Both passes agreed on the Spark and all 36 focused tests passed. The [offline comparison](../examples/assembly/sharing.html) includes 72 pairs of signed trials. Each load control reproduced its recorded assignment in both color modes. The generated comparison image matched the original illustration byte for byte.
+
+## 2026-12-30 · Check the effect of stopping the relaxation
+
+[The precision check](torque-precision.md) follows the missed prediction at 409. Tighten the force target by factors of 100 and 1,000 on the existing loaded and unloaded coordinates. Also solve both signs at 409 from the new unloaded geometry. The original scores remain fixed. The Spark passed 42 checks with one pending the new measurements.

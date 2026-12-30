@@ -1,0 +1,35 @@
+{
+  "version": "torque-precision-1",
+  "evidence": {
+    "reports/rim-thresholds.json": "7a74819ea32399b22fd53db0ff061a25d59f8b48fd3380cb6154df6a6c20fcf4",
+    "reports/rim-thresholds.json.gz": "e1c1d322127c25a4c53618dac21a286252182b4e0117fe459839eee18ea5fa7b",
+    "scripts/workshop/rim_thresholds.py": "d0242867ebdf0b6fa9d7a087fd56d669a6ca39a41f210d1079984e15820eec4b",
+    "src/atompile/rim_thresholds.py": "3cd4cc3db7180a98484c3544a684668c81e9a7d4b443a44be5adbb804272253c",
+    "src/nanollm/workshop/sector_forces.py": "7147368c61277630f3c6aa63cfdc4d801a2f55b9230785bd3c3a48f7ed417262",
+    "scripts/workshop/flex_conditioned.py": "ac60a395dc6f632c6cc0a835bf1e32ae74d2e7adeff2016ee15bbd2343f18675",
+    "scripts/workshop/shared_cycles.py": "a7eb752c692ed54f3709f8f7228468d39792d146e9ded184ca30102743f7e9b0",
+    "scripts/workshop/flex_reference.py": "0fe7442441884b7d496e67c783ab71fb49b0473966c9ef10c250d02600b179c6",
+    "scripts/workshop/opposed_loads.py": "6577156e752d2aa57ee8d73232b5f21732d4ca0392d37c6f911e494364852b2d"
+  },
+  "body": "reinforced",
+  "signed": [
+    408,
+    -408,
+    409,
+    -409,
+    410,
+    -410
+  ],
+  "targets_eV_A": [
+    1e-8,
+    1e-9
+  ],
+  "restart": [
+    409,
+    -409
+  ],
+  "limit": 512,
+  "question": "Does the sign-specific 409 pN nm decision survive tightening the convergence target by factors of one hundred and one thousand?",
+  "conditions": "Diagnostic selected after observing the near miss in Rim Thresholds. Freeze the layout, coordinates, external forces, energy model and solver. Refine the stored reference and all six signed loaded configurations from the measured study to 1e-8 and then separately continue those results to 1e-9 eV/angstrom. Start both 409 pN nm pushes anew from the tight unloaded equilibrium and use the original coarse solve then tight refinement. Repeat on the independent input states with signs and magnitudes visited in reverse order.",
+  "decision": "At each tolerance, measure the displacement relative to its matching refined zero. Check the full unrounded 20–40 millidegree band and compare with the earlier displacement decision, signed margin to 40 and change in all readings. Include solver stops, numerical and contact failures. Compare every refined state against a fresh force call. No new release tests or changes to the original grades. A repeat on the same potential cannot account for modeling uncertainty."
+}

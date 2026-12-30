@@ -35,7 +35,7 @@ At **409 pN nm** the estimate was 39.99958 millidegrees. The positive push gave 
 
 The [full measurements](../reports/rim-thresholds.json) include every sign and both neighbors. The [scalar records](../reports/rim-thresholds.json.gz) contain the contact, force and release checks. All 24 pushes converged and returned. Eleven signed pushes were in band, making five settings with both signs in band. The largest absolute error of the displacement prediction was 0.00608 millidegrees or less. Both traversals reproduced every endpoint on the Spark.
 
-For a benchmark, compare the unrounded results with the band and report the distance to the boundary. A solver repeat on the same machine can reproduce a miss this small without establishing the physical precision of the force model. For an operating interval, test every required setting and report the smallest margin.
+For a benchmark, compare the unrounded results with the band and report the distance to the boundary. [Tightening the force tolerance](torque-precision.md) checks the numerical sensitivity of that decision. A solver repeat on the same machine can reproduce a miss this small without establishing the physical precision of the force model. For an operating interval, test every required setting and report the smallest margin.
 
 ## Reproduce the comparison
 
