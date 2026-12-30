@@ -4555,3 +4555,7 @@ All 88 new drawings preserve the original 952 displaced sites. The [local compar
 ## 2026-12-30 · Record the patch before scoring its movement
 
 Two runs on the Spark mapped all 952 sites on every edited drawing. The 406 distances within the most displaced set changed by 0.071159 Å RMS in the parent. Published [the assignments](rim-patch.md#reproduce-the-site-map) and verified the scorer on missing, ambiguous and conflicting observations. The suite passed 34 checks with two awaiting results.
+
+## 2026-12-30 · Use the curve of a single thermal trace
+
+While the final refined trial repeats, [specify a second observer](torque-reading.md) that fits the sine and offset cosine terms of an ideal spring to one relative angle history. Use the same 4 ps period for all gears. Compare the final sign decisions on each paired start and keep the original late displacement as the initial test. The two ideal period bounds come from earlier static measurements.

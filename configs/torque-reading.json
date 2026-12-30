@@ -1,0 +1,21 @@
+{
+  "version": "torque-reading-1",
+  "inputs": {
+    "configs/warm-rim.json": "186b74a3b1fe8c1064122fe58f314ee0de276155ac511e6204ed8af8dd9de7e4",
+    "reports/warm-rim-plan.json": "dc1d196b222d0490991cc05a0f20dcb9e5969944be21beafc484e064d3f1d730",
+    "src/atompile/warm_rim.py": "af3cc2180cf21b40ac3db8cf13ae48b136476070cfd188ac6698a726038a8aa6",
+    "src/atompile/rim_traces.py": "1369a035147cc41f90178a20f0c20c0f0c7c4b8d75940f621e7e5247cdddec3b"
+  },
+  "measurement": "One trace of angle displacements from time zero, every 10 fs through 1500 fs inclusive. No other features.",
+  "baseline": "Sign of the mean displacement at times greater than 1100 fs.",
+  "primary": "Sign of coefficient of 1-cos(wt) in a two-parameter fit without intercept on the complete trace, with sin(wt) as nuisance regressor.",
+  "period_fs": 4000,
+  "checks_fs": [
+    3110,
+    4520
+  ],
+  "alternative": "Sign of the quadratic coefficient fitted with a linear term and no intercept. Use the same times.",
+  "metric": "Number of warm preparations with both directions correct, then individual directions. Keep the same three gears, eight seeds, both signs and failures. Compare paired counts for each model against the original late window.",
+  "controls": "Keep the cold starts and finer timesteps separate. Repeat without the first thermal seed to show sensitivity. Drop each preparation index in turn for all gears. No curve selection or parameter fitting across traces.",
+  "scope": "One fixed detector across all gears. Diagnostic follow-up to the published original observer while the final fine repeat was running. Never use load labels, velocities, absolute starting angle, trajectory ID, gear, history or response from another run in a prediction."
+}
