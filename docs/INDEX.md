@@ -6,7 +6,7 @@
 
 | Goal | Start here | Then try |
 | --- | --- | --- |
-| See the machines | [Machine gallery](../examples/assembly/README.md) · [Watch a gear evolve](../examples/assembly/evolution.html) | [Compare load paths](load-paths.md) or [enter the practice events](machine-practice.md) |
+| See the machines | [Machine gallery](../examples/assembly/README.md) · [Watch a gear evolve](../examples/assembly/evolution.html) | [Find a gear under budget](machine-catalog.md) · [Compare load paths](load-paths.md) · [Practice events](machine-practice.md) |
 | Train on AtomPile | [Structure and label guide](data.md) · [Elements and formulas](formulas.md) | [Export a sample to ASE](data.md#export-a-labeled-sample-for-ase) or read a [few tables](../RELEASE.md#download-selected-tables) |
 | Use the language model | [Base model comparison](comparison.md) · [Seven v1 adapters](training.md#how-the-seven-adapters-fit-together) · [Motor Repair](motor-league.md#get-the-released-motor-adapter) | [Run a new design on the Spark](training.md#run-one-design-on-the-spark) or [replay on CPU](full-turns.md#replay-gpt-oss-on-a-cpu) |
 | Build an agent | [Repair an actual simulation](repairs.md#train-another-policy) · [Play on saved outcomes](../examples/drive/README.md) · [Compare observation budgets](../project-design.md#what-can-the-designer-see-before-committing) | [Gymnasium and PettingZoo](../examples/drive/README.md#gymnasium-and-pettingzoo) · [Change motor torque during a run](starting-speed.md#try-a-new-controller) |

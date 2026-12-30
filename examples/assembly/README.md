@@ -38,6 +38,8 @@ For a different failure, [watch a rim after release](return.html). The sector op
 
 ## Put the gears to work
 
+[Find a gear under a mass and size budget](../../docs/machine-catalog.md) or ask which measured pairs pass both an elastic test and a prescribed-speed launch.
+
 ![Eight-tooth driver in blue, sixteen-tooth follower in orange and hydrogen caps on the surface.](adjusted.png)
 
 This **15,104-atom pair** is one of six designs for the same request. The [GPT-OSS-120B proposal](../../reports/assembly-example.json) uses a correction for how often each cut appeared in training. It passed 9 of 15 operating conditions, including the nominal run. The body searches above used mechanical solvers to guide edits.

@@ -4163,3 +4163,9 @@ Committed [6,720 choices by 14 rules and designers](../reports/pair-trial-choice
 On the [Pair Trial test](pair-trial.md#did-the-extra-trial-beat-the-simple-sum), Additive made fewer useful changes than self-play but recovered 80.8% of the improvement available, against 77.4%. All three seeds lost to Additive. The lookup that led in training fell to 65.7%. Verified a second traversal and graded again from the compressed outcomes with no signed source panels attached. The Spark passed 64 checks. One needs the full archive.
 
 Every learned tester put its highest probability on load 7 throughout the test. We tried using the previous gear’s worst load on the same proposals. That would have made 680 correct calls on the 795 accepted changes across seeds, compared with 362. The prompt withholds that load index. This diagnostic helps design the next comparison without changing any grades.
+
+## 2026-12-30 · Ask which machines fit a budget
+
+The [machine catalog](machine-catalog.md) now answers torque, power, mass, diameter and pass questions from the original 7,680 rigid launches. It can require a separate elastic pass. Under a 122,701.6512 Da budget five compliant designs transmitted at least 1,100 pN nm at prescribed speed. Spring-varied was lightest. Ring ranked first for power. The differences in power and torque were small.
+
+Checked every published number in the new example on the Spark. Passed 43 tests including conflicting shared controls, unmeasured and unresolved states, mixing placements, rounding at a size limit and a case with 31 of 32 starts. Three tests await the smaller gears’ new launch results or their matched grades.

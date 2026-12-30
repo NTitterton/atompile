@@ -1,0 +1,64 @@
+# Which gear fits?
+
+Give the [catalog](../scripts/workshop/machine_catalog.py) a moving mass, a space limit and a job. Ask for the highest delivered torque, the highest brake power, the lightest pair or the smallest follower. You can also require the isolated follower to flex and return. Each candidate has to meet every requirement at **one mounting and one brake setting**.
+
+These are simulated outcomes for a finite set of drawings. They can tell you whether a measured gear meets a brief and which tested alternatives do better. The [practice benchmark](machine-practice.md) asks players to make some of those decisions without seeing all the outcomes.
+
+## Try a mass limit
+
+Allow 90% of the [Shims](shims.md) reference mass. Require a prescribed-speed drive, the original static compliance test and at least 1,100 pN nm delivered. Which assembly weighs least?
+
+From a checkout, use Python 3.11 or newer. The reader only uses the standard library. No model, downloads or simulation needed.
+
+```sh
+export PYTHONPATH=src
+catalog=scripts/workshop/machine_catalog.py
+python "$catalog" --lineup five --service speed --compliant --goal mass \
+    --mass-da 122701.6512 --diameter-nm 10.852 --min-torque 1100
+```
+
+Five shapes qualify in [Five Loads](five-loads.md). The lightest is **spring-varied**, a 122,318.586 Da pair. All five qualified at the 1,200 pN nm brake setting. Switch the goal to power and **ring** comes first. The margins are tiny. These rankings tell us how the chosen simulator sorted the designs. Treat the engineering difference as unresolved.
+
+| Follower | Pair mass, Da | Lowest mean torque, pN nm | Lowest mean brake power, nW | Highest counted input, eV |
+| --- | ---: | ---: | ---: | ---: |
+| spring-varied | 122,318.586 | 1,141.3888 | 12.6079 | 75.276 |
+| ring | 122,569.712 | 1,141.3860 | 12.6152 | 75.265 |
+| updated-240319 | 122,662.363 | 1,141.3883 | 12.6090 | 75.282 |
+| updated-240318 | 122,668.411 | 1,141.3875 | 12.6112 | 75.281 |
+| updated-240317 | 122,698.396 | 1,141.3881 | 12.6098 | 75.283 |
+
+## Why does easing the brake eliminate every design?
+
+```sh
+python "$catalog" --lineup five --mass-da 122701.6512 --compliant --brake 925
+```
+
+Even after removing the minimum torque requirement, none qualify. The best of the five reached **31 of 32 starts** on both timesteps. All five worked at both neighboring brake settings. Small changes can move the first contact across a [launch boundary](brake-margin.md). The reader only ranks measured settings.
+
+## What do the limits mean?
+
+- `--mass-da` counts both gears and their hydrogen caps. Shafts, bearings, housing and motor are external. `--width-nm` limits the combined width along the line joining the axes. `--diameter-nm` limits the follower. Sizes use the full sweep of atom centers. Add clearance for atomic radii and a housing separately. Unrounded numbers decide eligibility.
+- `--service speed` prescribes driver speed with no peak motor torque constraint. `--service torque` applies constant input torque at half the nominal brake setting. `--service both` needs the same drawing, brake and mount to pass both. The 80 eV input cap applies to each launch. Each motor must pass 32 starts at **both** integration steps.
+- `--brake` fixes nominal resistance at the target output speed. `--min-torque` checks the lowest measured **mean** opposing torque. `--goal power` ranks by the minimum brake work per unit time. The extrema can occur on different launches. [Fluctuations in speed](brake.md) can increase dissipated power.
+- `--service flex` asks only for the [original isolated elastic test](compliance.md). `--compliant` adds that separate requirement to a rigid motion search. Neither tests a working gear under deformation. Keep failed, numerically unresolved and unmeasured results separate. The [wider solver check](compliance.md#what-changed-at-15) for spring-ring does not replace the original ruling.
+
+Use `--goal mass` or `--goal diameter` to minimize. Among equal primary scores prefer lower mass, then smaller diameter, higher torque, narrower assembly, name and lower nominal brake. Report the best setting per shape and count ties before those secondary choices. Use `--json` for every qualifying shape, all source hashes and the number of measured alternatives.
+
+## Reuse the results
+
+```python
+from atompile.machine_catalog import catalog, screen
+
+data = catalog(lineup="five")
+both = screen(data, service="both")
+assert both["best_passing_starts"] == 58 and both["ranked"] == []
+small = screen(data, service="flex", goal="diameter")
+assert small["tied_at_best"] == 5
+print(small["ranked"][0])
+```
+
+The [reader](../src/atompile/machine_catalog.py) pins the [drawings](../reports/five-loads-plan.json), [launch scores](../reports/five-loads.json) and [elastic verdicts](../reports/compliance.json). Five Loads measures 12 shapes at one spacing and five brake settings. Each of the 60 settings covers 64 starts at two step sizes, or 7,680 launches. The [geometry tables](gear-bodies.md) provide the atom lists and individual launch records.
+
+## Adding smaller followers
+
+The next comparison will add the [Small Rim](small-rim.md) and [Compact Drive](compact-drive.md) drawings after their matched motion and static checks. The common brake setting is 925 pN nm. Keep 8.15 nm spacing separate from the closer mounting. The original reference and ring are shared controls. Require identical properties and outcomes and count those launches only once. This would give 53 shapes and 92 distinct mountings. We do not yet have that combined result.
