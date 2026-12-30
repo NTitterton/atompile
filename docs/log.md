@@ -4815,3 +4815,7 @@ The first guided self-play player chose eight-carbon moves on 439 of 440 test dr
 ## 2026-12-30 · Hold the other 135 tokens fixed
 
 The tokenizer changed exactly one token within each set of eight prompts. Checked the variance calculation on additive, constant, pure interaction and decreasing examples. The synthetic archive test initially supplied an invalid zero reserve. Corrected the fixture to the minimum 1 GB and verified round-trip and tamper checks. The Spark passed 30 tests with two later checks deferred.
+
+## 2026-12-30 · Independent inputs on each site
+
+Repeated all 170,816 input tokens in a fresh process. Each site has eight levels with only one token changed. All 157 positions were in the evaluation split but only 27 entire codes occurred in it. The Spark passed 30 tests with two still waiting for scores.

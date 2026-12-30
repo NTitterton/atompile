@@ -24,3 +24,24 @@ The [diagnostic](../configs/site-preference.json) uses all 157 distinct position
 Score each prompt independently using all 136 tokens. Average across each row and column to separate score variation attributable to the position, the gain, and their interaction. For the main comparison, subtract the share explained by gain from that explained by position, then average those differences across the three guided self-play seeds. Positive values favor position. Also ask how often a 255 ppm fill outscores an 8,191 ppm fill at a different site. Compare with the case where the locations match.
 
 This question came from examining the tested choices and some unusually high scores. The exact design was fixed before scoring the altered descriptions. Interpret the result only for these prompts and the chosen levels. It cannot establish a causal explanation for every failed move.
+
+## Reproduce the controlled inputs
+
+Only 27 of the [1,256 full descriptions](../reports/site-queries.json) appeared exactly in the original test set. All positions appeared. Within each set of eight requests only the 132nd token (index 131) changes. The fixed tester question comes after the designer's readout. One eight-item batch covers one location. Repeating the entire GPU run uses the same physical order, batch sizes and frozen base checkpoint. It estimates repeatability on this Spark.
+
+Use the same `CHECKPOINTS` and `MODELS` directories as in [Single Chains](single-chains.md#supervise-the-designer-and-start-the-game), and a fresh directory in `WORK`.
+
+```sh
+script=scripts/workshop/site_preference.py
+PLAN=3f6d71c82e5b95f46907fa4af3d62843722fbce9b051c3ace3b4a0c10201dc21
+python "$script" confirm --checkpoints "$CHECKPOINTS"
+for step in first repeat
+do
+    python "$script" "$step" --plan "$PLAN" --models "$MODELS" \
+        --root "$WORK" --checkpoints "$CHECKPOINTS"
+done
+python "$script" verify --plan "$PLAN" --root "$WORK"
+python "$script" check --plan "$PLAN"
+```
+
+Use `tokens` to create a missing question file, and `record` before `verify` when collecting new outputs. The [reader](../src/atompile/site_preference.py) keeps exact ties in a separate count. The denominator for the comparison at different sites is 157 × 156 ordered pairs. The comparison at the same site has 157 pairs. Neither count gives the number of distinct gears.
