@@ -4343,3 +4343,7 @@ At the one transition that changes three cuts, optimized the other thirteen teet
 ## 2026-12-30 · A fresh grid for twenty-five complete drawings
 
 Hold the paths and all directional winners fixed. Measure the 4,096 angles at three quarters of each original interval. Check both torque signs and repeat with smaller batches. Compare the one-edit penalty with allowing two changes among the eight combinations. Thirty-four checks passed before measurement, with two waiting for data.
+
+## 2026-12-30 · Portable checks for the next twelve designers
+
+The [Best Reply replay](best-reply.md#try-a-best-reply-designer) checks both prompts at the common evaluation width and requires agreement with all six supervised controls. The portable format reuses the Load Feedback tables. Its two objectives have separate inference paths and share the proposal decoder. Of the related checks, 113 passed and thirteen await measurements, choices or releases.

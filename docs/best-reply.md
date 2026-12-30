@@ -86,3 +86,24 @@ reply_grade --verify
 The [scorer](../src/atompile/reply_results.py) uses the previous results for any move already measured at that placement. It saves the cost at each of the eight loads, the missed and clipped angle counts and the balance check for each additional move. Both full measurements require the same neighborhood digest for each request as Load Feedback, including unchosen moves. The last command recomputes the comparison using the two published sets of trial records alone with the frozen submissions and single edits.
 
 For each of 2,880 matched decisions, subtract the reference designer’s gain from the challenger’s. Include every zero, even on a request where no move could help. In `primary`, `total_units` divided by `denominator` gives the exact signed average in (pN nm)². `wins` counts positive differences. `request_wins` counts requests with a positive sum over all three seeds. `same` counts identical proposed moves even when both were rejected. Conditional means among different moves, requests with a possible improvement and cases where either designer found one appear separately. An empty subset has a null mean.
+
+## Try a Best Reply designer
+
+After the release, the manifest for `reply-designers` will cover twelve adapters. The same package will contain the two blind submissions, optimizer traces and six sets of matched supervised predictions. Use the repository at the matching revision. The first two examples require only CPU and the evaluation package. See the [installation instructions](training.md) for the model extras.
+
+```sh
+python scripts/workshop/try_reply.py --view informed --policy reply
+python scripts/workshop/try_reply.py --view plain --policy floor --index 959 --seed 2731505
+```
+
+Use `--live` with the full local base on CUDA to rerun the final block. Give `--checkpoints` the parent checkpoint folder. A saved question uses its original batch. With `--live --request file.json`, give exactly the `request` and `feedback` objects from the example. This uses a batch of one and may have different rounding. The output `decision` contains the actual tooth masks, all 432 residual scores with the physical prior added, the proposed word and the incumbent. Both views use a width of 400 at test time. The earlier plain training run used 384.
+
+### Check training and inference separately
+
+Use the same published `load-feedback` tables for both comparisons. To check the optimizer, use `pair-designers` and `feedback-designers` as the parents. Put all four folders under `artifacts/experiments`. Set `SHA` to the SHA-256 of `reply-designers/manifest.json` and `CK` to the checkpoints folder. The export script verifies 12 PEFT adapters, rebuilds 1,024 training records and recovers the 960 test outcomes without another simulation. The last command runs the full language model on the original GPU stack and checks 8,309,760 logits against the saved arrays. No training prefixes are required.
+
+```sh
+python scripts/workshop/export_reply.py audit --verify --model-sha256 "$SHA" --checkpoints "$CK"
+python scripts/workshop/reply_replay.py --model-sha256 "$SHA" --checkpoints "$CK" \
+    --verify reports/reply-designers-replay.json
+```
