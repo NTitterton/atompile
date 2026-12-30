@@ -4,6 +4,8 @@ A compliant gear can be **too stiff at one load and too soft at another**. Test 
 
 This is a public practice task for a flexible rim. The score counts static torque and elastic recovery. Only the follower undergoes the force calculation. The mass includes both the S8 driver and the H16 follower, including all attached hydrogen. The shaft, tooth shape and outer dimensions stay fixed. The [rules](../configs/service-loads.json) use the ten drawings already selected for [Load Paths](load-paths.md). Each design comes from repeated circular openings or free removal and replacement of carbon sites. Compare both methods at the same settings.
 
+All twelve use [tooth profile 963](five-loads.md#which-parts-count). **Solid** means the body has no extra openings. The 136,335.168 Da reference already has trimmed teeth. The original pair with no cuts weighs 141,525.280 Da and exceeds this size limit.
+
 ## Set the loads on two familiar gears
 
 Use only the solid reference and the earlier repeated openings called `spring-ring` from [Opposed Loads](opposed-loads.md). Freeze the rule before reading their results. For each familiar gear take its largest deflection $p$ over the eight signed pushes at 1,000 pN nm. Ignore the spread diagnostic. Assume linear response long enough to **choose** the operating points.
@@ -69,7 +71,7 @@ Only the last command is needed to check the grades from the reports.
 
 ## Which design worked across loads?
 
-Only the intact control worked at all three loads. **The mass winner changed with the load.** The design cut from six evenly spaced circles at the 92% budget won at 875 pN nm. The nine uneven openings from the same budget could handle 1,070 at just 413.997 Da more. At that setting they beat the lightest passing repeated design by 2,696.087 Da (2.11%). That same free design was also lightest at 1,000 in the [separate Load Paths test](load-paths.md).
+Only the solid control worked at all three loads. **The mass winner changed with the load.** The design cut from six evenly spaced circles at the 92% budget won at 875 pN nm. The nine uneven openings from the same budget could handle 1,070 at just 413.997 Da more. At that setting they beat the lightest passing repeated design by 2,696.087 Da (2.11%). That same free design was also lightest at 1,000 in the [separate Load Paths test](load-paths.md).
 
 Each cell counts successful push and return cycles out of eight. A single missed direction disqualifies the drawing at that setting. Here the percentages are the mass limits used to nominate each gear, and the three torques are nominal loads in pN nm.
 
@@ -86,7 +88,7 @@ Each cell counts successful push and return cycles out of eight. A single missed
 | Repeated | 98% | 132,154.344 | 7 | 6 | 5 |
 | Free | 98% | 133,564.574 | 0 | 0 | 0 |
 | Control with openings | — | 122,643.563 | **8** | 0 | 0 |
-| Intact control | — | 136,335.168 | **8** | **8** | **8** |
+| Solid control | — | 136,335.168 | **8** | **8** | **8** |
 
 ### The missing return
 

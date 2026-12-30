@@ -4542,7 +4542,7 @@ Both passes on the Spark agreed on 15,866,880 [Load Feedback](load-feedback.md#w
 
 ## 2026-12-30 · One extra cycle recovered the missed return
 
-The 96% free design passed [all 24 independent service cases](prepared-gears.md#what-changed-after-preparation) after accepting the original shift as its starting position. The repeated 96% cut and the 92% free gear each passed 18. The intact reference passed 24. All 96 prepared attempts repeated exactly. The reader replayed 204 earlier states and 204 prepared states and the Spark suite passed 50 checks with two skips. The primary gear saves 4.11% of the moving mass versus intact. Preparation was retrospective and leaves only 0.232 millidegrees of margin on the hardest case.
+The 96% free design passed [all 24 independent service cases](prepared-gears.md#what-changed-after-preparation) after accepting the original shift as its starting position. The repeated 96% cut and the 92% free gear each passed 18. The solid reference passed 24. All 96 prepared attempts repeated exactly. The reader replayed 204 earlier states and 204 prepared states and the Spark suite passed 50 checks with two skips. The primary gear saves 4.11% of the moving mass versus the solid body with the same trimmed teeth. Preparation was retrospective and leaves only 0.232 millidegrees of margin on the hardest case.
 
 ## 2026-12-30 · Track the two starts of the same push
 
@@ -4607,3 +4607,7 @@ The [Load Feedback comparison](load-feedback.md#did-the-load-cue-improve-the-ins
 ## 2026-12-30 · Gains against a learned opponent changed sign with displacement
 
 The [best-reply designer](best-reply.md#did-a-stronger-opponent-help-on-new-installations) gained 0.463 (pN nm)² over the learned opponent and lost 0.878 to uniform training. The advantage over self-play reversed at the full radius. Adopting every Best Reply proposal would have made the final gear worse. The Spark checked both full traversals and the smaller record. The suite passed 42 tests and skipped one pending tester distributions.
+
+## 2026-12-30 · The solid control already has trimmed teeth
+
+The mass comparison in [Prepared Gears](prepared-gears.md) uses the solid Shims body with profile 963. Both followers have the same teeth. The [original plans](../reports/five-loads-plan.json) give 136,335.168 Da for that pair and 141,525.280 Da with untouched teeth. Clarified the 4.11% saving, the log entry and the wording of the [archived card](rim-limits.md). Kept the published bytes and all measurements unchanged.

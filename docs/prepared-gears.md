@@ -13,7 +13,7 @@ Use the [stored release](rim-limits.md) of each gear as its new zero. Both origi
 | Primary | 96% free | 130,736.706 | All deflections passed, one missed return |
 | Repeated | 96% regular | 130,548.392 | Same mass limit, different pattern |
 | Light | 92% free | 125,077.509 | Lightest pass at both lower torques |
-| Solid | Intact | 136,335.168 | Passed all three torques |
+| Solid | [Shims, profile 963](five-loads.md#which-parts-count) | 136,335.168 | Passed all three torques |
 
 ## A deliberate preparation counts as one extra cycle
 
@@ -43,20 +43,20 @@ Use `record` in place of `verify` for a fresh output. Once the measurements are 
 
 ## What changed after preparation?
 
-The 96% irregular gear passed **24 of 24** from its prepared reference. The 96% regular gear passed 18 and the intact gear passed 24. They received the same extra pulse. These four preparations and 96 signed cycles were each repeated on the Spark. The [full record](../reports/prepared-gears.json.gz) matched in both directions of traversal.
+The 96% irregular gear passed **24 of 24** from its prepared reference. The 96% regular gear passed 18 and the solid reference passed 24. They received the same extra pulse. These four preparations and 96 signed cycles were each repeated on the Spark. The [full record](../reports/prepared-gears.json.gz) matched in both directions of traversal.
 
 | Design | Original passes | Prepared passes | At 875 | At 1,070 | At 1,265 | Largest twist after preparation |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 96% free | 23 | **24** | 8 | 8 | 8 | 39.768 mdeg |
 | 96% regular | 18 | 18 | 8 | 8 | 2 | 42.855 mdeg |
 | 92% free | 18 | 18 | 8 | 8 | 2 | 43.416 mdeg |
-| Intact | 24 | 24 | 8 | 8 | 8 | 38.302 mdeg |
+| Solid reference | 24 | 24 | 8 | 8 | 8 | 38.302 mdeg |
 
 Only one decision changed. On the −1,265 pN nm pulse that shifted it earlier, the primary gear twisted by 36.281 millidegrees after preparation, down from 38.635. Its largest atomic displacement after this release was 3.33 × 10⁻⁸ Å from the **new** reference. The initial shift from the old reference still counts in the original score.
 
 The primary design’s largest twists at the three torques were 27.494, 33.631 and 39.768 millidegrees. Across all 24 trials its largest residual was 6.14 × 10⁻⁷ Å, and the largest absolute energy change after release was 4.02 × 10⁻⁹ eV. All four gears returned within tolerance after all their prepared trials. Excess twist accounts for all remaining failures.
 
-The passing irregular pair weighs **4.11% less than the intact pair**. It is 0.14% heavier than the regular pair under the same budget. Its tightest margin is just 0.232 millidegrees below the upper limit. That small margin and our retrospective choice of pulse matter when interpreting the [comparison](../reports/prepared-gears.json). Test the [whole sequence without resets](load-sequences.md) before drawing conclusions about repeated use.
+The passing irregular pair weighs **4.11% less than the solid reference**. Both use the same trimmed teeth. The original untrimmed pair exceeds the size limit. It is 0.14% heavier than the regular pair under the same budget. Its tightest margin is just 0.232 millidegrees below the upper limit. That small margin and our retrospective choice of pulse matter when interpreting the [comparison](../reports/prepared-gears.json). Test the [whole sequence without resets](load-sequences.md) before drawing conclusions about repeated use.
 
 ## Where did the gear settle?
 

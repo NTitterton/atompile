@@ -4,6 +4,8 @@ This AtomPile edition lets you choose a compliant gear, see how its interior evo
 
 The [measurement code](../scripts/workshop/pack_limits.py) and [reader](../src/atompile/rim_limits.py) are available. The six panels include 486 planned signed tests on 56 trials.
 
+**Which control passed at 1,265 pN nm?** The released card calls it “intact” because the interior is solid. The [drawing](five-loads.md#which-parts-count) uses tooth profile 963, the same trimmed teeth as the lighter candidates. Its pair mass is 136,335.168 Da. The unmodified pair weighs 141,525.280 Da and falls outside this size limit.
+
 ## Find the lightest working shape
 
 Get the [public rim-limits tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/rim-limits) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
