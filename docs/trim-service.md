@@ -111,3 +111,18 @@ It passed **64 of 64** starts under prescribed speed. Under steady torque it pas
 All 16 misses on step 33 exceeded the 8 nN support limit. Nine also violated the clearance requirement. Relative to step 33, weakest-31 lost a moving reverse start at position 7 and mean-30 lost a cold reverse start at position 5. Each also had one failure to settle. We counted all starts on both probes despite their static failures.
 
 The [768 integrations](../reports/trim-drive.json) cover 384 distinct starts at two step sizes. The pass decisions agreed across step sizes. Repeating the full 260,064,000 steps in reverse group order reproduced every [launch record](../reports/trim-drive.json.gz) on the Spark. The speed drive prescribes a ramp from rest, while the torque drive applies a constant input. These results do not isolate the ramp as the cause of the difference.
+
+## Did removing more carbon improve the design?
+
+**Step 33 is the only drawing within the 90% budget that passed all eight static tests and all 64 speed-controlled starts.** It weighs 122,416.605 Da. That is 10.21% less than the solid-interior control and 4.19% less than Ring 94, the lightest qualifying regular pattern. Ring 90 still weighs less, but failed every static sign. [The comparison](../reports/trim-service.json) includes twelve original pairs and three trims. The later [chain transfers](trim-exchange.md) are separate.
+
+| Mass budget | Lightest qualifying pair under speed control | Highest floor in pN nm | Pair setting the floor |
+| --- | --- | ---: | --- |
+| 122,000 Da | None | — | — |
+| Ring 90, 122,328.156 Da | None | — | — |
+| 90% of control, 122,701.651 Da | Step 33 | 1,015.43 | Step 33 |
+| Unrestricted | Step 33 | 1,016.58 | Ring 96 |
+
+The floor is the smallest mean resisting torque over all required starts and integration steps. None of these 15 drawings qualified for steady torque or for both drives. The primary entry, weakest-31, missed a static sign and therefore qualified for neither drive.
+
+Step 33, Free 92 and Ring 90 passed exactly the same 112 starts. Taking the lower of the two torque measurements on each shared success and then averaging gave 1,024.75, 1,025.62 and 1,024.78 pN nm respectively. At 1.25 fs, the average brake work and supply on those starts were 45.34 and 56.49 eV for step 33, 45.56 and 57.12 eV for Free 92, and 45.48 and 56.98 eV for Ring 90. A lighter interior kept the same launches with a modest change in energy on this fixture. This test gives no bound on an unmeasured start or sustained operation.

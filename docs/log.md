@@ -5121,3 +5121,7 @@ The 1,070 pN nm trim at step 33 passed 112 of 128 launch conditions. It passed a
 ## 2026-12-30 · Give a model the questions alone
 
 Published [AtomBench](https://huggingface.co/datasets/nicktitterton/atompile/tree/c2706ba5dae6e1b12c10f04c33237a12439435a9) on the AtomPile Hub. The Spark verified an anonymous download and recovered the four exact packets from the public Parquet tables. The download guide now covers 911 splits and 1,991 choices across 70 datasets. All earlier estimates matched. Ran 96 release and reader tests and checked the guide at both screen widths.
+
+## 2026-12-30 · Keep a speed guarantee within 90% of the original mass
+
+Across twelve controls and three trims, step 33 was the only drawing within 90% of the solid reference mass to pass all eight static signs and all 64 speed starts. Its measured torque floor was 1,015.43 pN nm. It saved 4.19% against the lightest qualifying regular drawing. Nobody qualified on steady torque. Kept the lower step measurements, paired energy comparison, losses and empty budgets. All 101 checks passed.
