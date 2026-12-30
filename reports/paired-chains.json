@@ -1,0 +1,3903 @@
+{
+  "version": "paired-chains-1",
+  "plan": "a934ae88dbbea17f96f5f6f7a9122694cb19601b282749c7ceb472c2157064c8",
+  "trials": "21a4e40ffa0a6c0021c2fcd40a777a6ae23fc9d2b799c12021fba132a31f185d",
+  "audit": "ae12aa69011ed09c55b36374cbaf746b0d86376e8450efa83709b867647783db",
+  "primary": false,
+  "order": {
+    "ranked": {
+      "original": [
+        "CD",
+        "AD",
+        "BD",
+        "BC",
+        "AB",
+        "AC"
+      ],
+      "morse": [],
+      "without_lj": [],
+      "without_torsion": [
+        "CD",
+        "BD",
+        "BC",
+        "AD",
+        "AB",
+        "AC"
+      ],
+      "rebo": []
+    },
+    "comparable": [],
+    "pairs": 0,
+    "reversals": [],
+    "ties": []
+  },
+  "states": 270,
+  "totals": {
+    "original": {
+      "passed": 1,
+      "failed": 5,
+      "unresolved": 0
+    },
+    "morse": {
+      "passed": 0,
+      "failed": 0,
+      "unresolved": 6
+    },
+    "without_lj": {
+      "passed": 0,
+      "failed": 0,
+      "unresolved": 6
+    },
+    "without_torsion": {
+      "passed": 0,
+      "failed": 6,
+      "unresolved": 0
+    },
+    "rebo": {
+      "passed": 0,
+      "failed": 0,
+      "unresolved": 6
+    }
+  },
+  "leaders": {
+    "original": {
+      "passed": 1,
+      "qualifiers": [
+        "CD"
+      ],
+      "minimum_mDa": 113662578,
+      "lightest": [
+        "CD"
+      ]
+    },
+    "morse": {
+      "passed": 0,
+      "qualifiers": [],
+      "minimum_mDa": null,
+      "lightest": []
+    },
+    "without_lj": {
+      "passed": 0,
+      "qualifiers": [],
+      "minimum_mDa": null,
+      "lightest": []
+    },
+    "without_torsion": {
+      "passed": 0,
+      "qualifiers": [],
+      "minimum_mDa": null,
+      "lightest": []
+    },
+    "rebo": {
+      "passed": 0,
+      "qualifiers": [],
+      "minimum_mDa": null,
+      "lightest": []
+    },
+    "both": {
+      "passed": 0,
+      "qualifiers": [],
+      "minimum_mDa": null,
+      "lightest": []
+    }
+  },
+  "comparisons": {
+    "morse": {
+      "AB": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "AC": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "AD": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "BC": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "BD": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "CD": {
+        "status": [
+          "passed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      }
+    },
+    "without_lj": {
+      "AB": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "AC": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "AD": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "BC": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "BD": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "CD": {
+        "status": [
+          "passed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      }
+    },
+    "without_torsion": {
+      "AB": {
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": -17.046093228253483,
+          "peak_mdeg": -1.6023136152867323,
+          "return_A": -0.28491880831789185,
+          "return_mdeg": -2.324023193941116
+        }
+      },
+      "AC": {
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": -17.276446877402464,
+          "peak_mdeg": -1.6130682404985919,
+          "return_A": -0.2851373921653294,
+          "return_mdeg": -2.331332513443442
+        }
+      },
+      "AD": {
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": -15.696393763386709,
+          "peak_mdeg": 0.7686306721605547,
+          "return_A": -0.00013958301841130987,
+          "return_mdeg": -0.0009414706690336061
+        }
+      },
+      "BC": {
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": -17.397722925972516,
+          "peak_mdeg": -1.5951213927976369,
+          "return_A": -0.28714873530368057,
+          "return_mdeg": -2.346169350484672
+        }
+      },
+      "BD": {
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": -17.745941421501414,
+          "peak_mdeg": -1.5805716455223546,
+          "return_A": -0.2866832692396851,
+          "return_mdeg": -2.338860918226544
+        }
+      },
+      "CD": {
+        "status": [
+          "passed",
+          "failed"
+        ],
+        "comparable": true,
+        "change": {
+          "zero_mdeg": -16.283040346525183,
+          "peak_mdeg": 0.7910660552394688,
+          "return_A": -0.00010870145735296492,
+          "return_mdeg": -0.0008842514953926184
+        }
+      }
+    },
+    "rebo": {
+      "AB": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "AC": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "AD": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "BC": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "BD": {
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      },
+      "CD": {
+        "status": [
+          "passed",
+          "unresolved"
+        ],
+        "comparable": false,
+        "change": {
+          "zero_mdeg": null,
+          "peak_mdeg": null,
+          "return_A": null,
+          "return_mdeg": null
+        }
+      }
+    }
+  },
+  "drawings": {
+    "original": {
+      "AB": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              4,
+              "rotation"
+            ],
+            [
+              4,
+              "site"
+            ],
+            [
+              6,
+              "rotation"
+            ],
+            [
+              6,
+              "site"
+            ],
+            [
+              7,
+              "deflection"
+            ],
+            [
+              8,
+              "rotation"
+            ],
+            [
+              8,
+              "site"
+            ]
+          ],
+          "loaded_mdeg": [
+            40.27754265043035,
+            42.548593740211345,
+            37.89340314835812,
+            42.547822474351676
+          ],
+          "return_mdeg": [
+            8.710290614999394e-05,
+            2.324821878100238,
+            2.324958628029549,
+            2.325039372481058
+          ],
+          "return_site_A": [
+            5.476887870285639e-06,
+            0.2849335254412215,
+            0.2849341543245991,
+            0.28493361470818035
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 363.8245019590547,
+        "peak_mdeg": 42.548593740211345,
+        "return_A": 0.2849341543245991,
+        "return_mdeg": 2.325039372481058
+      },
+      "AC": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              4,
+              "rotation"
+            ],
+            [
+              4,
+              "site"
+            ],
+            [
+              6,
+              "rotation"
+            ],
+            [
+              6,
+              "site"
+            ],
+            [
+              7,
+              "deflection"
+            ],
+            [
+              8,
+              "rotation"
+            ],
+            [
+              8,
+              "site"
+            ]
+          ],
+          "loaded_mdeg": [
+            40.27303499793027,
+            42.56030579916461,
+            37.89461684188035,
+            42.56182614550079
+          ],
+          "return_mdeg": [
+            0.002480851574830467,
+            2.3306865850963163,
+            2.3318011459863897,
+            2.3305806275362215
+          ],
+          "return_site_A": [
+            0.0001879251311010114,
+            0.285152219668789,
+            0.285153239124398,
+            0.28515219904988814
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 364.5465592059016,
+        "peak_mdeg": 42.56182614550079,
+        "return_A": 0.285153239124398,
+        "return_mdeg": 2.3318011459863897
+      },
+      "AD": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            40.09980429178751,
+            40.102586668434526,
+            40.0959294045922,
+            40.10321244503308
+          ],
+          "return_mdeg": [
+            0.0002042505132635597,
+            0.001415905631915848,
+            0.0013103344695082342,
+            0.0009633294137074699
+          ],
+          "return_site_A": [
+            3.517745990220962e-06,
+            0.00015526236995851668,
+            0.0001545781066210097,
+            0.00015535997822034459
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 346.07302138808393,
+        "peak_mdeg": 40.10321244503308,
+        "return_A": 0.00015535997822034459,
+        "return_mdeg": 0.001415905631915848
+      },
+      "BC": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              4,
+              "rotation"
+            ],
+            [
+              4,
+              "site"
+            ],
+            [
+              6,
+              "rotation"
+            ],
+            [
+              6,
+              "site"
+            ],
+            [
+              7,
+              "deflection"
+            ],
+            [
+              8,
+              "rotation"
+            ],
+            [
+              8,
+              "site"
+            ]
+          ],
+          "loaded_mdeg": [
+            40.08852807766385,
+            42.42610811936407,
+            37.723005272791,
+            42.425809831394645
+          ],
+          "return_mdeg": [
+            0.00037129425214743605,
+            2.3457884780787595,
+            2.345434022501138,
+            2.3466161465794357
+          ],
+          "return_site_A": [
+            2.0344783456086922e-05,
+            0.28716225088870395,
+            0.28716270205455674,
+            0.2871626113678957
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 374.3931209851495,
+        "peak_mdeg": 42.42610811936407,
+        "return_A": 0.28716270205455674,
+        "return_mdeg": 2.3466161465794357
+      },
+      "BD": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              4,
+              "rotation"
+            ],
+            [
+              4,
+              "site"
+            ],
+            [
+              6,
+              "rotation"
+            ],
+            [
+              6,
+              "site"
+            ],
+            [
+              7,
+              "deflection"
+            ],
+            [
+              8,
+              "rotation"
+            ],
+            [
+              8,
+              "site"
+            ]
+          ],
+          "loaded_mdeg": [
+            40.06921118875215,
+            42.39226103422408,
+            37.70417085771925,
+            42.39157017974827
+          ],
+          "return_mdeg": [
+            0.000493576356518588,
+            2.3392248642485924,
+            2.3382885848035926,
+            2.3387590366589848
+          ],
+          "return_site_A": [
+            1.5047796656854842e-05,
+            0.2866977907956618,
+            0.28669810960879055,
+            0.28669767468715585
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 371.65168634795396,
+        "peak_mdeg": 42.39226103422408,
+        "return_A": 0.28669810960879055,
+        "return_mdeg": 2.3392248642485924
+      },
+      "CD": {
+        "grade": {
+          "status": "passed",
+          "invalid": [],
+          "failed": [],
+          "loaded_mdeg": [
+            39.90478419470412,
+            39.91286284288225,
+            39.90448156546478,
+            39.913150100289954
+          ],
+          "return_mdeg": [
+            0.0011794930966857464,
+            0.001492363732040758,
+            0.0006545381870637357,
+            0.0014159918641212244
+          ],
+          "return_site_A": [
+            0.00012429661085662072,
+            0.0001247905326449043,
+            0.00012392981325526367,
+            0.00012472651705968386
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 353.65727448667656,
+        "peak_mdeg": 39.913150100289954,
+        "return_A": 0.0001247905326449043,
+        "return_mdeg": 0.001492363732040758
+      }
+    },
+    "morse": {
+      "AB": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            7.506444157152292e-12,
+            7.506444157152292e-12,
+            7.506444157152292e-12,
+            7.506444157152292e-12
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "AC": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            1.4345840797096876e-06,
+            1.4345840797096876e-06,
+            1.4345840797096876e-06,
+            1.4345840797096876e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "AD": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            2.77886501457019e-05,
+            2.7789889530019215e-05,
+            2.7789889530019215e-05,
+            2.7789889530019215e-05
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "BC": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            2.091236862290064e-05,
+            2.09124896457193e-05,
+            2.0919754226033724e-05,
+            2.0919754226033724e-05
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "BD": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "CD": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      }
+    },
+    "without_lj": {
+      "AB": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            2.2378835295319118e-06,
+            2.2378835295319118e-06,
+            2.2378835295319118e-06,
+            2.2378835295319118e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "AC": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            9.152588799709814e-07,
+            9.152588799709814e-07,
+            9.152588799709814e-07,
+            9.152588799709814e-07
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "AD": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            9.486115938179071e-07,
+            9.486115938179071e-07,
+            9.486115938179071e-07,
+            9.486115938179071e-07
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "BC": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            6.839232142199806e-05,
+            6.839243981093461e-05,
+            6.839243981093461e-05,
+            6.839243981093461e-05
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "BD": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            7.841377994026838e-06,
+            7.841377994026838e-06,
+            7.841377994026838e-06,
+            7.841377994026838e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "CD": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            2.6709797924373145e-06,
+            2.670979792441832e-06,
+            2.670979792441832e-06,
+            2.670979792441832e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      }
+    },
+    "without_torsion": {
+      "AB": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            40.94051777367787,
+            40.94529025228735,
+            40.93980064972686,
+            40.94628012492461
+          ],
+          "return_mdeg": [
+            0.00015126582280799994,
+            0.0010161785399418477,
+            0.0002514675187512694,
+            0.00028618020155590784
+          ],
+          "return_site_A": [
+            3.419929005331607e-06,
+            1.5346006707277595e-05,
+            5.5972472107857996e-06,
+            1.4923368730076694e-05
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 346.77840873080123,
+        "peak_mdeg": 40.94628012492461,
+        "return_A": 1.5346006707277595e-05,
+        "return_mdeg": 0.0010161785399418477
+      },
+      "AC": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            40.94849418023375,
+            40.948757905002196,
+            40.948528606627804,
+            40.94871501521237
+          ],
+          "return_mdeg": [
+            0.00046863254294748913,
+            0.00017873636187459851,
+            2.113205943032881e-05,
+            0.000297944327201094
+          ],
+          "return_site_A": [
+            1.5846959068605932e-05,
+            2.8289958352873222e-06,
+            1.4088922696334341e-05,
+            3.6384098637370212e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 347.2701123284991,
+        "peak_mdeg": 40.948757905002196,
+        "return_A": 1.5846959068605932e-05,
+        "return_mdeg": 0.00046863254294748913
+      },
+      "AD": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            40.81884915572459,
+            40.87172501834942,
+            40.818333703888925,
+            40.871843117193634
+          ],
+          "return_mdeg": [
+            0.00047443496288224196,
+            0.00024011599322193433,
+            0.00022917737874195154,
+            0.00022182893690114724
+          ],
+          "return_site_A": [
+            1.577695980903473e-05,
+            2.92945965385897e-06,
+            1.4031234718455914e-05,
+            3.4712458241009287e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 330.3766276246972,
+        "peak_mdeg": 40.871843117193634,
+        "return_A": 1.577695980903473e-05,
+        "return_mdeg": 0.00047443496288224196
+      },
+      "BC": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            40.777230844624,
+            40.83020247569817,
+            40.77770364444433,
+            40.83098672656644
+          ],
+          "return_mdeg": [
+            0.00029501284922162085,
+            0.0004026762096600578,
+            0.00044679609476361293,
+            0.00016323049521815847
+          ],
+          "return_site_A": [
+            1.3966750876159993e-05,
+            4.556566803405711e-06,
+            1.3937263249259184e-05,
+            4.5003849940786975e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 356.995398059177,
+        "peak_mdeg": 40.83098672656644,
+        "return_A": 1.3966750876159993e-05,
+        "return_mdeg": 0.00044679609476361293
+      },
+      "BD": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            40.75326356049953,
+            40.81168938870172,
+            40.75394650451767,
+            40.810708480559754
+          ],
+          "return_mdeg": [
+            0.00013424829268160465,
+            7.994409810407888e-05,
+            7.722513527141928e-05,
+            0.000363946022048367
+          ],
+          "return_site_A": [
+            1.3767306226176986e-05,
+            5.47872295022406e-06,
+            1.4840369105419188e-05,
+            5.5708082076675245e-06
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 353.90574492645254,
+        "peak_mdeg": 40.81168938870172,
+        "return_A": 1.4840369105419188e-05,
+        "return_mdeg": 0.000363946022048367
+      },
+      "CD": {
+        "grade": {
+          "status": "failed",
+          "invalid": [],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            40.628777380675956,
+            40.70421615552942,
+            40.628567872006556,
+            40.70403396380118
+          ],
+          "return_mdeg": [
+            0.0006081122366481395,
+            3.56046400042942e-05,
+            5.762505651318861e-05,
+            0.0003845962372110989
+          ],
+          "return_site_A": [
+            3.1746263941195548e-06,
+            1.608907529193936e-05,
+            2.3229335290420867e-06,
+            1.6029291704413e-05
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 337.3742341401514,
+        "peak_mdeg": 40.70421615552942,
+        "return_A": 1.608907529193936e-05,
+        "return_mdeg": 0.0006081122366481395
+      }
+    },
+    "rebo": {
+      "AB": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            5.347774729908795e-07,
+            5.737044363976825e-07,
+            5.737044780719643e-07,
+            5.737044780719643e-07
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "AC": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            7.079289039775878e-14,
+            7.079289039775878e-14,
+            7.079289039775878e-14,
+            7.079289039775878e-14
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "AD": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            1.7300338610845283e-13,
+            1.7300338610845283e-13,
+            1.7300338610845283e-13,
+            1.7300338610845283e-13
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "BC": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            3.233671532588505e-07,
+            3.233671532588505e-07,
+            3.233671532588505e-07,
+            3.233671532588505e-07
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "BD": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            2.5618982671915014e-14,
+            2.5618982671915014e-14,
+            2.5618982671915014e-14,
+            2.5618982671915014e-14
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      },
+      "CD": {
+        "grade": {
+          "status": "unresolved",
+          "invalid": [
+            [
+              0,
+              "force"
+            ],
+            [
+              0,
+              "torque"
+            ],
+            [
+              0,
+              "angle bound"
+            ],
+            [
+              1,
+              "force"
+            ],
+            [
+              1,
+              "torque"
+            ],
+            [
+              1,
+              "angle bound"
+            ],
+            [
+              2,
+              "force"
+            ],
+            [
+              2,
+              "torque"
+            ],
+            [
+              2,
+              "angle bound"
+            ],
+            [
+              3,
+              "force"
+            ],
+            [
+              3,
+              "torque"
+            ],
+            [
+              3,
+              "angle bound"
+            ],
+            [
+              4,
+              "force"
+            ],
+            [
+              4,
+              "torque"
+            ],
+            [
+              4,
+              "angle bound"
+            ],
+            [
+              5,
+              "force"
+            ],
+            [
+              5,
+              "torque"
+            ],
+            [
+              5,
+              "angle bound"
+            ],
+            [
+              6,
+              "force"
+            ],
+            [
+              6,
+              "torque"
+            ],
+            [
+              6,
+              "angle bound"
+            ],
+            [
+              7,
+              "force"
+            ],
+            [
+              7,
+              "torque"
+            ],
+            [
+              7,
+              "angle bound"
+            ],
+            [
+              8,
+              "force"
+            ],
+            [
+              8,
+              "torque"
+            ],
+            [
+              8,
+              "angle bound"
+            ]
+          ],
+          "failed": [
+            [
+              1,
+              "deflection"
+            ],
+            [
+              3,
+              "deflection"
+            ],
+            [
+              5,
+              "deflection"
+            ],
+            [
+              7,
+              "deflection"
+            ]
+          ],
+          "loaded_mdeg": [
+            0.0,
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "return_mdeg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "return_site_A": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "states": 9,
+        "failure": null,
+        "zero_mdeg": 500.0,
+        "peak_mdeg": null,
+        "return_A": null,
+        "return_mdeg": null
+      }
+    }
+  }
+}

@@ -58,6 +58,7 @@
 | [Five carbon chains](five-chains.md#how-many-chains-were-necessary) | Keeping just C and D gave a passing pair 16.63% lighter than the original. [Inspect all 32 drawings](../examples/assembly/chains.html). |
 | [A smaller rim on a lighter gear](balanced-rim.md) | Can we save 17.5% of pair mass, stay balanced and retain the required deflection? Compare two ways to choose a cut at the same mass. |
 | [Two-chain repairs at equal mass](paired-chains.md) | Does the only AIREBO pass in the set still pass in AIREBO-M? Use all six placements and preserve the original outcomes. |
+| [Two chains at equal mass](paired-chains.md#did-the-lightest-repair-survive-the-second-test) | One of six repairs passed AIREBO. All six reached the angle limit before loading under AIREBO-M. |
 | [Sensitivity to the force model](force-choices.md#which-designs-passed-both-models) | Only the ring with six regular openings passed both models. The reinforced gear reached the angle guard before loading in AIREBO-M. |
 | [Two force models at two diameters](two-rims.md) | Transfer the twelve earlier passing bodies to the lightest minimum rim. Predict the lightest pair that works under both AIREBO and AIREBO-M. |
 | [Minimum follower diameter](small-rim.md#how-small-could-a-compliant-follower-be) | At 10.4155 nm, 18 of 36 followers passed the isolated compliance test. The lightest passing pair was 16.45% lighter than the reference. Motion is a separate requirement. |

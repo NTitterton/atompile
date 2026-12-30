@@ -60,7 +60,7 @@ def test_saved_cycles(monkeypatch):
         pytest.skip("Awaiting both force runs and their audit")
     pin = m.digest(m.PLAN)
     cfg, plan, known = m.prepare(pin)
-    trials = m.reference.read(m.RAW)
+    trials = m.m.reference.read(m.RAW)
     audit = m.read(m.AUDIT.parent, m.AUDIT.name)
     expected = m.summary(pin, cfg, plan, known, trials, audit)
     assert expected == m.d.read(m.RESULT)
@@ -68,6 +68,11 @@ def test_saved_cycles(monkeypatch):
     assert expected["primary"] == (
         expected["drawings"]["morse"]["CD"]["grade"]["status"] == "passed"
     )
+    assert expected["totals"]["morse"]["unresolved"] == 6
+    assert expected["order"]["pairs"] == 0
+    assert expected["totals"]["without_torsion"]["failed"] == 6
+    for trial in expected["drawings"]["morse"].values():
+        assert trial["peak_mdeg"] is None and [0, "angle bound"] in trial["grade"]["invalid"]
     trials["original"]["CD"]["readings"][0]["energy_eV"] += 0.01
     with pytest.raises(ValueError, match="control"):
         m.summary(pin, cfg, plan, known, trials, audit)

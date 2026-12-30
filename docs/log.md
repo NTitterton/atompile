@@ -4023,3 +4023,9 @@ Added the [Fixed Rim reader and export procedure](fixed-tables.md). A temporary 
 [Checking the entire rim](distant-teeth.md) confirmed that no single change helped at the start. The only useful pair among 1,080 possibilities changed teeth 11 and 15 together. Their contact windows never overlap. Adding effects at each setting before maximizing therefore worked exactly. The rule using measured singles and inferred distant pairs reached the known optimum in four moves with 229 distinct drawings queried. The unrestricted pair search used 4,126. This comparison followed the full search and used only training measurements.
 
 The Spark checked the angular readings separately from the window calculation at each of five visited drawings and all 1,128 neighbors. Reduced the initial repair to a [five-setting question](../examples/assembly/tooth-puzzle.md) with one correct answer. Of 45 checks, 43 passed and two await the fresh angular grid.
+
+## 2026-12-30 · Test the margin on six repairs of equal mass
+
+[CD passed under AIREBO](paired-chains.md#did-the-lightest-repair-survive-the-second-test) again. Under AIREBO-M every pair stopped at the angle limit before loading. We could neither confirm the pass nor rank the six pairs across models. Without explicit torsion, all six bent too far.
+
+Repeated all 30 trials on the Spark, reproduced the prior controls and audited 270 states. Corrected the saved-cycle test's reference to the compressed reader and checked that unresolved responses stay out of the comparison. All 37 checks passed.

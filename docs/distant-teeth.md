@@ -22,6 +22,8 @@ The stationary contact calculation depends on at most four consecutive teeth at 
 
 For a particular placement and signed load, take the cost with only change A and add the cost with only change B. Subtract the unchanged cost once. The result is the cost of making both changes. **Only now take the worst setting.** Adding changes in the two maxima can fail even when no contact window contains both teeth.
 
+[Separate](tooth-combinations.md#how-much-do-combinations-matter) used this identity to minimize **mean** cost on one request, considering only the best individual cut at each tooth. Here all three replacements are available at every position. We minimize the **worst** cost over every load and installation, then repeat from the chosen gear.
+
 This argument assumes the same rigid interiors, coordinate frame and contact cutoff. A global balance rejection must still be checked separately. Neither the proof nor the additive rule applies to flexible deformation. In the initial neighborhood the identity held for all 648 distant pairs. It failed at one or more settings for 224 of the 432 closer pairs.
 
 ## What happens if the designer keeps going?
