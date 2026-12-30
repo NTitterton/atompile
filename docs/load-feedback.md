@@ -181,3 +181,44 @@ We froze the [submitted designs and load choices](../reports/load-feedback-choic
 Switching from the plain design and plain prompt to both trained and prompted with the cue changed **1,057** of the 2,880 self-play proposals. Holding the weights fixed and changing only the prompt changed 986 decisions with plain training and 1,068 with cue training. The tester’s most likely load never changed. Whether the probability distribution became more useful requires the physical results.
 
 The [Best Reply comparison](best-reply.md) uses the same prompts and training starts. Freeze its choices too before opening trial scores.
+
+## Did the load cue improve the installed gear?
+
+**The cue hurt on this panel.** After one extra trial, plain self-play reduced the incumbent’s worst squared torque error by 83.037 (pN nm)². Training and playing with the two hardest loads named reduced it by 78.208. The cue raised the final cost by **4.829 (pN nm)²**. That amounts to 5.82% of the plain player’s incremental improvement and 0.0145% of its final cost.
+
+The [paired comparison](../reports/load-feedback-results.json) favors the cue on 100 requests, favors the plain player on 137 and ties on 723, averaging the three seeds within each request. Positive cost changes below favor the plain prompt.
+
+| Group | Change in final cost (pN nm)² |
+| --- | ---: |
+| Seeds 2731503, 2731504, 2731505 | +3.456, +1.618, +9.412 |
+| Half and full radius | +3.906, +5.752 |
+| Directions 1 through 4 | +1.496, +17.325, −7.915, +8.410 |
+| Omit each direction with both radii | +5.940, +0.664, +9.077, +3.635 |
+
+The sign survives removing any one direction, though its magnitude depends strongly on the displacements. The bands overlap and all 64 installations share the same gear family. These are sensitivity checks on eight offsets.
+
+### Which training method helped?
+
+A larger reduction below means the final gear has a lower worst cost. Average over the same 960 requests and all three seeds. The original worst cost was 33,476.695 (pN nm)². A proposal that fails to improve it on a request earns zero for that request.
+
+| Training | Plain at test | Cue at test |
+| --- | ---: | ---: |
+| Untrained | 0.188 | 0.592 |
+| Supervised, plain | 73.148 | 75.853 |
+| Supervised, cue | 68.187 | 72.312 |
+| Uniform opponent, plain | **84.377** | 76.305 |
+| Uniform opponent, cue | 71.345 | **80.077** |
+| Self-play, plain | 83.037 | 76.298 |
+| Self-play, cue | 69.549 | 78.208 |
+
+Giving a new line to the plain self-play model cost 6.739 units of gain. Taking it away from the cue-trained version cost 8.659. With the line present in both cases, training on it helped by 1.910 overall, with a loss on one seed. Matching the cue in training and at test helped relative to a prompt mismatch. The original plain player still did better.
+
+The additive estimate gained 79.420, nearest lookup 67.602 and median lookup 64.847. The best trial in hindsight gained 157.150. Of 960 requests, 611 had a better drawing among the 432 possibilities. Plain uniform training captured 53.69% of the available reduction. It chose an improving trial 1,274 times in 2,880 decisions. Plain self-play did so 1,270 times and informed self-play 1,222 times. The fallback matters. Forcing every proposed edit would have raised the cost on the remaining decisions for those three players.
+
+### Did the tester find the worst load?
+
+All twelve learned testers chose load 7. On the fixed additive proposals they each identified the worst load on **582 of 960** requests. Using the incumbent’s worst load instead gave **734**. This comparison includes proposals that were eventually rejected.
+
+On the accepted proposals of the corresponding self-play designers, load 7 succeeded on 738 of 1,270 plain trials and 706 of 1,222 with the cue. The incumbent’s worst load succeeded on 1,051 and 996, respectively. These denominators include three seeds. The accepted drawings differ between players.
+
+The Spark checked 1,083,840 drawing evaluations and 4,439,408,640 angle and load readings. Reversing the calculation reproduced the integer sums. No local evaluation was illegal, missed or clipped. The [compact measurements](../reports/load-feedback-results.json.gz) retain all decisions needed to reproduce the comparisons. These are stationary contact scores.

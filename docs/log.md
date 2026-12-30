@@ -4599,3 +4599,7 @@ The [twelve new policies](best-reply.md#which-proposals-changed) chose 95 distin
 ## 2026-12-30 · Try a hidden torque on the public measurements
 
 The [Rim Signals branch](https://huggingface.co/datasets/nicktitterton/atompile/tree/rim-signals) and the [offline exercise](../examples/benchmark/README.md#guess-a-torque-direction) are public. Both archived states and anonymous downloads reproduced all observer scores on the Spark. The public guide now lists 789 splits, with 1,726 transfer checks. All 96 directory tests and 98 exercise checks passed. Tested all 48 directions, all 24 reveals and the review controls at phone and wider sizes. The three source paths generated the same 138,924 bytes.
+
+## 2026-12-30 · The extra load information hurt the final drawing on average
+
+The [Load Feedback comparison](load-feedback.md#did-the-load-cue-improve-the-installed-gear) found a cost increase of 4.829 (pN nm)² on 960 requests, averaged over three seeds. Each seed and each direction omission retained the sign. For the fixed trial the tester hit 582 times, versus 734 by reusing the original hardest load. The Spark replayed all 4,439,408,640 angle and load readings and passed 47 checks.
