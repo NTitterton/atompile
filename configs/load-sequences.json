@@ -1,0 +1,82 @@
+{
+  "version": "load-sequences-1",
+  "question": "Do consecutive push and release cycles preserve the prepared reference in both orders, and how does one model-nominated edit compare?",
+  "timing": "Follow-up specified with original service grades and existing repair nominations known, before inspecting any prepared panel or any return-exchange outcomes. The earlier measurements are in progress.",
+  "sources": {
+    "configs/prepared-gears.json": "b2eb37caf7625b7d38c735da2b12f909c00c63dd26032de9d95515701db998c3",
+    "src/atompile/prepared_gears.py": "0c80238c201b9d65a91053c02f2f8ca3be9d2e7e4355cef2d0a3cdd1f499381a",
+    "scripts/workshop/prepared_gears.py": "82aa1cb42e7ef35132a081e4ab0a6dd321935a414480d5f1fe604d7f17e9d797",
+    "reports/service-loads-plan.json": "c4f4255efa288cc5b50ee2bcbddee6efbb1e76089bdcc46c850ce3ead7c0ffa9",
+    "reports/service-loads.json": "3dbf5a7fbbdee93cea0ba767eb64ab6ae5b222ab664fd4c574808a44400f9272",
+    "reports/service-loads.json.gz": "f725115c02e99ce6b0a83c4d840fb477a8dfd65990aac1eb29702f26f54fd742",
+    "src/atompile/service_loads.py": "e21f6c8a0a18455e146842a287e09aacb890d2e8324c6aa2bd0c60a74833c5bb",
+    "scripts/workshop/service_loads.py": "5bc4191c7f2da42c8c2752cfa9fd6e7ab11b9ed61340cfacc3f91ef2508d1513",
+    "configs/return-exchange.json": "94430069c02327f081a1d77fae46fc4077fcc69a340b7098f708f53e2fbb95ea",
+    "src/atompile/return_exchange.py": "caf98f3408e1c4655109170ef644ccc6043db5e53eb8939cb67a0f2c3953dbc6",
+    "reports/return-exchange-plan.json": "f3770c122ee46577eea482a6333af4b3786252d86aa3d284d29e7c8376bd5037",
+    "reports/return-exchange-choices.json": "c5e43c380bd8b9f59ddf645fa70a38d1082cf28532857c0de76f84906c3d5906",
+    "src/atompile/return_scores.py": "f8ea923c03b3f3b16791a0fb94cdac4d9637be7326510d3be217d8adbb59c0e0",
+    "src/nanollm/workshop/return_exchange.py": "0890a1f922c568e4198e8c8ee2c92639212c8f39bd822ec4be31d092a66ce8b1",
+    "src/atompile/rim_recovery.py": "e2dae931a4a5e3b4c68054e1d9e78d54447a4d651a960b6dca7320205baf3084",
+    "src/atompile/rim_thresholds.py": "3cd4cc3db7180a98484c3544a684668c81e9a7d4b443a44be5adbb804272253c",
+    "src/atompile/shared_states.py": "da5c8fca62f81709112575c73c983d3536f640acbd3b2dcfa5d297f30ecc1e0f",
+    "src/atompile/conditioned_rim.py": "9d8b46d8a38b0b526023e009072acf18694f868d3652dca62d34ed16a67bf4b5",
+    "scripts/workshop/shared_cycles.py": "a7eb752c692ed54f3709f8f7228468d39792d146e9ded184ca30102743f7e9b0"
+  },
+  "order": [
+    "untreated",
+    "prepared",
+    "edited",
+    "regular",
+    "light",
+    "solid"
+  ],
+  "gears": {
+    "untreated": "4835ab90a956524039d39da00cb2226fb5c9ca9854c978b8dacf7be32af8d621",
+    "prepared": "4835ab90a956524039d39da00cb2226fb5c9ca9854c978b8dacf7be32af8d621",
+    "edited": "cf703b752a61f1516ae4990ea39e531c9bcd76b548787e6ec9ae4ec14eae9252",
+    "regular": "158736c47ebd1b0b81affb5231cf5b4963978dae6d34be32b21a109532e46bbb",
+    "light": "189b405f79e01a5a68564a0e404a89d2bc81d7fb21e0989b5902c8f983090557",
+    "solid": "reference"
+  },
+  "edit": 63,
+  "preparation": [
+    "high",
+    "04-"
+  ],
+  "initial_sha256": "311731dac31ca5152478a0317e5a29cc248ddf07663378b5837c4c88ed3cc050",
+  "levels": {
+    "low": 875,
+    "middle": 1070,
+    "high": 1265
+  },
+  "directions": [
+    "04-",
+    "04+",
+    "15-",
+    "15+",
+    "26-",
+    "26+",
+    "37-",
+    "37+"
+  ],
+  "modes": [
+    "descending",
+    "ascending"
+  ],
+  "reference": "Use each gear's relaxed fresh equilibrium. Only the prepared entry receives one extra negative 1265 pN nm pulse on sectors 0 and 4. Use its original Service Loads release as the prepared reference. The trial repeats this pulse as a scored step. Compare fresh references with the earlier zero when available.",
+  "schedule": "Descending takes high, middle, low in turn and the given eight directions in order within each. Ascending reverses all 24 entries. Start from a fresh copy for each path. After each release use that state as the next zero. Keep atom and hub identities fixed and use the earlier force distribution in the original frame.",
+  "bounds": {
+    "deflection_mdeg": [
+      20,
+      40
+    ],
+    "maximum_A": 0.01,
+    "energy_eV": 0.00001
+  },
+  "local": "Use the same Service Loads test on the current cycle. A resolved equilibrium after a failed band or return check still starts the next step. If either the loaded state or released state is not resolved, stop that path and count every remaining step as failed.",
+  "global": "After every release also check the maximum fixed-frame atomic shift and absolute energy change against the starting reference of that path using the same return tolerances. Include all hydrogens. Never realign coordinates or reset after a deviation.",
+  "primary": "A prepared pass requires all 48 steps in both orders to pass both local and cumulative criteria. Count one extra preparation per path. Report the same decision on the original free gear, submitted edit 63, regular 96 percent, light 92 percent and intact control.",
+  "comparison": "Report first failure, recovered or lost cases against the corresponding independent trials, and maximum local and cumulative drift, with both senses kept. Verify the first step against a reset of that condition. Recompute both paths in a fresh process, reversing only the path execution order, before grading.",
+  "scope": "These are fixed-frame quasistatic AIREBO relaxations on one family of known gear bodies. They do not measure rotation, thermal fatigue, fracture strength or durability."
+}

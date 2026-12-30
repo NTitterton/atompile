@@ -4527,3 +4527,7 @@ The three search seeds contribute 103, 162 and 175 drawings. Keep both branches 
 ## 2026-12-30 · One reader for the two recovery tests
 
 The [Gear Recovery reader](gear-recovery.md) keeps the 96 earlier service cycles, the deliberate preparation and the fresh edits separate. The Spark rebuilt all 93 drawings and recovered 204 original measured states on the four controls. Each edited gear has 12,828 carbon–carbon and 3,584 carbon–hydrogen bonds. An initial export check had used the total bond count for the first field. The reader suite passed 116 checks and skipped five pending forces or the optional integration fixture. The combined release still needs both complete studies.
+
+## 2026-12-30 · Carry each release into the next push
+
+The [sequence experiment](load-sequences.md) will use the original missed return, the extra preparation and the shared GPT-OSS choice of edit 63. Track departures from the previous zero and from the first one. Keep all 48 cycles in the score, even if a failure stops a path early. The prepared and edited comparison panels are still under way. Their grades did not inform this plan.
