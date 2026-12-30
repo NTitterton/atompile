@@ -4295,3 +4295,7 @@ Both independent CPU checks on the Spark recovered all 3,024 optimizer steps of 
 ## 2026-12-30 · Try smaller cuts on the nine-opening gear
 
 [Edge Trimming](edge-trimming.md) fixes two ways to trade stiffness for mass. At each step try every eligible exposed chain of two to ten carbon sites on the current rotor. Separately allow the older free search only the actual mass of each regular winner. Before deciding the protocol, count moves on ten drawings and check geometric reachability with eight short walks. No proposed child received a spring or atomistic score in that check.
+
+## 2026-12-30 · Verify the chain inventory and score
+
+The [Edge Trimming search](edge-trimming.md#follow-a-chain) recovered 24 removable paths on the starting gear and the four earlier free drawings within the regular winners’ actual masses. A direct check on the first proposed cut agreed with the second stiffness solver. The Spark passed 27 checks with one waiting for the completed paths. Each path will repeat with reversed candidate order before any new flexible load test.

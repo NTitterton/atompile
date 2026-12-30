@@ -28,3 +28,23 @@ The original free designs always used more of their allowance than the regular o
 For both studies, repeat the [opposing-sector test](opposed-loads.md) at 1,000 pN nm using AIREBO. With the hub fixed, require 20–40 millidegrees of response and a successful return after every one of eight signed pushes. Keep the two whole-rim checks separate. The main outcome is the lightest **trimmed** body that passes, compared with the starting mass. The mass-matched drawings form their own comparison. A successful static check says nothing yet about service life or sustained power transmission.
 
 The [protocol](../configs/edge-trimming.json) records the preliminary checks. Each of the 24 candidate chains on the nine-opening gear was individually removable. Two random walks reached 87.20% and 87.58% after 80 removals. Those checks concerned geometry and mass alone. They gave no stiffness or recovery results for the proposed children.
+
+## Follow a chain
+
+The [search](../src/nanollm/workshop/edge_trimming.py) represents a chain by the sorted site numbers in the original solid follower. A step includes all attempted moves, even those rejected when rebuilding the carbon body. The zero-based `pick` indexes that sorted list. The cumulative set of deleted atoms recovers each intermediate gear. The [replay code](../src/atompile/edge_trimming.py) checks each fraction, the order of the inventory, stopping rule and first crossing of each mass limit.
+
+Keep the [Load Paths histories](../reports/load-paths-search.json.gz) beside the earlier nominations and results. With the [simulation environment](../AGENTS.md#checks), choose a new directory `SEARCH` with an existing parent. Use `pack --record` in place of `pack --verify` only with fresh report destinations.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+script=scripts/workshop/edge_trimming.py
+for path in weakest mean
+do
+    python "$script" search --path "$path" --root "$SEARCH" --workers 2
+    python "$script" repeat --path "$path" --root "$SEARCH" --workers 2
+done
+python "$script" pack --root "$SEARCH" --verify
+python "$script" check
+```
+
+The final command uses the stored histories. It re-enumerates every removable chain, reconstructs each selected drawing, checks the stiffnesses with another implementation and calculates the shifted responses. It does not rerun the spring solve for every rejected proposal.
