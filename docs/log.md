@@ -4559,3 +4559,7 @@ Two runs on the Spark mapped all 952 sites on every edited drawing. The 406 dist
 ## 2026-12-30 · Use the curve of a single thermal trace
 
 While the final refined trial repeats, [specify a second observer](torque-reading.md) that fits the sine and offset cosine terms of an ideal spring to one relative angle history. Use the same 4 ps period for all gears. Compare the final sign decisions on each paired start and keep the original late displacement as the initial test. The two ideal period bounds come from earlier static measurements.
+
+## 2026-12-30 · Measure one angle history at a time
+
+The new [observer and scorer](torque-reading.md#run-one-observer) accept only 151 relative angle measurements and their times. A stored copy of each rule must match its stateless evaluation through the portable reader. Checked the fits against independent least squares and exact synthetic spring responses. The Spark passed 92 tests. Four checks await complete samples or export.
