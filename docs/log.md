@@ -4643,3 +4643,7 @@ Specify [Launch Repair](launch-repair.md) before generating the training set. Co
 ## 2026-12-30 · Reject neighbors before training
 
 The Spark reproduced the [Launch Repair split](launch-repair.md#which-drawings-were-accepted), rejecting 18 of 658 draws on cyclic distance. Each original digit at each tooth occurs 107–157 times in training. Verify the first new test drawing and repeated zero separately with direct contacts after choices. Passed 19 tests with one pending the training records.
+
+## 2026-12-30 · Seven repairs to compare at all loads
+
+Screened 88 equal-mass edits twice. Of 70 resolved runs, 49 recovered and 21 missed the return. Kept 18 unresolved cases in the denominator. Option 63, chosen by all three trained methods, stopped during the push. Kept it alongside the base and two controls and froze three additional candidates selected using the measurements. See [Return Exchange](return-exchange.md).

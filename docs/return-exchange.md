@@ -99,3 +99,15 @@ The [submitted choices](../reports/return-exchange-choices.json) gave four disti
 | Linear control | 55 | 55 |
 
 Indices start at zero in the physical pair list. Inverting the request order in a separate Spark process recovered all 624 saved scores and both prefix hashes exactly. Reversing the **list** within the request changed all four model nominations. The two engineering controls use the physical inventory directly.
+
+## One push, then release
+
+In [two matching runs](../reports/return-exchange-screen.json), **49 of 88** same-mass edits passed the cycle the parent missed. Another 21 reached the requested twist but failed to return. All 70 resolved cases were inside the twist band. The spring estimate alone cannot tell us whether a drawing returns.
+
+The base model's choice (6) and both engineering choices (51 and 55) passed. The three trained methods chose 63. It relaxed at zero load, then the coordinate check stopped the force calculation during the push. We have **no valid loaded state** for that drawing and count the attempt against each method. This is insufficient evidence to say that the actual gear would break. In total, six calculations stopped at zero, eleven during the push, and one other result was unresolved. The [state summaries](../reports/return-exchange-screen.json.gz) preserve the failed solves.
+
+When the endpoint list was reversed, the uniform-opponent and self-play choices (both 58) passed. That was a diagnostic. The choice used for scoring stays at 63.
+
+### Shortlist frozen before the other cycles
+
+Keep 6, 51, 55 and 63. Add 11, with 3.81846 millidegrees of twist margin, 68, with a maximum residual of 1.71 × 10⁻⁷ Å after release, and 54, with the greatest remaining minimum spring stiffness among passes. Only the latter three benefited from the screen. The [distance study](rim-patch.md) asks a separate question about where the material changed.
