@@ -43,6 +43,28 @@ All six trained distributions improved on the best constant. Swapping distributi
 
 This leaves two different research questions. Can a tester use the available evidence as effectively as the incumbent rule when forced to choose a single load? And would learning against a better distribution improve the gear? These [training results](../reports/load-incentives-training.json) measure neither a gain in mechanical performance nor generalization. The two columns use different trained designers, so comparing their best-response values does not isolate the effect of changing the tester.
 
+## Did the tester’s advantage carry over?
+
+**It reversed.** On all twelve combinations of training prompt, evaluation prompt and seed, the learned distribution did worse than the best single distribution fit to the 960 new requests. It still beat uniform play. Both optima below have access to the evaluation costs in hindsight. This table measures room for improvement against a fixed designer.
+
+| Training | Prompt used now | Uniform | Best constant | Learned | Best per question |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Plain | Plain | 33.35 | 21.60 | 24.00 | 6.95 |
+| Plain | Cue | 30.50 | 20.29 | 22.68 | 6.65 |
+| Cue | Plain | 28.59 | 20.08 | 22.43 | 6.70 |
+| Cue | Cue | 32.48 | 21.28 | 22.84 | 6.87 |
+
+Average over three seeds within each row. Units are (pN nm)². Lower is better. On matched plain prompts the learned tester cost **2.39** more than the best constant. With the cue in both places the difference was **1.56**. Reassigning each tester's distribution to another displacement at the same register and load band helped by 0.137 and 0.056 respectively on average. Those averages cover only eight displacements. Two of the twelve individual runs favored keeping the original assignment.
+
+On 349 of 960 requests, every trial has zero bonus. Keep these in the table above. For the other 611, count how often a single reply minimizes the expected bonus over the designer's 432 possible trials.
+
+| Matched prompts | Learned top choice, always 7 | Incumbent's hardest load |
+| --- | ---: | ---: |
+| Plain | 417, 415, 415 | 515, 513, 513 |
+| Cue | 421, 420, 426 | 511, 518, 516 |
+
+The [measurements](../reports/load-incentives-test.json) average over each designer's probabilities before finding the strongest reply. [Load Feedback](load-feedback.md#did-the-tester-find-the-worst-load) instead asks which load is worst on an individual proposed gear. Those counts answer different questions. [Training a designer against an exact response](best-reply.md#did-a-stronger-opponent-help-on-new-installations) yielded only a small gain over the learned tester and still trailed uniform training.
+
 ## Replay on CPU
 
 Use the [public Pair Trial data](pair-tables.md#propose-a-change), both sets of saved model scores and a checkout with NumPy, PyArrow and safetensors. The analysis reads only the training split from Pair Trial. Supply the original training folders or the two exported adapter folders. For a new output use `--record` once on a fresh path.
@@ -54,6 +76,10 @@ python "$job" training --data "$root/pair-trial" --plain "$root/pair-designers" 
   --informed "$root/feedback-designers" --verify
 ```
 
-The later `test` mode requires the completed Load Feedback results and dataset audit. It reads its own answer matrices from the new dataset. No additional language model run is needed.
+The test mode reads its answer matrices from the completed [Load Feedback archive](feedback-tables.md). It needs the checked-out dataset receipt and results. Both run on CPU with saved model scores.
+
+```sh
+python "$job" test --data "$root/load-feedback" --verify
+```
 
 [Best Reply](best-reply.md) trains new designers under the exact response and under improvement alone. It keeps the same supervised starting weights and the same held-out placements as Load Feedback.

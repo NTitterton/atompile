@@ -4615,3 +4615,7 @@ The mass comparison in [Prepared Gears](prepared-gears.md) uses the solid Shims 
 ## 2026-12-30 · A drawing must bend, return and move under load
 
 Freeze [the next comparison](service-motion.md) on all ten interior shapes and both controls before launching. Use the original static results at 1,070 pN nm and a separate viscous brake at that nominal setting. Each drawing gets all 128 starting conditions at two integration steps. The primary pair is the lightest irregular and the lightest repeated drawing passing the eight static cases.
+
+## 2026-12-30 · The advantage of a question-specific distribution reversed
+
+With the same frozen designers, the [learned distribution](load-incentives.md#did-the-testers-advantage-carry-over) lost to the best constant on all twelve comparisons. The constant uses the new answers. Reassigning the displacement at a fixed register and load band also helped the average. The Spark checked the 310,117,717 byte data export and replayed all training and evaluation diagnostics. All 30 tests passed. Public model release still awaits the live replay.

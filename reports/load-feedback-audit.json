@@ -1,0 +1,117 @@
+{
+  "dataset": "dfbf3ee803d5877a99fb80ab169506805acd38afb6fe905f25eac7dac89faac5",
+  "protocol": "765bf18954d149bba5015589ed1a0931ebf7bf6699a3694a09e18808db913090",
+  "counts": {
+    "rotors": {
+      "geometry": 3
+    },
+    "edits": {
+      "geometry": 224
+    },
+    "layouts": {
+      "size": 40,
+      "mixed": 21
+    },
+    "excluded": {
+      "geometry": 17619
+    },
+    "games": {
+      "train": 1024,
+      "test": 960
+    },
+    "trials": {
+      "train": 442368,
+      "test": 414720
+    },
+    "checks": {
+      "train": 1024,
+      "test": 960
+    },
+    "panels": {
+      "test": 32768
+    },
+    "decisions": {
+      "test": 48000
+    }
+  },
+  "package": "2de4b699134167e8c2b8ce3c039672f16ec6997845272b650b61dd1a15a181fc",
+  "choices": "804dc7fd63b5fb7907e07611ea16589b71350b54ccef23fc2cff6a61c77eff0b",
+  "training": "fbf949b91ffb6488f00cdf532b7c782ccc3f8419430e9dabcf530aac26ce528e",
+  "scripts": {
+    "atompile.feedback_tables": "ae149fc12e5b726da7db42cf75a0d4b6e8a037a4a07c2e58f41867e824f4b7da",
+    "atompile.feedback_results": "2d325c343c2ce22a2602850b94615d328463ef7a7f9b850f5c6ccced39331d21",
+    "atompile.feedback_moves": "694a38a83fd46df874fccd45d594c0e1af35ad15a5f97ffa00acf64d694ec359",
+    "atompile.load_feedback": "257a362bf0089e9a6ba7514c10b778da6fed93f3371cfa8ccd26b566d78576f5",
+    "atompile.pair_trial": "aa9b171ee1b07290b3683e8db241aaf0e078e61d009f111aff1fffdb6061e3b7",
+    "atompile.pair_moves": "718c68d31191da505f3c41694942449e5ff48d8679a9dd12f852c103b82ee99b",
+    "atompile.pair_tables": "88d74e5bfade9c94a5e420e0de1e6f6473b171edd3a553b68f11a4c11b48985d",
+    "atompile.pair_results": "b7fce36ef2ae3b8d3539147edc3889c9fcfa99f268cfb945263c7f1d88b941a4",
+    "atompile.combination_tables": "81450c9e5d862003aed3da1fe29f212740e5e2aa08d56ed808ca59076f7acf66",
+    "atompile.pattern_tables": "307e3000c28ff3976b45be6ebd723beb3cad54c75c769011449b9c3fd3ed039b",
+    "nanollm.workshop.feedback_results": "7c2c1a3cb5148a4e909e4d7a9ff0ab51c1fea1d915d69d5cfdab62ef72e5166e",
+    "nanollm.workshop.feedback_grid": "cb4cd6f4269f7597aa1bd7453e24b4053100cf5af633eac8b3facaa9a4cabcdc",
+    "nanollm.workshop.feedback_inputs": "8c6fa2ba0c579a6704459aaeb808d575fdba3fd5cd6f7a13298fb113424e6268",
+    "nanollm.workshop.feedback_players": "82960c0f70208db392eac33ded32e6688ddf133c2c641197ff1b8ceb660f4e5b",
+    "nanollm.workshop.feedback_queries": "b0f9425131f1fad5f88868f588d53143a8fd35558dec199636287f8db58dada5",
+    "nanollm.workshop.feedback_audit": "ffbfecb7da1f07f001afaa137104f11bbe7ac3a964d42d44434d7d908cac2a3f",
+    "nanollm.workshop.feedback_fit": "09900c61f02da7d4da9228786663edbf7f3d144db275652ac2e3ac383f3901fc",
+    "nanollm.workshop.pair_trial_inputs": "17b4fd1e50c956fbc5189238fa60da4ea38510c17f8da650d2aa1a804c1d36f7",
+    "nanollm.workshop.pair_archive": "d87b95b8059542fa920a781849fb75067450b1ce4447ebd5c564a419d3ab843b",
+    "nanollm.workshop.pattern_archive": "1f1167f2781923d5eb38d4ba64b9b6dd20b6cb7a611bce4857f40824a22325c3",
+    "nanollm.workshop.combination_controls": "b93830758345950d115ed1ef69e5ec03594d56620247f4bf49ad6b3570b73106",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b"
+  },
+  "sources": {
+    "whole-pattern.json": "621d019812a355fef35300e38a8edcfa1a5aa7b4ff3afb262933d44ca709dcda",
+    "pattern-inputs.json": "879b616b35d4786737635a6bbb2a2178b6fa9a36147ffd9d6da0c87d803b5f17",
+    "small-rim-plan.json": "dff55d11eb916eb7e419fe14ceeec2d44ea99e083eaf40dfd6994d3cd05f1eb3",
+    "tooth-patterns.json": "8ab47c0bda843fd3fff4a8881b5546b4b8ac46781e8b5db8fa514bf3dddf31b6",
+    "pattern-pilot.json": "a127d2bb11362473c3a83edf3e5207b0e93703b7f659a0f4f281af870ee807e3",
+    "pattern-train.json": "7090e12a26cca2ef09bec6ae3c4a0e888b1999feb360f80321c8961b15b615ad",
+    "pattern-teacher.json": "1a5165285e2e77221acd2ad34ef4ffadf22611f9166fc7fc25557d8438b887e5",
+    "tooth-combinations.json": "ad3cae54c74b4d43523799e7de8717c77b708dae32456c3713d36a6f134c5fb0",
+    "combination-inputs.json": "0447b807536f27e7ba96630f2225309509a7001512a5b1314fca05fde5093491",
+    "combination-controls.json": "df7bbdb91f0a21ae8dbc60aeb38cf0f39a46f233320f6257fa6b53c49290d0e6",
+    "combination-tokens.json": "3c9a8f79648afe74efae147b7066d92d338970d0747feb057ae647cfd64d12d9",
+    "combination-fit-physical.json": "d7cb86a2388416856b5b8f046b67ff15d65f417ee5a6fc894693c987034057e2",
+    "combination-fit-ranked.json": "e83cd9bbe7363b45a0fcba08c225be22527de5ea7ae1661c30b8c4193a6f2acc",
+    "combination-equilibria.json": "da1cbea0fd4523f33d79a7cf341df398d5e6ff3c43c3e0bc4554d819d482759d",
+    "combination-observations.json": "e329cab426cdff4f40b9e7cf7e769c87f2579846a64ae7a85331dbad4d85262d",
+    "combination-choices-physical.json": "0d9ced7f0604d682f5e9f1420eff71860cd11d5bf8af8481beb05cbfd6779a61",
+    "combination-choices-ranked.json": "6668407ef4eefb2b1e1bae2eb07aade56ea2eb4a1fa5d72e4ec47b35a30f861f",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "combination-scores.json": "157667ebe16ddd87387f9ecd007b68bcabe71f1ae2415647fc9a8768a25123aa",
+    "tooth-combinations-dataset.json": "ade639c0d46b473ead79ae963964c0f0d93fe284ec5af49a1e5653df656bf738",
+    "pair-trial.json": "dd8b6f996def99b64cf51b44b6b34edba868869a0291a46ccafa3f3c687383a3",
+    "pair-trial-training.json": "fbf949b91ffb6488f00cdf532b7c782ccc3f8419430e9dabcf530aac26ce528e",
+    "pair-trial-tokens.json": "5546d698043a8d8fc0f8fb6ca4c63da7fa44a64868df926a2d89397cfaf349f7",
+    "pair-trial-fit.json": "cd197f286a4ae7902d56f71e156a33d756ed40484f917d1f0507f8283877b30c",
+    "pair-trial-choices.json": "2670311ad88a3055276c997ceeb1b1790d9bf375f360e0ed2ef12ee471e753b0",
+    "pair-trial-results.json": "733adda27a1d2e51364a2fb46419c5936de14a385e6a54a61ef9cbadfaf5a1b6",
+    "pair-trial-dataset.json": "be0e79615ba4c545627c23b4a430a1e082e197c92d8270df573cf00afbdcb3bf",
+    "load-feedback.json": "765bf18954d149bba5015589ed1a0931ebf7bf6699a3694a09e18808db913090",
+    "load-feedback-plan.json": "114868e35cc410041babdfbf67130e52c4adf838972b212d4d83a490d403c5f9",
+    "load-feedback-grid.json": "008d543794e94b89a031ff67b805fe2392a12456685b9e3ab421d304f6b7226e",
+    "load-feedback-training.json": "e5fd639537b8212b13ed91a7a8396c415e393ac73b5f462393e20f52d4ffd080",
+    "load-feedback-fit.json": "b277f8eef89572844a9d56746f2288a28a81161e2020df129a79c11a5ef1f69d",
+    "load-feedback-inputs.json": "4dc87623042b25f000c2a7aa36b531c3f169036329d8f62f498834712c5921e5",
+    "load-feedback-tokens.json": "968a7680da45a1895e7db5d686accde53e98891e4f72b0d9db4ca7012ed29a4d",
+    "load-feedback-choices.json": "804dc7fd63b5fb7907e07611ea16589b71350b54ccef23fc2cff6a61c77eff0b",
+    "results.json": "5ef7300235f010c43edfcdee4d0bc06fdfcb8b00eada7c03926a4f6cb07bb4cb"
+  },
+  "raw": {
+    "load-feedback-singles.json.gz": "e564b23e72166e65c81126822b6ac92183beead88c588ffefc1d13b3b657d121",
+    "load-feedback-results.json.gz": "db0ff4d882069488930ed9c6a1a434eca752f92af9f71ef91905f198e589c969",
+    "combination-probes.json.gz": "c59558bf643ab1b79cfb23501eba5cd9bb76b3c43f85479ae12adedd710a7445"
+  },
+  "logits": 15866880,
+  "comparisons": 40320,
+  "verified": {
+    "train": 442368,
+    "test": 414720
+  },
+  "readings": 72013824
+}
