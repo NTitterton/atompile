@@ -1,0 +1,76 @@
+{
+  "version": "motion-search-1",
+  "fields": "10153a86b400e3c025bde6b9b823ef7c2828fc22084337e5f4c2be1d9b8edb51",
+  "pilot": "0d3957676d856211a8c09b510e34d712c028b4fb88cd6d837c7a98b7cd4139ff",
+  "refinement": "bacc1b0a11afd2f340553aa0abc631be6d84669b3412db9da5202f139c4849ef",
+  "prior": "036b30e6291d98c033b84364daa7d5d92689fef41d386fc832f74ce1e0ad5ae9",
+  "seed": 7319204,
+  "initial": 512,
+  "generations": 24,
+  "width": 256,
+  "budgets": [
+    6656,
+    768,
+    192,
+    48
+  ],
+  "intervals_fs": [
+    40,
+    20,
+    5,
+    1.25
+  ],
+  "grids": [
+    [
+      4,
+      5
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "stages": [
+    "coarse",
+    "medium",
+    "short_step",
+    "matched"
+  ],
+  "short_budget": [
+    64,
+    24,
+    8
+  ],
+  "reserve": {
+    "gap": 0.685,
+    "support_nN": 7.8,
+    "late": [
+      0.91,
+      1.09
+    ]
+  },
+  "stationary": {
+    "equal": "0011100033101000",
+    "mixed": "0000000000100000"
+  },
+  "nominations": [
+    "primary",
+    "period-four",
+    "reverse",
+    "reserve"
+  ],
+  "development": "All 9 prior indexed gears, including four repetitions, are development cases. Estimate every one again at all four resolutions. Use both stationary winners from the independent direction study as controls. No prior development case may count as a fresh proposal. The original mask 963 remains an external point of comparison.",
+  "search": "Start with every period-four option, all one-tooth changes to each repeated design and the previous designs. Fill to 512 with unused eligible 32-bit codes. Across 24 generations, retain all earlier results. Draw 256 unused children per generation, alternating ranks for number passing, weakest of eight launch types, cold reverse under torque and safety margin. Use both the leading 48 and leading 256 parents. Recombine an arc optionally, change one to six positions, reject duplicates and every excluded code. Every screen covers 128 starts.",
+  "promotion": "Keep all 11 controls. Keep designated numbers of additional patterns of period at most four. Fill remaining places in round robin order across the four criteria. At each stage use the intersection of passes on the two most recent grids, or just the first when there is only one. The reserve gate tightens the minimum normalized separation, maximum bearing force and final half speed ratio. Use full inertia on the last two stages for all survivors.",
+  "primary": "Within the final 48 choose the highest ranking new design by passing both matched estimates. Resolve ties by the sum of the two pass counts, number clearing both safety margins, number passing all four estimates, torque passes, reverse cold torque passes and smallest word. After commitment compare to sixteen repetitions of cut 0 using direct contacts. The primary score is candidate minus reference paired passes out of 128 on the exact same starts. Require a strict gain. No choosing between the four entrants after simulation.",
+  "secondary": "From the remaining new drawings take the highest ranked with period at most four. Then take the highest number of paired passes from rest in reverse under torque and finally the highest number satisfying the additional safety margins. Resolve each tie by the primary order. Record both stationary winners too. For all six compare both motors, changes of outcome, all eight start types including cold reverse, and mean torque on joint successes. Include every failure. A guarantee requires every start in that service to pass.",
+  "repeat": "Repeat every estimate independently in reverse batch and launch order. Freeze the proposals and stage history before any new direct tests. On direct tests use the original 925 pN nm Mixed Teeth settings and both 5 fs and 1.25 fs schedules. Repeat every integration and check the results before grading."
+}

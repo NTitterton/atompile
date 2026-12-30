@@ -4363,3 +4363,7 @@ Reversed the contact table and recovered 6,413,690 variable contributions. The l
 ## 2026-12-30 · Calibrate the moving gear screen
 
 The [four resolutions](indexed-motion.md#did-the-screen-catch-a-bad-start) all agreed with all 576 speed-controlled reference starts. At 5 fs the estimate caught 166 of 181 torque failures and rejected three torque passes. All 4,608 predictions repeated in reverse order. Checked the separate paired scoring implementation on the original 2,560 starts including the earlier control. The 45 related checks passed.
+
+## 2026-12-30 · Use two step sizes when screening candidates
+
+The [matched interpolator](indexed-motion.md#match-both-step-limits) missed 11 failures and rejected five good starts among 1,152 development cases. Locked the population search, primary comparison and four selection criteria before running the search. All six new direct checks will include all 128 openings and both step sizes. The Spark passed 28 checks with one waiting for the proposed designs.

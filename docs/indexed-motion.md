@@ -82,3 +82,39 @@ There are 395 paired passes and 181 failures on the torque motor. Compare its 57
 The [paired estimates](../reports/indexed-motion-pilot.json.gz) repeated exactly when we reversed both the case order and the launch order. All 4,608 estimates completed. Of the 18 mistakes at 5 fs, fourteen came in reverse, split evenly between starting from rest and starting in motion. On the repeated cut 0 the estimated and direct counts both came to 111, but matching totals alone cannot establish agreement on every start. Across the nine earlier gears this setting overestimated the pass count by zero to four starts.
 
 The two finest settings use the same spatial field. Dropping the maximum step from 10 fs to 5 fs roughly halved the number of disagreement cases. The [full comparison](../reports/indexed-motion-pilot.json) retains every gear separately. This pilot gives us a reason to screen new tooth patterns in motion. Its results also suggest that an apparent gain of a few starts may disappear under the original two-step test.
+
+## Match both step limits
+
+We tried one more setting after examining the pilot. Keep the full 256 × 701 spatial samples per pitch. Integrate again at the reference maximum step of **1.25 fs**. Now require each start to pass both the 5 and 1.25 fs estimates, just as on the direct test.
+
+| Estimate | False passes | False rejections | Matched passes | Matched failures |
+| --- | ---: | ---: | ---: | ---: |
+| 5 fs | 15 | 3 | 961 | 173 |
+| 1.25 fs | 15 | 2 | 962 | 173 |
+| Both | 11 | 5 | 959 | 177 |
+
+On the nine known gears, using both steps overestimated the count on each gear by zero to two successes. The [refinement report](../reports/indexed-refinement.json) also compares each timestep with its corresponding direct calculation. The reversed run reproduces all [1,152 finer predictions](../reports/indexed-refinement.json.gz). To verify, run `python scripts/workshop/indexed_refinement.py verify --root "$FIELD"`. Use `check` for a replay from the saved data.
+
+## Choose for motion first
+
+Use the [locked budget](../configs/motion-search.json) to compare **one designated primary proposal** with sixteen copies of cut 0 on the original mounting. A win means strictly more than 111 of 128 paired starts under **direct** integration. Retain measured torque and the newly lost and gained starts. Count the failures from rest in reverse separately. We already know the previous nine results and used them to develop the estimates. A win on this installation alone would call for tests on new installations.
+
+The search fixes the driver, gear body, material, mass, spacing and register. Only the sixteen tooth choices can evolve. The [population code](../src/atompile/motion_search.py) does the following.
+
+1. Start with 512 candidates including all 256 four-tooth patterns repeated around the follower, all single edits to a uniform drawing, the nine development designs and [two stationary challengers](reversible-teeth.md#give-the-challengers-new-positions). Fill unused slots with random eligible drawings. Each tooth has four alternatives.
+2. For each of 24 generations, keep the older candidates. Propose 256 new ones. Draw from the first 48 or 256 parents, optionally take a contiguous arc from a second parent and change one to six teeth. Reject duplicates and all 17,619 center-shift exclusions. Evaluate **every** start. Rotate selection among the overall pass count, the weakest of eight starting conditions, reverse starts from rest under torque and the number of passes with a margin.
+3. Filter 6,656 → 768 → 192 → 48 with progressively finer estimates. Always retain the eleven known controls and reserve 64, 24 and 8 more places for patterns with period at most four. Estimate 40 fs, 20 fs, 5 fs and 1.25 fs in that order with the spatial grids from the pilot. Every gear in the last two stages gets the inertia of the complete drawing. There are **980,992 start estimates** in one pass. Require an exact repeat with reversed processing order.
+
+When there are two or more stages, rank the starts that pass **both of the last two**. A passing start with a margin clears the extra requirements of normalized separation at least 0.685, support at most 7.8 nN and late speed at 91–109% of target for the torque motor. Break overall ties by the sum of both pass counts, passes with a margin, passes at all resolutions so far, paired torque passes, cold reverse torque passes and then smaller drawing code. The [selection record](../src/nanollm/workshop/motion_search.py) stores a bit per start in every candidate’s pass and margin masks. Count bits from zero, starting at the least significant bit. Number them `8j + 4t + 2c + r` for opening `j` and flags for torque drive, cold start and reverse.
+
+Withhold all eleven controls when picking four new challengers. First select the overall winner. Next select the best remaining short pattern, then the best remaining cold reverse design and finally the remaining winner on passes with a margin. Include the two stationary challengers for a total of six **new** direct evaluations. The first selection is the primary comparison even if one of the other five eventually does better. This procedure uses the simulator and a population search. No language model sees the measured outcomes or chooses among the results.
+
+```sh
+script=scripts/workshop/motion_search.py
+for phase in measure repeat verify check
+do
+    python "$script" "$phase" --fields "$FIELD" --home "$SEARCH" --workers 3
+done
+```
+
+Use a new directory in `SEARCH` separate from `FIELD`. For a fresh run replace `verify` with `record`. To check only the population, selection and drawing reconstruction from the saved masks, use `python scripts/workshop/motion_search.py check`.
