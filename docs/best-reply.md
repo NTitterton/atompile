@@ -26,3 +26,24 @@ The [protocol](../configs/best-reply.json) was fixed after the training-only dia
 Average paired differences over the three seeds and all cases, weighting every seed and request equally. Also report the change on the prompt that names the two hardest loads, the improvement-only branch, the uniform opponent, supervision and the additive rule. Keep each register and its 15 overlapping bands with the same displacement. Show each direction and both radii, then omit each direction with its two radii in turn. These are eight new offsets for the same family of stationary gears.
 
 Use the prompt each designer saw in training. Commit the weights before generating the test prompts. Compare the raw scores from two passes in opposite order of prompt conditions and reproduce the earlier checkpoint and supervised logits. Commit the decisions for both studies before looking up paired outcomes. No held-out simulator scores go to either training opponent.
+
+## Check the training calculation
+
+Write `P` for the incumbent’s worst cost, `C[a,j]` for the cost of trial `a` at load `j` and `W[a]` for that trial’s worst cost. In (pN nm)², the guaranteed gain is `G[a] = max(0, P − W[a])`. The bonus is `B[a,j] = min(G[a], W[a] − C[a,j]) / 2`. A trial that does nothing earns no bonus. At least one load on each trial has zero bonus.
+
+With designer probabilities `p` and load probabilities `q`, maximize the expected gain and bonus divided by 150, plus `0.05 KL(q ‖ uniform)` and minus `0.025 KL(p ‖ supervised)`. Use the minimizing `q` at each step. The improvement-only control keeps the expected gain and the designer penalty. These are training scores. We compare the actual gain of a single choice after fallback at evaluation time.
+
+Start with both [earlier runs](load-feedback.md), keeping the same checkpoint folder. Under `ROOT` use `pair-trial-prefix` and `load-feedback-prefix` for the frozen input states, `pair-trial-models` and `load-feedback-models` for the parent weights and `pair-trial-labels.i64` for the measured training costs.
+
+```sh
+reply_fit() {
+    python scripts/workshop/reply_fit.py "$@" --checkpoints "$CHECKPOINTS" \
+        --root "$ROOT" --labels "$ROOT/pair-trial-labels.i64"
+}
+reply_fit fit --mode plain
+reply_fit fit --mode informed
+reply_fit record
+reply_fit verify
+```
+
+Each seed and prompt uses the same supervised starting scores for both branches. The [CPU check](../src/nanollm/workshop/reply_audit.py) reads the optimizer traces in training order. It recomputes gain, bonus and both penalties from the integer costs and the recorded logits using [separate code](../src/atompile/best_reply.py). The logit check also covers the beginning and end of training. A successful check establishes agreement on these scores, without claiming bitwise reproduction of gradient updates on other hardware.

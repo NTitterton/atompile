@@ -4275,3 +4275,7 @@ Added [Exchange Loads](flexible-exchange.md#read-a-gear-before-and-after-an-edit
 ## 2026-12-30 · Ask whether a better tester teaches a better move
 
 Set the [Best Reply](best-reply.md) comparison after the tester incentives on training examples. Start both branches at each of six matched supervised GPT-OSS-120B checkpoints. One trains against the exact regularized response to the current distribution. The other keeps just the guaranteed improvement. Compare the first against the learned opponent on the original prompts. The plan calls for freezing all choices before either evaluation of the 960 Load Feedback cases. No additional paid compute.
+
+## 2026-12-30 · Check the two objectives before training
+
+The [Best Reply](best-reply.md#check-the-training-calculation) code verified all six starting weights, both caches and the training arrays on the Spark. A rehearsal with the first seed’s earlier uniform-opponent traces matched the independent CPU calculation within 1.2 × 10⁻¹⁶ across both prompts. The training checks passed 20 tests with two skipped. No placement test outcomes used.
