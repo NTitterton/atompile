@@ -49,3 +49,24 @@ Draw an edge between two triples if they differ in at most the allowed number of
 For individual edits keep only triples with a minimum **strictly below** the score of `103`. Starting at `033`, the only other reachable triple is `133`. Reaching `100` must cost at least the score of `103`. The complete drawings in the first solution achieve that bound. With two edits the same check below the cost of `000` leaves only the start reachable. The second solution achieves that bound too. With three edits we can make a direct move.
 
 The [solver](../src/atompile/tooth_path.py) searches both the graph of conditional minima and the eight actual combinations of the two endpoint cuts. It reports an exact answer only when the bounds coincide. To check it using the [research environment](../AGENTS.md#checks), run `python scripts/workshop/tooth_path.py verify`. For a score without loading the simulator use the [standalone command](../scripts/tooth_path.py) above.
+
+## Will the same routes work at new angles?
+
+Measure all eight endpoint combinations using complete gears at 4,096 new positions. The input advances by $(4i + 3)/1024$ pitches for $i=0,\ldots,4095$. The earlier search used numerators divisible by four. [Full-gear refinement](angular-resolution.md) used even ones, and the [spacing experiment](reversible-teeth.md#give-the-challengers-new-positions) uses those equal to one modulo four. Keep the ±925 pN nm loads, the original 8.150 nm shaft spacing and the axial offset and register fixed. Use 1,401 lag samples and refine the equilibrium by 32 bisections. Compare against another run in reverse order with smaller batches.
+
+The endpoints may no longer tie, so measure the extra RMS error above the **worse** endpoint. The [primary test](../configs/path-transfer.json) asks whether individual edits still incur a positive increase and two edits reduce it. Compare both the previously chosen paths and the best new paths among these eight drawings. We cannot infer a new global bound on the other drawings from this sample.
+
+For a second test, include the entire [set of optima](../reports/direction-changes.json) and [three reversible candidates](../reports/reversible-teeth-plan.json) in the trial. The union contains 25 distinct gears. At each whole percentage from 0 to 100, compare the original prediction against the best measured gear among all 25. Repeat for the two uniform candidates and compare the original recommendations with each other. Record ties, misses and the largest penalty from using a prediction. These 101 settings share the same contact data.
+
+### Repeat the full-gear check
+
+Set `FRESH` to a new work directory. Use the [compiled contact kernel](../AGENTS.md#checks) and the script below. Use `record` before `verify` only for fresh report destinations. The final `check` reads the released measurements.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+pin=801d3bc1dd6aaa9c79a9caaecc3d314722e270e535afa94b8947f0ea150f6251
+for phase in measure repeat verify check
+do
+    python scripts/workshop/path_transfer.py "$phase" --root "$FRESH" --workers 4 --plan "$pin"
+done
+```

@@ -4339,3 +4339,7 @@ Reproduced 231 states in 17 histories. In 14 first reversals the displacement pr
 ## 2026-12-30 · A benchmark with a provably costly intermediate edit
 
 At the one transition that changes three cuts, optimized the other thirteen teeth under each of the 64 local choices in both orders. Actual paths match the lower bounds for every edit limit. The minimum increase above 172.770127 pN nm is 0.769889, 0.005849 or zero. Added a standalone route checker. The 23 related checks passed, with one archive test pending.
+
+## 2026-12-30 · A fresh grid for twenty-five complete drawings
+
+Hold the paths and all directional winners fixed. Measure the 4,096 angles at three quarters of each original interval. Check both torque signs and repeat with smaller batches. Compare the one-edit penalty with allowing two changes among the eight combinations. Thirty-four checks passed before measurement, with two waiting for data.
