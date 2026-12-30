@@ -67,3 +67,23 @@ The `--verify` commands expect published records. In a fresh experiment substitu
 ## Did the input lengths change?
 
 No. The four [input records](../reports/probe-swap-tokens.json) used 172,128 tokens each. The 17 output positions stayed fixed within every request across all shifts. All 1,440 swaps changed the prompt. The text on the unchanged shift matched all 480 original token sequences.
+
+## What happened with one fixed drawing?
+
+**Cut 0 everywhere beat the unadapted model and every submitted method on average worst-load cost.** It saved 235.77 (pN nm)² relative to the model, winning 348 times, tying 29 times and losing 103 times. The advantage appeared at each of the four displacements. This is the same tooth that the earlier [nominal study](whole-pattern.md#did-self-play-improve-the-complete-gear) selected. We added these controls after looking at the submissions.
+
+| How the drawing was chosen | Word | Worst load | Mean load |
+| --- | --- | ---: | ---: |
+| Unadapted GPT-OSS-120B | 71 distinct | 32,545.98 | 30,772.18 |
+| Repeat cut 0 | `0000000000000000` | 32,310.21 | 30,622.41 |
+| Repeat cut 1 | `1111111111111111` | 32,515.37 | 30,624.66 |
+| Repeat cut 2 | `2222222222222222` | 40,038.06 | 36,445.61 |
+| Repeat cut 3 | `3333333333333333` | 39,581.67 | 35,859.26 |
+| Most frequent model output | `0030000000000010` | 33,197.02 | 31,191.69 |
+| Most frequent model cut at each tooth | `0010000000100000` | 32,312.54 | 30,613.48 |
+
+Every entry uses the original 480 requests. None of the fixed drawings in this table had a balance penalty, missing pose or clipped error. Choosing the more common cut at each tooth recovered almost the entire advantage of repeating zero and had the lowest mean cost in the table.
+
+Taking the model's answer from another displacement changed 1,312 of 1,440 drawings and 3,160 of 23,040 tooth decisions. Transferring the drawing lowered average worst-load cost by 4.20. It helped by 10.08 and 141.61 at the first two displacements and hurt by 13.54 and 121.34 at the others. Transferring Greedy and Independent hurt by 347.27 and 206.70 on average. The [control report](../reports/probe-baselines.json) includes the seed results and counts for all teeth. This comparison changes both coordinates and measurements. It leaves open the effect of changing measurements alone.
+
+[Fixed Rim](fixed-rim.md) asks a different design question. There the tester can select the single hardest mounting and load after seeing the gear.

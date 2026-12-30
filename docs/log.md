@@ -3987,3 +3987,7 @@ Pinned [five levels of symmetry](fixed-rim.md), the new grid and a worst-conditi
 ## 2026-12-30 · Commit one rim before testing new displacements
 
 The best [fixed drawing](fixed-rim.md#what-did-the-training-search-choose) changed five teeth within six consecutive positions. The worst training cost fell 2.40% below the best shorter repeat. Eight real settings already suffice to prove the optimum on all 2,432. Both search directions agreed and all 19 checks passed. Keep the 45 entries including identical drawings before launching the fresh comparison.
+
+## 2026-12-30 · Check the simplest repeated tooth against every submitted policy
+
+The [fixed drawing comparison](probe-swaps.md#what-happened-with-one-fixed-drawing) reversed the ranking once a simpler control entered. Repeating cut 0 beat the best average method on 348 requests and lost on 103 with 29 ties. Both traversals of the signed table agreed for all 27,148 request and drawing combinations, including the original choices. This is a post hoc result.

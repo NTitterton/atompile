@@ -217,7 +217,7 @@ Use `--record` before `--verify` in a new experiment. Verification reverses the 
 
 **The ranked self-play designer tied Independent exactly.** This was the primary comparison. Every seed submitted the same physical gear as Independent on every request. All four displacement groups had a zero difference. A high score here cannot distinguish learning to combine teeth from following the ranking at each tooth.
 
-**Unadapted GPT-OSS-120B in physical order had the lowest worst-load cost among the submitted methods after averaging each training method across seeds.** It beat Independent on 297 requests and lost on 183. Its mean saving was 233.35 (pN nm)², or 0.71%. The difference varied with shaft placement. Relative to Independent, the changes on the four displacement pairs in test order were −202.71, +1.92, −447.41 and −285.20. We selected this comparison after looking at the scores.
+**Unadapted GPT-OSS-120B in physical order had the lowest worst-load cost among the submitted methods after averaging each training method across seeds.** It beat Independent on 297 requests and lost on 183. Its mean saving was 233.35 (pN nm)², or 0.71%. The difference varied with shaft placement. Relative to Independent, the changes on the four displacement pairs in test order were −202.71, +1.92, −447.41 and −285.20. We selected this comparison after looking at the scores. A later [fixed drawing check](probe-swaps.md#what-happened-with-one-fixed-drawing) found that repeating cut 0 beat this entire field on average worst-load cost.
 
 | Method | Worst load | Mean load | Worst minus Independent |
 | --- | ---: | ---: | ---: |
