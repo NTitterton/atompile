@@ -3833,3 +3833,7 @@ Two new GPT-OSS-120B runs on the Spark produced 24 adapters. Each layout used th
 ## 2026-12-30 · Publish the unloaded gear states
 
 [Rim Responses](rim-responses.md) is a [public AtomPile practice release](https://huggingface.co/datasets/nicktitterton/atompile/tree/rim-responses). Both full passes and the anonymous download on the Spark reproduced 1,316 states with 12,846,445 atom records, 512 local releases and 606 repair proposals. At three endpoints of one drawing the new zeros agreed to within 0.00000061 Å at every site. The downloaded tables recovered all projected responses in Shared Load. The [table guide](../examples/data/tables.html) now covers 646 splits from 47 editions. The Spark checked all 1,410 transfer estimates and 96 focused tests. The public v1 branches are unchanged.
+
+## 2026-12-30 · Count the regions where the design removed carbon
+
+The [ten load-path drawings](load-paths.md#did-a-repeating-shape-emerge-on-its-own) contained 71 connected regions of removed carbon. Every region touched both sides by the original hydrogen termination test. The free search went from twelve nearly evenly spaced cuts at 94% mass to nine less regular cuts at 92%. The [comparison](../examples/assembly/paths.html) retains every atom and bond for each drawing. The Spark passed 30 checks with two tests awaiting full physics results. All ten XYZ exports preserved the coordinates and site order.

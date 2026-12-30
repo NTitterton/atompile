@@ -2,6 +2,10 @@
 
 What would a gear look like if you could keep only the carbon that helps it carry a load? Start with the same 16-tooth follower. Make two [design searches](../configs/load-paths.json) compete. One can change the size, location and number of regular openings. The other can remove and restore individual carbon sites at different depths. The challenge for both is to make a light gear whose response stays within the specified range as the load moves around it.
 
+[![Four atomic drawings and the regions cut from each. Free cuts form twelve nearly evenly spaced groups at 94% mass and nine less regular groups at 92%.](../examples/assembly/paths.png)](../examples/assembly/paths.html)
+
+[Compare all ten drawings](../examples/assembly/paths.html) or [open the full image](../examples/assembly/paths.png). The upper row shows the finished carbon lattice. Below, color shows the material removed. The same mass limit can produce different actual masses. These figures compare the spring estimates.
+
 ## Same score, different edits
 
 Use the 136,335.168 Da S8–H16 pair from [Opposed Loads](opposed-loads.md). Keep the teeth, shaft and swept dimensions unchanged. Limit the new mass to 98%, 96%, 94%, 92% or 90% of the original pair. Include every carbon and hydrogen in both parts. Only the follower is present in the static load test.
@@ -128,3 +132,29 @@ for saving in ("2", "4", "6", "8", "10"):
 ```
 
 Both Spark runs reproduced every proposal and all ten distinct selections. The [scorer](../src/atompile/path_results.py) was fixed before the first atomistic measurements. A higher spring score alone cannot tell us whether the gear bends by the right amount.
+
+## Did a repeating shape emerge on its own?
+
+**Sometimes.** At 94% of the starting mass, the free search made twelve nearly evenly spaced cuts. Their centers were 26.68° to 31.70° apart. A perfect twelvefold pattern would give 30°. It alternated between long, narrow cuts along the sides of the original hexagon and more compact cuts near its corners. At 92%, some cuts ran together. The nine groups ranged from 64 to 219 carbon sites each. The largest gap between centers was more than twice the smallest.
+
+Count a region by connecting deleted carbon atoms along the bonds present before the cut. An opening into an existing gap counts as a region just as an enclosed hole does. Compute angles from the centers of the removed atoms, giving each carbon equal weight. Measure the gap to the next center around the shaft and include the gap across zero degrees. The [full record](../reports/path-openings.json) gives original site IDs, region centers and every gap.
+
+| Limit | Regular regions | Gaps between centers | Free regions | Gaps between centers |
+| ---: | ---: | ---: | ---: | ---: |
+| 98% | 6 | 56.38–62.17° | 6 | 55.89–65.10° |
+| 96% | 4 | 89.38–90.61° | 12 | 26.61–34.07° |
+| 94% | 4 | 89.68–90.22° | 12 | 26.68–31.70° |
+| 92% | 6 | 59.26–60.46° | 9 | 28.78–62.90° |
+| 90% | 4 | 88.71–91.01° | 8 | 29.69–72.05° |
+
+The free search could change one face independently. **Every one of the 71 regions across both methods reached both sides** by a surface-site test. On each side we require a deleted carbon in that half of the original gear whose attached hydrogen lay farther out along the axial coordinate. This is a connectivity test on removed sites. It gives no minimum clearance for an object moving through the finished opening.
+
+The sixfold hub, sixteen teeth, four load directions, smoothing rules and balance check all favor structure. Separating the influence of symmetry from the number and location of the cuts would require a new comparison. These ten drawings show how much regularity survived under each mass limit.
+
+### Open a drawing as atoms
+
+Save [the comparison page](../examples/assembly/paths.html), open it locally and choose a mass limit. Switch to **Removed sites** to see the groups. Compare the faces and edges of both designs. **Save XYZ** exports the actual follower with all attached hydrogen atoms even if they are hidden in the view. Use the carbon digest in the file’s second line to look up the [nomination](../reports/load-paths-plan.json) and rebuild the bonds and matched driver with the search code. The page includes pre-relaxation coordinates. Its [builder](../scripts/workshop/path_view.py) verifies the carbon and hydrogen inventories and all bonds without relying on the rendered image.
+
+```sh
+python scripts/workshop/path_view.py --verify
+```

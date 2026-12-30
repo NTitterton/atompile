@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Where the openings form · nanoLLM</title>
+<style>
+:root{
+ color-scheme:light dark;
+ --ground:light-dark(#f8f7f2,#10161b);
+ --paper:light-dark(#fffef9,#161f25);
+ --ink:light-dark(#142e33,#e8f1f1);
+ --sub:light-dark(#485f63,#b2c4c8);
+ --trace:light-dark(#c8cfca,#415054);
+ --bond:light-dark(#758689,#587279);
+ --carbon:light-dark(#3d5459,#97acb1);
+ --pale:light-dark(#b6c1bb,#566569);
+ --hydrogen:light-dark(#c1cac8,#75878d);
+ --ring:light-dark(#a54c23,#ffae79);
+ --free:light-dark(#00695f,#71d8bc);
+ --focus:light-dark(#1546a2,#9dbfff);
+ font:16px/1.48 system-ui,sans-serif;
+ background:var(--ground);color:var(--ink)
+}
+*{box-sizing:border-box}
+body{margin:0}
+main{margin:auto;max-width:1160px;padding:12px clamp(12px,4vw,48px) 48px}
+nav,.line,.options,.switch{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap}
+nav,.line{justify-content:space-between}
+nav{border-bottom:1px solid var(--trace);padding:4px 0 12px;font-size:.86rem}
+a{color:var(--free);text-underline-offset:.19em}
+h1,h2,p{margin:0}h1{font-size:clamp(2rem,5.4vw,3.75rem);font-weight:570;letter-spacing:-.045em;line-height:1.08;margin:30px 0 15px}
+h2{font-size:clamp(1.2rem,2.5vw,1.55rem);letter-spacing:-.02em;font-weight:590}
+.copy,.small{color:var(--sub)}
+.copy{max-width:76ch;font-size:1.02rem}
+.small{font-size:.85rem}
+fieldset{margin:0;padding:0;border:none;min-width:0}
+.options{align-items:end;justify-content:space-between;margin:21px 0 15px}
+legend,.section-label{color:var(--sub);font-size:.8rem;font-weight:600;margin-bottom:6px;padding:0}
+button,select{color:var(--ink);background:var(--paper);font:inherit;border:1px solid var(--trace);border-radius:6px;padding:7px 13px;min-height:42px;font-size:.94rem}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{color:var(--paper);background:var(--ink);font-weight:600;border-color:var(--ink)}
+.switch{gap:6px}.switch button{font-variant-numeric:tabular-nums}
+.panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--trace);border:1px solid var(--trace);border-radius:12px;overflow:hidden}
+figure{margin:0;background:var(--paper);padding:16px clamp(14px,2vw,24px) 19px;min-width:0}
+figure canvas{display:block;width:100%;height:auto;aspect-ratio:1}
+#regular h2{color:var(--ring)}
+#free h2{color:var(--free)}
+.meta{display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--sub);font-size:.9rem;font-variant-numeric:tabular-nums}
+figcaption{border-top:1px solid var(--trace);padding-top:13px}
+figcaption p{margin-bottom:7px}
+.values{font-variant-numeric:tabular-nums}
+.figure-note{margin-top:12px;font-size:.91rem;color:var(--sub)}
+[data-file]{padding-inline:9px;font-size:.79rem}
+#summary{font-size:1.1rem;max-width:82ch;margin:18px 0 10px}
+#save{background:var(--free);border-color:var(--free);color:var(--paper);font-weight:560}
+#save:hover{border-color:var(--ink)}
+.tools{margin-top:12px}
+input[type=checkbox]{accent-color:var(--free);height:18px;width:18px;vertical-align:middle;margin-right:7px}
+.tools label{display:inline-flex;align-items:center;min-height:42px;font-size:.9rem}
+details{font-size:.9rem;margin-top:18px;border-top:1px solid var(--trace);padding:12px 0}
+summary{font-weight:600}
+details p{max-width:90ch;color:var(--sub);margin-top:10px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.75rem}
+footer{font-size:.78rem;line-height:1.5;color:var(--sub);margin-top:12px}
+@media(max-width:710px){.panel{grid-template-columns:minmax(0,1fr)}.options{justify-content:start}figure{padding-inline:16px}button{padding-inline:10px}.switch{gap:5px}nav{font-size:.78rem}}
+@media(max-width:365px){main{padding-inline:9px}figure{padding-inline:11px}.switch button{padding-inline:7px}h1{margin-top:22px}}
+@media(pointer:coarse){button,select,.tools label{min-height:44px;font-size:1rem}}
+</style>
+</head>
+<body>
+<main>
+<nav><strong>nanoLLM &nbsp; / &nbsp; H16</strong><a href="../../docs/load-paths.md">Load Paths study</a></nav>
+<h1>Where the openings form</h1>
+<p class="copy">Two searches carve the same gear. One places a ring of circles. The other can remove or restore carbon sites one at a time. Both try to keep the gear stiff when a pair of loads moves around the rim.</p>
+<div class="options">
+<fieldset><legend>Maximum pair mass, relative to the reference</legend><div id="budgets" class="switch"></div></fieldset>
+<fieldset><legend>Show</legend><div class="switch"><button data-mode="solid" type="button">Gear</button><button data-mode="voids" type="button">Removed sites</button></div></fieldset>
+<label><span class="section-label">View</span><br><select id="camera"><option value="face">Face</option><option value="oblique">Tilted</option><option value="edge">Edge</option><option value="back">Back</option></select></label>
+</div>
+<section class="panel" aria-label="Same scale and orientation">
+<figure id="regular">
+<div class="line"><h2>Regular openings</h2><button type="button" data-file="ring" aria-label="Download regular follower coordinates in XYZ format">Save XYZ</button></div>
+<p class="meta" id="ring-meta"></p>
+<canvas id="ring-view" width="1000" height="1000" role="img" aria-describedby="ring-caption">Carbon sites in the regular design</canvas>
+<figcaption id="ring-caption" class="values"></figcaption>
+</figure>
+<figure id="free">
+<div class="line"><h2>Free cuts</h2><button type="button" data-file="free" aria-label="Download free-cut follower coordinates in XYZ format">Save XYZ</button></div>
+<p class="meta" id="free-meta"></p>
+<canvas id="free-view" width="1000" height="1000" role="img" aria-describedby="free-caption">Carbon sites in the free design</canvas>
+<figcaption id="free-caption" class="values"></figcaption>
+</figure>
+</section>
+<div class="line tools"><div class="switch"><label><input id="hydrogen" type="checkbox">Hydrogen</label><label><input id="close" type="checkbox">Enlarge interior</label></div>
+<button type="button" id="save">Save 94% and 92% comparison</button></div>
+<p id="summary" role="status" aria-live="polite"></p>
+<p class="figure-note" id="note"></p>
+<details>
+<summary>How the drawings and scores are computed</summary>
+<p>The S8 driver and H16 follower together weigh 136,335.168 Da before the interior cuts. Each XYZ file contains every atom of the finished follower alone, including the hydrogen caps, in the original site order after the cut. Coordinates in Å come from the design before relaxation. The front faces the positive z axis. All ten designs keep the same teeth, bore and swept dimensions.</p>
+<p>Count connected groups of removed carbon sites using the original carbon bonds. Find each group's unweighted centroid. The gaps are the differences between successive angles of these centroids around the shaft, including the last gap to complete the circle. A cut may join an existing void. The region count includes notches as well as new holes. Atoms are discrete. Even an evenly spaced circular template can produce slightly different groups.</p>
+<p>The score in Å² is the smallest stiffness for four opposite pairs of sectors, using springs of unit stiffness for direct carbon bonds and one quarter for second neighbors. The mass cap applies to both gears. Larger scores indicate less movement in this model. They do not demonstrate a successful transmission.</p>
+<p><a href="../../reports/path-openings.json">Regions and gaps</a> · <a href="../../reports/load-paths-plan.json">Nominations</a> · <a href="../../docs/load-paths.md#what-will-count-as-a-working-shape">Atomistic test</a></p>
+<pre id="identity"></pre>
+</details>
+<footer>Derived from Tom Moore’s Diamond Machine Parts. Modified teeth, openings and hydrogen terminations. AtomPile practice designs · CC BY 4.0 for new data.</footer>
+<details><summary>Original drawing license</summary><pre>{{NOTICE}}</pre></details>
+</main>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), book=JSON.parse(el("data").textContent);
+const methods=["ring","free"], savings=[2,4,6,8,10], cache=new Map();
+const fmt=(n,d=0)=>n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const color=key=>getComputedStyle(document.documentElement).getPropertyValue("--"+key).trim();
+function colors(){
+ const out={};
+ for(const key of ["ground","paper","ink","sub","trace","carbon","hydrogen","bond","pale",...methods]){
+  const tag=document.createElement("span");tag.style.color="var(--"+key+")";document.body.append(tag);
+  out[key]=getComputedStyle(tag).color||color(key);tag.remove();
+ }
+ return out;
+}
+function decode(str,format){
+ const raw=Uint8Array.from(atob(str),v=>v.charCodeAt(0)),v=new DataView(raw.buffer);
+ const n=format==="f"?8:format==="w"?2:1;
+ if(raw.length%n)throw new Error("Invalid buffer");
+ return Array.from({length:raw.length/n},(_,i)=>n===8?v.getFloat64(8*i,true):n===2?v.getUint16(2*i,true):raw[i]);
+}
+const coords=decode(book.base.xyz,"f"),species=decode(book.base.element),links=decode(book.base.links,"w");
+const base=species.map((z,i)=>[...coords.slice(3*i,3*i+3),z]);
+function restore(key){
+ if(cache.has(key))return cache.get(key);
+ const r=book.items[key],miss=new Set(decode(r.missing,"w")),add=decode(r.caps,"f"),neighbors=decode(r.neighbors,"w");
+ const remap=[],atoms=[],edges=[];
+ for(let i=0;i<base.length;i++){
+  if(miss.has(i))continue;
+  remap[i]=atoms.length;atoms.push(base[i]);
+ }
+ for(let i=0;i<links.length;i+=2){
+  const a=remap[links[i]],b=remap[links[i+1]];
+  if(a!=null&&b!=null)edges.push([a,b]);
+ }
+ neighbors.forEach((id,i)=>{edges.push([id,atoms.length]);atoms.push([...add.slice(3*i,3*i+3),1])});
+ if(atoms.length!==r.atoms||edges.length!==r.bonds)throw new Error("Changed geometry");
+ const body={atoms,edges,miss};cache.set(key,body);return body;
+}
+function xyz(key){
+ const {atoms}=restore(key);
+ const text=atoms.map(([x,y,z,e])=>(e===6?"C":"H")+" "+[x,y,z].map(v=>v.toPrecision(17)).join(" "));
+ return [atoms.length,"H16 "+book.items[key].tag+" | angstrom | pre-relaxation | Moore and AtomPile",...text,""].join("\n");
+}
+function rgb(s){
+ const c=s.startsWith("#")?s.slice(1).match(/../g).map(a=>parseInt(a,16)):s.match(/[\d.]+/g).slice(0,3).map(Number);
+ return c;
+}
+function blend(a,b,t){
+ const p=rgb(a),q=rgb(b);
+ return "rgb("+p.map((v,i)=>Math.round(v*(1-t)+q[i]*t)).join(",")+")";
+}
+const stipples=new Map();
+function sphere(tone,clr){
+ const key=tone+clr.paper;
+ if(stipples.has(key))return stipples.get(key);
+ const s=document.createElement("canvas");s.width=s.height=42;
+ const c=s.getContext("2d"),g=c.createRadialGradient(14,11,0,20,20,21);
+ g.addColorStop(0,blend(tone,clr.paper,0.52));g.addColorStop(0.36,blend(tone,clr.paper,0.16));g.addColorStop(0.72,tone);g.addColorStop(1,blend(tone,clr.ink,0.58));
+ c.fillStyle=g;c.beginPath();c.arc(21,21,20.5,0,Math.PI*2);c.fill();
+ stipples.set(key,s);return s;
+}
+function draw(c,key,x,y,size,opts,clr){
+ const cut=key.startsWith("free")?"free":"ring",gear=restore(key),v=book.items[key];
+ const tilt=({face:0,oblique:49,edge:90,back:180})[opts.camera]*Math.PI/180;
+ const ca=Math.cos(tilt),sa=Math.sin(tilt);
+ const scale=size/(opts.close?70:115),midX=x+size/2,midY=y+size/2;
+ const proj=([px,py,pz])=>[midX+px*scale,midY-(py*ca-pz*sa)*scale,py*sa+pz*ca];
+ c.save();c.beginPath();c.rect(x,y,size,size);c.clip();
+ const sites=opts.voids?base:gear.atoms,points=sites.map(proj),order=[];
+ const values=Array.from({length:16},(_,i)=>sphere(blend(clr[cut],clr.ink,0.56-0.034*i),clr));
+ const outer=Array.from({length:16},(_,i)=>sphere(blend(clr.carbon,clr.paper,i*0.013),clr));
+ const hydrogen=sphere(clr.hydrogen,clr);
+ const visible=points.map(([px,py],i)=>px>=x-15&&py>=y-15&&px<=x+size+15&&py<=y+size+15&&(opts.hydrogen||sites[i][3]===6));
+ c.beginPath();c.strokeStyle=clr.bond;c.lineWidth=Math.max(0.75,scale*0.25);c.lineCap="round";
+ if(!opts.voids)for(const [a,b] of gear.edges){
+   if(!visible[a]||!visible[b])continue;
+   c.moveTo(points[a][0],points[a][1]);c.lineTo(points[b][0],points[b][1]);
+ }
+ c.stroke();
+ for(let i=0;i<points.length;i++)if(visible[i])order.push(i);
+ order.sort((a,b)=>points[a][2]-points[b][2]);
+ const depth=9+50*Math.abs(sa);
+ for(const i of order){
+   const [px,py,pz]=points[i],atom=sites[i],h=atom[3]===1;
+   if(opts.voids){
+     if(!h&&!gear.miss.has(i)){
+       c.fillStyle=clr.pale;c.globalAlpha=0.37;c.beginPath();c.arc(px,py,scale*0.36,0,Math.PI*2);c.fill();
+     }
+     continue;
+   }
+   const tone=Math.max(0,Math.min(15,Math.floor(8+8*pz/depth)));
+   const diameter=scale*(h?1.03:1.63);
+   const mark=h?hydrogen:(Math.hypot(atom[0],atom[1])<31.5?values:outer)[tone];
+   c.drawImage(mark,px-diameter/2,py-diameter/2,diameter,diameter);
+ }
+ if(opts.voids){
+   c.globalAlpha=1;
+   for(const g of v.regions){
+     const pts=g.sites.map(i=>points[i]).sort((a,b)=>a[2]-b[2]);
+     for(const [px,py,pz] of pts){
+       const r=0.84*scale,t=Math.max(0,Math.min(15,Math.floor(8+8*pz/depth)));
+       c.drawImage(values[t],px-r,py-r,r*2,r*2);
+     }
+   }
+   for(const g of v.regions){
+     const [cx,cy]=proj(g.centroid_A);
+     c.beginPath();c.fillStyle=clr.paper;c.arc(cx,cy,0.56*scale,0,Math.PI*2);c.fill();
+     c.strokeStyle=clr.ink;c.lineWidth=Math.max(1,scale*0.14);c.stroke();
+   }
+ }
+ c.restore();
+}
+
+function spread(g){
+ return fmt(Math.min(...g.gaps_deg),1)+"–"+fmt(Math.max(...g.gaps_deg),1)+"°";
+}
+function plate(){
+ const sheet=document.createElement("canvas");sheet.width=2080;sheet.height=1512;
+ const c=sheet.getContext("2d"),p=colors();
+ c.fillStyle=p.paper;c.fillRect(0,0,sheet.width,sheet.height);
+ const text=(s,x,y,n,color=p.ink,face=500,align="left")=>{
+  c.font=face+" "+n+"px system-ui, sans-serif";c.fillStyle=color;c.textAlign=align;c.fillText(s,x,y);
+ };
+ const rule=(x,y,x2,y2)=>{
+  c.strokeStyle=p.trace;c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.stroke();
+ };
+ text("nanoLLM    /    H16  +  S8",60,56,23,p.sub,600);
+ text("LOAD PATHS",2020,56,23,p.sub,600,"right");
+ text("What changes under a tighter mass limit?",57,141,68,p.ink,600);
+ text("Top row shows the finished gears. Below, color marks the carbon removed from each interior. Dots mark the centers of the cuts.",60,202,29,p.sub);
+ rule(60,240,2020,240);rule(1040,279,1040,1362);
+ for(let group=0;group<2;group++){
+  const budget=group===0?6:8;
+  const origin=group===0?51:1065;
+  text((100-budget)+"% of reference mass",origin+9,310,41,p.ink,600);
+  for(let method=0;method<2;method++){
+   const style=methods[method],key=style+budget,r=book.items[key];
+   const x=origin+480*method,center=x+240;
+   draw(c,key,x,333,480,{camera:"face",voids:false,close:false,hydrogen:false},p);
+   text(method?"Free cuts":"Circular cuts",center,851,32,p[style],600,"center");
+   draw(c,key,center-142,881,284,{camera:"face",voids:true,close:true,hydrogen:false},p);
+   text(r.regions.length+" regions   ·   "+spread(r),center,1211,25,p.ink,500,"center");
+   text(fmt(r.mass/1000,0)+" Da   ·   "+fmt(Math.min(...r.stiffness),1)+" Å²",center,1259,25,p.ink,500,"center");
+  }
+  const row=book.items["free"+budget],control=book.items["ring"+budget];
+  const edge=100*(Math.min(...row.stiffness)/Math.min(...control.stiffness)-1);
+  text("Free cuts gave "+fmt(edge,1)+"% higher minimum stiffness",origin+480,1341,29,p.free,600,"center");
+ }
+ rule(60,1384,2020,1384);
+ text("Gaps are angles between neighboring cut centers. Mass includes both gears and their hydrogen. Each search had 1,152 attempts.",60,1433,24,p.sub);
+ text("Stiffness uses unit carbon springs on the follower. Drawings adapted from Tom Moore’s Diamond Machine Parts.  AtomPile  /  CC BY 4.0",60,1476,24,p.sub);
+ return sheet;
+}
+let saving=8,mode="solid";
+function render(){
+ const opts={camera:el("camera").value,hydrogen:el("hydrogen").checked,close:el("close").checked,voids:mode==="voids"};
+ el("hydrogen").disabled=opts.voids;
+ const p=colors();
+ for(const arm of methods){
+  const key=arm+saving,item=book.items[key],cv=el(arm+"-view");
+  const c=cv.getContext("2d");c.clearRect(0,0,cv.width,cv.height);draw(c,key,0,0,cv.width,opts,p);
+  const name=arm==="ring"?"Regular":"Free";
+  el(arm+"-meta").textContent=fmt(item.mass/1000,3)+" Da per pair · "+fmt(item.atoms)+" sites in follower";
+  cv.setAttribute("aria-label",name+" design, "+opts.camera+" view, "+item.regions.length+" groups of removed carbons");
+  const messages=[
+   item.regions.length+" cut regions, with gaps of "+spread(item),
+   "Minimum spring stiffness "+fmt(Math.min(...item.stiffness),2)+" Å²",
+   fmt(item.regions.reduce((n,region)=>n+region.sites.length,0))+" carbons removed · "+fmt(decode(item.neighbors,"w").length)+" new hydrogen caps"
+  ];
+  if(item.result!=null){
+   const r=item.result;
+   messages.push("Load test · "+r.directions+"/8 met all limits · "+r.returned+"/8 returned");
+   if(r.minimum_mdeg!==null&&r.maximum_mdeg!==null)messages.push("Deflection "+fmt(r.minimum_mdeg,2)+"–"+fmt(r.maximum_mdeg,2)+" mdeg");
+  }
+  const caption=el(arm+"-caption");caption.replaceChildren();
+  messages.forEach((m,i)=>{const line=document.createElement("p");if(i===2)line.className="small";line.textContent=m;caption.append(line)});
+ }
+ const [ring,free]=methods.map(m=>book.items[m+saving]),change=100*(Math.min(...free.stiffness)/Math.min(...ring.stiffness)-1);
+ const cost=(free.mass-ring.mass)/1000;
+ el("summary").textContent="At the "+(100-saving)+"% limit the free design has "+fmt(Math.abs(change),1)+"% "+(change>0?"higher":"lower")+" minimum spring stiffness and weighs "+fmt(Math.abs(cost),3)+" Da "+(cost>0?"more":"less")+".";
+ el("note").textContent=opts.voids?"Color marks carbon removed from the original lattice. A dot marks the center of each group. The faint points show the other carbons.":"Color marks the interior up to 31.5 Å from the shaft. The outer teeth stay the same. Hydrogen always counts toward mass.";
+ el("identity").textContent=methods.map(m=>{
+  const r=book.items[m+saving];
+  return m+" · seed "+r.seed+" · attempt "+r.id+"\n"+r.tag;
+ }).join("\n");
+ for(const btn of el("budgets").querySelectorAll("button"))btn.setAttribute("aria-pressed",String(Number(btn.dataset.budget)===saving));
+ for(const btn of document.querySelectorAll("[data-mode]"))btn.setAttribute("aria-pressed",String(btn.dataset.mode===mode));
+}
+function download(blob,name){
+ const link=document.createElement("a"),url=URL.createObjectURL(blob);
+ link.href=url;link.download=name;link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+for(const v of savings){
+ const btn=document.createElement("button");
+ btn.type="button";btn.dataset.budget=v;btn.textContent=(100-v)+"%";
+ btn.addEventListener("click",()=>{saving=v;render()});el("budgets").append(btn);
+}
+for(const button of document.querySelectorAll("[data-mode]")){
+ button.addEventListener("click",()=>{mode=button.dataset.mode;render()});
+}
+for(const btn of document.querySelectorAll("[data-file]")){
+ btn.addEventListener("click",()=>{
+  const key=btn.dataset.file+saving;
+  download(new Blob([xyz(key)],{type:"chemical/x-xyz"}),"h16-"+btn.dataset.file+"-"+(100-saving)+".xyz");
+ });
+}
+el("save").addEventListener("click",()=>plate().toBlob(blob=>{if(blob)download(blob,"atompile-openings.png")}));
+for(const id of ["camera","hydrogen","close"])el(id).addEventListener("change",render);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render);
+render();
+</script>
+</body>
+</html>
