@@ -46,3 +46,17 @@ steady verify
 ```
 
 Skip `record` when validating an existing report. To regrade the compact record alone use `python scripts/workshop/steady_patch.py check`. That command uses the 29-site excerpts. Proving each excerpt comes from the matching full coordinates and forces requires the full verification above.
+
+## Find the eight atoms
+
+[![Edit 19 moves eight carbon sites between openings. Its shape at the marked tooth stays in A.](../examples/assembly/carbon-map.png)](../examples/assembly/carbon-map.html)
+
+Open the [repair viewer](../examples/assembly/carbon-map.html) from a checkout. Choose a repair or step through the 88 candidates. The drawing compares the carbon sites before relaxation. The labels and shifts come from the simulation including hydrogen. Its one common test is the negative push on sectors 0 and 4 at nominal 1,265 pN nm. The four follow-up cards report the minimum margin over **all** 24 cases. The image download saves the current drawing and the measured result together.
+
+Rebuild the map from the repository root using the same Python environment as [Return Exchange](return-exchange.md).
+
+```sh
+python scripts/workshop/carbon_map.py --verify
+```
+
+The builder checks all carbon positions, restores the links between retained sites, compares the 29 patch coordinates before relaxation and verifies each drawing and verdict against the published reports. The viewer rounds positions to the nearest 0.002 Å. Angles identify the center of each chain in the original drawing. They stay fixed while the camera rotates.

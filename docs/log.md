@@ -4887,3 +4887,7 @@ Two passes on the same 192 candidates produced identical menus. Of 185 eligible 
 ## 2026-12-30 · Familiar endpoints on new interiors
 
 Verified all 2,508 distinct input strings in two passes. There are 424 matches to training and 52 matches to the earlier test. These counts concern individual chain descriptions. The [inventory](bounded-chains.md#how-much-of-each-prompt-is-new) still excludes every earlier whole exchange. Sixteen tests passed.
+
+## 2026-12-30 · Where eight carbons go
+
+The [gallery](../examples/assembly/README.md#can-a-repair-keep-the-original-shape) now includes every attempted swap. The first push is the same for all 88. Its verdict stays separate from the four later series. Eighteen tests passed on the Spark. Two JavaScript checks verified all 88 bond counts plus the controls and reported results for 15 representative selections at two widths and color schemes.

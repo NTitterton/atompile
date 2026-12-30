@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Where eight carbons go · AtomPile</title>
+<style>
+:root{
+ color-scheme:light dark;
+ --page:light-dark(#f6f5ef,#111b1e);
+ --paper:light-dark(#fefefa,#182429);
+ --ink:light-dark(#142d31,#ecf4f0);
+ --sub:light-dark(#456164,#abc1bf);
+ --line:light-dark(#bacbc6,#435e61);
+ --quiet:light-dark(#e4ece9,#24363a);
+ --cut:light-dark(#b64419,#f89860);
+ --fill:light-dark(#006f68,#56dbc9);
+ --patch:light-dark(#5145af,#b7acff);
+ --bond:light-dark(#617d7f,#739295);
+ --site:light-dark(#98b1b1,#678486);
+ --shadow:light-dark(#44696c,#2c565c);
+ --shine:light-dark(#eff8f4,#b0cbc6);
+ --light:light-dark(#fffffb,#e7fff9);
+ --dark:light-dark(#163538,#0c2328);
+ font:16px/1.48 system-ui,sans-serif;
+ color:var(--ink);background:var(--page);font-variant-numeric:tabular-nums
+}
+*{box-sizing:border-box}
+body,h1,h2,p,figure,dl,dd,fieldset,legend{margin:0;padding:0}
+main{width:min(1190px,94%);margin:auto;padding-block:1.5rem 2rem}
+header,nav,.row,.choices,.legend,footer{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1rem}
+header,nav,.row,footer{justify-content:space-between}
+header{padding-bottom:1rem;border-bottom:1px solid var(--line)}
+header strong,.eyebrow,legend,dt{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-weight:650}
+header span,footer,summary,.note,small,legend,dt,.eyebrow{color:var(--sub)}
+header span,.note,footer{font-size:.9rem}
+h1,h2{font-weight:400;font-family:Georgia,serif;letter-spacing:-.032em;line-height:1.09}
+h1{font-size:clamp(2.25rem,5vw,4rem);margin:1.2rem 0 .65rem}
+h2{font-size:clamp(1.65rem,3vw,2.15rem);margin:.3rem 0 .75rem}
+.lead{max-width:78ch;margin-bottom:1.4rem}
+nav{border-block:1px solid var(--line);padding:1rem 0;align-items:flex-end;gap:1rem}
+button,select{font:inherit;font-weight:550;min-height:44px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:.5rem .83rem;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:var(--ink)}
+button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+button:focus-visible,canvas:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--patch);outline-offset:3px}
+fieldset{border:0;min-width:0}
+legend,.picker label{margin-bottom:.38rem;display:block}
+.picker{min-width:0;max-width:100%}
+.picker .choices,.choices{gap:.4rem}
+.picker select{flex:1;min-width:8em}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(325px,1fr);gap:1.6rem;padding:1rem 0 1.35rem}
+.display,aside{min-width:0}
+.display{border-radius:10px;background:var(--paper);padding:1rem}
+.legend{font-size:.92rem;justify-content:center;gap:.5rem 1.4rem}
+.legend span{display:inline-flex;align-items:center;gap:.4rem;font-weight:600}
+.legend i{width:.8rem;height:.8rem;display:inline-block;background:currentColor}
+.cut{color:var(--cut)}.fill{color:var(--fill)}.patch{color:var(--patch)}
+.cut i{transform:rotate(45deg)}.fill i{border-radius:50%}.patch i{border-radius:3px}
+canvas{display:block;max-width:100%;width:100%}
+#wheel{aspect-ratio:1.12;cursor:grab;touch-action:none}
+#wheel:active{cursor:grabbing}
+.caption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;font-size:.86rem;color:var(--sub)}
+.caption button{font-size:.87rem;padding:.45rem .68rem}
+aside{padding:.75rem .3rem}
+#verdict{max-width:25ch}
+#evidence{margin-bottom:1.1rem}
+#path{display:grid;grid-template-columns:repeat(3,1fr);column-gap:.65rem;padding:.95rem 0;border-block:1px solid var(--line)}
+#path dt{font-size:.72rem}#path dd{font-family:Georgia,serif;font-size:1.45rem;margin-top:.15rem}
+.readings dl{display:grid;grid-template-columns:1fr auto;gap:.38rem 1rem;padding:.95rem 0}
+.readings dt,.readings dd{font-size:.94rem;letter-spacing:normal;text-transform:none;font-weight:450}
+.readings dd{font-weight:600}
+#series{padding:.8rem 0;border-top:1px solid var(--line);font-size:.97rem}
+.detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:1rem}
+.detail figcaption{font-size:.88rem;font-weight:650;margin-bottom:.4rem}
+.detail canvas{background:var(--paper);border-radius:8px;aspect-ratio:1.13}
+.detail .note{font-size:.78rem;margin-top:.35rem;overflow-wrap:anywhere}
+#origin{margin-top:1rem}
+details{padding:1rem 0;border-top:1px solid var(--line)}
+summary{font-weight:600;cursor:pointer}
+details p{margin-top:.7rem;max-width:85ch}
+code{overflow-wrap:anywhere}
+footer{padding-top:1rem;border-top:1px solid var(--line)}
+a{color:var(--fill);text-underline-offset:.18em}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr;gap:.6rem}
+aside{padding:.35rem 0}
+.detail canvas{max-height:290px}
+#verdict{max-width:none}
+nav{align-items:flex-start}
+}
+@media(max-width:480px){
+.layout{padding-top:.7rem}
+main{width:93%}.display{padding:.8rem .45rem}
+.legend{font-size:.8rem;gap:.45rem .9rem}
+button{padding:.48rem .6rem}
+.picker{width:100%}.picker .choices{flex-wrap:nowrap}
+.picker select{width:1px;min-width:1px}
+.detail{gap:.45rem}.detail figcaption{font-size:.81rem}
+#path dt{font-size:.65rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>AtomPile &nbsp; / &nbsp; Gear lab</strong><span>S8 + H16 &nbsp; · &nbsp; 130,736.706 Da</span></header>
+<h1>Where eight carbons go</h1>
+<p class="lead">One push left the rim of a gear out of place. Can we fix it without adding mass? Inspect 88 ways to trade a carbon chain between two openings. Four repairs kept the starting rim shape across all 24 independent load tests.</p>
+<nav aria-label="Choose a repair">
+<fieldset><legend>Four repairs that kept the shape</legend>
+<div class="choices" id="quick"><button type="button" data-id="16">Edit 16</button><button type="button" data-id="19" aria-pressed="true">Edit 19</button><button type="button" data-id="20">Edit 20</button><button type="button" data-id="87">Edit 87</button></div></fieldset>
+<div class="picker"><label class="eyebrow" for="edit">All 88 options</label><div class="choices">
+<button type="button" id="prev" aria-label="Previous edit">←</button><select id="edit"></select><button type="button" id="next" aria-label="Next edit">→</button>
+</div></div>
+<button type="button" data-id="63">Fine-tuned pick</button>
+</nav>
+<div class="layout">
+<figure class="display">
+<div class="legend"><span class="cut"><i></i>Cut</span><span class="fill"><i></i>Fill</span><span class="patch"><i></i>Rim patch</span></div>
+<canvas id="wheel" role="img" aria-label="Carbon positions and both ends of the selected edit"></canvas>
+<figcaption class="caption"><span>Drag to rotate the carbon frame.</span>
+<div class="choices" aria-label="Choose view"><button id="face" type="button">Face</button><button id="tilt" type="button">Tilt</button><button id="save" type="button">Save image</button></div></figcaption>
+</figure>
+<aside aria-live="polite" aria-atomic="true">
+<div class="eyebrow" id="focus"></div><h2 id="verdict"></h2>
+<p id="evidence"></p>
+<dl id="path"><div><dt>Before</dt><dd id="before"></dd></div><div><dt>Held</dt><dd id="during"></dd></div><div><dt>Released</dt><dd id="after"></dd></div></dl>
+<div class="readings"><dl><dt>Twist</dt><dd id="twist"></dd><dt>Largest residual shift</dt><dd id="shift"></dd><dt>Original gear shift</dt><dd id="old"></dd></dl></div>
+<p id="series"></p>
+<div class="detail">
+<figure><figcaption class="cut" id="cutText"></figcaption><canvas id="cut" aria-label="Local detail before removing carbon" role="img"></canvas><p id="cutList" class="note"></p></figure>
+<figure><figcaption class="fill" id="fillText"></figcaption><canvas id="fill" aria-label="Local detail after adding carbon" role="img"></canvas><p id="fillList" class="note"></p></figure>
+</div>
+<p class="note" id="origin"></p>
+</aside>
+</div>
+<details><summary>How the drawing and the measurements fit together</summary>
+<p>The main view is a comparison. It overlays the carbon sites removed and restored, with the 10 carbons from the tracked patch. Cut sites are diamonds, fill sites circles and the patch squares. These locations come from the drawing before relaxation. The enlarged views have the same scale. Each window faces its own site at the top of the rim. The path of an atom between sites is unknown.</p>
+<p>Each follower has 7,310 carbons, 3,584 hydrogens and 12,828 carbon–carbon bonds after editing. The drawing omits hydrogen for clarity. The force calculation includes it. The two-site options and eight-site options keep the same mass. Numbers below the details are site IDs in the original drawing.</p>
+<p>All 88 entries use the same first test, a negative push on opposite sectors 0 and 4 at nominal magnitude 1,265 pN nm in an AIREBO simulation. A pass requires 20–40 millidegrees of twist, a return within 0.01 Å, and the force and energy checks. A solver stop counts against the design. The fine-tuned pick is the shared choice of the supervised, uniform-opponent and self-play models on the original menu. The four highlighted repairs also have independent measurements at all three loads. The screen does not measure rotation, wear or service life.</p>
+<p>Shape A is the original unloaded patch. Shape B is how it looked after the missed return. The labels compare all 406 pair distances among 29 sites, including 19 hydrogen atoms. The two references differ by 0.07116 Å RMS. An A or B label requires a distance within one quarter of that separation. A short dash means that stage has no stored shape.</p>
+<p>Drawing digest &nbsp; <code id="sha"></code></p>
+</details>
+<footer><span>Source geometry by Tom Moore · Simulation results by AtomPile</span><span><a href="settling.html">See the first shift</a> &nbsp; <a href="../../docs/steady-patch.md">Read the 24 tests</a></span></footer>
+</main>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+"use strict"
+const $=id=>document.getElementById(id)
+const book=JSON.parse($("data").textContent),geom=book.geometry
+const read=encoded=>{
+ const s=atob(encoded),v=new Int16Array(s.length/2)
+ for(let i=0;i<v.length;i++)v[i]=s.charCodeAt(i*2)+s.charCodeAt(i*2+1)*256
+ return v
+}
+const sites=read(geom.xyz),bonds=read(geom.edges),atoms=[],ids=[]
+const absent=new Set(geom.absent)
+let bound=0
+for(let i=0;i<sites.length;i+=4){
+ const k=sites[i],xyz=Array.from(sites.slice(i+1,i+4),n=>n/geom.ticks)
+ atoms[k]=xyz;ids.push(k);bound=Math.max(bound,Math.hypot(...xyz))
+}
+const inclined={yaw:-.32,tilt:-.57}
+const cam={...inclined}
+let current=19
+function colors(){
+ const probe=document.createElement("span")
+ document.body.append(probe)
+ const result={}
+ for(const k of ["paper","page","sub","ink","line","fill","cut","patch","bond","site","shadow","shine","light","dark"]){
+   probe.style.color="var(--"+k+")"
+   result[k]=getComputedStyle(probe).color
+ }
+ probe.remove()
+ return result
+}
+function project(xyz,yaw,tilt){
+ const [x,y,z]=xyz,c=Math.cos(yaw),s=Math.sin(yaw),h=Math.cos(tilt),v=Math.sin(tilt)
+ const a=s*x+c*y
+ return [c*x-s*y,h*a-v*z,v*a+h*z]
+}
+function mean(sites){
+ return [0,1,2].map(j=>sites.reduce((sum,k)=>sum+atoms[k][j],0)/sites.length)
+}
+function path(ctx,key,x,y,r){
+ ctx.beginPath()
+ if(key==="cut"){
+  ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath()
+ }else if(key==="patch")ctx.rect(x-r*.82,y-r*.82,r*1.64,r*1.64)
+ else ctx.arc(x,y,r,0,2*Math.PI)
+}
+function paint(canvas,row,which,theme,view=cam){
+ const ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height,small=which!=="wheel"
+ const focus=small?row[which]:null,center=small?mean(focus):[0,0,0]
+ const yaw=small?-Math.atan2(center[1],center[0])+Math.PI/2:view.yaw
+ const pitch=small?-.48:view.tilt
+ const scale=small?Math.min(w,h)/16:Math.min(w,h)*.455/bound
+ const coords=[],visible=[],picked=new Set(),cut=new Set(row.cut),fill=new Set(row.fill)
+ const special=small?{[which]:focus}:{cut:row.cut,fill:row.fill,patch:geom.patch}
+ for(const xs of Object.values(special))for(const k of xs)picked.add(k)
+ ctx.fillStyle=theme.paper;ctx.fillRect(0,0,w,h)
+ const count=ids.length
+ for(let j=0;j<count;j++){
+   const k=ids[j],retained=!absent.has(k)
+   if(which==="cut"?!retained:which==="fill"?(!(retained||fill.has(k))||cut.has(k)):!retained&&!fill.has(k))continue
+   const v=atoms[k]
+   const [dx,dy,dz]=project([v[0]-center[0],v[1]-center[1],v[2]-center[2]],yaw,pitch)
+   const x=w/2+dx*scale,y=h/2-dy*scale
+   const spot=[x,y,dz]
+   coords[k]=spot
+   if(x>-scale&&x<w+scale&&y>-scale&&y<h+scale)visible.push(k)
+ }
+ ctx.globalAlpha=small?.7:.56
+ ctx.lineCap="round";ctx.lineJoin="round"
+ ctx.strokeStyle=theme.bond;ctx.lineWidth=Math.max(.5,scale*(small?.095:.17))
+ ctx.beginPath()
+ for(let i=0;i<bonds.length;i+=2){
+  const a=coords[bonds[i]],b=coords[bonds[i+1]]
+  if(!a||!b||(small&&(a[0]<-3*scale||a[0]>w+3*scale||a[1]<-3*scale||a[1]>h+3*scale)))continue
+  ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1])
+ }
+ ctx.stroke()
+ visible.sort((a,b)=>coords[a][2]-coords[b][2])
+ const radius=scale*(small?.35:.48)
+ const tile=document.createElement("canvas")
+ tile.width=tile.height=40
+ const brush=tile.getContext("2d")
+ const shade=brush.createRadialGradient(14,12,2,18,17,21)
+ shade.addColorStop(0,theme.shine);shade.addColorStop(.46,theme.site);shade.addColorStop(1,theme.shadow)
+ path(brush,"atom",20,20,19);brush.fillStyle=shade;brush.fill()
+ for(const k of visible){
+  if(picked.has(k))continue
+  const [x,y,z]=coords[k]
+  ctx.globalAlpha=small?.53:.81+Math.min(.16,Math.max(-.26,z/bound*.36))
+  ctx.drawImage(tile,x-radius,y-radius,2*radius,2*radius)
+ }
+ ctx.globalAlpha=1
+ const r=scale*(small?.43:.73)
+ for(const [tag,sites] of Object.entries(special)){
+  const chosen=new Set(sites)
+  const edges=[]
+  for(let j=0;j<bonds.length;j+=2){
+   if(chosen.has(bonds[j])&&chosen.has(bonds[j+1]))edges.push([coords[bonds[j]],coords[bonds[j+1]]])
+  }
+  for(const layer of ["paper",tag]){
+   ctx.lineWidth=layer==="paper"?r*1.88:r*.72
+   ctx.strokeStyle=theme[layer]
+   ctx.beginPath()
+   for(const [a,b] of edges){ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1])}
+   ctx.stroke()
+   for(const k of sites){
+    const [x,y]=coords[k]
+    path(ctx,tag,x,y,r*(layer==="paper"?1.47:1))
+    ctx.fillStyle=theme[layer];ctx.fill()
+   }
+  }
+ }
+ const unit=small?2:10,font=small?Math.max(11,w*.052):Math.max(12,w*.022)
+ const left=font*1.15,bottom=h-font
+ ctx.font="600 "+font+"px system-ui"
+ const len=unit*scale
+ ctx.globalAlpha=.89;ctx.fillStyle=theme.paper
+ ctx.fillRect(left-font*.5,bottom-font*1.75,Math.max(len,font*2.7)+font,font*2.3)
+ ctx.globalAlpha=1;ctx.fillStyle=theme.ink
+ ctx.fillText(small?"2 Å":"1 nm",left,bottom-font*.52)
+ ctx.fillRect(left,bottom,len,Math.max(1.6,font*.145))
+ return visible.length
+}
+const short=n=>n==null?"—":n<.0001&&n>0?n.toExponential(2):n.toFixed(5)
+const mark=s=>s==="missing"?"—":s==="other"?"Other":s
+const angle=ids=>{
+ const [x,y]=mean(ids)
+ return Math.round(360+180/Math.PI*Math.atan2(y,x))%360+"°"
+}
+function title(row){
+ if(!row.valid)return "Unresolved"
+ if(!row.passed)return "Missed the return"
+ return row.states[0]==="B"?"Returned to shape B":"Returned to shape A"
+}
+const result=row=>!row.valid?"unresolved":row.passed?"pass":"miss"
+function description(row){
+ if(!row.valid){
+  if(row.states[0]==="missing")return "The solver stopped before it could establish the starting shape."
+  if(row.states[1]==="missing")return "The solver found the unloaded shape but stopped during the push. The edit earns no credit."
+  return "The loaded state missed the solver requirements. A small shift after release cannot rescue this test."
+ }
+ if(!row.passed)return "The patch started in A, moved to B under load and stayed there. The return limit was 0.01 Å."
+ if(row.states[0]==="B")return "The patch already had shape B before the push. It returned to its own starting position after release."
+ return "The rim stayed in its original local shape during and after the push. The largest residual movement was below 0.01 Å."
+}
+const names={base:"base model",supervised:"supervised model",league:"self-play",direct:"uniform opponent",estimate:"net estimate",linear:"linear model",margin:"twist margin",stiffness:"stiffness",return:"smallest residual shift"}
+const wheel=$("wheel")
+let frame=0
+function draw(which,theme){
+ const target=$(which),box=target.getBoundingClientRect(),ratio=Math.min(2,window.devicePixelRatio||1)
+ if(!box.width||!box.height)return
+ target.width=Math.round(box.width*ratio);target.height=Math.round(box.height*ratio)
+ paint(target,book.rows[current],which,theme)
+}
+function render(){
+ const theme=colors()
+ for(const key of ["wheel","cut","fill"])draw(key,theme)
+}
+function redrawWheel(){
+ if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw("wheel",colors())})
+}
+function select(index){
+ current=(index+book.rows.length)%book.rows.length
+ const row=book.rows[current]
+ $("edit").value=String(row.id)
+ for(const b of document.querySelectorAll("button[data-id]"))b.setAttribute("aria-pressed",String(Number(b.dataset.id)===current))
+ $("focus").textContent="Edit "+row.id+" · "+row.cut.length+" carbons · 1,265 pN nm"
+ $("verdict").textContent=title(row)
+ $("evidence").textContent=description(row)
+ for(const [i,id] of ["before","during","after"].entries())$(id).textContent=mark(row.states[i])
+ $("twist").textContent=row.twist==null?"—":row.twist.toFixed(4)+" mdeg"
+ $("shift").textContent=row.shift==null?"—":short(row.shift)+" Å"
+ $("old").textContent=short(book.original)+" Å"
+ $("series").textContent=row.service?row.service.passed+"/24 independent cases passed. The narrowest twist margin was "+row.service.margin.toFixed(4)+" millidegrees.":"Showing one screening case. Across all 88 edits, 49 passed this push, 21 missed the return and 18 were unresolved."
+ for(const k of ["cut","fill"]){
+  $(k+"Text").textContent=(k==="cut"?"Cut at ":"Fill at ")+angle(row[k])
+  $(k+"List").textContent=row[k].join(", ")
+ }
+ $("origin").textContent=row.selected.length?([11,54,68].includes(row.id)?"Selected after screening for ":"Original choice of ")+row.selected.map(k=>names[k]).join(", ")+".":row.service?"Follow-up selection from the four passes that kept shape A.":"From the full set of allowed edits. No method nominated this edit in the original screen."
+ $("sha").textContent=row.gear
+ wheel.setAttribute("aria-label","Edit "+row.id+". Cut "+row.cut.length+" carbons at "+angle(row.cut)+" and fill at "+angle(row.fill)+". "+title(row)+".")
+ render()
+}
+function pose(kind){
+ cam.yaw=kind==="tilt"?inclined.yaw:0
+ cam.tilt=kind==="tilt"?inclined.tilt:0
+ for(const id of ["face","tilt"])$(id).setAttribute("aria-pressed",String(kind===id))
+ draw("wheel",colors())
+}
+let start=null
+wheel.addEventListener("pointerdown",e=>{
+ if(start||e.button!==0)return
+ wheel.setPointerCapture(e.pointerId)
+ start={id:e.pointerId,x:e.clientX,y:e.clientY,...cam}
+})
+wheel.addEventListener("pointermove",e=>{
+ if(!start||e.pointerId!==start.id)return
+ const unit=Math.PI/Math.max(160,wheel.getBoundingClientRect().width)
+ cam.yaw=start.yaw+(e.clientX-start.x)*unit
+ cam.tilt=Math.max(-Math.PI/2,Math.min(Math.PI/2,start.tilt+(start.y-e.clientY)*unit))
+ for(const id of ["face","tilt"])$(id).setAttribute("aria-pressed","false")
+ redrawWheel()
+})
+for(const k of ["pointerup","lostpointercapture","pointercancel"])wheel.addEventListener(k,e=>{if(start&&start.id===e.pointerId)start=null})
+function plate(theme=colors(),view=cam){
+ const row=book.rows[current]
+ const board=document.createElement("canvas")
+ board.width=2160;board.height=1400
+ const c=board.getContext("2d")
+ c.fillStyle=theme.page
+ c.fillRect(0,0,board.width,board.height)
+ function text(value,x,y,size=36,k="ink",limit=1900,style="500",family="system-ui"){
+  c.fillStyle=theme[k]
+  c.font=style+" "+size+"px "+family
+  c.fillText(value,x,y,limit)
+ }
+ function box(which,x,y,w,h){
+  const tile=document.createElement("canvas")
+  tile.width=w;tile.height=h
+  paint(tile,row,which,theme,view)
+  c.drawImage(tile,x,y)
+ }
+ function line(y,x=64,w=2032){
+  c.fillStyle=theme.line;c.fillRect(x,y,w,2)
+ }
+ text("ATOMPILE    /    GEAR LAB     •     CARBON EDIT "+row.id,64,75,31,"sub")
+ text("S8 + H16     /     130,736.706 Da",1550,75,32,"sub",538)
+ line(106)
+ box("wheel",64,156,1120,1120)
+ const right=1250
+ text("Move "+row.cut.length+" carbons",right,219,72,"ink",850,"400","Georgia")
+ for(const [k,label,x] of [["cut","Cut",1270],["fill","Fill",1455],["patch","Rim patch",1640]]){
+   path(c,k,x,287,18);c.fillStyle=theme[k];c.fill()
+   text(label,x+34,299,36,k,262,"600")
+ }
+ line(352,right,840)
+ text("NEGATIVE PUSH    /    SECTORS 0 AND 4",right,418,28,"sub",830,"650")
+ text("1,265 pN nm   ·   "+title(row),right,480,45,"ink",835,"600")
+ text("Local shape",right,560,34,"sub")
+ text(row.states.map(mark).join("   →   "),1670,560,36,"ink",412,"600")
+ text("Twist",right,619,34,"sub")
+ text(row.twist==null?"—":row.twist.toFixed(4)+" mdeg",1670,619,36,"ink",420,"600")
+ text("Residual shift",right,678,34,"sub")
+ text(row.shift==null?"—":short(row.shift)+" Å",1670,678,36,"ink",420,"600")
+ if(row.service){
+  text(row.service.passed+"/24 passed   ·   "+row.service.margin.toFixed(4)+" mdeg minimum margin",right,767,34,"fill",838,"600")
+ }else text("One screening load   ·   "+result(row),right,767,34,"sub",838)
+ text("Cut at "+angle(row.cut),right,873,36,"cut",390,"600")
+ text("Fill at "+angle(row.fill),1690,873,36,"fill",390,"600")
+ box("cut",right,914,400,362);box("fill",1690,914,400,362)
+ line(1314)
+ text("Tom Moore geometry   /   Before relaxation, carbon only   /   AIREBO static tests include H",64,1368,28,"sub",1600)
+ text(row.gear.slice(0,16),1740,1368,27,"sub",345,"500","monospace")
+ return board
+}
+function save(){
+ const a=document.createElement("a")
+ a.download="atompile-carbon-"+current+".png"
+ a.href=plate().toDataURL("image/png")
+ a.click()
+}
+for(const row of book.rows){
+ const option=document.createElement("option")
+ option.value=String(row.id);option.textContent="Edit "+row.id+" · "+result(row)
+ $("edit").add(option)
+}
+$("edit").addEventListener("change",e=>select(Number(e.target.value)))
+for(const button of document.querySelectorAll("button[data-id]"))button.addEventListener("click",()=>select(Number(button.dataset.id)))
+$("prev").addEventListener("click",()=>select(current-1))
+$("next").addEventListener("click",()=>select(current+1))
+for(const id of ["face","tilt"])$(id).addEventListener("click",()=>pose(id))
+$("save").addEventListener("click",save)
+$("face").setAttribute("aria-pressed","false")
+$("tilt").setAttribute("aria-pressed","true")
+select(current)
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render)
+if(typeof ResizeObserver==="function"){
+ const resize=new ResizeObserver(render)
+ for(const id of ["wheel","cut","fill"])resize.observe($(id))
+}else addEventListener("resize",render)
+</script>
+</body>
+</html>

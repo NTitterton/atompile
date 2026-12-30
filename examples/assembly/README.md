@@ -1,6 +1,6 @@
 # A gallery of atomic machines
 
-[Shaping the spokes](#what-shape-does-a-search-keep) · [Changing the mass limit](#when-do-regular-openings-win) · [Before and after one push](#does-one-push-change-the-gear) · [Repairing a gear](#how-much-material-must-go-back) · [Driving a load](#put-the-gears-to-work) · [Changing the teeth](#which-teeth-matter) · [Try the benchmark](../benchmark/README.md)
+[Shaping the spokes](#what-shape-does-a-search-keep) · [Changing the mass limit](#when-do-regular-openings-win) · [Before and after one push](#does-one-push-change-the-gear) · [Moving eight carbons](#can-a-repair-keep-the-original-shape) · [Repairing a gear](#how-much-material-must-go-back) · [Driving a load](#put-the-gears-to-work) · [Changing the teeth](#which-teeth-matter) · [Try the benchmark](../benchmark/README.md)
 
 The drawings here come from atomic coordinates derived from Tom Moore’s [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3). All tests are simulations. Open the linked viewers from a local checkout to change a design or replay a load. The pictures and studies are also readable directly on GitHub.
 
@@ -35,6 +35,16 @@ A different irregular gear under the **96%** cap passed 23 of 24 independent tes
 Use the released position as a new starting point and the same design passes **24 of 24**. It takes one extra push and leaves just 0.232 millidegrees of headroom at the tightest limit. The initial shift is still there. Try measuring both releases from the original position, then look at the two hydrogens that moved most.
 
 [Compare the two pushes](settling.html) · [Trace the moving atoms](../../docs/prepared-gears.md#where-did-the-gear-settle) · [Test without resetting](../../docs/load-sequences.md)
+
+## Can a repair keep the original shape?
+
+[![An orange chain at 132 degrees moves to an opening at 71 degrees. The purple patch lies on a tooth on the left.](carbon-map.png)](carbon-map.html)
+
+Keep the same mass. Move just eight carbon sites from one opening to another. **Edit 19** fills a gap near the top of the wheel. The problem was on the left, at the tooth marked in purple. Its local shape stayed close to the starting shape through all 24 independent tests without a settling push.
+
+Open the viewer and switch to edit 20. It cuts the same chain and puts it back in a different opening. Both repairs pass. Edit 19 has slightly more room before hitting the twist limit. The trained models chose edit 63, which had no resolved result during the push. We found these four successful repairs by examining all 88 allowed swaps after the first simulation.
+
+[Rotate the gear and compare 88 edits](carbon-map.html) · [Check the four repairs](../../docs/steady-patch.md) · [Compare model choices](../../docs/return-exchange.md) · [Follow repeated loads](../../docs/repair-sequences.md)
 
 ## How much material must go back?
 
