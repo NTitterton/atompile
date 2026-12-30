@@ -43,3 +43,29 @@ def test_reversed_uses():
     i, j = [2, 3], [5, 6]
     got = b.reuse([item(i, j), item(j, i), item(i, [7, 8])])
     assert got == dict(unique=2, repeated=1, max_uses=2, extra=1)
+
+
+def test_extended_bins():
+    def chain(sign, sites, value):
+        return [sign, sites, 201, 290, 14, value]
+
+    for v in (0, 1, 3, 7, 8, 12, 530, 34000, 4555000, 999999999, 1000000000):
+        c = chain(1, [12, 60], v)
+        assert b.marker(c) == b.game.prompt.encode_chain(c)
+    for v in (-1, True, 1.5, 2**50):
+        with pytest.raises(ValueError):
+            b.marker(chain(1, [12, 60], v))
+    item = [chain(-1, [12, 60], 2670), chain(1, [88, 89], 13704122550)]
+    parent = "f" * 64
+    menus = sorted(item, key=lambda v: b.t.order(parent, *v[:2]))
+    row = dict(
+        id="x", parent=parent, chains=menus, pairs=[[menus.index(v) for v in item]], screen="+"
+    )
+    assert b.marker(item[1]).endswith("999?")
+    assert b.marker(chain(1, [1, 2], 1200000000)).endswith("965?")
+    assert b.large([row]) == dict(over=["x"], endpoints=1, saturated=1, largest_ppm=13704122550)
+    assert len(b.catalog([row]).labels) == 2
+    shape = b.geometry(row)
+    assert all(x[-1] == 0 for x in shape["chains"])
+    assert b.t.exchange(row, 0) == b.t.exchange(shape, 0)
+    assert max(c[-1] for c in row["chains"]) == 13704122550

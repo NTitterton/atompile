@@ -68,7 +68,7 @@ def generate(body, family, seed):
 
 
 t = a.t
-SPEC = Path("configs/bounded-chains-2.json")
+SPEC = Path("configs/bounded-chains-3.json")
 TRIM = Path("reports/trim-service-plan.json")
 PLAN = Path("reports/new-wheels.json")
 BODIES = Path("reports/new-wheels.json.gz")
@@ -218,6 +218,24 @@ def valid_start(parent, ids, accepted):
     return margins, None
 
 
+def packed(parent, accepted, flags, margins):
+    """Only the locations of usable endpoints appear in the prompt."""
+    key = parent["carbon_sha256"]
+    needed = {(-1, m.remove) for m in accepted} | {(1, m.fill) for m in accepted}
+    rows = sorted(needed, key=lambda e: t.order(key, *e))
+    chains = []
+    index = {}
+    for sign, path in rows:
+        change = (margins.gain if sign > 0 else margins.loss)[path]
+        ppm = round(change * (1e6 / margins.score))
+        index[sign, path] = len(chains)
+        chains.append([sign, list(path), *cp.q.locations(path), ppm])
+    pairs = [[index[-1, m.remove], index[1, m.fill]] for m in accepted]
+    row = dict(id=parent["id"], parent=key, chains=chains, pairs=pairs, screen="".join(flags))
+    a.geometry(row)
+    return row
+
+
 def screen(job):
     parent, n, order, ranked, reverse = job
     ids = np.asarray(parent["body_carbons"])
@@ -266,7 +284,7 @@ def screen(job):
     tried = [[i, flags[i], values.get(i)] for i in ranked]
     selected = a.shortlist(tried)
     chosen = [moves[i] for i in selected]
-    row = cp.packed(parent, chosen, ["+" for _ in chosen], margins)
+    row = packed(parent, chosen, ["+" for _ in chosen], margins)
     if cp.moves(row) != chosen:
         raise ValueError("Changed selected exchanges")
     return dict(

@@ -23,7 +23,7 @@ def main():
         w.storage.write_once(w.PLAN, w.t.canonical(report), repeat)
     pin = digest(w.PLAN)
     parents, rows = w.frozen(pin)
-    print(pin, w.a.game.catalog(rows).stats(rows), len(parents), flush=True)
+    print(pin, w.a.catalog(rows).stats(rows), len(parents), flush=True)
 
 
 if __name__ == "__main__":

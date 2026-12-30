@@ -4851,3 +4851,7 @@ Each passed 23 new cases and one repeated check. The 29-atom patch stayed within
 ## 2026-12-30 · Preserve unusually large vault estimates
 
 The second attempt stopped at an input guard after completing 72 of 192 candidates. Nine unedited vaults had potential endpoints above the old limit. Freeze the range extension before any child loads, retain the old binning and report the impact separately. The selection and main comparison stay unchanged.
+
+## 2026-12-30 · Large estimates stay in the sample
+
+The new validator sends an estimate-free copy of each inventory to the solver and verifies unchanged swap locations. The model receives the original bins including 999 for saturation. On the Spark 15 checks passed with four pending reports, including agreement over the original range and a large-value regression test.

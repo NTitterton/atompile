@@ -18,12 +18,12 @@ TOKENS = Path("reports/bounded-inputs.json")
 
 def resolve(plan):
     _, rows = w.frozen(plan)
-    panel = w.a.game.catalog(rows)
+    panel = w.a.catalog(rows)
     stats = panel.stats(rows)
     if not (stats[0] == 96 and max(enc.SUBSET) < stats[2] <= stats[1] <= 3840 and stats[3] == 1920):
         raise ValueError("Changed fresh chain counts")
     for order in ("reverse", "interleave"):
-        alternate = w.a.game.catalog(rows, order=order)
+        alternate = w.a.catalog(rows, order=order)
         if alternate.labels != panel.labels or not np.array_equal(
             w.a.game.back(rows, alternate.index, order), np.where(panel.index >= 0, panel.index, 0)
         ):
@@ -63,7 +63,7 @@ def prepare(ck, plan, *, full=True):
         )
     drawings, chains, _, trades = panel.stats(rows)
     receipt = dict(
-        version="bounded-inputs-2",
+        version="bounded-inputs-3",
         protocol=w.a.RULES,
         split="fresh",
         inventory=plan,

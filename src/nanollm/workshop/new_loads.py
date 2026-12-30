@@ -29,7 +29,7 @@ def requests(plan):
     parents, rows = w.frozen(plan)
     if len(parents) != 96 or any(len(r["pairs"]) != a.MOVES for r in rows):
         raise ValueError("Unexpected inventory")
-    return [(p, r, dict(required=NEEDED)) for p, r in zip(parents, rows, strict=True)]
+    return [(p, a.geometry(r), dict(required=NEEDED)) for p, r in zip(parents, rows, strict=True)]
 
 
 def measure(plan, mode, root, reserve, workers):

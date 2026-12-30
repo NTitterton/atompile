@@ -53,7 +53,7 @@ def test_checked_geometry():
     cfg = w.config()
     parents, rows = w.frozen(w.digest(w.PLAN))
     assert len(parents) == len(rows) == 96
-    assert w.a.game.catalog(rows).stats(rows)[-1] == 1920
+    assert w.a.catalog(rows).stats(rows)[-1] == 1920
     plan = json.loads(w.PLAN.read_bytes())
     data = w.unpack(w.BODIES, plan)
     g = next(item for item in data["pools"] if item["row"])
