@@ -1,0 +1,30 @@
+# Can the same light body work on two rim sizes?
+
+In [Force Choices](force-choices.md#which-designs-passed-both-models), the six regular openings gave the only pass under both AIREBO and AIREBO-M. The lightest pass under AIREBO alone reached the angle guard under AIREBO-M even without a load. How much of that apparent advantage can a free cut keep if we require a pass in both models?
+
+## Select the bodies
+
+Start with **all twelve** passing interiors from the original [Compliance](compliance.md#which-designs-passed-both-cycles) and [Lighter Gears](lighter-gears.md#how-light-was-the-best-passing-pair) trials. All had tooth profile 963. Switch to profile 975, the lightest of nine profiles tied for [smallest swept diameter](small-rim.md). The S8 driver stays fixed. Look up the deleted carbon atoms in the intact H16, reconstruct the same internal openings on the new rim and replace missing bonds with hydrogen at the same sites. A valid transfer removes exactly 1,249.824 Da more from the pair.
+
+The geometry pilot found 23 eligible drawings from 24 combinations. Only `975.240319-refresh-160` exceeded the existing 0.05 Å allowance on the transverse center shift from the body edit. It has no load measurement. Keep the successful original drawing. Report the [stricter balance checks](balanced-rim.md#three-distances-to-check) as a second ranking. They require the transverse center of mass of the completed drawing to lie within 0.05 Å of **both** its original position in the intact H16 and the shaft.
+
+## Predict before measuring
+
+A simple predictor assumes that changing the rim leaves the angular deflections of a given body the same. Multiply the original AIREBO values by **1.131335** for AIREBO-M. This factor is the median of the peak ratios for the four previously resolved larger drawings in Force Choices. Keep the full precision when deciding. Require all eight predicted deflections to be in the 20–40 millidegree band. This rule assumes convergence and successful recovery. It has no way of anticipating a numerical stop.
+
+The regular ring and the body from proposal 296 already have AIREBO-M results. Omit both on both rims from forecast evaluation. Of the remaining 19 cases, this rule predicts 17 joint passes. Compare it with simply predicting success every time.
+
+| Profile | Forecast for lightest new joint pass | Pair mass, Da | Saved from full reference |
+| --- | --- | ---: | ---: |
+| 963 | 240317-refresh-506 | 118,758.448 | 12.89% |
+| 975 | 240317-refresh-506 | 117,508.624 | 13.81% |
+
+Both forecast winners also satisfy the stricter balance rules. This is a prediction, made using the publicly known AIREBO response of each 963 body. The experiment can falsify it. The first objective is to find the actual lightest passing pair on each rim, including earlier controls.
+
+## What counts as a pass?
+
+Use the [original signed cycles and recovery limits](compliance.md#the-design-brief) with each model on all 23 drawings. Each model has its own unloaded equilibrium relative to the drawing. Resolve the checks in the same static fixture with the hub fixed, a rigid rim and the central region free. Report a measured band failure separately from a solver stop. Require both models to pass on the exact same drawing. Report the lightest for each rim under mass caps of 85%, 87.5% and 90% of 136,335.168 Da. Compare with the regular ring at that diameter.
+
+The [protocol](../configs/two-rims.json) fixes 46 trials. Seventeen of these are known controls, including three in AIREBO-M. Require agreement on every saved quantity in all controls. Repeat all 46 trials in a separate process on the same host with reversed task order within each batch. Compare positions and forces exactly. Check residuals, contact counts, torque derivatives and energy independently in finished drawing order.
+
+These are related force models of isolated static gears. Eligibility does not demonstrate motion or strength in contact. The twelve interiors were selected for good performance under one model. Success rates apply to that selection.

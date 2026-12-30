@@ -3937,3 +3937,7 @@ Repeated [35 matched calculations](force-choices.md#which-designs-passed-both-mo
 ## 2026-12-30 · Match the two follow-ups to the original coordinates
 
 Added a [reader and archive builder](rim-histories.md) for the 17 changes. The starting data contain six distinct carbon drawings and eight original zeros. Matched all 51 preparation arrays to the public Rim Responses tables on the Spark. A fresh calculation at both ends of every path differed by at most 3.79 × 10⁻¹⁰ eV and 1.15 × 10⁻¹⁴ eV/Å. A separate dry run with synthetic stops recovered the original 511,224 site records from Parquet. Passed 29 tests, with three waiting for complete follow-up results.
+
+## 2026-12-30 · Test the earlier passing interiors under both force models
+
+The [Two Rims protocol](two-rims.md) crosses all twelve earlier AIREBO passes with profiles 963 and 975. In a geometry pilot on the Spark, one transfer failed the balance requirement. That leaves 46 force calculations and 17 known controls. Exclude both previously tested bodies from the new forecast evaluation on either profile. The predictor chooses proposal 506 for both sizes. Passed 26 focused checks. Two further checks await measurements. No new force result entered this selection.

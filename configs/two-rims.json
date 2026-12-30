@@ -1,0 +1,58 @@
+{
+  "version": "two-rims-1",
+  "question": "How light can an H16 pair be while meeting both directions and both torque cycles in AIREBO and AIREBO-M? Can an interior chosen on profile 963 still pass on the smallest profile 975?",
+  "source": {
+    "configs/force-choices.json": "6a8c4a8e186f51a5f450d074046a7ac7926f58284e0f265e5e09e5df27fcf4c9",
+    "reports/force-choices-plan.json": "083be7cb0334a718ecdf297d53cc47fbac1d6f33ab120a2b8108105fb1e13f7f",
+    "reports/force-choices.json": "5f520812dfd4a9da9ceac2f0e3115c0876317c3cd34f1a3a96fa3ce8f0a4513f",
+    "reports/force-choices.json.gz": "484b5bfcf3195a36197957beaa057fe7e7880d09916a531d32e55ef9c823d0da",
+    "reports/force-choices-audit.json": "2ef59d274510bd764fbd42a34c0ae37b5ae1b57787c6ad39e053ea9032f94e8e",
+    "reports/body-screen.json": "da65e909ef211090f22b3068f6712ed096b6df3a279049b3342e4d2cfd8b1d23",
+    "reports/body-topology.json": "5b56c7df907c54c11a102dfdaeda36338bd2751bc624a31aa75db50a4dfa5f96",
+    "reports/body-search.json": "050e72ed3d8c20e2fa64ad77db7eec32d9c5752c01a9659b5300807b2693f1bc",
+    "reports/five-loads-plan.json": "e0e188b217c456f534359af284c4f7939e6f73307d3a6f669fb3ba3eb56ade42",
+    "reports/lighter-gears.json": "64a8edc477fca5fd7cd0343e05bb72962a725efbddf2c15c57dd4229ac6776af",
+    "scripts/workshop/paired_chains.py": "c3c12611c8e30fc6f120963c9196339025a9d92488667cf3baef504e473b7919",
+    "scripts/workshop/force_choices.py": "ac8354b0e1ad03bf7b0bb6423d3537af145c97a3d2e7eb36712a64cca906856a",
+    "src/nanollm/workshop/small_rim.py": "cf9ca766aac7baf020be08b637a15e72f431afddfd2fc6529315e902ff23be31",
+    "src/nanollm/workshop/body_cuts.py": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "src/nanollm/workshop/balanced_rim.py": "564158fc9346c03448b469e15b1ca0b430c9c71174f6d1d61eed959c95e300cb",
+    "src/nanollm/workshop/force_choices.py": "bc9085f32e592f5ad152e13fe780be69deaa02de11a0de542fcf126559d31497",
+    "src/atompile/force_choices.py": "8862e457ea52854c646bcc2579b9d076af234d761b8865a0d14572320f0f0afd"
+  },
+  "conditions": [
+    "original",
+    "morse"
+  ],
+  "driver": 0,
+  "masks": [
+    963,
+    975
+  ],
+  "reference_mDa": 136335168,
+  "budgets_per_mille": [
+    850,
+    875,
+    900
+  ],
+  "primary": "Rank by pair mass for each rim separately. Require both force models to pass the original compliance rules. Count the driver, follower and all caps. Compare each passing result to the same rim with the six regular openings. Record any lighter alternative, exact ties and no feasible answer. Retain the unconditional minimum even if it exceeds the budgets.",
+  "selection": "Take all five passing 963 interiors from Compliance and all seven from Lighter Response. First rebuild the original 963. Then transfer the same deleted atoms via the intact H16 drawing to mask 975, the lightest of the nine minimum diameters. Keep the same 0.05 angstrom limit on center shift for each edit. A geometry pilot precedes this plan. Exactly one smaller combination breached the earlier per-edit limit. Report it separately.",
+  "geometry_stops": {
+    "975.240319-refresh-160": "imbalance"
+  },
+  "secondary": "Also report winners subject to the two stricter joint limits from Balanced Rim. Require the transverse center to lie within 0.05 angstrom of both the intact H16 center and the shaft axis. Compare pass changes and signed shifts on the matched interiors for each field separately. Keep unresolved trials separate from failed deflections.",
+  "prior": "All 12 larger AIREBO trials, both smaller AIREBO ring and 240317-refresh-296 trials and three AIREBO-M cases in Force Choices are known. Reproduce these 17 records exactly. Exclude ring and 240317-refresh-296 interiors from prospective forecasts on both rims.",
+  "calibration": [
+    "reference",
+    "ring",
+    "lighter",
+    "thinner"
+  ],
+  "exposed": [
+    "ring",
+    "240317-refresh-296"
+  ],
+  "forecast": "For each of the remaining measured combinations, carry the original 963 AIREBO signed deflections to both rims. For AIREBO-M scale them by the median ratio of peak AIREBO-M to AIREBO deflection in the four distinct resolved 963 Force Choices drawings. Predict joint passage if all eight predicted deflections are in the band. Assume recovery and equilibrium. Score binary outcomes with unresolved as no pass, report unresolved separately and also show a comparison with selecting all. Choose the predicted lightest in that subset for each profile with and without the stricter balance test.",
+  "measurement": "Run two independent passes in opposite task order in separate processes on the Spark. Require identical positions, force arrays and scalar reports, including failed and unresolved trials. Recheck applied loads, contacts, energies, holding torque, derivatives and forces from states in finished drawing order.",
+  "scope": "A selected set of public, related designs. Fixed hub, rigid rim and isolated static follower at zero temperature. The two force fields are related. Agreement cannot establish physical accuracy, dynamic stability or transmission."
+}
