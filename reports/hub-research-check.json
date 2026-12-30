@@ -1,5 +1,5 @@
 {
-  "registry": "05c90262230b3bd24e9bd43e977f3c964fdaecc755220cad56081211da97f448",
+  "registry": "49774ba0b96872718e4de98dc977f1f5e6271f4c6dcc4dea17e3a9651a6fb6dd",
   "script": "d4d57dc7ee5b8ac02f70111a7a6fc53bfa4d475bb7517421c0e869a44aa65f37",
   "checks": {
     "robust": {
@@ -90,6 +90,26 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "one-tooth": {
+      "archive": "ed36fa2927cea9aea8ebd991f0ecbba8b8b30bf6",
+      "public": "8da24ed85b880c5c6771bd063ac8f4d15437eab7",
+      "files": 51,
+      "bytes": 14225696,
+      "git": 30,
+      "lfs": 21,
+      "manifest": "830100c49fff50fff4c606294679f5d0d010e6a6f046c0976117b51221fcd546",
+      "license_file": "LICENSE.md"
+    },
+    "tooth-combinations": {
+      "archive": "81fb5808768dd51312de515fcf88f1f4a2ff9bcb",
+      "public": "622ad82b6f954a7a8f9c05f682d98621d87fa6fe",
+      "files": 162,
+      "bytes": 210138621,
+      "git": 23,
+      "lfs": 139,
+      "manifest": "8713eed5dd7f8e545fd6fc95c07041d10acc4b21b92764c0d38a8e538eebb1ee",
       "license_file": "LICENSE.md"
     },
     "rim-responses": {
@@ -450,6 +470,26 @@
       "git": 14,
       "lfs": 3,
       "manifest": "3a3427b852a7fdd028d98cc2d8e8e627ade4e886eca0b03186fd07ba8fc35a0c",
+      "license_file": "LICENSE"
+    },
+    "tooth-repairers": {
+      "archive": "8c777a714e25016b45e7aabe61d6b76a23aaa985",
+      "public": "94beaf70d1fdb664defcf9ff7c9b0e88347bd6a8",
+      "files": 90,
+      "bytes": 104078550,
+      "git": 48,
+      "lfs": 42,
+      "manifest": "1fae7a5604e2a46e45862730325b3dcfb9fad610e9f0bcfddc208b5663cd69cb",
+      "license_file": "LICENSE"
+    },
+    "combination-players": {
+      "archive": "805d04cce0e76444d4fedfbc413efe31ff08bd6a",
+      "public": "4b491e6b3606720846c279cf37587242e16e65e8",
+      "files": 88,
+      "bytes": 71146390,
+      "git": 46,
+      "lfs": 42,
+      "manifest": "5431401835631a253c293c409ba363feb71c1a918be9919d9c520e1ecfc2ea2f",
       "license_file": "LICENSE"
     },
     "pattern-players": {

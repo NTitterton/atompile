@@ -1,6 +1,15 @@
 # Choose 16 cuts after 49 measurements
 
-The [Tooth Combinations experiment](tooth-combinations.md) separates what a designer can see before acting from what a simulator needs to grade a design. The release is being assembled. This guide describes its table contract. The Spark has already checked the training games against the original angular measurements.
+The [Tooth Combinations experiment](tooth-combinations.md) separates what a designer can see before acting from what a simulator needs to grade a design. The public [tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/tooth-combinations) include both versions of every prompt. The [players](https://huggingface.co/nicktitterton/nanollm/tree/combination-players) are optional. Reloading the adapters on the Spark reproduced all [645,120 scores and 12,480 decisions](../reports/combination-players-replay.json).
+
+```sh
+python scripts/download_experiments.py tooth-combinations
+# For live model inference only
+python scripts/download_experiments.py combination-players
+export MODEL=5431401835631a253c293c409ba363feb71c1a918be9919d9c520e1ecfc2ea2f
+```
+
+The examples below use the data alone. For the model commands, see [Recover one designer's move](tooth-combinations.md#recover-one-designers-move).
 
 A **game** includes the installation, a 16-digit gear, eight signed loads and the costs of 49 drawings. First comes the proposed gear. Then, for each tooth in order from 0 to 15, come its three alternative cuts in ascending physical order. All other teeth retain their starting values. Costs in this table are sums of squared ticks before the balance penalty.
 

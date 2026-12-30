@@ -1262,6 +1262,14 @@ def ranking_adapter(folder, reports):
 
 
 def adapter(folder, name, reports, machines, robust):
+    if name == "tooth-repairers":
+        from atompile import repair_releases
+
+        return repair_releases.adapter(folder, reports)
+    if name == "combination-players":
+        from atompile import pattern_releases
+
+        return pattern_releases.adapter(folder, reports, combined=True)
     if name == "pattern-players":
         from atompile import pattern_releases
 
@@ -3435,6 +3443,18 @@ def rim_responses(folder, reports, record, receipt):
         raise ValueError("Inconsistent atomic responses or search history")
 
 
+def tooth_combinations_games(folder, reports, record, receipt):
+    from atompile import pattern_releases
+
+    pattern_releases.dataset(folder, reports, record, receipt, combined=True)
+
+
+def one_tooth_games(folder, reports, record, receipt):
+    from atompile import repair_releases
+
+    repair_releases.dataset(folder, reports, record, receipt)
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -3450,6 +3470,8 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "one-tooth": read(reports / "one-tooth-dataset.json"),
+        "tooth-combinations": read(reports / "tooth-combinations-dataset.json"),
         "rim-responses": read(reports / "rim-responses-dataset.json"),
         "whole-pattern": read(reports / "whole-pattern-dataset.json"),
         "edit-ranking": read(reports / "edit-ranking-dataset.json"),
@@ -3530,6 +3552,13 @@ def index(root, reports):
         root / "whole-pattern", reports, records["whole-pattern"], out["whole-pattern"]
     )
     rim_responses(root / "rim-responses", reports, records["rim-responses"], out["rim-responses"])
+    tooth_combinations_games(
+        root / "tooth-combinations",
+        reports,
+        records["tooth-combinations"],
+        out["tooth-combinations"],
+    )
+    one_tooth_games(root / "one-tooth", reports, records["one-tooth"], out["one-tooth"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

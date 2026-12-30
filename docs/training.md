@@ -2,7 +2,7 @@
 
 The [matched comparison](comparison.md) determines which complete checkpoint to train further. The [initial continuation settings](../configs/continuation.json) predate both supervised results. A subsequent [format experiment](#retaining-valid-outputs) justified one change to the self-play loss before the attention run. Use [the pinned checkpoints](../configs/models.json), [comparison settings](../configs/comparison.json) and [amended continuation settings](../configs/continuation-valid.json) for a repeat. The frozen science inputs retain the original manifest.
 
-[Fit on the Spark](#execution) · [Placement results](#held-out-placement-results) · [First design](#run-one-design-on-the-spark) · [Switch adapters](#change-tasks-without-reloading-gpt-oss) · [CPU replay](#replay-the-proposals-on-a-cpu) · [Force transfer](#transfer-to-two-moving-carbon-systems)
+[Choose a game](#which-game-should-i-start-with) · [Fit on the Spark](#execution) · [Placement results](#held-out-placement-results) · [First design](#run-one-design-on-the-spark) · [Switch adapters](#change-tasks-without-reloading-gpt-oss) · [CPU replay](#replay-the-proposals-on-a-cpu) · [Force transfer](#transfer-to-two-moving-carbon-systems)
 
 For repairs after a failed launch, [choose a six-token GPT-OSS policy](#which-checkpoint-should-i-start-from-for-a-repair) that matches the drive. The prescribed-speed studies allow two attempts with a simulation between them. The [steady torque test](motor-league.md#did-one-motor-repair-help) allows one. These policies follow the seven v1 adapters below.
 
@@ -62,6 +62,51 @@ Use the [torque prompt and decoder](motor-league.md#ask-for-a-repair-under-stead
 For prescribed speed, use the [streamed decoder](repair-training.md#export-and-load-the-adapter) on a memory-constrained GPU or attach [PEFT to a fresh Transformers model](repair-training.md#use-an-existing-transformers-model). For CPU work, [play the simulator](repairs.md#make-two-edits-on-a-cpu) or [recover the selected machine](permanent.md#use-the-machine-in-another-study). The last option needs no language model at deployment.
 
 The repair policies have a different input and output format from the seven v1 adapters. [The training plan](../project-design.md#learn-a-repair-and-keep-a-machine) distinguishes policy improvements from the use of a good machine found during search.
+
+## Which game should I start with?
+
+A player is a GPT-OSS-120B adapter and its decision rule. Start with the **measurements available before the move**. An installer who has a failed launch report can use a different player from someone who only knows the shaft positions. The table covers the recent designer and tester games. Each link in the middle column opens the matching branch of [nanoLLM](https://huggingface.co/nicktitterton/nanollm). For the complete collection, including smaller CPU models and earlier policies, use the [download guide](../RELEASE.md#download-the-follow-up-experiments).
+
+| What the designer knows | Action and model branch | What the comparison found |
+| --- | --- | --- |
+| Shaft offsets, load and six mounting options | [Choose one mounting](https://huggingface.co/nicktitterton/nanollm/tree/shim-players) | On 256 installations, [supervision beat self-play](shims.md). The supervised players applied the same correction everywhere. |
+| Eight launch outcomes on the draft as well | [Suggest a revision](https://huggingface.co/nicktitterton/nanollm/tree/rebuild-players) | A [screened retry](rebuild.md) raised the score from 0.407 to 0.438 with self-play. Supervision reached 0.435. |
+| Six ways to move carbon without changing mass | [Pick one exchange](https://huggingface.co/nicktitterton/nanollm/tree/sector-players) | [Self-play](sectors.md) passed all eight sectors on 40.0% of decisions. Ridge regression reached 69.5% on the spring test. |
+| One exchange per prompt, optionally with two comparisons against the other choices | [Rate six edits separately](https://huggingface.co/nicktitterton/nanollm/tree/ranking-players) | [Individual ratings with counts](edit-ranking.md#did-the-gears-improve) improved the self-play score from 0.503 to 0.602. The largest estimated net gain scored 0.758. |
+| Installation and load range | [Specify 16 cuts](https://huggingface.co/nicktitterton/nanollm/tree/pattern-players) | [Self-play](whole-pattern.md#did-self-play-improve-the-complete-gear) reduced worst-load cost by 3.42% relative to supervision. One repeated tooth did better. |
+| The draft and measurements for all 48 individual changes | [Combine 16 cuts](https://huggingface.co/nicktitterton/nanollm/tree/combination-players) | All nine [trained designers given ranks](tooth-combinations.md#did-the-120b-designer-use-combinations) followed the independent choices at every position. |
+| The same measurements and the resulting combination | [Keep it or revise one tooth](https://huggingface.co/nicktitterton/nanollm/tree/tooth-repairers) | [Guided self-play](one-tooth.md#did-the-training-gain-survive) recovered 5.9% of the possible average improvement. Adding the single changes recovered 34.4%. |
+
+Read scores within each row. Shaft corrections are judged by rigid launches. The material exchanges use springs. The tooth games compare squared torque error on a stationary angular grid. Reused drawings and neighboring load ranges limit how much independent evidence these trials provide.
+
+### Replay one choice before loading weights
+
+With the [training dependencies](#execution) installed, these commands read the saved GPT-OSS scores in a checkout. Both start from the same 49 measurements for test request 16. One chooses all the cuts and the other chooses at most one deviation from the individual winners.
+
+```sh
+python scripts/workshop/design_combination.py --index 16 --order ranked --policy league --seed 2731503
+python scripts/workshop/repair_tooth.py --index 16 --mode guided --policy league --seed 2731503
+```
+
+The ranked designer gives `1010001100003301`. Guided action 22 changes tooth 7, counting from zero, to give `1010001000003301`. The largest squared torque error falls from **27,607.90 to 27,578.12** (pN nm)². Use [One Tooth](repair-tables.md) to compare those choices with the best single repair in hindsight.
+
+```sh
+python scripts/download_experiments.py one-tooth
+```
+
+```python
+from pathlib import Path
+from atompile import repair_tables as r
+
+x = r.evidence(Path("artifacts/experiments/one-tooth"), sha256="830100c49fff50fff4c606294679f5d0d010e6a6f046c0976117b51221fcd546")
+trial = r.play(x, "test", 16)
+for k in [0, 22, trial.best]:
+    print(k, r.submit(trial.probe, k), round(float(trial.costs[k].max()), 2))
+```
+
+On this request action 37 gets down to 27,288.33. One successful change says little about typical performance. In the full [480-request test](one-tooth.md#did-the-training-gain-survive), the simple additive rule beat guided self-play.
+
+The player scores a restricted set of actions. Keep its vocabulary, site order, role, policy and seed together. A general chat response has no corresponding score in this protocol. For numerical tests without Torch, [score a population](combination-tables.md#score-a-population-on-a-cpu) or [replay every repair](repair-tables.md#read-a-whole-split) from the AtomPile tables. Use the [public practice questions](machine-practice.md) for a comparison on shared tasks.
 
 ## Data boundaries
 

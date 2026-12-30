@@ -2,7 +2,15 @@
 
 On training question **333** the additive rule chose the right tooth and the wrong cut. Its answer increased the worst error by 11.86%. The best cut in hindsight, on that same tooth, reduced it by 1.10%. Both drawings weigh the same. The difference is in how the chosen cut interacts with its neighbors.
 
-This [experiment](one-tooth.md) asks for a single revision to a 16-tooth gear. The [public reader](../src/atompile/repair_tables.py) needs NumPy, PyArrow and the One Tooth tables. The data and adapter packages are under construction. The worked example uses measured training costs on the Spark.
+This [experiment](one-tooth.md) asks for a single revision to a 16-tooth gear. The [public reader](../src/atompile/repair_tables.py) needs NumPy, PyArrow and the One Tooth tables. Get the [measured training and test outcomes](https://huggingface.co/datasets/nicktitterton/atompile/tree/one-tooth) for the CPU examples below. The [players](https://huggingface.co/nicktitterton/nanollm/tree/tooth-repairers) are optional. The Spark [replay](../reports/tooth-repairers-replay.json) matched all 645,120 model scores and 12,480 decisions.
+
+```sh
+python scripts/download_experiments.py one-tooth
+# For live model inference only
+python scripts/download_experiments.py tooth-repairers
+export MODELS=artifacts/experiments/tooth-repairers
+export WEIGHTS=1fae7a5604e2a46e45862730325b3dcfb9fad610e9f0bcfddc208b5663cd69cb
+```
 
 ## Play one request
 

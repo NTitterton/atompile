@@ -252,7 +252,7 @@ The [complete observations and answers](../reports/combination-scores.json.gz) i
 
 ## Recover one designer's move
 
-The following commands use the trained comparison once both proposals are available. To replay from the [saved scores](../scripts/workshop/design_combination.py), use a checkout with the training dependencies. The default reads the original request, draft, feedback and recorded logits without loading the checkpoint. Both examples answer the same question.
+Both proposals are available. [Download the players](combination-tables.md) for live inference. To replay from the [saved scores](../scripts/workshop/design_combination.py), use a checkout with the training dependencies. The default reads the original request, draft, feedback and recorded logits without loading the checkpoint. Both examples answer the same question.
 
 ```sh
 python scripts/workshop/design_combination.py --index 16 --order physical
@@ -261,7 +261,7 @@ python scripts/workshop/design_combination.py --index 16 --order ranked
 
 `decision.word` always names the 16 actual cuts. For the ranked view, `decision.columns` says where those cuts stood in the individual rankings. Compare `answer_logits` with `cut_logits` to see how the columns moved. Resolve ties in physical order. The self-play result also includes the tester’s load and the unmodified model’s eight scores. Subtract those base scores in float32 before choosing a load.
 
-For live inference add `--live` and specify the GPT-OSS checkpoint directory with `--checkpoints`. A published question preserves its group of 16, including the other prompts, because regrouping can change the model’s answer. For a new game, save a JSON object with only the `request` and `feedback` fields of the output and use `--live --request game.json` in place of `--index`. This uses a single request and expects two angular phases of observations. It validates the format. To check the measurements against the full tables, use the [table reader](combination-tables.md).
+For live inference add `--live --model-sha256 "$MODEL"` and specify the GPT-OSS checkpoint directory with `--checkpoints`. A published question preserves its group of 16, including the other prompts, because regrouping can change the model’s answer. For a new game, save a JSON object with only the `request` and `feedback` fields of the output and use `--live --request game.json` in place of `--index`. This uses a single request and expects two angular phases of observations. It validates the format. To check the measurements against the full tables, use the [table reader](combination-tables.md).
 
 ## Export the two adapter sets
 

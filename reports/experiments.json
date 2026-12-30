@@ -56,6 +56,18 @@
       "files": 15,
       "bytes": 117635911
     },
+    "one-tooth": {
+      "kind": "dataset",
+      "sha256": "830100c49fff50fff4c606294679f5d0d010e6a6f046c0976117b51221fcd546",
+      "files": 51,
+      "bytes": 14225696
+    },
+    "tooth-combinations": {
+      "kind": "dataset",
+      "sha256": "8713eed5dd7f8e545fd6fc95c07041d10acc4b21b92764c0d38a8e538eebb1ee",
+      "files": 162,
+      "bytes": 210138621
+    },
     "rim-responses": {
       "kind": "dataset",
       "sha256": "4484e7d4b6ca0cf3ebbe507b624c02497935391a7d28d6b75c487048b0aa32b7",
@@ -275,6 +287,20 @@
       "bytes": 5164176,
       "experiment": "gpt-oss-drive-selector-v1"
     },
+    "tooth-repairers": {
+      "kind": "adapter",
+      "sha256": "1fae7a5604e2a46e45862730325b3dcfb9fad610e9f0bcfddc208b5663cd69cb",
+      "files": 90,
+      "bytes": 104078550,
+      "experiment": "gpt-oss-tooth-repairers-v1"
+    },
+    "combination-players": {
+      "kind": "adapter",
+      "sha256": "5431401835631a253c293c409ba363feb71c1a918be9919d9c520e1ecfc2ea2f",
+      "files": 88,
+      "bytes": 71146390,
+      "experiment": "gpt-oss-combination-players-v1"
+    },
     "pattern-players": {
       "kind": "adapter",
       "sha256": "a2ccc14d085bd6b5ccdbdaf787f09d8324e15aa1fe668e79cf5bc224979e6534",
@@ -360,6 +386,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 2450,
-  "bytes": 13184765413
+  "files": 2841,
+  "bytes": 13584354670
 }

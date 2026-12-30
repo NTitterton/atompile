@@ -4075,3 +4075,9 @@ The Spark rebuilt the [three nominees](../reports/compact-drive-plan.json) twice
 The [offline form](../examples/benchmark/README.md#try-it-yourself) starts with seven public examples and offers the remaining questions in both orders. Rebuilt it from just the two question files, their receipt and the template using the command in the entry guide. The scoring rules and original prompts are unchanged.
 
 The Spark passed 42 focused checks. The paired grade check still needs the answer key. A separate browser DOM test exercised all seven event formats, the percentage field, invalid inputs and both end screens. Tested all 672 decisions with synthetic answers and nine saved positions. The Python submission reader accepted both exported files without errors. These checks contain no evidence about player performance.
+
+## 2026-12-30 · Try both published tooth games from a clean download
+
+Released [Tooth Combinations](combination-tables.md) and [One Tooth](repair-tables.md) as public practice tables with their 48 GPT-OSS-120B adapters. On the Spark, downloaded all four packages without credentials. Started with one selected shard from each dataset and reproduced the full comparisons from the published tables. The downloaded players matched the model receipts and training checks. The [worked example](training.md#replay-one-choice-before-loading-weights) now uses the same request to show the difference between selecting every tooth and reconsidering one. It reproduced the three worst costs of 27,607.90, 27,578.12 and 27,288.33 (pN nm)².
+
+The [post-v1 index](data.md#what-came-after-v1) covers 44 datasets and 17 experimental model releases. Verified 2,841 files and all 13,584,354,670 bytes in the combined local collection on the Spark. The rebuilt table guide retains all 646 previous splits and now includes 670. Both mobile and desktop layouts matched 1,462 transfer estimates. All 96 release checks passed. The v1 files are unchanged.

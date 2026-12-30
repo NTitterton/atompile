@@ -168,6 +168,8 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [edit-ranking](https://huggingface.co/datasets/nicktitterton/atompile/tree/edit-ranking) | [Compare three ways to choose an edit](docs/ranking-tables.md) under two sets of angular loads |
 | [whole-pattern](https://huggingface.co/datasets/nicktitterton/atompile/tree/whole-pattern) | [Score a pattern](docs/pattern-tables.md#try-a-round) against eight signed loads on the stationary search grid |
 | [rim-responses](https://huggingface.co/datasets/nicktitterton/atompile/tree/rim-responses) | [Follow each atom through a release](docs/rim-responses.md#read-one-release) or recover the spring-guided search and the eight local tests |
+| [tooth-combinations](https://huggingface.co/datasets/nicktitterton/atompile/tree/tooth-combinations) | [Combine the best individual edits](docs/combination-tables.md#score-a-population-on-a-cpu) or score a new drawing at an existing installation |
+| [one-tooth](https://huggingface.co/datasets/nicktitterton/atompile/tree/one-tooth) | [Play one request](docs/repair-tables.md#play-one-request) using the measurement table alone or grade all repair policies |
 | [screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) | Inspect contact fields and approximate motions for ten gear pairs, 7.56 MB |
 | [cold-starts](https://huggingface.co/datasets/nicktitterton/atompile/tree/cold-starts) | Compare [4:1 drives](docs/bidirectional.md#could-the-same-drive-start-in-either-direction) on paired launches from rest, 4.84 MB |
 | [governor](https://huggingface.co/datasets/nicktitterton/atompile/tree/governor) | Replay 691,200 feedback decisions or [try new ones](docs/starting-speed.md#try-a-new-controller) on a 198,230-site drive |
@@ -184,6 +186,10 @@ The [rival-policies branch](https://huggingface.co/nicktitterton/nanollm/tree/ri
 [Ranking Players](https://huggingface.co/nicktitterton/nanollm/tree/ranking-players) contains 24 GPT-OSS-120B adapters to [score six individual edits](docs/edit-ranking.md#what-will-a-model-release-contain). Half of them see two counts of better alternatives. To reproduce all three presentations also use the original Sector Players.
 
 [Pattern Players](https://huggingface.co/nicktitterton/nanollm/tree/pattern-players) contains 12 GPT-OSS-120B adapters to [choose sixteen teeth or test a design](docs/pattern-tables.md#run-a-designer). The test uses four shaft offsets. Each player sees the placement and load range before answering.
+
+[Combination Players](https://huggingface.co/nicktitterton/nanollm/tree/combination-players) includes 24 GPT-OSS-120B adapters to [choose all 16 cuts or a load](docs/tooth-combinations.md#recover-one-designers-move). The two prompts name each cut by physical shape or by its rank in individual tests.
+
+[Tooth Repairers](https://huggingface.co/nicktitterton/nanollm/tree/tooth-repairers) includes 24 GPT-OSS-120B adapters for [one revision and its opposing load](docs/repair-tables.md#run-one-designer). Guided players start with an estimate based on the 49 measurements. Both experiments use the same gears, placements and test questions.
 
 [Shim Players](https://huggingface.co/nicktitterton/nanollm/tree/shim-players) contains 12 GPT-OSS-120B adapters, about 22 MB including training records. Three seeds have four policies each. The default chooses a mounting after self-play. The tester selects one of eight starts. [Use a recorded choice, run a new prediction](docs/shims.md#pick-a-mounting-with-a-trained-adapter) or [check the fixed training rule](docs/shims.md#choose-a-mounting-for-a-new-installation).
 
@@ -222,6 +228,8 @@ python scripts/download_experiments.py rim-responses
 python scripts/download_experiments.py sectors sector-players
 python scripts/download_experiments.py edit-ranking ranking-players
 python scripts/download_experiments.py whole-pattern pattern-players
+python scripts/download_experiments.py tooth-combinations combination-players
+python scripts/download_experiments.py one-tooth tooth-repairers
 atompile verify artifacts/experiments/robust --index reports/experiments.json
 python scripts/download_experiments.py --all --check-hub artifacts/checked-supplements.json
 ```
