@@ -4623,3 +4623,7 @@ With the same frozen designers, the [learned distribution](load-incentives.md#di
 ## 2026-12-30 · Same outer teeth at every mass
 
 Rebuilt all twelve [service drawings](service-motion.md#reproduce-the-drive-check) on the Spark. All 4,768 atoms beyond 32 Å match, with at least 15.55 Å clearance for the editable interior. Recovered all earlier static scores and verified all 16 indexing positions. The drive checks passed 35 tests, with one waiting for the archive.
+
+## 2026-12-30 · Can a table replace the learned tester?
+
+The [first comparison](load-incentives.md#can-we-choose-the-probabilities-from-training-alone) gave the best constant access to answers. Next fit one constant and one response per incumbent load on the original training set alone. Hold the learned designer fixed on each seed. This is a retrospective test on the same installations.

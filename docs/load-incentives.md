@@ -83,3 +83,14 @@ python "$job" test --data "$root/load-feedback" --verify
 ```
 
 [Best Reply](best-reply.md) trains new designers under the exact response and under improvement alone. It keeps the same supervised starting weights and the same held-out placements as Load Feedback.
+
+## Can we choose the probabilities from training alone?
+
+The best constant above has the advantage of knowing the answers. Try two simple rules that use **only the original 1,024 training games** to set their probabilities. This is a retrospective check. We have already seen the earlier results on both panels.
+
+* **One distribution.** Fit one regularized best response to the average training bonus.
+* **Incumbent table.** Group training questions by the hardest load on the incumbent. Fit a regularized response to the mean bonus in each group. If a load never occurs as hardest during training, use the first rule. For ties take the lowest index.
+
+Give each final designer its own table. On each new request read just the incumbent’s hardest load, reconstructed from the original 49 measurements. This rule sees the index even for the plain designer. It can use more information than the plain text tester. Keep each designer with the prompt it trained on. Compute the regularized objective on all 960 requests, including those with no improving trial. Lower is better.
+
+Our primary comparison is **the table against the learned tester when both have the cue**. Show the difference on each seed and after removing each displacement direction at both radii. Include uniform play, the single distribution and the plain runs as checks. This test keeps designers fixed. It cannot say how a designer would learn against one of these rules.
