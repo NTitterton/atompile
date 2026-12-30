@@ -17,6 +17,8 @@ There are two sets of 49 drawings. Only the first is visible before a decision.
 
 If the two centers happen to coincide, the designer already has all the answers. Some cases have just a few shared drawings. Report overlap in the held-out test. Keep all 480 requests and use the same two angular grids and four displacement pairs as [Tooth Combinations](tooth-combinations.md#what-is-held-out). These two experiments share their test conditions.
 
+On the [480 held-out requests](tooth-combinations.md#which-drawings-were-available-before-the-test), the independent gear differs from the draft at a minimum of **five positions**. Every observation and every candidate answer is within one change of its own center. Those two sets of drawings therefore have **zero overlap** on all 480 requests. The known measurements cannot answer any of these questions directly. The planned subgroup comparison will have observations only in the zero-overlap group.
+
 ## How much can one repair improve?
 
 On the **training** requests, the best single repair lowered worst-load cost on 1,018 of 1,024 gears. The mean improvement was 326.11 (pN nm)², about 1% of the original cost. That is the limit of what one change could do on these examples. The additive estimate found about half of it.

@@ -149,6 +149,12 @@ python scripts/workshop/combination_ranks.py --models runs --verify
 python scripts/workshop/combination_ranks.py --package artifacts/experiments/combination-players --verify
 ```
 
+## Which drawings were available before the test?
+
+Both passes over the [64 force tables](../reports/combination-equilibria.json) matched. At the first installation we checked the original gear and all three alternatives for tooth zero with a separate whole-assembly calculation. Across 512 angles, 36 signed loads and four drawings, **all 73,728** signed values agreed exactly with the table. No pose stopped in that check.
+
+The [observations](../reports/combination-observations.json.gz) contain 49 measured patterns per request. The [seven control predictions](../reports/combination-observations.json) use the same inputs as the two sets of test prompts. Independent changed 3,994 of 7,680 teeth and proposed 45 distinct patterns for 480 requests. The number of changes from each draft ranged from five to twelve. Greedy agreed with Independent six times. None of the other five controls proposed the same drawing as Independent on a matching request. Keep every submission for grading.
+
 ## Submit both encodings
 
 The [submission command](../scripts/workshop/combination_players.py) takes the 49 observations and the frozen models. It has no option to supply a force table. In each of two fresh GPU processes it rebuilds the test activations from the checkpoint and scores the 480 prompts. The recording step checks the activation digests and every byte of the 322,560 output logits per encoding. It converts each ranked column back to the corresponding cut by two independent indexing methods. For example, if two output columns tie for first, the order of the **physical cuts** breaks the tie.

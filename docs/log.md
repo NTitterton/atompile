@@ -3901,3 +3901,7 @@ The [Balanced Gears reader](balanced-gears.md#compare-the-same-mass-under-two-in
 ## 2026-12-30 · Count the choices hidden by rounded descriptions
 
 The [Open Exchange prompts](open-exchange.md#can-the-designer-tell-the-chains-apart) fit within 1,280 tokens. The Spark checked 629,796 training tokens and 287,294 tokens in each test order, including every allowed continuation. Of the 114,207 legal evaluation trades, 2,727 share their pair of descriptions with a different legal trade in the same drawing. They occur on 124 of 440 starting geometries. All physical choices retain their own entries. The original and reversed orders have identical counts. There were 36 passing checks and one pending submission.
+
+## 2026-12-30 · Publish only the allowed draft observations before prediction
+
+The [observation phase](tooth-combinations.md#which-drawings-were-available-before-the-test) passed both orders of measurement on 32 installations with two angular grids each. The independent whole-gear check on the first one matched all 73,728 signed values. All seven sets of control choices are frozen. Every independent drawing differs from the draft in five to twelve positions, so none of the 49 candidate single repairs is among the 49 measured probes for that request. The public report includes both fitted model digests. Keep all other measurements private until the paired GPU submissions are complete.
