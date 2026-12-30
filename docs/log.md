@@ -4827,3 +4827,7 @@ The earlier guided models can override even a very strong physical preference. F
 ## 2026-12-30 · Freeze the three new generators
 
 On the Spark, sixteen checks passed, including a pilot drawing reconstructed in both move orders and the removal of a candidate when its inverse was possible on another gear. The check that reads the final menus waits for their creation. No new loads have been measured.
+
+## 2026-12-30 · Separate simulation from proposal
+
+The new measurement job enumerates the complete menu in both runs regardless of how the policies vote. Reading the comparison requires a digest of the nomination report for the same gear inventory. On the Spark 29 checks passed. Two checks await the new inventory and loads.
