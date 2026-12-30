@@ -4981,3 +4981,7 @@ The gallery opens locally and links the data, model, environment and AtomBench e
 ## 2026-12-30 · Keep the alternatives beside the seven repairs
 
 The five methods cast ten votes across two mass limits. Three of those votes repeat a physical drawing. Reconstructed all 247 legal moves and every nominated exchange directly from the frozen source IDs. The thirteen trims, seven children and one common driver account for 206,974 atoms. The reader preserves the full option table and assigns a measured child only to the seven chosen moves. The packager will attach the static grades and matched launches after the simulations finish. Reused the Gear Service launch reader and added a trailing-record check. The Spark passed 183 tests and skipped nine awaiting complete records.
+
+## 2026-12-30 · How often could one tooth fix a start?
+
+Repeated 3,229,696 launch estimates per pass in reverse traversal. For the 512 training drafts, 10,479 of 24,576 edits improve the pass count. With fallback, a random change would buy 1.278 more passes and a best change 5.709 on average. All 192 entries in the comparison table have observations. The 128 new drawings and 16 familiar examples supply only their starting masks. Alternative outcomes stay unmeasured until after the ballots are public.

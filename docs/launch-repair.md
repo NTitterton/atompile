@@ -24,6 +24,12 @@ At the nominal brake of 925 pN nm, use both motors, both directions and both sta
 
 Use the [20 fs interpolated estimates](indexed-motion.md#did-the-screen-catch-a-bad-start) with every second angular sample and every second lag. This makes it feasible to try all 48 edits on every training gear. Repeat with reversed traversal. Before any new choices, compute 3,229,696 estimates per pass, including the 144 new and familiar **drafts only**. Release all choices before measuring the other 884,736 starts per pass.
 
+## How much room is there for a repair?
+
+The 512 training drafts passed **54,121 of 65,536** estimated starts. Of 24,576 possible one-tooth changes, 10,479 increased the total. At least one edit helped on 505 drafts. With the fallback rule, a uniformly random change would add 1.278 passing starts per drawing in expectation. Trying all 48 and keeping the best result, including the original drawing, would add 5.709.
+
+The [training archive](../reports/launch-training.json) covers every combination of tooth, original cut and replacement. Each of the 192 entries in the fixed comparison table uses 107 to 157 drafts. Reversing the order on the Spark reproduced all 3,229,696 estimates. At this stage we measured only the original drafts for the other 144 requests.
+
 ## One move and one opposing choice
 
 Supervised GPT-OSS-120B learns the edit with most successes. Break ties by the greatest minimum change among the eight conditions, then the number of passes with a safety margin and finally the first action. Actions are ordered by tooth and then by the replacement digit.
