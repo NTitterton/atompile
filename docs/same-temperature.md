@@ -22,3 +22,23 @@ Compare Original → Half → Quarter to isolate the drive step. Half → Reheat
 Each new drive gets a fresh force engine. Repeat every drive in reverse order from an independent process on the Spark, comparing both samples and endpoint bytes. Recompute the internal forces and energy from final coordinates. A complete pass adds 324,000 integration steps, followed by another 324,000 for the repeat.
 
 These are three selected starting states from a published diagnostic. The results can expose timestep dependence. They cannot establish equilibrium, quantify the detection rate in a new sample or validate the force field.
+
+## Reproduce the drive comparison
+
+Use the [thermal build](warm-rim.md#reproduce-the-controls-and-trajectories) with both original passes available. Set `STARTS` to their parent folder, so that `$STARTS/warm-rim` contains `measure` and `repeat`. The runner also needs the same original static geometries there. Use `--library` for a nondefault serial LAMMPS location. Give `RUNS` a fresh path for all three gears.
+
+```sh
+script=scripts/workshop/thermal_repeat.py
+python "$script" inspect --starts "$STARTS"
+for gear in stock lighter reinforced
+do
+    for stage in measure repeat
+    do
+        python "$script" "$stage" --gear "$gear" --starts "$STARTS" --root "$RUNS"
+    done
+done
+python "$script" verify --starts "$STARTS" --root "$RUNS"
+python "$script" score
+```
+
+Use `record` before `verify` for a fresh report and sample file. The last command recomputes the scores and changes from scalar samples without invoking the force engine. The [reader](../src/atompile/same_temperature.py) checks the initial state identity, timing, work, energy accounting and previous decisions. `inspect` recalculates the first energy and forces before any new integrations.

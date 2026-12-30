@@ -4587,3 +4587,7 @@ The first energy check changed both preparation and drive step. To separate them
 ## 2026-12-30 · Recover both observers from the archive
 
 The Spark compared 19,026 sampled records, 126 dynamic endpoints and 60 static states in [Rim Signals](rim-signals.md). Reading the Parquet data produced exactly the original predictions of all seven observers. The 47 files total 117,317,852 bytes. All 96 focused tests passed. Publication still requires an independent read from the public branch.
+
+## 2026-12-30 · Recover the same atoms, velocities and internal forces
+
+The [restart check](same-temperature.md#reproduce-the-drive-comparison) recovered the exact generalized and Cartesian starting states on all three heated gears. It agreed on the initial energy, projected moment and velocities as well. The Spark passed 100 tests, including a stopped synthetic branch and the earlier step comparison in place of a new measurement. One test awaits both passes of the shorter drives.
