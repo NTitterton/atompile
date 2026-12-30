@@ -4997,3 +4997,7 @@ From commit f6be76f, matched all 4,649 regular files against the Git blob IDs, r
 ## 2026-12-30 · Verify each input to the tooth policies
 
 Encoded all 656 original requests on the Spark and independently regenerated the tokenizer record. Each has 357 tokens before padding. Checked the 17 causal query markers against the same legal token vocabulary, after the full set of starting observations. No alternative outcome enters a withheld prompt. Thirty-two tests passed. The remaining one needs fitted weights.
+
+## 2026-12-30 · Return after every successive push
+
+All four eight-carbon exchanges passed both 24-step paths in the repeated AIREBO experiment without preparation. The 29-site patch stayed within 0.53% of the distance between the two control shapes at every start and release. Edit 19 left 0.2085 millidegrees of twist margin. These were four screening discoveries. The trained choice remains at 15 of 48 steps and its untreated parent at 23. Fifteen tests passed on the Spark. The [ordered observations](repair-sequences.md#which-repairs-returned-on-every-step) include the first-step comparisons with the independent pushes.
