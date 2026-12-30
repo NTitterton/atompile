@@ -4807,3 +4807,7 @@ Reconstructed four example children from the two compact inventories and checked
 ## 2026-12-30 · Tooth Launches is public
 
 The WIP tooth-launches branch at 0a6d8b170b8545b5c417c1723c1b365a91a8a7b3 is public under CC BY 4.0 with source credits. Reading the tables anonymously reproduced the paired gain of seven. The Spark checked all 4,413 supplementary files and passed 96 registry and reader tests. Both layouts exercised 827 splits and 1,808 transfer estimates. V1 is unchanged.
+
+## 2026-12-30 · Probe the location shortcut
+
+The first guided self-play player chose eight-carbon moves on 439 of 440 test drawings. Its median estimated fill gain fell from 26,397.5 ppm in training to 244 on evaluation. Locked a diagnostic that varies just the strength field at 157 observed positions before running the new prompts. This is an exploratory follow-up to the published grades.
