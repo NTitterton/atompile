@@ -25,6 +25,8 @@ The [prompt generator](../src/atombench/interiors.py) builds exactly 96 UTF-8 JS
 
 Start with a sixteen-tooth follower and its 128 estimated outcomes. Change one tooth to one of the other three cuts. Moves are numbered 0–47 by increasing tooth index and then increasing new digit, skipping the current digit. A model may inspect the original result only. It gets one trial. Keep the edit only if the total number of passing starts increases. The score is the mean increase over **all 128** new drafts. Missing, duplicated and invalid answers receive zero gain. Report changes before fallback as well. A useful edit can still lose an opening the old gear had passed.
 
+The [portable reader](../src/atombench/launch.py) numbers the new test drafts `launch.000` through `launch.127` in the original panel order. Each bit in the starting mask corresponds to one condition and one opening, with bit number `8 × opening + condition`. Each line of the prompt lists the openings for one condition. When reporting reliability, count both gains and losses on accepted edits. For example, gaining three passing starts while losing two counts as one net gain.
+
 Keep the 16 repeated examples out of this comparison. Check [which words and rotations were excluded](launch-repair.md#which-drawings-can-the-model-see). The original player sees a bit grid for the draft. The condition choices of the opposing policy inform training. They do not alter which launches the evaluator checks. These scores use 20 fs interpolated estimates. Finer grids and direct contact checks are separate evidence.
 
 ## Evidence and reuse

@@ -4941,3 +4941,7 @@ Built and checked 125 files on the Spark (359,195,566 bytes). Recovered 726 stat
 ## 2026-12-30 · Change the teeth and keep the interior
 
 The Spark repeated 48 signed static pushes at 1,070 pN nm. Both tooth patterns on Free 92 and Ring 94 passed all eight tests per drawing. Search 296 recovered in every case but always twisted too far, with a minimum of 96.30 mdeg against the upper limit of 40. Free 92 is 2,696.087 Da lighter than Ring 94 for each pattern. This test isolates static compliance. The motion jobs are still running. The suite passed 42 checks with one waiting for the separate motion archive.
+
+## 2026-12-30 · Portable Launch scorer
+
+Reimplemented the tooth menu, pass masks, fallback, accepted losses and tie handling in the standard library. Each of the 128 possible single-bit patterns reproduced the original prompt body. Synthetic outcomes also reproduced the reference counters and kept the 16 examples separate. The Spark passed 23 tests with one awaiting the full experiment. The experiment still uses its original evaluator.
