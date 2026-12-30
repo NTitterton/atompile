@@ -4551,3 +4551,7 @@ The 96% free design passed [all 24 independent service cases](prepared-gears.md#
 ## 2026-12-30 · Can a repair start in the settled shape?
 
 All 88 new drawings preserve the original 952 displaced sites. The [local comparison](rim-patch.md) uses 406 pair distances within the 29 atoms that moved most. Test an initial shape prediction against both constant guesses. This check uses the original failure and the new drawings. The screen was running and one separate sequence appeared short. We had not looked at the repaired coordinates or the score table.
+
+## 2026-12-30 · Record the patch before scoring its movement
+
+Two runs on the Spark mapped all 952 sites on every edited drawing. The 406 distances within the most displaced set changed by 0.071159 Å RMS in the parent. Published [the assignments](rim-patch.md#reproduce-the-site-map) and verified the scorer on missing, ambiguous and conflicting observations. The suite passed 34 checks with two awaiting results.

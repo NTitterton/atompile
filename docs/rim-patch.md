@@ -17,3 +17,24 @@ A rigid shift can matter to the gear even when local distances stay unchanged. A
 Before using a repair’s first high negative push on sectors 0 and 4, look at the relaxed zero. Predict a return if it is B-like, a missed return if it is A-like and abstain for other shapes. Count abstentions and unresolved cases against the score out of 88. Compare with always predicting return and always predicting a miss. A separate twist limit still applies in [the full trial](return-exchange.md).
 
 Inspect the starting shape, held shape and return shape separately. An A-like start that ends B-like differs from a shape that was already B-like before loading. This comparison can distinguish those histories without identifying the mechanism. The 88 edits share a parent chosen for its missed return. They cannot establish predictive accuracy on a different gear.
+
+## Reproduce the site map
+
+Run the [builder](../scripts/workshop/rim_patch.py) from the repository root. Set `STATES` to the directory containing the [Service Loads states](service-loads.md#repeat-the-experiment) and later `return-exchange/screen`. The planning step reads only the earlier failure and the drawings. It requires the same root, atom labels and bonds as the [archive builder](gear-recovery.md).
+
+```sh
+job=scripts/workshop/rim_patch.py
+python "$job" plan --root "$STATES" --check
+```
+
+To create the [map](../reports/rim-patch-plan.json) in a fresh build, omit `--check`. It retains the original indices of all 952 sites, each repair’s ordered 29-site map and the digest of its complete assignment. Two passes on the Spark agreed on all 89 mappings. Pass the plan and screening digests after both complete repair measurements become available.
+
+```sh
+plan=$(sha256sum reports/rim-patch-plan.json | cut -d' ' -f1)
+screen=$(sha256sum reports/return-exchange-screen.json | cut -d' ' -f1)
+set -- --plan "$plan" --screen "$screen"
+python "$job" verify --root "$STATES" "$@"
+python "$job" table --tables "$TABLES" --manifest "$MANIFEST" "$@"
+```
+
+Substitute `record` for `verify` for a new measurement report. The last step uses the combined Gear Recovery archive. It checks the identities, forces and grades again and must recover the same table. The abstention and unresolved counts can overlap when the starting coordinates are missing.
