@@ -1,0 +1,191 @@
+"""Build the offline project site from an explicit set of checked-in files."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import io
+import posixpath
+import re
+import zipfile
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+GITHUB = "https://github.com/NTitterton/atompile"
+LANDING = "site/index.html"
+ASSETS = ("site/machines.js", "site/renderer.js", "site/workshop.js", "site/style.css")
+PAGES = (
+    LANDING,
+    "examples/assembly/carbon-map.html",
+    "examples/assembly/drives.html",
+    "examples/assembly/learned.html",
+    "examples/assembly/paths.html",
+    "examples/assembly/return.html",
+    "examples/assembly/settling.html",
+    "examples/benchmark/practice.html",
+    "examples/benchmark/review.html",
+    "examples/data/breakdown.html",
+    "examples/data/elements.html",
+    "examples/data/formulas.html",
+    "examples/data/matched.html",
+    "examples/data/pairs.html",
+    "examples/data/self-play.html",
+    "examples/data/tables.html",
+    "examples/drive/lab.html",
+)
+TERMS = (
+    "LICENSE",
+    "NOTICE.md",
+    "third_party/Diamond_Machine_Parts.LICENSE",
+    "third_party/Apache-2.0.txt",
+    "weights/NOTICE.md",
+)
+START = """nanoLLM · Atomic machines
+
+Extract the whole archive, then open index.html in a modern web browser.
+No web service, login, model download or connection is needed for the interactive examples.
+The pages use JavaScript. For a software renderer use a browser without WebGL.
+Drag, or focus the atomic drawing and use the arrow keys, +, - and Home.
+
+Links to GitHub and Hugging Face need a connection. Links within the gallery
+open the included viewers. HTML examples intended for practice contain public answers.
+See NOTICE.md and third_party/ for credits. The original CAD is by Tom Moore.
+All measurements are simulations. The camera is independent of the exported pose.
+"""
+
+
+def destination(path):
+    return path.removeprefix("site/")
+
+
+def source(key):
+    """Allow data under the project root only. No implicit inclusion by glob or link."""
+    name = ROOT / key
+    if ".." in Path(key).parts or name.resolve() != name or not name.is_relative_to(ROOT):
+        raise ValueError(f"Unexpected source {key}")
+    return name.read_bytes()
+
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.items = []
+
+    def handle_starttag(self, tag, attrs):
+        for k, value in attrs:
+            if k in {"srcset", "poster", "action", "srcdoc"}:
+                raise ValueError(f"Unreviewed dependency {tag}.{k}")
+            if value and k in {"src", "href"}:
+                self.items.append((tag == "a" and k == "href", value))
+
+
+def links(body):
+    parser = Links()
+    parser.feed(body)
+    parser.close()
+    return parser.items
+
+
+def page(path, ref):
+    body = source(path).decode("utf-8")
+    linked = set()
+    for anchor, link in links(body):
+        url = urlsplit(link)
+        if link.startswith("#"):
+            continue
+        if url.scheme or url.netloc:
+            if not anchor or url.scheme != "https" or not url.netloc:
+                raise ValueError(f"Nonlocal dependency {path} {link[:90]}")
+            continue
+        if not re.fullmatch(r"[a-zA-Z0-9_./-]+", url.path) or url.path.startswith("/"):
+            raise ValueError(f"Unexpected URL {path} {link[:90]}")
+        key = posixpath.normpath(posixpath.join(posixpath.dirname(path), url.path))
+        tail = link[len(url.path) :]
+        if key in PAGES or key in ASSETS:
+            linked.add(key)
+            updated = posixpath.relpath(
+                destination(key), posixpath.dirname(destination(path)) or "."
+            )
+        elif (
+            anchor
+            and key.endswith((".md", ".json"))
+            and not key.startswith("../")
+            and (ROOT / key).is_file()
+        ):
+            updated = f"{GITHUB}/blob/{ref}/{key}"
+        else:
+            raise ValueError(f"Unlisted dependency {path} {link[:90]}")
+        if updated != url.path:
+            for quote in ('"', "'"):
+                for attr in ("href=", "src="):
+                    # Preserve all authored example data and scripts.
+                    base = attr + quote
+                    body = body.replace(base + link + quote, base + updated + tail + quote)
+    body = body.replace(f"{GITHUB}/blob/main/", f"{GITHUB}/blob/{ref}/")
+    local = {destination(k) for k in linked}
+    for _, link in links(body):
+        url = urlsplit(link)
+        if url.scheme or link.startswith("#"):
+            continue
+        if (
+            posixpath.normpath(posixpath.join(posixpath.dirname(destination(path)), url.path))
+            not in local
+        ):
+            raise ValueError(f"Link rewrite failed in {path}")
+    return body.encode("utf-8"), linked
+
+
+def build(ref="main"):
+    if not re.fullmatch(r"main|[0-9a-f]{40}|v[0-9]+\.[0-9]+\.[0-9]+", ref):
+        raise ValueError("Use main, a full commit ID or a version tag")
+    todo = {LANDING}
+    entries = {}
+    while todo:
+        key = todo.pop()
+        if destination(key) in entries:
+            continue
+        if key in PAGES:
+            data, linked = page(key, ref)
+            todo.update(linked)
+        else:
+            data = source(key)
+            if key == "site/workshop.js":
+                data = data.replace(b"/blob/main/docs/", f"/blob/{ref}/docs/".encode())
+        entries[destination(key)] = data
+    if set(entries) != {destination(k) for k in (*PAGES, *ASSETS)}:
+        raise ValueError("Unreachable gallery asset")
+    for name in TERMS:
+        entries[name] = source(name)
+    entries["START.txt"] = (START + "\n" + GITHUB + "/tree/" + ref + "\n").encode("utf-8")
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w") as zf:
+        for name, raw in sorted(entries.items()):
+            info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            zf.writestr(info, raw, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+    return out.getvalue()
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("output", type=Path)
+    cli.add_argument("--revision", default="main", help="GitHub revision for online study links")
+    cli.add_argument("--verify", action="store_true", help="Rebuild and compare an existing zip")
+    args = cli.parse_args()
+    if args.output.suffix != ".zip":
+        cli.error("Use a .zip file")
+    data = build(args.revision)
+    if args.verify:
+        if args.output.read_bytes() != data:
+            cli.error("Archive differs")
+    else:
+        with args.output.open("xb") as stream:
+            stream.write(data)
+    print(hashlib.sha256(data).hexdigest(), len(data), args.output.name)
+
+
+if __name__ == "__main__":
+    main()

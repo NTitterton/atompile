@@ -224,7 +224,9 @@ A useful result improves the chance of passing every start while retaining deliv
 
 ## A public site for AtomPile and the machines
 
-The next product goal is one site where someone can **see a machine, try it, and trace the result back to its data and model**. The [machine gallery](examples/assembly/README.md) brings together the drawings, measurements and offline replays for a first set of examples. A hosted version remains on the roadmap.
+The [offline site](site/README.md) brings the model, data, benchmark and 21 atomic drawings together. Visitors can inspect the two gears, zoom in on one tooth, look through the middle of a wheel and download a drawing with its measurements. Each export credits the original CAD. [The illustrated studies](examples/assembly/README.md) show why the designs differ. A hosted version remains on the roadmap.
+
+The [motion replay plan](docs/gallery-motion.md) fixes a matched pair of launches per measured drawing before bringing those examples into the gallery. A full deployment should give each public release a permanent, reproducible URL.
 
 | Section | What a visitor can do |
 | --- | --- |

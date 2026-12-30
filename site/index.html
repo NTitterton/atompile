@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore hydrocarbon gears atom by atom, compare simulated performance and test models with AtomBench.">
+  <meta name="color-scheme" content="light">
+  <title>nanoLLM · Atomic machines</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="machines.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="workshop.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to machines</a>
+  <div hidden>
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="m8 10-5 0V5m.3 5A9 9 0 1 1 4 16"/></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 16c-4-.7-6-2-6-4 0-2.6 4.5-5 10-5s10 2.4 10 5-4.5 5-10 5m3-3-3 3 3 3"/><circle cx="12" cy="7" r="2.4" fill="currentColor"/></symbol>
+      <symbol id="mark" viewBox="0 0 36 36">
+        <g fill="currentColor" stroke="none">
+          <circle cx="18" cy="18" r="5.6"/>
+          <circle cx="18" cy="4.8" r="4.1"/><circle cx="18" cy="31.2" r="4.1"/>
+          <circle cx="6.57" cy="11.4" r="4.1"/><circle cx="29.43" cy="11.4" r="4.1"/>
+          <circle cx="6.57" cy="24.6" r="4.1"/><circle cx="29.43" cy="24.6" r="4.1"/>
+        </g>
+        <path d="M18 5v26M6.57 11.4l22.86 13.2M6.57 24.6l22.86-13.2" stroke-width="2.6"/>
+      </symbol>
+    </svg>
+  </div>
+  <header class="page cap">
+    <a href="#top" class="brand" aria-label="nanoLLM home"><svg aria-hidden="true"><use href="#mark"/></svg>nanoLLM</a>
+    <nav aria-label="Project">
+      <a href="#inspect">Machines</a>
+      <a href="#model">Model</a>
+      <a href="#benchmark">AtomBench</a>
+      <a href="#data">AtomPile</a>
+    </nav>
+    <a class="external" href="https://github.com/NTitterton/atompile">GitHub <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+  </header>
+  <main id="main">
+    <noscript>Open this page with JavaScript enabled to rotate and export the drawings. The <a href="https://github.com/NTitterton/atompile/tree/main/examples/assembly">illustrated machine catalog</a> is also available.</noscript>
+    <section id="machines" class="page stage" aria-labelledby="title">
+      <div class="narrative" id="intro">
+        <p class="eyebrow"><i></i> Atomic design lab</p>
+        <h1 id="title">Machines,<br><em>atom by atom.</em></h1>
+        <p class="lede">How light can a gear get before it stops working? We train GPT-OSS-120B to edit carbon structures and test its choices in simulation.</p>
+        <div class="actions">
+          <a href="#inspect" class="button primary">Inspect the gears <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="textlink" href="../examples/benchmark/practice.html">Try AtomBench <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </div>
+      </div>
+      <div class="narrative" id="inspector" hidden>
+        <a class="back" href="#top"><svg aria-hidden="true" class="prev"><use href="#arrow"/></svg> Overview</a>
+        <div class="control">
+          <label for="drawing" class="eyebrow">Machine gallery</label>
+          <select id="drawing"></select>
+        </div>
+        <p id="caption"></p>
+        <a href="#tests" id="inspect-result" class="textlink">Check the load test <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <dl class="stats">
+          <div><dt>Pair mass</dt><dd id="mass"></dd></div>
+          <div><dt>Atoms</dt><dd id="atoms"></dd></div>
+          <div><dt>Bonds</dt><dd id="bonds"></dd></div>
+        </dl>
+        <div class="actions">
+          <button type="button" class="button primary" id="download">Get coordinates <svg aria-hidden="true"><use href="#save"/></svg></button>
+          <a class="textlink" id="source" href="https://github.com/NTitterton/atompile/blob/main/docs/service-loads.md">Study <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </div>
+        <p class="small" id="export-note">ZIP with XYZ, bonds, setup, measurements and credits</p>
+      </div>
+      <div id="plate" role="group" aria-labelledby="shape">
+        <div class="viewport">
+          <div class="frame" id="viewport" tabindex="0" role="group" aria-label="Atomic drawing. Rotate with arrow keys. Plus and minus zoom. Home resets the camera." aria-describedby="legend"></div>
+          <div class="hint"><svg aria-hidden="true"><use href="#orbit"/></svg> Drag to rotate</div>
+          <div class="zoom-tools">
+            <button type="button" id="zoom-in" aria-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+            <button type="button" id="zoom-out" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+            <button type="button" id="reset-view" aria-label="Reset camera"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+          </div>
+          <div class="scale" aria-hidden="true"><span id="bar-length"></span><span id="bar-text">2 nm</span></div>
+        </div>
+        <div class="readout">
+          <div class="selected" aria-live="polite" aria-atomic="true"><span class="number" id="counter">01 / 21</span><strong id="shape">Free 92</strong><span id="material">14,939 atoms</span></div>
+          <div class="paging">
+            <button id="prev" type="button" aria-label="Previous design"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button id="next" type="button" aria-label="Next design"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <div id="camera" hidden>
+          <div class="tools">
+            <div role="group" aria-label="View" class="switches">
+              <button type="button" data-view="pair" aria-pressed="true">Pair</button>
+              <button type="button" data-view="face" aria-pressed="false">Face</button>
+              <button type="button" data-view="slice" aria-pressed="false">Slice</button>
+              <button type="button" data-view="teeth" aria-pressed="false">Teeth</button>
+            </div>
+            <label><input type="checkbox" id="elements"> By element</label>
+          </div>
+        </div>
+        <p class="small" id="legend" hidden>Blue driver, orange follower. Reference pose.</p>
+      </div>
+    </section>
+    <section class="page shapes" aria-labelledby="families">
+      <div>
+        <p class="eyebrow">New interiors</p>
+        <h2 id="families">What holds<br>the rim <em>up?</em></h2>
+        <p>Keep the shaft and teeth. Change the pattern of carbon between them. These are the first eligible wheels in three families of a 96-wheel test.</p>
+        <a class="textlink" href="https://github.com/NTitterton/atompile/blob/main/docs/bounded-chains.md">Read the experiment <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+      </div>
+      <div class="plates" aria-label="Central slices of the followers at the same scale">
+        <a href="#slice-spiral.000" data-section="spiral.000"><canvas width="580" height="580" role="img" aria-label="Curved openings turn with distance from the shaft."></canvas><span>Spiral <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+        <a href="#slice-vault.000" data-section="vault.000"><canvas width="580" height="580" role="img" aria-label="Cuts shift as they pass through the thickness of the gear."></canvas><span>Vault <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+        <a href="#slice-fork.000" data-section="fork.000"><canvas width="580" height="580" role="img" aria-label="Branching supports reach toward the gear rim."></canvas><span>Fork <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+        <p class="small">Open a drawing to inspect the central slice. These shapes came from a geometric search. GPT-OSS then chose where to move carbon.</p>
+      </div>
+    </section>
+    <section class="plate-test" id="tests">
+      <div class="page">
+        <p class="eyebrow"><span>01</span> The load test</p>
+        <div class="duet">
+          <div>
+            <h2>How far does<br>the rim <em>bend?</em></h2>
+            <p>The large gear alone has to twist between 20 and 40 millidegrees, then spring back. We push on four opposing pairs of sectors in both directions. All eight tests have to pass.</p>
+            <p>Change the load to find the lightest passing pair among ten candidates with the same teeth. A static pass says nothing about how long a gear will turn.</p>
+            <a class="textlink" href="../examples/assembly/paths.html">See how the holes were cut <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <div id="measurements">
+            <div class="tools">
+              <label for="subject">Drawing</label>
+              <select id="subject"></select>
+            </div>
+            <div class="tools" id="loads">
+              <span id="load-unit">Load in pN nm</span>
+              <div role="group" aria-labelledby="load-unit" class="switches">
+                <button type="button" data-load="875" aria-pressed="false">875</button>
+                <button type="button" data-load="1070" aria-pressed="true">1,070</button>
+                <button type="button" data-load="1265" aria-pressed="false">1,265</button>
+              </div>
+            </div>
+            <p class="verdict" id="verdict" role="status"></p>
+            <div id="forces" aria-label="Signed twist and recovery"></div>
+            <p class="small" id="notes"></p>
+            <a class="textlink" id="subject-link" href="#gear-free-92">Inspect Free 92</a>
+            <button class="textlink" type="button" id="lightest"><span id="lightest-label">Find the lightest passing pair</span> <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="field-notes">
+          <p><strong>Free 92</strong> uses nine uneven openings. At 1,070 pN nm it passed all eight static tests, using 2.11% less pair mass than the lightest passing design with repeated holes.</p>
+          <div class="further">
+            <a href="../examples/assembly/carbon-map.html">Move eight carbons <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+            <a href="../examples/assembly/return.html">Watch a release <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+            <a href="../examples/assembly/drives.html">Compare two drives <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="page topic" id="model">
+      <p class="eyebrow"><span>02</span> The model</p>
+      <div class="duet">
+        <div>
+          <h2>Training <em>both sides.</em></h2>
+          <p>The designer proposes a machine. An opponent looks for a starting position or a load that breaks it. Both learn from the outcomes.</p>
+          <p>We taught GPT-OSS-120B to choose placements from worked examples, then ran <strong>1,248,768 duels</strong>. Self-play helped the most on moving gears. On bearings, the supervised model kept the lead.</p>
+          <div class="actions">
+            <a class="button primary" href="https://huggingface.co/nicktitterton/nanollm">Get the adapters <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+            <a class="textlink" href="../examples/assembly/learned.html">Replay a choice <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="model-readout">
+          <h3>First proposals that passed</h3>
+          <label for="task">Held-out task</label>
+          <select id="task"><option>Moving gears</option><option>Stationary gears</option><option>Bearings</option></select>
+          <div id="bars" aria-live="polite"></div>
+          <p class="small" id="model-detail"></p>
+          <a class="textlink" href="https://github.com/NTitterton/atompile/blob/main/docs/training.md">Training protocol <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="benchmark" class="dark">
+      <div class="page">
+        <p class="eyebrow"><span>03</span> AtomBench</p>
+        <div class="duet">
+          <div>
+            <h2>Take the <em>test.</em></h2>
+            <p>Maximize torque under a mass limit. Find the smallest compliant gear. Predict a failed start. Try 384 public questions across seven events, then compare the recorded players.</p>
+            <p>The practice results include familiar questions. The two transfer studies separately ask for one change to a new wheel or a new pattern of teeth.</p>
+            <div class="actions">
+              <a class="button primary" href="../examples/benchmark/practice.html">Answer a question <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="textlink" href="https://github.com/NTitterton/atompile/blob/main/docs/atombench.md">Run your model <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+            </div>
+          </div>
+          <div>
+            <h3>Moving carbon at the same mass</h3>
+            <table>
+              <caption>Exchange · 48 practice questions · original order</caption>
+              <thead><tr><th scope="col">Player</th><th scope="col">Game score</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Inkling base</th><td>0.296</td></tr>
+                <tr><th scope="row">GPT-OSS base</th><td>0.333</td></tr>
+                <tr><th scope="row">Sectors supervised</th><td>0.434</td></tr>
+                <tr><th scope="row">Sectors self-play</th><td>0.488</td></tr>
+                <tr><th scope="row">Engineering estimate</th><td>0.780</td></tr>
+              </tbody>
+            </table>
+            <p class="small">Half the score rewards the fraction of improved sectors. The other half requires all eight to improve. Trained rows average three seeds.</p>
+            <a class="textlink" href="../examples/benchmark/review.html">Review every question <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="page topic" id="data">
+      <p class="eyebrow"><span>04</span> AtomPile</p>
+      <div class="duet">
+        <div>
+          <h2>Inside the <em>data.</em></h2>
+          <p>The largest public edition holds <strong>36,028,913 atomistic frames</strong> in 42.85 GB. Smaller collections include design programs, forces, failed starts and repairs.</p>
+          <p>The source collection spans 2.268 TB of verified inputs. Editions overlap. Training used selected examples. Check each source’s reuse terms before redistributing a table.</p>
+          <div class="actions">
+            <a class="button primary" href="../examples/data/tables.html">Browse the tables <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="textlink" href="https://huggingface.co/datasets/nicktitterton/atompile">Hugging Face <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+          </div>
+        </div>
+        <div class="directory">
+          <h3>Start small</h3>
+          <a href="../examples/data/breakdown.html">Explore the collection <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="../examples/data/elements.html">Find an element <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="../examples/data/self-play.html">Follow a training example <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="../examples/drive/lab.html">Try the drive environment <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://github.com/NTitterton/atompile/blob/main/RELEASE.md">Read the release guide <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="page">
+    <p>Simulations only. These drawings have no experimental validation. Based on Tom Moore’s <a href="https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3">Diamond Machine Parts</a>.</p>
+    <div>© 2026 Nick Titterton · <a href="https://github.com/NTitterton/atompile/blob/main/NOTICE.md">Credits and licenses</a></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+"""Test the portable gallery in a clean directory, away from the simulator or a web service."""
+
+import io
+import posixpath
+import shutil
+import zipfile
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import pytest
+
+from scripts import build_gallery as site
+
+
+def test_release(tmp_path, monkeypatch):
+    # Stage a stand-alone set of inputs. Include one unlisted file to catch accidental recursion.
+    orig = site.ROOT
+    for key in (*site.PAGES, *site.ASSETS, *site.TERMS):
+        source = orig / key
+        (tmp_path / key).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, tmp_path / key)
+        if key not in site.PAGES:
+            continue
+        for _, link in site.links(source.read_text()):
+            url = urlsplit(link)
+            if url.scheme or not url.path.endswith((".md", ".json")):
+                continue
+            local = posixpath.normpath(posixpath.join(posixpath.dirname(key), url.path))
+            assert local and not local.startswith(("/", "../")) and (orig / local).is_file()
+            target = tmp_path / local
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.touch()
+    monkeypatch.setattr(site, "ROOT", tmp_path)
+    (tmp_path / "site/unpublished.txt").write_text("missing from the zip")
+    archive = site.build("v1.0.0")
+    assert site.build("v1.0.0") == archive
+    with zipfile.ZipFile(io.BytesIO(archive)) as z:
+        assert z.testzip() is None
+        assert len(z.namelist()) == len(set(z.namelist()))
+        assert set(z.namelist()) == {
+            "START.txt",
+            *site.TERMS,
+            *(site.destination(f) for f in (*site.ASSETS, *site.PAGES)),
+        }
+        assert b"examples/assembly/paths.html" in z.read("index.html")
+        assert b"blob/v1.0.0/docs/" in z.read("workshop.js")
+        for p in site.PAGES:
+            name = site.destination(p)
+            for clickable, link in site.links(z.read(name).decode()):
+                if link.startswith("#"):
+                    continue
+                url = urlsplit(link)
+                if url.scheme:
+                    assert clickable and url.scheme == "https"
+                else:
+                    target = posixpath.normpath(posixpath.join(posixpath.dirname(name), url.path))
+                    assert target in z.namelist()
+        for f in site.TERMS:
+            assert z.read(f) == (orig / f).read_bytes()
+
+
+def test_reject_source_injection(monkeypatch, tmp_path):
+    for ref in ("../example", "v1", "main/", "main?"):
+        with pytest.raises(ValueError):
+            site.build(ref)
+    monkeypatch.setattr(site, "ROOT", tmp_path)
+    p = tmp_path / "example.html"
+    for url in ("https://example.org/app.js", "//example.org/tracker", "../local-data", "bad.html"):
+        p.write_text(f'<script src="{url}"></script>')
+        with pytest.raises(ValueError):
+            site.page(p.name, "main")
+    if hasattr(Path, "symlink_to"):
+        (tmp_path / "linked").symlink_to(p)
+        with pytest.raises(ValueError):
+            site.source("linked")

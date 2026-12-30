@@ -1,0 +1,49 @@
+# nanoLLM offline gallery
+
+Open [index.html](index.html) in a browser **from a local copy**. GitHub’s code viewer displays HTML source. You can also build the portable site below. It runs without an account, model download or local server.
+
+- Choose **Inspect the gears**. Drag the assembly or focus it and use the arrow keys. Use + and − for zoom, then Home to reset.
+- Switch among Pair, Face, Slice and Teeth. A slice shows atom centers within 3.5 Å of the follower’s midplane. By element uses charcoal for carbon and white for hydrogen. The shaded spheres are drawing symbols. The scale bar measures distances in the plane of the screen.
+- Select **Get coordinates** for the complete pair, even from a close-up. The ZIP contains the atoms in XYZ format, a tab-separated bond list, settings and measurements in JSON, and credits. The export always uses the reference pose.
+- Change the load to see the eight twist and recovery tests. **Find the lightest passing pair** compares the ten candidates with tooth profile 963 and excludes the two calibration controls. The comparison can be empty.
+- Continue to **AtomBench** for offline practice, **AtomPile** for the table browser and **Model** to compare saved performance on different kinds of requests. External study and download links need a connection.
+
+## Which drawings are included?
+
+| Study | Pairs | What to compare |
+| --- | ---: | --- |
+| [Service Loads](../docs/service-loads.md) | 12 | Five mass budgets, regular and free openings, two calibration controls and three torque settings |
+| [Crossed Gears](../docs/crossed-gears.md) | 6 | Three bodies with identical or individually varied tooth cuts, at 1,070 pN nm |
+| [Bounded Chains](../docs/bounded-chains.md) | 3 | The first eligible spiral, vault and fork. These are unedited parents for the model’s exchange decisions. No static compliance scores are assigned here. |
+
+**Free 92** names an original budget. The indexed and uniform tooth versions weigh 416.608 Da more than their profile 963 parent. The solid reference also has trimmed teeth. It weighs 136,335.168 Da. The absolute mass includes both rotors and all hydrogens. The push and release tests use the large rotor alone.
+
+All 336 signed tests remain in the [source records](../reports/service-loads.json) and [crossed results](../reports/crossed-loads.json). A loaded position by itself is insufficient. The test needs a valid unloaded reference too. There are 29 invalid comparisons, including 23 where the solver resolved the loaded state but lacked a valid reference. These never contribute a passing case. See [the motion protocol](../docs/gallery-motion.md) for how the same drawings are tested in a separate rigid simulation.
+
+## What is in a download?
+
+The viewer stores shared atom coordinates at the original 64-bit precision. Zero-based bond indices address the XYZ rows in order, first the S8 driver and then the H16 follower. Atom types and adjacency come from the measured drawings. They do not specify bond orders. The original driver contains 864 carbon sites with three neighbours and all the other carbons have four. The follower includes hydrogen caps after editing. Each follower carbon has four neighbours.
+
+The common pose uses a driver angle of zero, a follower angle of π + 5.5 × 2π / 16, a shaft separation of 81.5 Å and an axial displacement of −5.75 Å. This makes visual comparisons possible with a shared camera. Use the coordinates as a drawing. They do not include velocities, force labels or relaxation. For analysis, consult the source and conditions in `machine.json`.
+
+## Build a portable copy
+
+From the project root, use Python 3.11 or later. The builder uses the standard library and will not overwrite a file. Extract the ZIP and open `index.html`. Keep the remaining files beside it.
+
+```sh
+python scripts/build_gallery.py gallery.zip
+python scripts/build_gallery.py gallery.zip --verify
+```
+
+The [packager](../scripts/build_gallery.py) includes the page, 16 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`. The check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
+
+## Rebuild the drawings
+
+Use the [reference CAD and build environment](../AGENTS.md#checks), including the measured starting records in this checkout. Rebuilding [the geometry](../scripts/workshop/gallery.py) checks the recorded masses, fixed placements, original rosters, signed tests and candidate inventory. It does not run a new molecular dynamics calculation.
+
+```sh
+python scripts/workshop/gallery.py --check
+python -m pytest -q tests/test_gallery.py tests/test_build_gallery.py
+```
+
+The drawings derive from [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3) by Tom Moore. Retain the [MIT notice](../third_party/Diamond_Machine_Parts.LICENSE). New measurements and annotations © 2026 Nick Titterton, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code under [MIT](../LICENSE). Keep the [source terms](../NOTICE.md) with any copy.

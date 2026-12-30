@@ -4973,3 +4973,7 @@ After publishing the two ballots at `83f18f6856fc7fd7fc2fc859bfae0db95a032326`, 
 ## 2026-12-30 · One exchange per wheel in AtomBench
 
 The portable scorer now includes all 96 Interiors problems and 1,920 edits. It checks 5,952 decisions across both inference paths and the two physical grids. A fresh installation with no training packages reproduced 44 of 96 passes and a 0.27180 score for the engineering prior. The first self-play seed passed 43 of 96. The export and decision recorder read only the original input data. Two isolated Spark builds of the 1,719,953-byte Python program matched exactly. The 87 focused tests passed. Retained the original CAD license and included the notices at the root of the archive.
+
+## 2026-12-30 · Inspect the drawings used in the experiments
+
+The gallery opens locally and links the data, model, environment and AtomBench examples. Kept every atom and edge in the 21 downloadable reference poses. The 42 load panels account for all 336 signed comparisons, including 29 invalid ones. The Spark passed 23 focused checks with two pending the full motion records. In offline Chromium both renderers passed camera, navigation and width checks. The browser loaded all 17 pages and recovered every coordinate, bond and grade from the downloads or controls. Home restored the exact camera. Two screenshots of that view differed by 0.00005 channel levels on average, compared with over 19 levels after one arrow key. Fixed the replay protocol for two launches per measured gear pair before joining any motion scores.

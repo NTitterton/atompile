@@ -1,5 +1,7 @@
 # A gallery of atomic machines
 
+[Inspect 21 machines in 3D](../../site/README.md) · [Check two launches per drawing](../../docs/gallery-motion.md)
+
 [Shaping the spokes](#what-shape-does-a-search-keep) · [Changing the mass limit](#when-do-regular-openings-win) · [Before and after one push](#does-one-push-change-the-gear) · [Moving eight carbons](#can-a-repair-keep-the-original-shape) · [Repairing a gear](#how-much-material-must-go-back) · [Driving a load](#put-the-gears-to-work) · [Changing the teeth](#which-teeth-matter) · [Try the benchmark](../benchmark/README.md)
 
 The drawings here come from atomic coordinates derived from Tom Moore’s [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3). All tests are simulations. Open the linked viewers from a local checkout to change a design or replay a load. The pictures and studies are also readable directly on GitHub.

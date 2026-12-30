@@ -6,7 +6,7 @@
 
 | Goal | Start here | Then try |
 | --- | --- | --- |
-| See the machines | [Machine gallery](../examples/assembly/README.md) · [Watch a gear evolve](../examples/assembly/evolution.html) | [Find a gear under budget](machine-catalog.md) · [Compare load paths](load-paths.md) · [Practice events](machine-practice.md) |
+| See the machines | [3D gallery](../site/README.md) · [Replay method](gallery-motion.md) · [Machine gallery](../examples/assembly/README.md) · [Watch a gear evolve](../examples/assembly/evolution.html) | [Find a gear under budget](machine-catalog.md) · [Compare load paths](load-paths.md) · [Practice events](machine-practice.md) |
 | Compare designers | [AtomBench](atombench.md) · [Two transfer tests](atombench-transfer.md) · [Try the practice questions](../examples/benchmark/README.md#try-it-yourself) · [Read the event scores](machine-practice.md#what-did-the-models-get-right) | [Score your own answers](practice-tables.md#score-a-submission) · [Reorder the options](practice-pairs.md#which-machines-did-the-models-prefer) |
 | Train on AtomPile | [Structure and label guide](data.md) · [Elements and formulas](formulas.md) | [Export a sample to ASE](data.md#export-a-labeled-sample-for-ase) or read a [few tables](../RELEASE.md#download-selected-tables) |
 | Use the language model | [Base model comparison](comparison.md) · [Seven v1 adapters](training.md#how-the-seven-adapters-fit-together) · [Motor Repair](motor-league.md#get-the-released-motor-adapter) | [Run a new design on the Spark](training.md#run-one-design-on-the-spark) or [replay on CPU](full-turns.md#replay-gpt-oss-on-a-cpu) |

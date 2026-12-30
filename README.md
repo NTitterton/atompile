@@ -2,13 +2,15 @@
 
 **Can a language model design a lighter machine, atom by atom, and still make it turn?** We train GPT-OSS-120B to choose mountings and edit hydrocarbon gears. In self-play a second policy looks for a load or a starting position that breaks the design. AtomBench compares their choices with the original model, physical estimates and search.
 
-[See the machines](examples/assembly/README.md) · [Run a benchmark](docs/atombench.md) · [Get AtomPile](https://huggingface.co/datasets/nicktitterton/atompile) · [Get the adapters](https://huggingface.co/nicktitterton/nanollm) · [Study index](docs/INDEX.md)
+[Open the 3D gallery](site/README.md) · [See the studies](examples/assembly/README.md) · [Run a benchmark](docs/atombench.md) · [Get AtomPile](https://huggingface.co/datasets/nicktitterton/atompile) · [Get the adapters](https://huggingface.co/nicktitterton/nanollm) · [Study index](docs/INDEX.md)
 
 [![A blue eight-tooth gear meshes with a larger orange gear. Thin branching supports connect the hub to a hollow rim. The scale bar is two nanometres.](examples/assembly/compact-cd.png)](docs/balanced-rim.md#one-repair-clears-both-limits)
 
 *Restoring two carbon chains produced the lightest passing control in a [68-drawing static test](docs/balanced-rim.md), at 112,412.754 Da. It passed only [21 of 64 starts](docs/compact-drive.md) at its better spacing. All results here are simulations.*
 
 ## Try it
+
+Open [the project site](site/index.html) from a local copy. Rotate 21 pairs, cut through a wheel, inspect where it bends and download the atoms, bonds and test results. To share just the site, [build an offline ZIP](site/README.md#build-a-portable-copy).
 
 From a checkout with Python 3.11–3.13, use the standard library to read a question, score a recorded player and check the archived results.
 

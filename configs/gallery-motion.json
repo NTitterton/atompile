@@ -1,0 +1,48 @@
+{
+  "version": "gallery-motion-1",
+  "purpose": "Replay two named torque starts for every drawing in the static gallery with a matched service motion test. Keep the settings the same even if an example fails.",
+  "sources": {
+    "configs/service-motion.json": "59bed7d9acecbe8130f586c97742cf906d8f18c148cdd0fbffa7ae118a313818",
+    "configs/crossed-gears.json": "4a9ac6543f87ccb2c89511c1570b8b0e26572f1b3bb8d68b4a261c5eaf6d06de",
+    "reports/crossed-gears-plan.json": "317b2dad4c3cc8813e2cf913ab4c07f9e2c6ace6f35105c3d546455fa08f1fa1",
+    "src/nanollm/transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+    "src/nanollm/transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+    "src/nanollm/workshop/tooth_rows.py": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+    "scripts/workshop/service_motion.py": "6cbb9bd89f79ed703e8f2a0e237f32ea72a918e5f307d5998b5115da1f048e68",
+    "scripts/workshop/crossed_motion.py": "2fcb89e74c469d7c11e59a0f2989c9ed10f16cd242da8840b2fbebf9e726e8d1",
+    "site/machines.js": "e805cf6ad7248f163bd9dc0cd192cc6830bd68eef3b78bc09af53e8fdb8d51e6"
+  },
+  "observations": {
+    "service-motion": 12,
+    "crossed-motion": 6
+  },
+  "conditions": [
+    "moving_forward",
+    "cold_forward"
+  ],
+  "motor": "torque",
+  "position": 0,
+  "driver_tooth": 0,
+  "register": 5,
+  "span_A": 81.5,
+  "axial_A": -5.75,
+  "step": "1.25fs",
+  "dt_ps": 0.00125,
+  "pitch_ps": 42,
+  "pitches": 16,
+  "torque_pN_nm": 535,
+  "brake_pN_nm": 1070,
+  "supply_cap_eV": 80,
+  "support_nN": 8,
+  "times": "One sample every 1,050 integration steps, including the initial point and the final step even on early termination. Use only actual solver states. A failure to seat has no trajectory.",
+  "stride": 1050,
+  "columns": [
+    "time_ps",
+    "driver_rad",
+    "follower_from_pose_rad",
+    "load_work_eV"
+  ],
+  "pose": "Stored atoms correspond to driver angle zero and follower angle pi + (5 + 0.5) * 2*pi / 16. Rotate each about its own fixed shaft. Retain the measured seating offset.",
+  "checks": "Match the complete scalar records of both example runs byte-for-byte against the published releases before displaying a motion verdict. Require two equal full trace digests in separate runs. The full launch count requires both 5 fs and 1.25 fs successes on the same start.",
+  "interpretation": "Rigid-body trajectories with a viscous brake at nominal speed. Static deformation and recovery are measured separately. Exclude three exchange-only examples from playback."
+}
