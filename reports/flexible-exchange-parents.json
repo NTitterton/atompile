@@ -1,0 +1,218 @@
+{
+  "version": "flexible-exchange-parents-1",
+  "rules": "8a88c873a9838de10a1e81bfe7f22e22de8ab183e332c65dba52137365d2cba8",
+  "source": {
+    "atompile.flexible_exchange": "69e8b330beafccbacdc3cb13cb8c32621bb78d4f4b427cf4338e66d4f8fa4ac1",
+    "atompile.exchange_strategy": "63e9e63a7c1a587946bc4b8bbc588258fc684413b1ae7ef1535a79087047756f",
+    "atompile.open_exchange": "8c62d46c92289d608a556928ae731018a7c7c97a7bc14b6787f02c29509b08c3",
+    "atompile.exchange_choices": "ade1ddb34aec46b55d50f4a6946038474223b3ff0b0a7ecf44b16ee0efc9ae0e",
+    "atompile.exchange_panels": "c700d4cd9514a2438ce64ea5e871da441ead236abfec206372519f822be833ee",
+    "atompile.sector_flex": "342ae6d9bc719fdeb9035614569dd8425d4cc59a6dc702dcb4b34cd81eccf998",
+    "atompile.rim_recovery": "e2dae931a4a5e3b4c68054e1d9e78d54447a4d651a960b6dca7320205baf3084",
+    "nanollm.workshop.flex_panel": "b0c85fced61e7a310b4226ea22ad916e1941086b820c685e13c4340e09c000a6",
+    "nanollm.workshop.chain_pairs": "a92b29ff3f616f81038f87cfff87d0052b150dcda999ba84084cabc76e8a7a4e",
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "nanollm.workshop.patches": "ea3978f18f921b1e66dc0d93903e603a415716753cf8e503f00201751d2c44a6",
+    "nanollm.workshop.sector_inputs": "536792abd94521f1b4c4dcbda77c54317cf43436a503c89156769a732b92fc14",
+    "nanollm.workshop.flexible_exchange": "62a5ebbfffff1557f948e3fc0b7b0c40e202ede95cbb968553891d7a362b521d"
+  },
+  "inventory": "e7757a661b38f943ba8f8346dddd049f4fb3fcc25aa883c4aa7496d3da3ef8dd",
+  "parents": [
+    {
+      "id": "fixed.240317.0420",
+      "index": 79,
+      "parent": "f04c887aa38f860e414d3a1763e68b900e9c712473f3d780042724ccaf0e9614",
+      "arcs": [
+        0,
+        4
+      ],
+      "counts": [
+        6606,
+        3408,
+        11508
+      ],
+      "pair_mDa": 122103554,
+      "moves": 285,
+      "chains": 107,
+      "prior_return": false,
+      "drawing": {
+        "numbers": "686d2f3bfbc95d9b401070ae71c68598d36eee7b74f079b1cc66641c3930c539",
+        "xyz": "0d7917ba111d30228f7c16faf63838dd4d76313f6e23cbd0a920efbef5bb2fab",
+        "bonds": "90454d23d6ea7c93e5ac4f49e5ba522d50c9e0fea0ed5383123fda1fe9c21c84"
+      }
+    },
+    {
+      "id": "fixed.240318.0348",
+      "index": 165,
+      "parent": "dd6f5d2b4773c144c61141c7cce7127c95d576b641572a7c07a68ae489f83b28",
+      "arcs": [
+        1,
+        5
+      ],
+      "counts": [
+        6654,
+        3426,
+        11595
+      ],
+      "pair_mDa": 122698226,
+      "moves": 372,
+      "chains": 106,
+      "prior_return": true,
+      "drawing": {
+        "numbers": "85dfbf403ad211d081a28b9096264a932c5152d01b4d9ba002b542aea15cdb27",
+        "xyz": "7d761970ffcc44b0faeec6dceb2b9934e389f459035b6c0457752b0dfb1da7db",
+        "bonds": "9926b5ec68ea2311a6b70e09d97e675b38ce3ef8c1e6c53f372a0257d12494d1"
+      }
+    },
+    {
+      "id": "fixed.240319.0488",
+      "index": 236,
+      "parent": "9868a5ef434ed3aa4a87eca078f141cc0ab64f01f7bf2d6604f1078675286fd4",
+      "arcs": [
+        2,
+        6
+      ],
+      "counts": [
+        6580,
+        3406,
+        11457
+      ],
+      "pair_mDa": 121789252,
+      "moves": 192,
+      "chains": 88,
+      "prior_return": true,
+      "drawing": {
+        "numbers": "ab0ad061e4f2c5c2b73038be4276b72cc0890b1423ae9d2c8a718363c0b21c10",
+        "xyz": "67c0845d8e08d6c2d6480fa3e7f19c5a3f70f1951263b4a44a0d8aaccafb0324",
+        "bonds": "73ff07ae1e6be3d5f5d63c24d9dab7261f0df1afb15322a23d475076a8c5c6cf"
+      }
+    },
+    {
+      "id": "updated.240317.0412",
+      "index": 241,
+      "parent": "a43b4ae1d7a83336578249bde17dd5d1afa5d288f3b6b7b01852641650d413fb",
+      "arcs": [
+        3,
+        7
+      ],
+      "counts": [
+        6628,
+        3444,
+        11534
+      ],
+      "pair_mDa": 122404084,
+      "moves": 242,
+      "chains": 84,
+      "prior_return": true,
+      "drawing": {
+        "numbers": "14746f4dbd41941268fe69457470d5a52d0a7dd86eac23da60c45f36e4f99e45",
+        "xyz": "97d74348b19d0888d0f598e043231e8ec3b0dc6dfce4645cbd02b508a5669e7c",
+        "bonds": "93774eb20ea4f245f9535d817c3a748671da7de23660514fe93198a5e84ba10a"
+      }
+    },
+    {
+      "id": "updated.240318.0134",
+      "index": 282,
+      "parent": "2b510d83099673b3f9913e32a9860edb14d02708e239f2ae351c9883cd8227c9",
+      "arcs": [
+        0,
+        4
+      ],
+      "counts": [
+        6628,
+        3424,
+        11544
+      ],
+      "pair_mDa": 122383924,
+      "moves": 185,
+      "chains": 77,
+      "prior_return": true,
+      "drawing": {
+        "numbers": "f703ef6ce447ca8ce2739f69469955fd731cf39d4d4b51b457376d2f8a60b803",
+        "xyz": "025a50ab4ae8a7b7744a618856a502f44fd9c437f69bc71166f35c004fd75090",
+        "bonds": "538bfe9a4867348d46b64583f3086c360e6361bea65756adfa810471d625c48a"
+      }
+    },
+    {
+      "id": "updated.240319.0164",
+      "index": 368,
+      "parent": "aebcc9af5ab7cab2d659e7083eb66439cf100187a1e5ebc39a0f8349fe8c0ac3",
+      "arcs": [
+        1,
+        5
+      ],
+      "counts": [
+        6617,
+        3376,
+        11546
+      ],
+      "pair_mDa": 122203419,
+      "moves": 327,
+      "chains": 72,
+      "prior_return": true,
+      "drawing": {
+        "numbers": "89cfd80f5637adc469abdda9d399d4ca5aa6fe7e0c4ccf44374f6bb65be822a3",
+        "xyz": "01ed58b3e930d2a29179fa3d1706f75b640f14b250179391b3ffdb2912943de3",
+        "bonds": "fd112a394f3513308f4f6a83507e808439e9b1e11a9e399e473afb57ac488f4e"
+      }
+    }
+  ],
+  "fixture": {
+    "0": {
+      "hub": 1587,
+      "rim": 219,
+      "support": "4340d37f13d76033085c04e53b9263d51ca5b65e12ddf8d7551ed15b4af84daf",
+      "sites": "d84d3386dd20a7741b5fe992ecbc07a08a7008421252217ecd044ee75cd403c4",
+      "vectors": "42cefcca608445d2cb6ffa1afec547dbe9001d7e808fc9f72333afd085ea2369"
+    },
+    "4": {
+      "hub": 1587,
+      "rim": 250,
+      "support": "4340d37f13d76033085c04e53b9263d51ca5b65e12ddf8d7551ed15b4af84daf",
+      "sites": "6993c6614a32875050dec02e2678f8712d10e66f2c8a86be71e719502e0d6e61",
+      "vectors": "31ca22eed486587c9ea7087301f6208d606ccde24791bf2d1003e90763dbade2"
+    },
+    "1": {
+      "hub": 1587,
+      "rim": 190,
+      "support": "4340d37f13d76033085c04e53b9263d51ca5b65e12ddf8d7551ed15b4af84daf",
+      "sites": "5496532665b4ae3936adf43ddc611fe60e3e80f210a24b9f7d5cc4b5a97ce13b",
+      "vectors": "bd9c2a571e4d494caf193305ed3927595ad8737e80d58b737e050dd25898b59c"
+    },
+    "5": {
+      "hub": 1587,
+      "rim": 223,
+      "support": "4340d37f13d76033085c04e53b9263d51ca5b65e12ddf8d7551ed15b4af84daf",
+      "sites": "2e98d0ca8ff3a86d6378aba68db310133ad5c0b19652183234998fd649bdc84a",
+      "vectors": "9c4bfd573604ce038e989431c5d76346a7effb6fd9eae9b6bbf8bc39d056f7e3"
+    },
+    "2": {
+      "hub": 1587,
+      "rim": 228,
+      "support": "4340d37f13d76033085c04e53b9263d51ca5b65e12ddf8d7551ed15b4af84daf",
+      "sites": "84566a3da4cac59b5c410510cfdc7d925779f4d2fca98b52c93622ad6b651c9f",
+      "vectors": "bf0556e22c15c43d84c610423ea44ae8ecb0e1560f903e9e5cbb46cfd7f119b9"
+    },
+    "6": {
+      "hub": 1587,
+      "rim": 229,
+      "support": "4340d37f13d76033085c04e53b9263d51ca5b65e12ddf8d7551ed15b4af84daf",
+      "sites": "a1205e5bdebeeb19e4de22d7942ce757dd03572c3d8771775570f790578a9b57",
+      "vectors": "8fd6fdbeb8981809930611190aafb0995cced6c43303e0af4e149a4c4113abf7"
+    },
+    "3": {
+      "hub": 1587,
+      "rim": 228,
+      "support": "4340d37f13d76033085c04e53b9263d51ca5b65e12ddf8d7551ed15b4af84daf",
+      "sites": "62ea90eb8867bdcbb1f7b5c2302641b9584a8846663c4a0b3e3871d08f1b2cd0",
+      "vectors": "9927bfd0330ed008d079dc217631f77b8ad188f27bf34457ffb73e72271768bc"
+    },
+    "7": {
+      "hub": 1587,
+      "rim": 227,
+      "support": "4340d37f13d76033085c04e53b9263d51ca5b65e12ddf8d7551ed15b4af84daf",
+      "sites": "dc53f3395823a0cc224cbb38bb90b23351c0f98c44fab395f112576988911a2b",
+      "vectors": "8611e098cbe51ca810d0623ed80f92d313d3829b10ffbcd4f5dbc92e8f66de93"
+    }
+  }
+}

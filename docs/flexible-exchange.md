@@ -13,7 +13,7 @@ Here we let six methods choose one exchange each on the six previously tested [f
 | updated.240318.0134 | 0 and 4 | 185 | 122,383.924 | Yes |
 | updated.240319.0164 | 1 and 5 | 327 | 122,203.419 | Yes |
 
-The measured part is the H16 follower. The mass includes the unmodified S8 driver. Every allowed trade must keep the carbon and hydrogen counts and the number of carbon bonds, pass the geometry checks and have an exact inverse. Rebuild the selected wheels and compare every support site, loaded site and applied force vector against the earlier fixture.
+The [parent record](../reports/flexible-exchange-parents.json) identifies each drawing, the number of options and the sectors. The measured part is the H16 follower. The mass includes the unmodified S8 driver. Every allowed trade must keep the carbon and hydrogen counts and the number of carbon bonds, pass the geometry checks and have an exact inverse. Rebuild the selected wheels and compare every support site, loaded site and applied force vector against the earlier fixture.
 
 ## Who gets to choose?
 

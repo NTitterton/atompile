@@ -4223,3 +4223,7 @@ Two independent traversals on the Spark reproduced 2,210 AIREBO samples along [p
 ## 2026-12-30 · Require a stiffer wheel and eight returns
 
 The [Flexible Exchange comparison](flexible-exchange.md) fixes six starting wheels with 185 to 372 legal moves each. Give each of six methods one choice per gear. For each trained strategy vote among three proposals. Compare stiffness and return under AIREBO with no tuning on revised drawings. Rebuilt the six original wheels on the Spark and tested the first legal trade in each for composition, support, load vectors and inverse. No evaluation forces entered the selection. Passed 34 checks with two waiting for the actual submissions.
+
+## 2026-12-30 · Rebuild the original six wheels
+
+Twice reproduced the [Flexible Exchange inputs](../reports/flexible-exchange-parents.json) on the Spark before model submissions. Matched all six original parents including the previous failure to recover. Across those cases there are 1,603 allowed carbon exchanges. The selection file contains no child response.
