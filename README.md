@@ -28,7 +28,7 @@ Try the [browser questions](examples/benchmark/README.md#try-it-yourself) or [ru
 | **AtomPile** | 36,028,913 atomistic frames, forces, training questions, design programs and measured trials | [Read one table](GUIDE.md#explore-atompile-offline) · [Data guide](docs/data.md) |
 | **nanoLLM** | GPT-OSS-120B adapters, saved decisions and optimizer records | [Try one placement](docs/training.md#try-the-placement-model) · [Choose a model](docs/training.md) · [Replay on CPU](docs/full-turns.md#replay-gpt-oss-on-a-cpu) |
 | **Environment** | Simulated gears and bearings, duels, edit budgets and fixed opponents | [Python, Gymnasium and PettingZoo](examples/drive/README.md#gymnasium-and-pettingzoo) |
-| **AtomBench** | Offline questions, graders, human practice and model comparisons | [CLI and scoring](docs/atombench.md) · [Recorded scores](docs/machine-practice.md#what-did-the-models-get-right) |
+| **AtomBench** | Offline questions, graders, human practice and model comparisons | [CLI and scoring](docs/atombench.md) · [Only the prompts](docs/atombench-data.md) · [Recorded scores](docs/machine-practice.md#what-did-the-models-get-right) |
 
 ## What worked
 

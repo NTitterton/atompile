@@ -5101,3 +5101,7 @@ The Spark repeated 204,800 full-gear readings with no missed equilibrium. The [o
 ## 2026-12-30 · Put the launch repairs in AtomBench
 
 The public [Launch track](atombench-transfer.md#try-one-repair-offline) reconstructs 6,144 alternatives from the simulation records and checks 1,536 submitted choices on 128 new drawings. The questions matched the earlier frozen file. Separate runs on the Spark made byte-identical 3,754,231-byte standalone programs. The wheel and the standard-library program both graded the training table and replayed the original studies. Keep improvements in passing starts separate from the Interiors reward.
+
+## 2026-12-30 · Keep the AtomBench answer key separate
+
+Package the same 896 cases that the offline judge serves, with a standalone question file and separate scoring records. Of those cases, 288 change the order of the options on an existing practice problem. Count the 608 distinct questions once when comparing models. The reader, packer and offline judge passed 122 tests on the Spark. One optional test needs a copy of Machine Practice.

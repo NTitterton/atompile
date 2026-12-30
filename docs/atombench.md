@@ -2,7 +2,7 @@
 
 **Which design delivers the most torque on the worst start? How much mass can you remove if a gear still has to spring back?** AtomBench lets a person, a model or a rule make the same decision and checks it against measured simulations.
 
-[Play in a browser](../examples/benchmark/README.md#try-it-yourself) · [What the measurements mean](machine-practice.md#what-counts) · [Run your model](#run-your-model) · [Transfer tests](atombench-transfer.md) · [See the results](machine-practice.md#what-did-the-models-get-right)
+[Prompt-only dataset](atombench-data.md) · [Play in a browser](../examples/benchmark/README.md#try-it-yourself) · [What the measurements mean](machine-practice.md#what-counts) · [Run your model](#run-your-model) · [Transfer tests](atombench-transfer.md) · [See the results](machine-practice.md#what-did-the-models-get-right)
 
 ## Start offline
 
