@@ -4839,3 +4839,7 @@ The temperature-free linear spring solver failed its existing pivot check during
 ## 2026-12-30 · Before repeating the inventory
 
 Ten tests passed, including forced numerical refusals in both solvers and propagation of any unknown error. Two checks depend on forthcoming outputs. The implementation also checks the original trial counts, 83,292 surviving swap occurrences and 17,835 planned rebuilds.
+
+## 2026-12-30 · Replay the same training games with a bounded designer
+
+Twenty-one checks passed on the Spark, with the published fit still to come. The CPU fixture walked all three schedules, differentiated the correction at zero, replayed each objective and refused altered traces. A separate read matched 36,803 frozen prompt states and all 541,980 training actions on 996 wheels to Single Chains. Require exact base logits before the first update.
