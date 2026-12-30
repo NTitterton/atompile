@@ -4859,3 +4859,7 @@ The new validator sends an estimate-free copy of each inventory to the solver an
 ## 2026-12-30 · Hold the repaired shape through successive releases
 
 Carry both the atom positions and a running reference through the same two paths as Load Sequences. Track the local patch as well as the full shape, energy, forces and twist. Match every first response to Steady Patch. The Spark verified the four inventories and passed thirteen tests, with two waiting on sequence reports.
+
+## 2026-12-30 · Three decoders on the same questions
+
+Prepare the original guided players and the bounded replacements on identical inputs. Keep raw scores for all 26 readouts. Apply the same bound to existing guided scores as a separate control. The CPU fixture verifies both sets of 12 adapter routes and a decision where the unrestricted correction overrules a strong prior. On the Spark 31 checks passed with five waiting for the corresponding outputs.
