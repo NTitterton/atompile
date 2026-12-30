@@ -4235,3 +4235,7 @@ The new reader reproduced the force, contact and return checks on all 102 saved 
 ## 2026-12-30 · Naming the current worst load left the training choice constant
 
 All three new GPT-OSS testers chose load 7 for every training request. Mean self-play gain on the 1,024 training cases was 61.08 with the cue and 61.62 without. Replaying the objectives for 3,072 steps on the Spark gave a largest mean discrepancy of 4.44 × 10⁻¹⁶. The test grids are still running. Retain both prompts, all adapters and the planned crossings.
+
+## 2026-12-30 · Check both prompts without opening a test trial
+
+The [Load Feedback reader](feedback-tables.md) keeps the same training cases as Pair Trial. It separates the new prompts from each set of 432 extra trials and reconstructs both test phases. Verified the prompt, action and angle round trips on controls on the Spark. Focused checks passed 56 tests with five waiting for new records. The public dataset is pending the full experiment.
