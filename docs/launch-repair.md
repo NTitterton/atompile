@@ -45,3 +45,26 @@ This reduces the reward when a net improvement costs starts in the challenged gr
 **Finer estimates.** For each new drawing and the repeated cut 0, compare the parent, table repair and the repair with the highest average log probability over self-play seeds. Use the complete rebuilt inertia and the full spatial grid. A start needs both 5 fs and 1.25 fs to pass. Show changes with and without fallback.
 
 **Direct check.** Use the first new draft and sixteen copies of cut 0. Measure the same three entries for each by direct contact integration with the original two-step rules. Reuse earlier direct measurements only for an identical drawing and launch. Show each draft separately. These two examples cannot establish the success rate of the designer on other drawings. Even a direct pass leaves the flexible behavior untested.
+
+## Recreate the split and the launch observations
+
+Use the [original fields](indexed-motion.md#rebuild-the-fields), [search history](indexed-motion.md#choose-for-motion-first) and compiled [simulator](../AGENTS.md#checks). Set `FIELD` to the original field directory. Give `RUN` a separate writable path. The split check reconstructs each of the 6,656 earlier patterns, every rotation exclusion and each new one-tooth neighborhood. It also requires the old balance list to match the original measurements.
+
+```sh
+cmd=scripts/workshop/launch_screen.py
+python "$cmd" validate
+plan=$(sha256sum reports/launch-repair-plan.json | cut -d' ' -f1)
+for phase in measure repeat record verify
+do
+    python "$cmd" "$phase" --split inputs --plan "$plan" \
+      --fields "$FIELD" --root "$RUN" --workers 4
+done
+```
+
+Use `draw` in place of `validate` only to make a fresh split. Recording needs new report paths. To replay the archive without the field files and intermediate runs, use `check` with the same plan. Each of 82 blocks has eight questions. Blocks 0–63 include every option. Blocks 64–81 include just the starting observations in this pass. Evaluation requires a separate `answers` pass and the digest of the published choices.
+
+### Which drawings were accepted?
+
+The Spark generated the same [split](../reports/launch-repair-plan.json) twice. The distance check rejected 18 of 658 draws. All 658 passed the centering check with every edit. The first fresh test draft is `2131122110022231`. Its direct comparison with two proposed repairs is fixed before generating the training labels.
+
+The first attempt stopped before writing the split because the code read the search history digest from an in-memory summary. The corrected check reads the saved, verified report that contains the digest. The seed, generator and selection rules are unchanged.

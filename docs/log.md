@@ -4639,3 +4639,7 @@ On the matched prompt with an incumbent cue, the [training-only table](load-ince
 ## 2026-12-30 · New patterns, one tooth and one trial
 
 Specify [Launch Repair](launch-repair.md) before generating the training set. Compare a supervised designer and two reinforcement learning branches on 128 fresh drafts. Reject overlaps between whole one-edit neighborhoods, including rotations. The principal result uses estimated launches and a training-only baseline. Keep the finer estimates and two direct checks separate.
+
+## 2026-12-30 · Reject neighbors before training
+
+The Spark reproduced the [Launch Repair split](launch-repair.md#which-drawings-were-accepted), rejecting 18 of 658 draws on cyclic distance. Each original digit at each tooth occurs 107–157 times in training. Verify the first new test drawing and repeated zero separately with direct contacts after choices. Passed 19 tests with one pending the training records.
