@@ -20,7 +20,7 @@ START = ("demo", "place", "turns", "joint", "bevel", "compose", "query")
 MORE = {
     "Design a pair": "design cuts carve synthesize",
     "Revise a design": "repair rebuild steady optimize retrofit engineer revise",
-    "Compare designs": "drives cycles match challenge view",
+    "Compare designs": "replay drives cycles match challenge view",
     "Run a drivetrain": "idler backdrive large torque radial duty commission",
     "Inspect motion": "pose hydrogen step measure stress",
     "Build data": "simulate build verify",
@@ -70,9 +70,10 @@ def parser():
         "--workers", type=int, default=2, help="Concurrent challenge trials from 1 to 12"
     )
 
-    from . import placement
+    from . import example_replay, placement
 
     placement.configure(command)
+    example_replay.configure(command)
     for name in dict.fromkeys((*START, *product.COMMANDS)):
         if name not in product.COMMANDS:
             continue
@@ -203,6 +204,10 @@ def run(args):
         from .demo import run as demo
 
         demo(args.dest, args.program, args.challenge, args.workers)
+    elif args.cmd == "replay":
+        from .example_replay import execute
+
+        execute(args)
     elif args.cmd in product.COMMANDS:
         product.run(args)
     elif args.cmd in ("bearing-control", "ask"):

@@ -1,8 +1,12 @@
-# AtomPile and nanoLLM v1
+# AtomPile, nanoLLM and AtomBench
+
+Start with [**version 1.0.0**](docs/release-1.0.md) for the standalone gallery, the benchmark, the Python wheel and the [13 tagged editions](docs/release-1.0.md#read-the-release-record). The [AtomBench questions](docs/atombench-data.md) are separate from the answer keys. Use `atompile release` from the wheel to select exact versions.
+
+## Original v1 checkpoint
 
 [AtomPile on Hugging Face](https://huggingface.co/datasets/nicktitterton/atompile) · [GPT-OSS adapters](https://huggingface.co/nicktitterton/nanollm) · [Source code](https://github.com/NTitterton/atompile)
 
-The release contains five dataset editions and seven trained adapters. Choose a **branch** on the Hub for a smaller dataset or specialized adapter. Each branch has its own card, manifest and example or table descriptions. The [v1 audit](reports/snapshots.json) records the exact original files. The [data guide](docs/data.md) explains how they were selected. See [the additional datasets and adapters](#download-the-follow-up-experiments) for experiments after v1.
+The original checkpoint contains five dataset editions and seven trained adapters. Choose a **branch** on the Hub for a smaller dataset or specialized adapter. Each branch has its own card, manifest and example or table descriptions. The [v1 audit](reports/snapshots.json) records the exact original files. The [data guide](docs/data.md) explains how they were selected. See [the additional datasets and adapters](#download-the-follow-up-experiments) for experiments after v1.
 
 | Repository | Revision | Intended use |
 | --- | --- | --- |

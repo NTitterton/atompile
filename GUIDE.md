@@ -1,8 +1,10 @@
 # Using nanoLLM and AtomPile
 
-[Project](README.md) · [Results by question](RESULTS.md) · [Download guide](RELEASE.md) · [Study index](docs/INDEX.md)
+[Project](README.md) · [Install 1.0.0](docs/release-1.0.md#install-the-command-lines) · [Results by question](RESULTS.md) · [Download guide](RELEASE.md) · [Study index](docs/INDEX.md)
 
 Start with a single [measurement](#explore-atompile-offline), [policy match](#run-a-match-in-under-a-minute) or [simulation](#run-the-gears-on-your-cpu). For a model evaluation use [AtomBench](docs/atombench.md). For the training environments, see [the training guide](docs/training.md).
+
+The examples below use a source checkout. For an installed copy, [make a placement](docs/release-1.0.md#make-a-placement) or [replay the seven adapters](docs/release-1.0.md#replay-the-seven-adapters).
 
 ## Explore AtomPile offline
 

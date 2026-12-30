@@ -5145,3 +5145,9 @@ The ensemble gained 321 starts with accurate feedback, 281 with a neighboring re
 ## 2026-12-30 · Measure the initial angular gap
 
 All 64 scans reproduced and all 320 static angle searches resolved. The unloaded angle is within 0.15° of one driven equilibrium at each position. On step 33 the closer side predicts all 32 measured directional outcomes. Before inspecting the drive report for step 34, exchange 42, predict reverse only at positions 2, 5, 10, 11 and 13 and forward only elsewhere. Freeze the setup and scoring code and charge positive potential increases. The angle tests passed 13 checks with the new launch record still pending.
+
+## 2026-12-30 · Release the 1.0.0 model and dataset snapshots
+
+Tagged [AtomPile](https://huggingface.co/datasets/nicktitterton/atompile/tree/v1.0.0), [AtomBench](https://huggingface.co/datasets/nicktitterton/atompile/tree/v1.0.0-atombench), the [placement model](https://huggingface.co/nicktitterton/nanollm/tree/v1.0.0) and ten smaller editions. Compared all 5,491 file identities to the original payloads and verified the public revisions, manifests, cards and licenses. A stalled anonymous request was retried with timeouts. Two preflight audits and the tagged audit agree.
+
+Installed a wheel in a clean directory on the Spark. Restored nine editions from their exact commits without login, 1,211,818,853 bytes. Verified all seven adapter configurations, the four question files and 13 offline replays, including the design coordinates. A second clean installation after tagging verified just the prompts and placement model in 64,212,650 bytes. All 79 release and CLI checks passed. The [download guide](release-1.0.md) distinguishes the tagged snapshots, old v1 manifests and separate research branches. The GitHub downloads still require their own final build and checks.

@@ -6,7 +6,7 @@
 
 ## Start offline
 
-Use Python 3.11 or later. The single-file program needs only the standard library. With a source checkout, build it once. Afterward the file works from any directory.
+Use [the 1.0.0 download](release-1.0.md#try-the-benchmark) with Python 3.11–3.13 and the standard library, or build it from a checkout with the first command below. Afterward the file works from any directory.
 
 ```sh
 python scripts/build_atombench.py atombench.pyz

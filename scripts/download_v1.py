@@ -5,11 +5,10 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import shutil
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from atompile import integrity
+from atompile.distribution import restore
 from atompile.fetch import digest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,56 +51,6 @@ def checked_registry(hub, index, *, experiments=False):
 def obtain(name, destination, *, workers=4):
     available, original = inventory()
     return restore(name, destination, available[name], original[name], workers=workers)
-
-
-def restore(name, destination, record, expected, *, workers):
-    """Install a single pinned snapshot and leave an incomplete transfer resumable."""
-    path = destination / name
-    if path.is_symlink():
-        raise ValueError("Choose a regular output folder")
-    if path.exists():
-        return integrity.verify(path, sha256=expected["sha256"])
-    from huggingface_hub import snapshot_download
-
-    destination.mkdir(exist_ok=True, parents=True)
-    prefix = destination.parent / (".atom-download-" + name + "-" + record["archive"])
-    if prefix.is_symlink():
-        raise ValueError("Unexpected symbolic link")
-    if shutil.disk_usage(destination).free < expected["bytes"] and not prefix.exists():
-        raise OSError("Insufficient free space for " + name)
-    prefix.mkdir(exist_ok=True)
-    scratch = prefix / "files"
-    if scratch.is_symlink():
-        raise ValueError("Unexpected symbolic link")
-    snapshot_download(
-        record["repo_id"],
-        repo_type=record["repo_type"],
-        revision=record["archive"],
-        local_dir=scratch,
-        token=False,
-        max_workers=workers,
-        ignore_patterns=[".gitattributes"],
-    )
-    if path.exists() or path.is_symlink():
-        raise FileExistsError(path)
-    with TemporaryDirectory(dir=prefix) as folder:
-        # Keep the Hub's transfer cache out of the exact scientific snapshot.
-        extra = scratch / ".cache"
-        cache = Path(folder) / "cache"
-        if extra.exists():
-            extra.rename(cache)
-        try:
-            verified = integrity.verify(scratch, sha256=expected["sha256"])
-            if verified["files"] != expected["files"] or verified["bytes"] != expected["bytes"]:
-                raise ValueError("Wrong release size")
-            scratch.rename(path)
-        except BaseException:
-            if cache.exists() and scratch.exists() and not extra.exists():
-                cache.rename(extra)
-            raise
-    if not any(prefix.iterdir()):
-        prefix.rmdir()
-    return verified
 
 
 def main():

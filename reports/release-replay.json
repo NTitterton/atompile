@@ -1,0 +1,230 @@
+{
+  "source": {
+    "manifest_sha256": "fdc49fdd80283fed2f694d395c781f992c1c892fc70d6ca931df2c3bf9904f90",
+    "bytes": 366052369,
+    "files": 52,
+    "tasks": [
+      "bearing",
+      "gear",
+      "drive",
+      "assembly"
+    ],
+    "splits": [
+      "train"
+    ]
+  },
+  "models": {
+    "placement": "e644b493f90ee533d53ac36d7ebfd8f20a8ac3e097edd0aa5bf49dfa242f0923",
+    "assembly": "95894103b83ac095acb0329ca1b6d1504ded6822f3786e6b1d373b5f8ed0f6db",
+    "revision": "0aca2c66f20dc5e30a8bb47a4d9d964e057f79f7c323bee13ce6f12be59c2ef2",
+    "force": "29ef9dab4b4a979bb657f9c415b5d312828f5f32b7d0482a25d11af2d3ae0da6",
+    "library": "fea2700d217de694bd601b06330974e2d9e9be60c40967bf34dd52dd2e9605cc",
+    "motor": "3e78e7a23b5bc898300fc40aac616a09af3010e870af8d46ab46446d769cc64d",
+    "commission": "4f43bfd4a1ce6bf524bf1c79303f87102e4f9dff45f91178196b5562bcff19fa"
+  },
+  "cases": {
+    "bearing": {
+      "recordings": [
+        "bc99f44f4094d0ee7e3df55b2f59fd567f957ce7c003f6f518872789d61bf747"
+      ],
+      "attempts": [
+        "101",
+        "110",
+        "100",
+        "201",
+        "102"
+      ],
+      "selected": "100",
+      "passed": true,
+      "atoms": 658,
+      "sha256": "219cc20407871f5b807820c1b4907e0c616378b2e5ecd2dac5a78a4a8de732a2"
+    },
+    "gear": {
+      "recordings": [
+        "c87df275e447059e5472cf8e64f09b437b6da81f618c572c1bea3ac518991077"
+      ],
+      "attempts": [
+        "400",
+        "300",
+        "401",
+        "200",
+        "301"
+      ],
+      "selected": "200",
+      "passed": false,
+      "atoms": 15824,
+      "sha256": "0841534213a8d04b918d0179cd69bb352b137184b5b54d0d43557c1dc7095b8e"
+    },
+    "drive": {
+      "recordings": [
+        "f4f9f3ae09abf9b4ad55d6856184dd8d25de9dd4bab04dba3771e03aabb80933"
+      ],
+      "attempts": [
+        "302",
+        "202",
+        "301",
+        "220",
+        "201"
+      ],
+      "selected": "301",
+      "passed": false,
+      "atoms": 15824,
+      "sha256": "ebcff31282f03777bacc90e0a53355583c6881dfd4596f61f848803e5a3af797"
+    },
+    "assembly-1": {
+      "recordings": [
+        "8c42d34c98df938af2fb1085239af8e6bba010e6f9c92499005befab4b97f96c"
+      ],
+      "selected": [
+        "000",
+        "100",
+        "200",
+        "306",
+        "400"
+      ],
+      "rank": 1,
+      "passed": false,
+      "sha256": "765c73cca76bac46dc4949857c7a7407bd6f3f8633e4ec4176f05f299f3684a0"
+    },
+    "assembly-8": {
+      "recordings": [
+        "8c42d34c98df938af2fb1085239af8e6bba010e6f9c92499005befab4b97f96c"
+      ],
+      "selected": [
+        "000",
+        "100",
+        "200",
+        "306",
+        "400"
+      ],
+      "rank": 1,
+      "passed": false,
+      "sha256": "b239c46734045ff98237644b5ea3ce4b9d9ff6b727789b6498430a2c1f607562"
+    },
+    "assembly-prior": {
+      "recordings": [
+        "8c42d34c98df938af2fb1085239af8e6bba010e6f9c92499005befab4b97f96c"
+      ],
+      "selected": [
+        "053",
+        "159",
+        "200",
+        "306",
+        "400"
+      ],
+      "rank": 1,
+      "passed": true,
+      "sha256": "13c5a0cc3b5aff01c3ad03f49a58ed2d3414e889ef14f53d61d810eb2af070fa"
+    },
+    "library-1": {
+      "recordings": [
+        "cdaa8e9412883b9d5ddcc0376b22faa536a5b1d57d18c5da955ac7a2d3447182",
+        "35582269721278c07bb1324c2d4c006ef58f0e354bb46c67c76b3b370ddf560a"
+      ],
+      "selected": [
+        "060",
+        "159",
+        "200",
+        "303",
+        "400"
+      ],
+      "rank": 1,
+      "passed": false,
+      "sha256": "872e23157b4e56e43d5cc3b31dec8be4d72766a559606bd15e52d33c3eda5967"
+    },
+    "library-4": {
+      "recordings": [
+        "cdaa8e9412883b9d5ddcc0376b22faa536a5b1d57d18c5da955ac7a2d3447182",
+        "35582269721278c07bb1324c2d4c006ef58f0e354bb46c67c76b3b370ddf560a"
+      ],
+      "selected": [
+        "048",
+        "113",
+        "201",
+        "306",
+        "402"
+      ],
+      "rank": 4,
+      "passed": false,
+      "sha256": "5d53fb75214bb0b893b6aa602bd27b40f600de25b6afdfaaac6398c3643a339a"
+    },
+    "motor-1": {
+      "recordings": [
+        "09114b4cd5beed5aefdade6f7db66dd24af3e3ee289beb249641884e434ed76e",
+        "9b5d719ee133b6fd4944e6c25afe57b21964f0c54dab8f9c5f6761d543746a39"
+      ],
+      "selected": [
+        "060",
+        "159",
+        "200",
+        "303",
+        "400"
+      ],
+      "rank": 1,
+      "passed": false,
+      "sha256": "988192ebd2b2ff2aad524256beb019d0fb388ab7b68701075407d026698c0e00"
+    },
+    "motor-4": {
+      "recordings": [
+        "09114b4cd5beed5aefdade6f7db66dd24af3e3ee289beb249641884e434ed76e",
+        "9b5d719ee133b6fd4944e6c25afe57b21964f0c54dab8f9c5f6761d543746a39"
+      ],
+      "selected": [
+        "057",
+        "124",
+        "206",
+        "300",
+        "412"
+      ],
+      "rank": 2,
+      "passed": true,
+      "sha256": "19d2bf6093c51f9485a9bb424afc2397ac014d4e54c9aad71f7511a4aec0c793"
+    },
+    "revision": {
+      "recordings": [
+        "f4f9f3ae09abf9b4ad55d6856184dd8d25de9dd4bab04dba3771e03aabb80933",
+        "bcae64c372d657acd7dda389c40f241e9cf8b96d6fd8249d2cf9a7d4816b8adc",
+        "cfff3232b183a8afd9095383acac4a251de32b4b5f5b6251b33f8524645bf49c",
+        "1cf0aa5fe07e9e8643fd3530dfe43c2e6aa3efd9fea15c8eee249ce71422dc29",
+        "f008d832b28ac5bb7cfd28688195cd64a5578935bf7a8fcfa3f01f7aab347797"
+      ],
+      "attempts": [
+        "302",
+        "421",
+        "441",
+        "432",
+        "321"
+      ],
+      "selected": "441",
+      "passed": false,
+      "atoms": 15824,
+      "sha256": "9a4727c31660dac6e832cf072e623bbf6c10b9cab57084387abfbfadfae33bc2"
+    },
+    "commission": {
+      "recordings": [
+        "ad068b89e275c056da462b64504d965f0d6ab624abce32413eea5f99c666d43d"
+      ],
+      "selected": "021",
+      "atoms": 73560,
+      "program": [
+        60,
+        57,
+        140.518902,
+        5.400001,
+        3
+      ],
+      "admissible": true,
+      "credit": 0.9035976806719388,
+      "sha256": "fa6127e4fd9bde476221010bdcac88cb0d1a848d5033a877338492bb9c2d516c"
+    },
+    "force": {
+      "recordings": [
+        "259f95095852bafd5782333ae2e36daf6796bcf26725a3ff721d759f12a7dd12"
+      ],
+      "selected": "A",
+      "change_ev": -0.012334236421338574,
+      "sha256": "2ecea20ce6ed06f71497bcbeb726df9c078ca467624d2186e96be84dc75e20e2"
+    }
+  },
+  "release_registry_sha256": "a1e1428ed8b70c285fb9b3a37374e606cd92e046fdb1788324ffee457888bb84"
+}

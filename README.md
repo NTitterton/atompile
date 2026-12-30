@@ -2,7 +2,7 @@
 
 **Can a language model design a lighter machine, atom by atom, and still make it turn?** We train GPT-OSS-120B to choose mountings and edit hydrocarbon gears. In self-play a second policy looks for a load or a starting position that breaks the design. AtomBench compares their choices with the original model, physical estimates and search.
 
-[Open the 3D gallery](site/README.md) · [See the studies](examples/assembly/README.md) · [Run a benchmark](docs/atombench.md) · [Get AtomPile](https://huggingface.co/datasets/nicktitterton/atompile) · [Get the adapters](https://huggingface.co/nicktitterton/nanollm) · [Study index](docs/INDEX.md)
+[**1.0.0 guide**](docs/release-1.0.md) · [Downloads](https://github.com/NTitterton/atompile/releases/tag/v1.0.0) · [Open the 3D gallery](site/README.md) · [See the studies](examples/assembly/README.md) · [Run a benchmark](docs/atombench.md) · [Get AtomPile](https://huggingface.co/datasets/nicktitterton/atompile/tree/v1.0.0) · [Get the adapters](docs/release-1.0.md#read-the-release-record) · [Study index](docs/INDEX.md)
 
 [![A blue eight-tooth gear meshes with a larger orange gear. Thin branching supports connect the hub to a hollow rim. The scale bar is two nanometres.](examples/assembly/compact-cd.png)](docs/balanced-rim.md#one-repair-clears-both-limits)
 
@@ -10,9 +10,9 @@
 
 ## Try it
 
-Open [the project site](site/index.html) from a local copy. Rotate 21 pairs, cut through a wheel or [play a recorded launch](site/README.md#read-a-launch). Pause to inspect a failed start. Download the atoms, bonds, motion samples and test results. To share just the site, [build an offline ZIP](site/README.md#build-a-portable-copy).
+[Download the gallery](https://github.com/NTitterton/atompile/releases/download/v1.0.0/gallery.zip) and open `index.html` after extracting the ZIP. The browser runs it offline. Or open [the project site](site/index.html) from a local copy. Rotate 21 pairs, cut through a wheel or [play a recorded launch](site/README.md#read-a-launch). Pause to inspect a failed start. Download the atoms, bonds, motion samples and test results. To share just the site, [build an offline ZIP](site/README.md#build-a-portable-copy).
 
-From a checkout with Python 3.11–3.13, use the standard library to read a question, score a recorded player and check the archived results.
+[Download AtomBench](https://github.com/NTitterton/atompile/releases/download/v1.0.0/atombench.pyz) or build it with the first command below. With Python 3.11–3.13 and the standard library you can read a question, score a recorded player and verify the archive.
 
 ```sh
 python scripts/build_atombench.py atombench.pyz
@@ -21,7 +21,7 @@ python atombench.pyz replay base
 python atombench.pyz verify
 ```
 
-Try the [browser questions](examples/benchmark/README.md#try-it-yourself) or [run your own model](docs/atombench.md#run-your-model). Open the HTML examples from a local copy. The public practice track has **384 questions across seven events**, including torque under a mass limit, the lightest compliant pair, sizing, startup and repair. The two [transfer studies](docs/atombench-transfer.md) test edits on new drawings. Each event keeps its own units and baselines.
+Try the [browser questions](examples/benchmark/README.md#try-it-yourself) or [run your own model](docs/atombench.md#run-your-model). Open the HTML examples from a local copy. The public practice track has **384 questions across seven events**, including torque under a mass limit, the lightest compliant pair, sizing, startup and repair. The two [transfer studies](docs/atombench-transfer.md) add 96 changes to the interior and 128 launch repairs. All **608 problems** have [question files without answers](docs/atombench-data.md). Each event keeps its own units and baselines.
 
 | Product | What you get | Start here |
 | --- | --- | --- |
@@ -46,7 +46,9 @@ The design space starts with [Tom Moore’s Diamond Machine Parts](https://githu
 
 ## Use the v1 snapshots
 
-The source collection spans **2.268 TB of verified inputs**. The largest downloadable AtomPile edition is **42.85 GB**. The smaller editions overlap. The model trained on selected examples. The [release guide](RELEASE.md) lists exact revisions, licenses, sizes and later research branches. Adapters require the indicated base checkpoint for live inference.
+Install the [1.0.0 wheel](docs/release-1.0.md#install-the-command-lines) in a fresh environment. With no additional downloads, `nanollm place first --no-xyz` replays the designer’s first mounting and checks it against 36 conditions. Run `atompile release` to list the 13 tagged editions or [replay all seven adapters](docs/release-1.0.md#replay-the-seven-adapters) on a CPU. For a new prediction use [the live model](docs/training.md#make-a-fresh-prediction).
+
+The source collection spans **2.268 TB of verified inputs**. The largest downloadable AtomPile edition is **42.85 GB**. The smaller editions overlap. The model trained on selected examples. Use [the original v1 files](RELEASE.md#recover-the-exact-v1-files) for studies that name the original manifest or `artifacts/snapshots/v1`. The [download guide](RELEASE.md) also covers licenses and later research branches. Adapters require the indicated base checkpoint for live inference.
 
 Install the CPU tools from a checkout using [the reader instructions](docs/data.md#install-just-the-reader). Inspect the index and read one repair in under a megabyte.
 

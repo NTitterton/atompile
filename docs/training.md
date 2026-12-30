@@ -333,7 +333,7 @@ export HF_HUB_OFFLINE=1 USE_HUB_KERNELS=0
 python -m nanollm.cli place live --adapter artifacts/snapshots/v1/nanollm --budget 5 --compare-all
 ```
 
-The path above assumes the [original adapter](#v1-adapter-snapshots). Pass `--checkpoints PATH` if the parent of `gpt-oss/REVISION` is elsewhere. On a prepared CUDA host the live command needs the placement adapter and base model, with no separate AtomPile checkout. The worker loads a single local checkpoint and uses the same 75-action prompt as the recording.
+The path above assumes the [original adapter](#v1-adapter-snapshots). For the tagged 1.0.0 copy, run `atompile release --get nanollm` before setting the offline flags, then substitute `artifacts/snapshots/1.0.0/nanollm` for the adapter path. Pass `--checkpoints PATH` if the parent of `gpt-oss/REVISION` is elsewhere. On a prepared CUDA host the live command needs the placement adapter and base model, with no separate AtomPile checkout. The worker loads a single local checkpoint and uses the same 75-action prompt as the recording.
 
 For another task, copy the `brief` object from [beam.json](../configs/beam.json), change `goal` to `reaction` or `tracking`, and pass `--brief request.json` with `--adapter` or `--opening`. Keep S8–S16. The included table also covers signed loads ±360 and ±810 pN nm and both 18 and 54 ps per pitch. A changed request requires a new prediction or a manual move. Use [the full workspace](data.md#run-a-design-episode-from-a-snapshot) for other gear pairs.
 
@@ -547,6 +547,8 @@ Each replay reconstructs the observation, checks the prompt and all actions, the
 
 ### Check the release in a clean directory
 
+For the tagged package, use [`nanollm replay`](release-1.0.md#replay-the-seven-adapters) on a CPU with a C11 compiler. It runs from the installed wheel. The Spark reproduced [all 13 decisions](../reports/release-replay.json) after an anonymous download. The following steps use the original research files and a source checkout.
+
 After staging the seven adapters, AtomPile and the recordings, run the [replay script](../scripts/replay_examples.py) from the installed environment. It opens each requested adapter's files locally, checks their hashes and restores the required measurements from the snapshot in a temporary directory. The replay uses the installed package in isolated Python subprocesses with offline settings. It needs the compiled contact kernels, the small adapters and their recorded predictions. The full language model is only required to make new predictions.
 
 ```sh
@@ -555,7 +557,7 @@ python scripts/replay_examples.py artifacts/check --receipt reports/v1.json
 
 Use an unused output folder. Its `replay.json` gives the source, hashes, decisions and eligibility checks next to the exported coordinates. The three placement examples get five proposals each. Joint assembly uses one and eight calls, plus the frequency-corrected choice. The two whole-program policies each use one and four proposals. The replay checks the steady motor again from the exported coordinates. Commissioning remeasures eight pitch periods, applies the saved adjustment and integrates a further 14.4 ns from a fresh start. Revision uses the parent model's opening and four new readings. The contact example checks 128 answers and 1,536 local energy measurements against the snapshots before moving one hydrogen. Passing the replay means that the recorded decisions and simulator inputs agreed with the checked files. A design may still fail its mechanical test.
 
-For individual experiments, pass `--studies placement`, `--studies assembly`, `--studies revision`, `--studies force`, `--studies library`, `--studies motor` or `--studies commission`. Override the model parent directory and the dataset root with `--models` and `--dataset`. Without `--receipt` the script still checks the supplied files but does not pin a particular release.
+For individual experiments, pass `--studies placement`, `--studies assembly`, `--studies revision`, `--studies force`, `--studies library`, `--studies motor` or `--studies commission`. Override the model parent directory and the dataset root with `--models` and `--dataset`. Without `--receipt`, `--index` or `--release` the script still checks the supplied files but does not pin a particular release.
 
 ### Replay without Torch or the full dataset
 

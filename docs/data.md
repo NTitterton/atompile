@@ -1,5 +1,7 @@
 # Working with AtomPile
 
+[Install the 1.0.0 package](release-1.0.md#install-the-command-lines) to inspect the tagged editions. For model evaluation, [download just the 896 prompts](atombench-data.md) across 608 problems.
+
 [Find tables by field and estimate transfer sizes](#find-a-table-before-downloading), [stream examples from Hugging Face](../RELEASE.md#stream-a-few-rows-first) or [download an exact v1 snapshot](../RELEASE.md#recover-the-exact-v1-files). The published card and license notices are recorded separately from the original manifest.
 
 [**Explore the v1 breakdown**](../examples/data/breakdown.html) to see where the data came from, find frames with several labels, compare the science tasks used for fitting, inspect how many machines have solutions or find a table by its fields. It runs offline without the raw corpus. Open a source family to see individual collections and their citations. The [pair lookup](../examples/data/pairs.html) links minimum distances to physical frames and the text the models saw.

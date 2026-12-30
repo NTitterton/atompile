@@ -25,6 +25,7 @@ def parser():
     sub = p.add_subparsers(required=True, dest="command")
     from . import (
         comparison,
+        distribution,
         guide,
         installations,
         mounting_check,
@@ -35,6 +36,7 @@ def parser():
     )
 
     comparison.configure(sub)
+    distribution.configure(sub)
     shim_results.configure(sub)
     shim_lookup.configure(sub)
     mounting_check.configure(sub)
@@ -429,6 +431,11 @@ def inspect_table(args):
 
 
 def run(args):
+    if args.command == "release":
+        from . import distribution
+
+        return distribution.run(args)
+
     if args.command == "installations":
         from . import installations
 

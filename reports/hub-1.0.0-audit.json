@@ -1,0 +1,111 @@
+{
+  "tagged": true,
+  "registry": "a1e1428ed8b70c285fb9b3a37374e606cd92e046fdb1788324ffee457888bb84",
+  "script": "ce535d0f58d11529739356a490cd0640cf76998b8a51c8900775ad9d63ea90a4",
+  "checks": {
+    "atombench": {
+      "revision": "c2706ba5dae6e1b12c10f04c33237a12439435a9",
+      "manifest": "139c7e2aa5b5e38fb5976e1b48355e877197f6cc297c0ba4f9498cd828f4fb64",
+      "files": 10,
+      "lfs": 4,
+      "card": "97efe8fcb8d4d872ea4709ab949e10c22fdbf1035ae3899654915ab6cd30d98d",
+      "license": "54751bea25d8473e1d2560a0f637559910288edcf8cd54148bb49209bf155b79"
+    },
+    "atompile": {
+      "revision": "5aa4c034439ef1dc0450e51cce8a492567dd918b",
+      "manifest": "bcd9a86f642ac70b3133eb0653c38659719adc50f3b0e59048a1b94b5bb8ab61",
+      "files": 5007,
+      "lfs": 4549,
+      "card": "30b34255386cd3c81bab9394b55d2910287a96151d0d0d495aa5b79a09e7853c",
+      "license": "c1480b9549898207a18c502c8a8121985f47755a2183f26c6f68851f89c94f93"
+    },
+    "carbon": {
+      "revision": "a66afb251591d9b3e3e08eaf37b20717bfe045bd",
+      "manifest": "23df1c1a1f96b0a483b5202a9103b4e850f0f204ab40b7bfb6d54e6d13bb076e",
+      "files": 48,
+      "lfs": 38,
+      "card": "2eab233a769384fc13aa446cf43f8d621c785cb450c52dbd081f992258503195",
+      "license": "c1480b9549898207a18c502c8a8121985f47755a2183f26c6f68851f89c94f93"
+    },
+    "machines": {
+      "revision": "92445b9e5dc3dc6a9abb6abaa137a5ee59b48db2",
+      "manifest": "fdc49fdd80283fed2f694d395c781f992c1c892fc70d6ca931df2c3bf9904f90",
+      "files": 130,
+      "lfs": 95,
+      "card": "cdd859b9caeb17504437196f693d36b00f3d6abe6d364b693f043e45808ede82",
+      "license": "c1480b9549898207a18c502c8a8121985f47755a2183f26c6f68851f89c94f93"
+    },
+    "nanollm": {
+      "revision": "65c6e0e29f0943417cce0336e52da3235941a167",
+      "manifest": "e644b493f90ee533d53ac36d7ebfd8f20a8ac3e097edd0aa5bf49dfa242f0923",
+      "files": 24,
+      "lfs": 1,
+      "card": "7f7812caa012025ee352223b125f783cb5bde0bf140ea75cf96a1a6dc88ae563",
+      "license": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    "nanollm-assembly": {
+      "revision": "d5efaddb3a6350c13d9b4c0e59ad4372a162a3d2",
+      "manifest": "95894103b83ac095acb0329ca1b6d1504ded6822f3786e6b1d373b5f8ed0f6db",
+      "files": 20,
+      "lfs": 1,
+      "card": "0e6d1c865faf42af6fea622f15d67a2b10aaa1159a501c63c468aa474a07df1a",
+      "license": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    "nanollm-commission": {
+      "revision": "66e2bdfd44185edf621815ac71119bdea5708c69",
+      "manifest": "4f43bfd4a1ce6bf524bf1c79303f87102e4f9dff45f91178196b5562bcff19fa",
+      "files": 20,
+      "lfs": 2,
+      "card": "83ac240d1f66453a68c1cd048a6cde2215a087a3ffafd8fc8bc8e0c1dab560e6",
+      "license": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    "nanollm-force": {
+      "revision": "451fdb386b3f3b4d9d659bc96ce747de6c5b6520",
+      "manifest": "29ef9dab4b4a979bb657f9c415b5d312828f5f32b7d0482a25d11af2d3ae0da6",
+      "files": 20,
+      "lfs": 1,
+      "card": "b4883d15455541d45117958ed630d71751e50c4a477083ab4c02dd0052969f51",
+      "license": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    "nanollm-library": {
+      "revision": "c56822459c13dfd359ac0613ff27eeb4acc280da",
+      "manifest": "fea2700d217de694bd601b06330974e2d9e9be60c40967bf34dd52dd2e9605cc",
+      "files": 22,
+      "lfs": 1,
+      "card": "45b8ba087ce2c4dd4d9869bb464537fb8f932deaeae22dd141180ea44cb7ec8c",
+      "license": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    "nanollm-motor": {
+      "revision": "862f8416635f0067931ca60427037bd32481745a",
+      "manifest": "3e78e7a23b5bc898300fc40aac616a09af3010e870af8d46ab46446d769cc64d",
+      "files": 22,
+      "lfs": 1,
+      "card": "85d651421c7f2babac6e6e868d43f80439187fe45b5d530aa4d72a11e9d3929e",
+      "license": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    "nanollm-revision": {
+      "revision": "99682e969b815b9216a790ee10e2ebdfcd5bb0da",
+      "manifest": "0aca2c66f20dc5e30a8bb47a4d9d964e057f79f7c323bee13ce6f12be59c2ef2",
+      "files": 20,
+      "lfs": 1,
+      "card": "e4f3689485dce22a1d2277cbe633f6986dba6fa77fa0c1714f45f3761b6dfa8b",
+      "license": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    "preferences": {
+      "revision": "c9a68ef84c19aff6a6074dbb236b8db995b75bf1",
+      "manifest": "f8a67e065e5fed6a106e16abbb4437d248db4ad021554a5e0d54b69457163fd0",
+      "files": 35,
+      "lfs": 30,
+      "card": "771b6f03ea672763b68832f4f97dbf7b57bbe7af92cb4eee010c95b519291d89",
+      "license": "c1480b9549898207a18c502c8a8121985f47755a2183f26c6f68851f89c94f93"
+    },
+    "sft": {
+      "revision": "0ee60394ecc336ed75786c5aebeccee028762c9d",
+      "manifest": "b4c57f590a799a8376f7fdb4918225941470bb54329219d99fe59e7335b7a419",
+      "files": 113,
+      "lfs": 105,
+      "card": "d8cee7bd32e8b349c1ec96476d3746fafe1549a20e836c07a7606c00047b031d",
+      "license": "c1480b9549898207a18c502c8a8121985f47755a2183f26c6f68851f89c94f93"
+    }
+  }
+}
