@@ -1,0 +1,79 @@
+{
+  "dataset": "7e350cb32c05b69c6226ec0d4c47e63d95c66bf22fedf9e2edf1534405a57b54",
+  "parent": "f00924115e71042aed150114bd7463eac547cb6d6ebd72e83fdf2299b4cbedaf",
+  "fixed": "ec31d6e6b5572c373333dd81054bac8d56de78e3504e454705bd5a621cace8fe",
+  "package": "68b7661eb246c42cfec5354bd934b9679c3b54f28a7c3c5b666df14e6cce4e5e",
+  "scripts": {
+    "atompile.rim_angles": "2e582d80e36072654accd8eddb1b8a5a6f3c3383deea417ec6b131d014e63989",
+    "atompile.angle_transfer": "de71d550f5fcbd18744d4ab49c53eeb6acf5cfb06e6a409e09838e6806911878",
+    "atompile.fixed_tables": "17b2b08f1cc705f561915521544b01b76eea18eb790e81294783ee5784a21201",
+    "atompile.whole_pattern": "a7d01b349d143cbdb91318aa0f440d2793ff3e98c561d421b6e15842609ed41c",
+    "atompile.pattern_costs": "00497db8ae577f9d13e6c927907fec2d2eac574ac0c7949ad3a25177fb7425ca",
+    "atompile.pattern_tables": "307e3000c28ff3976b45be6ebd723beb3cad54c75c769011449b9c3fd3ed039b",
+    "nanollm.workshop.angle_tables": "8b5d7d6a2ba8fd4d2577b1e04635e5439d53e48dc89da55ba23007bfc3c1b8e4",
+    "nanollm.workshop.angle_transfer": "7b03ebc939ba2419b3ed90a59387a0b437eae645fe68b1fb6d5ec2e8ba5c083f",
+    "nanollm.workshop.rim_cross": "0b358847ba834a304ec4c1cbf906389dd8f071e191b39b8db34b865c6737decc",
+    "nanollm.workshop.rim_cross_scores": "4f19a2b1cbd79244799d1a04c6b0498054ed50cb750decfd9b6f165968384177",
+    "nanollm.workshop.pattern_archive": "1f1167f2781923d5eb38d4ba64b9b6dd20b6cb7a611bce4857f40824a22325c3",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834"
+  },
+  "sources": {
+    "angle-transfer-plan.json": "b9864bd97c5df31415e3d979ffd52209be87fcb190129889d1c1379a0af5a338",
+    "angle-tables.json": "81bb42743c1221e06b1ce48869f77867cc3edc1ddfdd194a2b5a0a2074ba28ac",
+    "pattern-test.json": "9d0715c0bb26a7053fe17cca33f8b52317bd4093f3eba2bdceeca4351010ce17",
+    "angle-transfer.json": "6dc3a8e2cc18aac1708490f2d6749ad078cbfa4e9d3b85d4d0a839096f4e20fc",
+    "whole-pattern.json": "51ddc3da763766e2cad803352bbf95eaaa03d1230a6ea6af60c701fb6bf87887",
+    "fixed-rim-training.json": "5cc78467b810c78b6cb96398369094903d83d5218c40878ad9991e6704eba3ca",
+    "fixed-rim.json": "e496e41877ee4bb9bb9e2e2f0c1a502b993346c80967c6f1987d10aa29755d3c",
+    "rim-cross.json": "f9389bd112cd74fed24564153bc35293512f546681f4f112e3be15fc2eaa37da",
+    "fixed-rim-plan.json": "442c3c99f540640d6d5f4c052923bafd53b7a5f24808ad100078d400ff89e28b",
+    "whole-pattern-dataset.json": "3557aeac979b9202a436656d13dc152caf84eae8a8f9d4c9628c01bd9c8ba612",
+    "fixed-rim-dataset.json": "6081597bc1b24fdd1e5ed4184507766ea1eff1aad76bc39abdeaad7860409e7a",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "angle-rules.json": "7336682477c5f16619b58d4281101544939d08af009db6831bb02c02857798a9",
+    "fixed-rules.json": "0af61580ad8d56f4b62939a6a90e5c1aea1e9a94b8a6e9257000e4687c3ffb36"
+  },
+  "raw": {
+    "angle-transfer.json.gz": "5d73af4b341efa2667a5867d32f3cf05c29cfff2d6530838ad311b0e950f218f",
+    "rim-cross-phases.json.gz": "33d34f30daa1ef0d25023310b9d8133086467689c98a706761654d17c40a0e87"
+  },
+  "counts": {
+    "rotors": {
+      "geometry": 3
+    },
+    "edits": {
+      "geometry": 224
+    },
+    "layouts": {
+      "size": 40,
+      "mixed": 21
+    },
+    "excluded": {
+      "geometry": 17619
+    },
+    "questions": {
+      "test": 480
+    },
+    "choices": {
+      "test": 13440
+    },
+    "settings": {
+      "test": 256
+    },
+    "panels": {
+      "test": 65536
+    },
+    "mounts": {
+      "fixed": 128
+    },
+    "pairs": {
+      "fixed": 262144
+    }
+  },
+  "verified_choices": 9647,
+  "test_ticks": 143951616,
+  "paired_ticks": 19398656,
+  "readings": 163350272
+}

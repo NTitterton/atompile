@@ -4383,3 +4383,7 @@ The [Load Feedback grid](../reports/load-feedback-grid.json) holds 72,013,824 si
 ## 2026-12-30 · Fix the comparison for new launch designs
 
 The [direct motion test](indexed-motion.md#test-the-six-drawings-in-motion) compares the first new selection to 111 paired starts for the uniform design. Keep gains and losses by opening, direction, drive and initial speed. Only a strict gain counts for the primary comparison. The other five are diagnostics. Passed 31 tests on the Spark, with three awaiting proposals and new records.
+
+## 2026-12-30 · Archive the measurements between design angles
+
+[Rim Angles](angle-transfer.md) combines the 480 requests and 13,440 scored choices with a separate test of two fixed gears. The Spark checked the 299-file archive against the signed measurements under both protocols. Passed 101 related tests.
