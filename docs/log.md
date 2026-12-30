@@ -5057,3 +5057,7 @@ Chose [the unchanged trim and all three nominated changes](exchange-drive.md) be
 ## 2026-12-30 · Clean checkout and optional data checks
 
 A second isolated build from public commit 6f31e20 verified 4,652 Git blobs, compiled the native kernels, passed 4,678 tests, skipped 184 and emitted ten warnings about the different PettingZoo roles. With additional simulation, training and data fixtures, the Spark exercised the 116 affected modules at 94725d0. Of those 744 tests, 693 passed and 51 skipped. These counts overlap. Changed the original edit test to write its scratch tables in a test directory so a shared dataset can stay read-only. Both edit checks passed with the original measurements.
+
+## 2026-12-30 · Where did the six carbons come from?
+
+Reconstructed the [three trim probes and four equal-mass drawings](gallery-motion.md#the-trimmed-gears) on the Spark. Mapped all removed and restored sites to the correct parent and child coordinates. The public plan uses the original two launch conditions on all seven drawings, including failures. Passed 28 tests and deferred the assembled replay until both official motion reports are available.

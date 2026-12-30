@@ -43,3 +43,18 @@ All 36 examples ran for 672 ps. The [receipt](../reports/gallery-motion.json) co
 | Ring 94 with uniform teeth | In motion | Failed | Failed |
 
 Open either example in the [viewer](../site/README.md#read-a-launch). The playback shows the finer run. Free 98 is a useful reminder that an apparently successful launch can depend on the numerical step. The full count beside the player includes both directions, all 16 positions, both starting speeds and both drive modes. These two examples per drawing cover just one position and one direction on the torque drive.
+
+## The trimmed gears
+
+The [extension protocol](../configs/gallery-repairs.json) uses the same two torque starts for the [three original cuts](trim-service.md#which-cuts-passed-at-1070-pn-nm) and [all four cut-34 drawings](exchange-drive.md). The two earlier probes run regardless of their static scores. Cut 33 and move 42 at cut 34 were selected with their static results visible. No motion grade is used to select the two examples per drawing.
+
+For the three exchanges, the [extension builder](../scripts/workshop/gallery_repairs.py) verifies exactly which carbon sites changed against the unchanged parent. It records both the IDs in the original profile 963 follower and the zero-based positions in the relevant follower. A deleted atom is located on the parent, a restored atom on the child. The S8 driver comes first in the downloaded XYZ file, so add the driver atom count when locating these positions.
+
+```sh
+job=scripts/workshop/gallery_repairs.py
+python "$job" validate
+python "$job" record --capture gallery-replay/repairs.json
+python "$job" repeat --capture gallery-replay/repairs.json
+```
+
+The original samples and drawings keep their own fixed digests. The new drawings use those same coordinates wherever the positions and elements agree exactly.

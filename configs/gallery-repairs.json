@@ -1,0 +1,39 @@
+{
+  "version": "gallery-repairs-1",
+  "purpose": "Compare cut 34 with each equal-mass exchange and show cut 33 with both earlier probes. Use the same two launches and sampling rules as Gallery Motion, including failures.",
+  "sources": {
+    "configs/gallery-motion.json": "15a7153e407d686acd70dbefc3989daac1ff70481885a6441053c7b324c2eb4e",
+    "scripts/workshop/gallery_motion.py": "be2c30f5b71398dcfcfc6490c313f31d77b3df16fbefbd4064dfdd8216456444",
+    "scripts/workshop/gallery.py": "6bd15e6ece715a2da44ef0d22b7edc8be53a882edf8c4857178a282923b7abd5",
+    "site/machines.js": "e805cf6ad7248f163bd9dc0cd192cc6830bd68eef3b78bc09af53e8fdb8d51e6",
+    "site/motion.js": "a7b9e19d5b4ca91c0a7030d599134f0986084198287f6b0b7158a19455e84764",
+    "reports/trim-loads.json": "e38090cc2be5c85d38654dd159711a61c9dc5c3d1d1aa473af2ca2715661a4c1",
+    "reports/trim-exchange.json": "e38387a55dc30857dc37c1edd7a01cd469f2289c80e181134f2c0b1f9e1a9f91",
+    "reports/trim-exchange-plan.json": "f600ecf4ed34fc396be7196b477521fb068d3beded266f5b68d917495e85906e",
+    "reports/trim-exchange-choices.json": "a02eb501936f90c77a5afaec9e3cdbcd5eeb39f30492db9ad2eec0551ea4c6e7",
+    "configs/exchange-drive.json": "ab27ee508695fe068b801c6c3952baf184c1c7c85160252968e6f7c47b1344f1",
+    "scripts/workshop/exchange_drive.py": "67f696e9b653d40fe71bf5f73b97d95155174862eaeb09374b294ff130ec2784",
+    "scripts/workshop/trim_drive.py": "ed1f1301d1176caa000a612996779a58e2b162398b6a2c2455635bbe689afe54"
+  },
+  "groups": {
+    "trim-drive": [
+      "both-33",
+      "mean-30",
+      "weakest-31"
+    ],
+    "exchange-drive": [
+      "both-34",
+      "both-34-042",
+      "both-34-123",
+      "both-34-163"
+    ]
+  },
+  "comparisons": {
+    "both-34-042": 42,
+    "both-34-123": 123,
+    "both-34-163": 163
+  },
+  "parent": "both-34",
+  "carbon_ids": "Zero-based offsets in the H16 gear with tooth profile 963 before the interior cuts. Local offsets use the follower alone, with separate indices for the removed parent atoms and the restored child atoms.",
+  "sampling": "Each position and brake work comes from the same sampled step of the 1.25 fs rigid run. Confirm the recorded results at both steps. No resampling or replacement of failed cases."
+}
