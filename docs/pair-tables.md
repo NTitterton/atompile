@@ -6,6 +6,16 @@ The [Pair Trial study](pair-trial.md) uses the same measurements as [One Tooth](
 
 ## Propose a change
 
+Get the [public pair-trial tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/pair-trial) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py pair-trial
+# For live model inference only
+python scripts/download_experiments.py pair-designers
+export MODEL=artifacts/experiments/pair-designers
+export MODEL_SHA=9651621fea3d7441da5cac2e91826c1926c96ca1c6e81e6e03f3cae5230ff0ac
+```
+
 Use [the reader dependencies](data.md#install-just-the-reader). Begin with a verified copy of the Pair Trial tables. The [reader](../src/atompile/pair_tables.py) separates the prompt from the outcomes. This policy reads the draft, all single observations and the balance exclusions. It makes one choice before asking for any trial cost.
 
 ```python
@@ -62,7 +72,7 @@ Use `t.rounds(db, "train")` for sequential reading. The [exporter](../src/nanoll
 
 ## Run a designer
 
-The public readout and replay scripts use the [training environment](../AGENTS.md#checks). Once the submissions are recorded, the default command recovers one answer from the saved scores without loading model weights. For live inference set `CK` to the original checkpoint directory and use a verified model snapshot in `MODEL`. Index 0 below refers to a test request. It has two angular phases. The worked training example above uses one.
+The public readout and replay scripts use the [training environment](../AGENTS.md#checks). The default command recovers one answer from the saved scores without loading model weights. For live inference set `CK` to the original checkpoint directory and use a verified model snapshot in `MODEL`. Index 0 below refers to a test request. It has two angular phases. The worked training example above uses one.
 
 ```sh
 player=scripts/workshop/try_pair.py

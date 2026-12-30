@@ -1262,6 +1262,10 @@ def ranking_adapter(folder, reports):
 
 
 def adapter(folder, name, reports, machines, robust):
+    if name == "pair-designers":
+        from atompile import pair_releases
+
+        return pair_releases.adapter(folder, reports)
     if name == "tooth-repairers":
         from atompile import repair_releases
 
@@ -3556,6 +3560,12 @@ def fixed_rim(folder, reports, record, receipt):
         raise ValueError("Changed fixed drawing, signed measurements or audit")
 
 
+def pair_trial_games(folder, reports, record, receipt):
+    from atompile import pair_releases
+
+    pair_releases.dataset(folder, reports, record, receipt)
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -3571,6 +3581,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "pair-trial": read(reports / "pair-trial-dataset.json"),
         "fixed-rim": read(reports / "fixed-rim-dataset.json"),
         "one-tooth": read(reports / "one-tooth-dataset.json"),
         "tooth-combinations": read(reports / "tooth-combinations-dataset.json"),
@@ -3662,6 +3673,7 @@ def index(root, reports):
     )
     one_tooth_games(root / "one-tooth", reports, records["one-tooth"], out["one-tooth"])
     fixed_rim(root / "fixed-rim", reports, records["fixed-rim"], out["fixed-rim"])
+    pair_trial_games(root / "pair-trial", reports, records["pair-trial"], out["pair-trial"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

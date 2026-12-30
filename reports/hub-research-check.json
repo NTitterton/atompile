@@ -1,5 +1,5 @@
 {
-  "registry": "153069294c72129b09b18cbeb107803f1433e8bcadf72f70d65680853acf548c",
+  "registry": "290f416fa5803d75ca10c26602916489a22f470cf8b2536d597c045fcf80f4ec",
   "script": "d4d57dc7ee5b8ac02f70111a7a6fc53bfa4d475bb7517421c0e869a44aa65f37",
   "checks": {
     "robust": {
@@ -90,6 +90,16 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "pair-trial": {
+      "archive": "b7f8d8e630033800e6c4afd433d666fd78844c76",
+      "public": "837799e025d92a6fafe6d9ceecdfef2ec19e78a7",
+      "files": 72,
+      "bytes": 43539091,
+      "git": 30,
+      "lfs": 42,
+      "manifest": "511f9ef96db287400a16a81e5b905d366fcbf85869695f0edcce8fd7ae8de6dd",
       "license_file": "LICENSE.md"
     },
     "fixed-rim": {
@@ -480,6 +490,16 @@
       "git": 14,
       "lfs": 3,
       "manifest": "3a3427b852a7fdd028d98cc2d8e8e627ade4e886eca0b03186fd07ba8fc35a0c",
+      "license_file": "LICENSE"
+    },
+    "pair-designers": {
+      "archive": "47be98c2f4a38b33f8217ac21f3343c6f3f1c60c",
+      "public": "d253bfa33d8c10817eb6b7cebb2717eb6f4ea1d3",
+      "files": 53,
+      "bytes": 223418516,
+      "git": 32,
+      "lfs": 21,
+      "manifest": "9651621fea3d7441da5cac2e91826c1926c96ca1c6e81e6e03f3cae5230ff0ac",
       "license_file": "LICENSE"
     },
     "tooth-repairers": {

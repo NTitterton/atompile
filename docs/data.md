@@ -498,7 +498,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 45 additional datasets and 17 experimental model releases. The Spark verified all 2,996 files, 13,622,934,925 bytes. These folders live under `artifacts/experiments`. The datasets occupy 12,699,521,455 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 46 additional datasets and 18 experimental model releases. The Spark verified all 3,121 files, 13,889,892,532 bytes. These folders live under `artifacts/experiments`. The datasets occupy 12,743,060,546 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -541,6 +541,7 @@ The [research index](../reports/experiments.json) covers 45 additional datasets 
 | [tooth-combinations](combination-tables.md#read-the-two-versions-of-a-prompt) | 1,504 requests, 49 measurements per request, 32,768 contact panels | [Combine changes](tooth-combinations.md#did-the-120b-designer-use-combinations) and check any balanced drawing against eight signed loads |
 | [one-tooth](repair-tables.md#play-one-request) | 73,696 outcomes for keeping the drawing or changing one tooth on the same 1,504 requests | [Repair a combination](one-tooth.md#did-the-training-gain-survive) and compare an additive estimate with a measured cost |
 | [fixed-rim](fixed-tables.md#make-a-two-tooth-move) | 49 drawings with costs at fixed shaft settings, 32 subsets of five selected changes | Ask [whether one gear works everywhere](fixed-rim.md) and recompute the penalty of an edit |
+| [pair-trial](pair-tables.md#propose-a-change) | 1,504 requests, each with 49 initial measurements and 432 trials of two nearby cuts | Spend [one more simulation](pair-trial.md) and keep the incumbent if the proposal fails |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |
 | [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |

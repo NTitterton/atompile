@@ -76,6 +76,7 @@ A player is a GPT-OSS-120B adapter and its decision rule. Start with the **measu
 | Installation and load range | [Specify 16 cuts](https://huggingface.co/nicktitterton/nanollm/tree/pattern-players) | [Self-play](whole-pattern.md#did-self-play-improve-the-complete-gear) reduced worst-load cost by 3.42% relative to supervision. One repeated tooth did better. |
 | The draft and measurements for all 48 individual changes | [Combine 16 cuts](https://huggingface.co/nicktitterton/nanollm/tree/combination-players) | All nine [trained designers given ranks](tooth-combinations.md#did-the-120b-designer-use-combinations) followed the independent choices at every position. |
 | The same measurements and the resulting combination | [Keep it or revise one tooth](https://huggingface.co/nicktitterton/nanollm/tree/tooth-repairers) | [Guided self-play](one-tooth.md#did-the-training-gain-survive) recovered 5.9% of the possible average improvement. Adding the single changes recovered 34.4%. |
+| Draft, single changes and a fallback from 697 known drawings | [Request one more pair](https://huggingface.co/nicktitterton/nanollm/tree/pair-designers) | In [Pair Trial](pair-trial.md), self-play found 25 more improvements per 480 requests than adding the two changes. The simpler rule recovered more of the available gain, 80.8% versus 77.4%. |
 
 Read scores within each row. Shaft corrections are judged by rigid launches. The material exchanges use springs. The tooth games compare squared torque error on a stationary angular grid. Reused drawings and neighboring load ranges limit how much independent evidence these trials provide.
 
@@ -97,7 +98,7 @@ The first five rows use a game score from 0 to 1. **Higher is better.** The last
 
 Shims and Rebuild use the 5 fs evaluation. Rebuild includes cases where the original machine was retained. The three material tests use the original sectors and the threshold of 2,000 ppm. We include both new Edit Ranking encodings here. Its additional comparison with the existing Sectors adapters reuses a training run.
 
-The last five rows use the mean of each request’s largest squared torque error, in (pN nm)². **Lower is better.** Rankings between games would be misleading. They allow different moves and provide different measurements.
+The next five rows use the mean of each request’s largest squared torque error, in (pN nm)². **Lower is better.** Rankings between games would be misleading. They allow different moves and provide different measurements.
 
 | Game and inputs | Cases | Updates | Supervised | Uniform | Self-play | Ahead / tied / behind |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -107,7 +108,13 @@ The last five rows use the mean of each request’s largest squared torque error
 | [One Tooth, plain](one-tooth.md) | 480 | 384 | 33,111.57 | 32,777.57 | 32,776.73 | 1 / 0 / 2 |
 | One Tooth, guided | 480 | 384 | 32,782.53 | 32,707.02 | 32,760.38 | 0 / 0 / 3 |
 
-Across the rows, self-play improved on supervision on average eight times. Against a uniform tester it won **8 of the 30 seed comparisons**, tied four and lost 18. Only plain Edit Ranking won all three. Giving that designer the comparison counts helped more than training the tester, and the simple net-gain rule scored 0.758 on the same cases.
+Across these ten rows, self-play improved on supervision on average eight times. Against a uniform tester it won **8 of the 30 seed comparisons**, tied four and lost 18. Only plain Edit Ranking won all three. Giving that designer the comparison counts helped more than training the tester, and the simple net-gain rule scored 0.758 on the same cases.
+
+We then tried [Pair Trial](pair-trial.md) with the same three seeds and 384 updates per branch. Uniform loads again had the lower average cost. This follow-up has a fallback before any decision and a different payoff. We keep it separate from the ten rows in the [original analysis](../reports/tester-effect.json).
+
+| Game and inputs | Cases | Updates | Supervised | Uniform | Self-play | Ahead / tied / behind |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Pair Trial](pair-tables.md) | 480 | 384 | 33,205.65 | 33,193.55 | 33,193.92 | 1 / 0 / 2 |
 
 This is a retrospective diagnostic. Several rows share machines, loads, prompts or supervision. The counts describe the recorded runs and carry no independent-trial confidence interval. Matching updates and examples does not equalize total compute. The learning opponent needs its own gradients. Future comparisons should retain a uniform tester, publish the engineering rule and test the chosen designs on fresh geometries.
 

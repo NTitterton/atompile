@@ -4191,3 +4191,7 @@ Verified 19,584 signed readings at a previously published Fixed Rim placement ag
 ## 2026-12-30 · Set the two radii of the new grid
 
 Reproduced the [Load Feedback schedule](../reports/load-feedback-plan.json) twice on the Spark. It assigns eight registrations at each of four directions and two radii, with separate jobs for the two angular phases. All 64 mountings fit inside the angular coverage proof. The minimum lower bound on core separation is 15.45 Å compared with a 10.2 Å cutoff. No measurements of the 432 candidate trials were needed to build the schedule.
+
+## 2026-12-30 · Pair Trial data and adapters
+
+Published the [trial tables](pair-tables.md) and [twelve GPT-OSS-120B adapters](training.md) as the public Hugging Face branches `pair-trial` and `pair-designers`. Replayed 2,088,960 stored scores, verified both downloads and recovered the same policy choices and training measurements. Across the follow-up branches the [file audit](../reports/hub-research-check.json) now covers 3,121 files and 13,889,892,532 bytes. The [table guide](../examples/data/tables.html) passed the mobile and desktop checks on all 695 splits. The original release is unchanged.
