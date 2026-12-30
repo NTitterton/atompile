@@ -175,3 +175,27 @@ done
 ```
 
 Set `FINE` to a new folder separate from both the training runs and the fields. The measurements depend only on the submissions. Joining them with the primary comparison requires the published 20 fs grade. Use `check` alone to score the archived fine masks.
+
+## Does the change hold up with direct contact forces?
+
+The [two cases](../configs/launch-repair.json) are `2131122110022231`, the first unseen drawing, and `0000000000000000`, the uniform example. Keep them separate. Neither the 20 fs grade nor the full-grid comparison can change these choices.
+
+Take the two submitted edits on each draft, again using the training table and the ensemble of self-play designers. Run the [direct solver](mixed-teeth.md) at 925 pN nm on both steps. For a duplicate proposal, count each launch only once. Reuse a matching result from the original controls or the [six nominees](indexed-motion.md) after checking the assembly and protocol. Repeat every new measurement in reverse group order. The archive holds only the new groups and pins both sources of earlier measurements.
+
+Report passes at each step and the intersection by starting condition. For each edit, list every start gained and lost. Show changes in mean torque only on the starts shared with its draft, as well as the score on all starts with failures counted as zero. Guaranteed torque requires every start. Separate speed and torque drives. Also compare each fine prediction with the corresponding direct launch. Keep both results visible when they disagree.
+
+```sh
+direct=scripts/workshop/launch_contact.py
+prior=$(sha256sum reports/motion-trials.json | cut -d' ' -f1)
+for phase in measure repeat
+do
+    python "$direct" "$phase" --picks "$picks" --prior "$prior" --root "$CONTACT" --workers 6
+done
+refined=$(sha256sum reports/launch-refinement.json | cut -d' ' -f1)
+for phase in record verify check
+do
+    python "$direct" "$phase" --picks "$picks" --prior "$prior" --root "$CONTACT" --refinement "$refined"
+done
+```
+
+Set `CONTACT` to another fresh folder. To replay just the recorded results, use `check` without `--root`. The calculations hold each rotor rigid. These two checks can expose a failure in the estimates or a change in which design leads. They cannot establish a population improvement.

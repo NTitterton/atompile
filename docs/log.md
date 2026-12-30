@@ -4679,3 +4679,7 @@ Built [Balanced Gears](balanced-gears.md) with 1,842 saved states and 17,155,476
 ## 2026-12-30 · Check repairs at shorter steps
 
 The [launch repair comparison](launch-repair.md) now has a second test. Count a start only if it passes with both 5 and 1.25 fs steps. Rebuild the moments of inertia from the atoms. Keep all failed edits and report any gains that disappear. The original primary measure stays fixed.
+
+## 2026-12-30 · Direct contact test for one edit
+
+The [two direct cases](launch-repair.md#does-the-change-hold-up-with-direct-contact-forces) come from the original rules. Count starts at both steps, list every gain and loss and compare torque on common successes. A replay of the earlier uniform gear recovered 111 of 128 paired starts. The new edits remain unmeasured until the players commit.
