@@ -4719,3 +4719,7 @@ Added [signed load and motion drivers](crossed-gears.md#repeat-the-two-experimen
 ## 2026-12-30 · Score torque floors under absolute mass limits
 
 Published the [joint scorer](crossed-gears.md#what-can-win-a-mass-budget) during the first integrations. The Spark recovered 111 passing starts on the old repeated gear. The tests also exercised a single lost start, a missing static pass, ties, empty budgets and a strict torque minimum taken across both step sizes. The focused suite passed 21 tests, with three more awaiting the new data.
+
+## 2026-12-30 · Join gear service tests at the drawing level
+
+Prepared the [Gear Service reader and builder](gear-service.md) while the new tests run. Recovered all 19 original and crossed rotor geometries, 193,262 atoms. The Spark verified all 96 earlier service loads and replayed the repeated tooth at 111 of 128 starts through Parquet. The I/O test uses a second existing uniform gear as a stand-in so no pending trial enters it. After correcting the test selection, 42 checks passed. Four wait for results or the release. The eventual tables keep 925 and 1,070 pN nm apart.
