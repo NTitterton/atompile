@@ -113,3 +113,27 @@ python scripts/workshop/single_players.py check \
   --fit "$(sha256sum reports/single-fit.json | cut -d' ' -f1)" \
   --choices "$(sha256sum reports/single-choices.json | cut -d' ' -f1)"
 ```
+
+## Count a drawing once
+
+The three search seeds each contributed both a fixed and an updated search. Their contributions are uneven.
+
+| Search seed | Fixed | Updated |
+| --- | ---: | ---: |
+| 240317 | 98 | 5 |
+| 240318 | 87 | 75 |
+| 240319 | 53 | 122 |
+
+Pair outcomes on the same drawing. Average the three training-seed differences on each drawing first. Then give each of the 440 drawings equal weight, irrespective of how many transfers it allows. Report both search families, each family by search seed, and the 124 drawings where multiple physical trades share a pair of visible descriptions. Show the remaining 316 separately.
+
+For a sensitivity check, resample the three **search seeds** as whole histories. A search seed carries both families and all its drawings. Independently resample the three **training seeds** and keep the two contenders paired in every draw. Take all 27 × 27 ordered combinations, retaining multiplicities. Report the 2.5th and 97.5th percentiles of these 729 differences and the results when omitting one seed at a time. With three seeds on each axis this describes sensitivity to the inputs we have. It cannot establish uncertainty on new kinds of gear.
+
+Use the full response archive from [Open Exchange](open-exchange.md). The earlier 5,483 requests for direct checks stay fixed. New choices have no role in allocating more direct solves. Include the [two-order average](two-orders.md) and regrade the unshared numerical control on the same table.
+
+```sh
+python scripts/workshop/grade_single.py verify \
+    --choices "$(sha256sum reports/single-choices.json | cut -d' ' -f1)" \
+    --exchange "$(sha256sum reports/open-exchange.json | cut -d' ' -f1)"
+```
+
+Use `record` for new output files. The per-drawing ledger lists which physical moves each policy chose, followed by the sixteen measured gains of each distinct selection. The first eight are on the nominal axes. The other eight use the shifted axes.

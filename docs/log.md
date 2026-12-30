@@ -4519,3 +4519,7 @@ Connected all 996 training drawings to the saved rewards and checked [four contr
 ## 2026-12-30 · Full numerical comparison for Single Chains
 
 [Single Chains](single-chains.md#check-every-test-prompt-two-ways) will score each of the 4,109 distinct descriptions two ways using the same weights. Recompute every position in every prompt for the unshared control. Track both physical choices and raw logits, including changes to selected attack directions, and require exact repeats within each method. Spark CPU checks passed 66 tests. The training receipt test awaits the optimizer. No evaluation response was used.
+
+## 2026-12-30 · How sensitive is a chain comparison to one history?
+
+The three search seeds contribute 103, 162 and 175 drawings. Keep both branches together when resampling a history. The [comparison](single-chains.md#count-a-drawing-once) crosses all 27 draws of histories with all 27 draws of model seeds. It also reports omissions, shifted loads, ties and unresolved responses. Tests on fabricated grades include a change of winner after rotation. The Spark passed 82 checks with three awaiting measurements. No held-out grades were opened.
