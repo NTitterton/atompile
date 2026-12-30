@@ -4523,3 +4523,7 @@ Connected all 996 training drawings to the saved rewards and checked [four contr
 ## 2026-12-30 · How sensitive is a chain comparison to one history?
 
 The three search seeds contribute 103, 162 and 175 drawings. Keep both branches together when resampling a history. The [comparison](single-chains.md#count-a-drawing-once) crosses all 27 draws of histories with all 27 draws of model seeds. It also reports omissions, shifted loads, ties and unresolved responses. Tests on fabricated grades include a change of winner after rotation. The Spark passed 82 checks with three awaiting measurements. No held-out grades were opened.
+
+## 2026-12-30 · One reader for the two recovery tests
+
+The [Gear Recovery reader](gear-recovery.md) keeps the 96 earlier service cycles, the deliberate preparation and the fresh edits separate. The Spark rebuilt all 93 drawings and recovered 204 original measured states on the four controls. Each edited gear has 12,828 carbon–carbon and 3,584 carbon–hydrogen bonds. An initial export check had used the total bond count for the first field. The reader suite passed 116 checks and skipped five pending forces or the optional integration fixture. The combined release still needs both complete studies.
