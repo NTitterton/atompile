@@ -70,3 +70,57 @@ python "$runner" check --plan "$plan" --exchange "$spring"
 ```
 
 The shorter `check` command recalculates the grades from the compressed measurements without rerunning LAMMPS. It still verifies the choice records. The public measurements contain hashes of the full states, force audit results, energy, displacement and contact summaries. Regenerate the positions and forces with the first two commands.
+
+## Read a gear before and after an edit
+
+These examples are for the forthcoming Exchange Loads tables. Use the [standalone reader](../src/atompile/exchange_loads.py) to redo the decisions on CPU. The six inputs are a subset of the Open Exchange test split. The tables include both orders of each prompt and every player’s scores. The original order determines these nominations.
+
+```python
+from atompile import exchange_loads as x
+
+db = x.evidence()
+gears, votes = x.recover(db)
+result = x.grade(db)
+print(result["primary"])
+for v in votes:
+    if v["method"] == "league":
+        grade = result["drawings"][v["trial"]]
+        print(v["id"], v["nominations"], v["move"], grade["status"],
+              grade["min_gain_ppm"], grade["returned"])
+```
+
+One `games/test` row gives a gear and its legal exchanges. The `decisions/test` row contains individual scores. Joining `nominations/test` to `edits/test` on `trial` gives the removed and restored carbon sites, plus the predicted stiffness change in parts per million at the sixteen spring positions. The predictions are measured in the spring model. GPT-OSS chooses the sites.
+
+The `trials/direct` rows include each unchanged parent and each distinct nominated child. A parent’s ID is the game ID followed by `.parent`. A child’s ID is its `trial` value. The two numeric columns `offset` and `saved` give the relevant slice in each of `readings/direct` and `states/direct`. The number of shared drawings need not be the same for all methods.
+
+```python
+from atompile import exchange_loads as x
+
+db = x.evidence()
+stock = x.menus.Stock.read(db)
+trials = {row["id"]: row for row in x.trials(db)}
+_, votes = x.recover(db)
+v = next(v for v in votes if v["method"] == "league")
+for key in (v["id"] + ".parent", v["trial"]):
+    trial = trials[key]
+    print(key, trial["pair_mDa"] / 1000, trial["failure"])
+    for point in x.points(db, trial, stock=stock):
+        row = point.record
+        print(row["step"], row["start"], row["energy_eV"], point.data.shape)
+```
+
+Each row of `point.data` gives one atom’s position in Å followed by the three internal force components in eV/Å. The array follows the finished rotor’s own atom order. The edit changes the hydrogen caps, so indices in two different arrays need not refer to the same atom. Use `point.ase()` with the optional ASE dependency for a snapshot including the separately applied field. A failed release has no final atom array. If loading stopped early, `partial_states(trial, edit)` yields the available arrays by step. Those partial states have no stiffness or return verdict.
+
+Group by starting drawing and earlier search history before any split. These parents also appear in [Rim Responses](rim-recovery.md). Using one method’s measurements as training labels can reveal a second method’s outcome when both nominated the same edit.
+
+For a new export set `STATES` to the directory containing `sector-loaded`, `release-rim` and `flexible-exchange` from the three measurement runs. Building needs the original force arrays. The audit works from the complete archive in the research checkout.
+
+```sh
+script=scripts/workshop/pack_exchange_loads.py
+python "$script" build --root "$STATES"
+folder=artifacts/experiments/exchange-loads
+python "$script" audit --folder "$folder" --verify \
+    --sha256 "$(sha256sum "$folder/manifest.json" | cut -d' ' -f1)"
+```
+
+Omit `--verify` to generate the first audit in a new checkout.

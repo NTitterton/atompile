@@ -4267,3 +4267,7 @@ Use the original 4,096 fine angles for [Reversible Teeth](reversible-teeth.md). 
 ## 2026-12-30 · Only one challenger beat the reference across the balanced mix
 
 Both partitions produced identical candidate lists for [Reversible Teeth](reversible-teeth.md#which-teeth-survived-the-two-directions). Among 27,850 lower sums, 11,466 reduced positive-load error and 16,384 reduced negative-load error. None improved both signs separately. Only the edit to tooth 10 beat the reference throughout a 40–60% mix. Its smallest RMS margin was 0.000125%. The three nominees and new grid protocol are fixed before simulation. The verification test now requests the required disk reserve. All 30 checks passed on the Spark.
+
+## 2026-12-30 · Connect model decisions to flexible measurements
+
+Added [Exchange Loads](flexible-exchange.md#read-a-gear-before-and-after-an-edit) readers and a packer for six motionless pairs before and after the submitted edits. They retain the original and reversed scores, carbon changes, loaded and unloaded atom states and partial runs. On the Spark we recovered all 102 previous parent arrays, both sector stiffnesses and all six original recovery labels. Of 88 checks, 84 passed and four await new decisions or measurements. The data will follow the measurements.
