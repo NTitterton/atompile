@@ -57,6 +57,7 @@
 | [Sharing a torque](shared-load.md) | Can several pushes on a free rim give enough resistance? The four selected sectors cut peak motion by 9.57% on the reinforced gear. All 30 pushes exceeded the ceiling. |
 | [Rim thresholds](rim-thresholds.md) | The highest joint passes tested were 388, 408 and 458 pN nm. [Inspect the two signs at 409](../examples/assembly/sharing.html). |
 | [Service loads](service-loads.md#which-design-worked-across-loads) | Regular cuts won on mass at 875 pN nm and free cuts at 1,070. Only the solid control passed 1,265. [Choose a gear under a mass limit](rim-limits.md#find-the-lightest-working-shape). |
+| [Compliance and motion](service-motion.md) | Can the lightest passing gear at 1,070 pN nm start under a brake in both directions? Keep the static and moving tests separate. |
 | [The one missed return](prepared-gears.md) | Can the 96% free gear hold all three loads if we let it settle under one push before service? Compare it with three other drawings given the same preparation. |
 | [Repairing the missed return](return-exchange.md#which-edits-did-the-models-choose) | All three trained methods nominated the same transfer of eight carbons. Compare against two engineering estimates and the other eligible trades. |
 | [Opposed loads](opposed-loads.md) | Only the solid reference passed all eight pushes. The free cut had no valid initial zero. [After matching the preparation](conditioned-rim.md#what-changed-after-preparation), both competing shapes recovered but bent too far on all four opposing pairs. |

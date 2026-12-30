@@ -4611,3 +4611,7 @@ The [best-reply designer](best-reply.md#did-a-stronger-opponent-help-on-new-inst
 ## 2026-12-30 · The solid control already has trimmed teeth
 
 The mass comparison in [Prepared Gears](prepared-gears.md) uses the solid Shims body with profile 963. Both followers have the same teeth. The [original plans](../reports/five-loads-plan.json) give 136,335.168 Da for that pair and 141,525.280 Da with untouched teeth. Clarified the 4.11% saving, the log entry and the wording of the [archived card](rim-limits.md). Kept the published bytes and all measurements unchanged.
+
+## 2026-12-30 · A drawing must bend, return and move under load
+
+Freeze [the next comparison](service-motion.md) on all ten interior shapes and both controls before launching. Use the original static results at 1,070 pN nm and a separate viscous brake at that nominal setting. Each drawing gets all 128 starting conditions at two integration steps. The primary pair is the lightest irregular and the lightest repeated drawing passing the eight static cases.

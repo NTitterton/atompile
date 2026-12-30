@@ -102,4 +102,6 @@ The forecasts predicted 18 complete passes in 30 design and load combinations. N
 
 The [scores](../reports/service-loads.json) and [measurements](../reports/service-loads.json.gz) include both controls and the unresolved cases. Both traversals on the Spark agreed. Compare only within these preselected shapes and settings. This static calculation leaves the response to repeated service, rotation and intermediate loads open.
 
+[Can the lightest compliant gear drive the load?](service-motion.md) puts the same drawings under a viscous brake at the middle setting.
+
 [After the first load](prepared-gears.md) asks whether that single missed return leads to a stable operating shape. The prepared test leaves these results intact.

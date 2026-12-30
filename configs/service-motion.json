@@ -1,0 +1,115 @@
+{
+  "version": "service-motion-1",
+  "question": "Can the lightest compliant drawing at 1,070 pN nm also transmit motion under a brake with that nominal setting?",
+  "scope": "Public practice. All ten Service Loads nominees and both controls. Separate original static test and rigid launches from drawing coordinates. No preparation.",
+  "sources": {
+    "reports/service-loads-plan.json": "c4f4255efa288cc5b50ee2bcbddee6efbb1e76089bdcc46c850ce3ead7c0ffa9",
+    "reports/service-loads.json": "3dbf5a7fbbdee93cea0ba767eb64ab6ae5b222ab664fd4c574808a44400f9272",
+    "reports/service-loads.json.gz": "f725115c02e99ce6b0a83c4d840fb477a8dfd65990aac1eb29702f26f54fd742",
+    "reports/load-paths-plan.json": "f6304b5c2d283a233d3ac35655468ac83e7b323609bc9c981c79570e8e27f912",
+    "configs/five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "reports/five-loads-plan.json": "e0e188b217c456f534359af284c4f7939e6f73307d3a6f669fb3ba3eb56ade42",
+    "reports/body-drives.json": "b9e09cdcd47b5ceb42ce84f4f6296b08015164b6d101bbf028f493f4ae93107b"
+  },
+  "drawings": {
+    "ring-96": {
+      "key": "158736c47ebd1b0b81affb5231cf5b4963978dae6d34be32b21a109532e46bbb",
+      "mass_mDa": 130548392
+    },
+    "ring-90": {
+      "key": "167b5b7f34564032583b59ff3cdd5483b7c939c715676e15aa9d648ab00c254e",
+      "mass_mDa": 122328156
+    },
+    "free-92": {
+      "key": "189b405f79e01a5a68564a0e404a89d2bc81d7fb21e0989b5902c8f983090557",
+      "mass_mDa": 125077509
+    },
+    "ring-94": {
+      "key": "2fd5e4b6bce58991e1519096212e794a43d9f3a36b1a467af0a9cb9070103652",
+      "mass_mDa": 127773596
+    },
+    "free-96": {
+      "key": "4835ab90a956524039d39da00cb2226fb5c9ca9854c978b8dacf7be32af8d621",
+      "mass_mDa": 130736706
+    },
+    "ring-98": {
+      "key": "4dbedd49d7decfc984c96692eef9c162888488a3b008a3b03880327f461e3774",
+      "mass_mDa": 132154344
+    },
+    "free-94": {
+      "key": "6d6b96da26267892986c70b5e63deda9acada9534b827a006b68b6946f0df3a2",
+      "mass_mDa": 128132420
+    },
+    "ring-92": {
+      "key": "84de079ae9ef8fa5754f356955ebaa23a036a6c4349c68e92f6c539d6f53bbcf",
+      "mass_mDa": 124663512
+    },
+    "free-90": {
+      "key": "d0f0110700cbf000952321aff935f389bd214901b0691bd605921cb04004f0a9",
+      "mass_mDa": 122592568
+    },
+    "free-98": {
+      "key": "ff41361b381f435036b78c4d2a11f6904b0127addf53ba15b8124692a826263a",
+      "mass_mDa": 133564574
+    },
+    "reference": {
+      "key": "reference",
+      "mass_mDa": 136335168
+    },
+    "spring-ring": {
+      "key": "spring-ring",
+      "mass_mDa": 122643563
+    }
+  },
+  "controls": [
+    "reference",
+    "spring-ring"
+  ],
+  "profile": 963,
+  "level": "middle",
+  "load_pN_nm": 1070,
+  "static_directions": 8,
+  "settings": {
+    "span_A": 81.5,
+    "axial_A": -5.75,
+    "register": 5,
+    "pitch_ps": 42,
+    "pitches": 16,
+    "support_nN": 8,
+    "supply_cap_eV": 80,
+    "conditions": [
+      "moving_forward",
+      "moving_reverse",
+      "cold_forward",
+      "cold_reverse"
+    ],
+    "drivers": [
+      "speed",
+      "torque"
+    ],
+    "panels": {
+      "5fs": 0.005,
+      "1.25fs": 0.00125
+    }
+  },
+  "positions": 16,
+  "launches": 3072,
+  "passes": 2,
+  "qualification": "Pass all eight independent static tests on the original reference and every required start at both integration steps using the original safety checks and supply limit.",
+  "primary": {
+    "candidate": "free-92",
+    "reference": "ring-94",
+    "service": "both",
+    "criterion": "How many of 128 starts pass at both steps for each mass winner? Count paired gains and losses. Only qualifying drawings compete for lightest mass."
+  },
+  "scores": "For each motor and both together, give the lightest qualifier and largest worst-start mean resisting torque at each mass cap, considering all ten nominees. Include all exact ties. Leave empty sets empty.",
+  "mass_percent": [
+    90,
+    92,
+    94,
+    96,
+    98
+  ],
+  "diagnostics": "Compare both openings at each matched cap and each winner against the solid reference. Report failures, timestep disagreements, delivered work and positive supply on common successes. For every start that fails at either step give zero torque credit in the separate mean score.",
+  "interpretation": "Nominal brake torque is specified at one output turn per 672 ps. This is a different boundary condition from two opposing forces on a stationary body. No credit for preparation, for merely finishing a turn or for a successful repeat of a different start."
+}
