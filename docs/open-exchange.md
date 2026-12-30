@@ -258,3 +258,23 @@ The [submitted choices](../reports/exchange-choices.json) cover all 440 evaluati
 Reversing the list changes the chosen **physical** trade on most drawings. Out of 1,320 comparisons across the three seeds, the supervised designer kept its choice 140 times, the uniform-opponent designer 177 times and the self-play designer 181 times. The base model kept just **one** of its 440 choices. The testers kept the same sector 745 times in 1,320 comparisons. A different trade may still perform as well, so measure gains in each presentation separately.
 
 The [saved scores](../reports/exchange-logits.json.gz) and the 5,483 requested direct checks fix the agenda before solving the evaluation springs.
+
+## How well did the players transfer?
+
+**Self-play lost to supervision.** In the [predefined comparison](../reports/open-exchange.json), it scored 0.04860 lower on average. Each of the three seeds lost ground (−0.03419, −0.08203 and −0.02959). Averaging the seed differences per drawing, self-play did better on 187, tied on 24 and did worse on 229 of the 440. The gap was larger on fixed search histories (−0.06934) than on updated ones (−0.02417). Giving both histories equal weight gave −0.04676.
+
+| Choice | Mean weakest gain score | Passed all eight | Reversed list | Shifted loads |
+| --- | ---: | ---: | ---: | ---: |
+| Uniform legal exchange | −0.14665 | 8.22% | 8.22% | 8.56% |
+| Base GPT-OSS | −0.18002 | 8.18% | 9.77% | 8.64% |
+| Supervised | −0.08833 | 16.06% | 14.47% | 16.14% |
+| Uniform opponent | −0.13837 | 4.85% | 4.17% | 4.92% |
+| Self-play | −0.13694 | 5.00% | 4.55% | 5.15% |
+| Linear fit | 0.24284 | 33.64% | 33.64% | 30.68% |
+| Binned estimate | 0.53006 | 72.95% | 72.95% | 67.50% |
+| Net estimate | 0.52930 | 73.41% | 73.41% | 67.50% |
+| Best possible with labels | 0.68864 | 93.41% | 93.41% | 93.41% |
+
+The first two numeric columns use the original order and loads. The other two give the fraction passing on all eight loads after one change at a time. The uniform row averages over legal moves. The last row uses the best response on each grid after measuring it. The trained rows average over three seeds. Each seed chose once for each drawing. The net estimate passed on 323 of 440 drawings. Self-play passed on 66 of 1,320 decisions and supervision on 212. This drop from 66.63% on the self-play training set to 5% on evaluation is a generalization failure. The small difference between the two reinforcement methods leaves open whether a better opponent would help.
+
+The [measurement ledger](../reports/exchange-test.json) covers every drawing. All 1,827,312 stiffness gains for the 114,207 trades repeated exactly. The Spark checked 6,320 direct reconstructions. The largest checked relative error was 8.66 × 10⁻¹⁵, with no rounding revisions or unresolved trades. Regrade the [individual decisions](../reports/exchange-grades.json.gz) using the instructions above. The [order experiment](two-orders.md) and [independent chain experiment](single-chains.md) use these same responses. The [flexible check](flexible-exchange.md) asks a separate question about twist and recovery.

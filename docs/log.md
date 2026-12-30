@@ -4775,3 +4775,7 @@ Before grading, froze 772,492 logits and all choices. Every physical choice surv
 ## 2026-12-30 · Irregular teeth on the original mounting
 
 The designated challenger passed 118 of 128 starts versus 111 with identical teeth, improving reverse starts from rest under torque from 5 to 11 of 16. The average delivered torque on the shared passes fell by 0.38%. Same body, mass and nominal brake. Both direct passes agree on all 1,536 new launches across six designs. The Spark passed 36 focused checks. This is a population search result on rigid bodies.
+
+## 2026-12-30 · Transfer to new chain pairs
+
+The original Open Exchange self-play designer lost 0.04860 in average weakest-direction score against supervision, with losses for every seed. Self-play reached all eight targets on 5% of decisions, versus 16.06% supervised and 73.41% for the net estimate. Measurements for all 114,207 trades repeated exactly, with no unresolved cases. The Spark passed 124 tests and deferred two archive checks.
