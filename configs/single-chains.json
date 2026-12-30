@@ -1,0 +1,43 @@
+{
+  "version": "single-chains-1",
+  "question": "Can GPT-OSS give one carbon chain the same score wherever it appears, and use these scores to make a stronger free rim?",
+  "timing": "Follow-up to Open Exchange. Both earlier model orders, all training games, the submitted options and the counts of unique descriptions are known. Spring measurements of new pairs are under way. No test gains or flexible-rim outcomes were inspected for this protocol. Keep the new choices sealed before grading on these same known parents.",
+  "pins": {
+    "configs/open-exchange.json": "686c5461fa89226613cd2f52f979dc4de8191c4a69fcec072da693ebb5dce452",
+    "reports/exchange-parents.json": "e7757a661b38f943ba8f8346dddd049f4fb3fcc25aa883c4aa7496d3da3ef8dd",
+    "reports/exchange-tokens.json": "dfcf2dd41ac1d3b231302ec84518d13e111d982aa2f7d75b832b164199c400df",
+    "reports/exchange-train.json": "d457450d5dd333a2497a5ae1326e5131212c92782cbab37156e8e08d76ae3bcb",
+    "reports/exchange-choices.json": "b4d5ce1536361d48f56b7d722c925ef342d7b0981da32741374ea65ccfc773ba",
+    "reports/two-orders-choices.json": "2ecead4cf288ea821d0905f97ef1c1efb933c41993ac10a5f707c9af12e17757"
+  },
+  "inventory": {
+    "train": [
+      996,
+      83386,
+      36803,
+      541980
+    ],
+    "test": [
+      440,
+      38349,
+      4109,
+      114207
+    ]
+  },
+  "model": "Use the pinned GPT-OSS-120B checkpoint, instruction header, six-token chain and three-token attack question from Open Exchange. Each endpoint has its own context. Sort distinct marker strings within each split, keep fixed groups, then map scores to every occurrence. No neighbors, identities, pair scores or row positions enter the prompt.",
+  "prefix": {
+    "header": 127,
+    "marker": 6,
+    "tester": 3,
+    "group": 96,
+    "depth": 2880
+  },
+  "policy": "Use the difference between A and B after the marker. Subtract the frozen difference. Add the two endpoint scores on every legal pair. Softmax during training, first physical maximum at test. To predict the attacking sector take the mean over all chains of the eight digit logits after the tester question, relative to their frozen values.",
+  "branches": {
+    "isolated": "Centered language logits alone",
+    "guided": "Add sign times asinh((2**(bin/32)-1)/2000) to the centered language score at each endpoint. No exact unrounded estimate enters the model. This fixed prior by itself is a control."
+  },
+  "fit": "Use the three seeds, final attention adapters, optimizer, supervised target, direct uniform opponent, adversarial game, full legal-pair expectations and payoff from Open Exchange. Both branches begin independently from identical parameters per seed. Retain all epochs, retries and unresolved measurements. Fit only the 996 earlier training parents and their original eight sectors.",
+  "checks": "Require the same physical scores after permuting the chain list while keeping the endpoint dictionary fixed. Recompute the entire test dictionary and all scores in a second process. Test the shared-context computation against a native causal calculation, reporting any numerical differences and changes of choices.",
+  "comparison": "Primary comparison of guided self-play to the untrained physical prior, on the mean bounded score of the weakest of the eight nominal sectors over 440 parents. Average the three seed differences for each parent first. Also compare isolated self-play, earlier self-play, supervised and uniform controls, base, exact engineering estimate, bins and linear fit. Report shifted loads, subgroups, ties, complete threshold passes and uncertainty. These are new exchanges on familiar geometries, with no independent claim of physical validation."
+}

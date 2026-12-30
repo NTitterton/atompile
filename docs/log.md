@@ -4499,3 +4499,7 @@ Published [Gear Rims](gear-rims.md) and [Machine Practice](practice-tables.md) a
 ## 2026-12-30 · Reconstruct the nine openings after any cut
 
 The [Trimmed Gears reader](trimmed-gears.md) follows both 68 and 71 accepted edits on the starting gear. It also recovers the exact comparison budgets from the earlier free search, including the missing candidate at 90%. Of 76 focused tests on the Spark, 73 passed and three await the force measurements and release. The selection check reproduced all eight new and four mass-matched drawings. No atomistic outcome enters their choice.
+
+## 2026-12-30 · Remove presentation order from endpoint scoring
+
+[Single Chains](single-chains.md) maps 83,386 listed training chains to 36,803 marker strings and 38,349 test entries to 4,109. Compare centered GPT-OSS against a fixed physical score and a learned correction, with the same supervision, uniform and self-play games. Fit on the 996 training gears. Spring evaluation on the 440 familiar test parents is under way. Only the inventories and earlier nominations have been used in this decision. All 31 initial checks passed on the Spark.
