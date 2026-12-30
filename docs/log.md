@@ -3861,3 +3861,7 @@ The [paired submission and scoring checks](one-tooth.md#submit-before-scoring) p
 ## 2026-12-30 · Check the effect of stopping the relaxation
 
 [The precision check](torque-precision.md) follows the missed prediction at 409. Tighten the force target by factors of 100 and 1,000 on the existing loaded and unloaded coordinates. Also solve both signs at 409 from the new unloaded geometry. The original scores remain fixed. The Spark passed 42 checks with one pending the new measurements.
+
+## 2026-12-30 · Recover the split decision from a fresh start
+
+[Torque Precision](torque-precision.md#does-the-split-survive) reached all 16 force targets on both passes. Every loaded comparison preserved the original result. At 409 pN nm the positive push gave 40.001375 millidegrees and the negative one 39.999249 at a force norm below 10⁻⁹ eV/Å. Starting again from the refined unloaded gear changed each result by less than six billionths of a millidegree. Both signs passed at 408. The Spark passed all 43 focused tests.
