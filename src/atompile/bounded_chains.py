@@ -12,7 +12,7 @@ import numpy as np
 from . import single_chains as game
 
 t = game.a
-RULES = "63e20d6929c0f710ac7d28cc4c69110bfc9bad377d1f2dfc21ab16b0ed517681"
+RULES = "a55f95e5541dadf82113822df9653c0d603082ad042ed617e8490a9fb8141ba3"
 FAMILIES = ("spiral", "vault", "fork")
 SEEDS = (2731503, 2731504, 2731505)
 AMP = 0.25
@@ -44,7 +44,7 @@ def ticket(rules, parent, action):
     return t.fingerprint([rules["order_seed"], parent, *action])
 
 
-def shortlist(tried):
+def shortlist(tried, *, rejected=False):
     """The ledger arrives in hash order. Net ties use physical order."""
     enough = sum(s == "+" for _, s, _ in tried) >= MOVES
     if (
@@ -53,14 +53,20 @@ def shortlist(tried):
             type(i) is not int
             or i < 0
             or status not in t.RESULTS
-            or (type(net) is not int if status == "+" and enough else net is not None)
+            or (
+                type(net) is not int
+                if status == "+" and enough and not rejected
+                else net is not None
+            )
             for i, status, net in tried
         )
         or len({i for i, _, _ in tried}) != len(tried)
     ):
         raise ValueError("Broken eligibility ledger")
     scores = {i: v for i, s, v in tried if s == "+"}
-    if len(scores) < MOVES:
+    if rejected and len(scores) < MOVES:
+        raise ValueError("No eligibility test for too few legal moves")
+    if rejected or len(scores) < MOVES:
         return []
     first = sorted(scores, key=lambda i: (-scores[i], i))[:10]
     rest = [i for i in scores if i not in first][:10]
@@ -127,7 +133,15 @@ def inspect(rules, data):
                 raise ValueError("Changed parent or overlapping mass")
             seen.add(mass)
             tried = w["tried"]
-            selected = shortlist(tried)
+            issue = w.get("rejected")
+            if "rejected" in w and (
+                not issue
+                or issue[0] not in ("whole", "sector")
+                or len(issue) != 2
+                or issue[1] not in rules["revision"][issue[0]]
+            ):
+                raise ValueError("Unknown starting solve failure")
+            selected = shortlist(tried, rejected=bool(issue))
             if (
                 len(tried) != min(BATCH, w["eligible"])
                 or any(i >= count for i, _, _ in tried)
@@ -173,6 +187,7 @@ def inspect(rules, data):
         batch = good[:PER]
         rows.extend(w["row"] for w in batch)
         parents.extend(w["parent"] for w in batch)
+        declined = Counter(" ".join(w["rejected"]) for w in sources if "rejected" in w)
         status = Counter(t.RESULTS[s] for w in sources for _, s, _ in w["tried"])
         info[family] = dict(
             attempts=len(attempts),
@@ -181,6 +196,7 @@ def inspect(rules, data):
             unseen=sum(w["eligible"] for w in sources),
             rebuilds=dict(status),
             qualified=len(good),
+            baseline_refusals=dict(declined),
             chosen=[w["parent"]["id"] for w in batch],
             mass_mDa=[
                 min(w["parent"]["pair_mDa"] for w in batch),

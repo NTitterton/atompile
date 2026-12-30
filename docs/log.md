@@ -4835,3 +4835,7 @@ The new measurement job enumerates the complete menu in both runs regardless of 
 ## 2026-12-30 · A vaulted wheel stopped the first comparison
 
 The temperature-free linear spring solver failed its existing pivot check during the parent estimate. No child scores or nominations were available. Revision two keeps all 192 candidates in order and records rejection of inadmissible parent solves before selection. It changes no load threshold or optimizer setting. Unresolved edits still count against the designer.
+
+## 2026-12-30 · Before repeating the inventory
+
+Ten tests passed, including forced numerical refusals in both solvers and propagation of any unknown error. Two checks depend on forthcoming outputs. The implementation also checks the original trial counts, 83,292 surviving swap occurrences and 17,835 planned rebuilds.

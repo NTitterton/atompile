@@ -18,6 +18,7 @@ from atompile.fetch import digest
 
 from . import body_topology as edit
 from . import chain_pairs as cp
+from . import exchange_forces as f
 
 
 def generate(body, family, seed):
@@ -67,7 +68,7 @@ def generate(body, family, seed):
 
 
 t = a.t
-SPEC = Path("configs/bounded-chains.json")
+SPEC = Path("configs/bounded-chains-2.json")
 TRIM = Path("reports/trim-service-plan.json")
 PLAN = Path("reports/new-wheels.json")
 BODIES = Path("reports/new-wheels.json.gz")
@@ -201,6 +202,22 @@ def admissible(driver, body, parent, move, ids):
     return "+"
 
 
+def valid_start(parent, ids, accepted):
+    try:
+        margins = cp.p.estimate(ids, accepted)
+    except ValueError as err:
+        if str(err) in ("Unrestrained mode", "Unbalanced linear solution"):
+            return None, ["whole", str(err)]
+        raise
+    try:
+        f.solve(parent, ids)
+    except ValueError as err:
+        if str(err) in f.NUMERICAL:
+            return None, ["sector", str(err)]
+        raise
+    return margins, None
+
+
 def screen(job):
     parent, n, order, ranked, reverse = job
     ids = np.asarray(parent["body_carbons"])
@@ -215,7 +232,18 @@ def screen(job):
     accepted = [moves[i] for i in sorted(ranked) if flags[i] == "+"]
     values = {}
     if len(accepted) >= a.MOVES:
-        margins = cp.p.estimate(ids, accepted)
+        margins, issue = valid_start(parent, ids, accepted)
+        if issue:
+            return dict(
+                parent=parent,
+                eligible=n,
+                order=order,
+                tried=[[i, flags[i], None] for i in ranked],
+                selected=[],
+                row=None,
+                children=[],
+                rejected=issue,
+            )
         parent["spring_A2"] = float(margins.score)
         factor = 1e6 / margins.score
         values = {
@@ -257,6 +285,12 @@ def produce(reverse, workers):
     excluded, old = reserve(rules)
     parents, history = sample(rules, excluded)
     jobs = list(proposals(rules, parents, old, reverse))
+    if (
+        [len(seq) for seq in history] != [387, 879, 526]
+        or sum(j[1] for j in jobs) != 83292
+        or sum(len(j[3]) for j in jobs) != 17835
+    ):
+        raise ValueError("Changed original candidates or rebuild requests")
     print("eligible", sum(j[1] for j in jobs), "rebuilds", sum(len(j[3]) for j in jobs), flush=True)
     with ProcessPoolExecutor(max_workers=workers, mp_context=get_context("spawn")) as pool:
         groups = []

@@ -62,3 +62,30 @@ def test_checked_geometry():
         w.a.inspect(cfg, data)
     with pytest.raises(ValueError):
         w.frozen("0" * 64)
+
+
+@pytest.mark.parametrize("kind", ["sector", "whole"])
+def test_refusal(monkeypatch, kind):
+    def reject(*args):
+        raise ValueError("Unrestrained mode")
+
+    cfg = w.config()
+    parent = pilot(cfg, "spiral")
+    if kind == "sector":
+        monkeypatch.setattr(w.f, "solve", reject)
+    else:
+        monkeypatch.setattr(w.cp.p, "estimate", reject)
+    (job,) = w.proposals(cfg, [parent], [], False)
+    failed = w.screen(job)
+    assert failed["rejected"] == [kind, "Unrestrained mode"]
+    assert not failed["children"] and not failed["selected"]
+    assert not w.a.shortlist(failed["tried"], rejected=True)
+    with pytest.raises(ValueError):
+        w.a.shortlist(failed["tried"])
+
+    def bad(*args):
+        raise ValueError("Different problem")
+
+    monkeypatch.setattr(w.cp.p, "estimate", bad)
+    with pytest.raises(ValueError, match="Different problem"):
+        w.valid_start(parent, None, None)
