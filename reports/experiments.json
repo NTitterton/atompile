@@ -56,6 +56,12 @@
       "files": 15,
       "bytes": 117635911
     },
+    "trimmed-gears": {
+      "kind": "dataset",
+      "sha256": "7f5c8c57ca65c309f735263d70591a8b0c6c36a3fdd0af662f40de0ed108e81a",
+      "files": 49,
+      "bytes": 110794140
+    },
     "balanced-gears": {
       "kind": "dataset",
       "sha256": "ccc745dca3a783678fd144a087b0fd09d217debd106bf663cc2346b1e294bf1c",
@@ -459,6 +465,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 4338,
-  "bytes": 17462213955
+  "files": 4387,
+  "bytes": 17573008095
 }

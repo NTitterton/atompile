@@ -2,9 +2,13 @@
 
 How does a design move from a list of lattice sites to a force on each atom? In [Edge Trimming](edge-trimming.md) two searches enlarge nine irregular openings on the same starting gear. Each proposal removes **one connected chain** of two to ten carbons. The AtomPile tables keep all 2,604 choices, including the 728 that would put too much mass on one side.
 
-This edition is being prepared. The examples below use the completed release.
-
 ## Recover the chain choices
+
+Get the [public trimmed-gears tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/trimmed-gears) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py trimmed-gears
+```
 
 The first part needs only `plans/settings` and the relevant `cuts` split. Step zero is a choice on the starting shape. In the reader’s list of bodies, zero cuts gives the starting shape itself. The last accepted step on each path takes the mass just below 88% of the original solid pair.
 

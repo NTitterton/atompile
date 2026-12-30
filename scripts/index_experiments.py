@@ -4574,6 +4574,100 @@ def balanced_gears(folder, reports, record, receipt):
         raise ValueError("Different force or balance reports")
 
 
+def trimmed_gears(folder, reports, record, receipt):
+    rules = (
+        "opposed-loads",
+        "load-paths",
+        "edge-trimming",
+    )
+    docs = (
+        "opposed-loads-plan",
+        "load-paths-plan",
+        "load-paths",
+        "edge-trimming-plan",
+        "edge-trimming",
+    )
+    paths = {
+        **{"rules-" + k + ".json": Path("configs") / (k + ".json") for k in rules},
+        **{k + ".json": reports / (k + ".json") for k in docs},
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k + ".json.gz": digest(reports / (k + ".json.gz"))
+        for k in (
+            "load-paths-search",
+            "edge-trimming-search",
+            "edge-trimming",
+        )
+    }
+    scripts = rebuild_digests("""
+        atompile.trimmed_gears atompile.load_tables atompile.edge_trimming atompile.edge_results
+        atompile.path_results atompile.opposed_loads atompile.rim_limits atompile.rim_signals
+        atompile.limit_states atompile.gear_states atompile.free_states atompile.shared_states
+        nanollm.workshop.limit_rows nanollm.workshop.five_loads nanollm.workshop.body_cuts
+        nanollm.workshop.signal_rows nanollm.workshop.signal_archive nanollm.workshop.elastic_archive
+        nanollm.workshop.elastic_points nanollm.workshop.body_archive nanollm.rival.package nanollm.gears.turn_live
+    """)
+    proof = read(reports / "trimmed-gears-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/trim_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/trimmed-gears.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong trimmed-gears inputs or release identity")
+    op, prior, before, plan, result = (read(paths[k + ".json"]) for k in docs)
+    n = proof["states"]
+    counts = dict(
+        rotors=dict(geometry=19),
+        plans=dict(settings=4),
+        heritage=dict(free=1152),
+        cuts=dict(weakest=1252, mean=1352),
+        trials=dict(followup=12),
+        loads=dict(followup=120),
+        states=dict(followup=n),
+    )
+    if (
+        proof["counts"] != counts
+        or not 1 <= proof["unique"] <= n <= 252
+        or not n * 9000 <= proof["atom_records"] <= n * 11274
+        or any(
+            d["rules"] != sources["rules-" + k + ".json"]
+            for d, k in zip((op, prior, plan), rules, strict=True)
+        )
+        or prior["parent"] != sources["opposed-loads-plan.json"]
+        or prior["search"] != raw["load-paths-search.json.gz"]
+        or before["plan"] != sources["load-paths-plan.json"]
+        or before["plan"] != plan["parent"]
+        or plan["previous"] != sources["load-paths.json"]
+        or plan["search"] != raw["edge-trimming-search.json.gz"]
+        or result["plan"] != sources["edge-trimming-plan.json"]
+        or result["previous"] != plan["previous"]
+        or result["raw"] != raw["edge-trimming.json.gz"]
+        or proof["paths"] != plan["paths"]
+        or proof["trimmed"] != result["trimmed"]
+        or len(plan["nominees"]) != 12
+        or set(result["all_drawings"]["gears"]) != set(plan["roster"])
+        or [plan["paths"][k]["removed_chains"] for k in ("weakest", "mean")] != [68, 71]
+        or set(proof)
+        != set(base) | {"dataset", "counts", "states", "unique", "atom_records", "paths", "trimmed"}
+    ):
+        raise ValueError("Changed trimming paths, measurements or comparisons")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -4589,6 +4683,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "trimmed-gears": read(reports / "trimmed-gears-dataset.json"),
         "balanced-gears": read(reports / "balanced-gears-dataset.json"),
         "rim-signals": read(reports / "rim-signals-dataset.json"),
         "tooth-directions": read(reports / "tooth-directions-dataset.json"),
@@ -4706,6 +4801,7 @@ def index(root, reports):
     balanced_gears(
         root / "balanced-gears", reports, records["balanced-gears"], out["balanced-gears"]
     )
+    trimmed_gears(root / "trimmed-gears", reports, records["trimmed-gears"], out["trimmed-gears"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

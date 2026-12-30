@@ -4747,3 +4747,7 @@ Publish the load driver and negative checks before either traversal. Require the
 ## 2026-12-30 · Repeated Loads reader
 
 Use independent reset controls and two 24-step trajectories per role. Retain the unattempted steps after a stop and keep the four separately selected patch checks outside the model results. The Spark rebuilt all 10 drawings (102,437 atoms), then checked three earlier endpoint arrays for each of the two main starting conditions. A test missed the shared load_tables dependency in the expected count. The corrected inventory covers all 38 distinct modules. The focused suite passed 140 checks with seven skipped for measurements, packaging or fixture availability. The reader still needs the full result audit.
+
+## 2026-12-30 · Public Trimmed Gears
+
+The public WIP branch at df85514c66a8fe268c6c3b8d20ca84cec1e3c51c reproduced both searches, the three passing trims, 231 saved states and 2,364,159 atom rows. The Spark anonymously checked the examples and fetched all eight splits (110,413,108 bytes including the manifest). The release catalog now lists 56 supplemental datasets and 18 model packages with all 4,387 files and 17,573,008,095 bytes verified. All earlier entries stayed fixed. The release and table checks passed 96 tests. Both browser layouts reproduced 1,792 transfer requests across 819 splits.
