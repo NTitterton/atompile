@@ -4351,3 +4351,7 @@ The [Best Reply replay](best-reply.md#try-a-best-reply-designer) checks both pro
 ## 2026-12-30 · A smoother gear or a favorable set of angles?
 
 In [Angle Transfer](angle-transfer.md#did-the-advantage-survive) the original unrestricted winners lost to the corresponding repeated cuts on 462 of 480 between-angle comparisons. Increasing the design grid from 16 to 64 points per pitch produced 480 wins on a common test with an average advantage of just 0.0706%. The maximum over eight loads improved in 152. Reproduced all 224 blocks, checked both search directions and passed 25 tests on the Spark.
+
+## 2026-12-30 · Archive the unloading histories
+
+The [Rim Histories reader](rim-histories.md) covers 17 shifts in six gear bodies, with 231 states from reversing the applied load. Verified 2,492 coordinate sets containing 24,979,840 atom records on the Spark. Full and selective reads use the same atom indices and same simulation outcomes.

@@ -1,0 +1,185 @@
+{
+  "dataset": "5fc7cec4fd0b4ae2fb45410e7ebe9f826c1c29e123a71b8a67c18872945a34c1",
+  "counts": {
+    "pulses": {
+      "branches": 231
+    },
+    "rotors": {
+      "geometry": 6
+    },
+    "rules": {
+      "settings": 1
+    },
+    "samples": {
+      "bent": 1105,
+      "straight": 1105
+    },
+    "states": {
+      "bent": 1105,
+      "origin": 51,
+      "pulse": 231,
+      "straight": 1105
+    },
+    "trials": {
+      "histories": 17
+    }
+  },
+  "parent": "4484e7d4b6ca0cf3ebbe507b624c02497935391a7d28d6b75c487048b0aa32b7",
+  "package": "929b9e11cdd6f8be60297ec4104fdf63c8484cef7fd1ecd97e11a0057e65dbcc",
+  "sources": {
+    "rules-sector-flex.json": "3c77e2d4a4d52d2739e4e57e8c788fcc61c5498872781c82e3a79c5e402c4036",
+    "rules-rim-reversal.json": "d947ae61fa35656dd686e60686a08f6491e52556c3ac08f21e37cec8f98dae9d",
+    "rules-shape-change.json": "63a0af42ff5e96f8b2b280d03038d6a91a4344f8997f1fef0285bb7dacce86f7",
+    "rim-responses-dataset.json": "dc7ce534d52802e5e1558f5d1a5cb5e524b8ab00b519133f2f91a046470ea330",
+    "rim-responses-audit.json": "d3ed63f5a1f7d9f6f624bff5580cb4d9e0d534449c960dd43d6f98dad9d7ef0b",
+    "sector-flex-audit.json": "f2e16ea870a486c23c23b0a2379046764d368f04cd1ffb14950fcf375828d031",
+    "sector-restarts-audit.json": "d877194a0dee74d7e165a6f358f2cd2b920c072873c555c8a82e87fb94a92ac3",
+    "rim-release-plan.json": "5189de3dc9e244f8bd9dcdddaa9270d14df2bb78cfc8ad79fa20e4c707a58e30",
+    "rim-release-audit.json": "c246a6135133f20112431ad1a2108e091a2bdb3d27b3ec485ebb6e36a7665073",
+    "rim-recovery.json": "385cce23b67f8c46f2766e919f9a2e0e0ad57d0d9d2de857abc383e3fef2b268",
+    "shape-change-plan.json": "5b8679e9e5582d5abd993e22bd7e05287c95880ca373fd4d20c45f53352dc4e0",
+    "rim-reversal.json": "15a71fcc0daac643c1802dcbd1f6222c6b2f1c4735d57a72f1301c3cc5c45611",
+    "shape-change.json": "e4e51b62894c10078756058897a27167c549c5050d2536d59d70e22b36cb60a8",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.rim_histories": "0d14500f77feaf5eebc855c90f9a480be9d53147f83f2b3b633364e4962e0242",
+    "atompile.history_states": "56244f2f9958118c5c35c129bfe72067a5f10a06bf006e811c27eefda37d942f",
+    "atompile.rim_reversal": "40bfb37e761bf391d04b653b8a32bc4db242240beedb4a7995e7032bd85b4ea5",
+    "atompile.rim_recovery": "e2dae931a4a5e3b4c68054e1d9e78d54447a4d651a960b6dca7320205baf3084",
+    "atompile.shape_change": "a3793a787032bf8f1d13c9729e61e2d716de0c67a7a08beb4f74fd45cfa7b687",
+    "atompile.rim_signals": "08a45fcaadd7ea8faebbe77d88b77d7d953cb4005892d01acff4880006091342",
+    "atompile.rim_responses": "81424ee304565f5a58128db7390f29dba0f2d2a6abc144bc690a21bc1999c458",
+    "atompile.elastic_gears": "4bebdc884cb1b83268f9b1ea6dbc0541a31677dde82e0e6c70f2fd7778ab599f",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "atompile.free_states": "9ead6f76d54400cc7897d44d0586a59322f2b03d815b80c8b999d825f140bd0d",
+    "nanollm.workshop.history_rows": "83903c246ed1dae43d161f70547617481bc82740a36e297a07a28a8172309d05",
+    "nanollm.workshop.history_forces": "fc93ff4a4beb259ac6ddef47a2503d1eb0620254dad3922f9f9bb7968a49a4c3",
+    "nanollm.workshop.signal_rows": "0676a1dc338ff9b93d2ff41ff1c80e562e1331bc918f8ef6d71767f68f4b76d6",
+    "nanollm.workshop.elastic_points": "cb71b4daf58f528a183b50935e57466d8f09943d8e8b5929847b55d4f26d5177",
+    "nanollm.workshop.elastic_archive": "b2ad895ad4be0c0f8d4c1398f98d5bf8dfce4542e7cd13bc6e6c66fca4dd6c6b",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b"
+  },
+  "raw": {
+    "rim-reversal.json.gz": "c9b9b4f68184f182f7fe4df7b457181304f751bab904f58ed0f2ed4cf5c109a5",
+    "shape-change.json.gz": "4dbfc74d76e8c6f258b628c47911b8416c4873245945b931aa8739a2bd1390d9"
+  },
+  "outcomes": {
+    "pulses": {
+      "direct": {
+        "trials": 12,
+        "first": {
+          "B": 12
+        },
+        "controls": 12,
+        "alternating": 0,
+        "success": 0,
+        "by_arm": {
+          "cycle": {
+            "B": 12
+          },
+          "hold": {
+            "B": 12
+          },
+          "write": {
+            "B": 12
+          },
+          "other": {
+            "B": 12
+          },
+          "strong": {
+            "B": 4
+          }
+        },
+        "stops": {}
+      },
+      "restarted": {
+        "trials": 5,
+        "first": {
+          "B": 5
+        },
+        "controls": 5,
+        "alternating": 0,
+        "success": 0,
+        "by_arm": {
+          "cycle": {
+            "B": 5
+          },
+          "hold": {
+            "B": 5
+          },
+          "write": {
+            "B": 5
+          },
+          "other": {
+            "B": 5
+          },
+          "strong": {
+            "B": 1
+          }
+        },
+        "stops": {}
+      }
+    },
+    "paths": {
+      "total": 17,
+      "resolved": 15,
+      "unresolved": 2,
+      "comparisons": {
+        "internal": {
+          "lower": 15,
+          "tied": 0,
+          "higher": 0,
+          "median_eV": 4.573900514515117e-05
+        },
+        "forward": {
+          "lower": 3,
+          "tied": 0,
+          "higher": 12,
+          "median_eV": -0.00047220163275333264
+        },
+        "reverse": {
+          "lower": 15,
+          "tied": 0,
+          "higher": 0,
+          "median_eV": 0.0007448446703630859
+        },
+        "opposite": {
+          "lower": 14,
+          "tied": 0,
+          "higher": 1,
+          "median_eV": 0.0005429160974363655
+        }
+      }
+    }
+  },
+  "panels": {
+    "origin": {
+      "states": 51,
+      "sites": 511224,
+      "unique": 42
+    },
+    "pulse": {
+      "states": 231,
+      "sites": 2315576,
+      "unique": 231
+    },
+    "straight": {
+      "states": 1105,
+      "sites": 11076520,
+      "unique": 1096
+    },
+    "bent": {
+      "states": 1105,
+      "sites": 11076520,
+      "unique": 1096
+    }
+  },
+  "states": 2492,
+  "atom_records": 24979840,
+  "unique_states": 2424
+}
