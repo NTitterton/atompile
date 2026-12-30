@@ -1,0 +1,101 @@
+{
+  "dataset": "ec31d6e6b5572c373333dd81054bac8d56de78e3504e454705bd5a621cace8fe",
+  "counts": {
+    "costs": {
+      "test": 2192,
+      "train": 2048
+    },
+    "designs": {
+      "geometry": 49
+    },
+    "edits": {
+      "geometry": 224
+    },
+    "excluded": {
+      "geometry": 17619
+    },
+    "layouts": {
+      "mixed": 21,
+      "size": 40
+    },
+    "panels": {
+      "test": 1122304,
+      "train": 524288
+    },
+    "rotors": {
+      "geometry": 3
+    },
+    "selections": {
+      "train": 45
+    },
+    "sites": {
+      "test": 64,
+      "train": 64
+    }
+  },
+  "parent": "f00924115e71042aed150114bd7463eac547cb6d6ebd72e83fdf2299b4cbedaf",
+  "package": "a63584febe46b40c7d5abc1b8c304f18362ca63fc6ff42ad136aacc814afa3e4",
+  "sources": {
+    "fixed-rim-designs.json": "d7bc4ca45bcb1cdd4c2566d3e93bbb6f83977a304362851c2d23c5eeec9fb58e",
+    "fixed-rim-plan.json": "442c3c99f540640d6d5f4c052923bafd53b7a5f24808ad100078d400ff89e28b",
+    "fixed-rim.json": "e496e41877ee4bb9bb9e2e2f0c1a502b993346c80967c6f1987d10aa29755d3c",
+    "fixed-rim-grids.json": "3f2b27ea102a22f34d8fa770b80294f4350a33142f56cf0072f3a6a93fc110cd",
+    "fixed-rim-training.json": "5cc78467b810c78b6cb96398369094903d83d5218c40878ad9991e6704eba3ca",
+    "fixed-rim-interactions.json": "bfc857bb7183fa140e63ff129e854a7479977f526e3dbcd5112849527d367dd0",
+    "fixed-rim-transfer.json": "806c6da4a2105308d6a29c9fcb74ed5a6cddbf6e3cc79f216863d33b3df9c55f",
+    "pattern-inputs.json": "879b616b35d4786737635a6bbb2a2178b6fa9a36147ffd9d6da0c87d803b5f17",
+    "pattern-train.json": "7090e12a26cca2ef09bec6ae3c4a0e888b1999feb360f80321c8961b15b615ad",
+    "whole-pattern-dataset.json": "3557aeac979b9202a436656d13dc152caf84eae8a8f9d4c9628c01bd9c8ba612",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "fixed-rim-rules.json": "0af61580ad8d56f4b62939a6a90e5c1aea1e9a94b8a6e9257000e4687c3ffb36"
+  },
+  "scripts": {
+    "atompile.fixed_tables": "17b2b08f1cc705f561915521544b01b76eea18eb790e81294783ee5784a21201",
+    "atompile.fixed_rim": "d7f4b484ece1c48a06646a7c660a156567a1c913b2c3683143f96ae8e97c8042",
+    "atompile.tooth_interactions": "ac5aa3a08b39639f7c75d215f6d46819e074647d2ad95cd26a8c478da957e834",
+    "atompile.gear_rims": "4986d1d7e3c93ac2925750be98254c6606079d094598218b485ab6ada292dd1c",
+    "atompile.pattern_costs": "00497db8ae577f9d13e6c927907fec2d2eac574ac0c7949ad3a25177fb7425ca",
+    "atompile.whole_pattern": "a7d01b349d143cbdb91318aa0f440d2793ff3e98c561d421b6e15842609ed41c",
+    "atompile.pattern_tables": "307e3000c28ff3976b45be6ebd723beb3cad54c75c769011449b9c3fd3ed039b",
+    "nanollm.workshop.pattern_archive": "1f1167f2781923d5eb38d4ba64b9b6dd20b6cb7a611bce4857f40824a22325c3",
+    "nanollm.workshop.rim_drawings": "99401e26c64aa64be29b96525ff1eb11ff77bc8cc2ae0f7aed465f58aeb1cbce",
+    "nanollm.workshop.fixed_rim_scores": "413a7f81118e2c528c360d47f52f2e75ba69798a1114a09a4166b3de7592bd55",
+    "nanollm.workshop.fixed_rim_measures": "29b12e74cdea2ffe335fe3070dda793d1f955fa32e70e7131e5c6126e80e8585",
+    "nanollm.workshop.fixed_rim": "b70e3819bd679a6698cc1c4b2122487fd9335bc8869f39e2c15d10bc6555b647",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834"
+  },
+  "raw": {
+    "fixed-rim-proof.json.gz": "c471a839c44e515c46d033cd2ac7fdef1cf7c5f909c1bff7d8a0f0d970b89c84",
+    "fixed-rim-costs.json.gz": "ab027e3d8b32bf1c0198855326018ab9143b52cf90d4ce337174bf4dbb16b6a7"
+  },
+  "drawings": 49,
+  "train": {
+    "readings": 19922944,
+    "missed": 0,
+    "clipped": 0
+  },
+  "test": {
+    "readings": 40402944,
+    "missed": 0,
+    "clipped": 0
+  },
+  "readings": 60325888,
+  "primary": {
+    "lower": 0,
+    "mean": 1947.0939046930398,
+    "percent": 10.850185769395146,
+    "tied": 0,
+    "worst": 4451.09528765625,
+    "worst_ticks": 2278960787280
+  },
+  "secondary": {
+    "lower": 0,
+    "mean": 2026.9141428876974,
+    "percent": 10.305484653240615,
+    "tied": 0,
+    "worst": 4227.641365039062,
+    "worst_ticks": 2164552378900
+  }
+}

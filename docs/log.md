@@ -4121,3 +4121,7 @@ Checked the reason for that skip. The selective Hub download correctly failed th
 The [five-tooth pattern](fixed-rim.md#did-the-five-teeth-transfer) raised worst squared torque error by 10.85% on the new grid after lowering it by 2.40% during selection. The reference gear won each of eight displacement groups. None of the 31 edited subsets beat it on the full grid. Accounting for pair interactions recovered the right winner on each grid. The result concerns rigid stationary contacts.
 
 The two Spark passes agreed on 40,402,944 readings. Every one of the 149,472 direct checks matched exactly. The [updated comparison](../examples/assembly/five-teeth.html) opens on the fresh result and retains the training costs for both endpoints and the other 30 subsets. Checked all 64 combinations of subset and grid against the scores and bonded graphs. The Spark passed 57 focused checks, with one waiting for the portable dataset.
+
+## 2026-12-30 · Package all 32 tooth combinations on both grids
+
+The Spark rebuilt [the Fixed Rim comparison](fixed-tables.md) from a 38,580,255-byte collection of 155 files, including both signed grids, every selection and the geometry edits. Both replay passes recovered the costs for all 49 drawings, including the 17 additional controls. The 60,325,888 signed readings preserve the distinction between sampling angles and varying physical setups. All 58 focused checks passed. The archive transferred intact.
