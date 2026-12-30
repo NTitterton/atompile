@@ -10,6 +10,23 @@ Apply the existing static test for independent signed pushes at 875, 1,070 and 1
 
 The [protocol](../configs/steady-patch.json) and [reader](../src/atompile/steady_patch.py) fix the selection and grading before the other loads run. Use the same AIREBO solver and tolerance as the original study. Check the coordinates and forces at every step against a second run in reverse traversal order. Preserve all available 29-site coordinates together with the full state digests. No sequence or motion claim follows from independent releases.
 
+## Did the repairs hold at other loads?
+
+**All four edits passed all 24 independent tests** with no settling push. All 92 additional cases passed, along with the four cases used to choose the edits. The unedited gear missed a return once in 24 tests. Each repair relocates an eight-carbon chain. The gear pair still weighs **130,736.706 Da**.
+
+| Edit | Approximate cut and fill angles | Largest twist (millidegrees) | Smallest margin (millidegrees) | Furthest from A, relative to the A to B distance |
+| ---: | --- | ---: | ---: | ---: |
+| 16 | 76° to 114° | 39.9119 | 0.0881 | 2.63% |
+| 19 | 132° to 71° | 39.7915 | 0.2085 | 3.45% |
+| 20 | 132° to 114° | 39.8336 | 0.1664 | 2.18% |
+| 87 | 312° to 293° | 39.8534 | 0.1466 | 2.90% |
+
+The limiting case was the same for every repair. A negative push of nominal magnitude 1,265 pN nm on opposite sectors 2 and 6 came closest to the 40 millidegree limit. **Edit 19** left the most room. It makes the same cut as edit 20, but fills an opening at 71° instead of 114°. Even at full load, the patch stayed within 3.46% of the A to B distance across all 204 observations, well within the 25% cutoff.
+
+These are four ways to preserve the starting local shape on this gear. The [initial screen](rim-patch.md) provided the candidates. They earn no credit for any model. All loads start from the unloaded reference. The experiment does not establish durability or performance in motion.
+
+[Graded results](../reports/steady-patch.json) · [Patch coordinates and state digests](../reports/steady-patch.json.gz) · [All 88 screened repairs](../reports/return-exchange-plan.json)
+
 ## Repeat the comparison
 
 Use the shared [Service Loads setup](service-loads.md#repeat-the-experiment). Set `STATES` to the directory containing `service-loads` and `LIBRARY` to the pinned LAMMPS shared library. The pilot verifies the parent shape separation and four drawings.

@@ -4843,3 +4843,7 @@ Ten tests passed, including forced numerical refusals in both solvers and propag
 ## 2026-12-30 · Replay the same training games with a bounded designer
 
 Twenty-one checks passed on the Spark, with the published fit still to come. The CPU fixture walked all three schedules, differentiated the correction at zero, replayed each objective and refused altered traces. A separate read matched 36,803 frozen prompt states and all 541,980 training actions on 996 wheels to Single Chains. Require exact base logits before the first update.
+
+## 2026-12-30 · All four repairs returned across the service range
+
+Each passed 23 new cases and one repeated check. The 29-atom patch stayed within 3.46% of the original-to-displaced shape distance in all 204 observations. Edit 19 left 0.2085 millidegrees of twist margin. These four exploratory repairs were selected by screening and do not count as model successes. The Spark repeated the measurements and passed 21 checks. One related test waits on the separate model comparison.
