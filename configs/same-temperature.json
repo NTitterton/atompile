@@ -1,0 +1,30 @@
+{
+  "version": "same-heated-state-1",
+  "primary": "cb9adc117724e0adb5444f893b0936ce363cfe2aa6839f22ab23b92d37e53dcb",
+  "observer": "326c714c2da12990634a5efd582111663cdaf80d4818f5208ed80f8ed205c64f",
+  "inventory": "dc1d196b222d0490991cc05a0f20dcb9e5969944be21beafc484e064d3f1d730",
+  "samples": "3b687e5c32892b40a12b212051193825d622116c6d9f0cd7464d75e3ac32a5f1",
+  "gears": [
+    "stock",
+    "lighter",
+    "reinforced"
+  ],
+  "seed": 62101,
+  "start_fs": 0.25,
+  "additional_steps_fs": [
+    0.125,
+    0.0625
+  ],
+  "loads_pN_nm": [
+    0,
+    1000,
+    -1000
+  ],
+  "sample_fs": 10,
+  "duration_fs": 1500,
+  "comparison": "Start every drive from the exact initial state used on the first thermal seed of each original gear at a step of 0.25 fs. Change only the drive step. Match both the generalized coordinates and velocities, the packed Cartesian starting state and the full sample at time zero. Use the same engine and units. Stop conditions, common constraints and the positive, negative and unloaded drives are unchanged.",
+  "purpose": "Follow up the energy warnings. For each gear, compare the initial and finer step, then the finer and finest. Report the change in the late half difference, changes in single-trace signs, the maximum absolute sampled angular difference and energy flags. Compare also with the published first-seed run heated at 0.125 fs and driven at 0.125 fs. That last comparison changes only the prepared state at the finer drive step.",
+  "accounting": "For each pair of signs compare mean displacements over (1100,1500] fs. For each loaded branch flag a largest sampled residual difference from zero at least as large as the absolute mean window work. Keep interrupted branches and missing comparisons. Include all original single-trace observers without changing their periods. A change of sign is a change in prediction including abstention. No pass threshold or extrapolation to zero step.",
+  "repeat": "Repeat the 18 new drives in a fresh process per gear with a fresh force engine per branch and reverse drive order. Require identical observations and endpoint bytes. Remeasure endpoint forces and energy independently. Keep all new samples and audit digests.",
+  "interpretation": "These three known preparations include a thermally ambiguous case and an original sign success. This measurement isolates the post-heating integration step. The results are dependent on the heated initial state, classical force field, hub and rim constraints and first seed. They are neither a new blind test nor evidence of equilibrium."
+}

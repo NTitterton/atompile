@@ -4579,3 +4579,7 @@ After 1,764,000 total integration steps on the Spark, the [late observation](war
 ## 2026-12-30 · Identical totals on different preparations
 
 The [4 ps fit](torque-reading.md#did-fitting-the-curve-help) gained two of the 24 heated pairs and lost both previous successes. A secondary rule using 4.52 ps separated six pairs. Retain that result as an exploratory comparison. The seven observers matched the stateless reader on the Spark. Its suite passed 95 tests, with one awaiting the archive.
+
+## 2026-12-30 · Keep the thermal start fixed on each gear
+
+The first energy check changed both preparation and drive step. To separate them, [reuse the same saved positions and velocities](same-temperature.md) for the three first-seed tests. Add 0.125 and 0.0625 fs drives with independent repeats. Use the same seven observers and retain both energy and motion differences.
