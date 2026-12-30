@@ -4619,3 +4619,7 @@ Freeze [the next comparison](service-motion.md) on all ten interior shapes and b
 ## 2026-12-30 · The advantage of a question-specific distribution reversed
 
 With the same frozen designers, the [learned distribution](load-incentives.md#did-the-testers-advantage-carry-over) lost to the best constant on all twelve comparisons. The constant uses the new answers. Reassigning the displacement at a fixed register and load band also helped the average. The Spark checked the 310,117,717 byte data export and replayed all training and evaluation diagnostics. All 30 tests passed. Public model release still awaits the live replay.
+
+## 2026-12-30 · Same outer teeth at every mass
+
+Rebuilt all twelve [service drawings](service-motion.md#reproduce-the-drive-check) on the Spark. All 4,768 atoms beyond 32 Å match, with at least 15.55 Å clearance for the editable interior. Recovered all earlier static scores and verified all 16 indexing positions. The drive checks passed 35 tests, with one waiting for the archive.

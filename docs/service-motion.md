@@ -34,3 +34,18 @@ Every start must pass the [existing motion and safety checks](two-drives.md#what
 Compare **starts passing at both steps** for the two mass winners. Keep individual gains, losses and ties. Compare the same five mass caps across both methods and each winner against the solid control. Show torque, brake work and supply on common successes. Separately average the lower of the two step scores over all requested starts with zero for every missed start.
 
 For each motor and both together, find the lightest drawing passing both the eight static cases and every required launch. At each mass cap find the highest guaranteed mean torque, taking the minimum over starts and both steps. A lighter drawing counts at every cap it fits. Leave the result empty if no entry qualifies. Keep both calibration controls outside the competition. A guarantee here only covers this finite set of starts and integration steps.
+
+## Reproduce the drive check
+
+Use a checkout with the reference geometries and [compiled contact kernels](../AGENTS.md#which-native-code-do-i-need). Check the [static records](service-loads.md) first. The validation pass reconstructs each follower and repeats the static grading from the stored trials. It checks the full atomic drawings and verifies exact agreement of the **4,768 exterior atoms** beyond a 32 Å radius. At this installation an atom at that radius stays at least 15.55 Å from any driver atom, outside the 10.2 Å cutoff.
+
+```sh
+job=scripts/workshop/service_motion.py
+python "$job" validate
+python "$job" measure --workers 2
+python "$job" repeat --workers 2
+python "$job" record
+python "$job" verify
+```
+
+Recording requires fresh report paths. For an existing checked-out archive, use `python scripts/workshop/service_motion.py check` to verify the stored results without the intermediate working directory. Each of 384 groups contains eight starts. The two steps alternate in measurement order. To share work, use disjoint half-open intervals such as `--start 0 --end 128`, `--start 128 --end 256` and `--start 256 --end 384` for both passes. Verification checks both passes in full.
