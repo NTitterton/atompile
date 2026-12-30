@@ -57,3 +57,16 @@ main=$(sha256sum reports/launch-repair.json | cut -d' ' -f1)
 python scripts/workshop/launch_feedback.py check --picks "$choices"
 python scripts/workshop/launch_feedback.py rescore --picks "$choices" --main "$main"
 ```
+
+## Did changing the launch report change the proposal?
+
+**Yes.** Replacing every failed start with a pass changed the ensemble’s proposed edit on 42 of 128 drafts. Shifting the successes within each launch condition changed 32 proposals. Lending each drawing its neighbor’s report changed 35. The engineering table always chose the same edit for a given draft because it never reads the launch report.
+
+| Report | Flags changed out of 16,384 | Base changes /128 | Self-play changes /128 by seed | Ensemble changes /128 | Ensemble chose 31 |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Real | 0 | 0 | 0, 0, 0 | 0 | 60 |
+| Next drawing | 2,750 | 92 | 41, 78, 18 | 35 | 73 |
+| Opposite openings | 2,844 | 100 | 44, 68, 27 | 32 | 68 |
+| All pass | 2,912 | 99 | 46, 82, 34 | 42 | 72 |
+
+The [choices](../reports/launch-feedback.json) came from two runs of each intervention on the Spark. The [raw scores](../reports/launch-feedback.json.gz) matched within each repeat. The original report reduced the frequency of action 31 relative to all three alterations. The base model changed its decisions more often. The separate grading step checks whether reading the correct report earns more starts.

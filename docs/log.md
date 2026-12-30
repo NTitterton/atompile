@@ -5133,3 +5133,7 @@ At step 33 the cold starts passed in one direction at each position. Fix a compa
 ## 2026-12-30 · Trace each selected transfer
 
 Rebuilt the drawings for 13 surface trims and seven selected exchanges. The release carries 340 atomic states with 3,441,752 atom records, 160 signed trials and 768 drive integrations on three trims. The two review passes recovered the same decision and ordering. All 192 tests passed with the package supplied. Keep the later exchange drive follow-up separate from these measured launches.
+
+## 2026-12-30 · Record the altered proposals before scoring
+
+Repeated three changes to the launch report with the same GPT-OSS-120B weights. The ensemble chose a different edit on 35 of 128 drafts with a neighbor’s report, 32 with shifted openings and 42 with an all-pass report. The training table stayed fixed on every drawing. Both runs matched on the Spark and all 51 checks passed. The original labels are already public. These are follow-up diagnostics.
