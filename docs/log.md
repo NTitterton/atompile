@@ -4957,3 +4957,7 @@ Separated the [command guide](../GUIDE.md) and [results by question](../RESULTS.
 ## 2026-12-30 · Download the recovery experiments
 
 Published Exchange Loads, Gear Recovery and Repeated Loads as separate public branches. Verified all 5,052 files (19,260,274,472 bytes) across 61 additional datasets and 19 adapter packages. Reopened the three new branches without credentials, read the examples, downloaded selected slices and regraded the full tables and atom records on the Spark. All 96 release tests passed. The reader now lists 878 splits from 313 configurations in 66 editions. Checked 1,922 transfers at each of two screen widths.
+
+## 2026-12-30 · Replaying bounded decisions
+
+Added a CPU reader for the bounded chain proposals, a live GPT-OSS path and a package verifier for all three training seeds, two controls per seed and the paired testers. The release reader checks a move against the actual sites and legal pairs. The audit covers source digests, model weights and the full choice table. The focused Spark check passed 146 tests and skipped five awaiting experiment outputs. The GPU ballot is still in progress. The separate child response files remain sealed.

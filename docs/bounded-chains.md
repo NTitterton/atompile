@@ -105,3 +105,27 @@ The independent audit reconstructed 1,008 updates per seed. Its largest absolute
 ```sh
 python scripts/workshop/bounded_fit.py verify --root "$EXCHANGE" --output "$MODELS" --checkpoints "$CHECKPOINTS"
 ```
+
+## Try the bounded designer
+
+A desktop CPU can recover individual proposals from the small public decision files in this repository. Use [the reader installation](data.md#install-just-the-reader). Neither this replay nor the physical prior needs a simulation engine, the training corpus or model weights.
+
+```sh
+python scripts/workshop/try_bounded.py --index 0
+python scripts/workshop/try_bounded.py --index 0 --player prior
+python scripts/workshop/try_bounded.py --index 0 --player bounded-direct-2731505 --way shared
+```
+
+Indices 0–95 refer to eligible drawings in test order. The ID in the output preserves the candidate number within each family. `remove` and `fill` use original carbon site IDs. The `scores` array is in chain order. A move sums a pair of these entries. Equal scores retain the earliest pair. Only the self-play designer has a corresponding `tester`.
+
+The adapter release is in preparation. It includes the three seeds, the two controls for each seed, all testers and the original readouts.
+
+The score table can also handle new combinations of the same codes. For an unknown code use live inference. An inventory is one JSON object in the [original exchange format](exchange-tables.md#play-on-cpu), with site IDs, chain descriptions, legal pairs and the screen record. Model inference assumes the menu has already been checked for legal moves.
+
+```sh
+python scripts/workshop/try_bounded.py --index 0 --cached
+# In the Spark CUDA environment, with access to the pinned checkpoint
+python scripts/workshop/try_bounded.py --inventory gear.json --gpu --checkpoints "$CHECKPOINTS"
+```
+
+An individual live call can have different batch boundaries. For a bit-for-bit check of every recorded vote, use `scripts/workshop/replay_bounded.py` with the matching Chain Players and Bounded Players downloads, CUDA environment, checkpoint and replay receipt. The script reads the guided controls from Chain Players. The individual bounded designer does not need the guided weights.

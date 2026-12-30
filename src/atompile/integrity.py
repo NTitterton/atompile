@@ -94,6 +94,7 @@ PAIR_DESIGNERS = "gpt-oss-pair-designers-v1"
 FEEDBACK_DESIGNERS = "gpt-oss-feedback-designers-v1"
 START_PLAYERS = "gpt-oss-start-players-v1"
 CHAIN_PLAYERS = "gpt-oss-chain-players-v1"
+BOUNDED_PLAYERS = "gpt-oss-bounded-players-v1"
 REPLY_DESIGNERS = "gpt-oss-reply-designers-v1"
 # A local bundle must have a known layout before it can enter the public index.
 MODEL_LAYOUTS = {
@@ -328,6 +329,11 @@ MODEL_LAYOUTS[CHAIN_PLAYERS] = {
         for file in ("adapter_config.json", "adapter_model.safetensors")
     ),
 }
+MODEL_LAYOUTS[BOUNDED_PLAYERS] = {
+    name.replace("guided", "bounded")
+    for name in MODEL_LAYOUTS[CHAIN_PLAYERS]
+    if "isolated" not in name and name not in {"orders.json", "baseline.json", "reference.json"}
+} | {"parent.json", "dictionary.json", "menus.json", "comparison.json"}
 MODEL_LAYOUTS[REPLY_DESIGNERS] = {
     "README.md",
     "architecture.json",
