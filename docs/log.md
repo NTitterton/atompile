@@ -4459,3 +4459,7 @@ The [vote](return-exchange.md#which-edits-did-the-models-choose) produced one sh
 ## 2026-12-30 · Choose an irregular sixteen-tooth pattern
 
 [Searching the launch estimates](indexed-motion.md#what-did-the-search-predict) nominated a pattern estimated to pass 119 of 128 starts. Repeated 980,992 estimated starts in the other order. All six choices are frozen before the direct motion tests. Passed 33 checks with one pending measurement.
+
+## 2026-12-30 · Small and indexed teeth in one archive
+
+[Gear Rims](gear-rims.md) connects editable geometry, 53,760 stationary measurements, all 360 elastic states and two launch grids with 128 shared starts. The Spark checked 3,571,704 atomic records and the 12,160 distinct launch cases. Passed 71 related tests.

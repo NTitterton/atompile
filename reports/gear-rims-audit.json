@@ -1,0 +1,150 @@
+{
+  "dataset": "1a987a4bd2031cb756c8cf2c1e61e5ad9458b781ce43278c4be8e7a64d5ecb20",
+  "counts": {
+    "costs": {
+      "mixed": 256
+    },
+    "cycles": {
+      "size": 360
+    },
+    "edits": {
+      "geometry": 224
+    },
+    "equilibria": {
+      "mixed": 53760
+    },
+    "launches": {
+      "mixed": 2560,
+      "size": 9728
+    },
+    "layouts": {
+      "mixed": 21,
+      "size": 40
+    },
+    "parts": {
+      "geometry": 60
+    },
+    "rotors": {
+      "geometry": 3
+    },
+    "states": {
+      "size": 360
+    },
+    "tasks": {
+      "mixed": 1,
+      "size": 1
+    },
+    "trials": {
+      "size": 40
+    }
+  },
+  "package": "2707a19760f310e28e7f9400e64eec4318c75f5f01ef8df7bf9c5a5f07992d7e",
+  "sources": {
+    "small-rim-plan.json": "dff55d11eb916eb7e419fe14ceeec2d44ea99e083eaf40dfd6994d3cd05f1eb3",
+    "small-rim-elastic.json": "c32fdab527e31014746f12522b739744248c4246b7e9f1e8e2975c718ed4d1c2",
+    "small-rim-audit.json": "29e7169409b68351b2dff0eda35b858efcd66312853f5ee3f67f47b23bd228c9",
+    "small-rim-drives.json": "19365645df19e4dd2165adac8c86a3bc499ba1fdd51aae5edee1b54a065f83c3",
+    "small-rim.json": "110275699c92fec55ae3802ade2b7fab9261734d593e95dae2e4fa1501a8b360",
+    "mixed-teeth.json": "a9fca97a940e2d83ed0a004a065e94daed23bebb1626ab7893a46c787da5e777",
+    "tooth-loading.json": "9b45119b519bde5d5bafa5d504ec525f0c99d7f1466c44b1a554177a90dad151",
+    "tooth-patterns.json": "8ab47c0bda843fd3fff4a8881b5546b4b8ac46781e8b5db8fa514bf3dddf31b6",
+    "tooth-scan.json": "1d2294cb159239f713c4e0c97d2f15c9711f2a1bed4225428d032bb76ef4b671",
+    "tooth-motion.json": "8743ee007f2768696f2f1f7386367be680f76a664072063df3f435377c75540f",
+    "mixed-results.json": "fd38c290ab5e538ec01d924cc00df6174e6f3c897205517b188a8ecef3a900b9",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "rules-small-rim.json": "dcfc87a8e792172150839413464c05bd3286d50950a5ba6e3614ed0162f42648",
+    "rules-mixed-teeth.json": "6ac8b30fbd6c4d8190efb0eb3b3724a3ef0d0f1e9ae9118074dd8d82c70fb9f6",
+    "rules-five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "rules-compliance.json": "f3bada4bb45c212db8c0b080c9957dbd6714a28a08aa1c57e2f5c7f9af3d11b1"
+  },
+  "scripts": {
+    "atompile.gear_rims": "4986d1d7e3c93ac2925750be98254c6606079d094598218b485ab6ada292dd1c",
+    "atompile.rim_results": "e6c27e38f16efbbcead6285d714253cf33c2e0aec8bf50e7e63ed550445bcb9c",
+    "atompile.rebuild_geometry": "c7a980dbdbcbde6c95f2209a89579d92fc5e4a1952d7e9b60d46e45a2357a0c1",
+    "nanollm.gears.carve": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "atompile.tooth_patterns": "ee5f9d61f04e5ad07b9c6d07e6831b06b1027e222e58a78018c4a7ee7c5bc4de",
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "atompile.five_loads": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "atompile.small_rim": "03d36c6fd15c2567fae4dbdeb776cbd85bd27fe6df5c95e4da77a3c624ccaa37",
+    "atompile.regrow_results": "222bea75fe314deaaf49c2d7ddd9f5ac0de91ed7797e998fdbf50b5ed8b38279",
+    "atompile.tooth_motion": "81696ec712a61eb201ffeffbad591c3d3c74f1eba27915556f2a3a85783fbd44",
+    "nanollm.workshop.rim_drawings": "99401e26c64aa64be29b96525ff1eb11ff77bc8cc2ae0f7aed465f58aeb1cbce",
+    "nanollm.workshop.rim_measurements": "3cb960c714cbf36666f4921fcd039ded752cad7534a1b3304c29d46660c7d5fe",
+    "nanollm.workshop.small_rim": "cf9ca766aac7baf020be08b637a15e72f431afddfd2fc6529315e902ff23be31",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.workshop.tooth_scan": "b5ab755eb3bd3b4e1c18adbbe9aa01066db85ed6f603be98ee6719c477f0d8ba",
+    "nanollm.workshop.tooth_loading": "1d0b94b81947e01231ebc7c01783518967e151617485f79533b26379bc2f5a06",
+    "nanollm.workshop.tooth_patterns": "c42f353c0e5d2d3381f613b9dcaa9fc5ea1e1f90be998edc3ccceb6229aa1b2f",
+    "nanollm.workshop.mixed_teeth": "e2759e24c25d5284fdda31a53a14c17d22be26dc1acbd917309ca06263b24f39",
+    "nanollm.workshop.five_loads": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8",
+    "nanollm.workshop.tooth_motion": "38b44d8b1e27c682ff876fad204cc744e94157e3ef2b7753e43d9594e1de2cc2",
+    "nanollm.workshop.small_rim_drive": "7b2e28ad5e109e03e71c8b43e1fa6941d4dc7ec5bd01a3fa33bc8f9ef2b5d02e",
+    "nanollm.workshop.two_archive": "360ff98c65a7bde3a4b5308b6171f88cecbdf459934aeb0926c00235e817df59",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b"
+  },
+  "raw": {
+    "small-rim-elastic.json.gz": "04265904b9a7879a34c3fee6d02b8643676610824e3e5f430db99bcaa6b8d873",
+    "small-rim-drives.json.gz": "9e8142e8bd2c44348e33747238540d7f3f9f16910b10ba240eb18e262ce6d7bc",
+    "tooth-loading.json.gz": "f17d9d5f0396a4b344bff3b608fee7a0f0b9413e9cfbcca6b4427a8f891218dd",
+    "tooth-scan.json.gz": "ec34149b3feed9ddf0b43132f3fd06b6f1d2651da6ac9f76bc7ff5005ebb4076",
+    "tooth-motion.json.gz": "c5b4a72eb0207a00c360c32ec9d8ab0c6128c84363cd0f5c5247a80f8a54dd93",
+    "compliance.json": "2eb72ec81d4d9db54ed1f4368c2e11d45c62b25ac667d3b1bc9baab4a24d2786",
+    "lighter-response.json": "78d930c58a0e07c9015568e1d57ec429c6562f6eb0da97ded643408f1de8c1d9",
+    "body-drives.json": "b9e09cdcd47b5ceb42ce84f4f6296b08015164b6d101bbf028f493f4ae93107b",
+    "shape-budget.json": "71f6ffe470530f093d4569336690a5ae7edc91d71c6705de60bb583ab8c07c22",
+    "body-search.json": "050e72ed3d8c20e2fa64ad77db7eec32d9c5752c01a9659b5300807b2693f1bc",
+    "lighter-gears.json": "64a8edc477fca5fd7cd0343e05bb72962a725efbddf2c15c57dd4229ac6776af"
+  },
+  "trials": 40,
+  "states": 360,
+  "atom_records": 3571704,
+  "new_atom_records": 3214188,
+  "drawings": 60,
+  "stationary_drawings": 21,
+  "optima": {
+    "1": {
+      "pattern": "0000000000000000",
+      "rms_pN_nm": 177.6851100096148
+    },
+    "2": {
+      "pattern": "0000000000000000",
+      "rms_pN_nm": 177.6851100096148
+    },
+    "4": {
+      "pattern": "0010001000100010",
+      "rms_pN_nm": 177.67230875878698
+    },
+    "8": {
+      "pattern": "3313100033131000",
+      "rms_pN_nm": 175.2756226555396
+    },
+    "16": {
+      "pattern": "3010100233132320",
+      "rms_pN_nm": 172.199089607649
+    }
+  },
+  "motion": {
+    "size": {
+      "starts": 9728,
+      "shared": 128,
+      "reused": 256,
+      "within_budget_pass": 1891,
+      "completed": 9088,
+      "poses": 608
+    },
+    "mixed": {
+      "starts": 2560,
+      "shared": 128,
+      "reused": 0,
+      "within_budget_pass": 2169,
+      "completed": 2560,
+      "poses": 160
+    }
+  },
+  "shared": 128,
+  "distinct_starts": 12160
+}
