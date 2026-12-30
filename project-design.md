@@ -216,6 +216,12 @@ The [first timestep check](docs/shims.md#what-changed-when-we-reduced-the-step) 
 
 A useful result improves the chance of passing every start while retaining delivered work at the requested load. Report input and output work on common passing starts, the number of common starts and the failures across the entire panel. Keep the call budget visible. A rule that matches the learned policy is a useful design result and limits what we can attribute to learning.
 
+**30 December update.** The [practice benchmark](docs/machine-practice.md) now has 384 questions in seven events. The [machine catalog](docs/machine-catalog.md) lets you compare 53 shapes by mass, diameter, loading and startup requirements. We found different winners for different jobs.
+
+- At 1,070 pN nm, [nine uneven openings](docs/service-loads.md#which-design-worked-across-loads) saved 2.11% against the lightest passing regular design. Check the same drawings [in motion](docs/service-motion.md). Static recovery does not establish drive performance.
+- With a smaller rim, [one repair](docs/balanced-rim.md#one-repair-clears-both-limits) met the mass, shaft and static limits. [All three moving designs](docs/compact-drive.md#what-happened-on-the-brake) fell short of 64 passing starts. Track the number of successful starts alongside torque and mass. A missing guarantee at one load leaves the maximum sustainable load unknown.
+- The [one-tooth game](docs/launch-repair.md) gives each policy the same first 128 starts and one proposal. Compare the three GPT-OSS training routes against a table built from training cases alone. Lock edits before measuring new alternatives. Check the selected proposals at two shorter steps, then [run direct contact tests on the two prespecified drafts](docs/launch-repair.md#does-the-change-hold-up-with-direct-contact-forces). These are new tooth patterns in one family. A transfer trial still needs a different geometry.
+
 ## A public site for AtomPile and the machines
 
 The next product goal is one site where someone can **see a machine, try it, and trace the result back to its data and model**. The [machine gallery](examples/assembly/README.md) brings together the drawings, measurements and offline replays for a first set of examples. A hosted version remains on the roadmap.

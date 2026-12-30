@@ -20,6 +20,19 @@
 3. **Can it drive a real load in the simulator?** Compare [steady torque](torque.md), [a movable shaft](radial.md), [commissioning](commission.md), [driving either shaft](backdrive.md) and [adding an idler](idler.md). The [4:1 reducer](four-to-one.md) led to a [free idler](free-idler.md), [speed feedback](feedback.md), [initial speed tests](starting-speed.md), [cold starts in both directions](bidirectional.md) and [tooth indexing](tooth-index.md).
 4. **Do the mechanics survive a change in assumptions?** Follow [nanotube bearings](bearings.md), [contact forces](contacts.md) and [local hydrogen motion](hydrogen.md). For crossed shafts, start with [prescribed speed](bevel.md), then try a [torque limit](bevel-motor.md) and a [smaller motor](bevel-control.md).
 
+## Follow the measurements
+
+| Start here | Check for yourself |
+| --- | --- |
+| [How much gear can we cut away?](balanced-gears.md) | Compare two repairs of equal mass. Follow the [bonds to each spoke](bond-routes.md), the [order of cuts](trimmed-gears.md) and the [twist measurements](two-twists.md). |
+| [Can we keep the original shape?](gear-recovery.md) | Compare preparation with a carbon exchange. [Track 952 sites](rim-patch.md), test [four exceptions](steady-patch.md) or see what happens [over a sequence of loads](load-sequences.md). |
+| [What if the initial state changes?](sector-restarts.md) | Check a [close decision at 409 pN nm](torque-precision.md). For a heated gear, [infer the sign of the load](torque-reading.md) and [change just the step size](same-temperature.md). |
+| [Which starts did we gain or lose?](tooth-launches.md) | Keep the start, direction, drive and timestep together. See [how many atoms have to move in the solver](rotation-cost.md). |
+| [Choose a better gear body](ranking-tables.md) | [Regroup the same prompts](ranking-batches.md), [exchange two chains](exchange-tables.md) or [let GPT-OSS see only one chain at a time](single-chains.md). |
+| [Repair one fixed rim](fixed-tables.md) | [Pick a full pattern from single edits](combination-tables.md) or [give the designer the load that caused the worst miss](feedback-tables.md). |
+
+Several studies are in progress. Check the [release list](../RELEASE.md#download-the-follow-up-experiments) before downloading.
+
 ## Active experiments
 
 | Study | What the new experiment checks |
@@ -58,8 +71,8 @@
 | [Rim thresholds](rim-thresholds.md) | The highest joint passes tested were 388, 408 and 458 pN nm. [Inspect the two signs at 409](../examples/assembly/sharing.html). |
 | [Service loads](service-loads.md#which-design-worked-across-loads) | Regular cuts won on mass at 875 pN nm and free cuts at 1,070. Only the solid control passed 1,265. [Choose a gear under a mass limit](rim-limits.md#find-the-lightest-working-shape). |
 | [Compliance and motion](service-motion.md) | Can the lightest passing gear at 1,070 pN nm start under a brake in both directions? Keep the static and moving tests separate. |
-| [The one missed return](prepared-gears.md) | Can the 96% free gear hold all three loads if we let it settle under one push before service? Compare it with three other drawings given the same preparation. |
-| [Repairing the missed return](return-exchange.md#which-edits-did-the-models-choose) | All three trained methods nominated the same transfer of eight carbons. Compare against two engineering estimates and the other eligible trades. |
+| [The one missed return](prepared-gears.md#what-changed-after-preparation) | The 96% free gear passed 23 of 24 static cycles. One extra push moved it to a new state. From that state it passed 24 of 24, with 0.232 millidegrees to spare. |
+| [Repairing the missed return](return-exchange.md#one-push-then-release) | All three trained methods chose the same edit. The solver stopped during the push. In all, 49 edits returned, 21 missed and 18 remained unresolved. |
 | [Opposed loads](opposed-loads.md) | Only the solid reference passed all eight pushes. The free cut had no valid initial zero. [After matching the preparation](conditioned-rim.md#what-changed-after-preparation), both competing shapes recovered but bent too far on all four opposing pairs. |
 | [Trimming the edges](edge-trimming.md#which-drawings-will-face-the-atomistic-test) | Can the nine irregular openings grow to reach a tighter weight limit? Eight drawings and four matched controls face the same load and recovery tests. |
 | [Load paths](load-paths.md#which-gear-was-lightest-after-the-load-test) | Nine irregular openings saved 2.11% in pair mass against the lightest regular design to pass all eight static load and recovery tests. [Compare the ten bodies](../examples/assembly/paths.html). |
@@ -69,13 +82,13 @@
 | [From an edit to a force measurement](elastic-gears.md) | Follow the carbon IDs through each change, check the stored force on each atom and distinguish the two definitions of applied torque. |
 | [Flexible teeth in contact](loaded-mesh.md#did-independent-tooth-cuts-still-help) | The indexed gear worked at 34 more poses. The repeated gear had lower RMS torque error on the 275 common poses. |
 | [Five carbon chains](five-chains.md#how-many-chains-were-necessary) | Keeping just C and D gave a passing pair 16.63% lighter than the original. [Inspect all 32 drawings](../examples/assembly/chains.html). |
-| [A smaller rim on a lighter gear](balanced-rim.md) | Can we save 17.5% of pair mass, stay balanced and retain the required deflection? Compare two ways to choose a cut at the same mass. |
+| [A smaller rim on a lighter gear](balanced-rim.md#one-repair-clears-both-limits) | Of 36 drawings within the mass and shaft limits, CD alone passed the static test. [Inspect its two chains](../examples/assembly/compact-cd.png). |
 | [Two chains at equal mass](paired-chains.md#did-the-lightest-repair-survive-the-second-test) | One of six repairs passed AIREBO. All six reached the angle limit before loading under AIREBO-M. |
 | [Sensitivity to the force model](force-choices.md#which-designs-passed-both-models) | Only the ring with six regular openings passed both models. The reinforced gear reached the angle guard before loading in AIREBO-M. |
 | [Two force models at two diameters](two-rims.md#which-design-passed-both-force-models) | The same gear interior won on both rims. On the smaller rim, it saved 3.14% against the regular cut and passed under AIREBO and AIREBO-M. |
 | [Minimum follower diameter](small-rim.md#how-small-could-a-compliant-follower-be) | At 10.4155 nm, 18 of 36 followers passed the isolated compliance test. The lightest passing pair saved 16.45%. [No compliant follower passed all the speed starts](small-rim.md#did-the-smaller-gears-work-in-motion) at either mounting. [Recover the atoms](gear-rims.md). |
 | [Designing all sixteen teeth](whole-pattern.md#did-self-play-improve-the-complete-gear) | Self-play reduced worst-load cost by 3.42% against supervision. A repeated tooth chosen at the nominal mounting still did better. [Play a round on a CPU](pattern-tables.md). |
-| [Best reply](best-reply.md) | Train the designer against an exact response to its proposed edits. Is a stronger opponent more useful than removing the load bonus? |
+| [Best reply](best-reply.md#did-a-stronger-opponent-help-on-new-installations) | Against the learned tester, an exact reply in training led to 46 wins, 27 losses and 887 ties on the original prompt. The gain changed sign between the two test radii. |
 | [A route between two winners](tooth-path.md#try-it) | Reach the target without accepting too large an intermediate error. Editing two teeth together reduces the best achievable penalty by 99.24%. |
 | [Choosing a gear for a known mix](reversible-teeth.md#what-if-we-know-the-exact-mix) | Seventeen patterns take the lead as the fraction of positive loads increases. On the search grid, a uniform tooth catches up near 59.55%. |
 | [Reversible teeth](reversible-teeth.md#which-teeth-survived-the-two-directions) | One change beat the reference at a 40–60% mix of positive loads on [three new grids](reversible-teeth.md#did-a-single-tooth-still-help-on-new-angles). The smallest margins were below a single reading’s rounding increment. |
