@@ -4247,3 +4247,7 @@ The two Spark traversals agreed on 996 parents, 541,980 moves and 8,671,680 resp
 ## 2026-12-30 · Prepare to verify the feedback experiment with public weights
 
 Added an adapter reader, two-prompt exporter and independent archive checks. The CPU reader can recover an action without reading a trial. The planned GPU repeat uses the earlier public adapters as controls. The Spark passed 84 focused tests and skipped seven pending the test measurements, choices and releases. A test caught the new placement of the vocabulary field. The exporter now checks the original marker positions and codes against both records.
+
+## 2026-12-30 · When does load 7 make sense?
+
+On the 1,024 training requests no proposal could improve the incumbent in 523 cases. In the 501 other cases, load 7 minimized the designer’s expected bonus 351 times against the original self-play runs. The incumbent’s hardest load did so 415 times. The learned distribution beat the best constant distribution in each of six runs. Within a register and load band, reassigning the tester’s probabilities across mountings made every run worse. This [training diagnostic](load-incentives.md) leaves both designers and their payoffs unchanged. Both Spark passes agreed. Focused checks passed 29 tests. One awaits the test data.

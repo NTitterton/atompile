@@ -164,3 +164,5 @@ The table gives mean reductions in worst-load squared error in (pN nm)². Reject
 Self-play with the cue improved the original training score for one seed and lost for the other two. The mean gap is small compared with the differences between seeds. Neither column measures performance on new mountings.
 
 The Spark spent 1,000 seconds encoding the new training prefix and 1,076 seconds fitting the three seeds. Each adapter has 331,776 trainable parameters. The audit recomputed the recorded objectives across all 3,072 update steps with a maximum absolute difference in the checked means of 4.45 × 10⁻¹⁶ or less. [Original training record](../reports/pair-trial-fit.json) · [New training record](../reports/load-feedback-fit.json)
+
+[What did the testers learn?](load-incentives.md#did-anything-change-when-the-top-choice-stayed-the-same) A comparison of their full distributions against the best constant response and a different optimal response to each designer explains why the top choice alone is an incomplete measure.
