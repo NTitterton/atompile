@@ -4135,3 +4135,9 @@ Committed the [crossed comparison](fixed-rim.md#which-change-reversed-the-result
 Trained the [three Pair Trial runs](pair-trial.md#how-did-the-designers-spend-the-trial-during-training) on the Spark. The frozen GPT-OSS-120B prefix took 1,069 seconds. Training the 331,776-parameter adapters took another 1,198 seconds. The two CPU checks reproduced the objectives for 3,072 steps to within 4.45 × 10⁻¹⁶. The starting policy chose exactly the same 1,024 draws as Additive.
 
 Across the training set, uniform loads and a learned tester gained 61.55 and 61.62 (pN nm)² per request. Both improved on Additive at 56.46. Nearest gained 64.69. We froze all twelve adapters before running them on test prompts.
+
+## 2026-12-30 · Verify the public Fixed Rim archive
+
+Downloaded the [two cost tables and their installation records](fixed-tables.md#make-a-two-tooth-move) without credentials. They reproduced both endpoint comparisons on the Spark with 2,127,984 bytes. The first strict improvement on the training grid uses two teeth, 11 and 15. Reading all 13 splits then recovered every signed reaction and the 49 geometry checks.
+
+The post-v1 release contains 45 datasets and 17 groups of adapters. All 2,996 files matched. Verified 1,490 transfer requests in each layout of the offline table guide and retained every earlier split. All 96 release checks passed.

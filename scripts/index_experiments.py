@@ -3455,6 +3455,107 @@ def one_tooth_games(folder, reports, record, receipt):
     repair_releases.dataset(folder, reports, record, receipt)
 
 
+def fixed_rim(folder, reports, record, receipt):
+    labels = (
+        "fixed-rim-designs",
+        "fixed-rim-plan",
+        "fixed-rim",
+        "fixed-rim-grids",
+        "fixed-rim-training",
+        "fixed-rim-interactions",
+        "fixed-rim-transfer",
+        "pattern-inputs",
+        "pattern-train",
+        "whole-pattern-dataset",
+    )
+    paths = {
+        **{k + ".json": reports / (k + ".json") for k in labels},
+        "fixed-rim-rules.json": Path("configs/fixed-rim.json"),
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k + ".json.gz": digest(reports / (k + ".json.gz"))
+        for k in ("fixed-rim-proof", "fixed-rim-costs")
+    }
+    scripts = rebuild_digests("""
+        atompile.fixed_tables atompile.fixed_rim atompile.tooth_interactions atompile.gear_rims
+        atompile.pattern_costs atompile.whole_pattern atompile.pattern_tables nanollm.workshop.pattern_archive
+        nanollm.workshop.rim_drawings nanollm.workshop.fixed_rim_scores nanollm.workshop.fixed_rim_measures
+        nanollm.workshop.fixed_rim nanollm.rival.package
+    """)
+    parent = "f00924115e71042aed150114bd7463eac547cb6d6ebd72e83fdf2299b4cbedaf"
+    designs = read(paths["fixed-rim-designs.json"])
+    plan = read(paths["fixed-rim-plan.json"])
+    first = read(paths["fixed-rim-training.json"])
+    result = read(paths["fixed-rim.json"])
+    proof = read(reports / "fixed-rim-audit.json")
+    n1, n2 = first["readings"], result["reactions"]
+    counts = dict(
+        rotors=dict(geometry=3),
+        edits=dict(geometry=224),
+        layouts=dict(size=40, mixed=21),
+        excluded=dict(geometry=17619),
+        designs=dict(geometry=49),
+        selections=dict(train=45),
+        sites=dict(train=64, test=64),
+        costs=dict(train=2048, test=2192),
+        panels=dict(train=524288, test=1122304),
+    )
+    details = dict(
+        package=digest(Path("src/nanollm/workshop/fixed_archive.py")),
+        parent=parent,
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+        counts=counts,
+    )
+    test = proof["test"]
+    expected = dict(
+        **details,
+        dataset=receipt["sha256"],
+        drawings=49,
+        readings=n1 + n2,
+        primary=result["primary"],
+        secondary=result["secondary"],
+        train=dict(readings=n1, missed=0, clipped=0),
+        test=test,
+    )
+    if (
+        record != dict(**receipt, **details, card=digest(Path("cards/fixed-rim.md")))
+        or proof != expected
+        or read(folder / "manifest.json")["counts"] != counts
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+        or (n1, n2) != (19922944, 40402944)
+        or set(test) != {"readings", "missed", "clipped"}
+        or test["readings"] != n2
+        or any(type(v) is not int or v < 0 for v in test.values())
+        or test["missed"] + test["clipped"] > n2
+        or designs["archive"] != parent
+        or designs["training"] != sources["pattern-train.json"]
+        or designs["settings"] != sources["fixed-rim-rules.json"]
+        or designs["inputs"] != sources["pattern-inputs.json"]
+        or designs["proof"] != raw["fixed-rim-proof.json.gz"]
+        or result["costs"] != raw["fixed-rim-costs.json.gz"]
+        or result["grid"] != sources["fixed-rim-grids.json"]
+        or result["scorer"] != scripts["nanollm.workshop.fixed_rim_scores"]
+        or result["designs"] != sources["fixed-rim-designs.json"]
+        or plan["designs"] != result["designs"]
+        or result["plan"] != sources["fixed-rim-plan.json"]
+        or first["plan"] != result["plan"]
+        or read(paths["fixed-rim-transfer.json"])["summary"] != sources["fixed-rim.json"]
+        or read(paths["fixed-rim-interactions.json"])["summary"]
+        != sources["fixed-rim-training.json"]
+        or read(paths["whole-pattern-dataset.json"])["sha256"] != parent
+        or len(plan["geometries"]) != 49
+        or len(plan["subsets"]) != 32
+        or sum(len(x["words"]) for x in plan["jobs"]) != 2192
+    ):
+        raise ValueError("Changed fixed drawing, signed measurements or audit")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -3470,6 +3571,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "fixed-rim": read(reports / "fixed-rim-dataset.json"),
         "one-tooth": read(reports / "one-tooth-dataset.json"),
         "tooth-combinations": read(reports / "tooth-combinations-dataset.json"),
         "rim-responses": read(reports / "rim-responses-dataset.json"),
@@ -3559,6 +3661,7 @@ def index(root, reports):
         out["tooth-combinations"],
     )
     one_tooth_games(root / "one-tooth", reports, records["one-tooth"], out["one-tooth"])
+    fixed_rim(root / "fixed-rim", reports, records["fixed-rim"], out["fixed-rim"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

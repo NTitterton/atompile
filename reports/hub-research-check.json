@@ -1,5 +1,5 @@
 {
-  "registry": "49774ba0b96872718e4de98dc977f1f5e6271f4c6dcc4dea17e3a9651a6fb6dd",
+  "registry": "153069294c72129b09b18cbeb107803f1433e8bcadf72f70d65680853acf548c",
   "script": "d4d57dc7ee5b8ac02f70111a7a6fc53bfa4d475bb7517421c0e869a44aa65f37",
   "checks": {
     "robust": {
@@ -90,6 +90,16 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "fixed-rim": {
+      "archive": "e6aebb6586bd0e8875f8f6350a4f2831bec90001",
+      "public": "108217266c18571d8164262ce6d3643c18083308",
+      "files": 155,
+      "bytes": 38580255,
+      "git": 16,
+      "lfs": 139,
+      "manifest": "ec31d6e6b5572c373333dd81054bac8d56de78e3504e454705bd5a621cace8fe",
       "license_file": "LICENSE.md"
     },
     "one-tooth": {

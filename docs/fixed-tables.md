@@ -4,7 +4,21 @@ Take the [16-tooth follower](fixed-rim.md) as a single part. The five highlighte
 
 ## Make a two-tooth move
 
-The archive is in preparation. These examples are for the completed snapshot. The [small reader](data.md#install-just-the-reader) suffices. Start with `sites/train` and `costs/train`. No weights, coordinates or angular records are needed for this part.
+Get the [public fixed-rim tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/fixed-rim) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py fixed-rim
+```
+
+To reproduce the reversal and try moves with a smaller download, get four complete splits. The files total 2,127,984 bytes including shared metadata. Use `root = Path("artifacts/tables/fixed-rim")` below for this version.
+
+```sh
+atompile download fixed-rim --limit-mb 3 \
+  --table sites train --table costs train \
+  --table sites test --table costs test
+```
+
+The full download above also includes the angular responses and geometry used later.
 
 ```python
 from pathlib import Path

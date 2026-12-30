@@ -27,6 +27,7 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "fixed-rim",
     "one-tooth",
     "tooth-combinations",
     "rim-responses",
