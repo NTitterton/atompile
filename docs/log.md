@@ -4323,3 +4323,7 @@ Reversed both candidate lists and reproduced 139 cuts. Recorded all 2,604 attemp
 ## 2026-12-30 · Compare motion estimates at four resolutions
 
 Locked the pilot before running the estimator. Verified all 1,152 paired outcomes against the released direct runs. The torque motor accounts for 181 of 188 failed starts among the nine indexed drawings. Report both kinds of error and keep any stops in the denominator.
+
+## 2026-12-30 · A lighter interior holds up on two rims
+
+Proposal 506 passes both static force models on both diameters. At 117,508.624 Da on 975 it saves 3.14% against the regular ring on that rim. Six outcomes remain unresolved. Verified all 414 states twice, reproduced 17 control cycles and checked the original report bytes after restoring field order on replay. All 29 related tests pass.

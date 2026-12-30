@@ -124,3 +124,16 @@ def test_reports(known):
     assert summary["trials"] == t.digest(t.RAW)
     assert summary["audit"] == t.digest(t.AUDIT)
     assert all(summary[k] == v for k, v in q.score(cfg, spec, plan, source).items())
+
+
+def test_replay_order(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    from workshop import replay_two_rims as replay
+
+    trials = {"morse": {}, "original": {}}
+    restored = replay.order(trials)
+    assert list(restored) == list(q.FIELDS) and restored == trials
+    with pytest.raises(ValueError, match="force models"):
+        replay.order(dict(**trials, extra={}))
+    with pytest.raises(ValueError, match="force models"):
+        replay.order({"original": {}})

@@ -44,7 +44,28 @@ set -- --root "$STATES" --library "$LIBRARY" --parameters "$NANOLLM_COMPARE" --p
 python "$script" measure "$@"
 python "$script" repeat "$@"
 python "$script" pack "$@" --verify
-python "$script" check --plan "$pin"
+python scripts/workshop/replay_two_rims.py --plan "$pin"
 ```
 
 Use `--record` for a fresh plan or result. During measurement and repetition, `--start` counts from zero and `--end` is exclusive. The final check only needs the published scalar reports. Packing requires every measured and repeated cycle.
+
+The [replay command](../scripts/workshop/replay_two_rims.py) restores the original order of the two models before calling the frozen grader. The compressed file sorts its keys alphabetically. The original `check` command reads that order and rejects the formatted report even though the numerical values and every label match. The replay leaves the original measurements, plan, grader and report bytes intact.
+
+## Which design passed both force models?
+
+**Proposal 506 from seed 240317 won on both rims.** The [search that produced it](lighter-gears.md#which-designs-get-the-load-test) recalculated spring forces between cuts. The interior omits 1,456 carbon atoms. With the smaller rim the two gears weigh 117,508.624 Da. Their follower has a swept diameter of 104.155 Å and its center of mass lies 0.01394 Å from the shaft.
+
+| Rim | Joint passes | Failures | Unresolved | Lightest pass, Da | Regular pair, Da | Saving |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 963 | 8 | 1 | 3 | 118,758.448 | 122,569.712 | 3.11% |
+| 975 | 7 | 1 | 3 | 117,508.624 | 121,319.888 | 3.14% |
+
+Both winners meet the 87.5% and 90% budgets. Neither rim had a passing pair at 85%. With stricter balance, both remaining interiors on each rim passed and 506 kept first place. The regular ring does not meet those extra balance limits. Its mass in the table provides a reference for the original comparison.
+
+On 975 the new winner turned **30.364–30.369 millidegrees** in AIREBO and **34.415–34.419** in AIREBO-M. The largest residual angle after unloading was below 0.00049 millidegrees. Every atom came back within 0.000013 Å. These are deflections from the equilibrium for each model. The rim is rigid in this test, so a lighter tooth profile can reduce mass with very little effect on the measured response.
+
+All eleven transferred bodies kept the same joint classification. Across the eleven comparable pairs in AIREBO and eight in AIREBO-M, peak response changed by at most 0.00119 millidegrees on transfer. Switching the force model changed the winner’s peak by about **4.05 millidegrees**. It pushed the still lighter proposal 296 beyond the upper limit on both rims. Three other interiors reached the rotation guard under AIREBO-M, leaving six combinations unresolved. Two are lighter than 506 on their respective rim.
+
+The [advance predictions](../reports/two-rims-plan.json) picked both winners and classified 15 of the 19 prospective cases correctly against 13 for accepting everything. All four false positives were unresolved. In particular, treating all six unresolved cases as nonpasses accounts for the entire two-case advantage over accepting everything. These cases come from related pairs of drawings.
+
+The [46 cycles](../reports/two-rims.json.gz) and [scores](../reports/two-rims.json) cover 414 states. Both passes reproduced positions, forces and the 17 previously known cycles. The [independent check](../reports/two-rims-audit.json) covers 4,062,474 atom records. Its largest difference between a torque and an energy derivative was 0.081 pN nm or less.
