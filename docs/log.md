@@ -4755,3 +4755,7 @@ The public WIP branch at df85514c66a8fe268c6c3b8d20ca84cec1e3c51c reproduced bot
 ## 2026-12-30 · Commit the trim launch order
 
 Require a fresh replay of the higher-load results and exact agreement on the drive list. Swap the order of the integration groups on the repeat. Use the same 1,070 pN nm setting and the same 16 starting positions as Service Motion. Seventeen checks passed on the Spark. Two archive checks wait for measurements.
+
+## 2026-12-30 · Compare the same drawings under both tests
+
+Keep the primary and all measured trims, even when their static test fails. Score speed, torque and both independently. Record which starts change against the two 963 controls. A synthetic check independently lost one speed start and gained one torque start. The Spark passed 33 checks with four waiting for physical reports.

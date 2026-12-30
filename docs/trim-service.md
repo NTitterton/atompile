@@ -63,3 +63,9 @@ python scripts/workshop/trim_drive.py repeat --workers 4 --static "$LOADS"
 python scripts/workshop/trim_drive.py verify --static "$LOADS"
 python scripts/workshop/trim_drive.py check
 ```
+
+## Compare identical starts
+
+Replay the twelve original service drawings and the selected trims. Each qualified set has its own minimum mass and maximum guaranteed output torque. The torque figure is the lowest mean over the required starts on both integration steps. Include every tie. An empty feasible set has no winner. Compare with `free-92` and `ring-90` directly to see individual gains and losses. The pooled ranking covers only the trims selected for motion. An omitted, slightly heavier trim could perform better.
+
+Use `python scripts/workshop/grade_trim.py check` after publication. To create a new record give `record` the digests of `reports/service-motion.json`, `reports/trim-drive.json` and `reports/trim-loads.json` as `--parents`, `--launches` and `--static` respectively. Repeat with `verify`.
