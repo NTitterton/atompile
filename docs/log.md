@@ -4495,3 +4495,7 @@ Connected the public questions, event scores, reordered choices and reader to th
 ## 2026-12-30 · Public gear trials and seven practice events
 
 Published [Gear Rims](gear-rims.md) and [Machine Practice](practice-tables.md) as separate CC BY 4.0 WIP editions on Hugging Face. Rechecked 3,982 files and 16,661,223,397 bytes across all 70 supplements on the Spark. A fresh wheel recovered both gear panels with 12,288 launches combined. Reconstructed the 19,488 model decisions from the downloaded tables and tested separate access to just the questions or one player. The table browser matched all 1,668 tested download plans at both widths. No change to the v1 snapshots.
+
+## 2026-12-30 · Reconstruct the nine openings after any cut
+
+The [Trimmed Gears reader](trimmed-gears.md) follows both 68 and 71 accepted edits on the starting gear. It also recovers the exact comparison budgets from the earlier free search, including the missing candidate at 90%. Of 76 focused tests on the Spark, 73 passed and three await the force measurements and release. The selection check reproduced all eight new and four mass-matched drawings. No atomistic outcome enters their choice.
