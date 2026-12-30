@@ -4319,3 +4319,7 @@ The [new screen](indexed-motion.md#let-the-input-shaft-accelerate) passed the po
 ## 2026-12-30 · Trimming reaches the last mass limit
 
 Reversed both candidate lists and reproduced 139 cuts. Recorded all 2,604 attempted moves and fixed the twelve drawings before the first AIREBO cycle. At the 90% limit both new minimum spring scores exceed 235 Å². At 89% the two paths give equal masses with distinct shapes.
+
+## 2026-12-30 · Compare motion estimates at four resolutions
+
+Locked the pilot before running the estimator. Verified all 1,152 paired outcomes against the released direct runs. The torque motor accounts for 181 of 188 failed starts among the nine indexed drawings. Report both kinds of error and keep any stops in the denominator.

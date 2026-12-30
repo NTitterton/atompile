@@ -36,3 +36,24 @@ The [screening integrator](../src/nanollm/workshop/indexed_motion.c) interpolate
 The gear starts from an engagement computed with the prescribed load for a moving start or zero load for a cold start. Use the original symmetric split of acceleration, rotation and viscous drag. With a speed controller, follow the prescribed input motion, including the ramp from rest. With constant input torque the driver starts from rest or at nominal speed and thereafter accelerates in response to the contacts. Stop an estimate outside the sampled ±0.35 tooth or at a normalized contact distance below 0.62. The scoring limit on tracking error is 0.30 tooth.
 
 To test the implementation we replaced the contact energy with `50 e²` in eV. The two shafts should turn uniformly when started at the nominal speeds with the gear already carrying its load. The [tests](../tests/test_indexed_motion.py) require the average delivered torque to agree with 925 pN nm within 0.004 pN nm on both motors in either direction. They also compare the torques to numerical derivatives of a periodic potential across the seam and reverse the launch order. These tests describe the equations and their implementation. The response of the real drawings is a separate check.
+
+## Check the estimator on real starts
+
+The [calibration run](../scripts/workshop/indexed_motion.py) covers 1,152 starting conditions from nine drawings. A start that passes one of the direct evaluations and fails the other counts as a failure. The reference counts are 569 of 576 with speed control and 395 of 576 with torque control. A rule that accepts every case would score 83.7% overall. It would miss every failure.
+
+| Setting | Samples per input pitch | Lag interval, teeth | Maximum step, fs |
+| --- | ---: | ---: | ---: |
+| Coarse | 64 | 0.005 | 40 |
+| Medium | 128 | 0.002 | 20 |
+| Fine | 256 | 0.001 | 10 |
+| Short step | 256 | 0.001 | 5 |
+
+Record the false passes and false rejections on each motor and gear. Check the numerical errors against both reference step sizes on the launches the estimate completes. The [scorer](../src/atompile/indexed_motion.py) checks the speed ratio, average and late output speed under torque control, tracking error, contact distance, support load, energy supply and work balance. A stop or missing initial seat cannot qualify. Repeat the calculation in reverse order and require identical estimates.
+
+Use the settings above and the [same single-thread environment](#rebuild-the-fields) with a C compiler. Set `HASH` to the SHA-256 of `reports/indexed-fields.json`. Run `record` first for a fresh destination. The last command reads the compressed estimates and uses the original launch measurements to check the scores without the large fields.
+
+```sh
+script=scripts/workshop/indexed_motion.py
+python "$script" verify --fields "$HASH" --root "$FIELD" --workers 2
+python "$script" check --fields "$HASH"
+```
