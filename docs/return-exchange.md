@@ -52,3 +52,35 @@ python "$job" check --plan "$plan"
 ```
 
 The last command alone reconstructs the vote from the recorded scores on CPU. It requires no model files. The entire prompt depends on the parent and the endpoint list. The spring estimates for children enter only the later choice among successful candidates.
+
+## Repeat the force tests
+
+Use the pinned [LAMMPS build and potential](bevel-flex.md#reproduce-the-comparison). Set `LIBRARY` to the shared library and use a fresh `RUN` folder. Each drawing has an individual directory containing coordinates and forces after the initial relaxation, after the push and after release. Missing records due to a failed solve remain in the counts.
+
+```sh
+picks=$(sha256sum reports/return-exchange-choices.json | cut -d' ' -f1)
+trial() {
+    python scripts/workshop/return_trials.py "$@" --root "$RUN" --picks "$picks" --library "$LIBRARY"
+}
+for mode in measure repeat record verify
+do
+    trial screen "$mode"
+done
+```
+
+For concurrent jobs, divide the single-cycle stage into disjoint half-open ranges with `--start` and `--end`. Repeat each range in reverse order. Run `record` after every range has completed. After committing that report and the shortlist, run
+
+```sh
+shortlist=$(sha256sum reports/return-exchange-screen.json | cut -d' ' -f1)
+for level in high middle low
+do
+    for mode in measure repeat
+    do
+        trial final "$mode" --screen "$shortlist" --level "$level"
+    done
+done
+trial final record --screen "$shortlist"
+trial final verify --screen "$shortlist"
+```
+
+Use `check` on the published reports to regrade the archived measurements without invoking the force solver. The two `record` steps above require fresh output paths. To compare fresh runs against existing reports, use `verify` alone after each pair of measurements. The complete test also compares the original and repeated zero, push and release of the critical cycle against the initial screening record.

@@ -4431,3 +4431,7 @@ The [Flexible Exchange vote](flexible-exchange.md#six-starting-gears-and-thirty-
 ## 2026-12-30 · Keep the trained players fixed
 
 The [new transfer prompt](return-exchange.md#recreate-the-nominations) uses the same weights, answer vocabulary and fitted linear predictor. Checked the inventory, exact scoring and vote reconstruction on the Spark. Passed 38 checks with the GPU decision record pending.
+
+## 2026-12-30 · Preserve both parts of every return test
+
+The [single-cycle grader](return-exchange.md#repeat-the-force-tests) reproduced all 12 prior high-load decisions. The complete grader separately counts repaired and newly lost cycles and checks that the first push and recovery match. The Spark passed 58 tests. Four more need new answers or simulation records.
