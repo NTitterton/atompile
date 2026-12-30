@@ -157,3 +157,23 @@ The first runs use the [measurement driver](https://github.com/NTitterton/atompi
 The [updated writer](../src/nanollm/workshop/motion_trials.py) keeps the control report digest in `reference` and the sixteen-digit control in `reference_pattern`. `driver` identifies the acquisition code and `reporting` identifies the code that wrote the summary. Every raw group, including its repeat, must agree on the exact acquisition driver.
 
 For a fresh run use one version through both passes and `record` into an empty output location. To match the collection identity of the initial measurements, use the linked version for `measure` and `repeat`, then the updated writer for `record`, `verify` and `check`. The verifier accepts only the known initial driver or the current driver. It still compares every other source, configuration and measurement without an exception.
+
+## Did the irregular teeth help?
+
+**Yes, on this particular mounting.** The [direct tests](../reports/motion-trials.json) gave the primary pattern `2121011122020131` **118 successes in 128 starts**. The uniform reference had 111. Both use the same body and mass at the same 925 pN nm brake setting. Each success required passing at **both** timesteps. The Spark reproduced all [1,536 new launches](../reports/motion-trials.json.gz) in reverse group order. One pass took 520,128,000 integration steps.
+
+| Selection | Passed | New passes | New losses | Reverse from rest under torque, of 16 | Change in matched torque, pN nm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Repeating cut 0 | 111 | — | — | 5 | — |
+| Primary | **118** | 11 | 4 | 11 | −3.353 |
+| Period four | 111 | 3 | 3 | 6 | −0.656 |
+| Reverse starts from rest | 111 | 12 | 12 | 14 | −2.222 |
+| Extra margin | 116 | 8 | 3 | 7 | +0.429 |
+| Equal, control | 112 | 4 | 3 | 4 | +0.407 |
+| Mixed, control | 111 | 2 | 2 | 5 | +0.154 |
+
+The primary design started in reverse from rest under torque at six more openings without giving up any of the five that already worked. All four newly lost starts were forward under torque, three from rest. The reverse specialist reached 14 of 16 in its target condition, but lost as many launches elsewhere as it gained.
+
+For each successful start take the lower mean delivered torque across the two timesteps. Compare only starts that passed with both drawings. The primary pattern scored 883.403 versus 886.756 pN nm on the 107 matched starts, a loss of 0.38%. The extra-margin pattern offers a different tradeoff on its 108 matches. Each row has its own matched set. The 128 starts share one installation. A repeat checks computation and adds no new installation.
+
+The screening estimate missed one failure for the primary pattern. Across the six patterns there were four false passes and one false rejection in 768 predictions. These are selected candidates. The remaining thousands of configurations have no comparable direct score. The [crossed-body experiment](crossed-gears.md) tests whether the gain survives a different interior and brake. Neither rigid-body test measures fatigue or experimental reliability.

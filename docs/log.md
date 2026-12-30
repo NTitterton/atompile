@@ -4771,3 +4771,7 @@ Locked the reconstruction and exclusion rules before measuring these exchanges. 
 ## 2026-12-30 · One marker at a time
 
 Before grading, froze 772,492 logits and all choices. Every physical choice survives changing the presentation order. With the shared prefix versus full independent input, guided league designers change 819 of 1,320 choices. Both paths repeat exactly. The Spark passed 83 tests with two outcome checks deferred.
+
+## 2026-12-30 · Irregular teeth on the original mounting
+
+The designated challenger passed 118 of 128 starts versus 111 with identical teeth, improving reverse starts from rest under torque from 5 to 11 of 16. The average delivered torque on the shared passes fell by 0.38%. Same body, mass and nominal brake. Both direct passes agree on all 1,536 new launches across six designs. The Spark passed 36 focused checks. This is a population search result on rigid bodies.
