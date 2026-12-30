@@ -4783,3 +4783,7 @@ The original Open Exchange self-play designer lost 0.04860 in average weakest-di
 ## 2026-12-30 · Direct launches for reuse
 
 Prepared the portable Tooth Launches tables for all 16 followers and their driver. The Spark rebuilt 154,246 atom positions, 980,992 estimated starts, 4,096 direct simulations and 2,048 paired grades. All 42 archive and simulation checks passed. The 26 files passed a second manifest check after transfer.
+
+## 2026-12-30 · Two small gears
+
+After excluding training pairs and failed balance checks, the 122,294.479 Da design has 167 legal transfers. The 121,972.113 Da design has 80. All four stiffnesses resolved for each candidate in both traversals. Three edits on the first wheel and none on the second have a nonnegative forecast margin. The learned policies get only their usual 84 chain descriptions.

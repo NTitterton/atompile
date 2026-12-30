@@ -26,3 +26,14 @@ Keep the unchanged gear as a separate control. The main question is whether the 
 ## Rebuild both inventories
 
 Run `python scripts/workshop/trim_exchange.py record --reserve-gb 750 --workers 3` in a fresh checkout without the output file. Use `verify` for an independent reconstruction and `check` for the checks that use the saved geometry and forecasts. Keep the same CPU numerical libraries across hosts for bitwise verification. Only the static tests can establish whether the selected edits actually meet the twist and release requirements.
+
+## Which legal edits look plausible?
+
+Both passes through the [inventory](../reports/trim-exchange-plan.json) found the same 247 distinct changes. The two trained policies will see 84 individual descriptions, one per chain. Only the spring search can use the last two columns below.
+
+| Cut | Excluded during training check | Failed balance | Legal | Chains | Forecast passes | Best twist margin, millidegrees |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 34 | 129 | 93 | 167 | 50 | 3 | +0.2433 |
+| 39 | 129 | 148 | 80 | 34 | 0 | −1.7494 |
+
+All 247 spring solutions resolved. A positive margin means the estimated loaded twist falls inside the allowed range across all eight loads. The calculation does not predict whether the wheel will return after release. The smaller gear looks especially difficult even for an exhaustive spring search.
