@@ -71,6 +71,26 @@ Use the [project environment](../AGENTS.md#checks) for this step. Rebuild each b
 python scripts/workshop/limits.py --verify
 ```
 
-## Adding smaller followers
+## Try the smaller followers
 
-The next comparison will add the [Small Rim](small-rim.md) and [Compact Drive](compact-drive.md) drawings after their matched motion and static checks. The common brake setting is 925 pN nm. Keep 8.15 nm spacing separate from the closer mounting. The original reference and ring are shared controls. Require identical properties and outcomes and count those launches only once. This would give 53 shapes and 92 distinct mountings. We do not yet have that combined result.
+The default combines [Five Loads](five-loads.md), [Small Rim](small-rim.md) and [Compact Drive](compact-drive.md). Across **53 shapes** there are 92 distinct combinations of shape and shaft spacing and 140 measured brake settings across those combinations. The original reference and ring appear in two studies. The reader checks them for exact agreement before counting them once. That leaves 17,920 simulated launches including both timesteps.
+
+Only the nominal **925 pN nm** setting covers all 92 mountings. Use it to hold the brake fixed while comparing all three studies.
+
+```sh
+python "$catalog" --service flex --goal mass --diameter-nm 10.416
+python "$catalog" --service speed --goal mass --brake 925
+python "$catalog" --service speed --goal mass --brake 925 --compliant
+```
+
+| Requirement | Qualifying shapes | Lightest qualifying pair | Mass (Da) |
+| --- | ---: | --- | ---: |
+| Flex with follower diameter up to 10.416 nm | 19 | CD | 112,412.754 |
+| All speed starts at 925 pN nm | 3 | 972.240317-refresh-434 | 113,866.510 |
+| All speed starts at 925 pN nm and flex | 0 | None | — |
+
+The lightest speed pass here used the closer 7.932 nm mounting. It failed the static test. One other speed pass failed the same test and one had an unresolved static result. The 25 shapes with a verified static pass had 44 mountings to try at this setting. Their best result was 31 of 32 starts. Across **all** tested brake settings five pass both flex and prescribed speed. None of the 53 passes every constant-torque start in any one setting. The study still has one static case unresolved and one unmeasured.
+
+[![At the closer spacing the short-toothed CD wheel meshes with the blue driver. The view is tilted to show the openings.](../examples/assembly/compact-cd.png)](../examples/assembly/limits.html)
+
+In the [offline comparison](../examples/assembly/limits.html), select **Flex only** and **Lightest pair** to see CD. Switch to **Driven speed**, leave flex required and set the brake to 925. Then remove the flex requirement. The default mass limit excludes the heavier reference. Clear that limit to see all three speed passes.

@@ -207,12 +207,38 @@ def test_cli_and_pins(tmp_path, capsys):
 
 
 def test_complete_measurements():
-    if "compact-drive" not in m.PINS or "small-rim" not in m.PINS:
-        pytest.skip("Awaiting matched motion and compliance grades")
     data = m.catalog()
+    assert data == m.catalog(lineup="all")
     assert data["inventory"] == dict(shapes=53, mountings=92, settings=140, launches=17920)
     overlap = [r for r in data["rows"] if len(r["sources"]) > 1]
     assert {x["name"] for x in overlap} == {"reference", "ring"}
     assert all(x["load_pN_nm"] == 925 for x in overlap)
     assert m.screen(data, brake_pN_nm=925)["examined_settings"] == 92
     assert m.screen(data, brake_pN_nm=1200)["filtered_shapes"] == 12
+
+
+def test_small_and_compliant_at_same_setting():
+    data = m.catalog()
+    flexible = m.screen(data, service="flex", goal="mass")
+    assert flexible["qualified_shapes"] == 25
+    top = flexible["ranked"][0]
+    assert top["name"] == "CD" and top["mass_Da"] == 112412.754
+    assert flexible["compliance_counts"] == dict(passed=25, failed=26, unresolved=1, unmeasured=1)
+    assert (
+        m.screen(data, service="flex", goal="diameter", diameter_nm=10.416)["qualified_shapes"]
+        == 19
+    )
+    speed = m.screen(data, service="speed", brake_pN_nm=925, goal="mass")
+    assert [x["name"] for x in speed["ranked"]] == [
+        "972.240317-refresh-434",
+        "spring-ring",
+        "reference",
+    ]
+    assert speed["ranked"][0]["mount"] == "closer"
+    assert speed["ranked"][0]["mass_Da"] == 113866.510
+    both = m.screen(data, service="speed", brake_pN_nm=925, compliant=True)
+    assert both["qualified_settings"] == 0 and both["best_passing_starts"] == 31
+    assert both["examined_settings"] == 44
+    assert m.screen(data, service="both")["best_passing_starts"] == 58
+    assert m.screen(data, service="torque")["best_passing_starts"] == 26
+    assert m.screen(data, service="flex", mass_Da=112412.753, goal="mass")["ranked"] == []

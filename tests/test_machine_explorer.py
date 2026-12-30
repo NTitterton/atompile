@@ -53,7 +53,7 @@ def test_drawings(monkeypatch):
             assert np.max(np.abs(atoms.xyz - q[:, 1:] / 500)) <= 0.00100001
             assert sorted(x.tobytes() for x in q) == sorted(x.tobytes() for x in shown)
         count += 1
-    assert not setups and count in (12, 94)
+    assert not setups and count == 94
     bad = driver[:1].repeat(2, axis=0)
     with pytest.raises(ValueError, match="Overlapping"):
         view.pack({"repeated": bad})

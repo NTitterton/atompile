@@ -4667,3 +4667,7 @@ Fixed a separate exploratory test of edits 16, 19, 20 and 87. The [four exceptio
 ## 2026-12-30 · A static pass can still miss most starts
 
 The [joint grade](compact-drive.md) pairs the same CAD drawings at each spacing with the completed compliance tests. CD, the sole bending pass of these three, passed 21 of 64 starts at its better spacing. None qualified for guaranteed output.
+
+## 2026-12-30 · Compare 53 measured shapes
+
+[Which gear fits?](machine-catalog.md) now covers 92 mountings, 140 operating points and 17,920 starts including repeats at the smaller timestep. Two shared controls agreed exactly. The browser and Python rankings agreed for 320 sets of constraints. Verified every rendered atom and both angle and face views. The lightest static pass misses most of the drive tests.

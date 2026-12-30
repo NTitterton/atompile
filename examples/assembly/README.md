@@ -50,7 +50,11 @@ For a different failure, [watch a rim after release](return.html). The sector op
 
 ## Put the gears to work
 
-[Choose a mass and size budget](limits.html) and inspect the measured pairs that fit. Follow [the example](../../docs/machine-catalog.md) to find the lightest assembly that passed the static flex test and every prescribed-speed start at one brake setting.
+[![A tilted view of the compact CD repair beside the S8 driver, with the shafts 7.932 nm apart.](compact-cd.png)](limits.html)
+
+Trim the teeth on the two-chain repair above and the pair weighs **112,412.754 Da**. It still bends and returns in the static test. But the shorter teeth change how it starts. With a 925 pN nm brake and the shafts moved closer, it passes 21 of 32 starts driven at a prescribed speed and none driven at constant torque.
+
+[Choose a mass and size budget](limits.html) and inspect 53 measured designs. Select **Flex only** to find CD. [Compare the requirements](../../docs/machine-catalog.md#try-the-smaller-followers) or [check why the starts failed](../../docs/compact-drive.md#what-happened-on-the-brake).
 
 ![Eight-tooth driver in blue, sixteen-tooth follower in orange and hydrogen caps on the surface.](adjusted.png)
 

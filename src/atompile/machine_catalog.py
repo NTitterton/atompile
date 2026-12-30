@@ -26,6 +26,9 @@ PINS = {
     "compliance": "2eb72ec81d4d9db54ed1f4368c2e11d45c62b25ac667d3b1bc9baab4a24d2786",
     "small-rim-plan": "dff55d11eb916eb7e419fe14ceeec2d44ea99e083eaf40dfd6994d3cd05f1eb3",
     "compact-drive-plan": "336420905e661ba8be9956e2945b0696353d383c3c0d8f79ef8c6f4ba4c065bc",
+    "small-rim": "110275699c92fec55ae3802ade2b7fab9261734d593e95dae2e4fa1501a8b360",
+    "compact-drive": "83dae0ba3f78a60005a39cb42be52ba3d6e662772d280de29750e45d6fff62ab",
+    "compact-drive-motion": "b7adb2da51b8055d8755e92dc011a92587b6c71f44ec0ca110e59bc8fe305590",
 }
 
 
@@ -218,7 +221,7 @@ def inventory(rows):
     )
 
 
-LINEUPS = ("five",)
+LINEUPS = ("five", "all")
 
 
 def catalog(root=Path("reports"), *, lineup=LINEUPS[-1]):
