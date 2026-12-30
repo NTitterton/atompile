@@ -61,7 +61,7 @@ All the new releases passed the convergence, contact and bond checks. The larges
 
 On `fixed.240317.0420.D` after +1,000 pN nm at sector 0, carbon 206 stayed 1.469 Å from its previous position. Hydrogen 9680 stayed 1.552 Å away. These indices start at zero in the finished follower. A total of **2,434 carbon and 1,755 hydrogen sites** remained more than 0.1 Å away. The energy fell by 0.03216 eV. Both positive loads in the opposite sector produced nearly the same distances and energies.
 
-This is a change of relaxed state under a particular sequence of force minimizations. The tests do not measure an energy barrier, demonstrate irreversible damage or establish a useful mechanical latch. To check whether the change can be undone, apply a reverse load **starting from the new zero**. The earlier negative tests always started at the original zero.
+This is a change of relaxed state under a particular sequence of force minimizations. The tests do not measure an energy barrier, demonstrate irreversible damage or establish a useful mechanical latch. The [reverse-pulse experiment](rim-reversal.md) applies a reverse load **starting from the new zero**. The earlier negative tests always started at the original zero.
 
 ### Did the energy check give a warning?
 

@@ -3821,3 +3821,7 @@ Two new GPT-OSS-120B runs on the Spark produced 24 adapters. Each layout used th
 ## 2026-12-30 · Release a local torque and compare each atom with its own starting position
 
 [The gear failed to return](rim-recovery.md#which-gears-returned) in 12 of 320 direct releases and five of 96 after a two-stage relaxation. Every miss followed a positive applied torque in a pair with an earlier energy discrepancy above 10%. In each case the unloaded energy dropped, though the contact and bond checks passed. These observations do not show whether another push can restore the earlier shape. The two original incomplete drawings remain in the record. On the Spark the two new passes agreed on all 416 endpoints and 106 focused checks passed.
+
+## 2026-12-30 · Apply the opposite torque from the changed state
+
+[The reversal test](rim-reversal.md) fixes seventeen histories and up to 231 new relaxed states. First check whether a matching negative pulse restores the earlier shape. Separately require two alternating cycles and control trials that leave the new shape unchanged. The Spark verified all 34 input references, including reused initial states. Tests passed 110 checks, with the final state comparison pending. The reports preserve the distinction between an unavailable observation and a measured third state.

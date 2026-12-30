@@ -1,0 +1,28 @@
+{
+  "version": "rim-reversal-1",
+  "selection": "Every resolved release outside the 0.01 angstrom return criterion in the two rim-recovery series. Preserve all 17 distinct released states on their original paths even when several belong to the same body and agree closely.",
+  "source": {
+    "reports/rim-release-plan.json": "5189de3dc9e244f8bd9dcdddaa9270d14df2bb78cfc8ad79fa20e4c707a58e30",
+    "reports/rim-release-audit.json": "c246a6135133f20112431ad1a2108e091a2bdb3d27b3ec485ebb6e36a7665073",
+    "reports/rim-recovery.json": "385cce23b67f8c46f2766e919f9a2e0e0ad57d0d9d2de857abc383e3fef2b268"
+  },
+  "parent": "3f25e5e9a78c2871aca139f7ab48974fdab60eb2",
+  "experiment": "Start from B, the unloaded state reached after a positive pulse of size T in sector j. Keep A, the initial unloaded state. Apply each policy below independently from the exact same B. Every nonzero torque is followed by relaxation back to zero from that loaded state. Keep the original projected metric throughout. The earlier negative tests from A provide controls.",
+  "signs": "load acts in the original tangent direction of each carbon in the indicated sector, with a positive moment about the positive z axis",
+  "arms": {
+    "cycle": "Alternating -T,+T,-T,+T in sector j. Primary outcome is a return to A on the first negative release. Test the full A B A B sequence separately.",
+    "hold": "Relax B again in the absence of any applied force. Expect B.",
+    "write": "Repeat the original positive pulse starting from B. Expect B on release.",
+    "other": "Apply -T in the sector opposite j, then release.",
+    "strong": "Only for T=500, apply -1000 in the original sector, then release."
+  },
+  "match": "Maximum shift across fixed site identities within 0.01 angstrom AND absolute change in internal energy within 1e-5 eV relative to A or B. A third state matches neither. A trial must have passed all contact, convergence and force checks to count. A repeatable cycle also requires both hold and write controls, and both A and B visits on two cycles.",
+  "torque_pN_nm": [
+    500,
+    1000
+  ],
+  "distance_A": 0.01,
+  "energy_eV": 0.00001,
+  "validity": "Stop a branch on the first failed numerical or contact check, save every measured point, report the stop, and still test every remaining independent branch. A later stop does not erase the outcome of a completed first reverse pulse. Repeat from saved states in reverse trial and branch order. Compare all position and force bytes and the signed frame labels. Evaluate the energy and bare forces again in finished drawing order.",
+  "scope": "Exploratory zero-temperature energy minimizations. The selection depends on earlier changes and is not a prevalence estimate. No inference about kinetics, use as memory, dissipation or physical stability."
+}
