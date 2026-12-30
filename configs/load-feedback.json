@@ -1,0 +1,68 @@
+{
+  "version": "load-feedback-1",
+  "question": "If the incumbent's hardest load, runner-up and their gap are visible, will a pair of trained players find stronger two-tooth improvements on new installations?",
+  "changes": "Use Pair Trial training without changing examples, outcomes, starting gears, action order, prior, learning rates, losses, seeds, number of updates or payoff. Replace only the geometry prompt with the additional line specified below. Run three new supervised, uniform and self-play fits with their own testers. Use the original three sets of adapters as the control.",
+  "treatment": "After the loads line insert exactly 'Incumbent worst load A, next B, gap G in squared error.' Replace A and B by zero-based indices of the two highest costs among all eight, breaking ties by lower index, and G by the nearest integer nonnegative gap in (pN nm)^2, halves up. Compute the costs by adding measured single changes at each signed load, applying the balance charge once, and choosing the best of the known 697 with the Pair Trial tiebreaks. No new observations.",
+  "prior": {
+    "rules": "dd8b6f996def99b64cf51b44b6b34edba868869a0291a46ccafa3f3c687383a3",
+    "training": "fbf949b91ffb6488f00cdf532b7c782ccc3f8419430e9dabcf530aac26ce528e",
+    "fit": "cd197f286a4ae7902d56f71e156a33d756ed40484f917d1f0507f8283877b30c",
+    "choices": "2670311ad88a3055276c997ceeb1b1790d9bf375f360e0ed2ef12ee471e753b0",
+    "result": "733adda27a1d2e51364a2fb46419c5936de14a385e6a54a61ef9cbadfaf5a1b6",
+    "data": "511f9ef96db287400a16a81e5b905d366fcbf85869695f0edcce8fd7ae8de6dd",
+    "adapters": "9651621fea3d7441da5cac2e91826c1926c96ca1c6e81e6e03f3cae5230ff0ac",
+    "fixed": "ec31d6e6b5572c373333dd81054bac8d56de78e3504e454705bd5a621cace8fe"
+  },
+  "offsets_mA": [
+    [
+      30,
+      120
+    ],
+    [
+      -40,
+      90
+    ],
+    [
+      -30,
+      -120
+    ],
+    [
+      40,
+      -90
+    ],
+    [
+      60,
+      240
+    ],
+    [
+      -80,
+      180
+    ],
+    [
+      -60,
+      -240
+    ],
+    [
+      80,
+      -180
+    ]
+  ],
+  "geometry": "Half and full radii on the original tolerance ellipse, four orthogonal directions per radius. Retain all eight registers per setting. Use the starting word of the corresponding register from training. Each request allows one more trial after 49 measurements. Same physical cuts, balance, clipping, stops and interpolation as Pair Trial.",
+  "first_load": 716,
+  "step": 25,
+  "magnitudes": 18,
+  "phases_64": [
+    1,
+    3
+  ],
+  "angles_per_phase": 256,
+  "sites": 64,
+  "bands": 15,
+  "questions": 960,
+  "direct": "At angles (17*site + 11*phase + 64*k) mod 256, k=0..3, check a full assembled drawing against its local responses for all 36 loads. Use the register training draft for k=0 and deterministic 16-digit patterns for k=1..3. Allow a one-tick rounding difference, require the same stops, and repeat all samples in reverse order including reversing load columns.",
+  "controls": "Additive, Nearest and Median as defined in Pair Trial. Fit prompts original and informed. Test each adapter on both prompts, including paired frozen logits. No fitting on any outcome from these 64 installations. Commit the 49 observations and the choices on GitHub before grading trial outcomes. Do not use the new trial outcomes to select any checkpoint or hyperparameter.",
+  "primary": "Main result is informed self-play minus original self-play in final worst squared error after fallback to the incumbent. Use each on its matching prompt, average over the three paired seeds first, then the 15 related bands and eight registers at each displacement and finally the eight displacements. Negative favors the extra information. Include each seed, counts better, tied, worse, four directions, two radii and the range dropping each direction with both radii.",
+  "secondary": "Compare trained policies with Additive, Nearest and Median, uniform training and supervision. Count adopted and harmful trials, invalid, clipped or missing readings and gain relative to hindsight. Include crossed train and test prompts as secondary ablations. Do not treat related cases as independent samples.",
+  "tester": "To hold proposals constant, score the most likely load from each tester against the same Additive trial on all 960 questions. Count matches to any maximum with ties allowed. Include load 7 and the incumbent's hardest load as simple controls. Also score hits on accepted proposals from the corresponding self-play designer and the normalized extra reward under hard, soft and incumbent choices. Secondary diagnostic only.",
+  "scope": "Prospective transfer within one published gear family. The earlier Pair Trial outcomes motivated this information change. These displacement pairs are distinct from Whole Pattern, Fixed Rim and Pair Trial. Same torque solver, teeth, draft selection and related load bands. No evidence about moving machines."
+}

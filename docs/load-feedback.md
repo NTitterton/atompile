@@ -1,0 +1,59 @@
+# Does naming the hardest load help?
+
+On [Pair Trial](pair-trial.md#what-did-the-opponent-learn), a learned tester picked load 7 on all 480 test requests, in each of three runs. It found the hardest load on 362 of 795 accepted trials. Using the previous drawing’s hardest load instead would have found it on 680.
+
+The original prompt gave the worst cost as a number. It left out which load caused it. The designer and tester get one extra line in this [comparison](../configs/load-feedback.json).
+
+> Incumbent worst load A, next B, gap G in squared error.
+
+Replace A and B with the indices of the two hardest signed loads and G with the difference between their costs, rounded to the nearest (pN nm)², halves up. Prefer the smaller index in a tie. The [reader](../src/atompile/load_feedback.py) computes this line using the same measurements already available to each player.
+
+## What can change?
+
+The designer sees the sixteen-tooth draft and summaries of the 48 single substitutions. We know 648 additional, well-separated pairs exactly by adding effects at each signed load. Choose the best of those 697 drawings on the worst load. Call that gear the incumbent.
+
+A designer can ask for **one more measurement** among the 432 remaining pairs. Keep the incumbent unless the measurement strictly improves its largest cost over the eight loads. A tester in self-play tries to make this extra trial worth as little as possible. The [payoff and decoder](pair-trial.md#can-gpt-oss-spend-the-query-better) stay fixed.
+
+Compare the original GPT-OSS-120B adapters with new ones trained on the same 1,024 requests, seeds, epochs and objectives. The cue appears after the description of the loads, before the answer markers. Use the prompt each model trained on for the main comparison. Also run both sets of weights with the other prompt to see how much of the change requires training. No checkpoint selection on the new installations.
+
+## Which cases are new?
+
+In this family a pair weighs 115,570.736 Da including caps, and the four cuts on each tooth have identical mass. The smaller driver still uses eight teeth. Reuse the original draft for each rotational register. Measure the 49 initial drawings at **eight new shaft offsets**.
+
+| Direction | Half radius, mÅ | Full radius, mÅ |
+| --- | ---: | ---: |
+| 1 | +30, +120 | +60, +240 |
+| 2 | −40, +90 | −80, +180 |
+| 3 | −30, −120 | −60, −240 |
+| 4 | +40, −90 | +80, −180 |
+
+Add the first column of each pair to 81.5 Å spacing and the second to −5.75 Å axial offset. The four directions are perpendicular in successive pairs after dividing by the allowed 100 and 300 mÅ shifts. These positions are distinct from all of [Whole Pattern](whole-pattern.md) and [Fixed Rim](fixed-rim.md).
+
+Use every register at each location and 15 overlapping bands per register. Each band contains four magnitudes at both signs. The first is 716 pN nm in band zero and each increment is 25 pN nm. The largest magnitude in the final band is 1,141 pN nm. Use two sets of 256 angles, one and three sixty-fourths of a driver pitch after each of the original positions.
+
+The 960 requests span 64 installations but share eight displacements and one design family. They test transfer to other placements in the same stationary simulation. There is no moving load, fracture or deformation in this score.
+
+## What would count as a gain?
+
+**Primary comparison.** Subtract the original self-play designer’s final worst cost from the informed self-play designer’s. Negative favors the cue. Average the paired differences over the three seeds, then over the 15 bands, eight registers and eight offsets. Report each seed, both radii, four directions and the range after dropping each direction with its two radii. Compare with the two training controls, adding the effects individually, nearest and median lookup.
+
+**Tester check.** A change in the designer can make its opponent’s task easier. Give every tester the same scoring target by counting hits on Additive’s proposal on all 960 requests, including rejected proposals. Testers choose their load without seeing that proposal. Any load tying for worst counts. Compare with always choosing load 7 and with choosing the incumbent’s worst. Also report the testers on their own designers’ accepted trials. An improved tester alone cannot establish better gears.
+
+The [grid builder](../scripts/workshop/feedback_grid.py) will measure all local responses so that every method can be scored. Only the 49 initial results go to the players. Commit those inputs and every choice before scoring new trials.
+
+## Repeat the stationary measurements
+
+Use the [native contact setup](../AGENTS.md#checks) with room for 128 tables and a fresh work path. For a new collection start with `--record` for the plan and pack steps. Use `--verify` with the published records.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+job=scripts/workshop/feedback_grid.py
+python "$job" plan --verify
+pin=$(sha256sum reports/load-feedback-plan.json | cut -d' ' -f1)
+set -- --plan "$pin" --workers 2 --root "$WORK/load-feedback"
+python "$job" measure "$@"
+python "$job" repeat "$@"
+python "$job" pack "$@" --verify
+```
+
+Reverse both angular and load order for the repeat. The entire signed table and stop codes must agree exactly after restoring order. At four angles in each table, compare an assembled gear against the calculation using local contributions. Require identical stop codes and at most one tick of rounding difference on the other readings. The 18,432 full-gear checks include one draft and three changing drawings per table. These are two runs on one host.

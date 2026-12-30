@@ -4181,3 +4181,9 @@ Built the file twice on the Spark and matched the displayed sites against the or
 Packed 1,504 games with 649,728 possible trials. The data reader needs no base model. The model archive has twelve GPT-OSS-120B adapters for three seeds plus the frozen and adapted scores, prompts and training records.
 
 Verified each training trajectory and every saved decision on the Spark. Loading only the exported adapters and the original base checkpoint, two new GPU runs reproduced all 2,088,960 scores on 480 requests and recovered the 6,240 model responses. All 102 release checks passed. The [model reader](pair-tables.md#run-a-designer) can also recover a saved trial on CPU.
+
+## 2026-12-30 · Commit a new load feedback comparison
+
+The [plan](load-feedback.md) adds one line to the previous prompt and keeps the same training cases and simulator budget. The primary outcome is a change in the designer’s performance on 960 new requests. Score both testers on a fixed set of Additive proposals as a separate diagnostic.
+
+Verified 19,584 signed readings at a previously published Fixed Rim placement against the new angular reader. All matched exactly. Rebuilt the eight starting drawings from the training cases alone. Nineteen checks passed with synthetic grids, tie and rounding cases, reserved disk space and invalid placements. Two checks await the larger runs. No outcomes from the new placements entered this decision.
