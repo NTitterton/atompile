@@ -2,8 +2,6 @@
 
 Does the next push start from the same shape? Use the same diamond follower twice. One run starts from the original relaxed coordinates. The other starts from the released state of one deliberate negative 1,265 pN nm pulse on sectors 0 and 4. The first run may change its resting shape under load. Keep the starting reference for each run even if a later release misses.
 
-This edition is being prepared. The examples below use the completed release.
-
 ## Follow a release
 
 Start with the compact table of [load sequences](load-sequences.md). Six test entries face 24 signed loads in decreasing order. A second run reverses the entire sequence. Each starts from its own copy of the initial reference. The 288 rows include every planned step, even after an unresolved load or release stops measurement.
@@ -36,6 +34,12 @@ A resolved miss still supplies the next starting coordinates. A stopped trial le
 The untreated and prepared entries share a carbon set, so use `role` as well as `gear`. The other entries are repair 63 selected by the players, the regular 96% drawing, the light 92% drawing and the solid interior with profile 963 teeth.
 
 ## Recover all grades
+
+Get the [public repeated-loads tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/repeated-loads) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py repeated-loads
+```
 
 Use the full release for the remaining examples. For a smaller download the replay needs all the tables except `rotors` and `states`. The separate [steady patch study](steady-patch.md) retests four modifications that previously returned to shape A. It starts each load from a fresh copy. Those 96 independent cases include four screening observations seen during selection. Keep this analysis separate from [the original model comparison](gear-recovery.md).
 

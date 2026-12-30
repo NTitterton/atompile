@@ -184,6 +184,9 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [trimmed-gears](https://huggingface.co/datasets/nicktitterton/atompile/tree/trimmed-gears) | [Reconstruct each cut](docs/trimmed-gears.md#recover-the-chain-choices) and check twelve gears for deflection and recovery |
 | [tooth-launches](https://huggingface.co/datasets/nicktitterton/atompile/tree/tooth-launches) | [Compare the same start on two gears](docs/tooth-launches.md#compare-an-opening) and audit the choice of teeth |
 | [load-feedback](https://huggingface.co/datasets/nicktitterton/atompile/tree/load-feedback) | [Name the two hardest loads](docs/feedback-tables.md#compare-the-prompts) before trying one more pair of cuts |
+| [exchange-loads](https://huggingface.co/datasets/nicktitterton/atompile/tree/exchange-loads) | [Recover loaded atoms](docs/flexible-exchange.md#read-a-gear-before-and-after-an-edit) before and after a constant-mass edit |
+| [gear-recovery](https://huggingface.co/datasets/nicktitterton/atompile/tree/gear-recovery) | [Trace an edit and its return](docs/gear-recovery.md#inspect-the-proposed-repair) before and after a torque pulse |
+| [repeated-loads](https://huggingface.co/datasets/nicktitterton/atompile/tree/repeated-loads) | [Inspect the local and cumulative drift](docs/repeated-loads.md#follow-a-release) at each push |
 | [screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) | Inspect contact fields and approximate motions for ten gear pairs, 7.56 MB |
 | [cold-starts](https://huggingface.co/datasets/nicktitterton/atompile/tree/cold-starts) | Compare [4:1 drives](docs/bidirectional.md#could-the-same-drive-start-in-either-direction) on paired launches from rest, 4.84 MB |
 | [governor](https://huggingface.co/datasets/nicktitterton/atompile/tree/governor) | Replay 691,200 feedback decisions or [try new ones](docs/starting-speed.md#try-a-new-controller) on a 198,230-site drive |

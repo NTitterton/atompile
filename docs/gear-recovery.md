@@ -4,9 +4,13 @@ A compliant gear has to twist far enough to work, stay below its upper limit and
 
 **Prepare the gear** with that one push and take the released state as a new reference. Or **edit the drawing** before its first use, exchanging equal-length carbon chains within the holes. Each alternative has a mass of 130,736.706 Da including the driver. The two approaches ask different things of the gear. Preparation accepts one irreversible shift. An edit must work from its own initial relaxation.
 
-This edition is being prepared. The examples below use the completed release.
-
 ## Inspect the proposed repair
+
+Get the [public gear-recovery tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/gear-recovery) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py gear-recovery
+```
 
 The [trained designers](return-exchange.md#which-edits-did-the-models-choose) all chose index 63. Two of the three self-play seeds chose it directly. The other policies used their tie rules. A policy nominates one of the 88 admissible trades without measuring the new gear. Chain IDs refer to sites in the original uncut carbon lattice.
 

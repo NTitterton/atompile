@@ -4771,6 +4771,385 @@ def load_feedback_games(folder, reports, record, receipt):
     feedback_releases.dataset(folder, reports, record, receipt)
 
 
+def exchange_loads(folder, reports, record, receipt):
+    rules = ("flexible-exchange", "open-exchange", "sector-flex")
+    reports_used = (
+        "flexible-exchange-parents",
+        "flexible-exchange-plan",
+        "flexible-exchange",
+        "exchange-parents",
+        "exchange-choices",
+        "exchange-fit",
+        "exchange-test",
+        "sector-flex",
+        "rim-recovery",
+    )
+    paths = {
+        **{"rules-" + k + ".json": Path("configs") / (k + ".json") for k in rules},
+        **{k + ".json": reports / (k + ".json") for k in reports_used},
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    scripts = rebuild_digests("""
+        atompile.exchange_loads atompile.exchange_tables atompile.flexible_exchange
+        atompile.exchange_choices atompile.exchange_panels atompile.exchange_strategy
+        atompile.open_exchange atompile.rim_responses atompile.elastic_gears
+        atompile.gear_states atompile.free_states atompile.gear_bodies atompile.sector_flex
+        atompile.rim_recovery nanollm.workshop.exchange_loads nanollm.workshop.exchange_archive
+        nanollm.workshop.response_points nanollm.workshop.elastic_points
+        nanollm.workshop.flexible_exchange nanollm.workshop.body_archive
+        nanollm.workshop.elastic_archive nanollm.rival.package nanollm.gears.turn_live
+    """)
+    raw = {
+        k + ".json.gz": digest(reports / (k + ".json.gz"))
+        for k in ("flexible-exchange", "exchange-parents", "exchange-logits")
+    }
+    proof = read(reports / "exchange-loads-audit.json")
+    plan = read(paths["flexible-exchange-plan.json"])
+    draws = read(paths["flexible-exchange-parents.json"])
+    result = read(paths["flexible-exchange.json"])
+    n = plan["distinct"]
+    import gzip
+
+    with gzip.open(reports / "flexible-exchange.json.gz") as file:
+        packed = json.loads(file.read(12_000_001))
+    if set(packed) != set(result["drawings"]):
+        raise ValueError("Unexpected candidate records")
+    earlier = read(reports / "sector-flex-audit.json")["states"]
+    returns = read(reports / "rim-release-audit.json")["states"]
+    seen = set()
+
+    def states(readings, back):
+        a = readings["zero"]["state_sha256"]
+        b = [v["state_sha256"] for r in readings["arcs"].values() for v in r["rows"]]
+        c = [v["record"]["state_sha256"] for v in back.values() if v["failure"] is None]
+        loaded = [a, *b, *c]
+        seen.update(loaded)
+        return len(loaded)
+
+    partial = 0
+    size = atoms = 0
+    for i, (case, group) in enumerate(zip(draws["parents"], plan["submitted"], strict=True)):
+        sites = sum(case["counts"][:2])
+        if group["id"] != case["id"] or set(group["changes"]) != {
+            str(x) for x in group["moves"].values()
+        }:
+            raise ValueError("Changed legal votes")
+        parent = case["id"] + ".parent"
+        if states(earlier[parent]["record"]["measurement"], returns["direct." + parent]) != 17:
+            raise ValueError("Incomplete reference")
+        size += 17
+        atoms += 17 * sites
+        for k in group["changes"]:
+            uid = f"{i}-{int(k):04d}"
+            row = result["drawings"][uid]
+            count = (
+                0
+                if row["status"] == "stopped"
+                else 9 + sum(v["status"] != "stopped" for v in row["releases"].values())
+            )
+            info = packed[uid]["measurement"]
+            if info["failure"] is not None:
+                if count or len(info["partial"]) > 8:
+                    raise ValueError("Unexpected child stop")
+                partial += len(info["partial"])
+                atoms += sites * len(info["partial"])
+            elif states(info["measurement"], info["releases"]) != count:
+                raise ValueError("Unexpected child endpoint list")
+            size += count
+            atoms += count * sites
+    counts = dict(
+        rotors=dict(geometry=3),
+        games=dict(test=6),
+        decisions=dict(test=6),
+        coefficients=dict(train=1),
+        nominations=dict(test=36),
+        edits=dict(test=n),
+        rules=dict(settings=1),
+        trials=dict(direct=6 + n),
+        readings=dict(direct=size),
+        states=dict(direct=size),
+    )
+    details = dict(
+        protocol=sources["rules-flexible-exchange.json"],
+        package=digest(Path("src/nanollm/workshop/exchange_states.py")),
+        sources=sources,
+        scripts=scripts,
+        raw=raw,
+        counts=counts,
+    )
+    expected = dict(
+        **details,
+        dataset=receipt["sha256"],
+        primary=result["primary"],
+        states=size,
+        unique_states=len(seen),
+        partial=partial,
+        atom_records=atoms,
+    )
+    if (
+        record != dict(**receipt, **details, card=digest(Path("cards/exchange-loads.md")))
+        or proof != expected
+        or read(folder / "manifest.json")["counts"] != counts
+        or len(draws["parents"]) != 6
+        or n != len(result["drawings"])
+        or not 6 <= n <= 36
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+        or result["inputs"]["plan"] != sources["flexible-exchange-plan.json"]
+        or result["raw"] != raw["flexible-exchange.json.gz"]
+        or result["choices"] != sources["exchange-choices.json"]
+        or result["spring"] != sources["exchange-test.json"]
+        or plan["models"] != sources["exchange-fit.json"]
+        or plan["selection"] != sources["flexible-exchange-parents.json"]
+    ):
+        raise ValueError("Changed flexible exchange, physical decision or state counts")
+
+
+def gear_recovery(folder, reports, record, receipt):
+    rules = (
+        "opposed-loads",
+        "load-paths",
+        "service-loads",
+        "prepared-gears",
+        "return-exchange",
+    )
+    docs = (
+        "opposed-loads-plan",
+        "load-paths-plan",
+        "service-loads-plan",
+        "service-loads",
+        "return-exchange-plan",
+        "exchange-choices",
+        "return-exchange-choices",
+        "return-exchange-screen",
+        "prepared-gears",
+        "return-exchange",
+    )
+    paths = {
+        **{"rules-" + k + ".json": Path("configs") / (k + ".json") for k in rules},
+        **{k + ".json": reports / (k + ".json") for k in docs},
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k + ".json.gz": digest(reports / (k + ".json.gz"))
+        for k in (
+            "service-loads",
+            "prepared-gears",
+            "return-exchange-screen",
+            "return-exchange",
+        )
+    }
+    scripts = rebuild_digests("""
+        atompile.gear_recovery atompile.load_tables atompile.prepared_gears atompile.conditioned_rim atompile.return_scores atompile.return_exchange atompile.flexible_exchange atompile.open_exchange atompile.exchange_choices atompile.exchange_strategy atompile.exchange_panels atompile.service_loads atompile.rim_thresholds atompile.rim_arcs atompile.path_results atompile.opposed_loads atompile.rim_limits atompile.rim_signals atompile.limit_states atompile.gear_states atompile.free_states atompile.shared_states nanollm.workshop.limit_rows nanollm.workshop.five_loads nanollm.workshop.body_cuts nanollm.workshop.signal_rows nanollm.workshop.patches nanollm.workshop.signal_archive nanollm.workshop.elastic_archive nanollm.workshop.elastic_points nanollm.workshop.body_archive nanollm.rival.package nanollm.gears.turn_live
+    """)
+    proof = read(reports / "gear-recovery-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/recovery_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/gear-recovery.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong gear-recovery inputs or release identity")
+    op, hist, service, before, plan, original, picks, screen, prepared, final = (
+        read(paths[k + ".json"]) for k in docs
+    )
+    selected = screen["finalists"]
+    n = len(selected)
+    if not 4 <= n <= 7:
+        raise ValueError("Changed finalists")
+    counts = dict(
+        plans=dict(settings=9),
+        rotors=dict(geometry=93),
+        trades=dict(screen=88),
+        trials=dict(untreated=12, prepared=12, screen=88, repaired=3 * n),
+        loads=dict(untreated=96, prepared=96, screen=88, repaired=24 * n),
+    )
+    maximum = dict(untreated=204, prepared=204, screen=264, repaired=51 * n)
+    states = proof["counts"]["states"]
+    shots = sum(states.values())
+    if (
+        proof["counts"] != dict(**counts, states=states)
+        or set(states) != set(maximum)
+        or any(not 1 <= states[k] <= m for k, m in maximum.items())
+        or not 1 <= proof["unique"] <= shots
+        or shots != proof["states"]
+        or not shots * 9800 <= proof["atom_records"] <= shots * 11274
+        or any(
+            z["rules"] != sources["rules-" + k + ".json"]
+            for z, k in zip((op, hist, service), rules[:3], strict=True)
+        )
+        or any(
+            z["raw"] != raw[k + ".json.gz"]
+            for z, k in zip(
+                (before, prepared, screen, final),
+                ("service-loads", "prepared-gears", "return-exchange-screen", "return-exchange"),
+                strict=True,
+            )
+        )
+        or hist["parent"] != sources["opposed-loads-plan.json"]
+        or service["controls"] != hist["parent"]
+        or service["nominees"] != sources["load-paths-plan.json"]
+        or before["plan"] != sources["service-loads-plan.json"]
+        or prepared["prior"] != sources["service-loads.json"]
+        or prepared["protocol"] != sources["rules-prepared-gears.json"]
+        or plan["rules"] != sources["rules-return-exchange.json"]
+        or picks["inventory"] != sources["return-exchange-plan.json"]
+        or len(plan["children"]) != 88
+        or plan["counts"] != [7310, 3584, 12828]
+        or prepared["tests"] != 96
+        or picks["control"] != sources["exchange-choices.json"]
+        or picks["fit"] != original["fit"]
+        or screen["players"] != sources["return-exchange-choices.json"]
+        or final["screen"] != sources["return-exchange-screen.json"]
+        or screen["players"] != final["players"]
+        or selected != sorted(set(picks["unique"]) | set(screen["extra"].values()))
+        or set(final["bodies"]) != set(map(str, selected))
+        or final["tests"] != 24 * n
+        or proof["selection"] != selected
+        or proof["prepared"] != prepared["passed"]
+        or proof["full"] != final["full"]
+        or proof["primary"] != final["primary"]
+        or set(proof)
+        != set(base)
+        | {
+            "dataset",
+            "counts",
+            "states",
+            "unique",
+            "atom_records",
+            "prepared",
+            "selection",
+            "full",
+            "primary",
+        }
+    ):
+        raise ValueError("Changed untreated, prepared or repaired measurements")
+
+
+def repeated_loads(folder, reports, record, receipt):
+    rules = (
+        "prepared-gears",
+        "load-sequences",
+        "rim-patch",
+        "steady-patch",
+    )
+    docs = (
+        "opposed-loads-plan",
+        "load-paths-plan",
+        "service-loads-plan",
+        "service-loads",
+        "return-exchange-plan",
+        "exchange-choices",
+        "return-exchange-choices",
+        "return-exchange-screen",
+        "prepared-gears",
+        "return-exchange",
+        "load-sequences",
+        "rim-patch-plan",
+        "rim-patch",
+        "steady-patch",
+    )
+    paths = {
+        **{"rules-" + k + ".json": Path("configs") / (k + ".json") for k in rules},
+        **{k + ".json": reports / (k + ".json") for k in docs},
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k + ".json.gz": digest(reports / (k + ".json.gz"))
+        for k in (
+            "service-loads",
+            "prepared-gears",
+            "return-exchange-screen",
+            "return-exchange",
+            "load-sequences",
+            "steady-patch",
+        )
+    }
+    scripts = rebuild_digests("""
+        atompile.repeated_loads atompile.load_sequences atompile.steady_patch atompile.rim_patch nanollm.workshop.recovery_archive atompile.gear_recovery atompile.load_tables atompile.prepared_gears atompile.conditioned_rim atompile.return_scores atompile.return_exchange atompile.flexible_exchange atompile.open_exchange atompile.exchange_choices atompile.exchange_strategy atompile.exchange_panels atompile.service_loads atompile.rim_thresholds atompile.rim_arcs atompile.path_results atompile.opposed_loads atompile.rim_limits atompile.rim_signals atompile.limit_states atompile.gear_states atompile.free_states atompile.shared_states nanollm.workshop.limit_rows nanollm.workshop.five_loads nanollm.workshop.body_cuts nanollm.workshop.signal_rows nanollm.workshop.patches nanollm.workshop.signal_archive nanollm.workshop.elastic_archive nanollm.workshop.elastic_points nanollm.workshop.body_archive nanollm.rival.package nanollm.gears.turn_live
+    """)
+    proof = read(reports / "repeated-loads-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/sequence_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/repeated-loads.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong repeated-loads inputs or release identity")
+    history = read(reports / "load-sequences.json")
+    exceptions = read(reports / "steady-patch.json")
+    trials = proof["counts"]["states"]
+    counts = dict(
+        plans=dict(settings=18),
+        rotors=dict(geometry=10),
+        references=dict(previous=4, markers=1),
+        trials=dict(steady=12, ascending=6, descending=6),
+        cycles=dict(ascending=144, descending=144),
+        loads=dict(steady=96),
+        states=trials,
+    )
+    if (
+        proof["counts"] != counts
+        or set(trials) != {"steady", "ascending", "descending"}
+        or not all(0 < x <= (204 if k == "steady" else 294) for k, x in trials.items())
+        or not 0 < proof["unique"] <= proof["states"] == sum(trials.values())
+        or not 9000 * proof["states"] <= proof["atom_records"] <= 12000 * proof["states"]
+        or proof["tested"] != history["requests"]
+        or proof["tested"] != 288
+        or exceptions["tests"] != 96
+        or exceptions["fresh"] != 92
+        or proof["passes"] != {k: v["passes"] for k, v in history["results"].items()}
+        or proof["full"] != exceptions["full"]
+        or proof["stable"] != exceptions["steady"]
+        or history["prepared"] != sources["prepared-gears.json"]
+        or history["edited"] != sources["return-exchange.json"]
+        or history["raw"] != raw["load-sequences.json.gz"]
+        or exceptions["records"] != raw["steady-patch.json.gz"]
+        or set(proof)
+        != set(base)
+        | {
+            "dataset",
+            "counts",
+            "states",
+            "atom_records",
+            "unique",
+            "tested",
+            "passes",
+            "full",
+            "stable",
+        }
+    ):
+        raise ValueError("Changed releases or repeated loading assignments")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -4786,6 +5165,9 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "repeated-loads": read(reports / "repeated-loads-dataset.json"),
+        "gear-recovery": read(reports / "gear-recovery-dataset.json"),
+        "exchange-loads": read(reports / "exchange-loads-dataset.json"),
         "load-feedback": read(reports / "load-feedback-dataset.json"),
         "tooth-launches": read(reports / "tooth-launches-dataset.json"),
         "trimmed-gears": read(reports / "trimmed-gears-dataset.json"),
@@ -4912,6 +5294,13 @@ def index(root, reports):
     )
     load_feedback_games(
         root / "load-feedback", reports, records["load-feedback"], out["load-feedback"]
+    )
+    exchange_loads(
+        root / "exchange-loads", reports, records["exchange-loads"], out["exchange-loads"]
+    )
+    gear_recovery(root / "gear-recovery", reports, records["gear-recovery"], out["gear-recovery"])
+    repeated_loads(
+        root / "repeated-loads", reports, records["repeated-loads"], out["repeated-loads"]
     )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (

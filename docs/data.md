@@ -498,7 +498,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 58 additional datasets and 19 experimental model releases. The Spark verified all 4,709 files, 18,159,914,742 bytes. These folders live under `artifacts/experiments`. The datasets occupy 16,740,615,296 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 61 additional datasets and 19 experimental model releases. The Spark verified all 5,052 files, 19,260,274,472 bytes. These folders live under `artifacts/experiments`. The datasets occupy 17,840,975,026 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -554,6 +554,9 @@ The [research index](../reports/experiments.json) covers 58 additional datasets 
 | [trimmed-gears](trimmed-gears.md#recover-the-chain-choices) | Two search paths, 2,604 proposed cuts and 120 signed loads | Track the [nine openings](edge-trimming.md) and repeat each mass comparison |
 | [tooth-launches](tooth-launches.md#compare-an-opening) | Follow 6,656 tooth patterns from estimated motion to 4,096 direct launches | Read the [search protocol](indexed-motion.md) and follow the four selections and two controls across every launch |
 | [load-feedback](feedback-tables.md#compare-the-prompts) | 1,024 training requests shared with Pair Trial and 960 new test questions with both prompts, all trials and signed contact measurements | Compare two prompts on [the same mounting](load-feedback.md), then replay every game |
+| [exchange-loads](flexible-exchange.md#read-a-gear-before-and-after-an-edit) | Six gears with model scores, nominations by six methods and signed loading and recovery states | [Vote on edits](flexible-exchange.md) and check whether the finished gear gets stiffer without adding atoms |
+| [gear-recovery](gear-recovery.md#inspect-the-proposed-repair) | Four prepared gears, 88 equal-mass edits and atomic return measurements | Read the [preparation](prepared-gears.md) and the [cold repair](return-exchange.md) as two responses to one missed return |
+| [repeated-loads](repeated-loads.md#follow-a-release) | Follow 288 scheduled load cycles and compare 96 independent pushes | Compare [consecutive releases](load-sequences.md) after one extra pulse |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |
 | [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |

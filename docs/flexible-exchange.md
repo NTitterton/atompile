@@ -73,7 +73,13 @@ The shorter `check` command recalculates the grades from the compressed measurem
 
 ## Read a gear before and after an edit
 
-These examples are for the forthcoming Exchange Loads tables. Use the [standalone reader](../src/atompile/exchange_loads.py) to redo the decisions on CPU. The six inputs are a subset of the Open Exchange test split. The tables include both orders of each prompt and every player’s scores. The original order determines these nominations.
+Get the [public exchange-loads tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/exchange-loads) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py exchange-loads
+```
+
+Use the [standalone reader](../src/atompile/exchange_loads.py) to redo the decisions on CPU. The six inputs are a subset of the Open Exchange test split. The tables include both orders of each prompt and every player’s scores. The original order determines these nominations.
 
 ```python
 from atompile import exchange_loads as x

@@ -4953,3 +4953,7 @@ The Spark trained three sets of four adapters on the original 996 drawings. Each
 ## 2026-12-30 · First run from a clean interpreter
 
 Separated the [command guide](../GUIDE.md) and [results by question](../RESULTS.md) from the [quickstart](../README.md). Fixed the reader, ASE and RL wheel names for 1.0.0. Checked 609 local links in the entry pages. The Spark ran the standard-library examples with installed packages disabled. The placement duel gave 13 versus 9 passes at one attempt and 14 versus 15 at five attempts. The first portable AtomBench build recovered 19,488 decisions.
+
+## 2026-12-30 · Download the recovery experiments
+
+Published Exchange Loads, Gear Recovery and Repeated Loads as separate public branches. Verified all 5,052 files (19,260,274,472 bytes) across 61 additional datasets and 19 adapter packages. Reopened the three new branches without credentials, read the examples, downloaded selected slices and regraded the full tables and atom records on the Spark. All 96 release tests passed. The reader now lists 878 splits from 313 configurations in 66 editions. Checked 1,922 transfers at each of two screen widths.
