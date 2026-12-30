@@ -29,3 +29,16 @@ python "$job" grade --verify \
     --choices "$(sha256sum reports/two-orders-choices.json | cut -d' ' -f1)" \
     --report "$(sha256sum reports/open-exchange.json | cut -d' ' -f1)"
 ```
+
+## When did combining scores change the proposal?
+
+The [frozen choices](../reports/two-orders-choices.json) include every physical option index and comparison. The first column counts cases where the original and reversed lists agreed. The next three split disagreements by the trade chosen after averaging scores. A third choice is legal in both lists and won in neither individual presentation.
+
+| Designer | Both agreed | Kept original | Kept reversed | Third choice |
+| --- | ---: | ---: | ---: | ---: |
+| Base | 1 | 98 | 92 | 249 |
+| Supervised | 140 | 364 | 339 | 477 |
+| Uniform opponent | 177 | 394 | 341 | 408 |
+| Self-play | 181 | 378 | 362 | 399 |
+
+All 4,400 combined decisions had a unique maximum. The base model chose a third trade 56.6% of the time. Self-play did so on 30.2% of the 1,320 requests pooled over its three training seeds. The repeated computations matched before grading.

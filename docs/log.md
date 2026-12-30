@@ -4479,3 +4479,7 @@ Both versions of the [960 questions](../reports/load-feedback-tokens.json) have 
 ## 2026-12-30 · Check the reversible designs between previous angles
 
 The [single change](reversible-teeth.md#did-a-single-tooth-still-help-on-new-angles) improved the entire 40–60% mixture on all three shaft spacings. Its smallest advantage at the initial spacing was just 0.000216 pN nm. Neither challenger won on both pure directions. All 73,728 readings repeated. Passed 53 tests with the data archive pending.
+
+## 2026-12-30 · Find edits that win only after reading both orders
+
+The [pooled designer](two-orders.md#when-did-combining-scores-change-the-proposal) proposed a third trade in 399 of 1,320 self-play cases. No combined maximum was tied. Checked both original submissions and the two-view combinations. Passed 33 tests with two waiting for grades.
