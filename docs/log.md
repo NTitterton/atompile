@@ -4017,3 +4017,9 @@ Added an [offline comparison](../examples/assembly/five-teeth.html) and a [drawi
 ## 2026-12-30 · Rebuild every fixed gear from tables
 
 Added the [Fixed Rim reader and export procedure](fixed-tables.md). A temporary training archive on the Spark recovered 19,922,944 signed observations, the same best pair of edits, all 49 committed geometries and the full training interaction analysis. The test measurements are still running. The Spark passed 55 checks with three waiting for results and the final archive.
+
+## 2026-12-30 · A two-tooth move without an answer key
+
+[Checking the entire rim](distant-teeth.md) confirmed that no single change helped at the start. The only useful pair among 1,080 possibilities changed teeth 11 and 15 together. Their contact windows never overlap. Adding effects at each setting before maximizing therefore worked exactly. The rule using measured singles and inferred distant pairs reached the known optimum in four moves with 229 distinct drawings queried. The unrestricted pair search used 4,126. This comparison followed the full search and used only training measurements.
+
+The Spark checked the angular readings separately from the window calculation at each of five visited drawings and all 1,128 neighbors. Reduced the initial repair to a [five-setting question](../examples/assembly/tooth-puzzle.md) with one correct answer. Of 45 checks, 43 passed and two await the fresh angular grid.

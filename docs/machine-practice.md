@@ -4,6 +4,8 @@ A designer can pass a mechanical requirement and still leave room for a lighter 
 
 Start with the [384 questions](../examples/benchmark/questions.jsonl) or the shorter [instructions for entrants](../examples/benchmark/README.md). Each line is a JSON object. Give a player only the prompt. The role is always the designer. The [second file](../examples/benchmark/rotated.jsonl) asks the same design questions after moving the last three rows to the front and reassigning the letters. It measures how often a participant keeps choosing the same physical option.
 
+There is also a [standalone repair question](../examples/assembly/tooth-puzzle.md) using five measured settings. Choose the new cuts yourself, then [check the remaining margin](distant-teeth.md#check-the-practice-problem). It is outside the seven scored events and their fixed question order.
+
 ## What counts?
 
 | Event | Cases | Goal | Main measurements |

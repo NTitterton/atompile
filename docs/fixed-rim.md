@@ -121,6 +121,8 @@ Try all 120 orders of making the five changes once. Even the gentlest path rises
 | Add 13 | 45,671.11 |
 | Add 0 | 45,470.38 |
 
+A [follow-up across the whole rim](distant-teeth.md) allowed every tooth to change in either direction. None of the 48 single changes helped at the start. Exactly one of 1,080 pair changes helped. [Try finding it from five settings](../examples/assembly/tooth-puzzle.md).
+
 ### Does the tester simply choose a different load?
 
 The tester changed the worst setting for each single edit. That can make even independent edits appear to interact. We checked this by adding changes in two orders.
