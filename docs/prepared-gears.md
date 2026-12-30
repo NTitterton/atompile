@@ -57,3 +57,20 @@ Only one decision changed. On the −1,265 pN nm pulse that shifted it earlier, 
 The primary design’s largest twists at the three torques were 27.494, 33.631 and 39.768 millidegrees. Across all 24 trials its largest residual was 6.14 × 10⁻⁷ Å, and the largest absolute energy change after release was 4.02 × 10⁻⁹ eV. All four gears returned within tolerance after all their prepared trials. Excess twist accounts for all remaining failures.
 
 The passing irregular pair weighs **4.11% less than the intact pair**. It is 0.14% heavier than the regular pair under the same budget. Its tightest margin is just 0.232 millidegrees below the upper limit. That small margin and our retrospective choice of pulse matter when interpreting the [comparison](../reports/prepared-gears.json). Test the [whole sequence without resets](load-sequences.md) before drawing conclusions about repeated use.
+
+## Where did the gear settle?
+
+[![The left rim stays displaced after the first release. After the next push every site returns to that new position.](../examples/assembly/settling.png)](../examples/assembly/settling.html)
+
+[Switch between the original and prepared coordinates](../examples/assembly/settling.html) in a local copy. Both releases have **952 atoms beyond 0.01 Å from the original position**. Measured from the first release, the second has zero. The first release and the start of the second push have identical positions and forces.
+
+Of those 952 sites, 537 were in sector 3 and 351 in sector 4. Both sectors are on the left. Together they account for 98.00% of the sum of squared displacements. A separate breakdown by direction puts 78.95% of the same sum along the shaft. The two breakdowns overlap. The largest carbon shift was 0.12057 Å at site 2744.
+
+Select **Two hydrogens** to see sites 6200 and 6155, the two atoms that moved furthest after the first release. Each caps a different carbon. Their separation increased from 1.93850 to 1.99059 Å. The two under-load distances agree to within a billionth of an ångström. Their locations help identify one part of the structure that shifted. This comparison alone cannot establish why it moved.
+
+Rebuild the [viewer](../scripts/workshop/settling.py) from the measured states. Set `ROOT` to the common parent of `service-loads` and `prepared-gears`. The second command uses the [Gear Recovery tables](gear-recovery.md) once both studies have finished and the edition has been built. The builder checks the two signed load cycles, ordered arrays and their links to both reports. Remove `--verify` and add `--out comparison.html` to write a new copy.
+
+```sh
+python scripts/workshop/settling.py --states "$ROOT" --verify
+python scripts/workshop/settling.py --tables "$TABLES" --manifest "$MANIFEST" --verify
+```

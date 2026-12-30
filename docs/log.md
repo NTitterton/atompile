@@ -4543,3 +4543,7 @@ Both passes on the Spark agreed on 15,866,880 [Load Feedback](load-feedback.md#w
 ## 2026-12-30 · One extra cycle recovered the missed return
 
 The 96% free design passed [all 24 independent service cases](prepared-gears.md#what-changed-after-preparation) after accepting the original shift as its starting position. The repeated 96% cut and the 92% free gear each passed 18. The intact reference passed 24. All 96 prepared attempts repeated exactly. The reader replayed 204 earlier states and 204 prepared states and the Spark suite passed 50 checks with two skips. The primary gear saves 4.11% of the moving mass versus intact. Preparation was retrospective and leaves only 0.232 millidegrees of margin on the hardest case.
+
+## 2026-12-30 · Track the two starts of the same push
+
+[Compare the measured releases](../examples/assembly/settling.png) or [switch the reference](../examples/assembly/settling.html). The original gear left 952 sites more than 0.01 Å away, including 553 carbons. Sectors 3 and 4 account for 98.00% of the squared shift. Both releases preserve it. The Spark built the same page twice and passed 21 checks with one awaiting the repair sweep. Checked all eight control combinations at two widths and in both themes. A second reconstruction from the archived tables awaits the combined edition.

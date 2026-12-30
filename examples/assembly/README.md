@@ -1,6 +1,6 @@
 # A gallery of atomic machines
 
-[Shaping the spokes](#what-shape-does-a-search-keep) · [Changing the mass limit](#when-do-regular-openings-win) · [Repairing a gear](#how-much-material-must-go-back) · [Driving a load](#put-the-gears-to-work) · [Changing the teeth](#which-teeth-matter) · [Try the benchmark](../benchmark/README.md)
+[Shaping the spokes](#what-shape-does-a-search-keep) · [Changing the mass limit](#when-do-regular-openings-win) · [Before and after one push](#does-one-push-change-the-gear) · [Repairing a gear](#how-much-material-must-go-back) · [Driving a load](#put-the-gears-to-work) · [Changing the teeth](#which-teeth-matter) · [Try the benchmark](../benchmark/README.md)
 
 The drawings here come from atomic coordinates derived from Tom Moore’s [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3). All tests are simulations. Open the linked viewers from a local checkout to change a design or replay a load. The pictures and studies are also readable directly on GitHub.
 
@@ -25,6 +25,16 @@ At the **92%** limit, the free design had **26.38%** greater minimum stiffness i
 At **94%**, only the regular design passed all eight atomistic tests. At **92%**, the regular design bent too far every time. The gear with nine uneven openings stayed in range and recovered every time. The complete pair was [2.11% lighter than the best passing regular pair](../../docs/load-paths.md#which-gear-was-lightest-after-the-load-test).
 
 [Inspect the ten drawings](paths.html) · [Read the mass and stiffness comparison](../../docs/load-paths.md#which-shapes-reached-the-atomistic-test) · [Get a drawing as atoms](../../docs/load-paths.md#open-a-drawing-as-atoms)
+
+## Does one push change the gear?
+
+[![The left edge of a sixteen-tooth gear stays displaced after the first push. A second push returns to the new starting position.](settling.png)](settling.html)
+
+A different irregular gear under the **96%** cap passed 23 of 24 independent tests. On one push, 952 atoms stayed more than 0.01 Å from their original positions. Most of the remaining motion was perpendicular to the gear face.
+
+Use the released position as a new starting point and the same design passes **24 of 24**. It takes one extra push and leaves just 0.232 millidegrees of headroom at the tightest limit. The initial shift is still there. Try measuring both releases from the original position, then look at the two hydrogens that moved most.
+
+[Compare the two pushes](settling.html) · [Trace the moving atoms](../../docs/prepared-gears.md#where-did-the-gear-settle) · [Test without resetting](../../docs/load-sequences.md)
 
 ## How much material must go back?
 
