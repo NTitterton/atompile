@@ -89,7 +89,7 @@ The [wheel](../../docs/data.md#install-just-the-reader) also includes the 168 pl
 ```sh
 uv build --wheel
 uv venv artifacts/play
-uv pip install --python artifacts/play/bin/python 'dist/nanollm-0.3.0-py3-none-any.whl[rl]'
+uv pip install --python artifacts/play/bin/python 'dist/nanollm-1.0.0-py3-none-any.whl[rl]'
 . artifacts/play/bin/activate
 python -c 'from nanollm.rl import Duel; print(Duel.drive().size)'
 ```

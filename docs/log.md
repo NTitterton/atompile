@@ -4949,3 +4949,7 @@ Reimplemented the tooth menu, pass masks, fallback, accepted losses and tie hand
 ## 2026-12-30 · Bound each change to the prior
 
 The Spark trained three sets of four adapters on the original 996 drawings. Each audit reproduced 1,008 optimizer updates. Training passes with the learned tester were 669, 684 and 688. All three testers ranked sector index 1 highest on every training drawing. The protocol keeps the complete distributions during learning. The focused suite passed 23 tests. Held-out responses remain sealed pending the choices.
+
+## 2026-12-30 · First run from a clean interpreter
+
+Separated the [command guide](../GUIDE.md) and [results by question](../RESULTS.md) from the [quickstart](../README.md). Fixed the reader, ASE and RL wheel names for 1.0.0. Checked 609 local links in the entry pages. The Spark ran the standard-library examples with installed packages disabled. The placement duel gave 13 versus 9 passes at one attempt and 14 versus 15 at five attempts. The first portable AtomBench build recovered 19,488 decisions.

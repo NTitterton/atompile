@@ -799,7 +799,7 @@ The wheel includes the [table index and download commands](#find-a-table-before-
 ```sh
 uv build --wheel
 uv venv artifacts/reader
-uv pip install --python artifacts/reader/bin/python dist/nanollm-0.3.0-py3-none-any.whl 'huggingface-hub>=1,<3'
+uv pip install --python artifacts/reader/bin/python dist/nanollm-1.0.0-py3-none-any.whl 'huggingface-hub>=1,<3'
 . artifacts/reader/bin/activate
 mkdir -p artifacts/reader/work
 cd artifacts/reader/work
@@ -1123,7 +1123,7 @@ The optional [Atomic Simulation Environment](https://docs.ase-lib.org/ase/atoms.
 
 ```sh
 uv venv artifacts/ase-reader
-uv pip install --python artifacts/ase-reader/bin/python 'dist/nanollm-0.3.0-py3-none-any.whl[ase]'
+uv pip install --python artifacts/ase-reader/bin/python 'dist/nanollm-1.0.0-py3-none-any.whl[ase]'
 . artifacts/ase-reader/bin/activate
 ```
 
