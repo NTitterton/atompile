@@ -4067,3 +4067,5 @@ Rechecked the 32,768 contact panels and all 73,696 alternative repairs in the CP
 The [Compact Drive](compact-drive.md) challenge combines the static cycles and rigid motor requirements on the same drawings. Of the 36 finalists within both the mass and alignment budgets, 17 use new interiors. Select the lightest and the one with the largest spring coefficient, plus the two-chain repair CD. The load results have no role in these choices.
 
 On the Spark, the exterior coordinates matched exactly beyond 3.2 nm and the two mounting geometries met the envelope and clearance checks for internal edits. All 21 available tests passed, including a case where each motor works only on a different mounting. Three more need the plan or measured results.
+
+The Spark rebuilt the [three nominees](../reports/compact-drive-plan.json) twice. Their follower moments of inertia span 690,233 to 691,015 Da nm². The plan and geometry checks bring the total to 22 passing checks. The two result checks wait for the launches and the elastic cycles.

@@ -1,0 +1,143 @@
+{
+  "version": "compact-drive-plan-1",
+  "nominations": "58e862173f8ec8a21dd14f16f4941dd57858d3319cc01a121dbaac651e961d0c",
+  "rules": "4df7790bf758c96d729ee46ff001f4f5492f6eb8897e46c6928ddbefcbf2a1a7",
+  "service": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+  "geometry": "dcfc87a8e792172150839413464c05bd3286d50950a5ba6e3614ed0162f42648",
+  "source": {
+    "nanollm.workshop.balanced_rim": "564158fc9346c03448b469e15b1ca0b430c9c71174f6d1d61eed959c95e300cb",
+    "atompile.balanced_rim": "285ecf237ef0812f7010c7cf4fc2063bfc76e85802eb5a6f4a7cc9888cf89306",
+    "nanollm.workshop.small_rim_drive": "7b2e28ad5e109e03e71c8b43e1fa6941d4dc7ec5bd01a3fa33bc8f9ef2b5d02e",
+    "atompile.compact_drive": "50c9f46dd9f0d7e22fd6aded81d643d42f1d367e621bf4f4026a320b913558b4",
+    "atompile.small_rim": "03d36c6fd15c2567fae4dbdeb776cbd85bd27fe6df5c95e4da77a3c624ccaa37",
+    "atompile.five_loads": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909"
+  },
+  "schedule": "6da62ac50c2ebcea95ebb8b955949e32038f5a754d1a232c51c1d97dcf212ff9",
+  "kernels": {
+    "speed": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1",
+    "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+    "contacts": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2"
+  },
+  "driver": "8dda0809d3ba7930da08205a4c0b26ef0898ab212f22cf4f033f421a90fe8954",
+  "selection": {
+    "eligible": 36,
+    "novel": 17,
+    "selected": {
+      "light": "db3ca0acfb4f8795eb3e364882aa28aaeed66816cf1af3260a268c4cc1c61ddf",
+      "CD": "a476211db4e8d26af1299d8f55e90bcfef063f8d6f44b519cae26abfdfc90e2b",
+      "stiff": "ff45e0041ff9d9fe155e7c6f6798cc6f366f7f790c08b1af6e581a8857e5ffc8"
+    }
+  },
+  "load_pN_nm": 925,
+  "drawings": {
+    "light": {
+      "composition": [
+        5813,
+        3136,
+        10058
+      ],
+      "mass_mDa": 112304655,
+      "follower": "296f4a4f9094a74144611c87e8e369c352f80c3167d8970f5839beb3a36b0aee",
+      "atoms": 8949,
+      "shaft_A": 0.044403898229,
+      "near_shaft": true,
+      "combined_A": 0.016029181256,
+      "interior_A": 0.011944548512,
+      "spring_A2": 271.5746534,
+      "error": null,
+      "carbon_sha256": "db3ca0acfb4f8795eb3e364882aa28aaeed66816cf1af3260a268c4cc1c61ddf",
+      "moment_Da_A2": 69023312.4649665,
+      "mounts": {
+        "fixed": {
+          "span_A": 81.5,
+          "envelope_A": [
+            167.52364745040046,
+            104.15504691515855,
+            48.44362113066202
+          ]
+        },
+        "closer": {
+          "span_A": 79.32001084458014,
+          "envelope_A": [
+            165.3436582949806,
+            104.15504691515855,
+            48.44362113066202
+          ]
+        }
+      }
+    },
+    "CD": {
+      "composition": [
+        5822,
+        3136,
+        10076
+      ],
+      "mass_mDa": 112412754,
+      "follower": "70562f94bb8ed855db652dcab7f346f63af1b1cb1096a722e88942a6d27b6953",
+      "atoms": 8958,
+      "shaft_A": 0.049274083852,
+      "near_shaft": true,
+      "combined_A": 0.023536503914,
+      "interior_A": 0.018940160048,
+      "spring_A2": 279.1674713,
+      "error": null,
+      "carbon_sha256": "a476211db4e8d26af1299d8f55e90bcfef063f8d6f44b519cae26abfdfc90e2b",
+      "moment_Da_A2": 69065250.68032247,
+      "mounts": {
+        "fixed": {
+          "span_A": 81.5,
+          "envelope_A": [
+            167.52364745040046,
+            104.15504691515855,
+            48.44362113066202
+          ]
+        },
+        "closer": {
+          "span_A": 79.32001084458014,
+          "envelope_A": [
+            165.3436582949806,
+            104.15504691515855,
+            48.44362113066202
+          ]
+        }
+      }
+    },
+    "stiff": {
+      "composition": [
+        5827,
+        3138,
+        10085
+      ],
+      "mass_mDa": 112474825,
+      "follower": "ebe265928d8ee69dbb30f2b47f030e1af27480d4e5a3bf512b26da2d8b7ca83e",
+      "atoms": 8965,
+      "shaft_A": 0.046788813475,
+      "near_shaft": true,
+      "combined_A": 0.027260602486,
+      "interior_A": 0.028701084359,
+      "spring_A2": 279.1338833,
+      "error": null,
+      "carbon_sha256": "ff45e0041ff9d9fe155e7c6f6798cc6f366f7f790c08b1af6e581a8857e5ffc8",
+      "moment_Da_A2": 69101523.50092563,
+      "mounts": {
+        "fixed": {
+          "span_A": 81.5,
+          "envelope_A": [
+            167.52364745040046,
+            104.15504691515855,
+            48.44362113066202
+          ]
+        },
+        "closer": {
+          "span_A": 79.32001084458014,
+          "envelope_A": [
+            165.3436582949806,
+            104.15504691515855,
+            48.44362113066202
+          ]
+        }
+      }
+    }
+  },
+  "groups": 96
+}

@@ -8,11 +8,13 @@ Start with the [published geometry list](../reports/balanced-rim-plan.json). Kee
 
 Use **CD** as a reference. These were the two [restored carbon chains](five-chains.md#how-many-chains-were-necessary) that gave the lightest passing subset with the larger rim. On the new rim this same repair meets the geometric limits. The new load results are unknown. Choose two challengers among the 17 eligible bodies outside the original five-chain subsets.
 
-| Drawing | Rule | Pair mass (Da) | Offset from shaft (Å) | Spring coefficient (Å²) |
-| --- | --- | ---: | ---: | ---: |
-| Light | Lowest mass | 112,304.655 | 0.04440 | 271.57465 |
-| CD | Reference | 112,412.754 | 0.04927 | 279.16747 |
-| Stiff | Highest predicted stiffness | 112,474.825 | 0.04679 | 279.13388 |
+| Drawing | Rule | Pair mass (Da) | Offset from shaft (Å) | Spring coefficient (Å²) | Follower inertia (Da nm²) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Light | Lowest mass | 112,304.655 | 0.04440 | 271.57465 | 690,233.12 |
+| CD | Reference | 112,412.754 | 0.04927 | 279.16747 | 690,652.51 |
+| Stiff | Highest predicted stiffness | 112,474.825 | 0.04679 | 279.13388 | 691,015.24 |
+
+The [three chosen structures and both mountings](../reports/compact-drive-plan.json) are fixed. “Stiff” leads among the 17 new interiors. CD has a slightly higher spring coefficient. All three have identical outer surfaces, and the largest moment of inertia exceeds the smallest by just 0.113%. Even a small change in inertia might affect a start near the load limit. The rigid test cannot detect any difference in how the gears bend.
 
 Break a tie with the other objective, then smaller center offset and finally the carbon identifier. The spring calculation is a selection aid. A true static pass requires two deflection and return cycles in the [flexible simulation](balanced-rim.md). Both tests operate on the same finished drawing. The drive starts from the nominal rigid geometry.
 
