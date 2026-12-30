@@ -92,7 +92,7 @@ With the positive share known, the search can specialize. We tried eleven shares
 | 60% | `1111111111111111` | 172.4820 | 172.4820 | 0% |
 | 100% | `1111111111111111` | 169.8503 | 169.8503 | 0% |
 
-The best uniform cut switches from 0 to 1 at a positive share of 51.1888%. Letting each tooth vary gives **17 winning patterns** across the range. The equal-share winner is optimal only from about 48.1793% to 51.2937%. Above 59.5479%, repeating cut 1 on every tooth matches the best possible choice. Between adjacent winning patterns, fifteen transitions change a single tooth. The exception changes teeth 7, 8 and 9 together near 55.4547%.
+The best uniform cut switches from 0 to 1 at a positive share of 51.1888%. Letting each tooth vary gives **17 winning patterns** across the range. The equal-share winner is optimal only from about 48.1793% to 51.2937%. Above 59.5479%, repeating cut 1 on every tooth matches the best possible choice. Between adjacent winning patterns, fifteen transitions change a single tooth. The exception [changes teeth 7, 8 and 9 together](tooth-path.md) near 55.4547%.
 
 We can find every transition without assuming a step size in the percentage. For each gear, the weighted sum of squared errors varies linearly with the positive share. Find the best drawing at each end of an interval. If the same drawing wins twice, it is optimal throughout. Otherwise, solve again where the two lines intersect. A lower line there gives two smaller intervals to check. If there is no improvement there, each original winner is optimal from its endpoint to the intersection. At an exact tie choose the smaller base-four code. Record that result separately, since a third pattern could win only at the crossing.
 

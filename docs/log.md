@@ -4335,3 +4335,7 @@ Recorded every exact transition as the share of positive loads varies, using all
 ## 2026-12-30 · The reverse pulse did not reset the gear
 
 Reproduced 231 states in 17 histories. In 14 first reversals the displacement projected past the original shape while loaded. All 124 unloaded states matched the altered shape, including all controls and stronger pulses. No stops or unresolved cases. The 111 related tests passed.
+
+## 2026-12-30 · A benchmark with a provably costly intermediate edit
+
+At the one transition that changes three cuts, optimized the other thirteen teeth under each of the 64 local choices in both orders. Actual paths match the lower bounds for every edit limit. The minimum increase above 172.770127 pN nm is 0.769889, 0.005849 or zero. Added a standalone route checker. The 23 related checks passed, with one archive test pending.
