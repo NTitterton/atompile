@@ -115,3 +115,30 @@ print(atoms.get_potential_energy(), atoms.get_forces().shape)
 ## Which starting poses were frozen?
 
 The [rigid check](mixed-teeth.md#what-happened-between-the-sampled-angles) found that adding intermediate angles reversed the original ordering. Both original drawings remain in this test. All 1,024 [starting poses](../reports/mesh-plan.json) come from their own rotor, angle and signed load on the bisection grid. Two reconstructions agreed. Every fourth angle on that grid gives one of the original input angles. At those angles the indexed design still had 3.09% lower rigid RMS error. This flexible test measures the effect of relaxation there. Inferring performance between those angles would require more measurements.
+
+## Did independent tooth cuts still help?
+
+**More poses were usable with the indexed teeth, but input torque was less even on the common poses.** Neither gear provided a complete test. The indexed gear supplied 315 usable results out of 512, compared with 281 for the repeating gear. Both were usable at 275 of the same combinations of angle and load. Only the indexed gear worked at 40 more, only the repeating gear at six, and neither at 191.
+
+| Drawing | Usable | Failed the phase limit after solving | Numerically unresolved | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Repeated | 281 | 96 | 135 | 512 |
+| Indexed | 315 | 93 | 104 | 512 |
+
+The table below compares root mean square error from the ideal input torque in pN nm. Smaller is better. Compute the rigid and relaxed errors on **exactly the same pairs** in each row.
+
+| Load (pN nm) | Matched cases | Rigid repeated | Rigid indexed | Relaxed repeated | Relaxed indexed | Change after relaxation, indexed vs repeated |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| −925 | 148 / 256 | 177.52 | 180.59 | 123.25 | 153.59 | +24.61% |
+| +925 | 127 / 256 | 165.45 | 163.11 | 117.33 | 133.04 | +13.39% |
+| Both | 275 / 512 | 172.05 | 172.74 | 120.55 | 144.46 | **+19.83%** |
+
+On the common cases the rigid lead had already disappeared. Restricting the original rigid seats to this subset takes the indexed gear from 3.09% better to 0.40% worse, before applying any deformation. Allowing relaxation increased its disadvantage by another 23.22 pN nm. The indexed gear came closer to the ideal at 119 of the 275 relaxed poses and farther away at 156. We cannot assign a full-grid winner from this subset. These held positions say nothing about how much power a moving gear delivers.
+
+Every usable result on either drawing had at least one additional carbon pair inside the outer cutoff in a checked state. The stricter comparison excluding those pairs has **no observations**. A neighbor in this interval alone does not tell us whether a new bond formed.
+
+### How much of the calculation can be replayed?
+
+The [measurement report](../reports/mesh-contact.json) and [case records](../reports/mesh-contact.json.gz) cover both traversals of all 1,024 requests on one Spark. Seven stopped without a final state. The [endpoint audit](../reports/mesh-audit.json) covered the other 1,017, including unresolved results, with 14,115,960 atomic positions and forces. Fresh force and energy calculations reproduced those stored values. The largest discrepancy between a force moment and its independent energy derivative was 0.00283 pN nm. Agreement on an endpoint does not mean the solver reached equilibrium there.
+
+The [scores](../reports/loaded-mesh.json) keep each unusable case, including overlapping flags, and provide the common-pose comparison by direction, pitch and position within a pitch. The raw records preserve the original rigid seats even where relaxation failed.

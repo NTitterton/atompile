@@ -4395,3 +4395,7 @@ The [direct motion test](indexed-motion.md#test-the-six-drawings-in-motion) comp
 ## 2026-12-30 · Find the missed return
 
 At [875 pN nm](service-loads.md#which-design-worked-across-loads) the repeated openings won on mass. At 1,070 the free design saved 2.11% against the best repeated pattern. None of the nominees qualified at 1,265. One free design passed 23 of 24 signed cycles and missed only the release after a negative push on sectors 0 and 4. Counted every failure and verified both traversals. The Spark passed 103 related tests, with three archive checks awaiting their data.
+
+## 2026-12-30 · Let both gears deform at the contact
+
+[Loaded Mesh](loaded-mesh.md#did-independent-tooth-cuts-still-help) repeated 1,024 requests on the Spark. The indexed gear offered 315 usable states versus 281. Only 275 settings worked on both. On these the indexed gear had 19.83% higher RMS input torque error. Neither had a complete score. Retained the missing cases and checked all 1,017 endpoints. All 60 related tests passed.
