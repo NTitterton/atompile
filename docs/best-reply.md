@@ -107,3 +107,14 @@ python scripts/workshop/export_reply.py audit --verify --model-sha256 "$SHA" --c
 python scripts/workshop/reply_replay.py --model-sha256 "$SHA" --checkpoints "$CK" \
     --verify reports/reply-designers-replay.json
 ```
+
+## Did a best reply change the training result?
+
+The [twelve new adapters](../reports/best-reply-fit.json) each ran 384 updates. The Spark checked all 4,608 updates from the stored training traces. For each prompt the average reduction in worst-load squared error was highest against the best reply. On the plain prompt it beat self-play in all three seeds. With the extra cue it did so in two.
+
+| Training prompt | Supervised | Uniform | Learned tester | Improvement alone | Best reply |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Plain | 53.333 | 61.547 | 61.616 | 61.416 | 62.006 |
+| With the load cue | 49.269 | 60.869 | 61.077 | 61.045 | 61.194 |
+
+All entries use (pN nm)² averaged over 1,024 training requests and three seeds. Rejected edits count as zero. The difference between reinforcement objectives was small beside the improvement over supervision. These figures cover training requests only. The comparison on unfamiliar shaft and phase settings is a separate test.

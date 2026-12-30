@@ -4443,3 +4443,7 @@ Verified every atomic record from [Rim Limits](https://huggingface.co/datasets/n
 ## 2026-12-30 · Separate bending from driving a load
 
 All 9,728 [Small Rim integrations](small-rim.md#did-the-smaller-gears-work-in-motion) agreed across passes. With smaller teeth no start worked at both steps on the original mounting. Moving the axes 0.218 nm closer recovered 676 of 1,152 speed-controlled starts and seven under steady torque. No minimum-diameter gear met both requirements. Passed all 71 related checks on the Spark.
+
+## 2026-12-30 · Check the stronger training opponents
+
+All 4,608 new optimizer steps are covered in the [Best Reply training record](best-reply.md#did-a-best-reply-change-the-training-result). The best reply gave a slightly larger mean training gain than the learned opponent for both prompts. The Spark passed 38 checks with five waiting for evaluation.
