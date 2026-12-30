@@ -147,3 +147,20 @@ python "$job" "$@" --verify
 ```
 
 Skip the first command on a checkout with results. The final verification uses the compact record to reproduce every score and paired comparison. It cannot certify an unselected drawing’s cost without the contact measurements. The other two runs compute the best trial in hindsight and verify the distant-pair identity for every request.
+
+## Did the new prompt change training?
+
+Every trained tester still named load 7 on all 1,024 training cases. This happened for each seed with both prompts. A fixed first choice could still conceal a change in the probabilities assigned to the eight loads. We will also check the probabilities on new requests.
+
+The table gives mean reductions in worst-load squared error in (pN nm)². Rejected proposals earn zero. Each entry averages all 1,024 **training** requests, then the three seeds where applicable.
+
+| Method | Original | With the load cue |
+| --- | ---: | ---: |
+| Additive | 56.46 | 56.46 |
+| Supervised | 53.33 | 49.27 |
+| Uniform opponent | 61.55 | 60.87 |
+| Self-play | 61.62 | 61.08 |
+
+Self-play with the cue improved the original training score for one seed and lost for the other two. The mean gap is small compared with the differences between seeds. Neither column measures performance on new mountings.
+
+The Spark spent 1,000 seconds encoding the new training prefix and 1,076 seconds fitting the three seeds. Each adapter has 331,776 trainable parameters. The audit recomputed the recorded objectives across all 3,072 update steps with a maximum absolute difference in the checked means of 4.45 × 10⁻¹⁶ or less. [Original training record](../reports/pair-trial-fit.json) · [New training record](../reports/load-feedback-fit.json)

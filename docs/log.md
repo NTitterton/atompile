@@ -4231,3 +4231,7 @@ Twice reproduced the [Flexible Exchange inputs](../reports/flexible-exchange-par
 ## 2026-12-30 · Validate the flexible exchange fixture before nominations
 
 The new reader reproduced the force, contact and return checks on all 102 saved states of the six original flexible gears on the Spark. Using each original as its own control gave zero gain in all 24 stiffness comparisons and five complete recoveries. We used temporary copies of those states. We have yet to measure the new nominees. The focused checks passed 57 tests and skipped three that require later records.
+
+## 2026-12-30 · Naming the current worst load left the training choice constant
+
+All three new GPT-OSS testers chose load 7 for every training request. Mean self-play gain on the 1,024 training cases was 61.08 with the cue and 61.62 without. Replaying the objectives for 3,072 steps on the Spark gave a largest mean discrepancy of 4.44 × 10⁻¹⁶. The test grids are still running. Retain both prompts, all adapters and the planned crossings.
