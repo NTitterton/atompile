@@ -3688,6 +3688,108 @@ def rim_histories(folder, reports, record, receipt):
         raise ValueError("Changed preparation, histories or release counts")
 
 
+def rim_angles(folder, reports, record, receipt):
+    labels = (
+        "angle-transfer-plan",
+        "angle-tables",
+        "pattern-test",
+        "angle-transfer",
+        "whole-pattern",
+        "fixed-rim-training",
+        "fixed-rim",
+        "rim-cross",
+        "fixed-rim-plan",
+        "whole-pattern-dataset",
+        "fixed-rim-dataset",
+    )
+    paths = {
+        **{k + ".json": reports / (k + ".json") for k in labels},
+        "angle-rules.json": Path("configs/angle-transfer.json"),
+        "fixed-rules.json": Path("configs/fixed-rim.json"),
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k + ".json.gz": digest(reports / (k + ".json.gz"))
+        for k in ("angle-transfer", "rim-cross-phases")
+    }
+    scripts = rebuild_digests("""
+        atompile.rim_angles atompile.angle_transfer atompile.fixed_tables atompile.whole_pattern
+        atompile.pattern_costs atompile.pattern_tables nanollm.workshop.angle_tables nanollm.workshop.angle_transfer
+        nanollm.workshop.rim_cross nanollm.workshop.rim_cross_scores nanollm.workshop.pattern_archive nanollm.rival.package
+    """)
+    counts = dict(
+        rotors=dict(geometry=3),
+        edits=dict(geometry=224),
+        layouts=dict(size=40, mixed=21),
+        excluded=dict(geometry=17619),
+        questions=dict(test=480),
+        choices=dict(test=13440),
+        settings=dict(test=256),
+        panels=dict(test=65536),
+        mounts=dict(fixed=128),
+        pairs=dict(fixed=262144),
+    )
+    parent = "f00924115e71042aed150114bd7463eac547cb6d6ebd72e83fdf2299b4cbedaf"
+    fixed = "ec31d6e6b5572c373333dd81054bac8d56de78e3504e454705bd5a621cace8fe"
+    details = dict(
+        parent=parent,
+        fixed=fixed,
+        package=digest(Path("src/nanollm/workshop/angle_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+        counts=counts,
+    )
+    full = read(paths["angle-transfer.json"])
+    panels = read(paths["angle-tables.json"])
+    pair = read(paths["rim-cross.json"])
+    proof = read(reports / "rim-angles-audit.json")
+    n = panels["readings"] + panels["original_readings"]
+    n_pair = pair["contacts"]
+    choices = proof["verified_choices"]
+    if (
+        record != dict(**receipt, **details, card=digest(Path("cards/rim-angles.md")))
+        or proof
+        != dict(
+            **details,
+            dataset=receipt["sha256"],
+            test_ticks=n,
+            paired_ticks=n_pair,
+            readings=n + n_pair,
+            verified_choices=choices,
+        )
+        or read(folder / "manifest.json")["counts"] != counts
+        or not 480 <= choices <= 13440
+        or type(choices) is not int
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+        or read(paths["whole-pattern-dataset.json"])["sha256"] != parent
+        or read(paths["fixed-rim-dataset.json"])["sha256"] != fixed
+        or panels["source"] != sources["pattern-test.json"]
+        or panels["original_readings"] != read(paths["pattern-test.json"])["readings"]
+        or len(panels["rows"]) != 224
+        or sum(v["readings"] for v in panels["rows"]) != panels["readings"]
+        or full["plan"] != sources["angle-transfer-plan.json"]
+        or panels["plan"] != full["plan"]
+        or full["tables"] != sources["angle-tables.json"]
+        or full["spec"] != sources["angle-rules.json"]
+        or full["inputs"] != sources["whole-pattern.json"]
+        or full["outcomes"] != raw["angle-transfer.json.gz"]
+        or full["sources"]["implementation"] != scripts["nanollm.workshop.angle_transfer"]
+        or pair["phases"] != raw["rim-cross-phases.json.gz"]
+        or pair["scorer"] != scripts["nanollm.workshop.rim_cross_scores"]
+        or pair["study"]["archive"] != fixed
+        or pair["study"]["plan"] != sources["fixed-rim-plan.json"]
+        or pair["results"] != [sources["fixed-rim-training.json"], sources["fixed-rim.json"]]
+        or pair["reproduced"] != 3604480
+        or n_pair != 19398656
+        or len(pair["cells"]) != 24
+    ):
+        raise ValueError("Different angle grids, declarations or scores")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -3703,6 +3805,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "rim-angles": read(reports / "rim-angles-dataset.json"),
         "rim-histories": read(reports / "rim-histories-dataset.json"),
         "pair-trial": read(reports / "pair-trial-dataset.json"),
         "fixed-rim": read(reports / "fixed-rim-dataset.json"),
@@ -3798,6 +3901,7 @@ def index(root, reports):
     fixed_rim(root / "fixed-rim", reports, records["fixed-rim"], out["fixed-rim"])
     pair_trial_games(root / "pair-trial", reports, records["pair-trial"], out["pair-trial"])
     rim_histories(root / "rim-histories", reports, records["rim-histories"], out["rim-histories"])
+    rim_angles(root / "rim-angles", reports, records["rim-angles"], out["rim-angles"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

@@ -56,6 +56,12 @@
       "files": 15,
       "bytes": 117635911
     },
+    "rim-angles": {
+      "kind": "dataset",
+      "sha256": "7e350cb32c05b69c6226ec0d4c47e63d95c66bf22fedf9e2edf1534405a57b54",
+      "files": 299,
+      "bytes": 444328512
+    },
     "rim-histories": {
       "kind": "dataset",
       "sha256": "5fc7cec4fd0b4ae2fb45410e7ebe9f826c1c29e123a71b8a67c18872945a34c1",
@@ -411,6 +417,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 3281,
-  "bytes": 14941790927
+  "files": 3580,
+  "bytes": 15386119439
 }

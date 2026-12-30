@@ -4411,3 +4411,7 @@ The [benchmark plan](../project-design.md#what-belongs-in-the-benchmark) now dis
 ## 2026-12-30 · Preserve the new zero separately
 
 After the missed return, 952 atoms lay over 0.01 Å from their original positions, including 553 carbons. [Prepared Gears](prepared-gears.md) uses that released state as a common zero for a new full panel. Freeze one pulse for all four drawings. Both sets of original coordinates and forces passed the Spark check. Passed 38 tests with two skips, including the pending comparison.
+
+## 2026-12-30 · Public torque samples
+
+The [Rim Angles archive](https://huggingface.co/datasets/nicktitterton/atompile/tree/rim-angles) is available for reuse. Checked anonymous downloads, regraded the original questions from the tables and reproduced the measured ranking reversal. The updated table guide agrees with the reader on 1,564 transfer requests at both display sizes.

@@ -100,7 +100,13 @@ python "$script" --plan "$plan" --tables "$tables" --verify --root "$ANGLES" --p
 
 ## Try a different set of angles
 
-The Rim Angles archive is in preparation. This walkthrough uses the completed edition. First try the original measurements. For the first installation and load band, the best repeated cut is 1, at **23,600.18** (pN nm)². The gear `1111011111210110` reaches **23,388.89** on the same grid. Each number is the mean over eight loads, then rounded. We can reproduce both from the phase-four contact assignments alone. The original grid is also available in [Whole Pattern](pattern-tables.md).
+Get the [public rim-angles tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/rim-angles) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py rim-angles
+```
+
+First try the original measurements. For the first installation and load band, the best repeated cut is 1, at **23,600.18** (pN nm)². The gear `1111011111210110` reaches **23,388.89** on the same grid. Each number is the mean over eight loads, then rounded. We can reproduce both from the phase-four contact assignments alone. The original grid is also available in [Whole Pattern](pattern-tables.md).
 
 The [reader](../src/atompile/rim_angles.py) needs the installation index `settings/test`, the balance list `excluded/geometry` and the angle shards `panels/test`. The physical row offset for site `s` and phase `p` is `256 * (8*s+p)`. Each shard has exactly 256 rows. At a given angle the values depend on only a few teeth. This is what lets the archive score a completely new pattern.
 
