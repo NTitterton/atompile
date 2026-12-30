@@ -3971,3 +3971,7 @@ The first full archive audit caught a second issue before release. An Arrow batc
 ## 2026-12-30 · Separate the value of measurements from a preference for one cut
 
 The unadapted designer favored cut 0 on 85.9% of teeth. Pinned the [fixed designs and matched swaps](probe-swaps.md) before scoring them. This diagnostic uses the same cases that motivated it. Synthetic checks exercise all 1,440 ordered pairs and a rule that reads only the measurements. The original submissions and their costs agree with the input files. Seven checks passed and one awaits the fixed controls.
+
+## 2026-12-30 · Require an exact original forward pass before interpreting any swaps
+
+The [crossed input check](probe-swaps.md#recompute-the-crossed-choices) preserves the position of every output marker, checks the original hidden states and compares all raw scores. Eleven checks passed on the Spark including a synthetic sign-bit difference that an equality test on decoded words would miss. Three checks await records.

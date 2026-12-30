@@ -43,3 +43,23 @@ Use the [Tooth Combinations snapshot](combination-tables.md#rebuild-and-check-th
 ```sh
 python scripts/workshop/score_probe_swaps.py --controls --verify
 ```
+
+## Recompute the crossed choices
+
+Use the [physical-order adapter package](tooth-combinations.md) and original GPT-OSS checkpoint. The first command checks the tokenization on CPU. The two `play` commands below read the same package in separate GPU processes and write to distinct empty directories. Use the same runtime as the [combination replay](combination-tables.md). Run `seal` on CPU to compare both passes. The last command checks the measurements with no model weights.
+
+```sh
+swap_hash() { shasum -a 256 "$1" | cut -d' ' -f1; }
+swap() { python scripts/workshop/probe_swaps.py "$@"; }
+swap tokens --verify
+MODEL=$(swap_hash artifacts/experiments/combination-players/manifest.json)
+PROMPTS=$(swap_hash reports/probe-swap-tokens.json)
+swap play --model "$MODEL" --tokens "$PROMPTS" --output runs/swap-one
+swap play --model "$MODEL" --tokens "$PROMPTS" --output runs/swap-two
+swap seal --model "$MODEL" --tokens "$PROMPTS" \
+  --output runs/swap-one --repeat runs/swap-two --verify
+CHOICES=$(swap_hash reports/probe-swap-choices.json)
+python scripts/workshop/score_probe_swaps.py --choices "$CHOICES" --verify
+```
+
+The `--verify` commands expect published records. In a fresh experiment substitute `--record` when first creating a record. Run the controls before the final comparison. The original forward pass keeps its own [raw scores](../reports/combination-logits-physical.json.gz). The new archive contains the three changed sets only.
