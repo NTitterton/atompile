@@ -14,6 +14,8 @@ The [field calculation](../src/nanollm/workshop/indexed_fields.py) samples 256 v
 
 Repeat all measurements with the angle and lag loops reversed. Rebuild one complete gear in each block of 64 input angles, cycling through the nine development patterns. Compare all eight channels at 701 lags at one input angle per block. Require each absolute error divided by one plus the absolute reference value to stay below 10⁻⁸. This tests the split at the nodes. A second check will need to cover **interpolation and movement between nodes**.
 
+The Spark reproduced all 64 blocks in reverse traversal. Across 2,871,296 poses the [field inventory](../reports/indexed-fields.json) records 6,413,690 variable tooth contributions and 1,902,656,440 bytes of node arrays. On 44,864 direct comparisons with rebuilt gears the largest scaled discrepancy was 1.3510e-11. This is a check at the nodes. It makes no claim about a moving trajectory.
+
 ## Rebuild the fields
 
 Install the [project dependencies and contact kernels](../AGENTS.md#checks). Use a new directory for `FIELD` with at least 4.8 GB of headroom above the disk reserve. Committing the field hashes separately keeps the large numerical arrays out of Git.
@@ -39,7 +41,7 @@ To test the implementation we replaced the contact energy with `50 e²` in eV. T
 
 ## Check the estimator on real starts
 
-The [calibration run](../scripts/workshop/indexed_motion.py) covers 1,152 starting conditions from nine drawings. A start that passes one of the direct evaluations and fails the other counts as a failure. The reference counts are 569 of 576 with speed control and 395 of 576 with torque control. A rule that accepts every case would score 83.7% overall. It would miss every failure.
+The [calibration run](../scripts/workshop/indexed_motion.py) covers 1,152 starting conditions from nine drawings. A start that passes one of the direct evaluations and fails the other counts as a failure. The reference counts are 569 of 576 with speed control and 395 of 576 with torque control. On the best repeated cut from the stationary search, the torque motor succeeded on 12 of 16 cold starts going forward but only 5 of 16 in reverse. A rule that accepts every case would score 83.7% overall. It would miss every failure.
 
 | Setting | Samples per input pitch | Lag interval, teeth | Maximum step, fs |
 | --- | ---: | ---: | ---: |
@@ -57,3 +59,9 @@ script=scripts/workshop/indexed_motion.py
 python "$script" verify --fields "$HASH" --root "$FIELD" --workers 2
 python "$script" check --fields "$HASH"
 ```
+
+## What can we reuse in a search?
+
+For each sampled pose save the common contact terms and the alternatives at each active tooth. To reduce resolution drop patches whose original angle or lag would be skipped, keeping the order of the remaining additions. All 16 choices still contribute to the gear’s **moment of inertia** even if only one tooth is currently touching.
+
+The [candidate code](../src/nanollm/workshop/indexed_candidates.py) starts from a complete body with the first choice at every position. For a changed tooth, add the change in its first moment divided by the finished mass to the transverse center shift. Add the change in its sum of mass times radius squared to the polar moment. Balance uses the full shift, including the previous body edit. This avoids rebuilding thousands of identical atomic neighborhoods. The shortlist needs an independent check against complete assemblies and another score with the full inertia. A small difference in the last digit of the inertia can change a trajectory.

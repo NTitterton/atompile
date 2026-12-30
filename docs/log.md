@@ -4355,3 +4355,7 @@ In [Angle Transfer](angle-transfer.md#did-the-advantage-survive) the original un
 ## 2026-12-30 · Archive the unloading histories
 
 The [Rim Histories reader](rim-histories.md) covers 17 shifts in six gear bodies, with 231 states from reversing the applied load. Verified 2,492 coordinate sets containing 24,979,840 atom records on the Spark. Full and selective reads use the same atom indices and same simulation outcomes.
+
+## 2026-12-30 · Check each field against the complete gear
+
+Reversed the contact table and recovered 6,413,690 variable contributions. The largest scaled difference on 44,864 direct comparisons was 1.36 × 10⁻¹¹ or less. Rebuilt six gears to check screening for center shift and inertia. The Spark passed 32 checks before the final grid and pilot. Updated the benchmark plan to isolate angular overfitting and cold reverse starts.
