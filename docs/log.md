@@ -4913,3 +4913,7 @@ An existing CPU environment lacked a required dependency. Installed the wheel in
 ## 2026-12-30 · Move carbon on six flexible gears
 
 Finished both traversals of the 30 distinct nominations on the Spark. Seven passed both the four stiffness requirements and eight releases. Self-play found two in six attempts and Estimate one. The unmodified model, supervised designer and linear rule each found two. One loaded state failed the convergence checks and remains in the denominator. The parent of `0-0213` had failed to return. This self-play edit returned and improved stiffness by at least 2.41% in the two sectors. Only two of the eight edits that cleared the two-sector spring screen passed the flexible test. Static constraints and six familiar drawings limit what this comparison tells us. Sixty tests passed.
+
+## 2026-12-30 · All 24 loads after one carbon exchange
+
+The frozen self-play submission on the 96% rim missed the target. Supervision and both reinforcement treatments chose move 63, which passed 22 of 24. The calculation stopped on the original missed push at 1,265 pN nm and was unresolved at 1,070 pN nm in the same direction. The original model chose 6, Estimate 51 and Linear 55. All three passed 24 of 24 from a fresh zero. Three choices after seeing the screen also passed 24 of 24. The repeated Spark measurements cover seven motions of material on one parent. Recovery of a single part under quasistatic loads leaves endurance and motion open. Sixty-two checks passed.

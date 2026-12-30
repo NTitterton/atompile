@@ -111,3 +111,21 @@ When the endpoint list was reversed, the uniform-opponent and self-play choices 
 ### Shortlist frozen before the other cycles
 
 Keep 6, 51, 55 and 63. Add 11, with 3.81846 millidegrees of twist margin, 68, with a maximum residual of 1.71 × 10⁻⁷ Å after release, and 54, with the greatest remaining minimum spring stiffness among passes. Only the latter three benefited from the screen. The [distance study](rim-patch.md) asks a separate question about where the material changed.
+
+## Did the first choice fix all 24 cycles?
+
+**The self-play choice missed two cycles.** Supervision, the uniform opponent and self-play chose the same edit. Move 63 passed 22 cycles. Its negative push on sectors 0 and 4 was unresolved at 1,070 pN nm, and the solve stopped at 1,265 pN nm. That leaves the original failure unresolved and costs a second pass. Both count as failures under the agreed rule. Neither establishes a fracture.
+
+**Six other edits passed all 24 cycles** on a fresh relaxation without a preparation pulse. Three were nominated before any measurements and three were selected using the single-cycle results. The first three show that the physical improvement was available without any feedback. The unmodified model and both engineering rules found it on this drawing. This comparison tests the transfer of a stiffness policy to recovery after unloading.
+
+| How the edit was selected | Move | Passed | Smallest clearance from either twist limit, millidegrees |
+| --- | ---: | ---: | ---: |
+| Unmodified GPT-OSS | 6 | 24/24 | 0.2352 |
+| Estimated net gain | 51 | 24/24 | 0.2706 |
+| Linear predictor | 55 | 24/24 | 0.2665 |
+| All three trained methods | 63 | 22/24 | Unresolved |
+| Screened for twist margin | 11 | 24/24 | 0.2608 |
+| Screened for return distance | 68 | 24/24 | 0.2572 |
+| Screened for minimum spring stiffness | 54 | 24/24 | 0.2238 |
+
+All [168 tests](../reports/return-exchange.json) were repeated on the Spark. See [the individual states and failures](../reports/return-exchange.json.gz). The [sequence study](load-sequences.md) asks what changes when trials share a history. The [four additional repairs](steady-patch.md#did-the-repairs-hold-at-other-loads) came from inspecting the screening results. Keep them separate from the original choices.
