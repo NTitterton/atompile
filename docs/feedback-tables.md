@@ -81,3 +81,36 @@ python "$job" build --training artifacts/experiments/pair-trial \
 pin=$(sha256sum artifacts/experiments/load-feedback/manifest.json | cut -d' ' -f1)
 python "$job" audit --sha256 "$pin"
 ```
+
+## Run a designer
+
+Use [the training environment](training.md) and set `MODEL` to the Feedback Designers folder. Set `MODEL_SHA` to its trusted manifest digest. The model package includes the two sets of saved scores and twelve new adapters. The [command](../scripts/workshop/try_feedback.py) reads the recorded choices on CPU by default. It needs a matching checkout and the model package. Select the original Pair Trial weights with `--trained plain` when comparing recorded scores.
+
+```sh
+job=scripts/workshop/try_feedback.py
+set -- --folder "$MODEL" --model-sha256 "$MODEL_SHA" --index 0
+python "$job" "$@" --view informed
+python "$job" "$@" --view plain
+python "$job" "$@" --view informed --trained plain
+```
+
+Add `--live --checkpoints "$CK"` to either of the first two runs to use the new adapters with the full GPT-OSS-120B checkpoint. Keep the published batch size when checking a recorded request. For a new draft at one of the 64 mountings, replace `--index` with `--request` and a JSON file containing just `request` and `feedback` as shown by the command. Use a zero-based site, a band from 0 to 14 and 49 matching measurements from both angular phases. New inputs use a batch of one. Numerical results can change with batch size.
+
+This model scores a restricted vocabulary at 17 positions in the same causal prompt. Use the score difference from the unmodified model on that same batch, taking the subtraction in float32. A generic text generation pipeline cannot reproduce that decision by asking a series of questions.
+
+### Rebuild the model package
+
+Start with the matched training and prediction directories and a verified copy of the tables. Set `TABLE_SHA` to the trusted dataset digest and `CONTROL` to the [earlier Pair Designers package](pair-tables.md#run-a-designer). The two archived score files use `scores` for the plain prompt and `alternate` for the informed prompt. Both contain scores from both sets of weights. Each has a repeat on the same Spark.
+
+```sh
+job=scripts/workshop/export_feedback.py
+choices=$(sha256sum reports/load-feedback-choices.json | cut -d' ' -f1)
+python "$job" build --folder "$MODEL" --manifest "$TABLE_SHA" --seal "$choices" \
+  --models "$WORK/load-feedback-models" \
+  --predictions "$WORK/load-feedback-play-1" "$WORK/load-feedback-play-2"
+python "$job" audit --folder "$MODEL" --model-sha256 "$MODEL_SHA" --checkpoints "$CK"
+python scripts/workshop/feedback_replay.py --folder "$MODEL" --model-sha256 "$MODEL_SHA" \
+  --checkpoints "$CK" --controls "$CONTROL"
+```
+
+To check a published archive skip the build, add `--verify` to the audit command and `--verify reports/feedback-designers-replay.json` to the final command. The audit recreates the training trials, objectives and decision rules. The last command reloads both sets of weights on GPU and compares each of the 50 arrays against the locked score digests.

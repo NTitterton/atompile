@@ -4243,3 +4243,7 @@ The [Load Feedback reader](feedback-tables.md) keeps the same training cases as 
 ## 2026-12-30 · Repeat the spring responses on the full training inventory
 
 The two Spark traversals agreed on 996 parents, 541,980 moves and 8,671,680 response entries. Of these moves 10,456 had a direct reconstruction. All eight solver stops involved opening.0476. Keep them as failures. We paused only the launcher between traversals until the last independent range had finished, then resumed it and checked the complete inventory.
+
+## 2026-12-30 · Prepare to verify the feedback experiment with public weights
+
+Added an adapter reader, two-prompt exporter and independent archive checks. The CPU reader can recover an action without reading a trial. The planned GPU repeat uses the earlier public adapters as controls. The Spark passed 84 focused tests and skipped seven pending the test measurements, choices and releases. A test caught the new placement of the vocabulary field. The exporter now checks the original marker positions and codes against both records.
