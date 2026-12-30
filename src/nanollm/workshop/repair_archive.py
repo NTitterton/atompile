@@ -144,9 +144,7 @@ def checked(db, part, feedback, blocked, train, test):
     for pos in range(0, src.SITES[part], stride):
         buf = []
         for site in range(pos, min(pos + stride, src.SITES[part])):
-            tables = (
-                [src.w.panel(db, part, site)] if part == "train" else list(src.phases(db, site))
-            )
+            tables = list(src.phases(db, site, part))
             windows = [api.c.windows(t.sums()) for t in tables]
             for j in range(bands):
                 i = site * bands + j

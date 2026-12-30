@@ -29,6 +29,28 @@ def test_training_choices(data):
         assert rows[0]["additive"] == estimates[i, 0].tolist()
 
 
+def test_companion_training_grid(data, monkeypatch):
+    t = data.api
+    panel = t.c.Panel("train", ((),) * 256, np.full((256, 38), 746, dtype="<i4"))
+    stored = data.parent.phase_table(0, panel, "train")
+
+    class Companion:
+        @staticmethod
+        def batches(config, split, *, offset, take):
+            assert (config, split, offset, take) == ("panels", "train", 0, 256)
+            return stored.to_batches(max_chunksize=77)
+
+    monkeypatch.setitem(t.source.SITES, "train", 1)
+    windows = t.c.windows(panel.sums())
+    blocked = data.b.t.excluded()
+    probes = [data.q.Feedback.measure("0" * 16, t.c.band(windows, i), 1) for i in range(16)]
+    measured = [data.g.guess(p, blocked)[0] for p in probes]
+    (chunk,) = data.checked(Companion(), "train", probes, blocked, measured, [])
+    assert chunk[0] == "train-000"
+    assert len(chunk[1]) == 16 * 49
+    assert chunk[1]["measured"][0].as_py() == [256 * 746**2] * 8
+
+
 def test_public_commitments(data):
     if not data.grade.OUT.exists() or not data.parent.RECEIPT.exists():
         pytest.skip("Awaiting both repair and companion measurements")

@@ -49,6 +49,26 @@ def test_layout():
         p.directory(model, "unseen")
 
 
+def test_training_view():
+    costs = p.api.c
+    table = costs.Panel("train", ((),) * 256, np.full((256, 38), 146, dtype="<i4"))
+    data = p.archive.phase_table(17, table, "train")
+
+    class Store:
+        @staticmethod
+        def batches(config, split, *, offset, take):
+            assert offset == 17 * 256 and take == 256
+            return data.to_batches(max_chunksize=121)
+
+    db = p.TrainingView(Store())
+    assert p.api.w.panel(db, "train", 17).pack() == table.pack()
+    with pytest.raises(ValueError, match="training phase"):
+        list(db.batches("panels", "test", offset=17 * 256, take=256))
+    data = data.set_column(1, "phase", [[1] * 256])
+    with pytest.raises(ValueError, match="training phase"):
+        p.api.w.panel(db, "train", 17)
+
+
 def test_duplicate():
     old = p.fit.read(p.w.r.FIT)
     with pytest.raises(ValueError, match="24"):

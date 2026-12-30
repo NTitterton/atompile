@@ -252,10 +252,29 @@ def unpack(folder, root, training, choices, plan):
     return models, predictions
 
 
+class TrainingView:
+    """Adapt only the one-phase training measurements to the original reward reader."""
+
+    def __init__(self, dataset):
+        self.dataset = dataset
+
+    def batches(self, config, split, **kw):
+        for batch in self.dataset.batches(config, split, **kw):
+            if config == "panels":
+                if (
+                    split != "train"
+                    or batch.schema.names != ["site", "phase", "angle", "teeth", "ticks"]
+                    or batch.column(1).to_pylist() != [0] * batch.num_rows
+                ):
+                    raise ValueError("Expected training phase zero")
+                batch = batch.select(["site", "angle", "teeth", "ticks"])
+            yield batch
+
+
 def shared(db, ck):
     """Read the same 38 million training measurements once for both layouts."""
     original = b.sweep.verify_file(w.r.FIT, PARENT)
-    _, _, plan, actions, tiles = w.inputs(db, original, ck)
+    _, _, plan, actions, tiles = w.inputs(TrainingView(db), original, ck)
     probes = b.observations("train", digest(b.REPORT))
     if [x.pack() for x in api.questions(db, "train")] != [x.pack() for x in probes]:
         raise ValueError("Changed observations in the training archive")
