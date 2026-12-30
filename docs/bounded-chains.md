@@ -40,3 +40,11 @@ The [second protocol](../configs/bounded-chains-2.json) keeps the same 192 candi
 The second attempt stopped in the group `vault.008` through `vault.015`. An endpoint estimate exceeded the old reader's limit of one billion ppm. Checking the whole-rim estimate on each starting drawing found nine vaults with at least one potential value over that limit. These are optimistic estimates with the parent displacement held fixed. A very large value may indicate a weak starting structure or an unreliable estimate. It does not establish an improvement in any sector.
 
 The [encoding amendment](../configs/bounded-chains-3.json) keeps all candidates and the original eligibility test. It accepts larger integers while retaining the exact unbinned values for selection and the net estimate control. The prior and GPT receive the original logarithmic bins, which saturate at 999. Zero out the estimates on the separate copy passed to the force solver. As before, the solver requires only geometry. Record which selected menus would have exceeded the old input limit before reading scores.
+
+## How to read the score
+
+The simulator returns a gain in parts per million for each sector. Take the smallest on the selected grid. A gain of 2,000 means the weakest change is a 0.2% improvement. For a resolved move with weakest gain `g`, the reward is `g / (2,000 + |g|)`. The reward is therefore 0.5 at the target, zero for no gain and negative for a regression. A failed solve earns −1. The controls include choosing uniformly from all 20 moves and the best move available with the answers revealed.
+
+For each wheel, subtract the prior's reward from each of the three self-play rewards. Take the mean of those differences, then average over the 96 wheels. Use exact fractions to decide whether a wheel improved, tied or regressed. Record pass rates by individual choice as well, keeping three votes per wheel for the methods trained from three seeds. A single vote from a fixed rule contributes once per wheel. Its comparison with a learned method reuses that same vote for each seed.
+
+The [grader](../src/atompile/bounded_results.py) also separates the three families, the menus with very large endpoint estimates and the cases where no offered move could pass. A rotation changes the sectors used to evaluate an edit, while the proposal stays fixed.

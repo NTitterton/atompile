@@ -4867,3 +4867,7 @@ Prepare the original guided players and the bounded replacements on identical in
 ## 2026-12-30 · Restore the inventory writer
 
 The third pass reached all 192 screenings, but my import cleanup removed a helper used by other modules at the report writing boundary. No inventory was saved. Restore that reference and test matching and conflicting copies on the Spark before repeating both passes. No sampling or measurement rule changed.
+
+## 2026-12-30 · Freeze the transfer score
+
+The primary difference uses one mean per wheel and keeps ties exact. The secondary results identify changes caused by applying the limit and those due to training with it. A test label was corrected to include the opponent name on both sides. The synthetic 96-wheel panel and related checks passed on the Spark, 34 passed and six waiting on new artifacts.
