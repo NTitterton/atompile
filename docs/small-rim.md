@@ -114,3 +114,23 @@ The lightest passing follower moved 37.537 to 37.549 millidegrees on its four lo
 All 36 returned within both tolerances. Changing the teeth had a very small effect on deflection compared with changing the interior. The fixture constrains the entire outer rim to move as one piece. This limits what we can learn about local tooth compliance. A narrow rim can also lose contact with the other gear. We test motion separately.
 
 The Spark repeated all 324 states. The [independent check](../reports/small-rim-audit.json) examined 3,214,188 atom records and found a maximum torque discrepancy of 0.149 pN nm rounded up. No original bonds failed the distance check. Each state had two to five additional close carbon pairs, so fixed bond connectivity remains an assumption when interpreting the shape. [Recompute the qualifications](../tests/test_small_rim_results.py) from the public files.
+
+## Did the smaller gears work in motion?
+
+**No minimum-diameter drawing satisfied both the elastic requirement and the full launch test**, even for the speed controller alone. At the original shaft separation every one of the 36 smaller assemblies missed every paired start. Moving the shafts 0.218 nm closer recovered 683 of the 2,304 paired starts. Just seven used steady torque.
+
+Count a start once and require success at **both** time steps. Each drawing gets 32 starts per drive. All rows use the same nominal brake setting of 925 pN nm. The first two rows include drawings above the original mass budget. The final row compares the original teeth on the same interior.
+
+| Drawings and mounting | Passing with speed control | Passing with steady torque |
+| --- | ---: | ---: |
+| All 36 smaller, original axes | 0 / 1,152 | 0 / 1,152 |
+| All 36 smaller, closer axes | 676 / 1,152 | 7 / 1,152 |
+| 18 compliant smaller, closer axes | 360 / 576 | 3 / 576 |
+| Lightest compliant smaller, mask 975, closer axes | 7 / 32 | 1 / 32 |
+| Same interior, reference teeth 963, original axes | 31 / 32 | 24 / 32 |
+
+Only `972.240317-refresh-434` passed all 32 speed-controlled starts on the closer mounting. The minimum mean torque over those starts and time steps was 888.232 pN nm. Its interior bent **too far** in the elastic test. It missed every steady-torque start. The best compliant drawings under speed control, `716.240317-refresh-296` and `972.240317-refresh-296`, each passed 30 of 32 and again missed every steady-torque start.
+
+The closer mounting avoided every collision stop in this sweep. All 2,304 steady-torque integrations at the closer setting completed. Only seven **pairs** met the acceptance criteria. A completed run alone tells us little about the ability to drive the brake.
+
+Both the 90% and 100% mass budgets have empty joint leaderboards. The [final scores](../reports/small-rim.json) include all mounting and interior comparisons. The [launch archive](../reports/small-rim-drives.json.gz) and [receipt](../reports/small-rim-drives.json) cover 9,728 integrations and 3,180,486,783 steps per complete pass. The Spark repeated all 9,728 exactly, including the 256 earlier control trajectories. This rules out those particular drawings at these two settings. Other tooth cuts, installations and interiors remain open.

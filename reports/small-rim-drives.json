@@ -1,0 +1,29 @@
+{
+  "version": "small-rim-drives-v1",
+  "plan": "dff55d11eb916eb7e419fe14ceeec2d44ea99e083eaf40dfd6994d3cd05f1eb3",
+  "protocol": "dcfc87a8e792172150839413464c05bd3286d50950a5ba6e3614ed0162f42648",
+  "kernels": {
+    "speed": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1",
+    "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+    "contacts": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2"
+  },
+  "load_pN_nm": 925,
+  "source": {
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "nanollm.gears.carve": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+    "nanollm.workshop.five_loads": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8",
+    "nanollm.workshop.tooth_rows": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+    "nanollm.gears.parts": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+    "nanollm.gears.tandem": "95fe21eb37bca78810c7553aa3668c394316725df1a82ce3ebd3baf4c063f717",
+    "nanollm.transmission.torque": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+    "nanollm.workshop.small_rim": "cf9ca766aac7baf020be08b637a15e72f431afddfd2fc6529315e902ff23be31",
+    "nanollm.workshop.small_rim_drive": "7b2e28ad5e109e03e71c8b43e1fa6941d4dc7ec5bd01a3fa33bc8f9ef2b5d02e",
+    "atompile.five_loads": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909"
+  },
+  "groups": 1216,
+  "launches": 9728,
+  "prior": 256,
+  "steps": 3180486783,
+  "repeated": 9728,
+  "payload": "08023d3486bb27fbe049edbc1fb246c85203bcfcf336797174dd5b4fbd21b7f1"
+}

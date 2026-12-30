@@ -4439,3 +4439,7 @@ The [single-cycle grader](return-exchange.md#repeat-the-force-tests) reproduced 
 ## 2026-12-30 · Rebuild the public load results
 
 Verified every atomic record from [Rim Limits](https://huggingface.co/datasets/nicktitterton/atompile/tree/rim-limits) and [Loaded Mesh](https://huggingface.co/datasets/nicktitterton/atompile/tree/loaded-mesh) after anonymous downloads. The isolated wheel initially lacked the optional ASE extra. The base wheel reproduced the grade, and the environment with ASE 3.30.0 also recovered forces on all 15,792 calibration sites. The updated guide agreed on 1,625 transfers at each display size. The supplemental index now lists 50 data releases and 18 model releases.
+
+## 2026-12-30 · Separate bending from driving a load
+
+All 9,728 [Small Rim integrations](small-rim.md#did-the-smaller-gears-work-in-motion) agreed across passes. With smaller teeth no start worked at both steps on the original mounting. Moving the axes 0.218 nm closer recovered 676 of 1,152 speed-controlled starts and seven under steady torque. No minimum-diameter gear met both requirements. Passed all 71 related checks on the Spark.
