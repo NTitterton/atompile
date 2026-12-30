@@ -88,3 +88,25 @@ The two GPT-OSS runs gave identical scores for every endpoint. Both trained meth
 | 39 | 64 | Fixed prior | 20,624 | −1.918 |
 
 The [complete ballot](../reports/trim-exchange-choices.json) fixes the seven distinct drawings before the first AIREBO run on the proposed changes. Only two have a positive predicted margin. The window in the spring calculation is a forecast. The physical comparison also requires recovery after unloading.
+
+## Can the trained designers repair either trim?
+
+**Neither trained policy repaired a gear.** At step 34 their shared choice recovered 37+ but still twisted too far in both directions on diameter 26. At step 39 it lost 37+ and gained no other direction. Both results include every nominated move from the [locked votes](../reports/trim-exchange-choices.json).
+
+Only **move 42 at step 34** passed all eight pushes and releases. The two simplest methods chose it. It saves 33.677 Da against the regular Ring 90 drawing, which failed all eight tests, and 122.126 Da against [step 33](trim-service.md#which-cuts-passed-at-1070-pn-nm), which passed all eight. The margin on peak twist was 0.296 millidegrees.
+
+| Cut and move | Proposed by | Passed of eight | Valid returns | Peak resolved twist, millidegrees |
+| --- | --- | ---: | ---: | ---: |
+| 34 unchanged | Control | 5 | 7 | 55.569 |
+| 34 → 42 | Fixed prior and net estimate | 8 | 8 | 39.704 |
+| 34 → 123 | Both trained methods | 6 | 8 | 40.198 |
+| 34 → 163 | Full spring search | 6 | 7 | 40.032 |
+| 39 unchanged | Control | 6 | 8 | 41.147 |
+| 39 → 29 | Full spring search | 6 | 8 | 41.186 |
+| 39 → 40 | Net estimate | 5 | 8 | 41.494 |
+| 39 → 60 | Both trained methods | 5 | 8 | 41.203 |
+| 39 → 64 | Fixed prior | 5 | 8 | 41.219 |
+
+Moves 42 and 163 both restore the six sites 1562, 1563, 1565, 1566, 1573 and 1575. The difference is where they remove six carbons. Move 42 removes 1008, 1009, 1020, 1276, 1277 and 1279. Move 163 removes 2856, 2857, 2862, 2866, 2867 and 2871. The full spring search preferred 163. The force calculation found too much twist on 26+ and an unresolved loaded state on 37+. Even though the unloading solver finished, that unresolved trial earns no return credit.
+
+The [complete record](../reports/trim-exchange.json) covers 56 signed measurements, each repeated in reverse traversal. Its top-level `decision.passed` and `decision.repaired` count self-play outcomes. The per-method comparisons retain the success of the other methods. Only seven of the 247 possible exchanges had a force calculation. These tests say nothing about rotation or endurance.

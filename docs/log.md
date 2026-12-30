@@ -5037,3 +5037,7 @@ The earlier winner lost one return at 1,070 pN nm. Both cut paths meet at [step 
 ## 2026-12-30 · Play the actual launch
 
 Reproduced all 14 recorded quantities over each step of 36 rigid launches for the [offline gallery](../site/README.md#read-a-launch) on the Spark. The 18,468 displayed samples keep the timing, signed angles and work from the finer step. Thirty-four launches passed on both steps. A moving Ring 94 with uniform teeth missed the speed limit twice. Free 98 from rest missed only on the coarser step. The offline browser checks covered both renderers, every sampled launch and all 336 static grades. Reopened all 21 downloads and checked each atom and bond. All 25 focused tests passed.
+
+## 2026-12-30 · A six-carbon exchange beat the mass target
+
+At 122,294.479 Da, [exchange 42](trim-exchange.md#can-the-trained-designers-repair-either-trim) raised step 34 from five successful signs to eight. It saved 33.677 Da against Ring 90 at the same envelope. The fixed prior and the net estimate both proposed it. Both GPT-OSS training methods instead picked 123, with six passes. They lost one pass on step 39. None of the four tested step 39 changes repaired that drawing. The Spark repeated all 56 signed trials on seven selected shapes. A loaded state on move 163 did not resolve and counts as a failure. All 37 focused checks passed.
