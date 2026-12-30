@@ -4297,6 +4297,118 @@ def tooth_directions(folder, reports, record, receipt):
         raise ValueError("Different duty-cycle scores or full-gear measurements")
 
 
+def rim_signals(folder, reports, record, receipt):
+    rules = ("warm-rim", "shared-load", "rim-arcs", "sector-flex")
+    docs = (
+        "warm-rim-plan",
+        "warm-rim-audit",
+        "warm-rim",
+        "shared-load-plan",
+        "shared-load",
+        "rim-arcs-plan",
+    )
+    paths = {
+        **{"rules-" + k + ".json": Path("configs") / (k + ".json") for k in rules},
+        **{k + ".json": reports / (k + ".json") for k in docs},
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {k: digest(reports / k) for k in ("shared-load.json.gz", "warm-rim-samples.jsonl.gz")}
+    scripts = rebuild_digests("""
+        atompile.rim_signals atompile.rim_traces atompile.gear_states atompile.warm_rim
+        atompile.shared_states atompile.rim_recovery atompile.rim_arcs atompile.shared_load
+        atompile.free_states atompile.rim_responses nanollm.workshop.signal_rows
+        nanollm.workshop.shared_load nanollm.workshop.response_points nanollm.workshop.warm_steps
+        nanollm.workshop.warm_starts nanollm.workshop.warm_rim nanollm.workshop.elastic_archive
+        nanollm.workshop.elastic_points nanollm.workshop.body_archive nanollm.rival.package
+        nanollm.gears.turn_live
+    """)
+    h = read(paths["warm-rim.json"])
+    t = read(paths["warm-rim-audit.json"])
+    s = read(paths["shared-load.json"])
+    proof = read(reports / "rim-signals-audit.json")
+    states = s["loads"] - s["status"].get("stopped", 0) + s["releases"]
+    rows = t["matched_files"] - t["endpoints"]
+    n = proof["counts"]["samples"]["transient"]
+    counts = dict(
+        rotors=dict(geometry=4),
+        starts=dict(transient=3, shared=3),
+        plans=dict(settings=2),
+        branches=dict(transient=rows),
+        samples=dict(transient=n),
+        cycles=dict(shared=15),
+        loads=dict(shared=30),
+    )
+    if t["endpoints"]:
+        counts["endpoints"] = dict(transient=t["endpoints"])
+    if states:
+        counts["states"] = dict(shared=states)
+    details = dict(
+        package=digest(Path("src/nanollm/workshop/signal_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+        counts=counts,
+    )
+    trials = {
+        k: dict(
+            correct=v["correct"],
+            directions=v["directions"],
+            preparations=v["starts"],
+            both=v["both"],
+        )
+        for k, v in h["primary"].items()
+    }
+    heat = dict(
+        endpoints=t["endpoints"],
+        sites=t["endpoint_bytes"] // 72,
+        observer=trials,
+        steps=h["completed_steps"],
+    )
+    free = dict(
+        states=states,
+        unique=proof["shared"]["unique"],
+        sites=proof["shared"]["sites"],
+        assignments=s["unique"],
+        loads=s["loads"],
+        returns=s["returns"],
+        passed=s["passed"],
+    )
+    links = dict(lighter="previous", reinforced="reinforced")
+    if (
+        record != dict(**receipt, **details, card=digest(Path("cards/rim-signals.md")))
+        or proof
+        != dict(
+            **details,
+            dataset=receipt["sha256"],
+            matches=links,
+            transient=heat,
+            shared=free,
+            states=heat["endpoints"] + states,
+            atom_records=heat["sites"] + free["sites"],
+        )
+        or read(folder / "manifest.json")["counts"] != counts
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+        or t["endpoints"] != h["endpoints"]
+        or t["endpoint_bytes"] != heat["sites"] * 72
+        or len(h["cases"]) != 33
+        or set(trials) != {"stock", "lighter", "reinforced"}
+        or any(t["directions"] != 16 or t["preparations"] != 8 for t in trials.values())
+        or s["loads"] != 30
+        or s["unique"] != 12
+        or not 0 <= free["unique"] <= states
+        or not 9134 * states <= free["sites"] <= 9298 * states
+        or not rows <= n <= 151 * rows
+        or h["samples"] != raw["warm-rim-samples.jsonl.gz"]
+        or s["raw"] != raw["shared-load.json.gz"]
+        or h["plan"] != sources["warm-rim-plan.json"]
+        or s["plan"] != sources["shared-load-plan.json"]
+    ):
+        raise ValueError("Different transient or shared force records")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -4312,6 +4424,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "rim-signals": read(reports / "rim-signals-dataset.json"),
         "tooth-directions": read(reports / "tooth-directions-dataset.json"),
         "machine-practice": read(reports / "machine-practice-dataset.json"),
         "gear-rims": read(reports / "gear-rims-dataset.json"),
@@ -4423,6 +4536,7 @@ def index(root, reports):
     tooth_directions(
         root / "tooth-directions", reports, records["tooth-directions"], out["tooth-directions"]
     )
+    rim_signals(root / "rim-signals", reports, records["rim-signals"], out["rim-signals"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

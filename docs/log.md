@@ -4595,3 +4595,7 @@ The [restart check](same-temperature.md#reproduce-the-drive-comparison) recovere
 ## 2026-12-30 · A stronger training opponent changes about one edit in ten
 
 The [twelve new policies](best-reply.md#which-proposals-changed) chose 95 distinct gear patterns over the 960 requests. Best reply changed 580 of 5,760 proposals relative to self-play, pooling both prompts. Store all choices before grading. The two traversals agreed exactly on the Spark. There were 40 passing tests and three waiting for grades.
+
+## 2026-12-30 · Try a hidden torque on the public measurements
+
+The [Rim Signals branch](https://huggingface.co/datasets/nicktitterton/atompile/tree/rim-signals) and the [offline exercise](../examples/benchmark/README.md#guess-a-torque-direction) are public. Both archived states and anonymous downloads reproduced all observer scores on the Spark. The public guide now lists 789 splits, with 1,726 transfer checks. All 96 directory tests and 98 exercise checks passed. Tested all 48 directions, all 24 reveals and the review controls at phone and wider sizes. The three source paths generated the same 138,924 bytes.

@@ -1,5 +1,5 @@
 {
-  "registry": "dbb8054a6643ccbef3e7f8d077f78a08624699acaa4d30a7c84be21393201e7a",
+  "registry": "43457f2bbfc9be145ba29e7edea6350d60328e27a0f61c1ab8a2864ef6cabb73",
   "script": "d4d57dc7ee5b8ac02f70111a7a6fc53bfa4d475bb7517421c0e869a44aa65f37",
   "checks": {
     "robust": {
@@ -90,6 +90,16 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "rim-signals": {
+      "archive": "4bf1775fd3d0abb80a6bbcb90f6bfb5776ab3e4c",
+      "public": "a380a51ce12ef5ec1110517db63f810314df7168",
+      "files": 47,
+      "bytes": 117317852,
+      "git": 15,
+      "lfs": 32,
+      "manifest": "17b824acfe95ab1982a3f3bfe1aaf7d269aa5155d51dbff9a442be385a88e77d",
       "license_file": "LICENSE.md"
     },
     "tooth-directions": {

@@ -498,7 +498,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 53 additional datasets and 18 experimental model releases. The Spark verified all 4,035 files, 16,666,970,816 bytes. These folders live under `artifacts/experiments`. The datasets occupy 15,520,138,830 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 54 additional datasets and 18 experimental model releases. The Spark verified all 4,082 files, 16,784,288,668 bytes. These folders live under `artifacts/experiments`. The datasets occupy 15,637,456,682 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -549,6 +549,7 @@ The [research index](../reports/experiments.json) covers 53 additional datasets 
 | [gear-rims](gear-rims.md#from-the-released-tables) | 60 distinct followers with size, stationary contact and rigid launch comparisons | Compare [diameters](small-rim.md), [edit the teeth](mixed-teeth.md) or reconstruct rotors without a CAD installation |
 | [machine-practice](practice-tables.md#download-only-the-questions) | 384 original questions, 288 reordered prompts and 19,488 recorded decisions | Try [seven practice events](machine-practice.md) and recompute the physical results and score of each entrant |
 | [tooth-directions](reversible-teeth.md#choose-your-own-mix) | 500,192 signed local errors, 27,851 competitive designs and the exact optima for every directional mix | [Choose a direction mix](reversible-teeth.md#choose-your-own-mix) or compare the same drawing at three spacings |
+| [rim-signals](rim-signals.md#guess-the-sign) | 33 sets of moving-rim simulations and 15 assignments of static force | Read [short traces](warm-rim.md) or compare [several contact regions](shared-load.md) on the same gear |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |
 | [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |

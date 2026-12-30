@@ -62,3 +62,14 @@ The fixed 4 ps fit tied the late reading. Both found **26 of 48 directions** and
 Gains and losses compare each observer with the late mean on identical starts. When one seed index is omitted across all three gears, the 4 ps rule gains one pair twice, loses one pair twice and ties four times. On the three cold starts it found all six signs at both integration steps. On the first heated preparation of each gear it found three of six at both steps, without separating any pairs.
 
 The 4.52 ps comparison did better on these traces. Choosing that period after seeing the answers would give an optimistic estimate of the selected rule. Keep it as a candidate for new preparations. Changing the observer also leaves the [energy warnings](warm-rim.md#how-stable-were-the-numbers) unresolved. [Inspect the per-trace predictions](../reports/torque-reading.json).
+
+## Try one reading at a time
+
+The [offline exercise](../examples/benchmark/README.md#guess-a-torque-direction) shows the unloaded curve only after a choice. The [generator](../scripts/workshop/guess_torque.py) checks the original observations and both observers. Rebuild the same file with the public [Rim Signals tables](rim-signals.md#guess-the-sign) or the original sampled histories. It rounds the angle display data to one millionth of a millidegree. Both observers use the full readings.
+
+```sh
+python scripts/workshop/guess_torque.py --verify
+python scripts/workshop/guess_torque.py --tables "$ROOT" --verify
+```
+
+A [timestep follow-up](same-temperature.md) uses the same three first-seed starts to separate the effects of changing the preparation from changing the drive.

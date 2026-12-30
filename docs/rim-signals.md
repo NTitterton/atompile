@@ -15,7 +15,17 @@ Both setups use an isolated H16. S8 contributes to the quoted mass. The transien
 
 ## Guess the sign
 
-The examples use the [Rim Signals reader](../src/atompile/rim_signals.py) with the verified snapshot from the build below. Set `ROOT` to this snapshot and `DATA` to the trusted SHA-256 of its manifest. The three tables needed here are `plans/settings`, `branches/transient` and `samples/transient`.
+[Try it on 24 simulated traces](../examples/benchmark/README.md#guess-a-torque-direction) or [review the two angle rules](torque-reading.md#did-fitting-the-curve-help). Each attempt uses one random sign per heated start. The published comparison includes both signs at every start.
+
+Get the [public rim-signals tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/rim-signals) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py rim-signals
+export ROOT=artifacts/experiments/rim-signals
+export DATA=17b824acfe95ab1982a3f3bfe1aaf7d269aa5155d51dbff9a442be385a88e77d
+```
+
+The examples use the [Rim Signals reader](../src/atompile/rim_signals.py) with a verified copy of the data. Set `ROOT` to this snapshot and `DATA` to the trusted SHA-256 of its manifest. The three tables needed here are `plans/settings`, `branches/transient` and `samples/transient`.
 
 ```python
 import os
@@ -75,7 +85,7 @@ for info, state in rim_signals.load_points(db):
 
 ## Build from both studies
 
-These two sets of runs are in progress. The [packager](../scripts/workshop/pack_signals.py) requires both completed measurement and repeat inventories and their published scalar records. For the temperature study use the original starting files under the paths in the [thermal inventory](../reports/warm-rim-plan.json), followed by `warm-rim/measure` and `warm-rim/repeat` under the same directory. Add `rim-arcs` and `shared-load`, with their own first and second passes.
+The [packager](../scripts/workshop/pack_signals.py) requires both completed measurement and repeat inventories and their published scalar records. For the temperature study use the original starting files under the paths in the [thermal inventory](../reports/warm-rim-plan.json), followed by `warm-rim/measure` and `warm-rim/repeat` under the same directory. Add `rim-arcs` and `shared-load`, with their own first and second passes.
 
 ```sh
 python scripts/workshop/pack_signals.py build --root "$STATES" --folder "$ROOT"

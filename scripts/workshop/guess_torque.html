@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Which way was the push? · AtomPile</title>
+<style>
+:root {
+  color-scheme:light dark;
+  --paper:light-dark(#f9f9f6,#171a1a); --ink:light-dark(#172926,#e6eeeb);
+  --dim:light-dark(#52635e,#b4c3bd); --rule:light-dark(#c7d3cf,#45534f);
+  --signal:light-dark(#00676b,#7fe0d4); --other:light-dark(#a9431f,#ffac80);
+  --steady:light-dark(#555a69,#c6c6d7); --shade:light-dark(#e7efe9,#263832);
+  --hot:light-dark(#d6e8e2,#305249); --bright:light-dark(#fcfdfb,#202726);
+}
+* {box-sizing:border-box}
+body {margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 system-ui,sans-serif}
+main {max-width:900px; margin:auto; padding:26px clamp(14px,4vw,42px) 46px}
+h1,h2,p,figure {margin:0} h1 {font-size:clamp(26px,5vw,43px); font-weight:580; letter-spacing:-.045em; line-height:1.12; margin:21px 0 10px}
+h2 {font-size:1.07rem; font-weight:630; letter-spacing:-.016em}
+header,.row,.answers,.scores {display:flex; align-items:center; justify-content:space-between; gap:8px 20px; flex-wrap:wrap}
+header,small,footer,summary,.caption {font-size:.88rem; color:var(--dim)}
+header,output,.number,.scores,button {font-variant-numeric:tabular-nums}
+header {padding-bottom:13px; border-bottom:1px solid var(--rule); font-weight:550}
+header b {color:var(--signal); font-weight:680}
+.intro {max-width:680px; color:var(--dim); margin-bottom:26px}
+figure {background:var(--bright); border-block:1px solid var(--rule); padding:15px 0 10px}
+figure .row, .key {padding:0 12px}
+canvas {width:100%; display:block; touch-action:pan-y; margin:5px 0}
+.key {display:flex; flex-wrap:wrap; gap:6px 20px; font-size:.9rem}
+.key b {font-weight:560}
+.real {color:var(--signal)}
+.null {color:var(--steady)}
+.twin {color:var(--other)}
+.key span::before {content:""; display:inline-block; width:17px; vertical-align:middle; border-top:3px solid; margin-right:6px}
+.key .null::before {border-top-style:dashed}
+.key .twin::before {border-top-style:dotted}
+.key b::before {content:" "; white-space:pre}
+#timing {display:grid; grid-template-columns:max-content minmax(40px,1fr); gap:16px; align-items:center; margin:0 12px; min-height:42px}
+input {width:100%; min-height:38px; margin:0; accent-color:var(--signal)}
+label, .key {font-variant-numeric:tabular-nums}
+button,select {display:inline-block; background:var(--bright); color:inherit; border:1px solid var(--rule); border-radius:9px; min-height:46px; padding:10px 18px; font:inherit; font-weight:580; max-width:100%}
+button:hover,button:focus-visible,select:hover {background:var(--shade); border-color:var(--signal)}
+button:active {background:var(--hot)}
+button.primary {background:var(--ink); color:var(--paper); border-color:var(--ink)}
+button.primary:hover {background:var(--signal); border-color:var(--signal)}
+button:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible {outline-offset:4px}
+#guess {margin:19px 0}
+.choices {display:flex; gap:9px; flex-wrap:wrap}
+.choices button {flex:1 1 8rem; display:flex; align-items:center; justify-content:center; gap:8px}
+.choices i {font-size:25px; line-height:1; font-style:normal}
+#reveal {margin:18px 0}
+#outcome {font-size:1.18rem; font-weight:640; letter-spacing:-.018em}
+#reading {margin:8px 0 12px; max-width:690px}
+#footnote {margin-top:12px}
+.scores {font-size:.94rem; border-block:1px solid var(--rule); padding:12px 0; justify-content:start}
+.scores b {margin-left:6px}
+details {margin-top:17px} summary {cursor:default; font-weight:550}
+details p {max-width:730px; margin:12px 0}
+code,pre {font-size:.8rem; white-space:pre-wrap; overflow-wrap:anywhere}
+footer {padding-top:8px} footer p {margin-top:10px}
+[hidden]{display:none!important}
+@media(max-width:540px){
+  main {padding-top:18px}
+  body {font-size:15px}
+  .choices, .answers button.primary {width:100%}
+  .intro {margin-bottom:16px}
+  .key {font-size:.84rem; gap:5px 14px}
+  .scores {gap:8px 14px}
+  #timing {gap:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b>AtomPile · Rim signals</b><span id="counter">1 of 24</span></header>
+<h1>Which way was the push?</h1>
+<p class="intro">The gear was already moving when the load arrived. Guess the direction of the applied torque from the first 1.5 picoseconds of motion. Positive angles turn counterclockwise.</p>
+<noscript>Open this exercise with JavaScript enabled to inspect the measured traces.</noscript>
+<figure>
+<div class="row"><h2>Rim displacement</h2><small>Millidegrees</small></div>
+<canvas id="chart" role="img" aria-label="Displacement since the load began"></canvas>
+<div id="timing"><label for="time">Time <output id="ps" for="time">1.50 ps</output></label><input id="time" type="range" min="0" max="150" value="150" step="1" aria-describedby="values"></div>
+<div class="key" id="values">
+<span class="real">Observed<b id="at"></b></span>
+<span class="null" id="null" hidden>Unloaded<b id="unloaded"></b></span>
+<span class="twin" id="twin" hidden>Opposite push<b id="opposite"></b></span>
+</div>
+</figure>
+<section class="answers" id="guess" aria-label="Choose a torque direction">
+<h2>Applied torque</h2>
+<div class="choices">
+<button id="neg"><i aria-hidden="true">↻</i> Negative</button>
+<button id="pos"><i aria-hidden="true">↺</i> Positive</button>
+</div>
+</section>
+<section id="reveal" hidden>
+<div class="answers">
+<div><div id="outcome" aria-live="polite"></div><p class="caption" id="gear"></p></div>
+<button id="next" class="primary">Next start →</button>
+</div>
+<p id="reading"></p>
+<p class="caption" id="methods"></p>
+</section>
+<div class="scores" id="scores" hidden>
+<span>You <b id="mine"></b></span>
+<span>Late mean <b id="late"></b></span>
+<span>4 ps fit <b id="fit"></b></span>
+</div>
+<div id="review" hidden>
+<p id="footnote">You have tried all 24 starts. Review your choices below. Each answer uses one randomly chosen sign from a different start.</p>
+<div class="answers" style="margin-top:10px"><label for="case">Review start</label><select id="case"></select></div>
+</div>
+<details>
+<summary>How to read the traces</summary>
+<p>Each trace comes from a simulated diamond gear after a brief 300 K bath. The hub is fixed. The rim turns as a unit, while atoms between hub and rim can move individually. The torque switches to +1,000 or −1,000 pN nm at time zero. No heat bath acts during the reading.</p>
+<p>Each curve starts at zero displacement. Dots on different curves mark the same time. Drag the time control or use its arrow keys to read samples 0.01 ps apart. The shaded interval marks the last 40 samples. The late mean uses their average displacement. A second observer fits a 4 ps torsional oscillation to the full curve. Neither gets a second trace.</p>
+<p>After you choose, the two other trajectories from the same positions and velocities appear. Compare the observed displacement to where the gear would have gone without the push. The scale expands when needed. The unloaded and opposite trials are for explanation only.</p>
+</details>
+<footer>
+<details>
+<summary>Experiment limits and credits</summary>
+<p>This is a separate practice exercise. One random sign is shown per heated start in random order. Scores compare all three observers on your particular selection. Reloading opens a new run. All choices stay on this page.</p>
+<p>In the underlying experiment 41 of 48 heated sign trials triggered an energy warning. The sampled difference in energy imbalance from the unloaded run reached the magnitude of mean torque work. These short simulations cannot establish equilibrium or real device performance.</p>
+<p>AtomPile Rim Signals · Nick Titterton, 2026 · CC BY 4.0. Based on edited Diamond Machine Parts drawings by Tom Moore.</p>
+<p>Manifest SHA-256 <code id="digest"></code></p>
+<pre>{{NOTICE}}</pre>
+</details>
+</footer>
+</main>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+"use strict"
+const $ = id => document.getElementById(id)
+const data=JSON.parse($("data").textContent)
+const names={stock:"Uncut",lighter:"Earlier lightweight",reinforced:"Five chains restored"}
+const fmt=(z,d=2)=>(z>0?"+":z<0?"−":"")+Math.abs(z).toFixed(d)
+const label=x=>x>0?"positive":x<0?"negative":"no decision"
+const load=sign=>sign>0?"positive":"negative"
+const deck=data.cases.map(r=>({r,sign:Math.random()<.5?1:-1}))
+for(let i=deck.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  const v=deck[i];deck[i]=deck[j];deck[j]=v
+}
+let index=0
+const answers=[]
+const active=()=>deck[index]
+const measured=()=>active().r.curves[load(active().sign)]
+const solved=()=>index<answers.length
+function signals(){
+  const v=[{row:measured(),color:"signal",id:"at",dash:[]}]
+  if(solved()){
+    v.push({row:active().r.curves.zero,color:"steady",id:"unloaded",dash:[7,4]})
+    v.push({row:active().r.curves[load(-active().sign)],color:"other",id:"opposite",dash:[2,5]})
+  }
+  return v
+}
+function bounds(curves){
+  const values=curves.flatMap(c=>c.row.y)
+  const lo=Math.min(...values),hi=Math.max(...values),range=hi-lo
+  const step=[1,2,5,10,20,25,40,50,75,100,150,200,300,500].find(n=>n*5>=range)||1000
+  const a=Math.floor((lo-.025*range)/step)*step,b=Math.ceil((hi+.025*range)/step)*step
+  return {a,b,step}
+}
+function chart(){
+  const canvas=$("chart"), w=Math.max(220,Math.floor(canvas.getBoundingClientRect().width))
+  const h=w<455?231:288
+  const ratio=Math.min(2,Math.max(1,window.devicePixelRatio||1))
+  canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);canvas.style.height=h+"px"
+  const c=canvas.getContext("2d")
+  c.scale(canvas.width/w,canvas.height/h)
+  const memo={}
+  const color=name=>{
+    if(memo[name])return memo[name]
+    // Resolve light-dark() with the same browser theme used for the text.
+    const probe=document.createElement("span")
+    probe.style.color="var(--"+name+")"
+    document.body.appendChild(probe)
+    const value=getComputedStyle(probe).color
+    probe.remove()
+    memo[name]=value
+    return value
+  }
+  const i=Number($("time").value), qs=signals(), {a,b,step}=bounds(qs)
+  const x=j=>47+(w-70)*j/150
+  const y=z=>18+(h-57)*(b-z)/(b-a)
+  const line=(x1,y1,x2,y2,ink,width=1)=>{
+    c.strokeStyle=color(ink);c.lineWidth=width
+    c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()
+  }
+  c.fillStyle=color("bright");c.fillRect(0,0,w,h)
+  c.fillStyle=color("shade");c.fillRect(x(110.5),y(b),x(150)-x(110.5),y(a)-y(b))
+  c.font="12px system-ui,sans-serif"; c.textAlign="right";c.textBaseline="middle"
+  for(let z=a;z<=b;z+=step){
+    line(x(0),y(z),x(150),y(z),z===0?"dim":"rule",z===0?1.2:.7)
+    c.fillStyle=color(z===0?"ink":"dim"); c.fillText(fmt(z,0),x(0)-7,y(z))
+  }
+  c.fillStyle=color("dim")
+  for(let t=0;t<=150;t+=w<510?50:25){
+    c.textAlign=t===150?"right":"center"
+    c.fillText((t/100).toFixed(t%50?2:1)+(t===150?" ps":""),x(t),h-18)
+  }
+  c.setLineDash([2,3]);line(x(i),y(a),x(i),y(b),"dim");c.setLineDash([])
+  for(const item of [...qs].reverse()){
+    c.strokeStyle=color(item.color);c.lineWidth=item.id==="at"?2.6:1.9;c.lineJoin="round";c.lineCap="round";c.setLineDash(item.dash)
+    c.beginPath()
+    item.row.y.forEach((z,j)=>j?c.lineTo(x(j),y(z)):c.moveTo(x(j),y(z)))
+    c.stroke();c.setLineDash([])
+    c.fillStyle=color(item.color)
+    c.beginPath();c.arc(x(i),y(item.row.y[i]),item.id==="at"?4:3.4,0,2*Math.PI);c.fill()
+    $(item.id).textContent=fmt(item.row.y[i])
+  }
+  $("ps").textContent=(i/100).toFixed(2)+" ps"
+  $("time").setAttribute("aria-valuetext",$("ps").textContent+", "+$("values").innerText)
+  const shown=qs[0].row.y
+  canvas.setAttribute("aria-label","Observed displacement ranges from "+fmt(Math.min(...shown))+" to "+fmt(Math.max(...shown))+" millidegrees. Final displacement "+fmt(shown[150])+". Use the time control to read each sample.")
+}
+function score(){
+  const total=answers.length
+  $("scores").hidden=total===0
+  const results=answers.map((answer,i)=>{
+    const {r,sign}=deck[i],v=r.curves[load(sign)]
+    return {mine:answer===sign,late:Math.sign(v.late)===sign,fit:Math.sign(v.fit)===sign}
+  })
+  for(const k of ["mine","late","fit"]){
+    $(k).textContent=results.filter(row=>row[k]).length+" / "+total
+  }
+}
+function display(){
+  const visible=solved(),over=answers.length===deck.length
+  $("counter").textContent="Start "+(index+1)+" of "+deck.length
+  $("guess").hidden=visible
+  $("reveal").hidden=$("twin").hidden=$("null").hidden=!visible
+  $("review").hidden=!over;$("next").hidden=over
+  if(visible){
+    const {r,sign}=active(), correct=answers[index]===sign
+    const q=measured(),base=r.curves.zero.late
+    $("outcome").textContent=(correct?"Correct":"You chose "+label(answers[index]))+". The push was "+label(sign)+"."
+    $("gear").textContent=names[r.gear]+" · Preparation "+r.seed+" · "+fmt(1000*sign,0)+" pN nm"
+    $("reading").textContent="The late mean was "+fmt(q.late)+" millidegrees. Without the push the gear moved "+fmt(base)+". The push changed the reading by "+fmt(q.late-base)+" millidegrees."
+    $("methods").textContent="The late mean predicted "+label(q.late)+". The 4 ps fit predicted "+label(q.fit)+"."
+  }
+  if(over)$("case").value=String(index)
+  score();chart()
+}
+function decide(direction){
+  if(solved())return
+  answers.push(direction)
+  $("case").add(new Option("Start "+(index+1)+" · "+names[active().r.gear],String(index)))
+  display()
+  if($("next").hidden)$("case").focus()
+  else $("next").focus()
+}
+$("digest").textContent=data.manifest
+$("pos").onclick=()=>decide(1)
+$("neg").onclick=()=>decide(-1)
+$("next").onclick=()=>{
+  if(!solved()||index+1>=deck.length)return
+  index++;$("time").value="150"
+  for(const k of ["outcome","gear","reading","methods","unloaded","opposite"])$(k).textContent=""
+  display();$("neg").focus()
+}
+$("case").onchange=()=>{
+  const i=Number($("case").value)
+  if(answers.length===deck.length&&Number.isInteger(i)&&i>=0&&i<deck.length){index=i;display()}
+}
+$("time").oninput=chart
+display()
+new ResizeObserver(chart).observe($("chart").parentElement)
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",chart)
+</script>
+</body>
+</html>
