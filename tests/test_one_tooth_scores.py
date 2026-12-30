@@ -94,5 +94,10 @@ def test_release():
         pytest.skip("Awaiting both sets of submissions and measured scores")
     doc = m.b.sweep.verify_file(m.OUT, m.digest(m.OUT))
     assert m.grade(
-        doc["choices"], doc["observations"], [doc["related"][k] for k in q.ORDERS], None, True, 0
+        doc["choices"],
+        doc["observations"],
+        [doc["related"][k] for k in q.ORDERS],
+        root=None,
+        verify=True,
+        reserve=1,
     ) == m.digest(m.OUT)

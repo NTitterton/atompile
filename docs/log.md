@@ -3953,3 +3953,9 @@ Before grading either experiment, two reads on the Spark agreed on all 1,290,240
 ## 2026-12-30 · Add the diameter transfers to Balanced Gears
 
 The [fifth split](balanced-gears.md#which-smaller-gears-still-meet-the-limits) now takes the inventory to 209 assignments on 123 distinct follower drawings. Checked the atom mapping to the intact rotor, center shifts, all 17 control histories and recovery of the forecast before entering any new results. The Spark suite passed 62 checks. Five checks await complete mechanical trials.
+
+## 2026-12-30 · Compare whole gears with individual repairs on the same requests
+
+The primary [whole-gear](tooth-combinations.md#did-the-120b-designer-use-combinations) comparison tied Independent on all 480 requests at all three seeds. The post hoc leader on average worst-load cost was unadapted GPT-OSS-120B in physical order. One of the three uniform-opponent seeds did better. [Guided self-play repairs](one-tooth.md#did-the-training-gain-survive) lost to the additive rule on 352 requests, tied on 39 and won on 89. The loss persisted after removing any one of the 32 installations. Both studies use the same measured test conditions.
+
+Checked both score reports twice and replayed the whole-gear results offline. Corrected a release test that had requested a zero disk reserve, below the enforced minimum. The Spark suite passed 117 checks. Five checks await the archives.

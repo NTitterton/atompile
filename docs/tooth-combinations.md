@@ -4,7 +4,7 @@ Give the designer a complete gear. Let it try each of three alternative cuts on 
 
 This follows [Whole Pattern](whole-pattern.md), where a model had to draw all sixteen teeth from the operating conditions alone. The cost, balance check and equal-mass parts stay fixed. Here the model and the simple rules both have access to measurements before committing.
 
-[Play the game from AtomPile tables](combination-tables.md) with all 49 observed designs, or [score a population on a CPU](combination-tables.md#score-a-population-on-a-cpu). The table reader is ready for the final measurements.
+[Play the game from AtomPile tables](combination-tables.md) with all 49 observed designs, or [score a population on a CPU](combination-tables.md#score-a-population-on-a-cpu). The [results](#did-the-120b-designer-use-combinations) distinguish following a rank from predicting an interaction.
 
 ## What can the players see?
 
@@ -212,6 +212,43 @@ python scripts/workshop/check_combinations.py \
 ```
 
 Use `--record` before `--verify` in a new experiment. Verification reverses the order of installations, phases and tooth elimination. The last command rechecks decisions, penalties, interaction terms and aggregate scores from the smaller archive without reading the angular tables. It cannot independently establish the minimum.
+
+## Did the 120B designer use combinations?
+
+**The ranked self-play designer tied Independent exactly.** This was the primary comparison. Every seed submitted the same physical gear as Independent on every request. All four displacement groups had a zero difference. A high score here cannot distinguish learning to combine teeth from following the ranking at each tooth.
+
+**Unadapted GPT-OSS-120B in physical order had the lowest worst-load cost among the submitted methods after averaging each training method across seeds.** It beat Independent on 297 requests and lost on 183. Its mean saving was 233.35 (pN nm)², or 0.71%. The difference varied with shaft placement. Relative to Independent, the changes on the four displacement pairs in test order were −202.71, +1.92, −447.41 and −285.20. We selected this comparison after looking at the scores.
+
+| Method | Worst load | Mean load | Worst minus Independent |
+| --- | ---: | ---: | ---: |
+| Independent | 32,779.33 | 31,019.08 | 0.00 |
+| Draft | 34,422.61 | 32,469.61 | 1,643.27 |
+| Single | 33,789.03 | 31,880.86 | 1,009.70 |
+| Separate | 33,341.92 | 31,491.86 | 562.59 |
+| Greedy | 32,637.39 | 31,001.81 | −141.94 |
+| Nearest | 34,797.88 | 32,688.21 | 2,018.55 |
+| Corrected | 34,744.97 | 32,547.86 | 1,965.64 |
+| Unadapted, physical | 32,545.98 | 30,772.18 | −233.35 |
+| Supervised, physical | 34,765.68 | 32,426.11 | 1,986.35 |
+| Uniform opponent, physical | 32,685.77 | 30,816.44 | −93.56 |
+| Self-play, physical | 33,626.99 | 31,457.84 | 847.65 |
+| Unadapted, ranked | 32,777.40 | 31,057.17 | −1.94 |
+| All three trained methods, ranked | 32,779.33 | 31,019.08 | 0.00 |
+| Minimum mean in hindsight | 32,258.83 | 30,569.82 | −520.51 |
+
+Costs are in (pN nm)². For the worst-load column, take the largest of the eight costs on **each** answer and average those maxima. Lower is better. The last line chooses a balanced gear after seeing the answer table. It optimizes mean cost, so its worst-load value is a reference only. Among the seven rules with access to the probes, Greedy had the lowest average worst-load cost.
+
+The same physical-order model trained against uniform loads produced the best individual seed. The seed numbers in the [report](../reports/tooth-combinations.json) are 2731503 to 2731505. Selecting a seed after seeing these results would answer a different question.
+
+| Training with physical answers | Seed 1 | Seed 2 | Seed 3 |
+| --- | ---: | ---: | ---: |
+| Supervised | 35,327.13 | 34,479.38 | 34,490.53 |
+| Uniform opponent | 32,903.62 | 32,647.60 | 32,506.10 |
+| Self-play | 33,777.77 | 33,309.96 | 33,793.24 |
+
+All 27 submissions finished all 480 requests. No answer incurred the balance penalty, a missing pose or a clipped error. Testers learned a narrow strategy. The three ranked testers always chose the highest negative load and each found the true worst load on 367 of 480 requests. The physical-order testers found it 460, 435 and 453 times. They tested different gears.
+
+The [complete observations and answers](../reports/combination-scores.json.gz) include each load separately. On Independent, 479 of 480 requests had some interaction between edits. An additive estimate can be useful even when it misses that interaction. [One Tooth](one-tooth.md#did-the-training-gain-survive) tests a single correction.
 
 ## Recover one designer's move
 

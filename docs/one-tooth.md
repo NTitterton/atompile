@@ -144,3 +144,32 @@ After both studies have committed and the scoring checks have passed, reproduce 
 ```sh
 python scripts/workshop/repair_sites.py --scores "$(one_tooth_digest reports/one-tooth-results.json)" --verify
 ```
+
+## Did the training gain survive?
+
+**No. Guided self-play lost to the additive rule by 92.41 (pN nm)²** on average across 480 held-out requests. It had saved 54.22 on training, with most of that advantage coming from one installation. In the new test the learned correction won 89 times, tied 39 times and lost 352 times. Each seed was worse on average. The losses were 78.98, 111.08 and 87.16.
+
+The starting gear still left room for a useful repair. The best single change in hindsight improved 479 of the 480 requests. The additive rule recovered 34.4% of the available average improvement. Guided self-play recovered 5.9%. It beat keeping the gear on 303 requests and lost on 177. Of the trained methods, the guided designer facing a uniform opponent did best. It still lost to the additive rule.
+
+| Choice | Worst load | Mean load | Worst minus additive | Better / tied / worse than additive |
+| --- | ---: | ---: | ---: | ---: |
+| Keep | 32,779.33 | 31,019.08 | 111.36 | — |
+| Additive rule | 32,667.98 | 30,988.10 | 0.00 | — |
+| Nearest training action | 33,125.64 | 31,272.68 | 457.66 | — |
+| Plain, supervised | 33,111.57 | 31,344.40 | 443.59 | 72 / 0 / 408 |
+| Plain, uniform opponent | 32,777.57 | 31,018.98 | 109.59 | 67 / 17 / 396 |
+| Plain, self-play | 32,776.73 | 31,013.58 | 108.75 | 93 / 3 / 384 |
+| Guided, supervised | 32,782.53 | 31,073.81 | 114.55 | 96 / 52 / 332 |
+| Guided, uniform opponent | 32,707.02 | 30,988.75 | 39.05 | 87 / 11 / 382 |
+| Guided, self-play | 32,760.38 | 31,035.78 | 92.41 | 89 / 39 / 352 |
+| Best single repair in hindsight | 32,455.84 | 30,845.65 | −212.14 | — |
+
+Both columns use squared torque error in (pN nm)². The worst column takes the maximum over the eight loads before averaging across requests. Each trained row averages three measured seed costs per request. The final column compares this average with the additive cost on each request. See [all individual seed results](../reports/one-tooth-results.json) and the [full cost table](../reports/one-tooth-results.json.gz). There are 23,520 candidate answers and 96,337,920 signed angle readings before aggregation.
+
+### Was this another single-installation effect?
+
+The [installation breakdown](../reports/repair-sites.json) shows losses on 25 installations and gains on seven. Each contains fifteen related requests. Removing any one installation left the guided self-play designer behind by between 77.60 and 102.77. Removing one displacement group at a time left it behind by 75.21 to 105.84. The median individual loss was 34.92. Where the designer won, the average saving was 120.86. Where it lost, the average cost increase was 156.57.
+
+All six learned testers exactly matched the constant rule that chooses the largest negative torque. Across all 23,520 possible answers, the largest negative load was hardest 16,587 times and its positive counterpart was hardest 6,933 times. No other load was hardest. With eight actions available, the practical challenge for this tester was predicting the sign.
+
+The [full-gear study](tooth-combinations.md#did-the-120b-designer-use-combinations) uses the same requests. Its Greedy control can make several edits. Its lower worst-load cost is a useful comparison if the one-edit restriction is lifted. These two studies share a test set.
