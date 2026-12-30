@@ -4571,3 +4571,7 @@ While assembling the reader I found two fields named `reference` that would coll
 ## 2026-12-30 · Recover each motion estimate and matched launch
 
 The [Tooth Launches reader](tooth-launches.md) regenerated the choice of 6,656 patterns, their promotions and the six submitted gears. It recovered all 2,560 older direct evaluations from Parquet and confirmed 111 of 128 for the repeated reference. The first export check caught an undersized step column for runs beyond 32,767 steps. An isolated Spark test passed 40 checks. Two await the new launch results or full archive. Neither direct code nor scores changed.
+
+## 2026-12-30 · The rim can keep moving against the push
+
+After 1,764,000 total integration steps on the Spark, the [late observation](warm-rim.md#could-the-rim-tell-which-way-it-was-pushed) separated both signs on 2 of 24 starts. Drift exceeded or equaled half the response in 22. The endpoint checks and repeats agreed. There were 41 energy warnings in 48 primary loaded trials. Keep every case. The Spark suite passed 78 tests with one awaiting release.

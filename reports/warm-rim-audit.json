@@ -1,0 +1,1771 @@
+{
+  "matched_files": 252,
+  "endpoint_bytes": 89939808,
+  "endpoints": 126,
+  "readings": [
+    {
+      "case": "stock-main-62101",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.1102230246251565e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 16,
+        "extra_hh": 28,
+        "inner": 0,
+        "longest_bond_A": 1.7423392307751553
+      }
+    },
+    {
+      "case": "stock-main-62101",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.199040866595169e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 12,
+        "extra_hh": 35,
+        "inner": 0,
+        "longest_bond_A": 1.7534977612090328
+      }
+    },
+    {
+      "case": "stock-main-62101",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 6.217248937900877e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 16,
+        "extra_hh": 38,
+        "inner": 0,
+        "longest_bond_A": 1.7473130250874505
+      }
+    },
+    {
+      "case": "stock-main-62101",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.2434497875801753e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 16,
+        "extra_hh": 35,
+        "inner": 0,
+        "longest_bond_A": 1.7262815109596983
+      }
+    },
+    {
+      "case": "stock-main-62102",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 4.884981308350689e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 16,
+        "extra_hh": 27,
+        "inner": 0,
+        "longest_bond_A": 1.736658792697296
+      }
+    },
+    {
+      "case": "stock-main-62102",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 8.659739592076221e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 14,
+        "extra_hh": 34,
+        "inner": 0,
+        "longest_bond_A": 1.7218454279437312
+      }
+    },
+    {
+      "case": "stock-main-62102",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.1546319456101628e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 13,
+        "extra_hh": 30,
+        "inner": 0,
+        "longest_bond_A": 1.728311351477569
+      }
+    },
+    {
+      "case": "stock-main-62102",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 6.661338147750939e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 13,
+        "extra_hh": 30,
+        "inner": 0,
+        "longest_bond_A": 1.7444530882427942
+      }
+    },
+    {
+      "case": "stock-main-62103",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.2101430968414206e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 17,
+        "extra_hh": 31,
+        "inner": 0,
+        "longest_bond_A": 1.746989242168798
+      }
+    },
+    {
+      "case": "stock-main-62103",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 7.105427357601002e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 12,
+        "extra_hh": 38,
+        "inner": 0,
+        "longest_bond_A": 1.7391572642745001
+      }
+    },
+    {
+      "case": "stock-main-62103",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 5.10702591327572e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 13,
+        "extra_hh": 28,
+        "inner": 0,
+        "longest_bond_A": 1.730411825340339
+      }
+    },
+    {
+      "case": "stock-main-62103",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.2823075934420558e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 19,
+        "extra_hh": 33,
+        "inner": 0,
+        "longest_bond_A": 1.7299534891849409
+      }
+    },
+    {
+      "case": "stock-main-62104",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.149080830487037e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 16,
+        "extra_hh": 30,
+        "inner": 0,
+        "longest_bond_A": 1.7279615530618393
+      }
+    },
+    {
+      "case": "stock-main-62104",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.1102230246251565e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 15,
+        "extra_hh": 34,
+        "inner": 0,
+        "longest_bond_A": 1.7346888239151035
+      }
+    },
+    {
+      "case": "stock-main-62104",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.3322676295501878e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 16,
+        "extra_hh": 29,
+        "inner": 0,
+        "longest_bond_A": 1.741614743399948
+      }
+    },
+    {
+      "case": "stock-main-62104",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 3.9968028886505635e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 14,
+        "extra_hh": 31,
+        "inner": 0,
+        "longest_bond_A": 1.7362648367968556
+      }
+    },
+    {
+      "case": "stock-main-62105",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 5.9396931817445875e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 9,
+        "extra_hh": 34,
+        "inner": 0,
+        "longest_bond_A": 1.7360429864529587
+      }
+    },
+    {
+      "case": "stock-main-62105",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 6.467049118441537e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 14,
+        "extra_hh": 38,
+        "inner": 0,
+        "longest_bond_A": 1.7498633422167313
+      }
+    },
+    {
+      "case": "stock-main-62105",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 7.549516567451064e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 14,
+        "extra_hh": 23,
+        "inner": 0,
+        "longest_bond_A": 1.7303623534398058
+      }
+    },
+    {
+      "case": "stock-main-62105",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 3.552713678800501e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 3,
+        "extra_ch": 14,
+        "extra_hh": 38,
+        "inner": 0,
+        "longest_bond_A": 1.729248806397391
+      }
+    },
+    {
+      "case": "stock-main-62106",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 3.552713678800501e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 16,
+        "extra_hh": 41,
+        "inner": 0,
+        "longest_bond_A": 1.7331193646316732
+      }
+    },
+    {
+      "case": "stock-main-62106",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.1546319456101628e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 10,
+        "extra_hh": 30,
+        "inner": 0,
+        "longest_bond_A": 1.7647144480388253
+      }
+    },
+    {
+      "case": "stock-main-62106",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 9.547918011776346e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 12,
+        "extra_hh": 43,
+        "inner": 0,
+        "longest_bond_A": 1.731646812073451
+      }
+    },
+    {
+      "case": "stock-main-62106",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 9.547918011776346e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 16,
+        "extra_hh": 32,
+        "inner": 0,
+        "longest_bond_A": 1.7386751808584162
+      }
+    },
+    {
+      "case": "stock-main-62107",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 8.215650382226158e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 13,
+        "extra_hh": 33,
+        "inner": 0,
+        "longest_bond_A": 1.7285041944976163
+      }
+    },
+    {
+      "case": "stock-main-62107",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.0658141036401503e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 16,
+        "extra_hh": 34,
+        "inner": 0,
+        "longest_bond_A": 1.7274860245273467
+      }
+    },
+    {
+      "case": "stock-main-62107",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.0103029524088925e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 13,
+        "extra_hh": 32,
+        "inner": 0,
+        "longest_bond_A": 1.7304605199033447
+      }
+    },
+    {
+      "case": "stock-main-62107",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.3322676295501878e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 14,
+        "extra_hh": 32,
+        "inner": 0,
+        "longest_bond_A": 1.7500530761823003
+      }
+    },
+    {
+      "case": "stock-main-62108",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.3322676295501878e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 15,
+        "extra_hh": 34,
+        "inner": 0,
+        "longest_bond_A": 1.7340868870556547
+      }
+    },
+    {
+      "case": "stock-main-62108",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.2878587085651816e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 13,
+        "extra_hh": 30,
+        "inner": 0,
+        "longest_bond_A": 1.7521929895125326
+      }
+    },
+    {
+      "case": "stock-main-62108",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 4.884981308350689e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 14,
+        "extra_hh": 36,
+        "inner": 0,
+        "longest_bond_A": 1.7426846299950252
+      }
+    },
+    {
+      "case": "stock-main-62108",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 9.769962616701378e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 14,
+        "extra_hh": 35,
+        "inner": 0,
+        "longest_bond_A": 1.7377298183413958
+      }
+    },
+    {
+      "case": "stock-rest-0",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.099120794378905e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 29,
+        "extra_hh": 22,
+        "inner": 0,
+        "longest_bond_A": 1.7157748090153364
+      }
+    },
+    {
+      "case": "stock-rest-0",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 9.555172001936632e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 29,
+        "extra_hh": 22,
+        "inner": 0,
+        "longest_bond_A": 1.7156718249473049
+      }
+    },
+    {
+      "case": "stock-rest-0",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 8.79157052943746e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 29,
+        "extra_hh": 22,
+        "inner": 0,
+        "longest_bond_A": 1.7158776369533628
+      }
+    },
+    {
+      "case": "stock-fine-0",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.131733595727269e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 29,
+        "extra_hh": 22,
+        "inner": 0,
+        "longest_bond_A": 1.7157748090088454
+      }
+    },
+    {
+      "case": "stock-fine-0",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 9.332812300755222e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 29,
+        "extra_hh": 22,
+        "inner": 0,
+        "longest_bond_A": 1.7156718251178096
+      }
+    },
+    {
+      "case": "stock-fine-0",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 7.993605777301127e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 29,
+        "extra_hh": 22,
+        "inner": 0,
+        "longest_bond_A": 1.7158776367691242
+      }
+    },
+    {
+      "case": "stock-fine-62101",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.509903313490213e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 11,
+        "extra_hh": 28,
+        "inner": 0,
+        "longest_bond_A": 1.738729065232583
+      }
+    },
+    {
+      "case": "stock-fine-62101",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.2434497875801753e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 3,
+        "extra_ch": 13,
+        "extra_hh": 35,
+        "inner": 0,
+        "longest_bond_A": 1.7321850345800702
+      }
+    },
+    {
+      "case": "stock-fine-62101",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.1934897514720433e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 9,
+        "extra_hh": 35,
+        "inner": 0,
+        "longest_bond_A": 1.7406100346821936
+      }
+    },
+    {
+      "case": "stock-fine-62101",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 9.769962616701378e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 12,
+        "extra_hh": 32,
+        "inner": 0,
+        "longest_bond_A": 1.7317201050285953
+      }
+    },
+    {
+      "case": "lighter-main-62101",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.1102230246251565e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 14,
+        "extra_hh": 39,
+        "inner": 0,
+        "longest_bond_A": 1.7328664440851331
+      }
+    },
+    {
+      "case": "lighter-main-62101",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.0658141036401503e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 16,
+        "extra_hh": 41,
+        "inner": 0,
+        "longest_bond_A": 1.7352758958600034
+      }
+    },
+    {
+      "case": "lighter-main-62101",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 8.992806499463768e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 12,
+        "extra_hh": 48,
+        "inner": 0,
+        "longest_bond_A": 1.737072731923573
+      }
+    },
+    {
+      "case": "lighter-main-62101",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 9.769962616701378e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 12,
+        "extra_hh": 54,
+        "inner": 0,
+        "longest_bond_A": 1.7153108850874814
+      }
+    },
+    {
+      "case": "lighter-main-62102",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 3.552713678800501e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 13,
+        "extra_hh": 47,
+        "inner": 0,
+        "longest_bond_A": 1.730847693873709
+      }
+    },
+    {
+      "case": "lighter-main-62102",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.0658141036401503e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 14,
+        "extra_hh": 53,
+        "inner": 0,
+        "longest_bond_A": 1.7235842402319221
+      }
+    },
+    {
+      "case": "lighter-main-62102",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 6.328271240363392e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 15,
+        "extra_hh": 39,
+        "inner": 0,
+        "longest_bond_A": 1.7115598827460863
+      }
+    },
+    {
+      "case": "lighter-main-62102",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 7.327471962526033e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 14,
+        "extra_hh": 45,
+        "inner": 0,
+        "longest_bond_A": 1.7293524224285144
+      }
+    },
+    {
+      "case": "lighter-main-62103",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 6.661338147750939e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 18,
+        "extra_hh": 43,
+        "inner": 0,
+        "longest_bond_A": 1.7202596699543025
+      }
+    },
+    {
+      "case": "lighter-main-62103",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.3322676295501878e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 15,
+        "extra_hh": 49,
+        "inner": 0,
+        "longest_bond_A": 1.7391348370442892
+      }
+    },
+    {
+      "case": "lighter-main-62103",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 5.995204332975845e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 15,
+        "extra_hh": 53,
+        "inner": 0,
+        "longest_bond_A": 1.7228160229506053
+      }
+    },
+    {
+      "case": "lighter-main-62103",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 7.993605777301127e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 18,
+        "extra_hh": 46,
+        "inner": 0,
+        "longest_bond_A": 1.712880689416558
+      }
+    },
+    {
+      "case": "lighter-main-62104",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 4.274358644806853e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 13,
+        "extra_hh": 45,
+        "inner": 0,
+        "longest_bond_A": 1.7348355113417437
+      }
+    },
+    {
+      "case": "lighter-main-62104",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 6.439293542825908e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 11,
+        "extra_hh": 48,
+        "inner": 0,
+        "longest_bond_A": 1.7103286769543016
+      }
+    },
+    {
+      "case": "lighter-main-62104",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 6.2450045135165055e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 19,
+        "extra_hh": 48,
+        "inner": 0,
+        "longest_bond_A": 1.715267718395767
+      }
+    },
+    {
+      "case": "lighter-main-62104",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.1324274851176597e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 14,
+        "extra_hh": 45,
+        "inner": 0,
+        "longest_bond_A": 1.7195384949408277
+      }
+    },
+    {
+      "case": "lighter-main-62105",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 7.438494264988549e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 15,
+        "extra_hh": 55,
+        "inner": 0,
+        "longest_bond_A": 1.7294901014996977
+      }
+    },
+    {
+      "case": "lighter-main-62105",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 7.771561172376096e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 18,
+        "extra_hh": 57,
+        "inner": 0,
+        "longest_bond_A": 1.7265083217297443
+      }
+    },
+    {
+      "case": "lighter-main-62105",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 7.327471962526033e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 16,
+        "extra_hh": 43,
+        "inner": 0,
+        "longest_bond_A": 1.7368874952894293
+      }
+    },
+    {
+      "case": "lighter-main-62105",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 9.575673587391975e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 15,
+        "extra_hh": 47,
+        "inner": 0,
+        "longest_bond_A": 1.708948043798548
+      }
+    },
+    {
+      "case": "lighter-main-62106",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 5.218048215738236e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 13,
+        "extra_hh": 53,
+        "inner": 0,
+        "longest_bond_A": 1.7196299625107025
+      }
+    },
+    {
+      "case": "lighter-main-62106",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 7.993605777301127e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 3,
+        "extra_ch": 15,
+        "extra_hh": 44,
+        "inner": 0,
+        "longest_bond_A": 1.723089958522359
+      }
+    },
+    {
+      "case": "lighter-main-62106",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 6.661338147750939e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 14,
+        "extra_hh": 44,
+        "inner": 0,
+        "longest_bond_A": 1.7234145396172442
+      }
+    },
+    {
+      "case": "lighter-main-62106",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 7.993605777301127e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 12,
+        "extra_hh": 52,
+        "inner": 0,
+        "longest_bond_A": 1.712875059006987
+      }
+    },
+    {
+      "case": "lighter-main-62107",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 8.43769498715119e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 14,
+        "extra_hh": 50,
+        "inner": 0,
+        "longest_bond_A": 1.7324393119604178
+      }
+    },
+    {
+      "case": "lighter-main-62107",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 7.882583474838611e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 14,
+        "extra_hh": 48,
+        "inner": 0,
+        "longest_bond_A": 1.7345211158878011
+      }
+    },
+    {
+      "case": "lighter-main-62107",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 5.689893001203927e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 17,
+        "extra_hh": 33,
+        "inner": 0,
+        "longest_bond_A": 1.7246269279647672
+      }
+    },
+    {
+      "case": "lighter-main-62107",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 8.93729534823251e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 18,
+        "extra_hh": 51,
+        "inner": 0,
+        "longest_bond_A": 1.7278541788608948
+      }
+    },
+    {
+      "case": "lighter-main-62108",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 8.659739592076221e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 15,
+        "extra_hh": 48,
+        "inner": 0,
+        "longest_bond_A": 1.7365439965815943
+      }
+    },
+    {
+      "case": "lighter-main-62108",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.1324274851176597e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 13,
+        "extra_hh": 41,
+        "inner": 0,
+        "longest_bond_A": 1.7307017976738002
+      }
+    },
+    {
+      "case": "lighter-main-62108",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 9.992007221626409e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 18,
+        "extra_hh": 54,
+        "inner": 0,
+        "longest_bond_A": 1.7370552093288
+      }
+    },
+    {
+      "case": "lighter-main-62108",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.0880185641326534e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 12,
+        "extra_hh": 55,
+        "inner": 0,
+        "longest_bond_A": 1.7180749884495463
+      }
+    },
+    {
+      "case": "lighter-rest-0",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 0.0,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 3,
+        "extra_ch": 28,
+        "extra_hh": 26,
+        "inner": 0,
+        "longest_bond_A": 1.7048629299744098
+      }
+    },
+    {
+      "case": "lighter-rest-0",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 0.0,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 3,
+        "extra_ch": 28,
+        "extra_hh": 26,
+        "inner": 0,
+        "longest_bond_A": 1.7049647233839258
+      }
+    },
+    {
+      "case": "lighter-rest-0",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 0.0,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 3,
+        "extra_ch": 28,
+        "extra_hh": 26,
+        "inner": 0,
+        "longest_bond_A": 1.704760517891703
+      }
+    },
+    {
+      "case": "lighter-fine-0",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 0.0,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 3,
+        "extra_ch": 28,
+        "extra_hh": 26,
+        "inner": 0,
+        "longest_bond_A": 1.7048629283015755
+      }
+    },
+    {
+      "case": "lighter-fine-0",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 0.0,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 3,
+        "extra_ch": 28,
+        "extra_hh": 26,
+        "inner": 0,
+        "longest_bond_A": 1.7049647221185273
+      }
+    },
+    {
+      "case": "lighter-fine-0",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 0.0,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 3,
+        "extra_ch": 28,
+        "extra_hh": 26,
+        "inner": 0,
+        "longest_bond_A": 1.7047605158015884
+      }
+    },
+    {
+      "case": "lighter-fine-62101",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 2.4424906541753444e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 14,
+        "extra_hh": 37,
+        "inner": 0,
+        "longest_bond_A": 1.725100473301918
+      }
+    },
+    {
+      "case": "lighter-fine-62101",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 7.105427357601002e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 15,
+        "extra_hh": 44,
+        "inner": 0,
+        "longest_bond_A": 1.730031709308215
+      }
+    },
+    {
+      "case": "lighter-fine-62101",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 7.105427357601002e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 18,
+        "extra_hh": 50,
+        "inner": 0,
+        "longest_bond_A": 1.7211046683722737
+      }
+    },
+    {
+      "case": "lighter-fine-62101",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.0269562977782698e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 13,
+        "extra_hh": 45,
+        "inner": 0,
+        "longest_bond_A": 1.7099799500994142
+      }
+    },
+    {
+      "case": "reinforced-main-62101",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 7.105427357601002e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 16,
+        "extra_hh": 49,
+        "inner": 0,
+        "longest_bond_A": 1.71928100710582
+      }
+    },
+    {
+      "case": "reinforced-main-62101",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 5.440092820663267e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 15,
+        "extra_hh": 53,
+        "inner": 0,
+        "longest_bond_A": 1.7141076210400341
+      }
+    },
+    {
+      "case": "reinforced-main-62101",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 5.773159728050814e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 16,
+        "extra_hh": 54,
+        "inner": 0,
+        "longest_bond_A": 1.7103017400795755
+      }
+    },
+    {
+      "case": "reinforced-main-62101",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.687538997430238e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 18,
+        "extra_hh": 53,
+        "inner": 0,
+        "longest_bond_A": 1.7144701665210111
+      }
+    },
+    {
+      "case": "reinforced-main-62102",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.0436096431476471e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 17,
+        "extra_hh": 47,
+        "inner": 0,
+        "longest_bond_A": 1.7159293217202314
+      }
+    },
+    {
+      "case": "reinforced-main-62102",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 7.993605777301127e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 17,
+        "extra_hh": 45,
+        "inner": 0,
+        "longest_bond_A": 1.718150961255544
+      }
+    },
+    {
+      "case": "reinforced-main-62102",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.7763568394002505e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 17,
+        "extra_hh": 48,
+        "inner": 0,
+        "longest_bond_A": 1.7105575688077876
+      }
+    },
+    {
+      "case": "reinforced-main-62102",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.1546319456101628e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 14,
+        "extra_hh": 44,
+        "inner": 0,
+        "longest_bond_A": 1.7190839556476933
+      }
+    },
+    {
+      "case": "reinforced-main-62103",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.0658141036401503e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 13,
+        "extra_hh": 44,
+        "inner": 0,
+        "longest_bond_A": 1.7400458686431068
+      }
+    },
+    {
+      "case": "reinforced-main-62103",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.021405182655144e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 19,
+        "extra_hh": 55,
+        "inner": 0,
+        "longest_bond_A": 1.7448625128841477
+      }
+    },
+    {
+      "case": "reinforced-main-62103",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 5.773159728050814e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 15,
+        "extra_hh": 41,
+        "inner": 0,
+        "longest_bond_A": 1.7415839950413137
+      }
+    },
+    {
+      "case": "reinforced-main-62103",
+      "branch": "negative",
+      "energy_error_eV": 1.4551915228366852e-11,
+      "force_error_eV_A": 5.773159728050814e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 15,
+        "extra_hh": 54,
+        "inner": 0,
+        "longest_bond_A": 1.739154328763052
+      }
+    },
+    {
+      "case": "reinforced-main-62104",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.7763568394002505e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 12,
+        "extra_hh": 57,
+        "inner": 0,
+        "longest_bond_A": 1.7368904029635486
+      }
+    },
+    {
+      "case": "reinforced-main-62104",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 8.43769498715119e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 13,
+        "extra_hh": 51,
+        "inner": 0,
+        "longest_bond_A": 1.737129106944153
+      }
+    },
+    {
+      "case": "reinforced-main-62104",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 4.440892098500626e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 3,
+        "extra_ch": 13,
+        "extra_hh": 51,
+        "inner": 0,
+        "longest_bond_A": 1.7261695258637204
+      }
+    },
+    {
+      "case": "reinforced-main-62104",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 6.994405055138486e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 4,
+        "extra_ch": 18,
+        "extra_hh": 53,
+        "inner": 0,
+        "longest_bond_A": 1.7480647120725403
+      }
+    },
+    {
+      "case": "reinforced-main-62105",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 8.992806499463768e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 18,
+        "extra_hh": 47,
+        "inner": 0,
+        "longest_bond_A": 1.7221807142331993
+      }
+    },
+    {
+      "case": "reinforced-main-62105",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 8.881784197001252e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 16,
+        "extra_hh": 43,
+        "inner": 0,
+        "longest_bond_A": 1.7142733468951332
+      }
+    },
+    {
+      "case": "reinforced-main-62105",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 6.217248937900877e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 17,
+        "extra_hh": 44,
+        "inner": 0,
+        "longest_bond_A": 1.7202736593243968
+      }
+    },
+    {
+      "case": "reinforced-main-62105",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.226796442210798e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 16,
+        "extra_hh": 51,
+        "inner": 0,
+        "longest_bond_A": 1.7193831210037
+      }
+    },
+    {
+      "case": "reinforced-main-62106",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 9.2148511043888e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 17,
+        "extra_hh": 49,
+        "inner": 0,
+        "longest_bond_A": 1.7274213012549047
+      }
+    },
+    {
+      "case": "reinforced-main-62106",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 8.43769498715119e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 14,
+        "extra_hh": 49,
+        "inner": 0,
+        "longest_bond_A": 1.7141540442870444
+      }
+    },
+    {
+      "case": "reinforced-main-62106",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 7.327471962526033e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 12,
+        "extra_hh": 45,
+        "inner": 0,
+        "longest_bond_A": 1.7122593937832093
+      }
+    },
+    {
+      "case": "reinforced-main-62106",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 9.603429163007604e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 12,
+        "extra_hh": 50,
+        "inner": 0,
+        "longest_bond_A": 1.7144764417865346
+      }
+    },
+    {
+      "case": "reinforced-main-62107",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 8.881784197001252e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 16,
+        "extra_hh": 48,
+        "inner": 0,
+        "longest_bond_A": 1.7187253517059846
+      }
+    },
+    {
+      "case": "reinforced-main-62107",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 5.329070518200751e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 16,
+        "extra_hh": 57,
+        "inner": 0,
+        "longest_bond_A": 1.7256049578733659
+      }
+    },
+    {
+      "case": "reinforced-main-62107",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.2989609388114332e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 16,
+        "extra_hh": 52,
+        "inner": 0,
+        "longest_bond_A": 1.7336318004269295
+      }
+    },
+    {
+      "case": "reinforced-main-62107",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 8.881784197001252e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 14,
+        "extra_hh": 56,
+        "inner": 0,
+        "longest_bond_A": 1.7244348670437597
+      }
+    },
+    {
+      "case": "reinforced-main-62108",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.887379141862766e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 16,
+        "extra_hh": 45,
+        "inner": 0,
+        "longest_bond_A": 1.7267799734257352
+      }
+    },
+    {
+      "case": "reinforced-main-62108",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 5.828670879282072e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 2,
+        "extra_ch": 14,
+        "extra_hh": 52,
+        "inner": 0,
+        "longest_bond_A": 1.7432613668559362
+      }
+    },
+    {
+      "case": "reinforced-main-62108",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 1.1546319456101628e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 14,
+        "extra_hh": 47,
+        "inner": 0,
+        "longest_bond_A": 1.7067608940045365
+      }
+    },
+    {
+      "case": "reinforced-main-62108",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 5.856426454897701e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 13,
+        "extra_hh": 59,
+        "inner": 0,
+        "longest_bond_A": 1.722357373835523
+      }
+    },
+    {
+      "case": "reinforced-rest-0",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 0.0,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 3,
+        "extra_ch": 27,
+        "extra_hh": 30,
+        "inner": 0,
+        "longest_bond_A": 1.7042747641180254
+      }
+    },
+    {
+      "case": "reinforced-rest-0",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 0.0,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 3,
+        "extra_ch": 27,
+        "extra_hh": 31,
+        "inner": 0,
+        "longest_bond_A": 1.7043738517695417
+      }
+    },
+    {
+      "case": "reinforced-rest-0",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 0.0,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 3,
+        "extra_ch": 27,
+        "extra_hh": 30,
+        "inner": 0,
+        "longest_bond_A": 1.7041750329631438
+      }
+    },
+    {
+      "case": "reinforced-fine-0",
+      "branch": "zero",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 0.0,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 3,
+        "extra_ch": 27,
+        "extra_hh": 30,
+        "inner": 0,
+        "longest_bond_A": 1.7042747644441187
+      }
+    },
+    {
+      "case": "reinforced-fine-0",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 0.0,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 3,
+        "extra_ch": 27,
+        "extra_hh": 31,
+        "inner": 0,
+        "longest_bond_A": 1.7043738525498011
+      }
+    },
+    {
+      "case": "reinforced-fine-0",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 0.0,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 3,
+        "extra_ch": 27,
+        "extra_hh": 30,
+        "inner": 0,
+        "longest_bond_A": 1.704175032823017
+      }
+    },
+    {
+      "case": "reinforced-fine-62101",
+      "branch": "heat",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 7.105427357601002e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 21,
+        "extra_hh": 49,
+        "inner": 0,
+        "longest_bond_A": 1.715960708834898
+      }
+    },
+    {
+      "case": "reinforced-fine-62101",
+      "branch": "zero",
+      "energy_error_eV": 1.4551915228366852e-11,
+      "force_error_eV_A": 1.3739009929736312e-14,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 1,
+        "extra_ch": 15,
+        "extra_hh": 48,
+        "inner": 0,
+        "longest_bond_A": 1.7183540253041678
+      }
+    },
+    {
+      "case": "reinforced-fine-62101",
+      "branch": "positive",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 4.884981308350689e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 11,
+        "extra_hh": 57,
+        "inner": 0,
+        "longest_bond_A": 1.7172323993477285
+      }
+    },
+    {
+      "case": "reinforced-fine-62101",
+      "branch": "negative",
+      "energy_error_eV": 0.0,
+      "force_error_eV_A": 5.10702591327572e-15,
+      "contacts": {
+        "lost_bonds": 0,
+        "extra_cc": 0,
+        "extra_ch": 15,
+        "extra_hh": 48,
+        "inner": 0,
+        "longest_bond_A": 1.7137039889511407
+      }
+    }
+  ]
+}

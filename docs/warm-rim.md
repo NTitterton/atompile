@@ -67,3 +67,27 @@ python scripts/workshop/check_warm.py score --sha256 "$PLAN" --out runs/check
 ```
 
 The last command uses the saved traces and audit without running LAMMPS. The [portable scorer](../src/atompile/warm_rim.py) checks the time grid, energy bookkeeping, shared initial conditions, refinement pairs and denominator. For each loaded branch, compare its energy imbalance with that of the matching zero-load branch at the same sample. Flag cases where the largest absolute difference reaches the magnitude of the mean torque work during the reading window. This diagnostic keeps those readings visible even if many signs agree. A small net error alone cannot certify a trajectory.
+
+## Could the rim tell which way it was pushed?
+
+After heating, the late angle identified **26 of 48** signs. It separated both directions on **two of the 24 starts**, both on the uncut gear. An observer that always guesses positive gets 24 signs and no complete pairs. All three gears got both signs right when started from rest without heating.
+
+| Follower | Correct signs | Both signs right | Median absolute drift (mdeg) | Median half difference (mdeg) | Energy flags |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Uncut | 10/16 | 2/8 | 71.51 | 29.86 | 16/16 |
+| Earlier lightweight | 8/16 | 0/8 | 201.44 | 36.87 | 12/16 |
+| Five chains restored | 8/16 | 0/8 | 165.01 | 37.58 | 13/16 |
+
+Take the first heated run on the reinforced gear. The positive push gave **−20.51** millidegrees, the negative push **−94.85**. Looking only at those signs would suggest two negative pushes. The same rim with zero torque moved **−58.47** millidegrees. The positive push reduced its travel in the negative direction.
+
+The unloaded drift had at least the magnitude of half the split between the two pushes on 22 of 24 starts. Subtracting the matched unloaded reading gave the correct signs on all 24 pairs. That diagnostic requires an identical, independent copy of the initial state. It gets no credit in the single-trace test. The mean preparation temperature over the final window ranged from 298.91 to 299.59 K across the three gear averages.
+
+### How stable were the numbers?
+
+Every run finished and repeated byte for byte on the same Spark, with 882,000 integration steps per pass. The [endpoint audit](../reports/warm-rim-audit.json) found no lost bonds or flagged close pairs at 126 saved states. Recomputed energies and forces differed by at most 1.46 × 10⁻¹¹ eV and 1.69 × 10⁻¹⁴ eV/Å. This checks the states at the ends of branches. The intermediate integration has a separate limitation.
+
+**41 of 48 heated sign trials triggered the energy warning.** The largest sampled difference in energy imbalance from the unloaded run reached or exceeded the magnitude of the mean torque work in the reading window. Those trials remain in the score. The residuals concern energy accounting. They do not directly measure angular error.
+
+Halving the step changed none of the 12 check signs. The change in half difference at rest was below 0.000001 millidegree on all three drawings. On the first heated seed it was +7.22 millidegrees for the uncut gear, +0.10 for the earlier light gear and +0.23 for the reinforced gear. Five of those six heated signs still triggered the warning. This check changes the preparation as well as the observation. The size of the heated response remains uncertain.
+
+[Read every decision](../reports/warm-rim.json) · [Download the sampled histories](../reports/warm-rim-samples.jsonl.gz) · [Try a fit to the full trace](torque-reading.md)
