@@ -4259,3 +4259,7 @@ The Spark reproduced all 208 saved states and the one stop in [Load Paths](load-
 ## 2026-12-30 · The finer search transferred to new angles in aggregate
 
 [Angular resolution](angular-resolution.md#did-the-finer-grid-help) checked seven complete gears at six signed loads and 8,192 angles. All 344,064 readings repeated on the Spark. The finest search chose `0011100033101000`. Against a repeated zero at ±925 pN nm, midpoint RMS fell by 0.1424%. The negative side improved 1.0206%, while the positive side worsened 0.7753%. Weighting positive torque above 57.91% of the trials favors the uniform gear. The same tradeoff held at the two transfer loads. The 16-sample winner increased the midpoint RMS by 5.23%. These are stationary rigid tests at one mounting.
+
+## 2026-12-30 · Freeze the reversible tooth selection
+
+Use the original 4,096 fine angles for [Reversible Teeth](reversible-teeth.md). Before separating signs, 27,850 patterns beat the uniform sum before centering exclusions. Enumerate every competitor including ties with two arc splits. Fix three ranges of positive load frequency and a fresh set of angles, with tests at 8.150 nm and two shifted spacings. The Spark checks passed 23 tests with the future receipt test skipped.

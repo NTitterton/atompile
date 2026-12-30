@@ -1,0 +1,43 @@
+{
+  "version": "reversible-teeth-1",
+  "angular": "36441e12f9c859d228e8ff37f10620d7c8a13c06e36b65aecb84280d394ce70a",
+  "original": "eb3a1b66d7dc415e131ca7e916fbb901ed4a179136f184453725441f43dd4e74",
+  "observed": "91164dc153893b3bb39b0cfb16b0e1b472d4d2c59f086fafb16867c88e6509c5",
+  "setting_mA": [
+    81500,
+    -5750,
+    5,
+    0
+  ],
+  "move_mA": [
+    0,
+    -50,
+    50
+  ],
+  "loads_pN_nm": [
+    925,
+    -925
+  ],
+  "reference": "0000000000000000",
+  "positive_percent": [
+    [
+      50,
+      50
+    ],
+    [
+      40,
+      60
+    ],
+    [
+      0,
+      100
+    ]
+  ],
+  "allowed_drift_exclusions": 17619,
+  "earlier_count": "Before choosing the challenge we counted 27850 patterns with lower total loss without checking mass balance or separating the signs. Earlier fixed drawings and their errors at search and midpoint angles are public.",
+  "score": "For each stated interval of positive shares, minimize the largest ratio of mixed mean squared error to that of the reference at the same mix. Compare exact fractions at both endpoints. Break ties by total squared error and then by smaller base-four code. The reference competes. Record the best distinct alternative with no worse pooled score separately.",
+  "selection": "At the fine search resolution use the 4096 existing angles, 1401 lag samples and interpolated ticks. Retain every pattern with the sum of both signed losses at most the reference sum. Check exact counts with a separate split and solve with two different divisions of the rim. Exclude all balance failures. For each of three objectives take the leading distinct alternative even if it loses. Include the reference. Measure each physical drawing once.",
+  "primary": "At the nominal spacing with 4096 new angles, compare the best distinct 40 to 60 percent challenger to the repeated reference. Require neither to miss a signed reading and a strict reduction at both endpoints for success. Report the same endpoint test against the equal-share nominee. Neither these results nor the spacing tests may change the choices.",
+  "secondary": "Test the whole positive-share interval and its specialist, equal shares, all other mix and design combinations, and both shifted spacings. Check a fixed spacing at a time. Do not impute an error for stopped readings.",
+  "grid": "For k from 0 to 4095 take (4*k+1)/1024 input pitches. Use full gear contact, 1401 lags and 32 bisections on each torque zero. Repeat every block in reverse using eight positions at a time after sixteen. Compare all output ticks, stops and residual maxima."
+}
