@@ -2,7 +2,6 @@
 
 import importlib
 import json
-import os
 from pathlib import Path
 
 import pytest
@@ -58,11 +57,9 @@ def test_reject_branch_substitution(supplements, tmp_path, monkeypatch):
             supplements.inventory()
 
 
-def test_verify_downloads_when_available(supplements):
+def test_verify_downloads_when_available(supplements, extra_experiment_roots):
     options, original = supplements.inventory()
-    extra = [
-        Path(d) for d in os.environ.get("ATOMPILE_EXPERIMENTS_EXTRA", "").split(os.pathsep) if d
-    ]
+    extra = extra_experiment_roots
     folders = supplements.storage.folders(supplements.DEFAULT, extra)
     if not extra and not all((folders / k / "manifest.json").exists() for k in options):
         pytest.skip("Optional local experiment data")

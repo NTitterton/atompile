@@ -35,11 +35,8 @@ def test_paths():
     assert callable(p.archive.a.m.f.budget)
 
 
-def test_release():
-    root = Path("artifacts/experiments")
-    folders = [root / k for k in (r.DATA, r.PLAYERS)]
-    if not all((k / "manifest.json").is_file() for k in folders):
-        pytest.skip("Public data and adapter copies needed for receipt comparisons")
+def test_release(release_pair):
+    folders = release_pair(r.DATA, r.PLAYERS)
     reports = Path("reports")
     data = r.read(reports / "one-tooth-dataset.json")
     receipt = r.integrity.verify(folders[0], sha256=data["sha256"])

@@ -47,3 +47,21 @@ def test_links(tmp_path):
         Storage(a, b) / "gear"
     with pytest.raises(ValueError, match="link"):
         Storage(a) / "gear/data/test"
+
+
+def test_split_release_pair(monkeypatch, tmp_path, extra_experiment_roots, release_pair):
+    monkeypatch.chdir(tmp_path)
+    home, other = tmp_path / "artifacts/experiments", tmp_path / "other"
+    extra_experiment_roots[:] = [other]
+    (home / "one-tooth").mkdir(parents=True)
+    other.mkdir()
+    with pytest.raises(ValueError, match="found 0"):
+        release_pair("one-tooth", "tooth-repairers")
+    (other / "tooth-repairers").mkdir()
+    assert release_pair("one-tooth", "tooth-repairers") == (
+        home / "one-tooth",
+        other / "tooth-repairers",
+    )
+    (other / "one-tooth").mkdir()
+    with pytest.raises(ValueError, match="found 2"):
+        release_pair("one-tooth", "tooth-repairers")

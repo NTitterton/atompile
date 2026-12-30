@@ -566,10 +566,10 @@ python scripts/table_guide.py --experiments artifacts/experiments --also "$EXTRA
 
 The first command checks a full collection. To check the public versions too, use `python scripts/download_experiments.py --all --out artifacts/experiments --also "$EXTRA" --check-hub runs/public-check.json`. With `--also`, this tool checks existing packages and will stop on a missing snapshot. It still retrieves public metadata. The next two commands above are maintainer checks in the checkout. The last needs the [v1 datasets and public manifests](#find-a-table-before-downloading) as well. The [directory lookup](../src/atompile/storage.py) rejects duplicate, missing and linked snapshot directories. It never merges partial copies. Choose just one copy of an edition when keeping a separate backup. For one-off questions, [download only the required tables](../RELEASE.md#download-selected-tables) into a separate directory.
 
-To run the optional offline restoration test across disks, set `ATOMPILE_EXPERIMENTS_EXTRA` to the extra roots, separated like entries on `PATH`. With this setting a missing edition fails the test.
+To run the optional offline restoration test across disks, set `ATOMPILE_EXPERIMENTS_EXTRA` to the extra roots, separated like entries on `PATH`. With this setting a missing edition fails the test. The One Tooth data and adapter checks use the same setting. You can keep the data on one disk and the corresponding adapter on another. Give these checks complete snapshots restored with `download_experiments.py`. A few tables downloaded for a worked example do not form a complete snapshot.
 
 ```sh
-ATOMPILE_EXPERIMENTS_EXTRA="$EXTRA" python -m pytest -q tests/test_research_hub.py
+ATOMPILE_EXPERIMENTS_EXTRA="$EXTRA" python -m pytest -q tests/test_research_hub.py tests/test_repair_releases.py
 ```
 
 ### Which repair examples can be combined?

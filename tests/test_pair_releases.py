@@ -53,11 +53,8 @@ def test_sources():
     r.parent.source_check(m.p.source(), ["nanollm.workshop.pair_trial_players"])
 
 
-def test_all_releases_if_present():
-    root = Path("artifacts/experiments")
-    data, models = root / r.DATA, root / r.PLAYERS
-    if not data.exists() or not models.exists():
-        pytest.skip("Requires final dataset and models")
+def test_all_releases_if_present(release_pair):
+    data, models = release_pair(r.DATA, r.PLAYERS)
     reports = Path("reports")
     rec = r.read(reports / "pair-trial-dataset.json")
     note = r.integrity.verify(data, sha256=rec["sha256"])
