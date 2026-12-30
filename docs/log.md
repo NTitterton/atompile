@@ -4575,3 +4575,7 @@ The [Tooth Launches reader](tooth-launches.md) regenerated the choice of 6,656 p
 ## 2026-12-30 · The rim can keep moving against the push
 
 After 1,764,000 total integration steps on the Spark, the [late observation](warm-rim.md#could-the-rim-tell-which-way-it-was-pushed) separated both signs on 2 of 24 starts. Drift exceeded or equaled half the response in 22. The endpoint checks and repeats agreed. There were 41 energy warnings in 48 primary loaded trials. Keep every case. The Spark suite passed 78 tests with one awaiting release.
+
+## 2026-12-30 · Identical totals on different preparations
+
+The [4 ps fit](torque-reading.md#did-fitting-the-curve-help) gained two of the 24 heated pairs and lost both previous successes. A secondary rule using 4.52 ps separated six pairs. Retain that result as an exploratory comparison. The seven observers matched the stateless reader on the Spark. Its suite passed 95 tests, with one awaiting the archive.

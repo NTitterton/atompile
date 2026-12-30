@@ -45,3 +45,20 @@ python "$job" table --original "$grade" --tables "$TABLES" --manifest "$MANIFEST
 ```
 
 The last line requires the published tables. Every call to the detector uses a fresh observation of relative angles. A fixed positive or negative guess still gets zero on interrupted trials. Each omitted-seed comparison has 21 starts. These overlaps make the eight reduced results sensitivity checks on the same small experiment.
+
+## Did fitting the curve help?
+
+The fixed 4 ps fit tied the late reading. Both found **26 of 48 directions** and **2 of 24 pairs**, but they separated different pairs. The late reading succeeded on uncut preparations 62101 and 62107. The fit lost both and succeeded on uncut 62103 and the earlier lightweight 62106.
+
+| Observer | Correct signs / 48 | Both signs / 24 | Pairs gained | Pairs lost |
+| --- | ---: | ---: | ---: | ---: |
+| Always positive or always negative | 24 | 0 | 0 | 2 |
+| Late mean | 26 | 2 | 0 | 0 |
+| 4 ps fit | 26 | 2 | 2 | 2 |
+| 3.11 ps fit | 26 | 2 | 1 | 1 |
+| 4.52 ps fit | 30 | 6 | 6 | 2 |
+| Quadratic | 26 | 2 | 2 | 2 |
+
+Gains and losses compare each observer with the late mean on identical starts. When one seed index is omitted across all three gears, the 4 ps rule gains one pair twice, loses one pair twice and ties four times. On the three cold starts it found all six signs at both integration steps. On the first heated preparation of each gear it found three of six at both steps, without separating any pairs.
+
+The 4.52 ps comparison did better on these traces. Choosing that period after seeing the answers would give an optimistic estimate of the selected rule. Keep it as a candidate for new preparations. Changing the observer also leaves the [energy warnings](warm-rim.md#how-stable-were-the-numbers) unresolved. [Inspect the per-trace predictions](../reports/torque-reading.json).
