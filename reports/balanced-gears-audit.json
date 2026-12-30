@@ -1,0 +1,632 @@
+{
+  "dataset": "ccc745dca3a783678fd144a087b0fd09d217debd106bf663cc2346b1e294bf1c",
+  "counts": {
+    "attempts": {
+      "compact": 5741
+    },
+    "drive": {
+      "compact": 1
+    },
+    "edits": {
+      "geometry": 32
+    },
+    "launches": {
+      "compact": 768
+    },
+    "plans": {
+      "selection": 5
+    },
+    "readings": {
+      "chains": 255,
+      "compact": 588,
+      "forces": 315,
+      "pairs": 270,
+      "transfer": 414
+    },
+    "rotors": {
+      "geometry": 3
+    },
+    "rules": {
+      "settings": 6
+    },
+    "states": {
+      "chains": 255,
+      "compact": 588,
+      "forces": 315,
+      "pairs": 270,
+      "transfer": 414
+    },
+    "trials": {
+      "chains": 30,
+      "compact": 68,
+      "forces": 35,
+      "pairs": 30,
+      "transfer": 46
+    }
+  },
+  "package": "8a00b1b84c4da7ef4fb81e0e084a7660ea85a01e84102238f6e7897c8654cd64",
+  "sources": {
+    "rules-five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "rules-compliance.json": "f3bada4bb45c212db8c0b080c9957dbd6714a28a08aa1c57e2f5c7f9af3d11b1",
+    "rules-five-chains.json": "5ecc58a06234c5dd404559e1246f78a3e1d902229c16da8ca90eb49eed4f669c",
+    "rules-balanced-rim.json": "4df7790bf758c96d729ee46ff001f4f5492f6eb8897e46c6928ddbefcbf2a1a7",
+    "rules-force-choices.json": "6a8c4a8e186f51a5f450d074046a7ac7926f58284e0f265e5e09e5df27fcf4c9",
+    "rules-paired-chains.json": "830feb0689f854d1b314ebba610fc8b6e6fa8806c16d7413f34027395440e952",
+    "rules-two-rims.json": "12dd944e94e48b8bdde2b686e1b3c98205ab43cd5d35a001ba9941b2c517fcd1",
+    "five-chains.json": "e34800c0d16cab024756bb52f6f1958a49d6e9dd7411c6027094708ee051ae99",
+    "five-chains-loads.json": "4e384b68d84d3479eb6dd73905140489c045844eb188f998e27d8352d8f9ba7f",
+    "five-chains-audit.json": "99728f1f007aa512ba38a320da4f804d5b27fa9871706a879147b5e164863da2",
+    "five-chains-results.json": "dad73df275b47ffc61bb3ba994e3f9f4212a7a9216988322765f101a105bb029",
+    "balanced-rim-plan.json": "58e862173f8ec8a21dd14f16f4941dd57858d3319cc01a121dbaac651e961d0c",
+    "balanced-rim-loads.json": "8fe3f00e7a161f93a4639dbd9fc3706ec2bc121d91ccb4c464e07716c3352bd9",
+    "balanced-rim-audit.json": "05d398cbe08aa7bf070a84c06e1d833db223cb08f6c497636ef8956e30fb7659",
+    "balanced-rim.json": "0416df34083b991b019b3a32a6098d3e2918b6868c3acf08a75cf7accf63825f",
+    "force-choices-plan.json": "083be7cb0334a718ecdf297d53cc47fbac1d6f33ab120a2b8108105fb1e13f7f",
+    "force-choices-audit.json": "2ef59d274510bd764fbd42a34c0ae37b5ae1b57787c6ad39e053ea9032f94e8e",
+    "force-choices.json": "5f520812dfd4a9da9ceac2f0e3115c0876317c3cd34f1a3a96fa3ce8f0a4513f",
+    "small-rim-plan.json": "dff55d11eb916eb7e419fe14ceeec2d44ea99e083eaf40dfd6994d3cd05f1eb3",
+    "paired-chains-plan.json": "a934ae88dbbea17f96f5f6f7a9122694cb19601b282749c7ceb472c2157064c8",
+    "paired-chains-audit.json": "ae12aa69011ed09c55b36374cbaf746b0d86376e8450efa83709b867647783db",
+    "paired-chains.json": "606e41aeb64594b362d660d98b011f83ecd3279a2f990b5f3e482b549c9a4719",
+    "two-rims-plan.json": "f2a8a12070f05f5a82b8393048f5b10a84ebfda8c7bbbadce4ee26210e62fc3d",
+    "two-rims-audit.json": "5b49a511ccf07ff43aa1691519ca79c59eb02035bd27e661e252429eb6dd9065",
+    "two-rims.json": "670105da63e5746e4e45854d8235be66a600c738495c080d8993dc2f6d675bce",
+    "compact-drive-plan.json": "336420905e661ba8be9956e2945b0696353d383c3c0d8f79ef8c6f4ba4c065bc",
+    "compact-drive-motion.json": "b7adb2da51b8055d8755e92dc011a92587b6c71f44ec0ca110e59bc8fe305590",
+    "compact-drive.json": "83dae0ba3f78a60005a39cb42be52ba3d6e662772d280de29750e45d6fff62ab",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.balanced_gears": "e5e7750b4805186b164cfad97daad6fe8a95658bab6b42a7cfa148bc2e9198d3",
+    "atompile.balanced_rim": "285ecf237ef0812f7010c7cf4fc2063bfc76e85802eb5a6f4a7cc9888cf89306",
+    "atompile.five_chains": "b81f455e399492c8d8dc9e2ec035ec97ddd3ee4e6b5d78605ef9874dd071395c",
+    "atompile.reinforce": "0f89b968450cb259bc3f499beb3d0192f80b9a8773b506b1c5844aad18a69bac",
+    "atompile.force_choices": "8862e457ea52854c646bcc2579b9d076af234d761b8865a0d14572320f0f0afd",
+    "atompile.two_rims": "15e7f1a654eefff6420f2bead0df0321b089dec437f224e63dba3b8f0a299c28",
+    "nanollm.workshop.balanced_launches": "8de05cab0216057daac0a1eb304c0a2bf27861d969a1f8e78a34bda64ec26bf0",
+    "nanollm.workshop.rim_measurements": "3cb960c714cbf36666f4921fcd039ded752cad7534a1b3304c29d46660c7d5fe",
+    "nanollm.workshop.compact_drive": "6da62ac50c2ebcea95ebb8b955949e32038f5a754d1a232c51c1d97dcf212ff9",
+    "atompile.balanced_motion": "7951b865ddaa08238d13f114cdecd04c6cdda4bb4600fb5f99e795b02c9d886a",
+    "atompile.rim_results": "e6c27e38f16efbbcead6285d714253cf33c2e0aec8bf50e7e63ed550445bcb9c",
+    "atompile.compact_drive": "50c9f46dd9f0d7e22fd6aded81d643d42f1d367e621bf4f4026a320b913558b4",
+    "atompile.small_rim": "03d36c6fd15c2567fae4dbdeb776cbd85bd27fe6df5c95e4da77a3c624ccaa37",
+    "atompile.five_loads": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "atompile.gear_rims": "4986d1d7e3c93ac2925750be98254c6606079d094598218b485ab6ada292dd1c",
+    "atompile.rebuild_geometry": "c7a980dbdbcbde6c95f2209a89579d92fc5e4a1952d7e9b60d46e45a2357a0c1",
+    "nanollm.gears.carve": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "atompile.regrow_results": "222bea75fe314deaaf49c2d7ddd9f5ac0de91ed7797e998fdbf50b5ed8b38279",
+    "atompile.rim_responses": "81424ee304565f5a58128db7390f29dba0f2d2a6abc144bc690a21bc1999c458",
+    "atompile.elastic_gears": "4bebdc884cb1b83268f9b1ea6dbc0541a31677dde82e0e6c70f2fd7778ab599f",
+    "atompile.compliance": "a2f77a779a96d28ef2aa7ae42d44665109042ee5368a08c6a60d17e915621d1c",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "atompile.sector_tables": "5200eafb8c1d4d404417fe42c46d05a278dcec4c05df5e7d39677742296ff697",
+    "nanollm.workshop.elastic_archive": "b2ad895ad4be0c0f8d4c1398f98d5bf8dfce4542e7cd13bc6e6c66fca4dd6c6b",
+    "nanollm.workshop.elastic_points": "cb71b4daf58f528a183b50935e57466d8f09943d8e8b5929847b55d4f26d5177",
+    "nanollm.workshop.balanced_drawings": "6b0b346cdd794588ee633f14e3b4d9f4e365b073bfe9ff7844b899e277db4310",
+    "nanollm.workshop.rim_drawings": "99401e26c64aa64be29b96525ff1eb11ff77bc8cc2ae0f7aed465f58aeb1cbce",
+    "nanollm.workshop.small_rim": "cf9ca766aac7baf020be08b637a15e72f431afddfd2fc6529315e902ff23be31",
+    "nanollm.workshop.five_loads": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b"
+  },
+  "raw": {
+    "balanced-rim-cuts.json.gz": "0b4856d2f77ab7933c150705f6b4c02f8f18e628e6281d9bca1e3bfc60974253",
+    "balanced-rim-loads.json.gz": "b1f82968bc989a1502d9b4eea766a3fbc08c920b06d4ee7b5bbf9f7e6a311ac2",
+    "force-choices.json.gz": "484b5bfcf3195a36197957beaa057fe7e7880d09916a531d32e55ef9c823d0da",
+    "paired-chains.json.gz": "21a4e40ffa0a6c0021c2fcd40a777a6ae23fc9d2b799c12021fba132a31f185d",
+    "two-rims.json.gz": "fe81b15c54edc8357d3d6de513922b9fe4f2bd0c5606a40a64edba478100eed5",
+    "compact-drive.json.gz": "0999cb9290853f6ddcf606cd8fef6b7b29b53cc1bcdb19918b7d37ad64bd6c19"
+  },
+  "findings": {
+    "chains": {
+      "trials": 30,
+      "failed": 25,
+      "states": 255,
+      "sites": 2333706,
+      "returns": 113,
+      "unresolved": 3,
+      "passed": 2
+    },
+    "compact": {
+      "trials": 68,
+      "failed": 58,
+      "states": 588,
+      "sites": 5267766,
+      "returns": 261,
+      "passed": 4,
+      "unresolved": 6
+    },
+    "forces": {
+      "trials": 35,
+      "failed": 12,
+      "states": 315,
+      "sites": 3021030,
+      "returns": 140,
+      "passed": 11,
+      "unresolved": 12,
+      "reused": 18
+    },
+    "pairs": {
+      "trials": 30,
+      "failed": 11,
+      "reused": 54,
+      "states": 270,
+      "sites": 2470500,
+      "returns": 120,
+      "unresolved": 18,
+      "passed": 1
+    },
+    "transfer": {
+      "trials": 46,
+      "passed": 38,
+      "reused": 54,
+      "states": 414,
+      "sites": 4062474,
+      "returns": 184,
+      "unresolved": 6,
+      "failed": 2
+    }
+  },
+  "states": 1842,
+  "atom_records": 17155476,
+  "unique_states": 1541,
+  "unique_drawings": 123,
+  "paired": {
+    "matched": 28,
+    "resolved": 25,
+    "status": {
+      "passed": {
+        "passed": 1,
+        "failed": 0,
+        "unresolved": 0
+      },
+      "failed": {
+        "passed": 0,
+        "failed": 24,
+        "unresolved": 1
+      },
+      "unresolved": {
+        "passed": 0,
+        "failed": 1,
+        "unresolved": 1
+      }
+    },
+    "lower": 12,
+    "tied": 0,
+    "higher": 13,
+    "median_peak_mdeg": 1.1969580668846902e-06,
+    "maximum_abs_mdeg": 0.06210275035363111,
+    "matches": {
+      "-----": {
+        "carbon_sha256": "2b3338d099176d21aa674f0c2650be2542871cc25ac0d29011aca03a7f7d92da",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          -0.0002198228611405284,
+          0.0002668646309302858,
+          -9.858768606818558e-05,
+          0.000386250778944941,
+          0.0003128121682607343
+        ]
+      },
+      "A----": {
+        "carbon_sha256": "d2f8e875f8b77583f6018b8500f1287a8f254c7a5336966afe80c87c65978bca",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          -0.0002267900820243085,
+          0.00017159375300934698,
+          9.125494739237183e-05,
+          5.879762738913996e-05,
+          9.992501497890771e-05
+        ]
+      },
+      "-B---": {
+        "carbon_sha256": "8fe5bef95623fbd62ce10bed78a468d7f9281c59781cccd1b3436fbbcd23e788",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          0.0008824033303085344,
+          -0.0005372185896703741,
+          0.0001794567260731128,
+          -0.0005821905352263457,
+          -0.0005821905352263457
+        ]
+      },
+      "AB---": {
+        "carbon_sha256": "a53f8419088ca11a0dd38c7534fc70a29290bbe11164da4384351921db8a13bd",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          -0.00012443404756368182,
+          -0.00035216152912198595,
+          -0.00033125839337344587,
+          1.3101293802719738e-05,
+          -0.00035216152912198595
+        ]
+      },
+      "--C--": {
+        "carbon_sha256": "974479e5a31cd98958810112ec7d5bc8ae7569841821df19be2592ca871dd91f",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          -0.00011436005064524579,
+          -0.0002700803780157912,
+          -0.0006461073728587508,
+          -0.00025250674269727824,
+          -0.0002700803780157912
+        ]
+      },
+      "A-C--": {
+        "carbon_sha256": "bd92f4213fea3b285e72b80f0f2589f7e27655ad4549f910c542f563e7f1c183",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          0.008538078958849837,
+          -0.001094116257377209,
+          0.0027165650719211953,
+          -0.0027320653273932294,
+          -0.0026144625935557997
+        ]
+      },
+      "-BC--": {
+        "carbon_sha256": "e45e1a4b5559eb82188c9b81c13f6d7fa400b50f00d56df9c8028aa089fa543a",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          0.00030734751840100216,
+          -0.0006291785593361965,
+          0.00023376694940679954,
+          0.0001223099461071797,
+          -0.00017597802332147694
+        ]
+      },
+      "---D-": {
+        "carbon_sha256": "d5e763ba05143c121ae9c21ebea3304b25be406a1ad7bce8b747c73ad1fbd85b",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          0.00027029982175008627,
+          -0.00020507907566980066,
+          0.0003256861636486974,
+          0.00019258877341599145,
+          0.00019258877341599145
+        ]
+      },
+      "A--D-": {
+        "carbon_sha256": "426bb09252aaf2470e368975352baa8468d726324d79b1d92249783cc30a4b9b",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          0.0008065954877451986,
+          -0.00017716351055696578,
+          0.0006320693389056942,
+          -0.0007685661778396025,
+          -0.0007685661778396025
+        ]
+      },
+      "-B-D-": {
+        "carbon_sha256": "1c280f415835b0c3c226f2a3ae6c49e5b35bd9ca59b30d95d85dea4acbe86c4b",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          0.0005130832229838234,
+          -0.0014877587640285128,
+          0.000740606261672383,
+          -0.0006207763654515475,
+          -0.0013116308412577382
+        ]
+      },
+      "AB-D-": {
+        "carbon_sha256": "f6f4234852609486bd12f1a773ad234b69622a9d30d647b0ee96e45f420490c7",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          -0.005318356605300778,
+          0.005644317555265843,
+          -0.0059325338706344155,
+          0.005775795621389079,
+          0.005775795621389079
+        ]
+      },
+      "--CD-": {
+        "carbon_sha256": "a476211db4e8d26af1299d8f55e90bcfef063f8d6f44b519cae26abfdfc90e2b",
+        "saved_mDa": 1249824,
+        "status": [
+          "passed",
+          "passed"
+        ],
+        "compact_minus_original_mdeg": [
+          -0.001074379916531143,
+          0.0016366489033998732,
+          -0.0004128157708009894,
+          0.0006445233663043837,
+          0.001349391495693908
+        ]
+      },
+      "A-CD-": {
+        "carbon_sha256": "987c2485febe6ebfcc46562f3ae670c47124a4d5c8607f66bf61e701974d933a",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          -0.003919514416224956,
+          0.0035914171930926386,
+          -0.00477859906516187,
+          0.003893261194036768,
+          0.0035914171930926386
+        ]
+      },
+      "-BCD-": {
+        "carbon_sha256": "82706cd0620272890dcaf9c03728ab166119e7051964f8196b14934b48354a0b",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          0.00213816676892975,
+          -0.0016082711118770021,
+          0.0019295981009008756,
+          -0.0016557841443614052,
+          -0.0016082711118770021
+        ]
+      },
+      "A---E": {
+        "carbon_sha256": "c19957bdea9621b625d94aa6633f29f6ea8362f9f79e4ef59a20ab10f027142b",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          0.0003724698872247245,
+          -0.00017371167422197686,
+          0.00026068256300959547,
+          -0.00011953372921880145,
+          -0.00017371167422197686
+        ]
+      },
+      "-B--E": {
+        "carbon_sha256": "fbfce9f087e725090162bd3466899b3d91ddd07eb655fad345f2f11fe9908443",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          3.4350452438047796e-06,
+          -0.0010104137236908173,
+          3.713074517008863e-05,
+          0.0006688297293635515,
+          0.00022589598739841676
+        ]
+      },
+      "AB--E": {
+        "carbon_sha256": "b0fa8dd4a030106d46c51bec9dc61697b7c8964292b71cd0b75501944bd3eea6",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "unresolved"
+        ],
+        "compact_minus_original_mdeg": null
+      },
+      "--C-E": {
+        "carbon_sha256": "6e27f481c2eb4ba937ccd19cd923a14f107f553a93b0bcbbe89adb5b7091dc6f",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          -0.00020153451680471335,
+          7.697328896938416e-05,
+          -0.0003675079032063877,
+          0.00018191026452996084,
+          7.697328896938416e-05
+        ]
+      },
+      "A-C-E": {
+        "carbon_sha256": "0ebccf197c44eec5126f86fb6d842a8b03c6feb93ebe20447d7d42f161774ba7",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          -0.013619067449155864,
+          0.06109516470775134,
+          -0.06210275035363111,
+          0.06040344358859784,
+          0.06040344358859784
+        ]
+      },
+      "-BC-E": {
+        "carbon_sha256": "143d775ec0c843033916e2d145701e574505e42dde41ab014e0f6ca1ca411592",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          -0.0005442088972245074,
+          0.0002456940501929239,
+          -0.00047690123801658046,
+          0.00047290101792896166,
+          0.0004078155258184779
+        ]
+      },
+      "ABC-E": {
+        "carbon_sha256": "b14c9b2f57dc0fae129558e76ee8be416ae12bbd84861d507c9568a4a9ae850f",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          -0.00024636859524207466,
+          0.0006890333350497713,
+          -3.922462519767578e-05,
+          1.1969580668846902e-06,
+          1.1969580668846902e-06
+        ]
+      },
+      "---DE": {
+        "carbon_sha256": "0a8d428c2eaee8e9db60b6da6aa492f2ef24833c52e8d00dc3ddb7d8c31bd990",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          -0.0003548716287582465,
+          -0.0005533173284675286,
+          -0.00040687555303975387,
+          -0.0004991149899638003,
+          -0.0005533173284675286
+        ]
+      },
+      "A--DE": {
+        "carbon_sha256": "4237ed11fea6c4cd223d4df4d7051eb2b522c452bfd28a696fcea91f7fbd0d2c",
+        "saved_mDa": 1249824,
+        "status": [
+          "unresolved",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": null
+      },
+      "-B-DE": {
+        "carbon_sha256": "2d2a6f58a63684592a4509512225c49e09e3cafb6782274edbf0b7cb9cbc8087",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          -0.0005871587647447996,
+          -0.00283276018012657,
+          0.000264003430061166,
+          -2.4229331643255136e-06,
+          -0.0023375945906991547
+        ]
+      },
+      "AB-DE": {
+        "carbon_sha256": "a6e1c76496fb23aed449195c673763811af8d6e992a5c9ebd75f18d8e604515e",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          0.005322803429464784,
+          -0.00556838572686047,
+          0.006020565784979226,
+          -0.005526635722276296,
+          -0.005526635722276296
+        ]
+      },
+      "--CDE": {
+        "carbon_sha256": "db34191fa752736d847810bb9881de0240c6eab052d875bfb495d09aa56d36ea",
+        "saved_mDa": 1249824,
+        "status": [
+          "unresolved",
+          "unresolved"
+        ],
+        "compact_minus_original_mdeg": null
+      },
+      "A-CDE": {
+        "carbon_sha256": "65490ecf680d0eacfa8da8c933ee2e250c2818290eb717bf91b3a2e41f77ef34",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          0.007052198915914687,
+          2.4475949089719506e-06,
+          0.0008339957484508886,
+          -4.301073613532935e-05,
+          2.4475949089719506e-06
+        ]
+      },
+      "-BCDE": {
+        "carbon_sha256": "e43138cefe40bddda2751df573f6abbd23fb2b530fc51383500d05fe1b7dc575",
+        "saved_mDa": 1249824,
+        "status": [
+          "failed",
+          "failed"
+        ],
+        "compact_minus_original_mdeg": [
+          -0.001855090081051003,
+          0.0010956604108400825,
+          -0.0009713284288750401,
+          0.002372956435067408,
+          0.002104978504007704
+        ]
+      }
+    }
+  },
+  "drive": {
+    "plan": "336420905e661ba8be9956e2945b0696353d383c3c0d8f79ef8c6f4ba4c065bc",
+    "payload": "3c734cd2a279a39f005a845450c2db1c51b0c67ba17b81823fc6edfaf4c019bf",
+    "starts": 768,
+    "steps": 245241083,
+    "poses": 48,
+    "winners": {
+      "speed": {
+        "eligible_mountings": 0,
+        "guaranteed_pN_nm": null,
+        "designs": []
+      },
+      "torque": {
+        "eligible_mountings": 0,
+        "guaranteed_pN_nm": null,
+        "designs": []
+      },
+      "both": {
+        "eligible_mountings": 0,
+        "guaranteed_pN_nm": null,
+        "designs": []
+      }
+    }
+  }
+}

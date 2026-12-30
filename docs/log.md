@@ -4671,3 +4671,7 @@ The [joint grade](compact-drive.md) pairs the same CAD drawings at each spacing 
 ## 2026-12-30 · Compare 53 measured shapes
 
 [Which gear fits?](machine-catalog.md) now covers 92 mountings, 140 operating points and 17,920 starts including repeats at the smaller timestep. Two shared controls agreed exactly. The browser and Python rankings agreed for 320 sets of constraints. Verified every rendered atom and both angle and face views. The lightest static pass misses most of the drive tests.
+
+## 2026-12-30 · Balanced Gears release checks
+
+Built [Balanced Gears](balanced-gears.md) with 1,842 saved states and 17,155,476 atom records. The package keeps incomplete paths and all 768 compact launches. The Spark rebuilt all five sets of static grades, including 28 matched interiors. The local copy passed the same 256 file digests.

@@ -1,0 +1,128 @@
+{
+  "kind": "dataset",
+  "sha256": "ccc745dca3a783678fd144a087b0fd09d217debd106bf663cc2346b1e294bf1c",
+  "files": 256,
+  "bytes": 677925287,
+  "counts": {
+    "attempts": {
+      "compact": 5741
+    },
+    "drive": {
+      "compact": 1
+    },
+    "edits": {
+      "geometry": 32
+    },
+    "launches": {
+      "compact": 768
+    },
+    "plans": {
+      "selection": 5
+    },
+    "readings": {
+      "chains": 255,
+      "compact": 588,
+      "forces": 315,
+      "pairs": 270,
+      "transfer": 414
+    },
+    "rotors": {
+      "geometry": 3
+    },
+    "rules": {
+      "settings": 6
+    },
+    "states": {
+      "chains": 255,
+      "compact": 588,
+      "forces": 315,
+      "pairs": 270,
+      "transfer": 414
+    },
+    "trials": {
+      "chains": 30,
+      "compact": 68,
+      "forces": 35,
+      "pairs": 30,
+      "transfer": 46
+    }
+  },
+  "card": "972e5cf52f5813163c6457aa0be136f74dc4efd248366f35c6f962428930f838",
+  "package": "8a00b1b84c4da7ef4fb81e0e084a7660ea85a01e84102238f6e7897c8654cd64",
+  "sources": {
+    "rules-five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "rules-compliance.json": "f3bada4bb45c212db8c0b080c9957dbd6714a28a08aa1c57e2f5c7f9af3d11b1",
+    "rules-five-chains.json": "5ecc58a06234c5dd404559e1246f78a3e1d902229c16da8ca90eb49eed4f669c",
+    "rules-balanced-rim.json": "4df7790bf758c96d729ee46ff001f4f5492f6eb8897e46c6928ddbefcbf2a1a7",
+    "rules-force-choices.json": "6a8c4a8e186f51a5f450d074046a7ac7926f58284e0f265e5e09e5df27fcf4c9",
+    "rules-paired-chains.json": "830feb0689f854d1b314ebba610fc8b6e6fa8806c16d7413f34027395440e952",
+    "rules-two-rims.json": "12dd944e94e48b8bdde2b686e1b3c98205ab43cd5d35a001ba9941b2c517fcd1",
+    "five-chains.json": "e34800c0d16cab024756bb52f6f1958a49d6e9dd7411c6027094708ee051ae99",
+    "five-chains-loads.json": "4e384b68d84d3479eb6dd73905140489c045844eb188f998e27d8352d8f9ba7f",
+    "five-chains-audit.json": "99728f1f007aa512ba38a320da4f804d5b27fa9871706a879147b5e164863da2",
+    "five-chains-results.json": "dad73df275b47ffc61bb3ba994e3f9f4212a7a9216988322765f101a105bb029",
+    "balanced-rim-plan.json": "58e862173f8ec8a21dd14f16f4941dd57858d3319cc01a121dbaac651e961d0c",
+    "balanced-rim-loads.json": "8fe3f00e7a161f93a4639dbd9fc3706ec2bc121d91ccb4c464e07716c3352bd9",
+    "balanced-rim-audit.json": "05d398cbe08aa7bf070a84c06e1d833db223cb08f6c497636ef8956e30fb7659",
+    "balanced-rim.json": "0416df34083b991b019b3a32a6098d3e2918b6868c3acf08a75cf7accf63825f",
+    "force-choices-plan.json": "083be7cb0334a718ecdf297d53cc47fbac1d6f33ab120a2b8108105fb1e13f7f",
+    "force-choices-audit.json": "2ef59d274510bd764fbd42a34c0ae37b5ae1b57787c6ad39e053ea9032f94e8e",
+    "force-choices.json": "5f520812dfd4a9da9ceac2f0e3115c0876317c3cd34f1a3a96fa3ce8f0a4513f",
+    "small-rim-plan.json": "dff55d11eb916eb7e419fe14ceeec2d44ea99e083eaf40dfd6994d3cd05f1eb3",
+    "paired-chains-plan.json": "a934ae88dbbea17f96f5f6f7a9122694cb19601b282749c7ceb472c2157064c8",
+    "paired-chains-audit.json": "ae12aa69011ed09c55b36374cbaf746b0d86376e8450efa83709b867647783db",
+    "paired-chains.json": "606e41aeb64594b362d660d98b011f83ecd3279a2f990b5f3e482b549c9a4719",
+    "two-rims-plan.json": "f2a8a12070f05f5a82b8393048f5b10a84ebfda8c7bbbadce4ee26210e62fc3d",
+    "two-rims-audit.json": "5b49a511ccf07ff43aa1691519ca79c59eb02035bd27e661e252429eb6dd9065",
+    "two-rims.json": "670105da63e5746e4e45854d8235be66a600c738495c080d8993dc2f6d675bce",
+    "compact-drive-plan.json": "336420905e661ba8be9956e2945b0696353d383c3c0d8f79ef8c6f4ba4c065bc",
+    "compact-drive-motion.json": "b7adb2da51b8055d8755e92dc011a92587b6c71f44ec0ca110e59bc8fe305590",
+    "compact-drive.json": "83dae0ba3f78a60005a39cb42be52ba3d6e662772d280de29750e45d6fff62ab",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.balanced_gears": "e5e7750b4805186b164cfad97daad6fe8a95658bab6b42a7cfa148bc2e9198d3",
+    "atompile.balanced_rim": "285ecf237ef0812f7010c7cf4fc2063bfc76e85802eb5a6f4a7cc9888cf89306",
+    "atompile.five_chains": "b81f455e399492c8d8dc9e2ec035ec97ddd3ee4e6b5d78605ef9874dd071395c",
+    "atompile.reinforce": "0f89b968450cb259bc3f499beb3d0192f80b9a8773b506b1c5844aad18a69bac",
+    "atompile.force_choices": "8862e457ea52854c646bcc2579b9d076af234d761b8865a0d14572320f0f0afd",
+    "atompile.two_rims": "15e7f1a654eefff6420f2bead0df0321b089dec437f224e63dba3b8f0a299c28",
+    "nanollm.workshop.balanced_launches": "8de05cab0216057daac0a1eb304c0a2bf27861d969a1f8e78a34bda64ec26bf0",
+    "nanollm.workshop.rim_measurements": "3cb960c714cbf36666f4921fcd039ded752cad7534a1b3304c29d46660c7d5fe",
+    "nanollm.workshop.compact_drive": "6da62ac50c2ebcea95ebb8b955949e32038f5a754d1a232c51c1d97dcf212ff9",
+    "atompile.balanced_motion": "7951b865ddaa08238d13f114cdecd04c6cdda4bb4600fb5f99e795b02c9d886a",
+    "atompile.rim_results": "e6c27e38f16efbbcead6285d714253cf33c2e0aec8bf50e7e63ed550445bcb9c",
+    "atompile.compact_drive": "50c9f46dd9f0d7e22fd6aded81d643d42f1d367e621bf4f4026a320b913558b4",
+    "atompile.small_rim": "03d36c6fd15c2567fae4dbdeb776cbd85bd27fe6df5c95e4da77a3c624ccaa37",
+    "atompile.five_loads": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "atompile.gear_rims": "4986d1d7e3c93ac2925750be98254c6606079d094598218b485ab6ada292dd1c",
+    "atompile.rebuild_geometry": "c7a980dbdbcbde6c95f2209a89579d92fc5e4a1952d7e9b60d46e45a2357a0c1",
+    "nanollm.gears.carve": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "atompile.regrow_results": "222bea75fe314deaaf49c2d7ddd9f5ac0de91ed7797e998fdbf50b5ed8b38279",
+    "atompile.rim_responses": "81424ee304565f5a58128db7390f29dba0f2d2a6abc144bc690a21bc1999c458",
+    "atompile.elastic_gears": "4bebdc884cb1b83268f9b1ea6dbc0541a31677dde82e0e6c70f2fd7778ab599f",
+    "atompile.compliance": "a2f77a779a96d28ef2aa7ae42d44665109042ee5368a08c6a60d17e915621d1c",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "atompile.sector_tables": "5200eafb8c1d4d404417fe42c46d05a278dcec4c05df5e7d39677742296ff697",
+    "nanollm.workshop.elastic_archive": "b2ad895ad4be0c0f8d4c1398f98d5bf8dfce4542e7cd13bc6e6c66fca4dd6c6b",
+    "nanollm.workshop.elastic_points": "cb71b4daf58f528a183b50935e57466d8f09943d8e8b5929847b55d4f26d5177",
+    "nanollm.workshop.balanced_drawings": "6b0b346cdd794588ee633f14e3b4d9f4e365b073bfe9ff7844b899e277db4310",
+    "nanollm.workshop.rim_drawings": "99401e26c64aa64be29b96525ff1eb11ff77bc8cc2ae0f7aed465f58aeb1cbce",
+    "nanollm.workshop.small_rim": "cf9ca766aac7baf020be08b637a15e72f431afddfd2fc6529315e902ff23be31",
+    "nanollm.workshop.five_loads": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b"
+  },
+  "raw": {
+    "balanced-rim-cuts.json.gz": "0b4856d2f77ab7933c150705f6b4c02f8f18e628e6281d9bca1e3bfc60974253",
+    "balanced-rim-loads.json.gz": "b1f82968bc989a1502d9b4eea766a3fbc08c920b06d4ee7b5bbf9f7e6a311ac2",
+    "force-choices.json.gz": "484b5bfcf3195a36197957beaa057fe7e7880d09916a531d32e55ef9c823d0da",
+    "paired-chains.json.gz": "21a4e40ffa0a6c0021c2fcd40a777a6ae23fc9d2b799c12021fba132a31f185d",
+    "two-rims.json.gz": "fe81b15c54edc8357d3d6de513922b9fe4f2bd0c5606a40a64edba478100eed5",
+    "compact-drive.json.gz": "0999cb9290853f6ddcf606cd8fef6b7b29b53cc1bcdb19918b7d37ad64bd6c19"
+  }
+}
