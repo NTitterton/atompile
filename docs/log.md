@@ -4491,3 +4491,7 @@ Built the [Tooth Directions tables](../cards/tooth-directions.md) and replayed t
 ## 2026-12-30 · What to carry into the scored benchmark
 
 Connected the public questions, event scores, reordered choices and reader to the [project overview](../README.md#what-worked). Recorded why the [prospective evaluation](../project-design.md#how-to-compare-current-llms) needs a separate failure measure, paired presentation checks and a joint pass whenever the brief requires both compliant and moving gears.
+
+## 2026-12-30 · Public gear trials and seven practice events
+
+Published [Gear Rims](gear-rims.md) and [Machine Practice](practice-tables.md) as separate CC BY 4.0 WIP editions on Hugging Face. Rechecked 3,982 files and 16,661,223,397 bytes across all 70 supplements on the Spark. A fresh wheel recovered both gear panels with 12,288 launches combined. Reconstructed the 19,488 model decisions from the downloaded tables and tested separate access to just the questions or one player. The table browser matched all 1,668 tested download plans at both widths. No change to the v1 snapshots.

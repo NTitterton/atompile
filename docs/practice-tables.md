@@ -2,7 +2,7 @@
 
 Choose the lightest compliant gear, predict a launch or maximize guaranteed output at a fixed mass. All seven [practice events](machine-practice.md#what-counts) use the same submission format. Their physical scores have different meanings.
 
-The questions and model submissions are [also accessible in the checkout](../examples/benchmark/README.md). The AtomPile archive is in preparation. The examples below describe the complete edition, including grades. For a blind try, open the [offline form](../examples/benchmark/README.md#try-it-yourself) first.
+The questions and model submissions are [also accessible in the checkout](../examples/benchmark/README.md). The [AtomPile edition](https://huggingface.co/datasets/nicktitterton/atompile/tree/machine-practice) includes the checked scores and measurements. For a blind try, open the [offline form](../examples/benchmark/README.md#try-it-yourself) first.
 
 ## Download only the questions
 

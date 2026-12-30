@@ -27,6 +27,8 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "machine-practice",
+    "gear-rims",
     "loaded-mesh",
     "rim-limits",
     "rim-angles",

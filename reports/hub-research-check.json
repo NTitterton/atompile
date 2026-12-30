@@ -1,5 +1,5 @@
 {
-  "registry": "072276537c98e48be17263868413b4ed8e13b7e89c8c354ccc1899ce29723617",
+  "registry": "470c404cd4b1501a6cd825a3f63359f6fe3946d2e8f8c6d18f962adea5d2b24c",
   "script": "d4d57dc7ee5b8ac02f70111a7a6fc53bfa4d475bb7517421c0e869a44aa65f37",
   "checks": {
     "robust": {
@@ -90,6 +90,26 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "machine-practice": {
+      "archive": "2c85c261e8a32e60382b0df006282b2b56a06d98",
+      "public": "2f12dfb4fce5a412c67c6e0bd63448a629ed7b9e",
+      "files": 77,
+      "bytes": 2294716,
+      "git": 15,
+      "lfs": 62,
+      "manifest": "fba6262fc6313ee4780a831e3ed2a85b8ca6cc59935f484b42762dc4f5c3d649",
+      "license_file": "LICENSE.md"
+    },
+    "gear-rims": {
+      "archive": "cbb3cca2ba1106006f33fcfa4c5c897ac2350b60",
+      "public": "ae4ca566d8477766d0fbb0770643b01d0971fa25",
+      "files": 73,
+      "bytes": 164763848,
+      "git": 20,
+      "lfs": 53,
+      "manifest": "1a987a4bd2031cb756c8cf2c1e61e5ad9458b781ce43278c4be8e7a64d5ecb20",
       "license_file": "LICENSE.md"
     },
     "loaded-mesh": {

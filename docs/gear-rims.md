@@ -1,6 +1,6 @@
 # Can I make my own pattern?
 
-**Gear Rims** connects two AtomPile practice studies. [Small Rim](small-rim.md) compares repeated tooth cuts under size and elastic requirements. [Mixed Teeth](mixed-teeth.md) assigns shapes to individual teeth at fixed mass. This page describes the archive in preparation. The drawings and the integer torque library are already available from this checkout.
+**Gear Rims** connects two AtomPile practice studies. [Small Rim](small-rim.md) compares repeated tooth cuts under size and elastic requirements. [Mixed Teeth](mixed-teeth.md) assigns shapes to individual teeth at fixed mass. The drawings and the integer torque library also come with this checkout.
 
 The two studies share one physical control. `963.240317-refresh-296` in the size study and `mask963` in the mixed study have exactly the same atoms and bonds. The mixed study adds an extra half-turn of starting pairs. Take care with the **128 shared starts** when joining the motion tables. Neither repeated launches nor alternate labels for a drawing supply independent test examples.
 
@@ -47,7 +47,13 @@ The [builder](../src/nanollm/workshop/rim_drawings.py) reconstructed all 60 dist
 
 ## From the released tables
 
-Once the edition is available, reading just the geometry and cost tables will suffice for generating new programs. The optional `parts` table stores all 60 finished drawings for direct inspection.
+Get the [public gear-rims tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/gear-rims) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py gear-rims
+```
+
+Use the geometry and cost tables to generate new programs. The optional `parts` table stores all 60 finished drawings for direct inspection.
 
 ```python
 from atompile import gear_rims as rims

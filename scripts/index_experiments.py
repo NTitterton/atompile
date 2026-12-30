@@ -3990,6 +3990,205 @@ def loaded_mesh(folder, reports, record, receipt):
         raise ValueError("Different Loaded Mesh bodies, forces or signed comparisons")
 
 
+def gear_rims(folder, reports, record, receipt):
+    paths = {
+        **{
+            "rules-" + k + ".json": Path("configs") / (k + ".json")
+            for k in ("small-rim", "mixed-teeth", "five-loads", "compliance")
+        },
+        **{
+            k + ".json": reports / (k + ".json")
+            for k in (
+                "small-rim-plan",
+                "small-rim-elastic",
+                "small-rim-audit",
+                "small-rim-drives",
+                "small-rim",
+                "mixed-teeth",
+                "tooth-loading",
+                "tooth-patterns",
+                "tooth-scan",
+                "tooth-motion",
+                "mixed-results",
+            )
+        },
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k: digest(reports / k)
+        for k in (
+            "small-rim-elastic.json.gz",
+            "small-rim-drives.json.gz",
+            "tooth-loading.json.gz",
+            "tooth-scan.json.gz",
+            "tooth-motion.json.gz",
+            "compliance.json",
+            "lighter-response.json",
+            "body-drives.json",
+            "shape-budget.json",
+            "body-search.json",
+            "lighter-gears.json",
+        )
+    }
+    scripts = rebuild_digests("""
+        atompile.gear_rims atompile.rim_results atompile.rebuild_geometry nanollm.gears.carve
+        atompile.gear_states atompile.tooth_patterns nanollm.workshop.body_cuts atompile.five_loads
+        atompile.small_rim atompile.regrow_results atompile.tooth_motion nanollm.workshop.rim_drawings
+        nanollm.workshop.rim_measurements nanollm.workshop.small_rim nanollm.workshop.body_archive
+        nanollm.workshop.tooth_scan nanollm.workshop.tooth_loading nanollm.workshop.tooth_patterns
+        nanollm.workshop.mixed_teeth nanollm.workshop.five_loads nanollm.workshop.tooth_motion
+        nanollm.workshop.small_rim_drive nanollm.workshop.two_archive nanollm.rival.package nanollm.gears.turn_live
+    """)
+    proof = read(reports / "gear-rims-audit.json")
+    size = read(paths["small-rim.json"])
+    audit = read(paths["small-rim-audit.json"])
+    mixed = read(paths["mixed-results.json"])
+    plan = read(paths["tooth-patterns.json"])
+    states = 36 + audit["points"]
+    counts = dict(
+        rotors=dict(geometry=3),
+        edits=dict(geometry=224),
+        layouts=dict(size=40, mixed=21),
+        parts=dict(geometry=60),
+        costs=dict(mixed=256),
+        tasks=dict(size=1, mixed=1),
+        trials=dict(size=40),
+        cycles=dict(size=states),
+        states=dict(size=states),
+        equilibria=dict(mixed=53760),
+        launches=dict(size=9728, mixed=2560),
+    )
+    details = dict(
+        package=digest(Path("src/nanollm/workshop/rim_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+        counts=counts,
+    )
+    motion = proof["motion"]
+    optima = proof["optima"]
+    if (
+        record != dict(**receipt, **details, card=digest(Path("cards/gear-rims.md")))
+        or proof
+        != dict(
+            **details,
+            dataset=receipt["sha256"],
+            states=states,
+            trials=40,
+            drawings=60,
+            stationary_drawings=21,
+            atom_records=357516 + audit["atom_records"],
+            new_atom_records=audit["atom_records"],
+            motion=motion,
+            shared=128,
+            distinct_starts=12160,
+            optima=optima,
+        )
+        or read(folder / "manifest.json")["counts"] != counts
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+        or not 36 <= states <= 360
+        or size["cycles"] != sources["small-rim-elastic.json"]
+        or size["audit"] != sources["small-rim-audit.json"]
+        or size["launches"] != sources["small-rim-drives.json"]
+        or mixed["motion_report"] != sources["tooth-motion.json"]
+        or mixed["stationary_report"] != sources["tooth-scan.json"]
+        or mixed["choices"] != sources["tooth-patterns.json"]
+        or {k: v["starts"] for k, v in motion.items()} != counts["launches"]
+        or {k: v["reused"] for k, v in motion.items()} != {"size": 256, "mixed": 0}
+        or any(v["shared"] != 128 for v in motion.values())
+        or {k: v["pattern"] for k, v in optima.items()}
+        != {k: v["name"] for k, v in plan["best"].items()}
+    ):
+        raise ValueError("Different Gear Rims geometry, trials or scores")
+
+
+def machine_practice(folder, reports, record, receipt):
+    from atompile import practice as scorer
+    from atompile import practice_pairs, practice_scores
+
+    entries = (
+        "practice-questions",
+        "practice-players",
+        "practice-replay",
+        "inkling-practice",
+        "inkling-practice-replay",
+        "practice-answers",
+        "practice-scores",
+        "inkling-practice-scores",
+    )
+    files = {
+        **{k + ".json": reports / (k + ".json") for k in entries},
+        "machine-practice.json": Path("configs/machine-practice.json"),
+        "inkling-settings.json": Path("configs/inkling-practice.json"),
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(path) for k, path in files.items()}
+    scripts = rebuild_digests("""
+        atompile.practice atompile.practice_scores atompile.practice_compare atompile.inkling_practice
+        atompile.practice_tables atompile.practice_pairs
+    """)
+    counts = dict(
+        questions=dict(original=384, rotated=288),
+        answers=dict(practice=384),
+        options=dict(practice=2304),
+        decisions=dict(original=11136, rotated=8352),
+    )
+    home = Path("examples/benchmark")
+    key = home / "key.json"
+    games = scorer.load(key, digest(key))
+    r = read(reports / "practice-answers.json")
+    gpt = read(reports / "practice-scores.json")
+    ink = read(reports / "inkling-practice-scores.json")
+    replies = [
+        (home / f).read_bytes().splitlines() for f in ("inkling.jsonl", "inkling-rotated.jsonl")
+    ]
+    summaries = dict(gpt["scores"], inkling=scorer.evaluate(games, *replies))
+    params = dict(
+        sources=sources,
+        scripts=scripts,
+        counts=counts,
+        package=digest(Path("src/nanollm/workshop/practice_archive.py")),
+        questions=scorer.RECEIPT,
+        key=digest(key),
+        predictions=digest(reports / "practice-predictions.json.gz"),
+        roster=list(practice_pairs.PLAYERS),
+    )
+    check = dict(
+        **params,
+        dataset=receipt["sha256"],
+        options=2304,
+        prompts=672,
+        players=29,
+        decisions=19488,
+        logits=116928,
+        summary_sha256=practice_scores.sha(practice_scores.encode(summaries)),
+    )
+    if (
+        record != dict(**receipt, **params, card=digest(Path("cards/machine-practice.md")))
+        or check != read(reports / "machine-practice-audit.json")
+        or read(folder / "manifest.json")["counts"] != counts
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+        or sources["practice-questions.json"] != scorer.RECEIPT
+        or r["key_sha256"] != params["key"]
+        or r["scorer"] != scripts["atompile.practice"]
+        or set(summaries) != set(params["roster"])
+        or gpt["record"] != sources["practice-players.json"]
+        or gpt["replay"] != sources["practice-replay.json"]
+        or ink["record"] != sources["inkling-practice.json"]
+        or ink["replay"] != sources["inkling-practice-replay.json"]
+        or any(
+            doc["answers"] != sources["practice-answers.json"] or doc["packet"] != scorer.RECEIPT
+            for doc in (ink, gpt)
+        )
+    ):
+        raise ValueError("Changed Machine Practice prompts, decisions or grades")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -4005,6 +4204,8 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "machine-practice": read(reports / "machine-practice-dataset.json"),
+        "gear-rims": read(reports / "gear-rims-dataset.json"),
         "loaded-mesh": read(reports / "loaded-mesh-dataset.json"),
         "rim-limits": read(reports / "rim-limits-dataset.json"),
         "rim-angles": read(reports / "rim-angles-dataset.json"),
@@ -4106,6 +4307,10 @@ def index(root, reports):
     rim_angles(root / "rim-angles", reports, records["rim-angles"], out["rim-angles"])
     rim_limits(root / "rim-limits", reports, records["rim-limits"], out["rim-limits"])
     loaded_mesh(root / "loaded-mesh", reports, records["loaded-mesh"], out["loaded-mesh"])
+    gear_rims(root / "gear-rims", reports, records["gear-rims"], out["gear-rims"])
+    machine_practice(
+        root / "machine-practice", reports, records["machine-practice"], out["machine-practice"]
+    )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}
