@@ -4695,3 +4695,7 @@ The [two direct cases](launch-repair.md#does-the-change-hold-up-with-direct-cont
 ## 2026-12-30 · Practice one repair without a GPU
 
 [Start Repairs](start-repairs.md) separates the questions from their grades. Supply a cut, a whole revised drawing or an action number. The CPU reader returns the same-start gains and losses and can reconstruct the full 48 by 8 game. A synthetic Spark check recovered 32,144 trial rows, 96,768 logits and all individual scores. Real measurements are in progress.
+
+## 2026-12-30 · Guided transfer policies trained
+
+The [independent chain players](single-chains.md#what-did-the-players-learn-in-training) completed all six runs on the Spark. Guided self-play passed 768, 760 and 757 of the 996 training drawings against 660 for the fixed rule. The uniform opponent was close. One raw base sector vote changed in a numerical check. The 440 test drawings still require both scoring paths and sealed proposals.

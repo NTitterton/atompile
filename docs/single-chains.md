@@ -81,6 +81,23 @@ Before fitting, score each control on all 996 training drawings. Each pass needs
 
 The fixed score alone chose an action tied for the best weakest-sector improvement on 126 of the 996 drawings. Its median weakest gain was 3,597.5 parts per million. These are **training** results. Measuring the added value of learning requires the same comparisons on the reserved pairs.
 
+## What did the players learn in training?
+
+The Spark finished [all 24 adapters](../reports/single-fit.json). Each has 331,776 trainable parameters. In six runs the independent audit checked 6,048 optimizer steps. The largest discrepancy in a reconstructed mean objective was below 2 × 10⁻¹⁵.
+
+| Designer on 996 training drawings | Passes in the three seeds | Mean weakest-sector score |
+| --- | --- | ---: |
+| Isolated, supervised | 673, 701, 668 | 0.34007 |
+| Isolated, uniform challenge | 745, 747, 744 | 0.46633 |
+| Isolated, self-play | 750, 745, 741 | 0.46918 |
+| Guided, supervised | 736, 747, 746 | 0.45825 |
+| Guided, uniform challenge | 772, 755, 761 | 0.50746 |
+| Guided, self-play | 768, 760, 757 | 0.50927 |
+
+All three guided testers gave the same sector the highest probability on every training drawing. Their mean peak probabilities ranged from 14.4 to 15.3% against 12.5% for uniform. The optimizer uses the full distribution. The small training advantage over uniform on the continuous score did not translate to more passes on average. Only the locked comparison below can show how either method transfers.
+
+On six training descriptions, the final attention layer alone agreed exactly with the original computation. With all layers recomputed in complete sequences, the maximum absolute logit difference was 2.624. One of the six raw base sector votes changed. The six A or B votes stayed the same. This comparison motivates reporting both implementations on all test inputs.
+
 ## Check every test prompt two ways
 
 The main run uses the same shared instruction as training. For a numerical control, run **every** one of the 4,109 distinct test descriptions through all 35 frozen layers again with a separate instruction at the start of each sequence. This is 558,824 input positions. Process eight complete sequences at a time. In the final layer use the original eager attention function, scoring the requested positions on groups of up to 32 full sequences.
