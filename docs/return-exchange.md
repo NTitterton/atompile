@@ -32,3 +32,7 @@ python scripts/workshop/return_exchange.py check
 ```
 
 For a new build use a clean output path at `reports/return-exchange-plan.json` and run `record` and `verify` instead. Verification builds the inventory again in the opposite order.
+
+### Material held fixed
+
+The [inventory](../reports/return-exchange-plan.json) contains 28 chain endpoints and 88 distinct resulting drawings. Each retains 7,310 carbons, 3,584 hydrogens and 12,828 carbon–carbon bonds in the follower. Its weakest opposed-sector spring stiffness ranges from 278.327 to 279.418 Å² over these choices. The two builds on the Spark reproduced every carbon index and all 352 rounded spring estimates.
