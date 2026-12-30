@@ -4175,3 +4175,9 @@ Checked every published number in the new example on the Spark. Passed 43 tests 
 The [gear comparison](../examples/assembly/limits.html) opens with the lightest compliant design in the 90% example. Select a follower to inspect the assembly, check each measured brake or see which condition knocked it out. A cut through the middle of the gears reveals the open areas behind the surface atoms.
 
 Built the file twice on the Spark and matched the displayed sites against the original coordinates. Verified all 12 pairs in the page. Separately reconstructed the nominal geometry for all 53 planned pairs, including the two overlapping controls, without reading any additional outcomes. Checked the viewer in light and dark modes, an infeasible limit, the 925 pN nm failure and the change of leader for power. Passed 44 tests with three still waiting for measurements.
+
+## 2026-12-30 · Rebuild Pair Trial from its release
+
+Packed 1,504 games with 649,728 possible trials. The data reader needs no base model. The model archive has twelve GPT-OSS-120B adapters for three seeds plus the frozen and adapted scores, prompts and training records.
+
+Verified each training trajectory and every saved decision on the Spark. Loading only the exported adapters and the original base checkpoint, two new GPU runs reproduced all 2,088,960 scores on 480 requests and recovered the 6,240 model responses. All 102 release checks passed. The [model reader](pair-tables.md#run-a-designer) can also recover a saved trial on CPU.

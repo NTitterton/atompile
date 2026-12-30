@@ -1,0 +1,99 @@
+{
+  "kind": "dataset",
+  "sha256": "511f9ef96db287400a16a81e5b905d366fcbf85869695f0edcce8fd7ae8de6dd",
+  "files": 72,
+  "bytes": 43539091,
+  "protocol": "dd8b6f996def99b64cf51b44b6b34edba868869a0291a46ccafa3f3c687383a3",
+  "counts": {
+    "rotors": {
+      "geometry": 3
+    },
+    "edits": {
+      "geometry": 224
+    },
+    "layouts": {
+      "size": 40,
+      "mixed": 21
+    },
+    "excluded": {
+      "geometry": 17619
+    },
+    "games": {
+      "train": 1024,
+      "test": 480
+    },
+    "trials": {
+      "train": 442368,
+      "test": 207360
+    },
+    "checks": {
+      "train": 1024,
+      "test": 480
+    },
+    "decisions": {
+      "test": 6240
+    }
+  },
+  "package": "d87b95b8059542fa920a781849fb75067450b1ce4447ebd5c564a419d3ab843b",
+  "choices": "2670311ad88a3055276c997ceeb1b1790d9bf375f360e0ed2ef12ee471e753b0",
+  "training": "fbf949b91ffb6488f00cdf532b7c782ccc3f8419430e9dabcf530aac26ce528e",
+  "scripts": {
+    "atompile.pair_tables": "88d74e5bfade9c94a5e420e0de1e6f6473b171edd3a553b68f11a4c11b48985d",
+    "atompile.pair_results": "b7fce36ef2ae3b8d3539147edc3889c9fcfa99f268cfb945263c7f1d88b941a4",
+    "atompile.pair_moves": "718c68d31191da505f3c41694942449e5ff48d8679a9dd12f852c103b82ee99b",
+    "atompile.pair_trial": "aa9b171ee1b07290b3683e8db241aaf0e078e61d009f111aff1fffdb6061e3b7",
+    "atompile.tooth_combinations": "611ae6d5a3241935b64dc79ad64f5b695af8a8c7993155f3e2352acc6d76198c",
+    "atompile.pattern_costs": "00497db8ae577f9d13e6c927907fec2d2eac574ac0c7949ad3a25177fb7425ca",
+    "atompile.pattern_strategy": "bd97273b2ecb2e46e0cf0ca68629631229573742f8b609197444d7fe1e6f8cb1",
+    "atompile.combination_tables": "81450c9e5d862003aed3da1fe29f212740e5e2aa08d56ed808ca59076f7acf66",
+    "atompile.pattern_tables": "307e3000c28ff3976b45be6ebd723beb3cad54c75c769011449b9c3fd3ed039b",
+    "nanollm.workshop.pair_trial_results": "f1a3e61bd9167b341426f3497e3e5f91dfed98800927b7f6c0d548854b0fbab9",
+    "nanollm.workshop.pair_trial_players": "599dee8f29b6c35a704ba2005de3a70c59536c89c2f8e3d57c54a62c706107d8",
+    "nanollm.workshop.pair_trial_fit": "45ed2ee56000dfc09cb6d0cef4f8009c1e9e25b61bdc2c3dfa2fd89c5cbcd06f",
+    "nanollm.workshop.pair_trial_queries": "be65a754f15586a5da816249b19b79b72411237703685b61d6b13c4268d29f3e",
+    "nanollm.workshop.pair_trial_inputs": "17b4fd1e50c956fbc5189238fa60da4ea38510c17f8da650d2aa1a804c1d36f7",
+    "nanollm.workshop.combination_archive": "68b20c7b90840556ba2b8cae6c78bf36b826982ebdf9366b2d8ac4b5c5be6365",
+    "nanollm.workshop.pattern_archive": "1f1167f2781923d5eb38d4ba64b9b6dd20b6cb7a611bce4857f40824a22325c3",
+    "nanollm.workshop.combination_controls": "b93830758345950d115ed1ef69e5ec03594d56620247f4bf49ad6b3570b73106",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b"
+  },
+  "sources": {
+    "whole-pattern.json": "621d019812a355fef35300e38a8edcfa1a5aa7b4ff3afb262933d44ca709dcda",
+    "pattern-inputs.json": "879b616b35d4786737635a6bbb2a2178b6fa9a36147ffd9d6da0c87d803b5f17",
+    "small-rim-plan.json": "dff55d11eb916eb7e419fe14ceeec2d44ea99e083eaf40dfd6994d3cd05f1eb3",
+    "tooth-patterns.json": "8ab47c0bda843fd3fff4a8881b5546b4b8ac46781e8b5db8fa514bf3dddf31b6",
+    "pattern-pilot.json": "a127d2bb11362473c3a83edf3e5207b0e93703b7f659a0f4f281af870ee807e3",
+    "pattern-train.json": "7090e12a26cca2ef09bec6ae3c4a0e888b1999feb360f80321c8961b15b615ad",
+    "pattern-teacher.json": "1a5165285e2e77221acd2ad34ef4ffadf22611f9166fc7fc25557d8438b887e5",
+    "tooth-combinations.json": "ad3cae54c74b4d43523799e7de8717c77b708dae32456c3713d36a6f134c5fb0",
+    "combination-inputs.json": "0447b807536f27e7ba96630f2225309509a7001512a5b1314fca05fde5093491",
+    "combination-controls.json": "df7bbdb91f0a21ae8dbc60aeb38cf0f39a46f233320f6257fa6b53c49290d0e6",
+    "combination-tokens.json": "3c9a8f79648afe74efae147b7066d92d338970d0747feb057ae647cfd64d12d9",
+    "combination-fit-physical.json": "d7cb86a2388416856b5b8f046b67ff15d65f417ee5a6fc894693c987034057e2",
+    "combination-fit-ranked.json": "e83cd9bbe7363b45a0fcba08c225be22527de5ea7ae1661c30b8c4193a6f2acc",
+    "combination-equilibria.json": "da1cbea0fd4523f33d79a7cf341df398d5e6ff3c43c3e0bc4554d819d482759d",
+    "combination-observations.json": "e329cab426cdff4f40b9e7cf7e769c87f2579846a64ae7a85331dbad4d85262d",
+    "combination-choices-physical.json": "0d9ced7f0604d682f5e9f1420eff71860cd11d5bf8af8481beb05cbfd6779a61",
+    "combination-choices-ranked.json": "6668407ef4eefb2b1e1bae2eb07aade56ea2eb4a1fa5d72e4ec47b35a30f861f",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "combination-scores.json": "157667ebe16ddd87387f9ecd007b68bcabe71f1ae2415647fc9a8768a25123aa",
+    "tooth-combinations-dataset.json": "ade639c0d46b473ead79ae963964c0f0d93fe284ec5af49a1e5653df656bf738",
+    "pair-trial.json": "dd8b6f996def99b64cf51b44b6b34edba868869a0291a46ccafa3f3c687383a3",
+    "pair-trial-training.json": "fbf949b91ffb6488f00cdf532b7c782ccc3f8419430e9dabcf530aac26ce528e",
+    "pair-trial-tokens.json": "5546d698043a8d8fc0f8fb6ca4c63da7fa44a64868df926a2d89397cfaf349f7",
+    "pair-trial-fit.json": "cd197f286a4ae7902d56f71e156a33d756ed40484f917d1f0507f8283877b30c",
+    "pair-trial-choices.json": "2670311ad88a3055276c997ceeb1b1790d9bf375f360e0ed2ef12ee471e753b0",
+    "results.json": "733adda27a1d2e51364a2fb46419c5936de14a385e6a54a61ef9cbadfaf5a1b6"
+  },
+  "raw": {
+    "pair-trial-logits.json.gz": "893d3afbc0b65d81a4f1257a1514f31b67658e93b1b9da60098805b026ff2620",
+    "pair-trial-results.json.gz": "dab20a9ca4f68c867814a1b1465732b2c06ab2d3453af138c39cc96d733764d0",
+    "combination-observations.json.gz": "20551dc68e638a6911f7b48e349fb906908cef62b555c2148c861d112522681f",
+    "combination-probes.json.gz": "c59558bf643ab1b79cfb23501eba5cd9bb76b3c43f85479ae12adedd710a7445"
+  },
+  "card": "9d21e409b9f4f8a726f91ea86b0be209fac391b1209fe08e74cef31f5c6ad0ca",
+  "companion": "8713eed5dd7f8e545fd6fc95c07041d10acc4b21b92764c0d38a8e538eebb1ee"
+}

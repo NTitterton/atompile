@@ -1,0 +1,59 @@
+{
+  "model": {
+    "kind": "adapter",
+    "sha256": "9651621fea3d7441da5cac2e91826c1926c96ca1c6e81e6e03f3cae5230ff0ac",
+    "files": 53,
+    "bytes": 223418516,
+    "experiment": "gpt-oss-pair-designers-v1"
+  },
+  "dataset": "511f9ef96db287400a16a81e5b905d366fcbf85869695f0edcce8fd7ae8de6dd",
+  "sources": {
+    "README.md": "a11398ae1c4dca262cd483e7e27ae9ddd2935f3bda5fc4e068261eca8f6a022c",
+    "settings.json": "dd8b6f996def99b64cf51b44b6b34edba868869a0291a46ccafa3f3c687383a3",
+    "hardware.json": "028ec11aec7de70ff3a1675f816836808b6b4918cf31b9bce3aa9f8247cbfe8a",
+    "shims.json": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15",
+    "game.json": "621d019812a355fef35300e38a8edcfa1a5aa7b4ff3afb262933d44ca709dcda",
+    "controls.json": "ad3cae54c74b4d43523799e7de8717c77b708dae32456c3713d36a6f134c5fb0",
+    "measurements.json": "7090e12a26cca2ef09bec6ae3c4a0e888b1999feb360f80321c8961b15b615ad",
+    "teacher.json": "1a5165285e2e77221acd2ad34ef4ffadf22611f9166fc7fc25557d8438b887e5",
+    "inputs.json": "0447b807536f27e7ba96630f2225309509a7001512a5b1314fca05fde5093491",
+    "feedback.json": "df7bbdb91f0a21ae8dbc60aeb38cf0f39a46f233320f6257fa6b53c49290d0e6",
+    "markers.json": "5546d698043a8d8fc0f8fb6ca4c63da7fa44a64868df926a2d89397cfaf349f7",
+    "labels.json": "fbf949b91ffb6488f00cdf532b7c782ccc3f8419430e9dabcf530aac26ce528e",
+    "evaluation.json": "da1cbea0fd4523f33d79a7cf341df398d5e6ff3c43c3e0bc4554d819d482759d",
+    "observations.json": "e329cab426cdff4f40b9e7cf7e769c87f2579846a64ae7a85331dbad4d85262d",
+    "results.json": "733adda27a1d2e51364a2fb46419c5936de14a385e6a54a61ef9cbadfaf5a1b6",
+    "training.json": "cd197f286a4ae7902d56f71e156a33d756ed40484f917d1f0507f8283877b30c",
+    "choices.json": "2670311ad88a3055276c997ceeb1b1790d9bf375f360e0ed2ef12ee471e753b0"
+  },
+  "adapters": {
+    "2731503-supervised": "2f944e3655f9ec94178b067199fc479662a501fd0a1c872df36d2b9485d997c7",
+    "2731503-direct": "7d6eed18011ad3e82252ea8cfc3352d9dfe1043ed410439ab1dc58ac9086551e",
+    "2731503-league": "4215a1bebe719a4694c2e34b869539961fc3679ad2f313602b47b0be1effa71d",
+    "2731503-tester": "e39503220280546ad74271d32d0136109919fa01bf8fbec809dbd4886eaf52a4",
+    "2731504-supervised": "ae8b4692b56312612a6a017d2965383bbcc047360d7fb579cfa3028565302343",
+    "2731504-direct": "2eadd833c9460055941e9c4e573d274b3c97b9a85f1e70acbb25762edba14444",
+    "2731504-league": "45dce0ab14c08ce70901afa9392422069cb43be8fa76e4def9767583d7715f1a",
+    "2731504-tester": "ef5699633c48a8e6dc7d7d21121a93140ff58208a14713c16915f9f49a78919b",
+    "2731505-supervised": "001e5e4484afa7c335dfe5cf683a1fc272da85bc4594e01b431edbb84db7a2f6",
+    "2731505-direct": "ffac4c227b9e881d599d5e0b77d75790d22f62bc095edd3c3741c6bb0e05cedf",
+    "2731505-league": "7e3e0d57b6b3328187be3da0ed9472da7c00c2c6f178fdb375d7f89542d558e4",
+    "2731505-tester": "85ddc624b35b56f6704385446e2de619f87e4696cb58340a2dd5af04615b8e15"
+  },
+  "package": "d98ef5d9cdac4c3e64e96e991dd39eccea8117d8271fc2d07f24d70637ae68a6",
+  "reader": "5efb4025ff50a2c502d1404518c801a46bcbf4d73d0f9661e7af944337eca406",
+  "common": "0dce929974b521886fa2ac1f0358b9b98e1f23edd2994e62a622e66625077805",
+  "shared": "2d6a6e57a3980b887ddd3afd4d68e0845515afa5807b66c404eccee5dd95c639",
+  "scripts": {
+    "nanollm.workshop.combination_package": "6afa6534e90768355884a64f6ed88eca07e9c5fcff148ae7ac582a426435fff9",
+    "nanollm.workshop.pattern_package": "170956bea73288674fafb17b9febbf1837fa3cdeab02491bd2eb03b35f1aeb35",
+    "nanollm.workshop.pair_trial_players": "599dee8f29b6c35a704ba2005de3a70c59536c89c2f8e3d57c54a62c706107d8",
+    "nanollm.workshop.pair_trial_audit": "1d123ee85f83444667fbe857bd897876dfedb141bd444326ca48dd595cab0253",
+    "nanollm.workshop.pair_trial_fit": "45ed2ee56000dfc09cb6d0cef4f8009c1e9e25b61bdc2c3dfa2fd89c5cbcd06f",
+    "nanollm.workshop.pair_trial_queries": "be65a754f15586a5da816249b19b79b72411237703685b61d6b13c4268d29f3e",
+    "nanollm.workshop.combination_player": "cbf02ffb3af44accc37d9415790bd51d4b6d62afac682284858873949e366229",
+    "atompile.pair_tables": "88d74e5bfade9c94a5e420e0de1e6f6473b171edd3a553b68f11a4c11b48985d",
+    "atompile.pair_moves": "718c68d31191da505f3c41694942449e5ff48d8679a9dd12f852c103b82ee99b",
+    "atompile.pair_trial": "aa9b171ee1b07290b3683e8db241aaf0e078e61d009f111aff1fffdb6061e3b7"
+  }
+}
