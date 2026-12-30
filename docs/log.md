@@ -4929,3 +4929,7 @@ Rebuilt and audited all 612 states for six starting drawings and the 30 distinct
 ## 2026-12-30 · Load history changes the return score
 
 Verified two traversals on the Spark of the 288 scheduled steps. One preparation cycle per path let the 96% irregular design pass 48/48. The untreated drawing passed 46 when compared to the last unloaded state and 23 when compared to both the last state and the initial reference. Its first descending push left a shift of 0.22262 Å that persisted throughout that sequence. The solid interior with trimmed teeth also passed 48/48. A solver stop or unresolved calculation ends a path. All remaining steps then count as misses. The focused suite passed 51 checks and skipped one optional engine replay.
+
+## 2026-12-30 · Gear Recovery archive
+
+Rebuilt 987 states with 10,739,424 atom records into 156 files (491,613,077 bytes). Two independent builds matched. The reader recovered the original state page digests and the mapping from 29 sites to 88 choices, including the unchanged starting structure. The combined suite passed 120 checks. The one integration check also passed on its own against the pinned force engine. The edits were chosen from recorded simulations, so their observed success rate is a design screen, not a generalization estimate.
