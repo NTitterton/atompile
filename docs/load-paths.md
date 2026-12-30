@@ -4,7 +4,7 @@ What would a gear look like if you could keep only the carbon that helps it carr
 
 [![Four atomic drawings and the regions cut from each. Free cuts form twelve nearly evenly spaced groups at 94% mass and nine less regular groups at 92%.](../examples/assembly/paths.png)](../examples/assembly/paths.html)
 
-[Compare all ten drawings](../examples/assembly/paths.html) or [open the full image](../examples/assembly/paths.png). The upper row shows the finished carbon lattice. Below, color shows the material removed. The same mass limit can produce different actual masses. These figures compare the spring estimates.
+[Compare all ten drawings](../examples/assembly/paths.html) or [open the full image](../examples/assembly/paths.png). The upper row shows the finished carbon lattice. Below, color shows the material removed. The same mass limit can produce different actual masses. The image shows spring estimates. The page includes the [atomistic results](#which-gear-was-lightest-after-the-load-test).
 
 ## Same score, different edits
 
@@ -158,5 +158,25 @@ The sixfold hub, sixteen teeth, four load directions, smoothing rules and balanc
 Save [the comparison page](../examples/assembly/paths.html), open it locally and choose a mass limit. Switch to **Removed sites** to see the groups. Compare the faces and edges of both designs. **Save XYZ** exports the actual follower with all attached hydrogen atoms even if they are hidden in the view. Use the carbon digest in the file’s second line to look up the [nomination](../reports/load-paths-plan.json) and rebuild the bonds and matched driver with the search code. The page includes pre-relaxation coordinates. Its [builder](../scripts/workshop/path_view.py) verifies the carbon and hydrogen inventories and all bonds without relying on the rendered image.
 
 ```sh
-python scripts/workshop/path_view.py --verify
+python scripts/workshop/path_view.py --scores --verify
 ```
+
+## Which gear was lightest after the load test?
+
+**The nine irregular openings won on mass.** Together with the unchanged driver, that gear weighed 125,077.509 Da. The lightest passing regular design weighed 127,773.596 Da. Free cuts saved 2,696.087 Da (2.11%) relative to that regular body and 8.26% relative to the original solid pair. Each method supplied two of the four passing drawings.
+
+The [load record](../reports/load-paths.json) gives the rotation along each opposing pair of forces in millidegrees. The table gives its range when all eight signed loads were valid. A pass requires 20–40 millidegrees and a successful return to zero on every trial. A dash marks at least one invalid load. Failed trials count against a design even when the other readings look good.
+
+| Mass limit | Regular range | Passed | Free range | Passed |
+| ---: | ---: | ---: | ---: | ---: |
+| 98% | — | 6/8 | — | 0/8 |
+| 96% | 31.34–33.87 | **8/8** | 28.75–31.49 | **8/8** |
+| 94% | 33.94–36.44 | **8/8** | — | 4/8 |
+| 92% | 40.70–43.69 | 0/8 | 31.34–34.32 | **8/8** |
+| 90% | 46.83–49.85 | 0/8 | 44.83–54.86 | 0/8 |
+
+The reason for failure changes with the mass limit. At 94% the nearly regular free design bent within range on seven valid trials but returned on just four. At 92% both shapes returned on every trial. The circular cuts allowed too much motion even in the most favorable direction. Spreading the same torque across the whole rim would have missed that failure, with the larger of the two readings only 37.61 millidegrees. At 90% both designs were too flexible in both senses on every axis.
+
+On the Spark we reproduced all 208 saved states in reverse trial order. We checked ten original relaxations, 99 load states and 99 releases. One of the 100 pushes stopped at a displacement or coordinate guard before it produced a state. The [raw readings](../reports/load-paths.json.gz) include the two extra distributed loads per body. The common mass ceilings allow different actual masses. At 92% the free design used 413.997 Da more than its regular counterpart. Only the spring study above compares against that tighter allowance.
+
+This result applies to ten preselected drawings at one torque, with the hub fixed and the teeth unchanged. The search used carbon springs. AIREBO supplied the independent static check. [Service Loads](service-loads.md) asks how often the same gears also work at other torques.

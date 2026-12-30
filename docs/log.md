@@ -4251,3 +4251,7 @@ Added an adapter reader, two-prompt exporter and independent archive checks. The
 ## 2026-12-30 · When does load 7 make sense?
 
 On the 1,024 training requests no proposal could improve the incumbent in 523 cases. In the 501 other cases, load 7 minimized the designer’s expected bonus 351 times against the original self-play runs. The incumbent’s hardest load did so 415 times. The learned distribution beat the best constant distribution in each of six runs. Within a register and load band, reassigning the tester’s probabilities across mountings made every run worse. This [training diagnostic](load-incentives.md) leaves both designers and their payoffs unchanged. Both Spark passes agreed. Focused checks passed 29 tests. One awaits the test data.
+
+## 2026-12-30 · Nine uneven openings passed all eight static loads
+
+The Spark reproduced all 208 saved states and the one stop in [Load Paths](load-paths.md#which-gear-was-lightest-after-the-load-test). Each search placed two designs in range with recovery on all eight trials. The lightest free pair weighed 125,077.509 Da, 2.11% below the lightest passing regular pair. Only the regular nominee passed at 94% and only the free nominee passed at 92%. The fixed hub and single nominal torque limit the claim. Verified all ten coordinate exports and updated the gallery with the scores. The combined load and angle suite passed 45 checks. Used the Spark and existing resources.

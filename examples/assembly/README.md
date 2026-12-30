@@ -20,7 +20,9 @@ The search for the middle drawing used a map of deformation in the starting gear
 
 Now push the rim at two opposite locations. Move the pushes around the gear and score the weakest direction. Let one search place identical circular openings and another add or remove individual sites. At 94% of the original mass the second search produced a nearly regular pattern on its own. At 92% the gaps were less uniform.
 
-At the **92%** limit, the free design had **26.38%** greater minimum stiffness in a spring model. It used a little more of the allowance. Restricting it to the actual mass used by the regular design still gave an **18.41%** advantage. At **90%** four regular openings won. These are search results for a particular set of loads. The atomistic test also measures whether the body returns when unloaded.
+At the **92%** limit, the free design had **26.38%** greater minimum stiffness in a spring model. It used a little more of the allowance. Restricting it to the actual mass used by the regular design still gave an **18.41%** advantage. At **90%** four regular openings won.
+
+At **94%**, only the regular design passed all eight atomistic tests. At **92%**, the regular design bent too far every time. The gear with nine uneven openings stayed in range and recovered every time. The complete pair was [2.11% lighter than the best passing regular pair](../../docs/load-paths.md#which-gear-was-lightest-after-the-load-test).
 
 [Inspect the ten drawings](paths.html) · [Read the mass and stiffness comparison](../../docs/load-paths.md#which-shapes-reached-the-atomistic-test) · [Get a drawing as atoms](../../docs/load-paths.md#open-a-drawing-as-atoms)
 
