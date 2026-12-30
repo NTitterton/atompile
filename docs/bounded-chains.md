@@ -1,0 +1,30 @@
+# How much freedom should the designer get?
+
+An estimate from the existing gear already tells us where carbon might help. In [Single Chains](single-chains.md#did-an-independent-context-fix-the-choice), letting GPT-OSS change that estimate freely made the proposals worse on new moves. Can a designer trained to make **limited corrections** improve a gear of an unfamiliar shape?
+
+This study uses three new families of interiors. All start with the same hub and teeth. Locations, openings and allowed moves vary. The model must move between two and ten carbon atoms from one part of the gear to another while preserving total mass and composition. The goal is to increase stiffness in the weakest of eight sectors. This is a screening test. It gives no direct evidence on running a motor or surviving repeated loads.
+
+## What changes in training?
+
+The [comparison](../configs/bounded-chains.json) reuses the 996 training drawings, 541,980 legal moves, GPT-OSS-120B checkpoint, three seeds and update schedule from Single Chains. For each possible cut or fill, read the score for A minus B before and after applying the adapter. Call its change `d`. The original guided designer adds `d` to its physical prior. The new one adds `0.25 × tanh(d / 4)` instead.
+
+Each move adds two endpoint scores. The learned term can move the difference between two complete exchanges by at most one unit. This allows the model to reorder near ties but preserves a clear preference in the initial rule. The opposing tester can still shift its probabilities freely. Keep supervision, the uniform opponent and the learned opponent separate. Start all reinforcement runs from their corresponding supervised checkpoint.
+
+| Decision | Training | Deployment |
+| --- | --- | --- |
+| Physical prior | None | Start from the rounded physical estimates |
+| Unrestricted | Earlier adapters | Allow their full changes |
+| Limited afterward | Same earlier adapters | Apply the limit to the saved score changes |
+| Limited throughout | Train with the limit | Apply the same limit |
+
+## What changes in the test?
+
+* **Spiral** openings turn with distance from the hub.
+* **Vault** openings shift and tilt through the thickness of the gear.
+* **Fork** openings can split into branches near the outer edge.
+
+Each family contributes 32 drawings from a fresh sequence of seeds, with 20 exchanges per drawing. Exclude both directions of every swap that was possible on the training gears, earlier test gears or two [compact transfer](trim-exchange.md) gears. Keep the mass of each candidate distinct from all those training and test mass values. Mass is conserved in one exchange, so the same physical child cannot recur across those groups.
+
+For each drawing, mix ten moves favored by a whole-rim physical estimate with ten further moves selected by a deterministic hash. Every method sees all twenty in the same order. Recompute all responses after each edit, including the sixteen directions across the two grids. A passing move improves each stiffness on the chosen grid by 0.2% or more. Keep every failure in the comparison.
+
+The main question uses the model trained throughout with the limit and an adapting opponent. Give each chain a separate full context. Average the three rewards for each drawing and compare against its fixed prior alone. Report every drawing, even when none of its twenty moves would work. Also test the same decisions with all loads rotated by 22.5°, and compare both ways to compute the input context. The controls separate the effect of applying a limit from the effect of training with it.

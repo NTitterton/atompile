@@ -4819,3 +4819,7 @@ The tokenizer changed exactly one token within each set of eight prompts. Checke
 ## 2026-12-30 · Independent inputs on each site
 
 Repeated all 170,816 input tokens in a fresh process. Each site has eight levels with only one token changed. All 157 positions were in the evaluation split but only 27 entire codes occurred in it. The Spark passed 30 tests with two still waiting for scores.
+
+## 2026-12-30 · How much freedom should GPT-OSS have?
+
+The earlier guided models can override even a very strong physical preference. Fixed a new experiment with the same data and optimizer but a bounded correction during learning. Compare that with the earlier players and an inference-only limit. Pilot geometry checks on 48 seeds per family found 6 spiral, 5 vault and 7 fork drawings that cleared the existing build checks. The prospective test uses different seeds and no previous pair masses.
