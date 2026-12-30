@@ -4103,3 +4103,9 @@ The Spark reproduced the summary twice and passed six checks, including changes 
 ## 2026-12-30 · Freeze the feedback substitutions
 
 Two runs of [Probe Swaps](probe-swaps.md#did-the-answers-change) agreed on 1,290,240 scores. All 480 original records matched with the feedback unchanged. At fixed printed displacements, the untouched checkpoint changed 1,343 drawings when given feedback from the other three displacements. Committed all ten designers’ decisions and three testers’ choices before evaluating the costs.
+
+## 2026-12-30 · Score the crossed readings
+
+Checked 53,788 drawing and target pairs in both directions. Matching [the readings to the physical setup](probe-swaps.md#did-the-right-feedback-improve-the-drawing) helped the unchanged GPT-OSS model on 632 comparisons, tied on 97 and hurt on 711. Supplying the other readings lowered average worst cost by 6.07 (pN nm)², about 0.019%. Correct feedback helped the three self-play seeds by 29.08 on average, Greedy by 347.27 and Independent by 206.70.
+
+The Spark passed 139 focused checks. One integration test expects locally installed copies of the two repair releases. Their public downloads were verified separately. The benchmark design now calls for measuring the change in decision and the improvement over a fixed part separately.

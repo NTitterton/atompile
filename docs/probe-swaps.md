@@ -100,3 +100,43 @@ Taking the model's answer from another displacement changed 1,312 of 1,440 drawi
 | 3 | 71 | 445 | 1,023 |
 
 Two independent runs on the same Spark agreed on all 1,290,240 individual scores across the ten designers and three testers. Shift zero reproduced the original model states and readings. The [decisions](../reports/probe-swap-choices.json) and [three new sets of raw scores](../reports/probe-swap-logits.json.gz) were fixed before evaluating their costs. Changing a decision does not tell us if matching the feedback improved the gear.
+
+## Did the right feedback improve the drawing?
+
+**The untouched model reacted strongly but gained no average advantage from the correct measurements.** Its own readings led to a mean worst-load cost of 32,545.98. The substituted readings scored 32,539.92. Matching the readings to the installation helped on 632 pairs, tied on 97 and hurt on 711. The difference was about 0.019% of the original cost. Even the sign changed between displacements.
+
+In the table, **positive means that correct information helped**. Each difference is the cost with one or both inputs changed minus the original cost on the same target. All costs are in (pN nm)². The drawing, tooth and win counts refer just to replacing the measurements. Each row covers 1,440 pairs and 23,040 tooth comparisons.
+
+| Designer | Drawings changed | Teeth changed | Swap readings | Swap coordinates | Swap both | Correct readings helped / tied / hurt |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Untouched | 1343 | 3096 | −6.07 | −15.26 | −4.20 | 632 / 97 / 711 |
+| Supervised 2731503 | 1414 | 5209 | −18.19 | +3.08 | +68.93 | 716 / 26 / 698 |
+| Supervised 2731504 | 1380 | 4000 | +28.64 | +34.80 | +31.64 | 722 / 60 / 658 |
+| Supervised 2731505 | 1403 | 4712 | +104.21 | +65.32 | +64.22 | 754 / 37 / 649 |
+| Uniform 2731503 | 1416 | 4856 | −44.50 | −25.70 | −33.63 | 648 / 24 / 768 |
+| Uniform 2731504 | 1371 | 4017 | −13.93 | −11.44 | −22.47 | 641 / 69 / 730 |
+| Uniform 2731505 | 1396 | 4183 | +14.35 | +19.68 | −3.97 | 645 / 44 / 751 |
+| Self-play 2731503 | 1411 | 4838 | +30.69 | +26.24 | +4.21 | 727 / 29 / 684 |
+| Self-play 2731504 | 1302 | 3031 | +4.12 | +1.75 | −4.36 | 624 / 138 / 678 |
+| Self-play 2731505 | 1376 | 3923 | +52.44 | +18.64 | +43.24 | 666 / 64 / 710 |
+| Greedy | 1400 | 10120 | +347.27 | 0.00 | +347.27 | 992 / 40 / 408 |
+| Independent | 1432 | 6284 | +206.70 | 0.00 | +206.70 | 884 / 8 / 548 |
+
+The engineering rules provide two useful checks. They always returned the same answer when only the coordinates changed. Taking readings from another placement hurt both. The measurement swaps still affected fewer than half the teeth even for Greedy.
+
+### Which placements benefited?
+
+Each row below pools eight registers and 15 load bands. Each load band has three substitute sets of readings. The fitted designers average the three seed results on the same pairs.
+
+| Spacing and axial change in Å | Untouched | Supervised | Uniform | Self-play | Greedy | Independent |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| +0.038, +0.277 | −27.07 | +38.98 | +38.85 | −43.75 | +605.85 | +353.07 |
+| −0.092, +0.115 | −144.47 | −15.87 | −48.55 | −42.18 | +526.50 | +410.21 |
+| −0.038, −0.277 | +83.33 | +101.40 | +32.95 | +116.60 | +203.38 | −37.12 |
+| +0.092, −0.115 | +63.94 | +28.37 | −82.03 | +85.66 | +53.33 | +100.63 |
+| Mean | −6.07 | +38.22 | −14.69 | +29.08 | +347.27 | +206.70 |
+| Installation means above zero out of 32 | 15 | 16 | 12 | 14 | 26 | 20 |
+
+All three self-play seeds benefited on average. Yet the average self-play designer with the right feedback scored **33,626.99**, worse than the unchanged checkpoint and the 32,310.21 cost of always repeating cut 0. The [matched training comparison](training.md#does-training-the-tester-help) also favors uniform testing on this task. Sensitivity to the supplied measurements and absolute performance answer different questions.
+
+The [full results](../reports/probe-swaps.json) preserve each installation mean and the change count for every tooth. The two traversals agreed on all 53,788 combinations of drawing and target requested across the controls and swaps. The measurement swaps had no illegal drawings, missed angles or clipped errors. The same four displacements recur in both roles. Treat these as related diagnostics on one rigid contact study.

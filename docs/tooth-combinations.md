@@ -219,6 +219,8 @@ Use `--record` before `--verify` in a new experiment. Verification reverses the 
 
 **Unadapted GPT-OSS-120B in physical order had the lowest worst-load cost among the submitted methods after averaging each training method across seeds.** It beat Independent on 297 requests and lost on 183. Its mean saving was 233.35 (pN nm)², or 0.71%. The difference varied with shaft placement. Relative to Independent, the changes on the four displacement pairs in test order were −202.71, +1.92, −447.41 and −285.20. We selected this comparison after looking at the scores. A later [fixed drawing check](probe-swaps.md#what-happened-with-one-fixed-drawing) found that repeating cut 0 beat this entire field on average worst-load cost.
 
+The [feedback experiment](probe-swaps.md#did-the-right-feedback-improve-the-drawing) held the printed installation fixed and supplied the measured cost changes from other installations. It changed 1,343 of 1,440 unadapted drawings, yet the average worst cost fell by 6.07 (pN nm)². All three self-play seeds benefited from correct feedback. Their absolute cost was still higher than the unadapted model’s.
+
 | Method | Worst load | Mean load | Worst minus Independent |
 | --- | ---: | ---: | ---: |
 | Independent | 32,779.33 | 31,019.08 | 0.00 |
