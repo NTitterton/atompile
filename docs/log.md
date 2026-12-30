@@ -4147,3 +4147,9 @@ The post-v1 release contains 45 datasets and 17 groups of adapters. All 2,996 fi
 Prepared the [Rim Angles tables](angle-transfer.md#try-a-different-set-of-angles) for the two ongoing angle studies. The first original band reproduced 23,600.18 (pN nm)² using one repeated cut and 23,388.89 with independent cuts. Practiced storing 13,440 submissions by using the original measurements at every phase. The Spark read back the original optimal patterns at permitted periods 1, 4 and 16. This only checks the reader. It provides no new measurements.
 
 Passed 97 checks including loss aggregation across phases and the signed and clipped torque records. Four checks await the complete grids, scores and export.
+
+## 2026-12-30 · Match three compact designs to their brake tests
+
+The [Balanced Gears reader](balanced-gears.md#does-a-gear-that-bends-also-turn) can recover both endpoints of the new comparison. Rebuilt all three selected followers from their carbon lists. Each matched the recorded atom order, mass and moment of inertia. Read back a 768-row launch table using copies of an earlier stock control, checked both time grids and rejected altered labels and missing starts. This was a format check. The repeated compact motion and static trials are still running.
+
+The Spark passed 97 checks. Seven are waiting for the new simulations or the release.

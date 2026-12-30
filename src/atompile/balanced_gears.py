@@ -55,6 +55,8 @@ def evidence(root=DIRECTORY, *, sha256=None):
         or db.counts.get("rules") != {"settings": len(RULES)}
         or db.counts.get("plans") != {"selection": len(PLANS)}
         or db.counts.get("attempts") != {"compact": 5741}
+        or db.counts.get("launches") != {"compact": 768}
+        or db.counts.get("drive") != {"compact": 1}
         or db.counts.get("trials") != COUNTS
         or set(db.counts.get("readings", {})) != set(COUNTS)
         or db.counts["readings"] != db.counts.get("states")

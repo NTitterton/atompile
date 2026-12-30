@@ -22,6 +22,7 @@ Use the [reader](../src/atompile/balanced_gears.py) and the trusted digest of th
 | Same three tables | `forces` | Seven shapes under five force settings |
 | Same three tables | `pairs` | Six equal-mass two-chain subsets under the same five settings |
 | Same three tables | `transfer` | 23 drawings on two tooth profiles, each measured under both primary models |
+| `drive` and `launches` | `compact` | Three of the same compact gears run against a brake at two shaft spacings, 768 rigid launches |
 
 A proposal’s `cut` is a list of carbon chains to delete. Its `fill` restores a chain. Both use indices on the 963 reference. A subset mask such as `A--D-` restores the two named chains to the parent. The [inventory replay](../src/nanollm/workshop/balanced_drawings.py) checks every proposed set of deletions and repeats the selection using the saved spring scores. The 209 assignments cover **123 distinct follower geometries**. The hash in `carbon_sha256` identifies the interior deletion set only. Use `follower` for the whole drawing. Group by `field` as well when comparing equilibrium results.
 
@@ -77,4 +78,34 @@ print(loaded.data.shape, drawing.source[0])
 
 With the rules, plans, trials and readings, `gears.summaries(db, "forces")` rebuilds the parameter comparison. For `gears.compare(db)` use the chains and compact splits. Neither calculation needs the atom arrays. Each scalar row also stores the endpoint audit and the digest of its array. The [builder](../scripts/workshop/pack_balanced.py) uses the original state files. Its audit independently reconstructs the drawings, loads and moments from the exported tables.
 
-The deflection band applies to static whole-rim rotation. [Pushing on a sector](rim-arcs.md#what-changed-when-we-released-the-rim) can give a much larger displacement. None of these files demonstrates that a pair runs reliably while meshing.
+The deflection band applies to static whole-rim rotation. [Pushing on a sector](rim-arcs.md#what-changed-when-we-released-the-rim) can give a much larger displacement. The stationary results alone cannot establish reliability while meshing.
+
+## Does a gear that bends also turn?
+
+The [Compact Drive experiment](compact-drive.md) selected three of the 68 smaller followers using only geometry and spring estimates. Each name in `launches/compact` maps to a carbon identifier through `drive/compact`. The [motion reader](../src/atompile/balanced_motion.py) matches the two final atomic structures and checks the requested steps and energy budget. The rigid launch uses the original geometry. The compliance test deforms the follower separately.
+
+To reproduce the scores use the two motion tables plus `rules/settings`, `plans/selection`, `trials/compact` and `readings/compact`. The summaries work without the atomic arrays.
+
+```python
+from atompile import balanced_motion as drive
+
+report = drive.scores(db)
+for body, answer in report["drawings"].items():
+    for mount in ("fixed", "closer"):
+        both = report["motion"][body][mount]["both"]
+        print(body, answer["compliance"], mount, both["passing_both"], both["starts"])
+print(report["winners"])
+```
+
+Each count refers to starts passing at **both timesteps**. Each motor must pass 32 starts, and keeping one mounting for the two motors requires all 64. Failed launches contribute zero to `mean_with_zeros_pN_nm`. The minimum guaranteed opposing torque is undefined unless every required start passes. The joint result also requires a passing compliance test.
+
+With the geometry tables, use a seated row to recover the corresponding nominal pair and velocities. A start that seated can still fail during motion.
+
+```python
+sample = next(r for r in gears.rows(db, "launches", "compact")
+              if r["status"] != "unseated")
+part = drive.drawing(db, sample["body"])
+initial = part.launch(sample)
+print(part.pair_mDa / 1000, sample["drive"], sample["start"])
+print(initial["positions_angstrom"].shape, initial["velocities_angstrom_ps"].shape)
+```

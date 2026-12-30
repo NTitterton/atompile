@@ -15,6 +15,7 @@ from nanollm.gears import turn_live
 from nanollm.rival import package
 
 from . import balanced_drawings as g
+from . import balanced_launches as drive
 from . import elastic_archive as earlier
 
 api, p, archive = g.api, g.p, g.p.archive
@@ -42,6 +43,9 @@ REPORTS = (
     "two-rims-plan",
     "two-rims-audit",
     "two-rims",
+    "compact-drive-plan",
+    "compact-drive-motion",
+    "compact-drive",
 )
 RAW = (
     "balanced-rim-cuts.json.gz",
@@ -49,11 +53,13 @@ RAW = (
     "force-choices.json.gz",
     "paired-chains.json.gz",
     "two-rims.json.gz",
+    "compact-drive.json.gz",
 )
 
 
 def sources():
     return {
+        "rules-five-loads.json": drive.run.f.CONFIG,
         **{"rules-" + k + ".json": p.C / (k + ".json") for k in api.RULES},
         **{k + ".json": p.R / (k + ".json") for k in REPORTS},
         **{
@@ -75,6 +81,14 @@ def details():
         api.five.r,
         api.forces,
         api.two_rims,
+        drive,
+        drive.signals,
+        drive.run,
+        drive.reader,
+        drive.reader.rim_results,
+        drive.reader.joint,
+        drive.reader.joint.rim,
+        drive.reader.joint.power,
         api.rims,
         api.rims.geo,
         api.rims.carve,
@@ -114,6 +128,8 @@ def prepare(dest, root):
     for name, path in sources().items():
         pkg.add(path, "provenance/" + name)
     for name, split, table in g.tables():
+        package.store(pkg, name, split, split, table)
+    for name, split, table in drive.tables():
         package.store(pkg, name, split, split, table)
     drawings = selections()
     base = root.resolve(strict=True)
@@ -181,6 +197,9 @@ def check(folder, sha, public=False):
     for name, split, t in g.tables():
         earlier.same(db, name, split, t)
         expected.add((name, split))
+    for name, split, table in drive.tables():
+        earlier.same(db, name, split, table)
+        expected.add((name, split))
     stock = api.Stock.read(db)
     cfg, plans = api.inputs(db)
     if cfg != g.settings() or plans != g.plans():
@@ -210,4 +229,5 @@ def check(folder, sha, public=False):
         unique_states=len(seen["states"]),
         unique_drawings=len(seen["followers"]),
         paired=api.compare(db),
+        drive=drive.check(db),
     )
