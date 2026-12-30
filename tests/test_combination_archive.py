@@ -64,6 +64,23 @@ def test_select_installation(sample):
         archive.questions("test", probes)
 
 
+def test_shared_panel_schema(sample):
+    _, _, tab, _ = sample
+    panel = c.Panel("train", ((),) * 256, np.full((256, 38), 435, dtype="<i4"))
+    train = archive.phase_table(0, panel, "train")
+    assert train.schema == tab.schema
+    assert train["phase"].to_pylist() == [0] * 256
+    probes = archive.b.observations("train", archive.digest(archive.b.REPORT))
+    games = archive.questions("train", probes)
+    assert t.Match.read(Store(train, games), "train", 0).readings[0].pack() == panel.pack()
+    with pytest.raises(ValueError, match="load grid"):
+        archive.phase_table(0, panel)
+    with pytest.raises(ValueError, match="angle measurements"):
+        list(t.phases(Store(tab, games), 0, "train"))
+    with pytest.raises(ValueError, match="order"):
+        list(t.phases(Store(tab.slice(256), games), 0, "train"))
+
+
 def test_results_can_be_replayed(sample, monkeypatch):
     tables, probes, _, _ = sample
     monkeypatch.setattr(t.act, "N", len(probes))

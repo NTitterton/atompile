@@ -115,17 +115,19 @@ class Phase:
     info = c.Panel.info
 
 
-def phases(db, site):
-    game.integer(site, SITES["test"])
-    for phase in range(2):
-        block = c.ANGLES * (site * 2 + phase)
+def phases(db, site, part="test"):
+    n = PHASES[part]
+    loads = 2 * (bands(part) + 3)
+    game.integer(site, SITES[part])
+    for phase in range(n):
+        block = c.ANGLES * (site * n + phase)
         parts = []
         scopes = []
-        for batch in db.batches("panels", "test", offset=block, take=c.ANGLES):
+        for batch in db.batches("panels", part, offset=block, take=c.ANGLES):
             if batch.schema.names != ["site", "phase", "angle", "teeth", "ticks"] or any(
                 col.null_count for col in batch.columns
             ):
-                raise ValueError("Missing test data")
+                raise ValueError("Missing panel data")
             s, k, angle, teeth, ticks = batch.columns
             n = len(s)
             if (
@@ -140,14 +142,19 @@ def phases(db, site):
             if (
                 str(readings.type) != "int32"
                 or readings.null_count
-                or np.diff(ticks.offsets.to_numpy()).tolist() != [36 * 4 ** len(t) for t in current]
+                or np.diff(ticks.offsets.to_numpy()).tolist()
+                != [loads * 4 ** len(t) for t in current]
             ):
                 raise ValueError("Inconsistent angle measurements")
             scopes.extend(current)
-            parts.append(readings.to_numpy().reshape(-1, 36))
+            parts.append(readings.to_numpy().reshape(-1, loads))
         if len(scopes) != c.ANGLES:
             raise ValueError("Missing phase samples")
-        yield Phase(tuple(scopes), np.concatenate(parts).astype("<i4", copy=False))
+        ticks = np.concatenate(parts).astype("<i4", copy=False)
+        if part == "train":
+            yield c.Panel(part, tuple(scopes), ticks)
+        else:
+            yield Phase(tuple(scopes), ticks)
 
 
 def verify(site, phase, source, item):
@@ -192,7 +199,7 @@ class Match:
         n = bands(part)
         game.integer(site, SITES[part])
         start = n * site
-        panels = (w.panel(db, "train", site),) if part == "train" else tuple(phases(db, site))
+        panels = tuple(phases(db, site, part))
         records = [
             item
             for batch in db.batches("games", part, offset=start, take=n)

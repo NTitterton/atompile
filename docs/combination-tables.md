@@ -58,7 +58,7 @@ The first training site is identical to [Whole Pattern](pattern-tables.md). The 
 | Table | Partition | Contents |
 | --- | --- | --- |
 | `games` | train, test | 1,024 training requests and 480 test requests. Two prompts, draft, loads and single-edit costs per request. |
-| `panels` | train, test | 64 training sites with 256 angles each. 32 separate test sites with two sets of 256 angles each. |
+| `panels` | train, test | 64 training sites with 256 angles each at phase 0 and 38 signed loads. 32 separate test sites with 256 angles each at phases 0 and 1 and 36 signed loads. |
 | `targets` | train | Balanced mean-cost optimum and numerical diagnostics for each training request. |
 | `decisions` | physical, ranked | Submitted word or chosen load plus the raw readouts in prompt order. Each split has the base, nine trained designers and three testers on each test request. |
 | `outcomes` | test | Results for seven controls, 20 submitted designs including both base layouts, and the optimizer with hindsight. Includes missing angles, clipping and the effect of combining edits. |

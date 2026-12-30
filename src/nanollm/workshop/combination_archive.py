@@ -120,9 +120,13 @@ def questions(part, probes):
     return batch
 
 
-def phase_table(i, table):
-    site, phase = divmod(g.integer(i, 2 * api.SITES["test"]), 2)
-    sizes = [4 ** len(scope) * len(b.signed()) for scope in table.sites]
+def phase_table(i, table, part="test"):
+    n = api.PHASES[part]
+    site, phase = divmod(g.integer(i, n * api.SITES[part]), n)
+    loads = len(c.torques("train")) if part == "train" else len(b.signed())
+    sizes = [4 ** len(scope) * loads for scope in table.sites]
+    if table.ticks.shape != (sum(sizes) // loads, loads):
+        raise ValueError("Unexpected load grid")
     offsets = pa.array(np.cumsum([0, *sizes], dtype=np.int32))
     ticks = pa.ListArray.from_arrays(offsets, pa.array(table.ticks.ravel(), type=INT))
     return pa.table(
@@ -190,7 +194,7 @@ def tables(root, training):
     for site in range(api.SITES["train"]):
         panel = b.t.panel(training, site)
         api.w.verify(site, panel, train["rows"][site])
-        yield "panels", "train", f"train-{site:03d}", w.panel_table(site, panel)
+        yield "panels", "train", f"train-{site:03d}", phase_table(site, panel, "train")
     for i in range(f.N):
         yield "panels", "test", f"test-{i:03d}", phase_table(i, f.read(root, i))
     for order, (note, raw) in plays.items():
