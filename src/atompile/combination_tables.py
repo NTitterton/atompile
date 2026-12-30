@@ -116,11 +116,11 @@ class Phase:
 
 
 def phases(db, site, part="test"):
-    n = PHASES[part]
+    phase_count = PHASES[part]
     loads = 2 * (bands(part) + 3)
     game.integer(site, SITES[part])
-    for phase in range(n):
-        block = c.ANGLES * (site * n + phase)
+    for phase in range(phase_count):
+        block = c.ANGLES * (site * phase_count + phase)
         parts = []
         scopes = []
         for batch in db.batches("panels", part, offset=block, take=c.ANGLES):

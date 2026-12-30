@@ -3963,3 +3963,7 @@ Checked both score reports twice and replayed the whole-gear results offline. Co
 ## 2026-12-30 · Align both torque grids in the combination archive
 
 The first export stopped before writing a release because only the test grid had a phase column. The [reader and writer](combination-tables.md) now use the same field on both splits and check the distinct number of loads. The single training grid has phase zero. Added a round trip and two checks against using a test grid as training data. The original study and Whole Pattern archives are unchanged. On the Spark 23 checks passed and three awaited release records.
+
+## 2026-12-30 · Exercise the last two-phase installation
+
+The first full archive audit caught a second issue before release. An Arrow batch length overwrote the number of phases between reading the first and second grids. That left site zero intact but broke the offset for later sites. A new test reads site 31 in multiple batches and checks every angular sample and each reconstructed observation. It passed with 23 other checks on the Spark. Three release checks were pending. We retained the initial draft separately to compare the rebuilt manifest.

@@ -64,6 +64,15 @@ def test_select_installation(sample):
         archive.questions("test", probes)
 
 
+def test_later_installation_in_multiple_batches(sample):
+    tables, _, first, games = sample
+    last = pa.concat_tables([archive.phase_table(62 + k, v) for k, v in enumerate(tables)])
+    frames = pa.concat_tables([first] * 31 + [last])
+    restored = t.Match.read(Store(frames, games), "test", 31)
+    assert [v.pack() for v in restored.readings] == [v.pack() for v in tables]
+    assert restored.verify() == 15
+
+
 def test_shared_panel_schema(sample):
     _, _, tab, _ = sample
     panel = c.Panel("train", ((),) * 256, np.full((256, 38), 435, dtype="<i4"))
