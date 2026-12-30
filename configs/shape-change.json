@@ -1,0 +1,22 @@
+{
+  "version": "shape-change-1",
+  "basis": "The 17 paths selected for Rim Reversal. Keep the identities separate. Each starts at A and ends at the lower energy B of that exact release.",
+  "source": {
+    "reports/rim-release-plan.json": "5189de3dc9e244f8bd9dcdddaa9270d14df2bb78cfc8ad79fa20e4c707a58e30",
+    "reports/rim-release-audit.json": "c246a6135133f20112431ad1a2108e091a2bdb3d27b3ec485ebb6e36a7665073",
+    "reports/rim-recovery.json": "385cce23b67f8c46f2766e919f9a2e0e0ad57d0d9d2de857abc383e3fef2b268"
+  },
+  "support": "Hub carbons within 10 angstrom of the fixed drawing. Cartesian positions in the original site order. No alignment or permutation. Pin each hydrogen to its original identity.",
+  "progress": "Dot the displacement from A with B minus A and divide by the squared length of B minus A. Count every Cartesian component once, unweighted.",
+  "paths": "Sample the straight chord and an alternative with seven interior knots. Start each knot on the chord. Use the existing projected bond preconditioner restricted to the plane with that progress. Minimize AIREBO energy within that plane. Use neither external force nor another knot as a warm start. Connect successive knots by straight segments.",
+  "intervals": 8,
+  "samples_per_interval": 8,
+  "force_tolerance_eV_A": 0.000001,
+  "check_force_eV_A": 0.000002,
+  "plane_error": 1e-10,
+  "energy_tolerance_eV": 0.00001,
+  "checks": "Confirm stored endpoints, independent force and energy at each knot, fixed hub and valid contacts. Compare the projected residual with the target. Report an unconverged or damaged path separately. Repeat with reversed order of paths, knots and interiors.",
+  "outcome": "For each paired, resolved history, subtract the maximum sampled internal energy on the relaxed polyline from the maximum on the chord. Count differences outside +/-0.00001 eV, retain both maxima relative to A and B, report unresolved histories and give the median across matched paths.",
+  "load": "Evaluate both paths in the external potential of +T starting at A, -T starting at B, and -T in the opposite sector starting at B. T is the signed experiment's original positive magnitude. Torques enter through the same tangent field on the reference drawing, held constant. No additional relaxation. Keep the highest sampled difference above each start.",
+  "limitations": "The maxima refer only to the sampled coordinates on specified paths. Neither path is a dynamical trajectory. There is no claim of a saddle point, minimum activation energy or transition time."
+}

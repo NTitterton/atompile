@@ -40,6 +40,7 @@
 | [Seven practice events](machine-practice.md) | Choose designs under mass and size budgets, judge load cycles, forecast a failure and repair a draft. [Open the questions](../examples/benchmark/README.md). |
 | [Changes that persist after unloading](rim-recovery.md#which-gears-returned) | Of 416 completed releases, 17 settled at a lower energy. All 17 followed positive torque. [Inspect the atomic positions](rim-responses.md#read-one-release). |
 | [Can a reverse push restore the previous shape?](rim-reversal.md) | Start at the changed zero. Reverse the torque and release it. Check for two complete cycles on all 17 earlier misses. |
+| [Two paths between the same two shapes](shape-change.md) | Give the atoms room to bend away from a straight interpolation. Compare the highest sampled energy with and without a push. |
 | [Local bending and recovery](rim-arcs.md#what-changed-when-we-released-the-rim) | All three bodies returned after every load. None passed the prescribed deflection at any of eight locations. |
 | [Sharing a torque](shared-load.md) | Can several pushes on a free rim give enough resistance? The four selected sectors cut peak motion by 9.57% on the reinforced gear. All 30 pushes exceeded the ceiling. |
 | [Rim thresholds](rim-thresholds.md) | The highest joint passes tested were 388, 408 and 458 pN nm. [Inspect the two signs at 409](../examples/assembly/sharing.html). |

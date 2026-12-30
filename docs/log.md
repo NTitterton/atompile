@@ -3893,3 +3893,7 @@ The [Balanced Gears reader](balanced-gears.md#compare-the-same-mass-under-two-in
 ## 2026-12-30 · Count the exchanges before measuring the new gears
 
 [Open Exchange](open-exchange.md#how-many-exchanges-survived) screened 993,355 pairs in both orders on the Spark. All 996 training drawings and 440 evaluation drawings have legal moves. The new sets contain 541,980 and 114,207 trades respectively. They yield 541,732 and 113,676 distinct child drawings. All 32 inventory checks passed. Only the training measurements and token checks may proceed at this stage. Keep evaluation responses sealed until both sets of proposals are recorded.
+
+## 2026-12-30 · Compare two ways to change shape
+
+[Shape Change](shape-change.md) retains the same seventeen pairs of unloaded shapes as Rim Reversal. They share eight distinct starting states. For each pair, sample a straight interpolation and a path through seven constrained relaxations. Compare the peak energy at 65 positions on each path. Also subtract the work done by a forward or reverse push at each position. These peaks describe the chosen paths. The Spark reproduced the starting coordinates and force fields from the previous experiments, recovered the analytic answer on an asymmetric quadratic test and passed 115 checks. Two await the new measurements.
