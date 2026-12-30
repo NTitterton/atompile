@@ -49,3 +49,17 @@ python scripts/workshop/trim_loads.py repeat --workers 4
 python scripts/workshop/trim_loads.py verify
 python scripts/workshop/trim_loads.py check
 ```
+
+## Measure the selected gears in motion
+
+Each drawing gets 256 launches. A group contains both drives and four starting conditions at one clock and one step. The driver checks the static archive before accepting the list. The two nominated probes stay in even if neither passes. Each additional tie gets the same test budget. A second pass reorders all groups.
+
+Set `LOADS` to the SHA-256 digest of the published static summary. Use `record` once for new measurements and `verify` to compare against existing reports.
+
+```sh
+python scripts/workshop/trim_drive.py validate --static "$LOADS"
+python scripts/workshop/trim_drive.py measure --workers 4 --static "$LOADS"
+python scripts/workshop/trim_drive.py repeat --workers 4 --static "$LOADS"
+python scripts/workshop/trim_drive.py verify --static "$LOADS"
+python scripts/workshop/trim_drive.py check
+```
