@@ -2,9 +2,13 @@
 
 The same pair of gears can pass under speed control and fail when the driver accelerates under constant torque. This collection follows [an attempt to improve that behavior](indexed-motion.md). Each H16 has the same moving mass and mounting constraints as its competitors in the search. The old `mask963`, a separate comparison, lies outside the four-cut alphabet. All gears face the same brake setting of 925 pN nm.
 
-This edition is being prepared. The examples below use the completed release.
-
 ## Compare an opening
+
+Get the [public tooth-launches tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/tooth-launches) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py tooth-launches
+```
 
 Start with `paired/new`. Each row already has the reference result for the same start with sixteen repeats of cut zero. The [primary drawing](../reports/motion-proposals.json) is the one chosen before the direct test.
 

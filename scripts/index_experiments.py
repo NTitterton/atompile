@@ -4668,6 +4668,99 @@ def trimmed_gears(folder, reports, record, receipt):
         raise ValueError("Changed trimming paths, measurements or comparisons")
 
 
+def tooth_launches(folder, reports, record, receipt):
+    rules = (
+        "five-loads",
+        "indexed-motion",
+        "motion-search",
+    )
+    docs = (
+        "pattern-inputs",
+        "tooth-patterns",
+        "tooth-motion",
+        "mixed-results",
+        "indexed-fields",
+        "indexed-motion-pilot",
+        "indexed-refinement",
+        "reversible-teeth-plan",
+        "motion-proposals",
+        "motion-trials",
+    )
+    paths = {
+        **{"rules-" + k + ".json": Path("configs") / (k + ".json") for k in rules},
+        **{k + ".json": reports / (k + ".json") for k in docs},
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k + ".json.gz": digest(reports / (k + ".json.gz"))
+        for k in (
+            "tooth-motion",
+            "indexed-motion-pilot",
+            "indexed-refinement",
+            "motion-search",
+            "motion-trials",
+        )
+    }
+    scripts = rebuild_digests("""
+        atompile.tooth_launches atompile.motion_search atompile.tooth_patterns atompile.motion_trials atompile.indexed_motion atompile.tooth_motion atompile.five_loads atompile.brake atompile.whole_pattern atompile.load_tables atompile.limit_states atompile.gear_states nanollm.workshop.motion_trials nanollm.workshop.motion_search nanollm.workshop.tooth_motion nanollm.workshop.tooth_patterns nanollm.workshop.mixed_teeth nanollm.workshop.small_rim_drive nanollm.workshop.body_cuts nanollm.workshop.five_loads nanollm.workshop.pattern_teacher nanollm.workshop.indexed_refinement nanollm.workshop.indexed_motion nanollm.workshop.indexed_fields nanollm.workshop.indexed_candidates nanollm.workshop.limit_rows nanollm.workshop.signal_rows nanollm.workshop.elastic_archive nanollm.workshop.body_archive
+    """)
+    proof = read(reports / "tooth-launches-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/indexed_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/tooth-launches.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong tooth-launches inputs or release identity")
+    before, controls, latest = (
+        read(paths[x + ".json"]) for x in ("tooth-motion", "motion-proposals", "motion-trials")
+    )
+    counts = dict(
+        plans=dict(settings=13),
+        rotors=dict(geometry=17),
+        estimates=dict(pilot=5760),
+        masks=dict(search=7664),
+        launches=dict(earlier=2560, new=1536),
+        paired=dict(earlier=1280, new=768),
+    )
+    if (
+        proof["counts"] != counts
+        or proof["launches"] != 4096
+        or proof["atom_records"] != 154246
+        or proof["estimates"] != 980992
+        or proof["estimates"] != controls["estimates"]
+        or before["recorded"] != 2560
+        or before["repeated"] != 2560
+        or latest["recorded"] != 1536
+        or latest["repeated"] != 1536
+        or latest["primary"] != proof["primary"]
+        or latest["primary"]["passed_reference"] != 111
+        or latest["roles"] != controls["roles"]
+        or latest["primary"]["name"] != controls["roles"]["primary"]
+        or latest["selection"] != sources["motion-proposals.json"]
+        or latest["reference"] != sources["tooth-motion.json"]
+        or latest["reference_pattern"] != "0" * 16
+        or controls["trace"] != raw["motion-search.json.gz"]
+        or latest["reporting"] != scripts["nanollm.workshop.motion_trials"]
+        or set(proof)
+        != set(base) | {"dataset", "counts", "launches", "atom_records", "estimates", "primary"}
+    ):
+        raise ValueError("Changed launches or estimates")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -4683,6 +4776,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "tooth-launches": read(reports / "tooth-launches-dataset.json"),
         "trimmed-gears": read(reports / "trimmed-gears-dataset.json"),
         "balanced-gears": read(reports / "balanced-gears-dataset.json"),
         "rim-signals": read(reports / "rim-signals-dataset.json"),
@@ -4802,6 +4896,9 @@ def index(root, reports):
         root / "balanced-gears", reports, records["balanced-gears"], out["balanced-gears"]
     )
     trimmed_gears(root / "trimmed-gears", reports, records["trimmed-gears"], out["trimmed-gears"])
+    tooth_launches(
+        root / "tooth-launches", reports, records["tooth-launches"], out["tooth-launches"]
+    )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

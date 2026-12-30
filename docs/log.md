@@ -4803,3 +4803,7 @@ Single Chains guided self-play passed 38 of 1,320 test decisions with a shared p
 ## 2026-12-30 · Lock the physical transfer test
 
 Reconstructed four example children from the two compact inventories and checked the mounting against the parent experiment. The same solver and load magnitudes apply. Overlaps count once per drawing, and the report keeps every method. The Spark passed 34 checks with three more awaiting nominations and measurements.
+
+## 2026-12-30 · Tooth Launches is public
+
+The WIP tooth-launches branch at 0a6d8b170b8545b5c417c1723c1b365a91a8a7b3 is public under CC BY 4.0 with source credits. Reading the tables anonymously reproduced the paired gain of seven. The Spark checked all 4,413 supplementary files and passed 96 registry and reader tests. Both layouts exercised 827 splits and 1,808 transfer estimates. V1 is unchanged.

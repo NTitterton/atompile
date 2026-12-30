@@ -27,6 +27,7 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "tooth-launches",
     "trimmed-gears",
     "balanced-gears",
     "rim-signals",
