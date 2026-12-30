@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Machine practice · Review your decisions</title>
+<style>
+:root{color-scheme:light dark;--ink:CanvasText;--paper:Canvas;--accent:LinkText;--line:color-mix(in srgb,var(--ink) 24%,var(--paper));--wash:color-mix(in srgb,var(--accent) 8%,var(--paper));font:100%/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);max-width:70rem;margin:auto;padding:clamp(.75rem,3.5vw,2.5rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.035em}
+h2{font-size:1.25rem}
+header,footer,section{display:grid;gap:.75rem;min-width:0}
+header,section{padding-bottom:1.35rem;margin-bottom:1.35rem;border-bottom:1px solid var(--line)}
+header small,.number{font:600 .8rem ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+p{max-width:82ch}
+footer,.note,small,summary{font-size:.9rem}
+a,summary{color:var(--accent)}
+label{display:grid;min-width:0;gap:.25rem;font-size:.9rem}
+input,select,button{color:var(--ink);font:inherit;font-size:1rem;min-height:2.75rem;min-width:0;max-width:100%}
+select,button{padding:.32rem .65rem;border:1px solid var(--line);border-radius:.35rem;background:var(--paper)}
+select,input{width:100%}
+button:disabled{color:GrayText}
+button:enabled:hover{background:var(--wash)}
+.fields{display:flex;gap:.75rem;flex-wrap:wrap;align-items:end}
+.fields label{flex:1 1 12rem}
+#player-field{flex:2 1 19rem}
+table{width:100%;border-collapse:collapse;font-size:.94rem;text-align:left}
+td,th{border-bottom:1px solid var(--line);padding:.5rem}
+th{font-weight:600}
+#totals td,#totals th:not(:first-child){text-align:right}
+#totals [aria-current=true],tr.chosen{background:var(--wash)}
+#totals button{border:0;text-align:left;font-size:inherit;text-decoration:underline;padding:.25rem;min-height:2rem;color:var(--accent)}
+#totals [aria-current=true] button{font-weight:700}
+#totals small{font-size:.83rem;font-weight:400}
+#brief,#tail{white-space:pre-line;font-size:.96rem}
+#decisions{display:grid}
+.choice{display:grid;grid-template-columns:2rem minmax(8rem,3fr) minmax(12rem,4fr) minmax(7rem,1.6fr);gap:.5rem;padding:.75rem .5rem;border-top:1px solid var(--line);align-items:baseline}
+.choice:last-child{border-bottom:1px solid var(--line)}
+.choice span{font-size:.93rem}
+.choice code{font: .91rem/1.5 ui-monospace,monospace}
+.choice b{font-weight:600}
+.choice.chosen{background:var(--wash)}
+#verdict{font-weight:600}
+#err:not(:empty){border-left:3px solid currentColor;padding-left:.75rem}
+@media(max-width:43rem){
+ .choice{grid-template-columns:1.5rem 1fr;gap:.2rem .35rem}
+ .choice span,.choice b{grid-column:2}
+ #totals td,#totals th{padding:.5rem .16rem;font-size:.84rem}
+ #totals th:first-child{width:37%}
+ #totals small{display:block}
+ #totals button{padding:0}
+ #decisions{min-width:0}
+}
+@media(pointer:coarse){#totals button,input::file-selector-button{min-height:44px}}
+</style>
+</head>
+<body>
+<header>
+<small>AtomPile / Machine practice</small>
+<h1>Review the decisions</h1>
+<p>Compare one designer with GPT-OSS-120B and a simple rule. Choose an event to see the six physical options and their measured outcomes. Each event has its own score.</p>
+<details>
+<summary>Compare a saved practice attempt</summary>
+<p class="note">Choose the JSON file from <strong>Save progress</strong> in the practice form. It stays in memory on this device. Missing answers count as misses. A missing repair forfeits the draft’s score. Opening this review reveals answers.</p>
+<label>Practice progress<input id="file" type="file" accept=".json,application/json"></label>
+<p id="err" role="alert"></p>
+<p id="status" aria-live="polite"></p>
+</details>
+<noscript>Enable JavaScript or use the Python scorer in the entry guide.</noscript>
+</header>
+<main>
+<section aria-labelledby="tabletitle">
+<h2 id="tabletitle">Scores by event</h2>
+<div class="fields">
+<label id="player-field">Selected designer<select id="player"></select></label>
+<label>Prompt order<select id="order"><option value="original">Original</option><option value="rotated">Reordered</option></select></label>
+</div>
+<table id="totals" aria-label="Primary scores by event">
+<thead><tr><th scope="col">Event</th><th scope="col">Selected</th><th scope="col">GPT-OSS</th><th scope="col">Rule</th></tr></thead>
+<tbody id="metrics"></tbody>
+</table>
+<p id="scale" class="note"></p>
+</section>
+<section aria-labelledby="item">
+<div class="fields">
+<button id="back" type="button">Previous</button>
+<label>Question<select id="number"></select></label>
+<button id="next" type="button">Next</button>
+</div>
+<h2 id="item"></h2>
+<p id="verdict" aria-live="polite"></p>
+<p id="stability" class="note"></p>
+<p id="brief"></p>
+<div id="decisions" role="list" aria-label="Options and measured results"></div>
+<p id="tail"></p>
+<p id="meaning" class="note"></p>
+</section>
+</main>
+<footer>
+<p>These public questions include familiar geometries and prompts from training studies. Results describe these cases only. Contact, static deflection and spring-network tests use separate approximations.</p>
+<p><a href="https://github.com/NTitterton/atompile/blob/main/docs/machine-practice.md">Methods and scoring</a> · <a href="https://github.com/NTitterton/atompile/tree/main/examples/benchmark">Entry guide</a> · <a href="https://github.com/NTitterton/atompile/tree/main/reports">Source reports</a></p>
+<p>Machine practice © 2026 Nick Titterton · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Based on Tom Moore’s <a href="https://github.com/NTitterton/atompile/blob/main/third_party/Diamond_Machine_Parts.LICENSE">Diamond Machine Parts</a>.</p>
+</footer>
+<script id="data" type="application/json">__REVIEW__</script>
+<script id="session">__SESSION__</script>
+<script id="review">
+"use strict";
+function review(packet) {
+  const original = new Map(packet.original.map(q=>[q.id, q]));
+  const orders = ["original","rotated"];
+  const lookup = {};
+  const groups = {};
+  const letters = "ABCDEF";
+  const position = (i,order)=>(i+(order==="rotated"?3:0))%6;
+  for (const order of orders) {
+    const rows = packet[order];
+    lookup[order] = new Map(rows.map((q,i)=>[q.id,i]));
+    groups[order] = new Map();
+    for (const row of rows) {
+      const q = original.get(row.id);
+      if (!groups[order].has(q.event)) groups[order].set(q.event,[]);
+      groups[order].get(q.event).push(q);
+    }
+  }
+  function pick(data,q,order) {
+    const result=data[order][lookup[order].get(q.id)];
+    return Array.isArray(result)?result[0]:result;
+  }
+  function summary(data) {
+    const scores = {};
+    for (const order of orders) {
+      scores[order]={};
+      for (const [key,rows] of groups[order]) {
+        let total=0;
+        for (const q of rows) {
+          const i=pick(data,q,order);
+          total+=i==null?q.missing:q.values[i];
+        }
+        scores[order][key]=["repair","exchange"].includes(key)?total/rows.length:total;
+      }
+    }
+    return scores;
+  }
+  function progress(saved) {
+    const session=practice(packet,saved);
+    if (!session.count) throw Error("No saved decisions.");
+    const result={count:session.count};
+    for(const order of orders){
+      const text=session.exportRows(order);
+      const submitted=new Map(text.trim().split("\n").filter(Boolean).map(line=>{
+        const row=JSON.parse(line);
+        const i=position(letters.indexOf(row.answer),order);
+        const value=row.id.startsWith("forecast.")?[i,row.probability??Number(i===0)]:i;
+        return [row.id,value];
+      }));
+      result[order]=packet[order].map(q=>submitted.get(q.id)??null);
+    }
+    result.scores=summary(result);
+    return result;
+  }
+  function probability(data,q){
+    return data.original[lookup.original.get(q.id)]?.[1];
+  }
+  return {groups,pick,summary,progress,position,letters,probability};
+}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const packet=JSON.parse($("data").textContent);
+const api=review(packet);
+const events={
+  output:["Output","exact","Floor is the lowest mean torque on any required start. An eligible design must also meet the mass limit."],
+  light:["Light","exact","Minimize pair mass among the designs that meet every stated deflection and recovery limit."],
+  diameter:["Diameter","exact","Minimize swept follower diameter, then mass. A cycle that has not been resolved cannot qualify."],
+  forecast:["Forecast","correct","The forecast has one order. The probability of a pass is separate from the predicted class."],
+  mount:["Mount","all eight","A one marks a passing start. Only all eight starts passing earns a point for this event."],
+  repair:["Repair","mean change","A one marks a passing start after the keep-or-replace decision. Compare the installed machine with the draft at the finer step."],
+  exchange:["Exchange","mean score","A one marks a sector where the stiffness gain meets the threshold. Half the score comes from meeting it in every sector, half from the fraction passing."]
+};
+const names={base:"GPT-OSS-120B",inkling:"Inkling 2 Mini Base",rule:"Simple rule",you:"Your attempt"};
+const families={rebuild:"Rebuild",sectors:"Sectors",shims:"Shims"};
+const roles={direct:"uniform tester",league:"self-play",supervised:"supervised"};
+function describe(key){
+  if(names[key])return names[key];
+  const [family,seed,role]=key.split(/[.-]/);
+  return families[family]+" · "+roles[role]+" · "+seed;
+}
+for(const name of ["inkling","base",...Object.keys(packet.players).filter(k=>k.includes("."))]){
+  $("player").add(new Option(describe(name),name));
+}
+let event="output",index=0;
+const selection=()=>packet.players[$("player").value];
+const order=()=>$("order").value;
+const current=()=>api.groups[order()].get(event);
+function node(tag,text) {
+  const el=document.createElement(tag);
+  if(text!==undefined) el.textContent=text;
+  return el;
+}
+function line(name,player,n){
+  const x=player.scores[order()][name];
+  if(name==="exchange")return x.toFixed(4);
+  if(name==="repair")return (x>0?"+":"")+x.toFixed(4);
+  return x+" / "+n;
+}
+function scoreTable(){
+  const group=api.groups[order()];
+  const data=selection();
+  if(!group.has(event)){event="output";index=0}
+  $("metrics").replaceChildren();
+  for(const [key,rows] of group){
+    const row=node("tr"),name=node("th"),tag=node("button",events[key][0]);
+    row.setAttribute("aria-current",String(key===event));
+    name.scope="row";
+    tag.type="button";
+    tag.setAttribute("aria-pressed",String(key===event));
+    tag.onclick=()=>{
+      event=key;
+      index=0;
+      for(const r of $("metrics").rows){
+        const active=r===row;
+        r.setAttribute("aria-current",String(active));
+        r.querySelector("button").setAttribute("aria-pressed",String(active));
+      }
+      options();
+    };
+    name.append(tag,node("small"," "+events[key][1]));
+    row.append(name);
+    for(const p of [data,packet.players.base,packet.players.rule])row.append(node("td",line(key,p,rows.length)));
+    $("metrics").append(row);
+  }
+  $("scale").textContent="Higher is better within each event. Repair and Exchange average 48 cases. Zero change means the mean repair score matches the original drafts. "+(order()==="rotated"?"The second order excludes forecasts.":"");
+  options();
+}
+function options(){
+  $("number").replaceChildren();
+  current().forEach((q,i)=>$("number").add(new Option(q.id,String(i))));
+  show();
+}
+function show(){
+  const data=selection(),view=order(),batch=current(),q=batch[index];
+  const i=api.pick(data,q,view),miss=i==null;
+  $("number").selectedIndex=index;
+  $("back").disabled=index===0;
+  $("next").disabled=index===batch.length-1;
+  $("item").textContent=events[event][0]+" · "+(index+1)+" of "+batch.length;
+  const letter=i=>i==null?"—":api.letters[api.position(i,view)];
+  const who=describe($("player").value);
+  const best=q.best.map(letter).sort().join(", ");
+  $("verdict").textContent=who+(miss?" skipped this question.":" chose "+letter(i)+".")+" Best listed "+(q.best.length>1?"options ":"option ")+best+".";
+  if(event==="forecast"){
+    const p=api.probability(data,q);
+    $("stability").textContent=miss?"No forecast submitted.":"Predicted probability of passing "+(100*p).toFixed(2)+"%.";
+  }else{
+    const other=view==="original"?"rotated":"original";
+    const j=api.pick(data,q,other);
+    let text="One order is unanswered.";
+    if(!miss&&j!=null){
+      const action=q.action[i]===q.action[j];
+      text=(view==="original"?"Reordered":"Original")+" choice "+api.letters[api.position(j,other)]+". "+
+          (i===j?"Same option.":action?"Different option, same action.":"Different physical action.");
+      if(event==="repair")text+=" This compares proposals before the keep-or-replace decision.";
+    }
+    $("stability").textContent=text;
+  }
+  $("brief").textContent=q.head;
+  $("tail").textContent=q.tail;
+  $("meaning").textContent=events[event][2];
+  $("decisions").replaceChildren();
+  const base=api.pick(packet.players.base,q,view),rule=api.pick(packet.players.rule,q,view);
+  for(let j=0;j<6;j++){
+    const k=api.position(j,view),row=node("div");
+    row.className="choice"+(i===k?" chosen":"");
+    row.setAttribute("role","listitem");
+    const marks=[];
+    if(i===k)marks.push("Selected");
+    if(q.best.includes(k))marks.push("Best");
+    if(base===k)marks.push("GPT-OSS");
+    if(rule===k)marks.push("Rule");
+    row.append(node("strong",api.letters[j]),node("code",q.options[k]),node("span",q.observed[k]),node("b",marks.join(" · ")));
+    $("decisions").append(row);
+  }
+}
+$("player").onchange=scoreTable;
+$("order").onchange=scoreTable;
+$("back").onclick=()=>{index--;show()};
+$("next").onclick=()=>{index++;show()};
+$("number").onchange=()=>{index=$("number").selectedIndex;show()};
+$("file").onchange=async e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  $("err").textContent="";
+  $("file").disabled=true;
+  try{
+    if(file.size>512000)throw Error();
+    const user=api.progress(await file.text());
+    if(!packet.players.you)$("player").add(new Option(names.you,"you"),0);
+    packet.players.you=user;
+    $("player").value="you";
+    $("status").textContent=user.count+" of 672 answers loaded.";
+    $("order").value="original";
+    event="output";index=0;
+    scoreTable();
+  }catch{
+    $("err").textContent="Could not read this file. Choose a saved progress file from this edition. Your previous selection is unchanged.";
+  }finally{
+    $("file").value="";
+    $("file").disabled=false;
+  }
+};
+scoreTable();
+</script>
+</body>
+</html>

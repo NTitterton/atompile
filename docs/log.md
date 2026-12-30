@@ -4087,3 +4087,9 @@ The [post-v1 index](data.md#what-came-after-v1) covers 44 datasets and 17 experi
 The [new AtomPile reader](practice-tables.md) can recover the original and reordered prompt files without any predictions. The Spark also reconstructed the 29 submissions from 60 Parquet files of questions and decisions. Both question files matched their original bytes. Each player has a separate file per order. The check reproduced 19,488 choices and all 116,928 letter scores from the recorded runs.
 
 Used synthetic outcomes and synthetic decisions to test all four tables together. All 11 available checks passed in an isolated Spark directory. One check requires the finished release. No physical scores entered this rehearsal. The complete benchmark archive will follow the pending launch checks.
+
+## 2026-12-30 · Check the practice review before seeing outcomes
+
+Prepared a [separate review](../examples/benchmark/README.md#review-after-an-attempt) using the same progress reader as the blind practice form. The builder checks every outcome mapping against the two prompt orders. It will reproduce the published model scores before displaying them.
+
+In an independent Spark directory, the two synthetic checks passed. A third will run once the review contains the measured answers. Verified all 13 event and order combinations in a browser DOM test with made-up scores. Checked six saved attempts ranging from one to 672 answers against the standard Python scorer. Every primary score matched, including forfeited repairs.

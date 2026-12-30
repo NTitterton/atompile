@@ -32,3 +32,9 @@ From the repository root, `python scripts/workshop/practice_form.py` checks the 
 ## Read an existing submission
 
 The [28 GPT-OSS players](../../docs/machine-practice.md#did-gpt-oss-follow-the-same-option) and [Inkling](../../docs/machine-practice.md#did-inkling-follow-an-option-when-it-moved) answered every prompt. For a blind attempt, submit both orders before reading their predictions. You can [recover the letters and pass probabilities](../../docs/machine-practice.md#read-a-submitted-decision-before-grading) with standard Python. The physical grading depends on the remaining launch tests.
+
+## Review after an attempt
+
+Save your progress before leaving the form. The separate [review tool](../../scripts/workshop/practice_review.py) uses that JSON file to compare your choices with any of the 29 published participants and the simple rule. It also works without an attempt. Each event shows its own primary score and all six outcomes for each problem. For a repair, the displayed starts belong to the machine kept after screening. Changing the proposed action can still leave the same draft installed.
+
+The review depends on the completed answer key and both model comparisons. It will be available after the remaining launch checks. Keep it closed during a blind attempt.
