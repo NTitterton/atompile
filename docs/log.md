@@ -4627,3 +4627,7 @@ Rebuilt all twelve [service drawings](service-motion.md#reproduce-the-drive-chec
 ## 2026-12-30 · Can a table replace the learned tester?
 
 The [first comparison](load-incentives.md#can-we-choose-the-probabilities-from-training-alone) gave the best constant access to answers. Next fit one constant and one response per incumbent load on the original training set alone. Hold the learned designer fixed on each seed. This is a retrospective test on the same installations.
+
+## 2026-12-30 · Two entries suffice on these training installations
+
+Only loads 6 and 7 were hardest on any incumbent in the original 1,024 games. Save the [two learned rows](load-incentives.md#reproduce-the-training-only-testers), with a shared fallback for the other six, before running either control on the new requests. Checked all six designer snapshots twice. The Spark passed 34 tests, with one waiting for the outcome.

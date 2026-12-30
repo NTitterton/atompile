@@ -94,3 +94,18 @@ The best constant above has the advantage of knowing the answers. Try two simple
 Give each final designer its own table. On each new request read just the incumbent’s hardest load, reconstructed from the original 49 measurements. This rule sees the index even for the plain designer. It can use more information than the plain text tester. Keep each designer with the prompt it trained on. Compute the regularized objective on all 960 requests, including those with no improving trial. Lower is better.
 
 Our primary comparison is **the table against the learned tester when both have the cue**. Show the difference on each seed and after removing each displacement direction at both radii. Include uniform play, the single distribution and the plain runs as checks. This test keeps designers fixed. It cannot say how a designer would learn against one of these rules.
+
+### Reproduce the training-only testers
+
+The incumbent’s hardest load was 6 on 196 training requests and 7 on 828. Thus the [fitted table](../reports/tester-transfer-fit.json) has just two data-dependent rows. On the training requests with the cue, its objective averaged 15.88. The learned tester scored 16.63 and the best constant scored 18.19.
+
+Use the same installations of Pair Trial and the trained adapters as [above](#replay-on-cpu). Repeating the fit requires no new test data. The test stage derives its choices from the observations before reading the trial outcomes.
+
+```sh
+root=artifacts/experiments
+job=scripts/workshop/tester_transfer.py
+python "$job" fit --data "$root/pair-trial" --plain "$root/pair-designers" \
+  --informed "$root/feedback-designers" --verify
+python "$job" test --data "$root/load-feedback" \
+  --fit 59cccfa1c86dd5f1081699deb9a04e3c8dd979c0ff2b7cf8feae957017f649b1 --verify
+```
