@@ -51,3 +51,67 @@ The [score reader](../src/atompile/angle_transfer.py) retains one record per req
 For each distinct word, `scores` gives eight rows in order of phase. A row holds eight sums of squared ticks over 256 angles, followed by total failed and clipped counts. Use the eight torques in request order. Sum each column across the desired phases before taking the largest or the mean. Divide by the number of phases, by 256 and by 1,000 squared to recover cost in (pN nm)². Never take a new worst load at each phase. Relative change is the change in the **total** divided by the reference total.
 
 Before opening the seven new sets of measurements, we tested [the grader](../src/nanollm/workshop/angle_transfer.py) by repeating the original measurements at all eight phases. All 22 original summaries including three averages over seeds returned unchanged. On a real archived panel, both optimization directions also returned the same designs and scores for all 15 bands. These are software checks. They do not tell us which pattern will perform better on new angles.
+
+## Try a different set of angles
+
+The Rim Angles archive is in preparation. This walkthrough uses the completed edition. First try the original measurements. For the first installation and load band, the best repeated cut is 1, at **23,600.18** (pN nm)². The gear `1111011111210110` reaches **23,388.89** on the same grid. Each number is the mean over eight loads, then rounded. We can reproduce both from the phase-four contact assignments alone. The original grid is also available in [Whole Pattern](pattern-tables.md).
+
+The [reader](../src/atompile/rim_angles.py) needs the installation index `settings/test`, the balance list `excluded/geometry` and the angle shards `panels/test`. The physical row offset for site `s` and phase `p` is `256 * (8*s+p)`. Each shard has exactly 256 rows. At a given angle the values depend on only a few teeth. This is what lets the archive score a completely new pattern.
+
+```python
+from pathlib import Path
+from atompile import rim_angles as a
+
+db = a.evidence(Path("artifacts/experiments/rim-angles"))
+blocked = a.archive.exclusions(db)
+coarse = a.read(db, 0, (4,))
+repeated = a.design(coarse, 0, blocked, period=1)
+free = a.design(coarse, 0, blocked)
+assert repeated["word"] == "1" * 16
+assert free["word"] == "1111011111210110"
+for choice in (repeated, free):
+    print(a.score(coarse, choice["word"], 0, blocked))
+```
+
+Keep both drawings fixed. Now score each on just the seven added phases. For the second experiment, train on the even phases and set aside all the odd ones. The same torque band is used throughout. Numbers are in (pN nm)². The angular samples share the same geometry, so this measures sensitivity to sampling, not transfer to new shafts.
+
+```python
+extra = a.read(db, 0, a.study.UNSEEN)
+for choice in (repeated, free):
+    value = a.score(extra, choice["word"], 0, blocked)
+    print(choice["word"], value["angles"], value["mean"], value["worst"])
+
+design_grid = {p: (coarse | extra)[p] for p in a.study.GRIDS["quadruple"]}
+unseen = {p: extra[p] for p in a.study.ODD}
+best = a.design(design_grid, 0, blocked)
+print(best["word"], a.score(unseen, best["word"], 0, blocked))
+```
+
+The optional `choices/test` table records the 28 submissions per request. Three of the original 19 are the exact optima using the original angles. There are nine more optima on successively denser angles. Use `a.choices(db, 0)` for the first request and `a.study.phase_totals(row["scores"], a.study.ODD)` on one of its rows for the four reserved phases. Selecting a gear on all eight phases uses those answers.
+
+### Compare the fixed gears
+
+The other two tables, `mounts/fixed` and `pairs/fixed`, belong to the [separate crossed experiment](fixed-rim.md#which-change-reversed-the-result). Each of 128 installations has two full drawings in order `a.WORDS`, 1,024 ordered angles and all 74 signed torques in `a.LOADS`. The first 64 sites use the old offsets. The remainder use the fresh ones. The first 38 torques come from the old grid and the remaining 36 from the fresh grid.
+
+```python
+import numpy as np
+
+mounts = a.manifest(db, "mounts")
+for i in (21, 64 + 28):
+    ticks = a.pair(db, i, mounts=mounts)
+    original = ticks[:, ::4, :38]
+    fresh = ticks[:, 1::2, 38:]
+    for panel in (original, fresh, ticks):
+        per_load = a.c.square(panel).sum(axis=1) / (panel.shape[1] * 1000**2)
+        print(i, panel.shape, np.max(per_load, axis=1))
+```
+
+Each printed maximum is for **one installation**. Take the largest across all 64 in the same group to reproduce the experiment. Keep the order of operations. Holding one signed load over a turn answers a different question from allowing the load to change at every angle.
+
+The [exporter](../scripts/workshop/pack_angles.py) rebuilds all panels with `build --root "$ANGLES" --parent artifacts/experiments/whole-pattern --cross "$WORK/cross" --folder "$OUT"`. Use a new output path in a checkout without the destination dataset and audit receipts. To replay an existing copy run the check from the repository root.
+
+```sh
+folder=artifacts/experiments/rim-angles
+pin=$(python -c 'import json; print(json.load(open("reports/rim-angles-dataset.json"))["sha256"])')
+python scripts/workshop/pack_angles.py audit --folder "$folder" --sha256 "$pin" --verify
+```

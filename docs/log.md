@@ -4141,3 +4141,9 @@ Across the training set, uniform loads and a learned tester gained 61.55 and 61.
 Downloaded the [two cost tables and their installation records](fixed-tables.md#make-a-two-tooth-move) without credentials. They reproduced both endpoint comparisons on the Spark with 2,127,984 bytes. The first strict improvement on the training grid uses two teeth, 11 and 15. Reading all 13 splits then recovered every signed reaction and the 49 geometry checks.
 
 The post-v1 release contains 45 datasets and 17 groups of adapters. All 2,996 files matched. Verified 1,490 transfer requests in each layout of the offline table guide and retained every earlier split. All 96 release checks passed.
+
+## 2026-12-30 · Reconstruct the first design from a single angular phase
+
+Prepared the [Rim Angles tables](angle-transfer.md#try-a-different-set-of-angles) for the two ongoing angle studies. The first original band reproduced 23,600.18 (pN nm)² using one repeated cut and 23,388.89 with independent cuts. Practiced storing 13,440 submissions by using the original measurements at every phase. The Spark read back the original optimal patterns at permitted periods 1, 4 and 16. This only checks the reader. It provides no new measurements.
+
+Passed 97 checks including loss aggregation across phases and the signed and clipped torque records. Four checks await the complete grids, scores and export.
