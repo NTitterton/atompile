@@ -4539,3 +4539,7 @@ Both passes on the Spark agreed on 15,866,880 [Load Feedback](load-feedback.md#w
 ## 2026-12-30 · Check local recovery and accumulated drift separately
 
 [Load Sequences](load-sequences.md#keep-two-references) uses the six previously fixed entries. The Spark rebuilt the five distinct geometries and replayed the known missed return as a test. The same coordinates begin the prepared path and follow the first descending push of the untreated original. Both cases retain their own initial reference. The suite passed 50 tests, with two awaiting the long paths or an optional integration setup.
+
+## 2026-12-30 · One extra cycle recovered the missed return
+
+The 96% free design passed [all 24 independent service cases](prepared-gears.md#what-changed-after-preparation) after accepting the original shift as its starting position. The repeated 96% cut and the 92% free gear each passed 18. The intact reference passed 24. All 96 prepared attempts repeated exactly. The reader replayed 204 earlier states and 204 prepared states and the Spark suite passed 50 checks with two skips. The primary gear saves 4.11% of the moving mass versus intact. Preparation was retrospective and leaves only 0.232 millidegrees of margin on the hardest case.
