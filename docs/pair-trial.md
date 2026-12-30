@@ -54,6 +54,19 @@ After four supervised epochs predicting the best actual trial, compare two forks
 
 The primary comparison is **self-play minus Additive** in final worst cost. Pair the differences on each request and average the three seeds before combining requests. A negative value favors the trained policy. Report comparisons with Nearest and Median too. These are rigid stationary measurements. The test cannot establish power delivery, durability or performance after deformation.
 
+### How did the designers spend the trial during training?
+
+On the 1,024 training requests, self-play recovered 61.62 (pN nm)² per request on average. That is about 80% of the gain available. Training with uniform loads recovered almost as much. Neither reached the nearest-installation rule, which could consult the other installations’ measurements.
+
+| Method | Different from Additive | Improvements kept | Mean gain | Cost after fallback |
+| --- | ---: | ---: | ---: | ---: |
+| Additive | 0 | 411 | 56.46 | 32,032.85 |
+| Supervised | 420.3 | 375 | 53.33 | 32,035.97 |
+| Uniform loads | 468.7 | 396.3 | 61.55 | 32,027.76 |
+| Self-play | 471 | 398 | 61.62 | 32,027.69 |
+
+The [training record](../reports/pair-trial-fit.json) includes the individual runs. Counts are averages over three seeds. Self-play kept **fewer** changes than Additive but those changes saved more in total. The three self-play gains were 60.69, 62.29 and 61.87. The result on other installations needs separate choices and measurements.
+
 ## Rebuild the training cases
 
 Use the [contact tables](combination-tables.md) and an empty file path in a scratch directory. Use `--record` first in a fresh experiment. The training file is a headerless array of 1,024 × 432 × 8 little-endian signed 64-bit integers in physical catalog order. The [reader](../src/atompile/pair_trial.py) provides the permutation into prompt order.
