@@ -4291,3 +4291,7 @@ Both independent CPU checks on the Spark recovered all 3,024 optimizer steps of 
 ## 2026-12-30 · Check the paired score before the decisions
 
 [Best Reply scoring](best-reply.md#score-the-same-choice-in-the-same-installation) shares the Load Feedback measurements and checks the digest for all 1,129 drawings on each of 960 requests. Artificial panels tested identity, fallback, direction grouping, matched gains and totals beyond the range of a signed 64-bit integer. Spark checks passed 37 tests with six pending measured inputs.
+
+## 2026-12-30 · Try smaller cuts on the nine-opening gear
+
+[Edge Trimming](edge-trimming.md) fixes two ways to trade stiffness for mass. At each step try every eligible exposed chain of two to ten carbon sites on the current rotor. Separately allow the older free search only the actual mass of each regular winner. Before deciding the protocol, count moves on ten drawings and check geometric reachability with eight short walks. No proposed child received a spring or atomistic score in that check.

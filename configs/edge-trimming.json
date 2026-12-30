@@ -1,0 +1,38 @@
+{
+  "version": "edge-trimming-1",
+  "parent": "f6304b5c2d283a233d3ac35655468ac83e7b323609bc9c981c79570e8e27f912",
+  "history": "40aa6ac9d92e701b5dfdb0dde1b2d379dee8e6c4e839934f61589ecac9a8b37d",
+  "previous": "b69c97e25ff96c4fbae03731c0339514de8fff8ee9f4ee70e4d9408e080328f3",
+  "base": "189b405f79e01a5a68564a0e404a89d2bc81d7fb21e0989b5902c8f983090557",
+  "initial_mDa": 125077509,
+  "stock_mDa": 136335168,
+  "paths": [
+    "weakest",
+    "mean"
+  ],
+  "percent": [
+    91,
+    90,
+    89,
+    88
+  ],
+  "steps": 96,
+  "chain": [
+    2,
+    10
+  ],
+  "precision": 100000000,
+  "matched": [
+    98,
+    96,
+    94,
+    92,
+    90
+  ],
+  "motivation": "The lightest known pass has nine openings. Under the original 90% cap both searches produced gears that were too soft. Test finer cuts from this publicly selected body. This is a follow-up to the measured results. The four matched controls below were known by their spring results.",
+  "search": "For each path start at the same base. At each step enumerate every removable exposed chain in patches.removable. Build the capped rotor in full. Discard invalid or unsolved edits. Solve all four opposing load pairs with the same free rim. Round stiffness in square angstroms to integer units of 1e-8. Divide the loss in the minimum or the sum of the four values by the actual mass saved in millidaltons. Take the lowest fraction exactly, breaking ties by larger mass removed then lexicographic order of the sorted original carbon indices. No restoration. Stop at or below the final cap, after 96 steps or with no solution. Repeat with the candidate order reversed.",
+  "nomination": "Take the first child at or below each cap on each path. Each unique body gets one test. Preserve empty targets, even if other proposals met them. Independently solve the original loads again for every nominee and evaluate the four axes shifted by one tooth as a diagnostic only.",
+  "matched_control": "Use the regular winners at all five prior caps. Allow free cuts only the corresponding regular drawing's actual mass. Select from all prior measured free searches with the original ranking. Keep empty caps. Compare each to that regular winner under the same atomistic load including recovery.",
+  "primary": "Lightest new trimmed gear passing all eight original AIREBO opposing loads at 1000 pN nm, requiring a 20 to 40 millidegree response and return to zero. Compare with the starting gear. Count nominal static passes and lightest passing mass for each trimming path and in the separate matched-mass comparisons. Keep failures. Count both spread directions separately. This is a static test of the free rim on a fixed hub.",
+  "feasibility": "Before locking this protocol, count legal chains on the ten published gears. Try two random geometry-only walks of up to 80 removals from each prior 94% and 92% nomination. Inspect reachability by mass alone. No new child spring results or atomistic responses influenced this selection."
+}

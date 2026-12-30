@@ -1,0 +1,30 @@
+# How much material can we trim from the nine openings?
+
+At 92% of the original mass limit, [one gear with nine uneven openings](load-paths.md#which-gear-was-lightest-after-the-load-test) passed every static test. At 90%, both of the lighter designs bent too far. Between the winning gear and that tighter limit lie just 2,375.858 Da. Can we bridge that gap by letting the openings grow **one short chain of carbon at a time**?
+
+We start at 125,077.509 Da, including the S8 driver, the H16 follower and all hydrogen caps. We chose this gear after seeing its successful AIREBO measurements. These are follow-up experiments on public practice drawings.
+
+## Which carbon comes off next?
+
+At each step, list every chain of two to ten carbons that we could peel off an inner surface. Each carbon in a chain has exactly one neighbor left in the gear. The ends have one more neighbor within the chain and the middle sites have two. The cut saves the mass of those carbons and two hydrogens after capping. Rebuild the rotor and check the carbon skeleton, hydrogen positions, clearance and balance. Count every rejected move. The teeth, outer dimensions and mounting stay fixed.
+
+For each surviving proposal, let the **whole** carbon spring network respond to the same four opposing pairs of forces. Both searches begin with the same gear and evaluate the same alternatives at their first step. They differ in which stiffness loss they tolerate for a given mass saving.
+
+| Path | Score to preserve |
+| --- | --- |
+| Weakest | Minimum stiffness over the four axes |
+| Mean | Average over all four axes |
+
+Choose the smallest loss per unit mass removed. For the mean, summing the four stiffnesses gives the same ranking. Round each stiffness to eight places in Å² and compare fractions with integer arithmetic. Break ties by removing more mass, then by carbon index. There is no reward for opening count or regularity. A cut can change what is possible at the next step.
+
+Record the first gear at or below 91%, 90%, 89% and 88% of the solid pair’s 136,335.168 Da. End a path at the last limit, after 96 cuts or when no eligible candidate remains. Keep any empty slots. Reevaluate each selected drawing with the same forces and with the forces shifted by one tooth. Only the original four axes guide the search. Repeat the decisions with the candidates presented in reverse order.
+
+## Did the free search need its extra mass?
+
+The original free designs always used more of their allowance than the regular ones. In a separate comparison, give the free search exactly the mass each regular winner used. We already know the [four spring selections and the missing fifth](load-paths.md#which-shapes-reached-the-atomistic-test). At 94% the free design is 5.538 Da lighter. At 92% it is 230.735 Da lighter. We can now test whether each passes the same atomic load and recovery checks as its regular counterpart.
+
+## What counts as a pass?
+
+For both studies, repeat the [opposing-sector test](opposed-loads.md) at 1,000 pN nm using AIREBO. With the hub fixed, require 20–40 millidegrees of response and a successful return after every one of eight signed pushes. Keep the two whole-rim checks separate. The main outcome is the lightest **trimmed** body that passes, compared with the starting mass. The mass-matched drawings form their own comparison. A successful static check says nothing yet about service life or sustained power transmission.
+
+The [protocol](../configs/edge-trimming.json) records the preliminary checks. Each of the 24 candidate chains on the nine-opening gear was individually removable. Two random walks reached 87.20% and 87.58% after 80 removals. Those checks concerned geometry and mass alone. They gave no stiffness or recovery results for the proposed children.
