@@ -1,0 +1,34 @@
+{
+  "version": "indexed-motion-1",
+  "launches": "8743ee007f2768696f2f1f7386367be680f76a664072063df3f435377c75540f",
+  "comparison": "fd38c290ab5e538ec01d924cc00df6174e6f3c897205517b188a8ecef3a900b9",
+  "patterns": "8ab47c0bda843fd3fff4a8881b5546b4b8ac46781e8b5db8fa514bf3dddf31b6",
+  "fixed": "6ac8b30fbd6c4d8190efb0eb3b3724a3ef0d0f1e9ae9118074dd8d82c70fb9f6",
+  "kernels": {
+    "speed": "977589a2a7900b6c2338ec84388d4173a344ecee6084fd1035c35173b58b63b1",
+    "torque": "74437f0ee4818392794eeb83fddc3ffd358eaafc716b52792497a57b59d257a3",
+    "contacts": "0a90e430e4a2f0ba6523b6d7b5a60339f9aa3ea657a86823b24c9c6bc5f30ed2"
+  },
+  "turns": 16,
+  "per_pitch": 256,
+  "lag_milli": [
+    -350,
+    350
+  ],
+  "slab": 64,
+  "control": [
+    "0000000000000000",
+    "0010001000100010",
+    "0101002331323203",
+    "0232313320010103",
+    "1111111111111111",
+    "2222222222222222",
+    "3010100233132320",
+    "3313100033131000",
+    "3333333333333333"
+  ],
+  "approach": "Decompose each contact field into the immutable sites and the possible independent teeth. At each input node retain all lag values and mixed assignments in contact. Replay in reverse measurement order with identical arrays. Check fully rebuilt drawings at a deterministic subset of nodes.",
+  "development": "Use the public Mixed Teeth launches of all nine indexed drawings including the four uniform codes. All are development data. The original profile 963 is outside the search space. Compare each estimated launch to both recorded timesteps, requiring both to count a direct success. Report false passes, false rejections and the errors in speed, force, clearance and delivered torque. Keep speed and torque motors separate.",
+  "goal": "Choose indexed patterns that can withstand the same 925 pN nm viscous load on the same mounting. The primary score for future direct tests is improvement in pass count against the best uniform design from the stationary experiment across all 128 starts, requiring both integration steps. Always report each motor and gains and losses separately. One successful launch cannot cover a failed start. No approximations can promote a drawing without a full launch test.",
+  "selection": "After measuring the accuracy on earlier submissions, freeze the optimizer, baselines, budget and number of new test drawings separately. Commit patterns and predicted scores before direct testing. No claims about an untested drawing or a new installation."
+}

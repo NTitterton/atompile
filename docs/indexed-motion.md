@@ -1,0 +1,30 @@
+# Can we choose the teeth for a moving gear?
+
+The irregular pattern chosen to smooth torque at fixed angles [lost ten good starts under steady input torque](mixed-teeth.md#did-the-irregular-teeth-help-the-gears-turn). On the finer step, the output ran too slowly in the second half of all ten. To see this failure during design, let **both shafts accelerate**.
+
+Keep the [same problem](../configs/indexed-motion.json). Choose one of four cuts on each of sixteen follower teeth. Pass as many of the 128 starts as possible. Keep the same mass, mounting and 925 pN nm brake setting for each. A passing start must meet the original motion criteria with both 5 fs and 1.25 fs maximum steps. Report the 64 speed-controlled starts and 64 torque-controlled starts separately. Compare to sixteen repeats of cut zero, the earlier uniform winner at fixed angles.
+
+The original simulations provide nine indexed drawings for development, including four uniform gears. The previous profile 963 lies outside these choices. Any estimates calibrated on these nine drawings need a test on new designs. We will lock the search procedure and the number of test designs after checking the estimates. Final design scores require direct contact integration.
+
+## Store a force field for each cut
+
+Let `q` count the input shaft’s advance in tooth pitches. With `a` and `b` the angular pitches of the input and output shafts, the input angle advances by `a q` and the output by `b (e − q)`. Here `e` is the instantaneous tracking error in teeth. One period spans sixteen input pitches. Neither the two shaft speeds nor their ratio has to stay fixed.
+
+The [field calculation](../src/nanollm/workshop/indexed_fields.py) samples 256 values of `q` per pitch and 701 values of `e` from −0.35 to +0.35 at intervals of 0.001 tooth. For each pose, compute the contact due to the shared follower atoms. Keep the contribution from each variable tooth separately at the poses where an alternative interacts. Sum energies, forces and torques in tooth order. Use the minimum for contact distance and distance divided by the pair’s interaction diameter. The driver sees the same relative positions as it would in the full assembly at these grid points.
+
+Repeat all measurements with the angle and lag loops reversed. Rebuild one complete gear in each block of 64 input angles, cycling through the nine development patterns. Compare all eight channels at 701 lags at one input angle per block. Require each absolute error divided by one plus the absolute reference value to stay below 10⁻⁸. This tests the split at the nodes. A second check will need to cover **interpolation and movement between nodes**.
+
+## Rebuild the fields
+
+Install the [project dependencies and contact kernels](../AGENTS.md#checks). Use a new directory for `FIELD` with at least 4.8 GB of headroom above the disk reserve. Committing the field hashes separately keeps the large numerical arrays out of Git.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+script=scripts/workshop/indexed_fields.py
+for mode in measure repeat verify
+do
+    python "$script" "$mode" --root "$FIELD" --workers 4
+done
+```
+
+Use `record` before `verify` to create a new receipt in a checkout without one. A repeat verifies the node arrays directly against the first pass. It never substitutes original readings for a missing repeat.

@@ -4307,3 +4307,7 @@ The [Edge Trimming search](edge-trimming.md#follow-a-chain) recovered 24 removab
 ## 2026-12-30 · The speed motor hid a loss under steady torque
 
 [Mixed Teeth](mixed-teeth.md#did-the-irregular-teeth-help-the-gears-turn) finished two matching passes over 2,560 starts, 866,880,000 integration steps apiece. The indexed design passed 103 of 128 paired conditions to the repeated cut’s 111. It gained two and lost ten. All ten losses fell below 90% speed in the second half at the finer step. None of the ten drawings earned a combined torque guarantee. The Spark passed 70 mixed-tooth checks and nine checks covering the reconstructed launches and comparison code.
+
+## 2026-12-30 · Test a way to screen moving gears
+
+[Indexed Motion](indexed-motion.md) uses the nine earlier mixed-tooth drawings for development. Decompose each pose into the common atoms and the alternatives at each active tooth. On the Spark the largest scaled error at four input angles in the grid check was below 1.7 × 10⁻¹² across 701 lags per angle. Of 23 tests, 22 passed and one needs the full grid. Calibration and search selections will precede new launch measurements.
