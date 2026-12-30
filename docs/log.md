@@ -5109,3 +5109,7 @@ Package the same 896 cases that the offline judge serves, with a standalone ques
 ## 2026-12-30 · Recover all 896 prompts
 
 Rebuilt four ordered JSON Lines files from the questions alone. Each digest matches the offline AtomBench export. The AtomPile package uses 810,763 bytes for four Parquet splits and their metadata, manifest and credits. Model submissions and scores stay in the separate studies.
+
+## 2026-12-30 · Replay every independent chain rating
+
+Reloaded 24 GPT-OSS-120B adapters from the export and recovered all 22,880 predictions on 440 drawings twice on the Spark. The comparison includes 4,109 chain descriptions with and without sharing the common instruction prefix. Each method matched its own saved predictions. The guided self-play policy still performed worse than its engineering prior. The export, CPU scoring path, and training and evaluation checks passed 108 tests.
