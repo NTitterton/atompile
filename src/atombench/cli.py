@@ -6,7 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
-from . import __version__, files, practice, runner
+from . import __version__, edits, files, practice, runner, transfer_cli
 
 
 def parser():
@@ -24,7 +24,7 @@ def parser():
         return cmd
 
     task("list", "List events, controls and recorded players")
-    task("verify", "Check every file and reproduce all seven events for all players")
+    task("verify", "Check all assets and reproduce practice and transfer results")
     task("board", "Compare practice scores for both presentation orders")
     for name, summary in [
         ("show", "Read a question without its answer"),
@@ -66,6 +66,8 @@ def parser():
     )
     inspect = task("inspect", "Verify a completed run, then calculate its scores and latency")
     inspect.add_argument("directory", type=Path)
+    for name in edits.NAMES:
+        transfer_cli.add(commands, name)
     return p
 
 
@@ -133,6 +135,8 @@ def _render(args, value, plain):
 
 def dispatch(args):
     cmd = args.command
+    if cmd in edits.NAMES:
+        return transfer_cli.dispatch(args, _render)
     if cmd == "settings":
         print(json.dumps(runner.EXAMPLE, indent=2))
     elif cmd == "run":
@@ -151,13 +155,18 @@ def dispatch(args):
     elif cmd == "verify":
         total = files.check_assets()
         notes = practice.verify()
+        tests = {k: edits.track(k).verify() for k in edits.NAMES}
+        extra = "".join(
+            f"\n{name.title()} reproduced {x['recorded_decisions']:,} choices on {x['questions']} drawings."
+            for name, x in tests.items()
+        )
         _render(
             args,
-            dict(version=__version__, assets=total, practice=notes),
+            dict(version=__version__, assets=total, practice=notes, transfer=tests),
             f"AtomBench {__version__} verified {total} files.\n"
             f"Practice reproduced {notes['recorded_decisions']:,} decisions across {notes['recorded_players']} players "
             f"and checked {notes['controls']} controls.\n"
-            f"{notes['questions']} questions plus {notes['rotated']} reordered prompts, {notes['events']} events.",
+            f"{notes['questions']} questions plus {notes['rotated']} reordered prompts, {notes['events']} events.{extra}",
         )
     elif cmd == "list":
         events = {
@@ -169,6 +178,7 @@ def dispatch(args):
             track=practice.NAME,
             events=events,
             players=practice.NAMES,
+            transfer={k: edits.track(k).objective for k in edits.NAMES},
             controls=practice.CONTROLS,
         )
         _render(
@@ -182,7 +192,9 @@ def dispatch(args):
             + "\n\nControls    "
             + ", ".join(practice.CONTROLS)
             + "\n\nRecorded players\n"
-            + "\n".join(practice.NAMES),
+            + "\n".join(practice.NAMES)
+            + "\n\nTransfer tests\n"
+            + "\n".join(f"atombench {k} list    {v}" for k, v in data["transfer"].items()),
         )
     elif cmd == "board":
         scores = {name: practice.compact(practice.control(name)) for name in practice.CONTROLS}

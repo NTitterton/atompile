@@ -22,18 +22,25 @@ MODULES = (
     "atombench/pins.py",
     "atombench/practice.py",
     "atombench/runner.py",
+    "atombench/transfer.py",
+    "atombench/interiors.py",
+    "atombench/launch.py",
+    "atombench/edits.py",
+    "atombench/transfer_cli.py",
 )
 ENTRY = b"from atombench.cli import main\nmain()\n"
 
 
 def build():
     """Package only reviewed inputs, never an entire working directory."""
-    from atombench import files, practice
+    from atombench import edits, files, practice
 
     if Path(files.__file__).resolve() != ROOT / "src/atombench/files.py":
         raise ValueError("Build from the same source tree as the benchmark files")
     files.check_assets()
     practice.verify()
+    for name in edits.NAMES:
+        edits.track(name).verify()
     entries = {
         "__main__.py": ENTRY,
         **{name: (ROOT / "src" / name).read_bytes() for name in MODULES},
@@ -44,7 +51,14 @@ def build():
                 raise ValueError("Unexpected bundled scorer")
         else:
             entries[f"atombench/_data/{key}"] = files.read(key)
-    entries["NOTICE.md"] = (ROOT / "NOTICE.md").read_bytes()
+    for notice in (
+        "NOTICE.md",
+        "LICENSE",
+        files.CREDIT,
+        "third_party/Apache-2.0.txt",
+        "weights/NOTICE.md",
+    ):
+        entries[notice] = (ROOT / notice).read_bytes()
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for name, raw in sorted(entries.items()):

@@ -21,4 +21,9 @@ SHA256 = {
     "LICENSE": "8668e8e01c1f5763b491c0b4b272ef004b854493655d12715a5367d96e5814a7",
     "src/atompile/practice.py": "909b6f02353315ee1e1fb46e26107edf67b0896f0bcf7d10a7c4e1e10d5939a4",
     "src/atompile/practice_scores.py": "0c6dcb5290046e1ecf7ab74a2c5d5bab5a4f3370db4f11e03c5d239fb44ff37e",
+    "reports/new-wheels.json": "07f16e06f2e30ffacf20df61e6e5e914eaffe4078131636c19918975f4983580",
+    "reports/new-wheels.json.gz": "ac9b9655fba5b6aa11170b71a9875aa5a06f1a7be1a31bb729707e4f0a1d9139",
+    "reports/bounded-choices.json": "9c417da4c8bf57cd775dbf428d38244b51ccf01f710df80234769a696eee9cdb",
+    "reports/bounded-chains.json": "484b49c77f670149f6c8882b2db790c9a493f97a4c78984e5a6d8b63858c3d8f",
+    "reports/bounded-chains.json.gz": "67ca950a0100ab95b920c740bbb2cd8c9563a9d3bb056eb24e3014b98d5912c3",
 }

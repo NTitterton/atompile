@@ -5,6 +5,7 @@ import json
 import subprocess
 import sys
 import tomllib
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -201,6 +202,15 @@ def test_zipapp_reproducible_without_site_packages(tmp_path):
     run(build, first)
     run(build, second)
     assert files.digest(first.read_bytes()) == files.digest(second.read_bytes())
+    with zipfile.ZipFile(first) as app:
+        for key in (
+            "NOTICE.md",
+            "LICENSE",
+            files.CREDIT,
+            "third_party/Apache-2.0.txt",
+            "weights/NOTICE.md",
+        ):
+            assert app.read(key) == Path(key).read_bytes()
     assert "19,488" in run(first, "verify")
     assert run(first, "replay", "base", "--save", "submit", "--json") == run(
         first, "score", "submit/answers.jsonl", "--rotated", "submit/reordered.jsonl", "--json"

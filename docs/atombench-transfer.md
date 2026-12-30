@@ -21,6 +21,27 @@ The recorded designers score individual endpoint codes and add the scores for ea
 
 The [prompt generator](../src/atombench/interiors.py) builds exactly 96 UTF-8 JSON Lines rows from the [locked menus](../reports/new-wheels.json). Sorted JSON keys, no extra spaces and one newline per row give 131,782 bytes and SHA-256 `a2c2530b8720a7cea06ae2883f94d3de162373507830ae801c320cce257c7d1e`. All 2,611 endpoint descriptions were compared with the frozen player inputs before grading.
 
+### Try one wheel offline
+
+Run from the [installed commands or single file](atombench.md#start-offline). Save each set of answers in a new directory.
+
+```sh
+atombench interiors list
+atombench interiors show spiral.000
+atombench interiors export new-wheels
+atombench interiors replay prior --save baseline
+atombench interiors score baseline/answers.jsonl --strict
+atombench interiors replay bounded-league-2731503
+atombench interiors board --shared
+atombench interiors verify
+```
+
+The questions in `new-wheels/questions.jsonl` contain only IDs and prompts. For a submission, write one JSON object per line, such as `{"id":"spiral.000","move":3}`. Use the exact ID and one integer from 0 to 19. Submit a single file. The scorer checks that same choice on both grids. Use `--json` for per-family scores. Only after the run, inspect a full menu of outcomes with `atombench interiors explain spiral.000`.
+
+To run a model, use [the same settings and transport rules](atombench.md#run-your-model). Send `{"move":3}` as a reply with the ID omitted. Use `atombench interiors run my-attempt --settings settings.json` then `atombench interiors inspect my-attempt`. In Python, pass `track="interiors"` to both `runner.collect` and `runner.inspect`. The grader counts invalid replies even if a player fails to finish a drawing. An interrupted stream leaves a partial run.
+
+The [recorded experiment](bounded-chains.md#did-limited-corrections-beat-the-physical-prior) found **44 of 96** passes for the prior. The limited self-play model across three seeds passed 131 of 288, compared with 111 of 288 for unrestricted self-play. On the main reward it trailed the fixed prior by 0.00239. The portable runner checks 5,952 saved choices across both context paths, including fixed rules. The `best` row sees the original grid’s answers and must reuse its chosen move on the rotated grid. The research report also computes a separate hindsight ceiling for each grid.
+
 ## Launch
 
 Start with a sixteen-tooth follower and its 128 estimated outcomes. Change one tooth to one of the other three cuts. Moves are numbered 0–47 by increasing tooth index and then increasing new digit, skipping the current digit. A model may inspect the original result only. It gets one trial. Keep the edit only if the total number of passing starts increases. The score is the mean increase over **all 128** new drafts. Missing, duplicated and invalid answers receive zero gain. Report changes before fallback as well. A useful edit can still lose an opening the old gear had passed.

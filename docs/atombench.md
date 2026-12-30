@@ -37,6 +37,8 @@ Each of the 384 questions is public. The 288 design questions also appear with t
 
 The original participants used public and overlapping research tasks. Use these questions for practice, regression testing and comparisons with the saved players. The [new tooth patterns](launch-repair.md#which-drawings-can-the-model-see) and [unfamiliar gear interiors](bounded-chains.md#what-changes-in-the-test) have their own splits and scoring rules. They measure transfers that the public questions cannot establish. Once exposed, none of these problems is a blind exam for a later model.
 
+To try a transfer task, use `atombench interiors show spiral.000`, then [submit one exchange per drawing](atombench-transfer.md#try-one-wheel-offline). These prompts use numbered moves. The letter format below is for practice only.
+
 ## Submit two answer files
 
 Answer each prompt independently, once, in published order. No examples, simulator calls, correction passes or feedback. Each JSON Lines row must give the original ID and one displayed letter A–F. Only Forecast allows a probability, always for **passing**. If omitted it is one for A and zero otherwise. These examples show the format with arbitrary choices.
