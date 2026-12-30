@@ -4503,3 +4503,7 @@ The [Trimmed Gears reader](trimmed-gears.md) follows both 68 and 71 accepted edi
 ## 2026-12-30 · Remove presentation order from endpoint scoring
 
 [Single Chains](single-chains.md) maps 83,386 listed training chains to 36,803 marker strings and 38,349 test entries to 4,109. Compare centered GPT-OSS against a fixed physical score and a learned correction, with the same supervision, uniform and self-play games. Fit on the 996 training gears. Spring evaluation on the 440 familiar test parents is under way. Only the inventories and earlier nominations have been used in this decision. All 31 initial checks passed on the Spark.
+
+## 2026-12-30 · Follow the winners as the direction changes
+
+The public CC BY 4.0 [Tooth Directions edition](reversible-teeth.md#choose-your-own-mix) includes the 27,851 candidates, the single- and sixteen-tooth ranges and the direct off-grid measurements. Repeated the optimization from the public tables, checked 979,424 readings, recovered all 25 choices and checked every transfer estimate on two screen sizes. This brings the supplemental index to 53 datasets and 18 sets of adapters. All 4,035 files verified on the Spark.

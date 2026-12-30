@@ -178,6 +178,7 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [loaded-mesh](https://huggingface.co/datasets/nicktitterton/atompile/tree/loaded-mesh) | [Read a loaded pair](docs/loaded-mesh.md#read-an-atomic-state) and compare tooth patterns after both gears deform |
 | [gear-rims](https://huggingface.co/datasets/nicktitterton/atompile/tree/gear-rims) | [Build a rim](docs/gear-rims.md#from-the-released-tables) from atomic coordinates and replay the size and tooth comparisons |
 | [machine-practice](https://huggingface.co/datasets/nicktitterton/atompile/tree/machine-practice) | [Download just the prompts](docs/practice-tables.md#download-only-the-questions) before checking your answers or reading model predictions |
+| [tooth-directions](https://huggingface.co/datasets/nicktitterton/atompile/tree/tooth-directions) | [Choose a tooth pattern](docs/reversible-teeth.md#choose-your-own-mix) for any share of positive loads |
 | [screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) | Inspect contact fields and approximate motions for ten gear pairs, 7.56 MB |
 | [cold-starts](https://huggingface.co/datasets/nicktitterton/atompile/tree/cold-starts) | Compare [4:1 drives](docs/bidirectional.md#could-the-same-drive-start-in-either-direction) on paired launches from rest, 4.84 MB |
 | [governor](https://huggingface.co/datasets/nicktitterton/atompile/tree/governor) | Replay 691,200 feedback decisions or [try new ones](docs/starting-speed.md#try-a-new-controller) on a 198,230-site drive |

@@ -100,7 +100,13 @@ The [complete record](../reports/direction-changes.json) gives the endpoints as 
 
 ## Choose your own mix
 
-The Tooth Directions tables are in preparation. This example uses the completed edition. The [reader](../src/atompile/tooth_directions.py) only needs a CPU. For a smaller download, the two tables below are sufficient to score any eligible drawing and find a new optimum. This puts a partial copy under `artifacts/tables`. With that copy use `db = t.evidence()` in the first example. The later examples need the candidate and measurement tables from the complete download.
+Get the [public tooth-directions tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/tooth-directions) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py tooth-directions
+```
+
+The [reader](../src/atompile/tooth_directions.py) only needs a CPU. For a smaller download, the two tables below are sufficient to score any eligible drawing and find a new optimum. This puts a partial copy under `artifacts/tables`. With that copy use `db = t.evidence()` in the first example. The later examples need the candidate and measurement tables from the complete download.
 
 ```sh
 atompile download tooth-directions --table contacts search --table excluded geometry --limit-mb 8

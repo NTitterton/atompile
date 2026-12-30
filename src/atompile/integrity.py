@@ -27,6 +27,7 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "tooth-directions",
     "machine-practice",
     "gear-rims",
     "loaded-mesh",

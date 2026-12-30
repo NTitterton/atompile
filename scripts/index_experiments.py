@@ -4189,6 +4189,114 @@ def machine_practice(folder, reports, record, receipt):
         raise ValueError("Changed Machine Practice prompts, decisions or grades")
 
 
+def tooth_directions(folder, reports, record, receipt):
+    labels = (
+        "direction-changes",
+        "angle-library",
+        "angle-designs",
+        "angle-validation",
+        "angular-resolution",
+        "reversible-teeth-plan",
+        "reversible-teeth",
+        "tooth-scan",
+        "whole-pattern-dataset",
+    )
+    paths = {
+        **{k + ".json": reports / (k + ".json") for k in labels},
+        "angular-rules.json": Path("configs/angular-resolution.json"),
+        "reversible-rules.json": Path("configs/reversible-teeth.json"),
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k + ".json.gz": digest(reports / (k + ".json.gz"))
+        for k in (
+            "angle-library",
+            "tooth-scan",
+            "angle-validation",
+            "reversible-teeth-list",
+            "reversible-trials",
+        )
+    }
+    scripts = rebuild_digests("""
+        atompile.tooth_directions atompile.reversible_results atompile.reversible_teeth
+        atompile.angle_results atompile.angular_resolution atompile.pattern_costs
+        atompile.tooth_patterns atompile.pattern_tables nanollm.workshop.angle_search
+        nanollm.workshop.angle_validation nanollm.workshop.reversible_search
+        nanollm.workshop.reversible_trials nanollm.workshop.pattern_archive nanollm.rival.package
+    """)
+    counts = dict(
+        rotors=dict(geometry=3),
+        edits=dict(geometry=224),
+        layouts=dict(size=40, mixed=21),
+        excluded=dict(geometry=17619),
+        questions=dict(search=25),
+        solutions=dict(search=25),
+        contacts=dict(search=4096),
+        candidates=dict(search=27851),
+        roles=dict(search=4),
+        changes=dict(search=19),
+        settings=dict(verification=25),
+        signed=dict(previous=2048, interpolated=28672, refined=57344, quarter=36864),
+    )
+    details = dict(
+        package=digest(Path("src/nanollm/workshop/direction_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+        counts=counts,
+    )
+    curve = read(paths["direction-changes.json"])
+    local = read(paths["angle-library.json"])
+    picks = read(paths["angle-designs.json"])
+    measured = read(paths["angle-validation.json"])
+    first = read(paths["angular-resolution.json"])
+    decision = read(paths["reversible-teeth-plan.json"])
+    final = read(paths["reversible-teeth.json"])
+    proof = read(reports / "tooth-directions-audit.json")
+    signed = dict(previous=4096, interpolated=57344, refined=344064, quarter=73728)
+    if (
+        record != dict(**receipt, **details, card=digest(Path("cards/tooth-directions.md")))
+        or proof
+        != dict(
+            **details,
+            dataset=receipt["sha256"],
+            local=500192,
+            signed=signed,
+            readings=979424,
+            verified_choices=25,
+        )
+        or read(folder / "manifest.json")["counts"] != counts
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+        or curve["library"] != sources["angle-library.json"]
+        or curve["plans"] != sources["angle-designs.json"]
+        or curve["software"]["nanollm.workshop.direction_archive"] != details["package"]
+        or curve["runner"] != digest(Path("scripts/workshop/direction_changes.py"))
+        or len(curve["changes"]) != 19
+        or local["sha256"] != raw["angle-library.json.gz"]
+        or local["plan"] != sources["angular-rules.json"]
+        or local["readings"] != 500192
+        or picks["library"] != sources["angle-library.json"]
+        or local["prior"] != sources["tooth-scan.json"]
+        or read(paths["tooth-scan.json"])["archive"] != raw["tooth-scan.json.gz"]
+        or measured["choices"] != sources["angle-designs.json"]
+        or measured["sha256"] != raw["angle-validation.json.gz"]
+        or first["measurements"] != sources["angle-validation.json"]
+        or first["choices"] != measured["choices"]
+        or decision["candidates"]["sha256"] != raw["reversible-teeth-list.json.gz"]
+        or decision["original"] != first["choices"]
+        or decision["summary"]["count"] != 27851
+        or decision["roles"] != final["roles"]
+        or final["plan"] != sources["reversible-teeth-plan.json"]
+        or final["spec"] != sources["reversible-rules.json"]
+        or final["raw"]["sha256"] != raw["reversible-trials.json.gz"]
+        or final["results"]["readings"] != signed["quarter"]
+    ):
+        raise ValueError("Different duty-cycle scores or full-gear measurements")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -4204,6 +4312,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "tooth-directions": read(reports / "tooth-directions-dataset.json"),
         "machine-practice": read(reports / "machine-practice-dataset.json"),
         "gear-rims": read(reports / "gear-rims-dataset.json"),
         "loaded-mesh": read(reports / "loaded-mesh-dataset.json"),
@@ -4310,6 +4419,9 @@ def index(root, reports):
     gear_rims(root / "gear-rims", reports, records["gear-rims"], out["gear-rims"])
     machine_practice(
         root / "machine-practice", reports, records["machine-practice"], out["machine-practice"]
+    )
+    tooth_directions(
+        root / "tooth-directions", reports, records["tooth-directions"], out["tooth-directions"]
     )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
