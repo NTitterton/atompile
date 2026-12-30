@@ -3889,3 +3889,7 @@ The [Rim Limits reader](rim-limits.md) reconstructs the ten search nominees and 
 ## 2026-12-30 · Recover six equal-mass repairs alongside the original search
 
 The [Balanced Gears reader](balanced-gears.md#compare-the-same-mass-under-two-interactions) keeps the six equal-mass repairs separate from the seven earlier force controls. The two force panels, original chain search and compact drawings contain 163 assignments to 103 distinct followers. The Spark reconstructed the six original histories with all 54 readings and checked their fingerprints. There were 53 passing tests. Five await the new measurements. The force models are still under comparison.
+
+## 2026-12-30 · Count the exchanges before measuring the new gears
+
+[Open Exchange](open-exchange.md#how-many-exchanges-survived) screened 993,355 pairs in both orders on the Spark. All 996 training drawings and 440 evaluation drawings have legal moves. The new sets contain 541,980 and 114,207 trades respectively. They yield 541,732 and 113,676 distinct child drawings. All 32 inventory checks passed. Only the training measurements and token checks may proceed at this stage. Keep evaluation responses sealed until both sets of proposals are recorded.

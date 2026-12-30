@@ -45,6 +45,24 @@ The [screen](../src/nanollm/workshop/chain_pairs.py) checks every potential trad
 
 Each row points back to a Sectors drawing by `id` and `parent`, its carbon digest. A chain records its sign (−1 to remove, +1 to restore), list of lattice sites, azimuth in degrees, mean position in tenths of an ångström (radius and z) and the estimated cost or gain in parts per million. A pair contains two zero-based chain indices in removal then restoration order. The [portable decoder](../src/atompile/open_exchange.py) checks the inventory and applies a trade to the original list of deleted carbons. All identities refer to the same numbered source lattice.
 
+## How many exchanges survived?
+
+Across 1,436 starting drawings there were **656,187 legal trades** in the [checked inventory](../reports/exchange-parents.json). Every parent has at least 44 choices. For one training gear there are 2,415. The [compressed inventory](../reports/exchange-parents.json.gz) retains every decision of the screen. Reversing the order of the checks gave the same outcomes.
+
+| Count | Training | Evaluation |
+| --- | ---: | ---: |
+| Starting drawings | 996 | 440 |
+| Candidate pairs | 683,962 | 309,393 |
+| Pairs after all checks | 541,980 | 114,207 |
+| Median choices per parent | 564 | 282.5 |
+| Fewest to most choices | 44–2,415 | 59–455 |
+| Distinct exchanges, counting both directions together | 112,348 | 9,458 |
+| Distinct resulting drawings | 541,732 | 113,676 |
+
+On the training side, balance ruled out 141,473 pairs, cap clearance ruled out 275 and connectivity ruled out 234. For evaluation, 61,509 had a candidate exchange in training, 87,982 matched an earlier evaluation exchange, 13 would produce reserved drawings and 45,682 failed balance. These are first reasons. Do not treat the excluded pairs as known mechanical failures.
+
+The same swap can act on many different bodies. Even after excluding all training pairs, there are only 9,458 distinct exchanges in 114,207 evaluation choices. The starting drawings share search histories too. Record all of them and compare the fixed and updated search families separately. Membership in this inventory establishes the geometric checks only. It gives no stiffness or recovery result.
+
 ## Check the numerical error where it matters most
 
 One earlier training drawing, `opening.0476`, is unusually soft. The largest sector improvement in its original six trades exceeds 52 million parts per million. The initial reduced solve differed from the direct values by at most 1.44 × 10⁻⁸ in relative stiffness there. That met the tolerance but could move a rounded improvement by a whole unit.

@@ -1,0 +1,121 @@
+{
+  "version": "exchange-parents-1",
+  "protocol": "686c5461fa89226613cd2f52f979dc4de8191c4a69fcec072da693ebb5dce452",
+  "sources": {
+    "open_exchange.py": "8c62d46c92289d608a556928ae731018a7c7c97a7bc14b6787f02c29509b08c3",
+    "sector_inputs.py": "536792abd94521f1b4c4dcbda77c54317cf43436a503c89156769a732b92fc14",
+    "patches.py": "ea3978f18f921b1e66dc0d93903e603a415716753cf8e503f00201751d2c44a6",
+    "body_cuts.py": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "body_response.py": "a25a67e85c122068962a6fbbc21cba2e51413cd1fc2ebd79d28461718398d64e",
+    "body_limit.py": "69401874cc7cf3ab7c6c4d1b41ea14cb89fa9047e999ab1d126ac5ecf106cf5c",
+    "carve.py": "176f64f502bd171fe3f958375438bffc58c53f6e158c6e278902b2d9bc977f0c",
+    "chain_pairs.py": "a92b29ff3f616f81038f87cfff87d0052b150dcda999ba84084cabc76e8a7a4e"
+  },
+  "sha256": "c4bbba1cd140456efb54a4cd581646ad15559f284aff6fdeb2bc3f443b15d678",
+  "uncompressed": 11494706,
+  "codes": {
+    "+": "legal",
+    "T": "training exchange",
+    "E": "earlier evaluation exchange",
+    "D": "reserved drawing",
+    "B": "imbalance",
+    "C": "cap clearance",
+    "F": "disconnected",
+    "V": "changed valence",
+    "P": "protected site",
+    "U": "converging caps",
+    "H": "terminal carbon",
+    "I": "inverse unavailable"
+  },
+  "summary": {
+    "train": {
+      "parents": 996,
+      "skipped": [],
+      "groups": {
+        "graph-regular.240317": 205,
+        "graph-varied.240317": 310,
+        "grid.None": 93,
+        "spring-regular.240317": 124,
+        "spring-varied.240317": 264
+      },
+      "results": {
+        "cap clearance": 275,
+        "disconnected": 234,
+        "imbalance": 141473,
+        "legal": 541980
+      },
+      "legs": {
+        "min": 22,
+        "median": 86.0,
+        "max": 181,
+        "total": 83386
+      },
+      "moves": {
+        "min": 44,
+        "median": 564.0,
+        "max": 2415,
+        "total": 541980
+      },
+      "by_length": {
+        "2": 361663,
+        "3": 3970,
+        "4": 207,
+        "5": 9,
+        "6": 9,
+        "8": 176122
+      },
+      "distinct_candidates": 132702,
+      "distinct_exchanges": 112348,
+      "distinct_children": 541732,
+      "repeated_exchanges": 429632,
+      "repeated_children": 248,
+      "child_sha256": "1b9d9701528d0928249c5ab3a053923a3a1ab76493c098ab1df516a97be5d1c2"
+    },
+    "test": {
+      "parents": 440,
+      "skipped": [],
+      "groups": {
+        "fixed.240317": 98,
+        "fixed.240318": 87,
+        "fixed.240319": 53,
+        "updated.240317": 5,
+        "updated.240318": 75,
+        "updated.240319": 122
+      },
+      "results": {
+        "earlier evaluation exchange": 87982,
+        "imbalance": 45682,
+        "legal": 114207,
+        "reserved drawing": 13,
+        "training exchange": 61509
+      },
+      "legs": {
+        "min": 44,
+        "median": 90.0,
+        "max": 114,
+        "total": 38349
+      },
+      "moves": {
+        "min": 59,
+        "median": 282.5,
+        "max": 455,
+        "total": 114207
+      },
+      "by_length": {
+        "2": 47378,
+        "3": 882,
+        "4": 1970,
+        "5": 166,
+        "6": 477,
+        "7": 39,
+        "8": 63295
+      },
+      "distinct_candidates": 13968,
+      "distinct_exchanges": 9458,
+      "distinct_children": 113676,
+      "repeated_exchanges": 104749,
+      "repeated_children": 531,
+      "child_sha256": "0f22a0b42cd9e9ee343c8a8d334a111753cbad0e148b075b9847b430fdc65c02"
+    }
+  }
+}
