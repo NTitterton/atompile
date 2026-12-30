@@ -4687,3 +4687,7 @@ The [two direct cases](launch-repair.md#does-the-change-hold-up-with-direct-cont
 ## 2026-12-30 · Download and replay Balanced Gears
 
 [Balanced Gears](balanced-gears.md#which-files-do-i-need) is public on AtomPile. An anonymous download of nine tables took 1,915,445 bytes. All 22 splits reproduced 1,842 states, 17,155,476 atom records and the earlier compact drive comparison. Checked 1,775 transfer requests across 811 splits in both browser layouts. The follow-up index now covers 55 datasets and 18 model packages. Reverified the 4,338 indexed files on the Spark.
+
+## 2026-12-30 · Reuse the same rating on another gear
+
+[The reader](single-chains.md#choose-two-chains-on-a-cpu) keeps site identities and repeated markers separate. It loaded all 440 inventories without importing Torch. The Spark checked the first completed guided adapter through PEFT on all four projections. The 4,109 distinct test descriptions reproduced the original token receipt. Final comparisons still require all 24 adapters and the blind proposals.

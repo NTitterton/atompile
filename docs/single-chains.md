@@ -137,3 +137,45 @@ python scripts/workshop/grade_single.py verify \
 ```
 
 Use `record` for new output files. The per-drawing ledger lists which physical moves each policy chose, followed by the sixteen measured gains of each distinct selection. The first eight are on the nominal axes. The other eight use the shifted axes.
+
+## Choose two chains on a CPU
+
+In the repository checkout, try the **fixed rule** using only the [reader dependencies](data.md#install-just-the-reader). It uses the last three digits of each description. The first question has 103 listed chains. It selects exchange 116, counting from zero.
+
+```sh
+python scripts/workshop/try_chain.py --index 0 --player prior
+```
+
+The output identifies the exact carbon IDs to remove and restore. The `chain_index` array maps each listed chain to one entry of `labels`. Two chains can have the same description. They still correspond to different sites, and the decoder uses the original set of allowed combinations. The tester sees repeated descriptions as many times as they occur on the drawing.
+
+After the choices are published, compare the designer and its tester on the same question. The CPU command reads the saved GPT-OSS scores, reconstructs the choice, and checks it against the recorded answer. It reads no spring outcomes. Try indices 0 through 439. Use `--help` for the list of policies.
+
+```sh
+python scripts/workshop/try_chain.py --index 0
+python scripts/workshop/try_chain.py --index 0 --way unshared
+python scripts/workshop/try_chain.py --index 439 --player isolated-direct-2731505
+```
+
+## Predict an exchange on a new drawing
+
+The adapter edition is in preparation. The following commands describe how to use the finished release.
+
+Save one [Open Exchange inventory](exchange-tables.md) as `gear.json`. It lists the admissible chains, their estimates and the legal pairs in physical order. The proposer accepts this inventory as input. Check the physical validity of those pairs separately.
+
+```sh
+python scripts/workshop/try_chain.py --inventory gear.json --cached --model-sha256 "$MODEL"
+python scripts/workshop/try_chain.py --inventory gear.json --gpu --model-sha256 "$MODEL" \
+    --checkpoints "$CHECKPOINTS"
+```
+
+The first command uses the exported scores only if **every** description already occurs in the test dictionary. It stops on an unfamiliar description. This is a lookup for new combinations of known codes. For genuinely new codes, the second command uses [the full model](../AGENTS.md#checks) with one independent 136-token sequence per distinct code. The grouping of prompts can differ from the recorded run. Rounding can matter near a tie.
+
+The root adapter is the first guided self-play seed, fixed before grading. Each of the two starting rules has three seeds and four roles per seed. The [packager](../src/nanollm/workshop/chain_package.py) saves the 24 adapters, verifies their projections with PEFT and rebuilds the recorded objectives using the public training tables. The [GPU replay](../scripts/workshop/replay_chains.py) checks both causal computations against the saved scores.
+
+```sh
+folder=artifacts/experiments/chain-players
+python scripts/workshop/export_chains.py audit --verify --folder "$folder" \
+    --model-sha256 "$MODEL" --checkpoints "$CHECKPOINTS"
+python scripts/workshop/replay_chains.py --folder "$folder" --model-sha256 "$MODEL" \
+    --checkpoints "$CHECKPOINTS" --verify reports/chain-players-replay.json
+```

@@ -86,6 +86,7 @@ COMBINATION_PLAYERS = "gpt-oss-combination-players-v1"
 TOOTH_REPAIRERS = "gpt-oss-tooth-repairers-v1"
 PAIR_DESIGNERS = "gpt-oss-pair-designers-v1"
 FEEDBACK_DESIGNERS = "gpt-oss-feedback-designers-v1"
+CHAIN_PLAYERS = "gpt-oss-chain-players-v1"
 REPLY_DESIGNERS = "gpt-oss-reply-designers-v1"
 # A local bundle must have a known layout before it can enter the public index.
 MODEL_LAYOUTS = {
@@ -280,6 +281,41 @@ MODEL_LAYOUTS[FEEDBACK_DESIGNERS] = MODEL_LAYOUTS[PAIR_DESIGNERS] | {
     "placements.json",
     "grid.json",
     "baseline.json",
+}
+MODEL_LAYOUTS[CHAIN_PLAYERS] = {
+    "README.md",
+    "settings.json",
+    "hardware.json",
+    "shims.json",
+    "exchange.json",
+    "inputs.json",
+    "measurements.json",
+    "training.json",
+    "queries.json",
+    "choices.json",
+    "evaluation.json",
+    "reference.json",
+    "orders.json",
+    "baseline.json",
+    "results.json",
+    "architecture.json",
+    "codes.json",
+    "example.json",
+    *(f"logits/{key}.safetensors" for key in ("base", "shared", "unshared")),
+    *(
+        f"logits/{branch}-{seed}-{kind}.safetensors"
+        for branch in ("guided", "isolated")
+        for seed in (2731503, 2731504, 2731505)
+        for kind in ("trace", "scores")
+    ),
+    *(
+        ("" if (branch, arm, seed) == ("guided", "league", 2731503) else f"{branch}/{arm}-{seed}/")
+        + file
+        for branch in ("guided", "isolated")
+        for seed in (2731503, 2731504, 2731505)
+        for arm in ("supervised", "direct", "league", "tester")
+        for file in ("adapter_config.json", "adapter_model.safetensors")
+    ),
 }
 MODEL_LAYOUTS[REPLY_DESIGNERS] = {
     "README.md",
