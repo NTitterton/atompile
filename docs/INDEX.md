@@ -39,6 +39,7 @@
 | [A steady torque](fixed-torque.md#what-happened-when-the-motor-could-slow-down) | Only 10 of 192 self-play installations passed all four starts. [Rebuild positions and velocities in ASE](fixed-torque.md#replay-a-launch-as-atoms). |
 | [Seven practice events](machine-practice.md) | Choose designs under mass and size budgets, judge load cycles, forecast a failure and repair a draft. [Open the questions](../examples/benchmark/README.md). |
 | [Changes that persist after unloading](rim-recovery.md#which-gears-returned) | Of 416 completed releases, 17 settled at a lower energy. All 17 followed positive torque. [Inspect the atomic positions](rim-responses.md#read-one-release). |
+| [Follow a change atom by atom](rim-histories.md) | Trace each positive push, reverse attempt and sampled path on six drawings. Keep shared starting shapes together. |
 | [Can a reverse push restore the previous shape?](rim-reversal.md) | Start at the changed zero. Reverse the torque and release it. Check for two complete cycles on all 17 earlier misses. |
 | [Two paths between the same two shapes](shape-change.md) | Give the atoms room to bend away from a straight interpolation. Compare the highest sampled energy with and without a push. |
 | [Local bending and recovery](rim-arcs.md#what-changed-when-we-released-the-rim) | All three bodies returned after every load. None passed the prescribed deflection at any of eight locations. |

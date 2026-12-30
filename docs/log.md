@@ -3933,3 +3933,7 @@ The [per-drawing replay](open-exchange.md#check-the-numerical-error-where-it-mat
 ## 2026-12-30 · One design passed both primary force models
 
 Repeated [35 matched calculations](force-choices.md#which-designs-passed-both-models) on the Spark. All seven AIREBO controls reproduced their original measurements. The regular ring passed under both AIREBO and AIREBO-M. The two step 296 variants bent too far in the latter. Two of its other trials reached the 0.5° guard at the initial zero, including the five-chain repair. Across all five settings there were 315 states. All 963 additional close C–C observations joined sites with a common neighbor. Recorded the distinction between numerical stops and measured failures in the benchmark design. Nine checks passed, including all five interactions. No cloud compute.
+
+## 2026-12-30 · Match the two follow-ups to the original coordinates
+
+Added a [reader and archive builder](rim-histories.md) for the 17 changes. The starting data contain six distinct carbon drawings and eight original zeros. Matched all 51 preparation arrays to the public Rim Responses tables on the Spark. A fresh calculation at both ends of every path differed by at most 3.79 × 10⁻¹⁰ eV and 1.15 × 10⁻¹⁴ eV/Å. A separate dry run with synthetic stops recovered the original 511,224 site records from Parquet. Passed 29 tests, with three waiting for complete follow-up results.
