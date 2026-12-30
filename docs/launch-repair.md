@@ -157,6 +157,12 @@ python "$play" check --picks "$picks"
 
 Set `FIRST` and `SECOND` to separate new prediction folders. Use `record` only for a fresh release. The final check recalculates the legal edit set and submitted drawings from the scores, with no checkpoint or GPU.
 
+### How often did the designers agree?
+
+The [submitted choices](../reports/launch-picks.json) and [raw scores](../reports/launch-scores.json.gz) reproduced exactly on two complete runs of the Spark. No top model score was tied. The three self-play seeds chose the same edit on 72 of the 128 new drawings. Two agreed on 50. All three disagreed on six. For supervision, the corresponding counts were 51, 53 and 24.
+
+The self-play ensemble and the table agree on 31 of 128 edits. The ensemble uses just six of the 48 action indices, choosing index 31 on 60 drawings. An index specifies a tooth and a rank among three alternatives. The physical cut depends on the starting digit. This concentration makes it especially important to compare against simple rules. The main score averages results for the individual designers.
+
 ## Grade each proposal
 
 Measure the alternatives **only after publishing the choices**. Use blocks 64 through 81 of the split, both orders. Regrade the choices against all 48 alternatives. Keep gross gains and lost starts separate even when an edit wins. If an edit makes three new starts pass and loses two, it earns one. If it breaks as many starts as it fixes, keep the original drawing. The exact random expectation averages the gains of all 48 edits after applying this same rule. The hindsight upper bound picks the best change for each question and then applies fallback too.

@@ -5069,3 +5069,7 @@ Fitted all twelve launch adapters on the Spark. The [training-only reward](launc
 ## 2026-12-30 · Play both sides of a trade
 
 The [tables](exchange-tables.md) and [twelve adapters](open-exchange.md#try-an-exchange-player) are public. The Spark recovered all 114,207 legal trades from an anonymous download, then checked the public weights against the stored scores for 11,440 choices including the base model. Both presentation orders refer to the same 440 evaluation drawings. The [training guide](training.md) compares the players with the stronger engineering estimate. The download guide checks 1,983 selections across 907 splits.
+
+## 2026-12-30 · Choose the launch repairs
+
+Two independent passes through GPT-OSS-120B reproduced all 96,768 readouts on 128 new drafts and 16 separate examples. The three self-play designers agreed on 72 new drawings. Their ensemble and the training-only table chose the same alternative on 31. The [choices](launch-repair.md#how-often-did-the-designers-agree) and training digests fix the edits for the shorter time steps and direct-contact checks. The new repairs still need to be measured.
