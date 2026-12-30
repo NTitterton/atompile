@@ -3941,3 +3941,7 @@ Added a [reader and archive builder](rim-histories.md) for the 17 changes. The s
 ## 2026-12-30 · Test the earlier passing interiors under both force models
 
 The [Two Rims protocol](two-rims.md) crosses all twelve earlier AIREBO passes with profiles 963 and 975. In a geometry pilot on the Spark, one transfer failed the balance requirement. That leaves 46 force calculations and 17 known controls. Exclude both previously tested bodies from the new forecast evaluation on either profile. The predictor chooses proposal 506 for both sizes. Passed 26 focused checks. Two further checks await measurements. No new force result entered this selection.
+
+## 2026-12-30 · Freeze the 46 combinations of geometry and interaction
+
+Reconstructed the [lineup and forecasts](two-rims.md#reproduce-the-comparison) twice on the Spark. Proposals 506 and 279 satisfy both extra balance checks at each diameter. Kept every other geometrically eligible drawing on the primary list. The [plan](../reports/two-rims-plan.json) pins each known control and retains the rejected transfer separately.

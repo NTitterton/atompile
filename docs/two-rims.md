@@ -28,3 +28,23 @@ Use the [original signed cycles and recovery limits](compliance.md#the-design-br
 The [protocol](../configs/two-rims.json) fixes 46 trials. Seventeen of these are known controls, including three in AIREBO-M. Require agreement on every saved quantity in all controls. Repeat all 46 trials in a separate process on the same host with reversed task order within each batch. Compare positions and forces exactly. Check residuals, contact counts, torque derivatives and energy independently in finished drawing order.
 
 These are related force models of isolated static gears. Eligibility does not demonstrate motion or strength in contact. The twelve interiors were selected for good performance under one model. Success rates apply to that selection.
+
+## Reproduce the comparison
+
+The [lineup](../reports/two-rims-plan.json) lists the atom IDs on the 963 body, a digest of the corresponding intact-site indices, the two mass-center tests and every prediction. Exactly four drawings meet both stricter balance limits. These are proposal 506 from seed 240317 and proposal 279 from seed 240319 on both rims.
+
+Use the [serial LAMMPS build](bevel-flex.md#reproduce-the-comparison) and the parameters from [Force Choices](force-choices.md#reproduce-the-comparison). Set `LIBRARY` to its shared library, `STATES` to an unused work directory and `NANOLLM_COMPARE` to the parameter directory.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+script=scripts/workshop/two_rims.py
+python "$script" plan --verify
+pin=f2a8a12070f05f5a82b8393048f5b10a84ebfda8c7bbbadce4ee26210e62fc3d
+set -- --root "$STATES" --library "$LIBRARY" --parameters "$NANOLLM_COMPARE" --plan "$pin"
+python "$script" measure "$@"
+python "$script" repeat "$@"
+python "$script" pack "$@" --verify
+python "$script" check --plan "$pin"
+```
+
+Use `--record` for a fresh plan or result. During measurement and repetition, `--start` counts from zero and `--end` is exclusive. The final check only needs the published scalar reports. Packing requires every measured and repeated cycle.
