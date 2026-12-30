@@ -3975,3 +3975,7 @@ The unadapted designer favored cut 0 on 85.9% of teeth. Pinned the [fixed design
 ## 2026-12-30 · Require an exact original forward pass before interpreting any swaps
 
 The [crossed input check](probe-swaps.md#recompute-the-crossed-choices) preserves the position of every output marker, checks the original hidden states and compares all raw scores. Eleven checks passed on the Spark including a synthetic sign-bit difference that an equality test on decoded words would miss. Three checks await records.
+
+## 2026-12-30 · Seal the four prompt sets
+
+[Every swap](probe-swaps.md#did-the-input-lengths-change) changed the token inputs and preserved all 17 answer positions. The original sequence remained intact on all 480 controls. Two builds agreed. The Spark passed 12 checks with two awaiting the fixed and model comparisons.

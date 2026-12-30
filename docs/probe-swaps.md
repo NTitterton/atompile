@@ -63,3 +63,7 @@ python scripts/workshop/score_probe_swaps.py --choices "$CHOICES" --verify
 ```
 
 The `--verify` commands expect published records. In a fresh experiment substitute `--record` when first creating a record. Run the controls before the final comparison. The original forward pass keeps its own [raw scores](../reports/combination-logits-physical.json.gz). The new archive contains the three changed sets only.
+
+## Did the input lengths change?
+
+No. The four [input records](../reports/probe-swap-tokens.json) used 172,128 tokens each. The 17 output positions stayed fixed within every request across all shifts. All 1,440 swaps changed the prompt. The text on the unchanged shift matched all 480 original token sequences.
