@@ -75,8 +75,41 @@ Before fitting, score each control on all 996 training drawings. Each pass needs
 | Rule on training drawings | All eight improved by at least 0.2% | Mean score on the weakest sector |
 | --- | ---: | ---: |
 | Linear fit | 413 | 0.27970 |
-| Difference of unrounded estimates | 643 | 0.33752 |
+| Difference of the stored ppm estimates | 643 | 0.33752 |
 | Difference after rounding and decoding the bins | 648 | 0.34522 |
 | Fixed score in the guided run | 660 | 0.37948 |
 
 The fixed score alone chose an action tied for the best weakest-sector improvement on 126 of the 996 drawings. Its median weakest gain was 3,597.5 parts per million. These are **training** results. Measuring the added value of learning requires the same comparisons on the reserved pairs.
+
+## Check every test prompt two ways
+
+The main run uses the same shared instruction as training. For a numerical control, run **every** one of the 4,109 distinct test descriptions through all 35 frozen layers again with a separate instruction at the start of each sequence. This is 558,824 input positions. Process eight complete sequences at a time. In the final layer use the original eager attention function, scoring the requested positions on groups of up to 32 full sequences.
+
+Read the two designer and eight tester logits on the base model. Each learned designer supplies two values and each learned tester supplies eight. This gives 386,246 readings per implementation. Compare physical trades and tester nominations as well as individual logits. The primary score uses the shared implementation even if the other version does better. The extra check reuses the same trained weights.
+
+Run the entire comparison again from the original checkpoint. Require matching hidden-state hashes and exact scores between repetitions of each implementation. For each set of predictions, reverse the list and present odd then even indices. Check every endpoint score and every tester vector in the original physical order before selecting a move.
+
+```sh
+FIT=$(sha256sum reports/single-fit.json | cut -d' ' -f1)
+for pass in first repeat
+do
+  python scripts/workshop/single_prefix.py test --checkpoints "$CHECKPOINTS" \
+    --tokens "$TOKENS" --cache "$WORK/cache-$pass"
+  python scripts/workshop/single_players.py "$pass" --fit "$FIT" \
+    --checkpoints "$CHECKPOINTS" --cache "$WORK/cache-$pass" \
+    --models "$MODELS" --output "$WORK/plays-$pass"
+done
+for step in record verify
+do
+  python scripts/workshop/single_players.py "$step" --fit "$FIT" \
+    --output "$WORK/plays-first" --again "$WORK/plays-repeat"
+done
+```
+
+With the published files, the CPU check needs neither the model nor the test measurements. It reads the complete float32 scores, decodes the physical choices and checks the two run receipts.
+
+```sh
+python scripts/workshop/single_players.py check \
+  --fit "$(sha256sum reports/single-fit.json | cut -d' ' -f1)" \
+  --choices "$(sha256sum reports/single-choices.json | cut -d' ' -f1)"
+```

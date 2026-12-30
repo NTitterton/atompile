@@ -4515,3 +4515,7 @@ Both [input passes](single-chains.md#reproduce-the-inputs) gave identical token 
 ## 2026-12-30 · A starting score for isolated chains
 
 Connected all 996 training drawings to the saved rewards and checked [four controls](single-chains.md#how-strong-is-the-starting-rule). Using the fixed guide alone met the eight-sector target 660 times, compared with 648 using the decoded differences without the nonlinear transformation. The two training branches each call for 3,024 optimizer steps over three seeds. On the Spark 47 tests passed, including complete synthetic schedules with independent objective checks. One test awaits the fit record.
+
+## 2026-12-30 · Full numerical comparison for Single Chains
+
+[Single Chains](single-chains.md#check-every-test-prompt-two-ways) will score each of the 4,109 distinct descriptions two ways using the same weights. Recompute every position in every prompt for the unshared control. Track both physical choices and raw logits, including changes to selected attack directions, and require exact repeats within each method. Spark CPU checks passed 66 tests. The training receipt test awaits the optimizer. No evaluation response was used.
