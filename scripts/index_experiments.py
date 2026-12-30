@@ -5361,6 +5361,63 @@ def open_exchange_games(folder, reports, record, receipt):
     exchange_release.dataset(folder, reports, record, receipt)
 
 
+def atombench(folder, reports, record, receipt):
+    credit = "Diamond_Machine_Parts.LICENSE"
+    paths = {
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        credit: Path("third_party") / credit,
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    counts = dict(questions=dict(original=384, rotated=288, interiors=96, launch=128))
+    inputs = {
+        k: digest(Path(k))
+        for k in (
+            "examples/benchmark/questions.jsonl",
+            "examples/benchmark/rotated.jsonl",
+            "reports/practice-questions.json",
+            "reports/new-wheels.json",
+            "reports/new-wheels.json.gz",
+            "reports/launch-repair-plan.json",
+            "reports/launch-training.json",
+            "reports/launch-training.json.gz",
+        )
+    }
+    scripts = rebuild_digests("""
+        atompile.benchmark_prompts atompile.practice_tables atompile.practice_scores atombench.edits atombench.files atombench.interiors atombench.launch atombench.practice atombench.transfer
+    """)
+    packets = dict(
+        original=inputs["examples/benchmark/questions.jsonl"],
+        rotated=inputs["examples/benchmark/rotated.jsonl"],
+        interiors="a2c2530b8720a7cea06ae2883f94d3de162373507830ae801c320cce257c7d1e",
+        launch="9e971311db6f73af353668d46aad9e20264c197402efef89528109020ca292f9",
+    )
+    sizes = dict(original=315895, rotated=244421, interiors=131782, launch=107136)
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/benchmark_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        inputs=inputs,
+        counts=counts,
+        packets=packets,
+    )
+    manifest = read(folder / "manifest.json")
+    expected = {"provenance/" + k for k in sources} | {
+        f"data/questions/{k}/{k}.parquet" for k in counts["questions"]
+    }
+    if (
+        record != dict(**receipt, **base, card=digest(Path("cards/atombench.md")))
+        or read(reports / "atombench-audit.json")
+        != dict(**base, dataset=receipt["sha256"], prompts=896, cases=608, bytes_by_split=sizes)
+        or manifest["counts"] != counts
+        or set(manifest["files"]) != expected
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+        or inputs["reports/practice-questions.json"]
+        != "0cae5470beff5c361b679e22690029a0821515550eeaf90b87eb4cc10cff2985"
+    ):
+        raise ValueError("Changed prompt-only benchmark")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -5376,6 +5433,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "atombench": read(reports / "atombench-dataset.json"),
         "open-exchange": read(reports / "open-exchange-dataset.json"),
         "gear-service": read(reports / "gear-service-dataset.json"),
         "repair-cycles": read(reports / "repair-cycles-dataset.json"),
@@ -5521,6 +5579,7 @@ def index(root, reports):
     open_exchange_games(
         root / "open-exchange", reports, records["open-exchange"], out["open-exchange"]
     )
+    atombench(root / "atombench", reports, records["atombench"], out["atombench"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

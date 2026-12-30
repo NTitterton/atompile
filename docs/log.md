@@ -5117,3 +5117,7 @@ Reloaded 24 GPT-OSS-120B adapters from the export and recovered all 22,880 predi
 ## 2026-12-30 · Check the three trims on the brake
 
 The 1,070 pN nm trim at step 33 passed 112 of 128 launch conditions. It passed all starts under speed control. From rest with steady torque, each of the 16 positions passed in just one direction. The two earlier probes each lost one more start. All three drawings gave identical decisions at 5 and 1.25 fs, and all 768 records repeated on the Spark. The drive and selection checks passed 93 tests.
+
+## 2026-12-30 · Give a model the questions alone
+
+Published [AtomBench](https://huggingface.co/datasets/nicktitterton/atompile/tree/c2706ba5dae6e1b12c10f04c33237a12439435a9) on the AtomPile Hub. The Spark verified an anonymous download and recovered the four exact packets from the public Parquet tables. The download guide now covers 911 splits and 1,991 choices across 70 datasets. All earlier estimates matched. Ran 96 release and reader tests and checked the guide at both screen widths.

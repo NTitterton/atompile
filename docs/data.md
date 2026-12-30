@@ -498,7 +498,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 64 additional datasets and 20 experimental model releases. The Spark verified all 5,239 files, 19,599,561,055 bytes. These folders live under `artifacts/experiments`. The datasets occupy 18,111,161,828 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 65 additional datasets and 20 experimental model releases. The Spark verified all 5,248 files, 19,600,371,818 bytes. These folders live under `artifacts/experiments`. The datasets occupy 18,111,972,591 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -560,6 +560,7 @@ The [research index](../reports/experiments.json) covers 64 additional datasets 
 | [repair-cycles](repair-cycles.md#track-the-repaired-rim) | Follow four equal-mass repairs through 192 successive loads | Track the [same 29 atoms](repair-sequences.md) across two sequences |
 | [gear-service](gear-service.md#find-a-gear-under-a-mass-limit) | Rank torque and mass after 144 signed pushes and 5,120 launch tests | Use the [paired static and motion tests](crossed-gears.md) to score 18 gears |
 | [open-exchange](exchange-tables.md#play-on-cpu) | 996 training and 440 evaluation drawings, with signed moves and local responses | [Trade two chains](open-exchange.md) at constant mass and compare both players with engineering controls |
+| [atombench](atombench-data.md#download-the-questions) | Read all 896 prompts for 608 AtomBench problems without exposing scores | Hand a model the [question text](atombench-data.md) for practice and both transfers |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |
 | [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |

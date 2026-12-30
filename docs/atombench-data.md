@@ -2,9 +2,13 @@
 
 Give a player access to the text of a question without access to grading files. This edition has only the prompts, their order and format, integrity information and source credits. Get the [scorer](atombench.md#start-offline) separately. It contains answers and should stay outside the player’s working directory.
 
-This edition is being prepared. The examples below use the completed release.
-
 ## Download the questions
+
+Get the [public atombench tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/atombench) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py atombench
+```
 
 For a single split, install [the AtomPile reader](data.md#install-just-the-reader). Use `atompile download atombench --table questions interiors --limit-mb 3` for all 96 interior edits. To use that selection in Python, pass `"artifacts/tables/atombench"` as the path. The following examples use the full edition.
 
