@@ -4211,3 +4211,7 @@ The [input builder](load-feedback.md#what-reaches-the-players) reads only the st
 ## 2026-12-30 · Compare the two sets of weights on both prompts
 
 Committed the [inference runner](load-feedback.md#submit-the-trials) and decision checks. The runner reads no pair measurements on the 64 held-out installations. For each prompt it shares one base readout among six testers and 18 designers. Compare the resulting 41 methods, including both uncorrected base results and three engineering rules. Exercise the 480-row boundary, timing-independent agreement between repeats, altered or missing scores, changed controls and swapped proposals. Passed 34 checks on the Spark with four awaiting the runs.
+
+## 2026-12-30 · Fix the load and designer comparisons
+
+The [Load Feedback scorer](load-feedback.md#score-a-locked-submission) pools seeds before aggregating the eight displacements. Dropping one direction always drops both radii. Count testers on a common set of proposals and separately on their own accepted trials. Validate all four combinations of prompt and adapters against the published Pair Trial cost and fallback checks. The Spark passed 42 checks with five waiting for live measurements, weights or decisions. This stage used fabricated outcomes to check the paired scores.

@@ -132,3 +132,18 @@ python "$job" "$@" --record --output "$WORK/load-feedback-play-1" \
 ```
 
 Use `--verify` in the last command to check existing run directories against their decision file. It compares every tensor on both passes, then recomputes the choices in NumPy and checks them against the PyTorch training decoder. The compact record keeps a SHA-256 digest per score array, every proposed drawing and the exact eight residuals for each tester. Each learned entry is labeled by **training prompt / testing prompt / role and seed**.
+
+## Score a locked submission
+
+Once every choice is public, run the [scorer](../scripts/workshop/feedback_results.py). Check the compact record, including all baseline decisions, before the first trial. Require identical integer sums from the local tables and from indexing all 1,129 drawings at each angle. Repeat in reverse order of sites, bands, phases and drawings. Within a request count a shared drawing once even if several methods propose it.
+
+```sh
+job=scripts/workshop/feedback_results.py
+picks=$(sha256sum reports/load-feedback-choices.json | cut -d' ' -f1)
+set -- --choices "$picks" --labels "$WORK/pair-trial-labels.i64"
+python "$job" "$@" --root "$WORK/load-feedback" --record
+python "$job" "$@" --root "$WORK/load-feedback" --verify
+python "$job" "$@" --verify
+```
+
+Skip the first command on a checkout with results. The final verification uses the compact record to reproduce every score and paired comparison. It cannot certify an unselected drawing’s cost without the contact measurements. The other two runs compute the best trial in hindsight and verify the distant-pair identity for every request.
