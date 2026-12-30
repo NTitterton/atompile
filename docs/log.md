@@ -5033,3 +5033,7 @@ Recovered all 2,560 pairs of integration steps, twelve parent drawings, six cros
 ## 2026-12-30 · One cut passed all eight higher loads
 
 The earlier winner lost one return at 1,070 pN nm. Both cut paths meet at [step 33](trim-service.md#which-cuts-passed-at-1070-pn-nm). It passed all eight loads and releases at 122,416.605 Da, saving 2.13% over Free 92. No candidate within the actual mass of Ring 90 passed. Both signs on sectors 2 and 6 failed for every drawing within that limit. The Spark repeated all 104 trials, and 88 focused tests passed. The two prespecified probes and the shared winner advance to the drive test.
+
+## 2026-12-30 · Play the actual launch
+
+Reproduced all 14 recorded quantities over each step of 36 rigid launches for the [offline gallery](../site/README.md#read-a-launch) on the Spark. The 18,468 displayed samples keep the timing, signed angles and work from the finer step. Thirty-four launches passed on both steps. A moving Ring 94 with uniform teeth missed the speed limit twice. Free 98 from rest missed only on the coarser step. The offline browser checks covered both renderers, every sampled launch and all 336 static grades. Reopened all 21 downloads and checked each atom and bond. All 25 focused tests passed.

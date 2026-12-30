@@ -21,12 +21,22 @@
     uniform vec2 pixelSize;
     uniform vec3 center;
     uniform mat3 camera;
+    uniform vec4 angles;
+    uniform int driverCount;
+    uniform float shaft;
     out vec2 uv;
     flat out vec3 albedo;
     flat out float z;
     flat out float radius;
     void main(){
-      vec3 p=(atom.xyz-center)*camera;
+      vec3 point=atom.xyz;
+      if (driverCount >= 0) {
+        bool inputGear=gl_InstanceID<driverCount;
+        vec2 spin=inputGear?angles.xy:angles.zw;
+        vec2 axis=vec2(inputGear?0.:shaft,0.);
+        point.xy=mat2(spin.x,spin.y,-spin.y,spin.x)*(point.xy-axis)+axis;
+      }
+      vec3 p=(point-center)*camera;
       uv=vec2((gl_VertexID & 1)*2-1,(gl_VertexID >> 1)*2-1);
       radius=atom.w;
       z=p.z;
@@ -139,7 +149,7 @@
       gl.framebufferTexture2D(gl.FRAMEBUFFER, slot, gl.TEXTURE_2D, tex, 0);
     }
 
-    return (atoms, axes, center, scale) => {
+    return (atoms, axes, center, scale, count, angles) => {
       if (gl.isContextLost()) return;
       gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
       if (canvas.width !== w || canvas.height !== h) {
@@ -164,6 +174,9 @@
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.uniform2f(field(spheres, "pixelSize"), dx, dy);
       gl.uniform3fv(field(spheres, "center"), center);
+      gl.uniform1i(field(spheres, "driverCount"), angles ? count : -1);
+      gl.uniform1f(field(spheres, "shaft"), data.pose.span_A);
+      if (angles) gl.uniform4fv(field(spheres, "angles"), angles);
       gl.uniformMatrix3fv(field(spheres, "camera"), false, axes);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, atoms.length / 7);
       gl.bindVertexArray(null);
@@ -199,12 +212,23 @@
       return disc;
     }
 
-    return (atoms, a, center, scale) => {
+    return (atoms, a, center, scale, count, angles) => {
       const batch = [];
       const w = canvas.width, h = canvas.height;
       ctx.clearRect(0, 0, w, h);
       for (let i = 0; i < atoms.length; i += 7) {
-        const x = atoms[i]-center[0], y = atoms[i+1]-center[1], z = atoms[i+2]-center[2];
+        let x = atoms[i], y = atoms[i+1];
+        if (angles) {
+          const driver = i < count*7;
+          const axis = driver ? 0 : data.pose.span_A;
+          const c = angles[driver ? 0 : 2], s = angles[driver ? 1 : 3];
+          const dx = x - axis;
+          x = dx*c - y*s + axis;
+          y = dx*s + y*c;
+        }
+        x -= center[0];
+        y -= center[1];
+        const z = atoms[i+2]-center[2];
         const r = scale*atoms[i+3];
         const sx = w/2 + scale*(a[0]*x+a[1]*y+a[2]*z);
         const sy = h/2 - scale*(a[3]*x+a[4]*y+a[5]*z);
@@ -344,8 +368,18 @@
       this.key = key;
       const part = data.designs[key].follower;
       const left = mode === "pair" || mode === "teeth" ? points(data.driver, true, mode, element) : [];
+      this.driverCount = left.length/7;
       this.atoms = new Float32Array(left.concat(points(part, false, mode, element)));
       this.redraw();
+    }
+
+    // Angles are independent rotations from the common XYZ pose. Resetting
+    // the camera leaves the time untouched. A null sample restores that pose.
+    pose(sample, moving=false) {
+      this.angles = sample ? [
+        Math.cos(sample[1]), Math.sin(sample[1]), Math.cos(sample[2]), Math.sin(sample[2])
+      ] : null;
+      this.redraw(moving);
     }
 
     reset() {
@@ -376,7 +410,7 @@
         const p = positions[this.view];
         const ratio = Math.min(width/p.w, height/p.h) * this.zoom;
         try {
-          this.render(this.atoms, a, p.center, ratio);
+          this.render(this.atoms, a, p.center, ratio, this.driverCount, this.angles);
         } catch (error) {
           if (!this.gl) throw error;
           this.simple();

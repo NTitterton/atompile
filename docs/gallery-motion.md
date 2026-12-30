@@ -24,3 +24,22 @@ python "$job" repeat --capture gallery-replay/samples.json
 ```
 
 The [driver](../scripts/workshop/gallery_motion.py) only joins the motion scores once both complete studies and their digests are available. Neither the camera nor the sample list participates in grading.
+
+Once the captures agree, join them to the two motion archives. Run `verify` for a checkout that includes the site. Use `publish` in its place only in a fresh build without the two output files.
+
+```sh
+python "$job" verify --capture gallery-replay/samples.json \
+  --service edf65014034caa798536b23b84a943f59b6cbceae1afba664718326c6054fd57 \
+  --crossed ccbdb4a3c2975caae7040cdce091356d5c2bd676e034a955167d996560bf708d
+```
+
+## How can a turning gear fail?
+
+All 36 examples ran for 672 ps. The [receipt](../reports/gallery-motion.json) covers 18,468 samples. Both integration steps passed for 34 examples. In two cases the mean speed over the second half of the run fell outside 90–110% of the target.
+
+| Design | Forward start | 5 fs | 1.25 fs |
+| --- | --- | --- | --- |
+| Free 98 | From rest | Failed | Passed |
+| Ring 94 with uniform teeth | In motion | Failed | Failed |
+
+Open either example in the [viewer](../site/README.md#read-a-launch). The playback shows the finer run. Free 98 is a useful reminder that an apparently successful launch can depend on the numerical step. The full count beside the player includes both directions, all 16 positions, both starting speeds and both drive modes. These two examples per drawing cover just one position and one direction on the torque drive.

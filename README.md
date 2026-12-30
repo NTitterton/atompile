@@ -10,7 +10,7 @@
 
 ## Try it
 
-Open [the project site](site/index.html) from a local copy. Rotate 21 pairs, cut through a wheel, inspect where it bends and download the atoms, bonds and test results. To share just the site, [build an offline ZIP](site/README.md#build-a-portable-copy).
+Open [the project site](site/index.html) from a local copy. Rotate 21 pairs, cut through a wheel or [play a recorded launch](site/README.md#read-a-launch). Pause to inspect a failed start. Download the atoms, bonds, motion samples and test results. To share just the site, [build an offline ZIP](site/README.md#build-a-portable-copy).
 
 From a checkout with Python 3.11–3.13, use the standard library to read a question, score a recorded player and check the archived results.
 

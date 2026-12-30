@@ -349,3 +349,57 @@ footer p { max-width: 62ch; }
   .hint { top: -3px; }
   .scale { bottom: 2.75%; }
 }
+
+/* Sampled launches */
+#motion { border-top: 1px solid var(--rule); padding-top: .86rem; margin-top: .95rem; }
+.playbar, .launch-choices, #play { display: flex; align-items: center; }
+.playbar { gap: clamp(8px, 1.45vw, 22px); }
+#play {
+  color: var(--paper); background: var(--blue); gap: .42em; justify-content: center;
+  border-radius: 6px; width: 6.4em; min-height: 42px; flex: none; font-weight: 500;
+  font-size: .9rem;
+}
+#play:not(:disabled):hover { background: var(--blue-deep); }
+#play svg { fill: currentColor; stroke: none; width: 1em; height: 1em; }
+#frame { min-width: 0; flex: 1; margin: 0; height: 36px; accent-color: var(--blue); }
+.clock { font: .82rem var(--mono); min-width: 8ch; text-align: right; }
+.launch-choices { margin: .8rem 0 .56rem; flex-wrap: wrap; gap: .25rem 1.25rem; justify-content: space-between; }
+.pose { font-size: .85rem; text-decoration: underline; text-underline-offset: .21em; min-height: 40px; }
+.pose:hover { color: var(--blue); }
+.travel { color: var(--soft); font-size: .86rem; font-variant-numeric: tabular-nums; }
+#protocol { margin-top: .43rem; font-size: .9rem; }
+#protocol summary { cursor: pointer; padding: .35rem 0; }
+#protocol summary::marker { color: var(--blue); }
+#drive-grade { font-weight: 600; }
+#passes { margin-left: .4em; color: var(--soft); }
+.launch-notes { padding-top: .28em; }
+.launch-notes p { margin: 0 0 .7em; max-width: 61ch; }
+@media (max-width:540px), (pointer:coarse) {
+  #play, #frame, .pose { min-height: 44px; }
+  #protocol summary { padding-block: .6rem; }
+}
+@media (max-width:380px) {
+  #play { width: 5.85em; font-size: .84rem; }
+  .launch-choices { gap: 0 .5rem; }
+  .launch-choices .switches button { padding-inline: .46rem; }
+  .pose { font-size: .81rem; }
+}
+@media print { #motion { display: none; } }
+
+@media screen and (min-width:801px) {
+  .stage:has(#motion:not([hidden])) {
+    align-items: start; row-gap: 0; grid-template-rows: max-content 1fr;
+    padding-top: clamp(23px, 2.6vw, 42px);
+  }
+  #machines:has(#motion:not([hidden])) #plate { grid-area: 1 / 2 / span 2 / 3; }
+  #machines:has(#motion:not([hidden])) #inspector { grid-area: 1 / 1; padding-bottom: 0; }
+  #inspector .actions { margin-top: 1.2rem; }
+  #motion { grid-area: 2 / 1; width: min(100%, 440px); min-width: 0; }
+  #motion .playbar { gap: clamp(8px, 1vw, 16px); }
+}
+@media screen and (min-width:801px) and (max-width:1050px) {
+  #motion .launch-choices { column-gap: .5rem; }
+  #motion .switches button { padding-inline: .55rem; }
+  #motion .pose { font-size: .81rem; }
+  #motion #play { width: 5.85em; }
+}

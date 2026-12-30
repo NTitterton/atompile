@@ -24,7 +24,7 @@ def decode(raw, fmt):
     return [row[0] for row in struct.iter_unpack("<" + fmt, base64.b64decode(raw, validate=True))]
 
 
-def check_download(raw, key, data, xyz, numbers):
+def check_download(raw, key, data, xyz, numbers, film):
     shape = data["designs"][key]
     parts = (data["driver"], shape["follower"])
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
@@ -34,6 +34,16 @@ def check_download(raw, key, data, xyz, numbers):
         info = json.loads(z.read("machine.json"))
         assert info["id"] == key and info["pose"] == data["pose"]
         assert info["sources"] == data["sources"]
+        if key in film["designs"]:
+            export = info["rigid_motion"]
+            for k, v in film["designs"][key].items():
+                assert export[k] == v
+            assert all(
+                export[k] == film[k] for k in ("plan", "geometry", "service", "crossed", "columns")
+            )
+            assert export["trace_step_fs"] == 1.25
+        else:
+            assert "rigid_motion" not in info
         for field, value in shape.items():
             if field != "follower":
                 assert info[field] == value
@@ -56,7 +66,7 @@ def check_download(raw, key, data, xyz, numbers):
                 j += 1
 
 
-def geometry(page, data):
+def geometry(page, data, film):
     xyz = decode(data["xyz"], "d")
     z = decode(data["z"], "B")
     page.locator("#intro .primary").click()
@@ -71,7 +81,7 @@ def geometry(page, data):
             page.locator("#download").click()
         download = request.value
         assert download.suggested_filename == f"nanollm-{key}.zip"
-        check_download(download.path().read_bytes(), key, data, xyz, z)
+        check_download(download.path().read_bytes(), key, data, xyz, z, film)
         download.delete()
     print("Recovered all atoms and bonds from", len(data["designs"]), "ZIP downloads", flush=True)
 
@@ -107,7 +117,10 @@ def grading(page, data):
     page.locator("#lightest").click()
     assert locator.input_value() == "free-92"
     page.locator("#subject-link").click()
-    assert page.locator("#drawing").input_value() == "free-92"
+    page.wait_for_function(
+        "location.hash === '#gear-free-92' && document.querySelector('#drawing').value === 'free-92'"
+    )
+    assert page.locator("#inspector").is_visible()
     for idx, hits in enumerate(([42, 86, 175], [267, 196, 245], [501, 504, 491])):
         page.select_option("#task", index=idx)
         assert [int(k.split()[0]) for k in page.locator("#bars span").all_text_contents()] == hits
@@ -173,7 +186,15 @@ def controls(page, software):
     last, restored = snapshot()
     assert first == last and first[1:] == after[1:] and math.isclose(after[0] - first[0], 0.12)
     assert first[-1] == (not software)
-    changed, error = page.evaluate(
+    changed, error = pixel_difference(page, [start, turned, restored])
+    print("Mean absolute channel change for turn and reset", changed, error, flush=True)
+    assert changed > 1 and error < 0.01
+    page.locator(".back").click()
+    page.locator("#intro").wait_for(state="visible")
+
+
+def pixel_difference(page, shots):
+    return page.evaluate(
         """async shots => {
       const pixels=await Promise.all(shots.map(async encoded => {
         const im=new Image();
@@ -193,15 +214,144 @@ def controls(page, software):
         return delta/p.length;
       });
     }""",
-        [start, turned, restored],
+        shots,
     )
-    print("Mean absolute channel change for turn and reset", changed, error, flush=True)
-    assert changed > 1 and error < 0.01
+
+
+def motion(page, data, film, software):
+    """Check both measured starts and compare independent, pre-rotated placements."""
+    page.goto(page.url.split("#")[0] + "#gear-free-92")
+    page.locator("#motion").wait_for(state="visible")
+    page.locator("#protocol summary").click()
+    page.evaluate("""() => {
+      const v=window.nanoView.Viewer.prototype, set=v.pose;
+      v.pose=function(sample,...rest) {
+        window.replaying=this;
+        window.sample=sample;
+        return set.call(this,sample,...rest);
+      };
+    }""")
+    for width in (320, 375, 540, 660, 801, 960, 1200, 1500):
+        page.set_viewport_size({"width": width, "height": 920})
+        assert page.evaluate("document.documentElement.scrollWidth===innerWidth"), width
+    page.set_viewport_size({"width": 1190, "height": 980})
+    tested = 0
+    for key in data["designs"]:
+        page.select_option("#drawing", key)
+        if key not in film["designs"]:
+            assert page.locator("#motion").is_hidden()
+            assert page.evaluate("window.sample") is None
+            continue
+        assert page.locator("#motion").is_visible()
+        spec = film["designs"][key]
+        assert spec["torque"] + spec["speed"] == spec["passing"]
+        assert page.locator("#passes").inner_text() == f"{spec['passing']} of 128 starts pass."
+        for label, trial in spec["trials"].items():
+            control = page.locator(f'[data-start="{label}"]')
+            control.click()
+            assert control.get_attribute("aria-pressed") == "true"
+            passed = trial["passed_5fs"] and trial["passed_1_25fs"]
+            assert page.locator("#drive-grade").inner_text() == (
+                "This start passes." if passed else "This start fails."
+            )
+            samples = trial["samples"]
+            if not samples:
+                assert page.locator("#play").is_disabled()
+                assert page.evaluate("window.sample") is None
+                continue
+            verdict = page.locator("#example-grade").text_content()
+            if "settled" in trial["failures_5fs"] + trial["failures_1_25fs"]:
+                assert "90–110%" in verdict
+            detail = page.locator("#example-results").text_content()
+            for key_name, unit in (
+                ("mean_torque_pN_nm", "pN nm"),
+                ("supply_eV", "eV"),
+                ("peak_nN", "nN"),
+            ):
+                assert f"{trial[key_name]:,.2f} {unit}" in detail
+            assert page.evaluate("window.sample") == samples[0]
+            assert int(page.locator("#frame").get_attribute("max")) == len(samples) - 1
+            page.locator("#frame").press("End")
+            assert page.evaluate("window.sample") == samples[-1]
+            assert f"{samples[-1][3]:,.2f} eV" in page.locator("#travel").inner_text()
+            page.locator("#home-pose").click()
+            assert page.evaluate("window.sample") is None
+            tested += 1
+    assert tested == 36
+    page.select_option("#drawing", "free-92")
+    page.locator("#protocol summary").click()
+    page.locator('[data-view="pair"]').click()
+    page.locator("#elements").uncheck()
+    page.locator("#reset-view").click()
+    page.locator('[data-start="cold_forward"]').click()
+    page.locator("#play").click()
+    page.wait_for_function('document.querySelector("#frame").valueAsNumber>2')
+    page.locator("#play").click()
+    assert page.locator("#control-name").inner_text() == "Play"
+    page.locator("#frame").press("End")
+    assert page.locator("#control-name").inner_text() == "Replay"
+    page.locator("#frame").press("ArrowLeft")
+    page.locator("#play").click()
+    page.wait_for_function('document.querySelector("#control-name").textContent==="Replay"')
+
+    def shot():
+        page.evaluate(
+            "() => new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())))"
+        )
+        return base64.b64encode(page.locator("#viewport canvas").screenshot()).decode()
+
+    page.locator("#home-pose").click()
+    ref = shot()
+    for camera in ("pair", "slice"):
+        page.locator(f'[data-view="{camera}"]').click()
+        page.locator("#frame").evaluate("""bar=>{
+          bar.value="187";
+          bar.dispatchEvent(new Event("input",{bubbles:true}));
+        }""")
+        sample = film["designs"]["free-92"]["trials"]["cold_forward"]["samples"][187]
+        assert page.evaluate("window.sample") == sample
+        observed = shot()
+        # Rotate the binary64 coordinates on the CPU in row order. This bypasses
+        # both renderer rotation paths, checks handedness and preserves seating.
+        page.evaluate(
+            """(s) => {
+          const v=window.replaying,g=window.nanoGallery,d=window.nanoView;
+          const points=new Float32Array(v.atoms);
+          let j=0;
+          for (const input of [true,false]) {
+            if (input && v.view==="slice") continue;
+            const rows=d.ids(input ? g.driver : g.designs[v.key].follower);
+            const pivot=input?0:g.pose.span_A;
+            const angle=s[input?1:2];
+            for (const i of rows) {
+              if (v.view==="slice" && Math.abs(d.xyz[i*3+2]-g.pose.axial_A)>3.5) continue;
+              const x=d.xyz[3*i]-pivot, y=d.xyz[3*i+1];
+              points[j]=pivot+Math.cos(angle)*x-Math.sin(angle)*y;
+              points[j+1]=Math.sin(angle)*x+Math.cos(angle)*y;
+              j+=7;
+            }
+          }
+          if (j!==points.length) throw Error("Wrong visible atoms");
+          v.atoms=points;
+          v.pose(null);
+        }""",
+            sample,
+        )
+        (error,) = pixel_difference(page, [observed, shot()])
+        assert error < 0.20, (camera, error)
+        if camera == "pair":
+            (delta,) = pixel_difference(page, [ref, observed])
+            assert delta > 1
+        print(camera, "rotation discrepancy", error, flush=True)
+        page.locator("#drawing").select_option("free-94")
+        page.locator("#drawing").select_option("free-92")
+        assert page.evaluate("window.sample") is None
+    assert page.evaluate("!!window.replaying.gl") == (not software)
     page.locator(".back").click()
-    page.locator("#intro").wait_for(state="visible")
+    print("Replayed", tested, "stored launches", flush=True)
 
 
-def test_offline(browser, root, data, software):
+def test_offline(browser, root, data, film, software):
     page = browser.new_page(
         viewport=dict(width=1366, height=900), offline=True, reduced_motion="reduce"
     )
@@ -225,9 +375,10 @@ def test_offline(browser, root, data, software):
         page.goto((root / "index.html").as_uri())
         page.wait_for_selector("#bar-length[style]")
         if not software:
-            geometry(page, data)
+            geometry(page, data, film)
             grading(page, data)
         controls(page, software)
+        motion(page, data, film, software)
         assert not errors, errors[:4]
         print(
             "Camera, menus and layout verified", ("fallback" if software else "default"), flush=True
@@ -252,6 +403,11 @@ def main():
         .removeprefix(b"window.nanoGallery = ")
         .removesuffix(b";\n")
     )
+    film = json.loads(
+        build_gallery.source("site/motion.js")
+        .removeprefix(b"window.nanoMotion = ")
+        .removesuffix(b";\n")
+    )
     with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
         root = Path(folder)
         # Only unpack a freshly generated archive made from the explicit source list.
@@ -274,7 +430,7 @@ def main():
         )
         try:
             for fallback in (False, True):
-                test_offline(browser, root, data, fallback)
+                test_offline(browser, root, data, film, fallback)
         finally:
             browser.close()
 

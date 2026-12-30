@@ -8,6 +8,12 @@ Open [index.html](index.html) in a browser **from a local copy**. GitHub’s cod
 - Change the load to see the eight twist and recovery tests. **Find the lightest passing pair** compares the ten candidates with tooth profile 963 and excludes the two calibration controls. The comparison can be empty.
 - Continue to **AtomBench** for offline practice, **AtomPile** for the table browser and **Model** to compare saved performance on different kinds of requests. External study and download links need a connection.
 
+## Read a launch
+
+Choose **Ring 94** with uniform teeth and select **In motion**. Press **Play** or move the time slider. Focus the slider and press End for the final state at 672 ps. The large gear turns, but its mean speed over the second half misses the allowed range. Expand **This start fails** to compare the two integration steps. Switch to **From rest** to see what changes with the same motor and brake.
+
+There are two [forward launches](../docs/gallery-motion.md) on each of 18 measured pairs. The slider visits stored samples of the finer run. Playback can skip frames on a slow device. Select **Reference pose** to return to the original drawing. The three untested parents have no playback controls.
+
 ## Which drawings are included?
 
 | Study | Pairs | What to compare |
@@ -24,7 +30,7 @@ All 336 signed tests remain in the [source records](../reports/service-loads.jso
 
 The viewer stores shared atom coordinates at the original 64-bit precision. Zero-based bond indices address the XYZ rows in order, first the S8 driver and then the H16 follower. Atom types and adjacency come from the measured drawings. They do not specify bond orders. The original driver contains 864 carbon sites with three neighbours and all the other carbons have four. The follower includes hydrogen caps after editing. Each follower carbon has four neighbours.
 
-The common pose uses a driver angle of zero, a follower angle of π + 5.5 × 2π / 16, a shaft separation of 81.5 Å and an axial displacement of −5.75 Å. This makes visual comparisons possible with a shared camera. Use the coordinates as a drawing. They do not include velocities, force labels or relaxation. For analysis, consult the source and conditions in `machine.json`.
+The common pose uses a driver angle of zero, a follower angle of π + 5.5 × 2π / 16, a shaft separation of 81.5 Å and an axial displacement of −5.75 Å. This makes visual comparisons possible with a shared camera. Use the coordinates as a drawing. They do not include velocities, force labels or relaxation. For analysis, consult the source and conditions in `machine.json`. On the 18 measured designs its `rigid_motion` field includes both sampled launches, even when the viewer shows just one. Angles are signed changes from the XYZ pose.
 
 ## Build a portable copy
 

@@ -15,7 +15,13 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 GITHUB = "https://github.com/NTitterton/atompile"
 LANDING = "site/index.html"
-ASSETS = ("site/machines.js", "site/renderer.js", "site/workshop.js", "site/style.css")
+ASSETS = (
+    "site/machines.js",
+    "site/motion.js",
+    "site/renderer.js",
+    "site/workshop.js",
+    "site/style.css",
+)
 PAGES = (
     LANDING,
     "examples/assembly/carbon-map.html",
@@ -48,6 +54,10 @@ Extract the whole archive, then open index.html in a modern web browser.
 No web service, login, model download or connection is needed for the interactive examples.
 The pages use JavaScript. For a software renderer use a browser without WebGL.
 Drag, or focus the atomic drawing and use the arrow keys, +, - and Home.
+
+Select Inspect the gears for camera controls, measured starts and exports.
+Play opens a recorded launch. Switch between From rest and In motion to change the start.
+Reference pose returns to the exact geometry in the download.
 
 Links to GitHub and Hugging Face need a connection. Links within the gallery
 open the included viewers. HTML examples intended for practice contain public answers.

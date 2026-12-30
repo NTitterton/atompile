@@ -95,11 +95,23 @@
       study_url:source+"/blob/main/docs/"+record.study+".md",
       sources:gallery.sources, original_cad:gallery.cad
     };
+    const {designs, ...pins} = window.nanoMotion;
+    if (designs[key]) {
+      details.rigid_motion = {
+        ...pins, ...designs[key],
+        method:source+"/blob/main/docs/gallery-motion.md",
+        trace_step_fs:1.25, motor_pN_nm:535, nominal_brake_pN_nm:1070, initial_tooth:0,
+        axis:"Apply right-handed rotations about z to both rotors independently. The shaft centres are (0,0) and (81.5,0) angstroms.",
+        sampling:"Every 1,050 solver steps plus the last step, including initial seating.",
+        score:"Each accepted start passes at 5 fs and 1.25 fs. Both examples use the fixed torque motor."
+      };
+    }
     const notice = [
       "S8 driver first, then H16 follower. Coordinates are in angstroms.",
       "Bonds use zero-based XYZ row indices. Edges specify adjacency, with no bond orders.",
       "Common viewing pose with zero driver turn. No relaxation, velocities or applied forces.",
-      "The full geometry is included regardless of the camera, slice or element setting.",
+      "The full geometry is included regardless of camera, slice, element or playback state.",
+      "When present, rigid_motion gives time, signed angles from the XYZ pose and brake work.",
       "Tooth program 963 names one repeated mask. Sixteen digits index masks 451, 707, 835, 899.",
       "Static results apply to a separate isolated-follower test. Empty means not tested here.",
       "The first two digits of a case name identify opposite sectors. The sign specifies sense.",
@@ -167,24 +179,166 @@
   }
 
   let current = "free-92", inspecting = false;
+  // Rotations and load work come from the same sampled solver state.
+  // Playback may skip samples on slower hardware. It never mixes two states.
+  const clips = window.nanoMotion;
+  const bar = $("frame"), playback = $("play");
+  const starts = document.querySelectorAll("[data-start]");
+  let chosenStart = "cold_forward", launch, index = -1, animator = 0;
+  const matched = row => row.passed_5fs && row.passed_1_25fs;
+
+  function selectSample(next, running=false) {
+    const frame = next < 0 ? null : launch.samples[next];
+    const seated = index >= 0;
+    index = next;
+    viewer.pose(frame, running);
+    bar.value = String(Math.max(0, next));
+    $("home-pose").disabled = index < 0;
+    const time = frame ? number(frame[0], 1)+" ps" : "— ps";
+    $("elapsed").textContent = time;
+    bar.setAttribute("aria-valuetext", frame ? frame[0].toFixed(4)+" picoseconds" : "Reference pose");
+    if (frame) {
+      const turns = (frame[2]-launch.samples[0][2])/(2*Math.PI);
+      $("travel").textContent = "Output "+number(turns,3)+" turns · Brake work "+number(frame[3],2)+" eV";
+    } else {
+      $("travel").textContent = launch?.samples.length ?
+        "Play a forward launch or drag to inspect a recorded instant." : "The pair did not seat. No motion was recorded.";
+    }
+    if (seated !== (index >= 0)) legend();
+  }
+
+  function captionPlay() {
+    const more = index < Number(bar.max);
+    const verb = animator ? "Pause" : more ? "Play" : "Replay";
+    playback.setAttribute("aria-label", verb+" launch");
+    $("control-name").textContent = verb;
+    $("play-glyph").setAttribute("d", animator ? "M4 3h6v18H4zM14 3h6v18h-6z" : "M6 3l15 9-15 9z");
+  }
+
+  function stop() {
+    if (animator) {
+      cancelAnimationFrame(animator);
+      animator = 0;
+      viewer.redraw();
+    }
+    captionPlay();
+  }
+
+  function transport(key, show, seat=false) {
+    stop();
+    const info = clips.designs[key];
+    $("motion").hidden = !info || !show;
+    launch = show && info ? info.trials[chosenStart] : null;
+    if (!launch) {
+      index = -1;
+      viewer.pose(null);
+      return;
+    }
+    const rows = launch.samples;
+    const fromRest = chosenStart === "cold_forward";
+    for (const item of starts) {
+      item.setAttribute("aria-pressed", String(item.dataset.start === chosenStart));
+    }
+    bar.max = String(Math.max(0, rows.length-1));
+    bar.disabled = playback.disabled = rows.length < 2;
+    selectSample(seat && rows.length ? 0 : -1);
+    captionPlay();
+    const verdict = matched(launch) ? "passes" : "fails";
+    $("drive-grade").textContent = "This start "+verdict+".";
+    $("passes").textContent = info.passing+" of 128 starts pass.";
+    const describe = (ok, reasons) => {
+      if (ok) return "passed";
+      const why = reasons.map(s => s === "settled" ? "second-half speed outside 90–110% of target" : s);
+      return "failed ("+(why.join(", ") || launch.status)+")";
+    };
+    const coarse = describe(launch.passed_5fs,launch.failures_5fs);
+    const fine = describe(launch.passed_1_25fs,launch.failures_1_25fs);
+    const condition = fromRest ? "From rest" : "With a moving start";
+    $("example-grade").textContent = condition+(coarse === fine
+      ? ", both runs "+fine+" at steps of 5 fs and 1.25 fs."
+      : ", the 5 fs run "+coarse+". The 1.25 fs run "+fine+". Both must pass.");
+    const results = $("example-results");
+    results.hidden = ![launch.mean_torque_pN_nm,launch.peak_nN,launch.supply_eV].every(Number.isFinite);
+    results.textContent = results.hidden ? "" :
+      "Over the 1.25 fs run, output torque averaged "+number(launch.mean_torque_pN_nm,2)+
+      " pN nm. Peak support force was "+number(launch.peak_nN,2)+" nN. Supply was "+
+      number(launch.supply_eV,2)+" eV.";
+    $("measured").textContent = "Across both directions and all positions, "+
+      info.torque+" of 64 starts passed with fixed torque and "+info.speed+" of 64 with prescribed speed.";
+  }
+
+  playback.onclick = () => {
+    if (animator) { stop(); return; }
+    if (!launch || launch.samples.length < 2) return;
+    const rows = launch.samples, last = rows.length-1;
+    const first = index >= 0 && index < last ? index : 0;
+    const begin = performance.now();
+    selectSample(first, true);
+    function advance(now) {
+      const t = rows[first][0] + Math.max(0,now-begin) * .0525;
+      let i = index;
+      while (i < last && rows[i+1][0] <= t) i++;
+      if (i === last) {
+        selectSample(last);
+        stop();
+      } else {
+        if (i !== index) selectSample(i, true);
+        animator = requestAnimationFrame(advance);
+      }
+    }
+    animator = requestAnimationFrame(advance);
+    captionPlay();
+  };
+  $("home-pose").onclick = () => {
+    stop();
+    selectSample(-1);
+    captionPlay();
+  };
+  bar.oninput = () => {
+    stop();
+    selectSample(bar.valueAsNumber);
+    captionPlay();
+  };
+  for (const button of starts) {
+    button.onclick = () => {
+      chosenStart = button.dataset.start;
+      transport(current, inspecting, true);
+    };
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+  });
+  window.addEventListener("pagehide", stop);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([item]) => {
+      if (!item.isIntersecting) stop();
+    }).observe($("plate"));
+  }
+
   function redraw() {
     const mode = $("camera").querySelector('[aria-pressed="true"]').dataset.view;
     const elements = $("elements").checked;
     viewer.select(current, mode, elements);
+    legend();
+  }
+
+  function legend() {
+    const mode = viewer.view, elements = viewer.byElement;
     const wheel = mode === "face" || mode === "slice";
     const colors = elements ? "Carbon in charcoal, hydrogen in white." :
       (wheel ? "Orange follower." : "Blue driver, orange follower.");
     const label = {
-      pair:"Reference pose.", face:"Follower only.",
-      slice:"Central slice, 0.7 nm thick.", teeth:"Close-up at the reference pose."
+      pair:"Both gears.", face:"Follower only.",
+      slice:"Central slice, 0.7 nm thick.", teeth:"Close-up of the mesh."
     };
-    $("legend").textContent = colors+" "+label[mode];
+    $("legend").textContent = colors+" "+label[mode]+(index >= 0 ? " Recorded motion." : " Reference pose.");
     $("legend").hidden = !inspecting;
   }
 
   function show(key, detail, focus=false) {
     current = key;
     inspecting = detail;
+    transport(key, detail);
     const row = records[key];
     const count = format.format(gallery.driver.atoms+row.follower.atoms);
     drawing.value = key;

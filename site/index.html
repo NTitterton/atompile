@@ -8,6 +8,7 @@
   <title>nanoLLM · Atomic machines</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="machines.js"></script>
+  <script defer src="motion.js"></script>
   <script defer src="renderer.js"></script>
   <script defer src="workshop.js"></script>
 </head>
@@ -72,7 +73,7 @@
           <button type="button" class="button primary" id="download">Get coordinates <svg aria-hidden="true"><use href="#save"/></svg></button>
           <a class="textlink" id="source" href="https://github.com/NTitterton/atompile/blob/main/docs/service-loads.md">Study <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
         </div>
-        <p class="small" id="export-note">ZIP with XYZ, bonds, setup, measurements and credits</p>
+        <p class="small" id="export-note">ZIP with reference XYZ, bonds, test data and credits</p>
       </div>
       <div id="plate" role="group" aria-labelledby="shape">
         <div class="viewport">
@@ -104,6 +105,33 @@
           </div>
         </div>
         <p class="small" id="legend" hidden>Blue driver, orange follower. Reference pose.</p>
+      </div>
+      <div id="motion" role="group" aria-label="Replay a simulated launch" hidden>
+        <div class="playbar">
+          <button type="button" id="play" aria-label="Play launch">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" id="play-glyph"/></svg>
+            <span id="control-name">Play</span>
+          </button>
+          <input type="range" id="frame" min="0" max="512" step="1" value="0" aria-label="Recorded launch time">
+          <span class="clock" id="elapsed"></span>
+        </div>
+        <div class="launch-choices">
+          <div class="switches" role="group" aria-label="Initial speed">
+            <button type="button" data-start="cold_forward" aria-pressed="true">From rest</button>
+            <button type="button" data-start="moving_forward" aria-pressed="false">In motion</button>
+          </div>
+          <button type="button" class="pose" id="home-pose">Reference pose</button>
+        </div>
+        <p class="travel" id="travel"></p>
+        <details id="protocol">
+          <summary><span id="drive-grade"></span> <span id="passes"></span></summary>
+          <div class="launch-notes">
+            <p id="example-grade"></p>
+            <p id="example-results"></p>
+            <p id="measured"></p>
+            <p>Forward from tooth 0 with a 535 pN nm motor. The brake at the target speed is 1,070 pN nm. The rotors turn in opposite directions. A negative turn count tracks the orange wheel’s rotation. The replay samples rigid positions every 1.3125 ps from the 1.25 fs run. The separate twist test allows the rim to flex. <a href="../docs/gallery-motion.md">See the method</a></p>
+          </div>
+        </details>
       </div>
     </section>
     <section class="page shapes" aria-labelledby="families">
