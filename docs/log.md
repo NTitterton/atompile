@@ -4187,3 +4187,7 @@ Verified each training trajectory and every saved decision on the Spark. Loading
 The [plan](load-feedback.md) adds one line to the previous prompt and keeps the same training cases and simulator budget. The primary outcome is a change in the designer’s performance on 960 new requests. Score both testers on a fixed set of Additive proposals as a separate diagnostic.
 
 Verified 19,584 signed readings at a previously published Fixed Rim placement against the new angular reader. All matched exactly. Rebuilt the eight starting drawings from the training cases alone. Nineteen checks passed with synthetic grids, tie and rounding cases, reserved disk space and invalid placements. Two checks await the larger runs. No outcomes from the new placements entered this decision.
+
+## 2026-12-30 · Set the two radii of the new grid
+
+Reproduced the [Load Feedback schedule](../reports/load-feedback-plan.json) twice on the Spark. It assigns eight registrations at each of four directions and two radii, with separate jobs for the two angular phases. All 64 mountings fit inside the angular coverage proof. The minimum lower bound on core separation is 15.45 Å compared with a 10.2 Å cutoff. No measurements of the 432 candidate trials were needed to build the schedule.
