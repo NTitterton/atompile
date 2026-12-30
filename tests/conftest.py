@@ -14,6 +14,25 @@ def extra_experiment_roots():
 
 
 @pytest.fixture
+def release_snapshot(extra_experiment_roots):
+    """Locate a single optional release, including a user-supplied secondary disk."""
+    from atompile import integrity, storage
+
+    def locate(name):
+        primary = Path("artifacts/experiments")
+        extra = extra_experiment_roots
+        published = name in integrity.SUPPLEMENTS or name in integrity.HEADS
+        roots = [primary] if primary.is_dir() else []
+        if (not extra or not published) and not any(
+            (path / name).exists() for path in (*roots, *extra)
+        ):
+            pytest.skip(f"Download {name} to exercise the public snapshot")
+        return storage.Storage(*roots, *extra) / name
+
+    return locate
+
+
+@pytest.fixture
 def release_pair(extra_experiment_roots):
     from atompile import integrity, storage
 

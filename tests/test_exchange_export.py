@@ -102,11 +102,11 @@ def test_copy(tmp_path):
     assert target.read_bytes() == b"yes"
 
 
-def test_real_artifacts():
+def test_real_artifacts(release_snapshot):
     if not pkg.EXPORT.is_file():
         pytest.skip("Pending complete export")
     file = pkg.fit.read(pkg.EXPORT)
     assert set(file["adapters"]) == set(pkg.sh.layout())
     assert len(set(file["adapters"].values())) == 12
-    if pkg.STAGE.exists():
-        assert pkg.verify(pkg.STAGE, file["model"]["sha256"]) == file["model"]
+    snapshot = release_snapshot(pkg.NAME)
+    assert pkg.verify(snapshot, file["model"]["sha256"]) == file["model"]

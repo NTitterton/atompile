@@ -1,0 +1,72 @@
+{
+  "protocol": "686c5461fa89226613cd2f52f979dc4de8191c4a69fcec072da693ebb5dce452",
+  "choices": "b4d5ce1536361d48f56b7d722c925ef342d7b0981da32741374ea65ccfc773ba",
+  "counts": {
+    "rotors": {
+      "geometry": 3
+    },
+    "games": {
+      "train": 996,
+      "test": 440
+    },
+    "measurements": {
+      "train": 996,
+      "test": 440
+    },
+    "coefficients": {
+      "train": 1
+    },
+    "decisions": {
+      "test": 440
+    }
+  },
+  "package": "bf95515048dbf2b7cc5f9ffc1e751ef03164ac023c26d24651408220cf01b7fc",
+  "scripts": {
+    "atompile.exchange_tables": "d8ea0edd178fe7695ac7b477acb79c945f2f6fa40455f5b63efa5c62e8640f19",
+    "atompile.exchange_choices": "ade1ddb34aec46b55d50f4a6946038474223b3ff0b0a7ecf44b16ee0efc9ae0e",
+    "atompile.exchange_prompt": "884c31a7e08a1ae8c81d480c5c82b2671bd46795bcf01392de6136b8a34ce6fb",
+    "atompile.exchange_strategy": "63e9e63a7c1a587946bc4b8bbc588258fc684413b1ae7ef1535a79087047756f",
+    "atompile.exchange_results": "f648cd9fe73d01d73f31f9a9c02a919dc1e414aa5aa3678c77963269633c4139",
+    "atompile.exchange_panels": "c700d4cd9514a2438ce64ea5e871da441ead236abfec206372519f822be833ee",
+    "atompile.open_exchange": "8c62d46c92289d608a556928ae731018a7c7c97a7bc14b6787f02c29509b08c3",
+    "nanollm.workshop.exchange_players": "eaf1e23a50e9dcb9ac1fed87d1949d68ac86d58358fdd236cbe54e0d5b3051f5",
+    "nanollm.workshop.chain_pairs": "a92b29ff3f616f81038f87cfff87d0052b150dcda999ba84084cabc76e8a7a4e",
+    "nanollm.workshop.exchange_jobs": "1a52ae73fd2c2217369ae529999861210ec168310e8a6be29fc88ac3ee5bf4f5",
+    "nanollm.workshop.exchange_forces": "f1f0861091dbb644d87545d96220af6413b998aa5a8fc8ef821cb310883dc611",
+    "nanollm.workshop.sector_archive": "a8ead6f36659b0e7ca795f36a5afb3cc118bffc9907a7a1e64fb48f9cece52ff",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "atompile.sector_tables": "5200eafb8c1d4d404417fe42c46d05a278dcec4c05df5e7d39677742296ff697",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834"
+  },
+  "sources": {
+    "open-exchange.json": "686c5461fa89226613cd2f52f979dc4de8191c4a69fcec072da693ebb5dce452",
+    "sectors.json": "15f8040d7d5b95cde1384436198d25b71f91bd3de29600f441889b555554221c",
+    "material-swaps.json": "dbe9e0a010b7a057968a7841618d5b75b10f1cb94c1f35b9e86b2acbe343b1a7",
+    "shims.json": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15",
+    "sector-menus.json": "1f54b4e4a22b90416dc58cd20aa29c4bdc74d960e889f7f1c5734d1b96bbdc5c",
+    "ranking-menus.json": "ef1e0df6078103f825e2bdfe67c899c30eabc8f181391ec66589b145aeb17a45",
+    "exchange-parents.json": "e7757a661b38f943ba8f8346dddd049f4fb3fcc25aa883c4aa7496d3da3ef8dd",
+    "exchange-train.json": "d457450d5dd333a2497a5ae1326e5131212c92782cbab37156e8e08d76ae3bcb",
+    "exchange-test.json": "8ea8d1948ba693538803c80c06032e7c2d3b8c00d62e750457717ce05d36cdc9",
+    "exchange-tokens.json": "dfcf2dd41ac1d3b231302ec84518d13e111d982aa2f7d75b832b164199c400df",
+    "exchange-fit.json": "8559bb7a32e6927bd92a83aa331ec0c09e48436f373d905fedc144a94e60908e",
+    "exchange-choices.json": "b4d5ce1536361d48f56b7d722c925ef342d7b0981da32741374ea65ccfc773ba",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "results.json": "067cde4355479bf9a8333c25a5fe3fa15943344c3a8ee52181646feb1bfeaf12"
+  },
+  "raw": {
+    "sector-menus.json.gz": "cd43982fdcc658136c4d1d1ba55ce82c21c861da9e63be4bbcc25b69acebd4f4",
+    "ranking-menus.json.gz": "b416bbb0c8fd09ba64bda7a85e9fda3f40380426e2bd785edde2660e7e2519f2",
+    "exchange-parents.json.gz": "c348a2bd2fd59ae571d71b58782dad459c4efa514a0ce334acf4874aee448d65",
+    "exchange-logits.json.gz": "a7306b4def39d8ee6b3a5a330ce17ee24335c091f6f36f0f3c11f374af94e89f",
+    "exchange-grades.json.gz": "c6d08fd72a74cdd96b882a3f2186ab9f63c5aad6e9a5ce03fdefdcf68c0b0811"
+  },
+  "dataset": "ee2767b61b50804e1b990a0a236d82351473faeff57af9def2c21e8864d7556d",
+  "rebuilt": 9873,
+  "values": 10498992,
+  "logits": 795140,
+  "result": "3bf5dd32ce0b139976850738078f39be4559532b63467f76cd379bf527ba8528"
+}

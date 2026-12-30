@@ -74,8 +74,9 @@ def test_refuse_new_order():
         list(a.labeled(list(reversed(rows[:384]))))
 
 
-def test_published():
-    if not a.RECEIPT.is_file() or not a.FOLDER.is_dir():
+def test_published(release_snapshot):
+    if not a.RECEIPT.is_file():
         pytest.skip("Needs the published practice table release")
     report = s.parse(a.RECEIPT.read_bytes())
-    assert a.check(a.FOLDER, report["sha256"]) == s.parse(a.PROOF.read_bytes())
+    folder = release_snapshot(a.NAME)
+    assert a.check(folder, report["sha256"]) == s.parse(a.PROOF.read_bytes())

@@ -65,3 +65,21 @@ def test_split_release_pair(monkeypatch, tmp_path, extra_experiment_roots, relea
     (other / "one-tooth").mkdir()
     with pytest.raises(ValueError, match="found 2"):
         release_pair("one-tooth", "tooth-repairers")
+
+
+def test_release_snapshot(monkeypatch, tmp_path, extra_experiment_roots, release_snapshot):
+    monkeypatch.chdir(tmp_path)
+    home, other = tmp_path / "artifacts/experiments", tmp_path / "other"
+    extra_experiment_roots[:] = []
+    name = "machine-practice"
+    with pytest.raises(pytest.skip.Exception):
+        release_snapshot(name)
+    other.mkdir()
+    extra_experiment_roots[:] = [other]
+    with pytest.raises(ValueError, match="found 0"):
+        release_snapshot(name)
+    (other / name).mkdir()
+    assert release_snapshot(name) == other / name
+    (home / name).mkdir(parents=True)
+    with pytest.raises(ValueError, match="found 2"):
+        release_snapshot(name)

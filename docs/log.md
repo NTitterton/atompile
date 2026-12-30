@@ -5045,3 +5045,7 @@ At 122,294.479 Da, [exchange 42](trim-exchange.md#can-the-trained-designers-repa
 ## 2026-12-30 · Rebuild the gear rankings from the public tables
 
 Published [Gear Service](https://huggingface.co/datasets/nicktitterton/atompile/tree/gear-service) at `557523cfb1a96a213d648c7470a1579e486ae4e6`. The Spark reconstructed the motion scores from 11 splits and 2,056,220 bytes. The anonymous check of all 13 splits verified each of the 102 added static states and recovered the paired launch changes. Across the 63 supplementary datasets and 19 model editions the manifest covers 5,167 files and 19,507,746,889 bytes. All 96 release tests passed. In offline Chromium the table guide reproduced 1,969 transfer selections over 900 splits at both phone and desktop widths.
+
+## 2026-12-30 · Replay the exchange adapters twice
+
+Loaded the complete Open Exchange export on the Spark. The public-format weights reproduced all 795,140 scores for 11,440 predictions across two orders of 440 drawings. A fresh process repeated the comparison. The initial test suite found a fixture that assumed the archive was on the primary drive. Adapted the exchange and practice checks to use either user-supplied root. Duplicate or missing registered copies during an explicit multi-drive check are errors. All 155 tests passed with the optional releases. Without the secondary drive, 38 passed and three large-file checks skipped.

@@ -182,12 +182,13 @@ def test_sources():
     assert set(a.CHAIN.names) == set(d.FIELDS)
 
 
-def test_public():
+def test_public(release_snapshot):
     if not a.PROOF.exists():
         pytest.skip("Pending full exchange measurements and export")
     note = a.read(a.PROOF)
-    db = d.evidence(a.FOLDER, sha256=note["dataset"])
+    folder = release_snapshot(a.NAME)
+    db = d.evidence(folder, sha256=note["dataset"])
     grade = d.grade(db)
     assert d.api.fingerprint(grade) == note["result"]
-    item = next(d.training(a.FOLDER, sha256=note["dataset"]))
+    item = next(d.training(folder, sha256=note["dataset"]))
     assert item.play(0, 0)["designer"] == a.t.game(item.gains)[0, 0]
