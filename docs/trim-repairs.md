@@ -61,7 +61,7 @@ for state in positions:
 
 ## Recheck the mass budget
 
-The drive panel contains the two mandatory probes and any additional lightest trim tied for a complete static pass. The seven exchange children have no drive score. Motion uses the original coordinates of each selected pair in a rigid model. The independent AIREBO tests push and release one flexible follower. Combining these grades does not establish that a flexible assembly can sustain operation.
+The drive panel contains the two mandatory probes and any additional lightest trim tied for a complete static pass. The separate [Exchange Drive](exchange-drive.md) study tests the step 34 children in motion. Those launches are outside this package. Motion uses the original coordinates of each selected pair in a rigid model. The independent AIREBO tests push and release one flexible follower. Combining these grades does not establish that a flexible assembly can sustain operation.
 
 ```python
 from atompile import trim_repairs as study

@@ -5129,3 +5129,7 @@ Across twelve controls and three trims, step 33 was the only drawing within 90% 
 ## 2026-12-30 · Test the starting angle
 
 At step 33 the cold starts passed in one direction at each position. Fix a comparison of five ways to position the stationary follower before applying torque. Keep 1,280 attempts including controls, count preparation work, and separate methods that need advance knowledge of the drive direction. Include move 42 on the basis of its static result while its original drive trials are still in progress.
+
+## 2026-12-30 · Trace each selected transfer
+
+Rebuilt the drawings for 13 surface trims and seven selected exchanges. The release carries 340 atomic states with 3,441,752 atom records, 160 signed trials and 768 drive integrations on three trims. The two review passes recovered the same decision and ordering. All 192 tests passed with the package supplied. Keep the later exchange drive follow-up separate from these measured launches.
