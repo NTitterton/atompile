@@ -2,7 +2,7 @@
 
 Two single edits can interfere at a shared contact. If only one more simulation fits the budget, which pair of edits should a designer try?
 
-Use the **same mass and envelope** for every proposal in a request. Measure eight signed loads across a complete turn and minimize the worst squared torque error. Keep the lowest cost you can guarantee from the initial measurements. The extra trial can only displace that gear by **strictly** improving the worst cost.
+Use the [same 115,570.736 Da pair](mixed-teeth.md#what-is-allowed-to-change) and swept envelope for every proposal in a request. Measure eight signed loads across a complete turn and minimize the worst squared torque error. Keep the lowest cost you can guarantee from the initial measurements. The extra trial can only displace that gear by **strictly** improving the worst cost.
 
 This is a practice task on the [Tooth Combinations](tooth-combinations.md) measurements. Its training examples informed the design. The 480 test requests also appeared in [One Tooth](one-tooth.md). Their individual probes, the original model scores and the underlying contact tables are public. We will freeze all new trial proposals before computing their grades. Reserve new installations for an independent benchmark.
 
@@ -62,4 +62,60 @@ Use the [contact tables](combination-tables.md) and an empty file path in a scra
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 script=scripts/workshop/pair_trial.py
 python "$script" --root "$TABLES" --output "$WORK/trials.i64" --verify
+```
+
+[Try question 333](pair-tables.md) before reading scores on unseen placements. The two cuts proposed by the nearest-installation rule would each be available individually. The designer has to decide whether a shared contact makes the pair worth trying.
+
+## Train and replay
+
+Use the [GPU environment](../AGENTS.md#checks) for this stage. Supply the original GPT-OSS checkpoint directory as `CK`. Work with a fresh cache and model folder. The first token pass checks every legal answer at every marker for every training and test prompt. The test prompts use only the draft and single substitutions. Only training activations enter the fit.
+
+The [token check](../reports/pair-trial-tokens.json) covered 373,440 training tokens and 175,008 test tokens. All 1,504 prompts used 364 to 366 tokens including the query markers. We checked 661,760 continuations against the complete rendered prefixes. Each legal code added one token.
+
+The 27 candidate codes are fixed rows from the original vocabulary. At each marker we compute a score for each code without appending any preceding decision. Train only 331,776 adapter parameters in the last decoder block per player. Preserve both supervised forks and the last tester. Subtract the untouched scores computed on the same batch. A cost increase of 75 (pN nm)² in the additive prediction costs one point in the initial logits, up to a ten-point penalty.
+
+Use `--record` for the ephemeral prefix, then `--verify` to check the cache. For new reports, record them once and keep the full files with the model. Existing published GPU times and memory observations refer to the original run. A fresh fit on another machine produces its own receipts.
+
+```sh
+prefix=scripts/workshop/pair_trial_queries.py
+training=$(sha256sum reports/pair-trial-training.json | cut -d' ' -f1)
+python "$prefix" tokens --checkpoints "$CK" --verify
+tokens=$(sha256sum reports/pair-trial-tokens.json | cut -d' ' -f1)
+set -- --checkpoints "$CK" --tokens "$tokens" --cache "$WORK/prefix"
+python "$prefix" prefix "$@" --record
+python "$prefix" prefix "$@" --verify
+fit=scripts/workshop/pair_trial_fit.py
+set -- --checkpoints "$CK" --tokens "$tokens" --labels "$WORK/trials.i64" \
+  --training "$training" --output "$WORK/models"
+python "$fit" "$@" --cache "$WORK/prefix" --fit
+python "$fit" "$@" --record
+python "$fit" "$@" --verify
+```
+
+The [CPU replay](../src/nanollm/workshop/pair_trial_audit.py) reconstructs the optimizer's objectives from the scores at each update. An equivalent way to compute the payoff at a load is to start with the actual improvement. Add half the gap between the trial's worst cost and its cost at that load, limiting this bonus to half the improvement. In particular, returning to the incumbent earns zero at all eight loads.
+
+## Separate the choice from the outcome
+
+The [choice script](../scripts/workshop/pair_trial_players.py) needs no test panels. Run the same release twice with fresh state. Match the bytes of each readout and compare two decoders. The raw score attachment has one lowercase hexadecimal string per model, encoding row-major little-endian float32 values. Each of 480 rows has 440 scores for the untouched head, 432 for a designer and eight for a tester. Use [the NumPy decoder](../src/atompile/pair_moves.py) to unpack these scores.
+
+```sh
+play=scripts/workshop/pair_trial_players.py
+model=$(sha256sum reports/pair-trial-fit.json | cut -d' ' -f1)
+set -- --checkpoints "$CK" --fit "$model"
+python "$play" "$@" --play --models "$WORK/models" --output "$WORK/first"
+python "$play" "$@" --play --models "$WORK/models" --output "$WORK/second"
+set -- "$@" --output "$WORK/first" --repeat "$WORK/second" --labels "$WORK/trials.i64"
+python "$play" "$@" --record
+python "$play" "$@" --verify
+```
+
+Publish the choices before opening the outcome tables. Then check every signed reading, including all the unsuccessful trials. The second traversal reverses installation, angular phase, band and physical word order. The last command checks the summary from the saved observations and selected responses.
+
+```sh
+script=scripts/workshop/pair_trial_results.py
+choices=$(sha256sum reports/pair-trial-choices.json | cut -d' ' -f1)
+set -- --choices "$choices" --labels "$WORK/trials.i64"
+python "$script" "$@" --root "$TABLES" --record
+python "$script" "$@" --root "$TABLES" --verify
+python "$script" "$@" --verify
 ```

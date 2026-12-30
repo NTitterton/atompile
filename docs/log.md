@@ -4035,3 +4035,9 @@ Repeated all 30 trials on the Spark, reproduced the prior controls and audited 2
 Added [Pair Trial](pair-trial.md). With 49 observations we know the costs of 697 drawings exactly. A 50th query lets the designer try one nearby pair. On training requests the best nearby pair beat the incumbent 501 times in 1,024. Taking an interaction estimate from the nearest other installation gained 64.69 of a possible 77.08 (pN nm)², compared with 56.46 from adding individual effects.
 
 The Spark verified every training cost by two routes in both orders and passed 30 checks. The comparison uses previously studied requests. Keep the new test grades out of the design and submission steps.
+
+## 2026-12-30 · Give each nearby pair its own model score
+
+Committed the [one-trial training and evaluation procedure](pair-trial.md#train-and-replay), including the tester, fallback and all three seeds. Each of the 661,760 legal continuations added exactly one token with the original GPT-OSS tokenizer. The untouched decoder made the same 1,024 decisions as Additive.
+
+A temporary Arrow export on the Spark preserved all 442,368 training trials. The [reader example](pair-tables.md) compares the same request as One Tooth. The best trial looks 187.18 worse than the incumbent before simulation and turns out 111.37 better. The Spark passed 61 checks. Four more await training, play, grading and the final archive.
