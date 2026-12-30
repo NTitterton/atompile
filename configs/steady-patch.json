@@ -1,0 +1,36 @@
+{
+  "version": "steady-patch-1",
+  "inputs": {
+    "reports/return-exchange-plan.json": "f3770c122ee46577eea482a6333af4b3786252d86aa3d284d29e7c8376bd5037",
+    "reports/return-exchange-choices.json": "c5e43c380bd8b9f59ddf645fa70a38d1082cf28532857c0de76f84906c3d5906",
+    "reports/return-exchange-screen.json": "acacc40df3ff1d131825ddd560574591c4c0244e4733e8faa1ae6b14ab30667f",
+    "reports/return-exchange-screen.json.gz": "5b2075e0a8a4191cb6279e1010acdef6089c5f0b473e3fe95f9adcf7c88150be",
+    "reports/rim-patch-plan.json": "5dc77d266f507f9f7e4fb4df4be60148bece6ac74c5e2b051be6a456b0dc6d41",
+    "reports/rim-patch.json": "ef6f1e4ed99c03bb8c3f30baf4e70c59e0f46fca7fb86ecdebbf06c5b44864e9",
+    "configs/rim-patch.json": "ee6e87f7d0c4995da24572bd85348ca42a27932d39493fe633623ed8ab052d2f",
+    "src/atompile/rim_patch.py": "8c8adf71decc7a6c8c3b03a04357f653db90d937dd71c737b2d0b36031f67282",
+    "scripts/workshop/return_trials.py": "c63735ddfa53d4eea38feb94976670cb03b5a56c747d5444d87b23c261e10933",
+    "src/atompile/return_scores.py": "f8ea923c03b3f3b16791a0fb94cdac4d9637be7326510d3be217d8adbb59c0e0",
+    "scripts/workshop/service_loads.py": "5bc4191c7f2da42c8c2752cfa9fd6e7ab11b9ed61340cfacc3f91ef2508d1513",
+    "src/atompile/service_loads.py": "e21f6c8a0a18455e146842a287e09aacb890d2e8324c6aa2bd0c60a74833c5bb",
+    "src/atompile/gear_states.py": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd"
+  },
+  "question": "Do any of the four edits that returned to A keep doing so on all 24 independent load cases?",
+  "selection": "All valid passes at 04- high with the same A classification at the initial zero and release. Exclude earlier finalists. All were discovered on this same screening data.",
+  "moves": [
+    16,
+    19,
+    20,
+    87
+  ],
+  "levels": {
+    "low": 875,
+    "middle": 1070,
+    "high": 1265
+  },
+  "pair_mDa": 130736706,
+  "radius": 0.25,
+  "primary": "Report all edits that pass the existing Service Loads rules for all 24 pushes and releases AND are A-like at every unloaded start and release. An unresolved state fails. Keep the service verdict as a separate field.",
+  "scope": "Exploratory. The four high negative 04 cases used to select the edits are repeats. The other 92 cases test generalization across loads on the same gear. No model nomination or score changes.",
+  "repeat": "At each torque magnitude use the same fresh reference and all four signed opposed pairs. Rerun with the pair and sign traversal reversed. Require identical records including state hashes. Recover all 29 core atoms from each available state, at load as well as after release."
+}

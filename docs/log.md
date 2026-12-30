@@ -4655,3 +4655,7 @@ The [rim patch](rim-patch.md) of 29 sites predicted the first return outcome on 
 ## 2026-12-30 · Training and replay for launch repairs
 
 Added exact two-player updates over all 384 legal edit and tester pairs per question. A shuffled two-batch test caught a missing anchor permutation in the independent replay. Corrected it before fitting the actual adapters. The toy game now reproduces every epoch through both branches. See [Launch Repair](launch-repair.md).
+
+## 2026-12-30 · Keep the original local shape
+
+Fixed a separate exploratory test of edits 16, 19, 20 and 87. The [four exceptions](steady-patch.md) passed the known cycle and looked like A both before the push and after release. Use 92 new cases and four checks. No change to the original shortlist. Pilot reproduced both reference shapes and all four geometries.
