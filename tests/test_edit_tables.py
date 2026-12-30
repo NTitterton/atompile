@@ -15,10 +15,10 @@ from nanollm.library import physical
 from nanollm.synthesis import space
 
 
-def test_original_dataset_when_available():
+def test_original_dataset_when_available(tmp_path):
     if not (edits.OLD / "scores.json").exists():
         pytest.skip("Requires the original exposure study and assembly tables")
-    info = edits.build(original=True)
+    info = edits.build(dest=tmp_path / "edits", original=True)
     assert info["files"]["assembly_edits-test.parquet"]["rows"] == 2304
     assert info["files"]["assembly_edit_fields-test.parquet"]["rows"] == 192
 

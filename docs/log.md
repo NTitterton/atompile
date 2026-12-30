@@ -5053,3 +5053,7 @@ Loaded the complete Open Exchange export on the Spark. The public-format weights
 ## 2026-12-30 · Test the drive after moving six carbons
 
 Chose [the unchanged trim and all three nominated changes](exchange-drive.md) because the static study on cut 34 found a repair. The new question is whether move 42 clears every prescribed-speed start. The registration also requires the full steady torque comparison and paired results against Free 92 and Ring 90. Verified the original signed grades, frozen drawings, kernels and controls on the Spark. Before launching, 133 checks passed and three require future motion reports.
+
+## 2026-12-30 · Clean checkout and optional data checks
+
+A second isolated build from public commit 6f31e20 verified 4,652 Git blobs, compiled the native kernels, passed 4,678 tests, skipped 184 and emitted ten warnings about the different PettingZoo roles. With additional simulation, training and data fixtures, the Spark exercised the 116 affected modules at 94725d0. Of those 744 tests, 693 passed and 51 skipped. These counts overlap. Changed the original edit test to write its scratch tables in a test directory so a shared dataset can stay read-only. Both edit checks passed with the original measurements.
