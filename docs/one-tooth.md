@@ -57,3 +57,39 @@ do
   python "$cmd" "$@" --verify
 done
 ```
+
+## Submit before scoring
+
+Lock the training receipts for **both studies** before releasing the joint test probes. Use [the same probes](tooth-combinations.md#submit-both-encodings) for both passes of both studies. Each call below builds the frozen prefix once from the ranked prompts. It reads both sets of saved weights from disk. The prefix, base-model scores and each adapter’s complete digit readouts must agree on the two passes.
+
+```sh
+one_tooth_digest() { shasum -a 256 "$1" | cut -d' ' -f1; }
+obs=$(one_tooth_digest reports/combination-observations.json)
+set -- --fits "$(one_tooth_digest reports/one-tooth-fit-plain.json)" \
+  "$(one_tooth_digest reports/one-tooth-fit-guided.json)" --observations "$obs" \
+  --checkpoints "$CHECKPOINTS"
+job=scripts/workshop/one_tooth_players.py
+for n in 1 2
+do
+  python "$job" "$@" --predict --models runs/one-tooth-plain runs/one-tooth-guided \
+    --output "runs/one-tooth-read-$n"
+done
+python "$job" "$@" --output runs/one-tooth-read-1 --repeat runs/one-tooth-read-2 --verify
+```
+
+Use `--record` before verification to create a fresh commitment. The [public decoder](../src/atompile/one_tooth_actions.py) subtracts the frozen logits in single precision before comparing alternatives in double precision. We check its actions against the training decoder and report how often the resulting drawing was already among the 49 probes.
+
+## Grade the repairs
+
+The scorer requires the two published Tooth Combinations commitments as well as the joint One Tooth predictions. The two studies keep separate scores. Every drawing in the repair set is checked against all signed angular errors and its exact window sum, including the candidates nobody chose. The verification pass reverses the order of placements, bands and phases.
+
+```sh
+set -- --choices "$(one_tooth_digest reports/one-tooth-choices.json)" --observations "$obs" \
+  --related "$(one_tooth_digest reports/combination-choices-physical.json)" \
+  "$(one_tooth_digest reports/combination-choices-ranked.json)"
+job=scripts/workshop/one_tooth_scores.py
+python "$job" "$@" --root runs/combination-tables --verify
+python "$job" "$@" --check
+```
+
+The last command needs the released reports and a CPU. Use `--record` with the private tables to create scores for a fresh run after every submission is fixed. The [scorer](../src/atompile/one_tooth_scores.py) counts a rescue when the additive estimate would have made the independent gear worse and the new decision avoids that loss. It counts an introduced loss when the reverse happens.

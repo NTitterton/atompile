@@ -3849,3 +3849,7 @@ The [ten load-path drawings](load-paths.md#did-a-repeating-shape-emerge-on-its-o
 ## 2026-12-30 · Give the model one tooth to change
 
 [One Tooth](one-tooth.md) narrows the action to keeping the combined gear or revising one position. The 1,024 training cases motivated the experiment. Adding individual effects won 883 times, tied three times and lost 138 times against keeping the gear. The best single repair in hindsight won 1,018 times. All 50,176 drawings matched the signed angular readings on the Spark twice. The trainer passed 26 checks. Two await model training. Keep the joint test observations sealed through both new fits and commit both sets of submissions before grading.
+
+## 2026-12-30 · Lock the one-tooth decision and scorer
+
+The [paired submission and scoring checks](one-tooth.md#submit-before-scoring) passed 42 tests on the Spark, including signed errors across the tooth-15 seam, positions shared with the original probes and missed or clipped angles. Six checks await the fits, commitments and results. The ranked observations are common to both studies. The scorer requires the decisions from both before grading a repair.
