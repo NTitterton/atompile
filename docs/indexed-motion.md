@@ -134,3 +134,18 @@ done
 ```
 
 Use a fresh directory in `TRIALS`. The repeat reverses group order and re-integrates every case. To split the work, set `--start` and `--end` to disjoint half-open ranges within 0–192 for the first two phases only. Each group consists of one timestep, one opening, one drawing and eight starts. Run `record` in place of `verify` with fresh output paths. The final `check` can also run from the reports alone.
+
+## What did the search predict?
+
+The [search history](../reports/motion-search.json.gz) covers 6,656 patterns and 980,992 estimated starts, repeated in the other order on the Spark. Each displayed digit gives the local cut on one of the 16 teeth. The [six direct-test choices](../reports/motion-proposals.json) include four search results and two new controls.
+
+| Selection | Tooth pattern | Estimated passes on both fine steps | Of those, with steady torque | Passed across all four estimates |
+| --- | --- | ---: | ---: | ---: |
+| Primary | `2121011122020131` | 119 | 55 | 116 |
+| Period four | `0110011001100110` | 113 | 50 | 111 |
+| Reverse starts from rest | `1333331022111133` | 110 | 46 | 109 |
+| Extra margin | `3311010333011133` | 116 | 53 | 116 |
+| Equal, control | `0011100033101000` | 113 | 49 | 112 |
+| Mixed, control | `0000000000100000` | 111 | 47 | 109 |
+
+The primary candidate has a predicted advantage of eight starts over repeating cut 0, all in the same 128-start panel. The two **estimated** fine steps are 5 and 1.25 fs. A separate direct calculation at these steps determines whether the improvement survives. Only the first pattern can win the registered comparison.

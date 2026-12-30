@@ -4455,3 +4455,7 @@ The [vote](return-exchange.md#which-edits-did-the-models-choose) produced one sh
 ## 2026-12-30 · Compare 29 players on seven events
 
 [Machine Practice](machine-practice.md#what-did-the-models-get-right) now includes the answer key, grades, sample files and offline review. Sectors self-play scored 0.488 on Exchange versus 0.333 for GPT-OSS base and 0.780 for the engineering rule. Inkling missed every failed start while GPT-OSS missed every successful one. Checked the command-line examples and matched the review against the Python scorer for six saved attempts. Passed 75 checks with the table export pending.
+
+## 2026-12-30 · Choose an irregular sixteen-tooth pattern
+
+[Searching the launch estimates](indexed-motion.md#what-did-the-search-predict) nominated a pattern estimated to pass 119 of 128 starts. Repeated 980,992 estimated starts in the other order. All six choices are frozen before the direct motion tests. Passed 33 checks with one pending measurement.
