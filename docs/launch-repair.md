@@ -154,3 +154,24 @@ done
 ```
 
 Use `record` only when first creating a report. The last `verify` command uses the archived masks, scores and proposals. It needs no live checkpoint or new integration.
+
+## Repeat the committed proposals with shorter steps
+
+Use the full grid at maximum steps of 5 fs and 1.25 fs. For every new draft and the familiar uniform drawing, run the unchanged drawing, the table choice and the mean-log-probability self-play choice. Where both designers choose the same repair, integrate it once per pass and give both the same result. Rebuild the full assembly for each inertia. Reverse the traversal of the drawings, step limits and starts. Compare the entire trace digest and both masks for every configuration.
+
+Count only the starts that pass at **both** steps. For example, two runs with different sets of 117 passing starts would score less than 117 on this rule. Repeat the fallback decision based on these paired counts. Retain the signed difference if the proposal is worse. Check how many changes that would have been accepted at 20 fs would make things worse here. The original 20 fs test remains the primary comparison. Between these tests, the field grid, timestep, inertia calculation and scoring rule all change together.
+
+```sh
+fine=scripts/workshop/launch_refinement.py
+for phase in measure repeat
+do
+    python "$fine" "$phase" --picks "$picks" --fields "$FIELD" --root "$FINE" --workers 4
+done
+grade=$(sha256sum reports/launch-repair.json | cut -d' ' -f1)
+for phase in record verify check
+do
+    python "$fine" "$phase" --picks "$picks" --grade "$grade" --root "$FINE"
+done
+```
+
+Set `FINE` to a new folder separate from both the training runs and the fields. The measurements depend only on the submissions. Joining them with the primary comparison requires the published 20 fs grade. Use `check` alone to score the archived fine masks.

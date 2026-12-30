@@ -4675,3 +4675,7 @@ The [joint grade](compact-drive.md) pairs the same CAD drawings at each spacing 
 ## 2026-12-30 · Balanced Gears release checks
 
 Built [Balanced Gears](balanced-gears.md) with 1,842 saved states and 17,155,476 atom records. The package keeps incomplete paths and all 768 compact launches. The Spark rebuilt all five sets of static grades, including 28 matched interiors. The local copy passed the same 256 file digests.
+
+## 2026-12-30 · Check repairs at shorter steps
+
+The [launch repair comparison](launch-repair.md) now has a second test. Count a start only if it passes with both 5 and 1.25 fs steps. Rebuild the moments of inertia from the atoms. Keep all failed edits and report any gains that disappear. The original primary measure stays fixed.
