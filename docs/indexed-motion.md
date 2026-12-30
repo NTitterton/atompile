@@ -28,3 +28,11 @@ done
 ```
 
 Use `record` before `verify` to create a new receipt in a checkout without one. A repeat verifies the node arrays directly against the first pass. It never substitutes original readings for a missing repeat.
+
+## Let the input shaft accelerate
+
+The [screening integrator](../src/nanollm/workshop/indexed_motion.c) interpolates **one potential energy** and calculates both torques from that energy. At each node, `∂U/∂q = b τout − a τin` and `∂U/∂e = −b τout`. Scale both slopes into grid units, estimate the mixed derivative by averaging the two finite differences and interpolate with a bicubic Hermite polynomial. Join the final input pitch to the first. Recover the transverse force from the balance of both torques over the shaft spacing. Interpolate the other two force components and minimum normalized separation bilinearly.
+
+The gear starts from an engagement computed with the prescribed load for a moving start or zero load for a cold start. Use the original symmetric split of acceleration, rotation and viscous drag. With a speed controller, follow the prescribed input motion, including the ramp from rest. With constant input torque the driver starts from rest or at nominal speed and thereafter accelerates in response to the contacts. Stop an estimate outside the sampled ±0.35 tooth or at a normalized contact distance below 0.62. The scoring limit on tracking error is 0.30 tooth.
+
+To test the implementation we replaced the contact energy with `50 e²` in eV. The two shafts should turn uniformly when started at the nominal speeds with the gear already carrying its load. The [tests](../tests/test_indexed_motion.py) require the average delivered torque to agree with 925 pN nm within 0.004 pN nm on both motors in either direction. They also compare the torques to numerical derivatives of a periodic potential across the seam and reverse the launch order. These tests describe the equations and their implementation. The response of the real drawings is a separate check.

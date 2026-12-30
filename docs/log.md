@@ -4311,3 +4311,7 @@ The [Edge Trimming search](edge-trimming.md#follow-a-chain) recovered 24 removab
 ## 2026-12-30 · Test a way to screen moving gears
 
 [Indexed Motion](indexed-motion.md) uses the nine earlier mixed-tooth drawings for development. Decompose each pose into the common atoms and the alternatives at each active tooth. On the Spark the largest scaled error at four input angles in the grid check was below 1.7 × 10⁻¹² across 701 lags per angle. Of 23 tests, 22 passed and one needs the full grid. Calibration and search selections will precede new launch measurements.
+
+## 2026-12-30 · Verify the motion estimate on a spring
+
+The [new screen](indexed-motion.md#let-the-input-shaft-accelerate) passed the powered spring, energy derivatives, periodic seam and reversed launch checks on the Spark. The prescribed-speed motor and the steady torque motor both returned 925 pN nm within 0.004 pN nm on the warm spring check. Of 27 tests, 26 passed and one needs the complete contact grid. No design was selected by that check.
