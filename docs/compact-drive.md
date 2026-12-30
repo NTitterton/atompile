@@ -6,7 +6,7 @@
 
 Start with the [published geometry list](../reports/balanced-rim-plan.json). Keep the 975 follower profile, a swept diameter of 10.4155 nm, and the same S8 driver. Count both gears and all hydrogen. Require at most 82.5% of 136,335.168 Da, with the follower center within 0.05 Å of both the shaft and the intact reference center. Check the individual tooth and interior edits as well.
 
-Use **CD** as a reference. These were the two [restored carbon chains](five-chains.md#how-many-chains-were-necessary) that gave the lightest passing subset with the larger rim. On the new rim this same repair meets the geometric limits. The new load results are unknown. Choose two challengers among the 17 eligible bodies outside the original five-chain subsets.
+Use **CD** as a reference. These were the two [restored carbon chains](five-chains.md#how-many-chains-were-necessary) that gave the lightest passing subset with the larger rim. On the new rim this same repair meets the geometric limits. The load results were unknown at selection. Choose two challengers among the 17 eligible bodies outside the original five-chain subsets.
 
 | Drawing | Rule | Pair mass (Da) | Offset from shaft (Å) | Spring coefficient (Å²) | Follower inertia (Da nm²) |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -74,3 +74,9 @@ None of the three gears met the 64-start requirement. Moving the shafts 0.218 nm
 At the larger spacing, 35 of the 96 speed-driven starts ended in collisions at each timestep. All 61 that finished missed the clearance, phase and support requirements. At the closer setting every speed-driven start finished. All 37 failures there missed the clearance requirement and 25 also exceeded the support limit. On torque drive at the closer setting, 88 of 96 missed the settling requirement at 5 fs and 91 of 96 at 1.25 fs. These counts include starts with several faults. No start failed the energy cap alone.
 
 The [launch report](../reports/compact-drive-motion.json) and [all raw starts](../reports/compact-drive.json.gz) cover 768 launches and 245,241,083 integration steps per pass. The reverse group order reproduced all records exactly. Even a perfect result in the separate bending test would leave every drawing short of the joint target.
+
+## Does any drawing meet both requirements?
+
+**CD alone passed the static test.** Its peak twist was 39.91450 millidegrees. Light reached 40.67279 and Stiff reached 40.09227, both beyond the 40 millidegree limit. CD's best 21 starts out of 64 came entirely from speed control at the closer setting. Even counting the speed drive on its own leaves eleven missed starts.
+
+The [joint score](../reports/compact-drive.json) leaves guaranteed torque **undefined** for each drive and mounting. A missing qualification at the tested brake setting does not tell us the largest brake setting the gear could handle. The two tests use the same drawing with separate mechanical assumptions. They tell us nothing about simultaneous flex and motion.

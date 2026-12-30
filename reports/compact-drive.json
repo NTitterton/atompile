@@ -1,0 +1,76 @@
+{
+  "version": "compact-drive-1",
+  "plan": "336420905e661ba8be9956e2945b0696353d383c3c0d8f79ef8c6f4ba4c065bc",
+  "motion": "b7adb2da51b8055d8755e92dc011a92587b6c71f44ec0ca110e59bc8fe305590",
+  "balance": "0416df34083b991b019b3a32a6098d3e2918b6868c3acf08a75cf7accf63825f",
+  "drawings": {
+    "light": {
+      "mass_mDa": 112304655,
+      "compliance": "failed",
+      "peak_mdeg": 40.67279037934952,
+      "mounts": {
+        "fixed": {
+          "speed": null,
+          "torque": null,
+          "both": null
+        },
+        "closer": {
+          "speed": null,
+          "torque": null,
+          "both": null
+        }
+      }
+    },
+    "CD": {
+      "mass_mDa": 112412754,
+      "compliance": "passed",
+      "peak_mdeg": 39.91449949178565,
+      "mounts": {
+        "fixed": {
+          "speed": null,
+          "torque": null,
+          "both": null
+        },
+        "closer": {
+          "speed": null,
+          "torque": null,
+          "both": null
+        }
+      }
+    },
+    "stiff": {
+      "mass_mDa": 112474825,
+      "compliance": "failed",
+      "peak_mdeg": 40.09227099899948,
+      "mounts": {
+        "fixed": {
+          "speed": null,
+          "torque": null,
+          "both": null
+        },
+        "closer": {
+          "speed": null,
+          "torque": null,
+          "both": null
+        }
+      }
+    }
+  },
+  "winners": {
+    "speed": {
+      "eligible_mountings": 0,
+      "guaranteed_pN_nm": null,
+      "designs": []
+    },
+    "torque": {
+      "eligible_mountings": 0,
+      "guaranteed_pN_nm": null,
+      "designs": []
+    },
+    "both": {
+      "eligible_mountings": 0,
+      "guaranteed_pN_nm": null,
+      "designs": []
+    }
+  }
+}

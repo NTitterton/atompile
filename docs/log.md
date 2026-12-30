@@ -4663,3 +4663,7 @@ Fixed a separate exploratory test of edits 16, 19, 20 and 87. The [four exceptio
 ## 2026-12-30 · A compact static pass
 
 [Balanced Rim](balanced-rim.md) completed both traversals and independent checks for 68 drawings. Four passed. Only CD passed within both the 82.5% mass cap and 0.05 Å shaft limit. It weighs 112,412.754 Da as a pair, with a 39.91450 millidegree peak. Six trials remained unresolved.
+
+## 2026-12-30 · A static pass can still miss most starts
+
+The [joint grade](compact-drive.md) pairs the same CAD drawings at each spacing with the completed compliance tests. CD, the sole bending pass of these three, passed 21 of 64 starts at its better spacing. None qualified for guaranteed output.
