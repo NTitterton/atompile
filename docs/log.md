@@ -3917,3 +3917,7 @@ The published [calibration formula](service-loads.md#frozen-operating-points) yi
 ## 2026-12-30 · Map the far side of a released gear
 
 Rebuilt [the eight poses under load and eight after release](rim-recovery.md#one-large-shift) from the full public Rim Responses download on the Spark. At +1,000 pN nm in sector 0 on `fixed.240317.0420.D`, the opposite sector retained 71.1% of the total squared motion from the initial zero. The figure uses fixed length and displacement scales and keeps the sites in drawing order. Two builds agreed. All 39 focused tests passed. Checked both sectors and all torques in the offline viewer, including a close view without hydrogen.
+
+## 2026-12-30 · Give two gears the same preparation
+
+Following the unresolved free-cut zero, registered a [matched comparison](conditioned-rim.md) on two existing gears. Use the release following the first negative opposing pair on each. Keep the same shafts and fields, all ten loads and the same recovery requirements. The experiment asks if the stiffer design changes between a pair of contacts and a distributed load. On the Spark, checked both initial releases against new force evaluations before taking any new measurements. Passed 37 focused checks, with two waiting for results.

@@ -1,0 +1,30 @@
+{
+  "version": "conditioned-rim-1",
+  "inputs": {
+    "reports/opposed-loads-plan.json": "8f48bbe30e7a1acd515cfe9028d7137ff294f4bd4b399d46a6a4482b71917410",
+    "reports/opposed-loads.json": "70849d564d99234eea703c3e00a4c5b6960774a1ad9279c1f773e9e971f787b2",
+    "reports/opposed-loads.json.gz": "8adb164507390bdc0f62fbd18e199451a1850cba772d6f4f35c40cbeafd13df7",
+    "src/atompile/opposed_loads.py": "f131a8f377b7f8943f30e9ca73755fd8e27eda521b8fc1665455bdf7321d6212",
+    "scripts/workshop/opposed_loads.py": "6577156e752d2aa57ee8d73232b5f21732d4ca0392d37c6f911e494364852b2d",
+    "src/atompile/conditioned_rim.py": "9d8b46d8a38b0b526023e009072acf18694f868d3652dca62d34ed16a67bf4b5",
+    "scripts/workshop/shared_cycles.py": "a7eb752c692ed54f3709f8f7228468d39792d146e9ded184ca30102743f7e9b0",
+    "src/atompile/shared_states.py": "da5c8fca62f81709112575c73c983d3536f640acbd3b2dcfa5d297f30ecc1e0f",
+    "src/atompile/free_states.py": "9ead6f76d54400cc7897d44d0586a59322f2b03d815b80c8b999d825f140bd0d",
+    "src/nanollm/workshop/sector_forces.py": "7147368c61277630f3c6aa63cfdc4d801a2f55b9230785bd3c3a48f7ed417262"
+  },
+  "bodies": [
+    "spring-ring",
+    "updated-240318"
+  ],
+  "pulse": "04.-1000",
+  "starts": {
+    "spring-ring": "4e4cfd0d77effed1ea8c67dd39b2ae3814ab7f6017de065fcadecdf232ea2fdc",
+    "updated-240318": "ee7dc63b2d34b521a82595416e0e2577e7ad8e58420391f57e240c6605056bc1"
+  },
+  "tie_mdeg": 0.01,
+  "reason": "The free-cut gear had no acceptable initial zero. A negative load produced an intact equilibrium at every location. Use the negative push on the first opposing axis for both gears. This follow-up uses known results to set the initial condition and leaves the original failure in place.",
+  "reference": "Start exactly at the recorded release after the 0 and 4 push. Keep site ordering, bonds, fixed hub, force vectors, original drawing and the preconditioner. Recalculate forces and reset only the relative shift and maximum distance from the new zero. Require the saved state to be intact and converged. Do not further minimize or select a different start.",
+  "schedule": "Repeat the ten pushes and releases from Opposed Loads at 1000 pN nm, each starting from the new zero. Traverse both gears, signs and locations in reverse order the second time. Require an exact replay including the arrays.",
+  "prediction": "If all signed responses are positive in their loading directions and all return to the prepared zero, the repeated openings should have the smaller maximum deflection over the eight opposed tests and free cuts the smaller maximum over the two spread tests. Use free minus repeated as the gap. Differences up to 0.01 millidegrees inclusive count as ties. A missing or invalid point, a nonpositive deflection or a failed return prevents ranking the affected group. Also compare each pair separately.",
+  "grading": "Keep the 20 to 40 millidegree inclusive band and standard recovery checks for each push, including every failure. Compare the ten angles before and after preparation on the repeated gear to quantify drift. The stiffness comparison is independent of band eligibility. Preparation does not count as a winning submission."
+}
