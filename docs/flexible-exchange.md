@@ -130,3 +130,22 @@ Omit `--verify` to generate the first audit in a new checkout.
 The [published selections](../reports/flexible-exchange-plan.json) cover all six methods on each gear. Of the 36 submissions, 30 give distinct edited gears. In three of the six cases self-play and the uniform opponent proposed the same trade. On `fixed.240319.0488` all three trained designer families proposed the same change. Count each agreement in the per-method totals and once in the number of physical tests.
 
 The three self-play seeds agreed unanimously on one gear. On three gears two seeds picked the same change. On the remaining two, the summed scores broke the tie. Those decisions use only the original list. The [order check](open-exchange.md#does-the-order-of-choices-matter) applies separately to the complete spring test.
+
+## Which changes survived the flexible test?
+
+**Seven of 30 distinct edits passed.** The self-play designers found two successes in six attempts. Estimate found one. The unmodified GPT-OSS checkpoint, supervised designers and linear rule each found two. These six familiar drawings give us individual cases to inspect. We have no evidence here of a general self-play advantage.
+
+| Method | Spring model, both tested sectors | Spring model, all eight | Flexible, all four stiffness checks | All eight releases returned | Passed both flexible requirements |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Unmodified GPT-OSS | 0 | 0 | 2 | 5 | 2 |
+| Supervised | 0 | 0 | 2 | 6 | 2 |
+| Uniform opponent | 0 | 0 | 1 | 4 | 1 |
+| Self-play | 0 | 0 | 2 | 5 | 2 |
+| Estimate | 5 | 4 | 1 | 4 | 1 |
+| Linear | 4 | 4 | 2 | 6 | 2 |
+
+On the first drawing the parent changed shape on release. The self-play proposal `0-0213` returned on all eight attempts. Its smallest measured stiffness increase was **2.41%**. Supervision proposed a different successful edit. The second self-play success, `2-0136`, had a minimum stiffness increase of **4.99%** (rounded). All three trained methods chose that same edit. On the fifth drawing the engineering rules agreed on `4-0021`, which passed where every GPT-OSS submission missed. Among the five parents that returned to start, self-play and Estimate each succeeded once.
+
+The two tests often disagreed. Of eight distinct edits that passed the spring screen on the two measured sectors, just two passed the flexible test. Five others passed the flexible test after missing that screen. These counts describe a deliberately selected set of proposals. One base-model edit had an unresolved loaded state. We kept it as a failure. Static AIREBO tests with the hub fixed leave sustained motion and operation in a transmission untested.
+
+See [every method and drawing](../reports/flexible-exchange.json) and the [repeated measurement records](../reports/flexible-exchange.json.gz). The trials were measured and repeated on the same Spark.
