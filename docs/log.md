@@ -5732,4 +5732,8 @@ The new parents and their 98,304 edits cover 100,352 distinct rotation classes, 
 
 ## 2026-12-31 · Release Neighbor Players for independent use
 
-Published [Neighbor Players](https://huggingface.co/nicktitterton/nanollm/tree/neighbor-players) as a research edition. The Spark downloaded all 12 adapters anonymously and checked every byte against the export receipt. The 25,600 training scores and the step histories match for all three seeds. Two evaluations in opposite orders from the private originals reproduced the decisions and digit scores. The public catalogue passes on desktop and mobile widths.
+Published [Neighbor Players](https://huggingface.co/nicktitterton/nanollm/tree/neighbor-players) as a research edition. The Spark downloaded all 12 adapters anonymously and checked every byte against the export receipt. The 25,600 recorded predictions across all policies match. The three training histories also reproduce. Two evaluations in opposite orders from the private originals reproduced the decisions and digit scores. The public catalogue passes on desktop and mobile widths.
+
+## 2026-12-31 · Reconstruct the Centered Players archive
+
+Rebuilt the training and repeated repair decisions for the three-attempt study. Both orders reproduced the stored 5,083 predictions and 262,752 action logits on the Spark. All 38 selected tests passed. Also corrected the Neighbor Players description above. The count of 25,600 includes held-out predictions from additional controls.

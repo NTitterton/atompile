@@ -1,0 +1,30 @@
+{
+  "model": "556630fa8a5cc9928d07a01c78df48b62c77ad3624991b5085d4c57a00b87205",
+  "choices": [
+    "b610f0124601c68eb7f383764258165e394127efd81838959f6ccfcfaa1b0f95",
+    "725bdc24b355c40014b9aced2fc7a5c2095674291b38f03c0e4ddaadec57c6cf",
+    "75cc0b36d88ffc315bda0359a7786a75c2b6ddb5cdd2638d697f65a4980ed7f7"
+  ],
+  "cases": {
+    "first": {
+      "prefix": "b7ad468fc2aec0bb89e0aa563273876bdbae834363475fd642eb06751677a3d6",
+      "inputs": "3a987fd3d1f1ed9bfe800e809c1e7ea2063a4b9589f5b645fb75342743187361",
+      "questions": 128
+    },
+    "second": {
+      "prefix": "717f5535473c04238121d48db4e4cd2b55001aed8b6c375c93d1f9bd856dd4ad",
+      "inputs": "dac956ea1091529af59f2d1d4d2639f7b47ad009cc325b73b381433cbca977e2",
+      "questions": 132
+    },
+    "third": {
+      "prefix": "d4c2ca1c9796b995e86857d66b0a939f1d3e6d7e321160b07878991a8f5fb41e",
+      "inputs": "487efa30a2657cb15aae172ddb55efe8158fe93a04365aef605be4503b37d8dc",
+      "questions": 131
+    }
+  },
+  "predictions": 5083,
+  "logits": 262752,
+  "example": "f4cac6458e2583f03c7b2965c6e1ba4f3a81c70c325127ff137e22bac6bf16f1",
+  "package": "d9334023f5914c93c575a04ef353b2bbda6dded8def0d6539610596759e003db",
+  "script": "9659682607cf05102afb530259346fe084739c455f35e4c9d9a696d513307612"
+}
