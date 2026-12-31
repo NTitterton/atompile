@@ -19,6 +19,20 @@ The primary contrast here is the change in strict wins for the protected self-pl
 
 A wording effect would show sensitivity to this pair of instructions. It would not establish whether the model can follow arbitrary task descriptions or design a different machine family. All outcomes are from the same 20 fs rigid-body screen.
 
+## How often did the new words change a choice?
+
+The protected self-play ensemble changed **364 of 2,048** decisions when we asked it to keep every working start. Its new choices differed from the fixed statistical prior on 790 drafts. Changing the requested goal changed what the model did. Whether the new choices worked better is a separate test.
+
+| Player | Different from its original choice | Different from the fixed prior |
+| --- | ---: | ---: |
+| Base | 1,362 | 2,000 |
+| Earlier centered league | 257 | 2,033 |
+| Protected supervision | 111 | 308 |
+| Uniform opponent | 387 | 774 |
+| Protected self-play | 364 | 790 |
+
+The [choices](../reports/keep-every-pass.json) and [raw scores](../reports/keep-every-pass.json.gz) cover only the real reports. The independent GPU passes took 1,651 and 1,685 seconds of recorded inference time on the Spark and reproduced all 1,769,472 scores. The simulator ran separately during inference. We published these decisions before reading the alternative grades.
+
 ## Repeat the comparison
 
 Follow the [protected training and input preparation](protected-starts.md#repeat-the-experiment). Use a fresh directory `TEXT`. Set `NET` to the previous centered weights, `TRAINED` to the protected ones and `CK` to the checkpoint root. Use `record` before `verify` and `grade` before `regrade` only when creating new records.

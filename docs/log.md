@@ -5653,3 +5653,7 @@ All 20 codes produced distinct 136-token inputs from the same tokenizer and base
 ## 2026-12-31 · Some atomic positions depend on preparation
 
 The Spark finished both passes over Move 42 and reproduced the available fixed-angle measurements. Three of 64 poses missed the prepared clearance threshold. Of 61 valid prepared endpoints, 55 had a usable earlier result. All sites agreed within 0.001 Å on 42 pairs. The greatest difference was 0.427 Å, while no absolute force difference exceeded 0.01871 nN. The 36 checks passed.
+
+## 2026-12-31 · Ten changed tokens moved 364 self-play choices
+
+Replayed the four groups of 512 on the Spark in reverse order and recovered all 1,769,472 raw scores. Compared with their original choices the base changed 1,362, earlier league 257, supervised 111, uniform 387 and protected self-play 364. The simulation ran concurrently and finished during the pause. These actions were fixed before reviewing any alternative grades. Fifteen checks passed and two await grades.
