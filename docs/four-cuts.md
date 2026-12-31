@@ -62,6 +62,32 @@ The [candidate list](../reports/four-cuts-list.json) contains the 20 markers, 45
 
 Every nomination includes path 15, the eight carbons numbered 1858, 1859, 1865, 1869, 1877, 1878, 1882 and 1887 in the original drawing. The [full record](../reports/four-cuts-choices.json) contains the votes of each seed and the two letter logits behind each score. The 28 selections leave **11 distinct wheels** for the signed load tests. Both GPU traversals produced the same hidden states by digest and the same 400 logits.
 
+## Did any nominated wheel qualify?
+
+**No.** The four-cut self-play wheel made the weight target but passed **six of eight** signed loads. Both misses were on diameter 2–6. It twisted **40.306** and **40.296 millidegrees** there. Every direction returned after release. The fitted spring estimate put its worst twist at 41.551 millidegrees.
+
+At exactly the same mass the spring search also passed six tests and returned eight times. It predicted a lower peak of 41.238 but measured a higher peak of **40.593**. The self-play choice came closer to passing than the spring choice in this static calculation. Its prior, supervised and uniform-opponent counterparts chose the same gear.
+
+| Chains removed | Pair mass, Da | Passes of 8 | Credited returns | Largest resolved twist, millidegrees |
+| --- | ---: | ---: | ---: | ---: |
+| 15 | 122,196.375 | 7 | 7 | 39.816 † |
+| 0, 15 | 122,098.271 | 6 | 8 | 40.201 |
+| 13, 15 | 122,098.271 | 3 | 4 | 55.310 |
+| 15, 16 | 122,098.271 | 6 | 8 | 40.269 |
+| 0, 3, 15 | 122,000.167 | 6 | 8 | 40.737 |
+| 8, 13, 15 | 122,000.167 | 6 | 8 | 40.671 |
+| 8, 15, 16 | 122,000.167 | 6 | 8 | 40.748 |
+| 4, 7, 14, 15 | 121,998.151 | 4 | 6 | 56.979 ‡ |
+| 4, 10, 13, 15 | 121,998.151 | 6 | 8 | 40.593 |
+| 4, 10, 15, 16 | 121,998.151 | 6 | 8 | 40.718 |
+| 9, 10, 15, 19 | 121,998.151 | 6 | 8 | 40.306 |
+
+† One positive 3–7 load on the single cut did not resolve. Refinement stopped on bad local curvature with a force norm of 0.001966 eV/Å. Its release resolved, but the loading point did not qualify for a credited return. The seven valid twists stayed in range. The calculation left the eighth twist unconfirmed.
+
+‡ The positive 2–6 load for the four-cut base choice stopped on a displacement or coordinate guard. There is no valid twist or release from that attempt. The table retains both incomplete trials in the denominator.
+
+In total **62 of 88** tests passed, 81 earned a return and 86 supplied a valid loaded twist. Reversing the order on the same Spark reproduced the complete [records](../reports/four-cuts.json.gz), including all 185 saved states. The [aggregated scores](../reports/four-cuts.json) preserve the code and input digests. These 11 nominations leave 196 eligible choices open. The [full comparison](all-cuts.md) keeps the original nominations fixed.
+
 ## Rebuild the list
 
 Use a checkout with the [published six-carbon repair](../reports/trim-exchange.json) and the [CPU environment](../AGENTS.md#checks). Start with the same unmodified parts. The full spring comparison needs NumPy and SciPy. It needs neither a GPU nor new force measurements.

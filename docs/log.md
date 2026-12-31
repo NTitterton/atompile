@@ -5785,3 +5785,7 @@ While the original nominations were repeating, set the question for the full 207
 ## 2026-12-31 · A changed ranking with the same shortlist
 
 All 64 first choices matched and the remaining 196 geometries and spring problems passed the input check. The Spark passed 55 tests with three still waiting for completed runs. In the group of 83 four-cut wheels, self-play moved 64 ranks relative to its prior. The first change came at 13. The two methods must tie on the best of four. Keep that comparison and the registered wider budgets unchanged.
+
+## 2026-12-31 · No four-cut nomination passed all loads
+
+All 185 saved states repeated in reverse order on the Spark. The 11 nominated wheels earned 62 of 88 signed passes and 81 credited returns. The 121,998.151 Da self-play choice passed six and returned eight times. Positive and negative 2–6 loads exceeded the twist limit. Keep one stopped job and one unresolved load in the count. The grade test fixture now supplies the registered load level and rejects a wrong level. The solver and scoring rule are unchanged. The combined tests passed 57 with just the expanded force panel pending.

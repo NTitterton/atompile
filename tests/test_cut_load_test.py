@@ -94,6 +94,7 @@ def test_full_grade():
         (),
         dict(
             mode="check",
+            level=run.old.LEVEL,
             plan=doc["picks"],
             source={
                 k: doc[k]
@@ -113,3 +114,6 @@ def test_full_grade():
     panel, choices = run.vote.locked(args.plan)
     info, _ = run.geometry(panel, choices)
     run.archive(args, info)
+    args.level = "unregistered"
+    with pytest.raises(ValueError, match="reassigned"):
+        run.archive(args, info)
