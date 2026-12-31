@@ -2,9 +2,13 @@
 
 How much more carbon can you remove before a wheel twists too far? Once it does, can moving a short chain restore its stiffness without adding mass? The [higher-load study](trim-service.md) tests thirteen unique trims. The [repair study](trim-exchange.md) moves carbon on two of those trims. Each row uses the original tooth profile 963.
 
-This edition is being prepared. The examples below use the completed release.
-
 ## Compare the five methods
+
+Get the [public trim-repairs tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/trim-repairs) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py trim-repairs
+```
 
 For the smallest transfer, obtain just `decisions/selected`. Two parents times five methods give ten rows. Some methods nominated the same change. Across both parents there are seven distinct child drawings.
 

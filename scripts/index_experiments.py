@@ -5422,6 +5422,117 @@ def atombench(folder, reports, record, receipt):
         raise ValueError("Changed prompt-only benchmark")
 
 
+def trim_repairs(folder, reports, record, receipt):
+    rules = ("five-loads", "service-motion", "trim-service", "trim-exchange")
+    docs = (
+        "service-loads",
+        "service-loads-plan",
+        "trim-service-plan",
+        "trim-exchange-plan",
+        "trim-exchange-choices",
+        "trim-loads",
+        "trim-exchange",
+        "service-motion",
+        "trim-drive",
+        "trim-service",
+    )
+    paths = {
+        **{"rules-" + k + ".json": Path("configs") / (k + ".json") for k in rules},
+        **{k + ".json": reports / (k + ".json") for k in docs},
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k + ".json.gz": digest(reports / (k + ".json.gz"))
+        for k in ("trim-loads", "trim-exchange", "trim-drive", "service-motion")
+    }
+    scripts = rebuild_digests("""
+        atompile.trim_repairs atompile.trim_scores atompile.trim_transfer atompile.trim_exchange atompile.trim_service atompile.edge_trimming atompile.return_exchange atompile.open_exchange atompile.single_choices atompile.single_chains nanollm.workshop.service_archive atompile.gear_service atompile.crossed_scores atompile.crossed_gears atompile.service_motion atompile.tooth_motion atompile.motion_trials atompile.five_loads atompile.brake atompile.service_loads atompile.tooth_launches atompile.indexed_motion atompile.load_tables atompile.limit_states atompile.rim_limits atompile.rim_signals atompile.gear_states atompile.shared_states atompile.free_states nanollm.workshop.limit_rows nanollm.workshop.signal_rows nanollm.workshop.five_loads nanollm.workshop.body_cuts nanollm.workshop.crossed_teeth nanollm.workshop.mixed_teeth nanollm.workshop.small_rim nanollm.workshop.body_archive nanollm.workshop.signal_archive nanollm.workshop.elastic_archive nanollm.rival.package nanollm.gears.turn_live
+    """)
+    proof = read(reports / "trim-repairs-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/trim_repair_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/trim-repairs.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong trim-repairs inputs or release identity")
+    test = read(reports / "trim-service.json")
+    loads = read(reports / "trim-loads.json")
+    repair = read(reports / "trim-exchange.json")
+    motion = read(reports / "trim-drive.json")
+    earlier = read(reports / "service-motion.json")
+    n = len(test["selected"])
+    counts = dict(
+        plans=dict(settings=14),
+        rotors=dict(geometry=21),
+        trials=dict(trims=13, repairs=7),
+        loads=dict(trims=104, repairs=56),
+        options=dict(offers=247),
+        decisions=dict(selected=10),
+        compliance=dict(middle=20),
+        launches=dict(trims=256 * n),
+        paired=dict(trims=128 * n),
+        scores=dict(middle=3 * n),
+        states=proof["states"],
+    )
+    states = sum(proof["states"].values())
+    if (
+        proof["counts"] != counts
+        or proof["launches"] != 256 * n
+        or proof["rotor_atoms"] != 206974
+        or not 2 <= n <= 13
+        or not 0 < proof["states"]["trims"] <= 221
+        or not 0 < proof["states"]["repairs"] <= 119
+        or set(proof["states"]) != {"trims", "repairs"}
+        or not 10091 * states <= proof["atom_records"] <= 10169 * states
+        or proof["primary"] != loads["decision"]["passes"]
+        or proof["selected"] != test["selected"]
+        or proof["selected"] != loads["decision"]["drive"]
+        or proof["repaired"] != repair["decision"]["repaired"]
+        or repair["decision"]["distinct"] != 7
+        or repair["picks"] != sources["trim-exchange-choices.json"]
+        or repair["parent_report"] != sources["trim-loads.json"]
+        or test["sources"]
+        != {
+            "reports/" + k + ".json": sources[k + ".json"]
+            for k in ("service-motion", "trim-drive", "trim-loads")
+        }
+        or test["plan"] != sources["trim-service-plan.json"]
+        or any(v["plan"] != test["plan"] for v in (loads, repair, motion))
+        or motion["archive"] != raw["trim-drive.json.gz"]
+        or earlier["archive"] != raw["service-motion.json.gz"]
+        or loads["raw"] != raw["trim-loads.json.gz"]
+        or repair["raw"] != raw["trim-exchange.json.gz"]
+        or set(proof)
+        != set(base)
+        | {
+            "dataset",
+            "counts",
+            "primary",
+            "repaired",
+            "selected",
+            "states",
+            "atom_records",
+            "rotor_atoms",
+            "launches",
+        }
+    ):
+        raise ValueError("Changed trimmed drawings or repairs")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -5437,6 +5548,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "trim-repairs": read(reports / "trim-repairs-dataset.json"),
         "atombench": read(reports / "atombench-dataset.json"),
         "open-exchange": read(reports / "open-exchange-dataset.json"),
         "gear-service": read(reports / "gear-service-dataset.json"),
@@ -5584,6 +5696,7 @@ def index(root, reports):
         root / "open-exchange", reports, records["open-exchange"], out["open-exchange"]
     )
     atombench(root / "atombench", reports, records["atombench"], out["atombench"])
+    trim_repairs(root / "trim-repairs", reports, records["trim-repairs"], out["trim-repairs"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

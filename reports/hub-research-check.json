@@ -1,5 +1,5 @@
 {
-  "registry": "fed316c5a4eb09d85e9f9b548953777f456735f5a7c08bd2b8fa16869865079d",
+  "registry": "44a5107523073476c85d01c616ec96c1b4afe080056f9dcfa542ee531bf3dac4",
   "script": "d4d57dc7ee5b8ac02f70111a7a6fc53bfa4d475bb7517421c0e869a44aa65f37",
   "checks": {
     "robust": {
@@ -90,6 +90,16 @@
       "git": 11,
       "lfs": 4,
       "manifest": "62d745f65e42ffc1e3ed30f3c826469e0f3a53eb70c66c471abd30844250dd9e",
+      "license_file": "LICENSE.md"
+    },
+    "trim-repairs": {
+      "archive": "a1d5b72b21f8453d1e1d93aa593fdf1b3ce0f8c5",
+      "public": "520f0339b65a4078f6012e44d72445ba7cab41ad",
+      "files": 74,
+      "bytes": 159470216,
+      "git": 19,
+      "lfs": 55,
+      "manifest": "60b5b4cf7f3255ae4009f47965cbdd71d4ec89ec9ad8770177294936a43872d0",
       "license_file": "LICENSE.md"
     },
     "atombench": {

@@ -5177,3 +5177,7 @@ The [results guide](../RESULTS.md#two-ways-to-improve-a-gear) now distinguishes 
 ## 2026-12-31 · Recover Start Repairs without the model
 
 Built the [game tables](start-repairs.md) for 512 training drafts, 128 new drafts and 16 familiar examples. The 32,144 trial rows each preserve a complete start mask. The separate follow-ups keep 712 rows at finer steps and 1,536 individual direct measurements. The public reader recovered the paired difference between self-play and the table, −0.841 starts after fallback. The audit verified 60,690 atom records. The Spark passed all 96 checks with the package supplied.
+
+## 2026-12-31 · Release Trim Repairs for independent use
+
+Published [Trim Repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/trim-repairs) as a research edition. Restored the published tables and checked all 3,441,752 atom records on the Spark. The small download of selected decisions recovered all ten nominations. Replayed the [examples](trim-repairs.md) and confirmed 96 checks. The guide has 71 dataset editions, 323 table descriptions and 925 splits. Its 2,021 tested selections agreed with the download plans and the offline browser at both widths.
