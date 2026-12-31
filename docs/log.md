@@ -5233,3 +5233,7 @@ Published [Bounded Players](https://huggingface.co/nicktitterton/nanollm/tree/bo
 ## 2026-12-31 · Release Start Players for independent use
 
 Published [Start Players](https://huggingface.co/nicktitterton/nanollm/tree/start-players) as a research edition. The Spark downloaded all 12 adapters anonymously. The audit reproduced 1,872 decisions and checked all 512 training updates for each of three seeds against [Start Repairs](launch-repair.md#choose-one-tooth-with-a-trained-player). The largest difference in epoch means was below 4.45 × 10⁻¹⁶. The research index now verifies 5,597 files from 91 editions. All 96 checks passed. The browser tests exercised 938 splits and 2,047 selections at both widths.
+
+## 2026-12-31 · Compare a rising torque with a delayed step at equal impulse
+
+The [five commands](torque-rise.md#did-the-ramp-prevent-any-failures) gave the same 16 of 32 cold starts across all four drawings and both time steps. On move 42, increasing torque over 42 ps lowered mean delivery by 30.26 pN nm on successes relative to an immediate start and 3.01 relative to a 21 ps delay. Every failure still exceeded the shaft limit. Two Spark traversals reproduced all 1,280 attempts and 430,080,000 integration steps each. All 112 focused checks passed.
