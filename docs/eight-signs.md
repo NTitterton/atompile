@@ -62,3 +62,25 @@ sign_plan=705a140eecdd44e1d5dad58e95ebebbbfa6808b1f6e25165f0d86865f2a8fa33
 python scripts/workshop/sign_prompts.py check --plan "$sign_plan" --checkpoints "$CHECKPOINTS"
 python -m pytest -q tests/test_sign_prompts.py
 ```
+
+## Fit and audit both adapters
+
+The [trainer](../src/nanollm/workshop/sign_fit.py) freezes the 35-layer prefix. Each player adapts the last attention block’s query, key, value and output projections at rank 16 with scale parameter 32. This gives **331,776 trainable parameters per player**. Neither the class labels nor the opposing player’s actions enter the text.
+
+For each sign, subtract the frozen difference of the two logits from the adapted difference. Add that change to the spring margin for the forecaster. For the inspector, apply softmax directly to the eight changes. The [game](../src/nanollm/workshop/sign_game.py) computes exact expectations over the eight signs. A gradient stops at the other player’s policy in each objective.
+
+Each seed uses six supervised epochs. Both four-epoch follow-ups begin from those same weights, with new optimizers and identical batch orders. The two branches differ only in which opponent supplies the probabilities. All three seeds together require **924 updates of each player** on 14,784 context presentations. These reuse 88 physical examples.
+
+Set `MODELS` and `SCORES` to two new directories and `CHECKPOINTS` to the parent of the pinned checkpoint. Run the full update on an exclusive GPU in the training environment.
+
+```sh
+sign_tokens=045a37e43b1e129114b967bf5818f32331ae7c78bdabb07357d18980a3677c51
+audit=scripts/workshop/sign_audit.py
+python "$audit" preflight --tokens "$sign_tokens" --checkpoints "$CHECKPOINTS"
+python scripts/workshop/sign_fit.py --tokens "$sign_tokens" --checkpoints "$CHECKPOINTS" \
+    --output "$MODELS" --scores "$SCORES"
+python "$audit" verify --tokens "$sign_tokens" --checkpoints "$CHECKPOINTS" \
+    --output "$MODELS" --scores "$SCORES"
+```
+
+Use `record` before `verify` when creating the receipt. The [replay](../src/atompile/sign_review.py) recalculates all losses and gradients with respect to both raw digit scores in NumPy, using explicit derivatives. It checks the recorded adapter gradient norms for finite values and file digests but does not repeat the backpropagation through GPT-OSS on the CPU.

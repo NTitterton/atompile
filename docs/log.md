@@ -5829,3 +5829,7 @@ The sign archive has 491 passes and 213 failures on the historical tests. Every 
 ## 2026-12-31 · Keep the eight forecasts independent of earlier answers
 
 The 1,136 signed contexts are distinct. The Spark used the pinned GPT-OSS-120B tokenizer to check every 0 and 1 continuation and reversed the groups to reproduce the same receipt. The later queries see the estimates and earlier questions without any intervening decisions.
+
+## 2026-12-31 · Check the adversarial probabilities before fitting
+
+The 88 historical inputs and tokenizer revision passed the Spark preflight. Across supervision and both game branches, separate CPU calculations checked the two losses and score derivatives against the training implementation. The forecaster and inspector use independent adapters.
