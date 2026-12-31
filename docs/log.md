@@ -5869,3 +5869,7 @@ The two-picosecond and steady motor paths on the Spark reproduced the first wind
 ## 2026-12-31 · Reconstruct inspection drawings from two stock rotors
 
 The Spark built the [tooth recipe](tooth-recipe.md) twice. A 28,401 byte index plus a 2,019,467 byte anonymous Gear Bodies download recovered exact element, Cartesian and bond records for all 133 references and 16 additional designs. The first reader assumed every carbon in both parts had four neighbors. The intact S8 lists 864 with three. Its exact stock hash now gates that exception. The sample file round trip matched, 31 tests passed and one awaits submitted decisions.
+
+## 2026-12-31 · Separate the effects of coordinates and inertia
+
+At 81.5 Å changing the moments preserved all 16 starts. Preparing just the follower lost every start. No prepared combination passed three intervals in the [spacing search](shaft-spacing.md#what-changed-when-the-parts-settled). The rule selected 79.5 Å and the nominal angle with five first-interval successes. The Spark repeated all 560 attempts, including controls. The 55 available tests passed and one awaits confirmation.

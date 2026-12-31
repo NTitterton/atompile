@@ -28,10 +28,11 @@ Both stages repeat in reverse order on the Spark. Check the full trace digests, 
 
 ## Repeat the comparison
 
-Use the [native build](../AGENTS.md#checks) and the [same isolated parts](prepared-launch.md). Set `PEAKS` to the verified Peak Contacts directory, `RUNS` to a new working directory and `PICK` to the SHA-256 of `reports/shaft-spacing-choice.json` when the choice is available.
+Use the [native build](../AGENTS.md#checks) and the [same isolated parts](prepared-launch.md). Set `PEAKS` to the verified Peak Contacts directory, `RUNS` to a new working directory and `PICK` to the SHA-256 of `reports/shaft-spacing-choice.json`.
 
 ```sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+PICK=4d6b48ca11b538ef418586ed69d8a29fa7eec62f92a089e1fd59011a41a0bd3e
 spacing() {
     python scripts/workshop/shaft_spacing.py "$@" --root "$RUNS" --folder "$PEAKS" --workers 2
 }
@@ -56,3 +57,20 @@ done
 An early control differed from the historical trajectory at position 2. The first implementation computed the driver moment before rotating the driver into its indexed start. The old integrator computed it afterward. A rigid rotation preserves inertia in exact arithmetic, but the two reductions differed by one unit in the last place. We moved the calculation after registration for every assembly, including both crossed controls. The [integrator](../src/nanollm/workshop/shaft_spacing.py) still uses the same drag coefficient, motor torque, step sizes and boundaries. We kept the requirement for an exact match.
 
 On the Spark the corrected calculation reproduced **32 of 32 trajectories** including all three intervals or an earlier stop. All 16 original starts passed. All 16 with prepared shapes failed. The controls used only the eight even positions at 5 fs.
+
+## What changed when the parts settled?
+
+At 81.5 Å the results followed the geometry. On the eight even positions, replacing the moments of inertia alone preserved every start. Preparing the follower alone was enough to lose all 16. These comparisons identify a problem with contact after preparation. They do not isolate an individual tooth or show that the same failure would occur if the gears could flex under load.
+
+| Coordinates used | Moments used | Passed first interval | Passed all three |
+| --- | --- | ---: | ---: |
+| Original drawing | Original | 16 | 16 |
+| Prepared driver only | Each part's own | 8 | 7 |
+| Prepared follower only | Each part's own | 0 | 0 |
+| Original drawing | Both prepared | 16 | 16 |
+| Both prepared | Both original | 0 | 0 |
+| Both prepared | Both prepared | 0 | 0 |
+
+**None of the 30 settings restored a complete start** with both parts prepared. Only 15 of 480 starts passed their first interval. The [published ranking](../reports/shaft-spacing-choice.json) selects **79.5 Å and the nominal angle** by its first-interval tiebreak. Five starts passed one interval there and all five failed the second. All 16 completed the prescribed motion, but completion alone earns no pass. Peak support reached 10.78 nN against an 8 nN limit.
+
+We keep this choice for the odd positions and for the [separate feedback experiment](prepared-feedback.md). The [recorded trajectories](../reports/shaft-spacing-choice.json.gz) cover 560 attempts and 202,640,012 integration steps per traversal. The reference case with both parts prepared is part of the 30-setting grid. Both traversals on the Spark matched, including the stops.
