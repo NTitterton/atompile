@@ -5325,3 +5325,7 @@ Publish the inference procedure before measuring the new gears. [Each input](thr
 ## 2026-12-31 · Check how a stricter screen would reverse a decision
 
 [The path grader](three-repairs.md#score-the-installed-drawings) counts both newly passing and newly failing starts. A synthetic three-edit path improves on the first screen but ends two starts worse after regrading. The check requires a worse accepted move, a rejected improvement and a tie, with all three original decisions preserved. The Spark passed 55 focused checks, with four waiting for submissions or grades.
+
+## 2026-12-31 · Measure the new starting gears
+
+The Spark measured each of [128 new drafts](../reports/three-repairs-starts-0.json) twice, reversing both the drawing order and the start order on the second pass. All 16,384 launches matched. The starting gears passed 13,485 starts, ranging from 93 to 115 of 128. Forty-two checks passed and three await proposals and measurements.
