@@ -56,6 +56,19 @@ The preparation difference leaves a much smaller change to explain in the availa
 
 The [offline view](gallery-deflection.md#read-the-force-table) shows these forces as Drawing, Isolated and Held. A warning flags references that failed the gap check.
 
+## Did both preparations reach the same shape?
+
+**In 42 of 55 comparable holds, every atom agreed within 0.001 Å.** At the other 13, at least one atom missed that tolerance. The largest shift was 0.427 Å. The support force changed much less. Its largest absolute difference was 0.0187 nN.
+
+| Move 42 peak | Both endpoints available | Every site agreed | Mean force C, nN | Mean force D, nN | Largest absolute energy difference, eV |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Middle | 28 of 32 | 23 | 0.1541 | 0.1550 | 0.03266 |
+| Unloaded | 27 of 32 | 19 | 0.1319 | 0.1326 | 0.03274 |
+
+Of the 64 scheduled poses, three Middle poses had too little clearance on B to start D. All 61 remaining D calculations finished and passed the endpoint checks. C lacked a valid endpoint at six of these poses. Five Unloaded starts failed the initial gap check. The original Middle hold at ID 118 stopped. They remain in the [measurement archive](../reports/prepared-holds.json.gz) with their status.
+
+The [comparison](../reports/prepared-holds.json) reproduced in reverse order. On these fixed angles the starting shapes changed some final coordinates appreciably, even when the forces stayed close. A [moving test](prepared-launch.md) asks a different question. Does preparing the teeth change the launch itself?
+
 ## Reproduce the comparison
 
 Install the [force engine](peak-contacts.md#reproduce-the-contact-check), obtain the [Peak Contacts files](peak-contacts.md#inspect-a-held-contact) and verify the [isolated references](contact-bending.md#repeat-the-comparison). The configuration pins both inputs. Use an empty directory on a machine with sufficient free space for the coordinates. Both calculations use one thread per worker.

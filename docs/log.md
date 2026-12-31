@@ -5649,3 +5649,7 @@ Of 453 candidate sets, 207 passed geometry checks and all 207 had resolved sprin
 ## 2026-12-31 · Verify the endpoints and the nine designers
 
 All 20 codes produced distinct 136-token inputs from the same tokenizer and base revision used to train the published bounded policies. Verified the downloaded adapter manifest on the Spark and checked the pair of letter logits required for each marker. Twenty tests passed and the saved ballot test awaits the GPU. The ensemble uses the mean of the three scores for each marker, without access to the other cuts in the set.
+
+## 2026-12-31 · Some atomic positions depend on preparation
+
+The Spark finished both passes over Move 42 and reproduced the available fixed-angle measurements. Three of 64 poses missed the prepared clearance threshold. Of 61 valid prepared endpoints, 55 had a usable earlier result. All sites agreed within 0.001 Å on 42 pairs. The greatest difference was 0.427 Å, while no absolute force difference exceeded 0.01871 nN. The 36 checks passed.
