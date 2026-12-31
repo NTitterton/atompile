@@ -18,6 +18,23 @@ Use the log of the result, with a floor of 0.001 for each survival factor and fo
 
 The original 512 training groups serve both development and fitting. We explored mean turnover, transition tables, sparse regression on neighboring positions, penalties on estimated losses and the smoothing and geometry weights using eight folds of whole drafts. Report those values as development results. All choices for the next panel are fixed before the panel is drawn. The original 128 and 512 evaluation panels and the [three-attempt study](three-repairs.md) provide no training labels.
 
+## What could we recover in training?
+
+Only 591 of the 24,576 training changes kept every working start while gaining another. The exhaustive search found at least one such edit for 267 of 512 drafts. Keeping the biggest protected improvement on each would recover 1,134 starts. Another 1,473 edits gained more than they lost but broke one start each.
+
+| Eight-fold development rule | Gears repaired without a loss | Starts recovered on those gears | All proposals with a net gain | Starts lost across all proposals |
+| --- | --- | --- | --- | --- |
+| Positive gain table | 23 | 117 | 351 | 1,863 |
+| Nearby pairs | 36 | **198** | **403** | 1,622 |
+| Nearby pairs with turnover cost | 54 | 116 | 231 | 1,279 |
+| Frequency of strict success | 53 | 144 | 243 | 1,292 |
+| Conditional transitions | 52 | 127 | 245 | 1,285 |
+| Conditional transitions and nearby pairs | **59** | 154 | 261 | **1,260** |
+
+The combined rule helped more gears without regressions, but the nearby-pair rule recovered more starts on its fewer successes. A failed proposal gets no credit even if one could roll it back. These [development scores](../reports/protected-training.json) guided the experiment. The independent panel will test the rule on new gears.
+
+To reproduce the [labels, grouped estimates and payoff tensor](../reports/protected-training.json.gz), run `python scripts/workshop/protected_starts.py verify` from the repository root. Use `record` with empty output paths to generate them.
+
 ## Give self-play a different incentive
 
 The designers see exactly the same cached GPT-OSS-120B prompts about failed starts during training. The original questions ask for higher total passes. We convey the extra constraint through the supervision and the game. For each training draft fit both components of its prior without that draft’s fold. Fit to all 512 groups for new predictions.

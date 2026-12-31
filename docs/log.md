@@ -5381,3 +5381,7 @@ Two independent reconstructions gave the same [angles of peak support load](../r
 ## 2026-12-31 · Verified the protected reward on matched launches
 
 The [protection scorer](protected-starts.md#make-one-promise) compares all 128 starts individually. The game penalizes breaking any start in the challenged condition. Grouped folds withhold all 48 edits of a drawing. The check for reversing an edit initially counted one eligible failure where two qualified. Fixing the test expectation gave 36 passes and one pending archive check. A separate Spark run reproduced all 591 winning training edits.
+
+## 2026-12-31 · Protecting more drawings recovered fewer starts per success
+
+The [combined rule](protected-starts.md#what-could-we-recover-in-training) won on 59 training groups in eight folds, up from 36 for nearby pairs alone. Those successes recovered 154 starts compared with 198. Only 267 of the 512 groups offered a strict win. All 37 checks passed on the Spark.
