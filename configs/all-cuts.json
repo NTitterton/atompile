@@ -1,0 +1,79 @@
+{
+  "version": "all-cuts-1",
+  "question": "Does any listed set of four carbon chains meet the 122,000 Da budget and pass every signed service load?",
+  "sources": {
+    "configs/four-cuts.json": "c36b3c9dabfce339ebb2cbfa8ddba1ae129d7ef34b2821ace8f42029cf59653e",
+    "reports/four-cuts-list.json": "868fd94e286ace94004283196531c07b7baaca5e5d4b70a340da84c4cda3595f",
+    "reports/four-cuts-choices.json": "5c45346b65e3a1922705857edaac30f1853a40e99244ef3811fbccaabf07da07",
+    "src/atompile/four_cuts.py": "2334ecd35d4d2d0364c765444e54d0c8ab0eae566d899279314986606f09d114",
+    "src/nanollm/workshop/four_cuts.py": "86fd13f9845b3de18e6d4684c094e3fc8aad384140fde7dd0153f6f377355d9f",
+    "src/atompile/cut_deletions.py": "3e8fce87f253a1aa53cbe54453c14b53acf321419c4522fc764d0fa024959cbe",
+    "src/nanollm/workshop/cut_deletions.py": "2cedb118042ee231be438c44a813a39515fb25fd018648d7ebe04aa91127d8b9",
+    "src/atompile/cut_load_test.py": "1a5ede1b9fdde68f6c3562a87a37b283ff2d927eee29707b5d357e6a2cd21629",
+    "scripts/workshop/cut_load_test.py": "cac6d8e5f435f92420f5a0763906f071dbbfa0ea8afa798c83253864e12af38b",
+    "src/atompile/service_loads.py": "e21f6c8a0a18455e146842a287e09aacb890d2e8324c6aa2bd0c60a74833c5bb",
+    "scripts/workshop/service_loads.py": "5bc4191c7f2da42c8c2752cfa9fd6e7ab11b9ed61340cfacc3f91ef2508d1513",
+    "scripts/workshop/opposed_loads.py": "6577156e752d2aa57ee8d73232b5f21732d4ca0392d37c6f911e494364852b2d",
+    "src/atompile/trim_transfer.py": "33893efeed15ac94eaf6919a4da9f92f5ac8a18649d27262fca81f4355b4ad71"
+  },
+  "parent": "both-34-042",
+  "service_pN_nm": 1070,
+  "limit_mDa": 122000000,
+  "groups": [
+    [
+      "one",
+      6,
+      122196375
+    ],
+    [
+      "two",
+      38,
+      122098271
+    ],
+    [
+      "three",
+      80,
+      122000167
+    ],
+    [
+      "four",
+      83,
+      121998151
+    ]
+  ],
+  "total": 207,
+  "nominated": 11,
+  "new_wheels": 196,
+  "primary": "count of complete four-cut successes among 83 balanced drawings",
+  "selection": "same sums and spring scores in descending order with lexicographic path ties as Four Cuts, including individual seeds",
+  "model_contrast": "league minus prior in the best number of signed passes after four physical tests in the four-cut group",
+  "budgets": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "random": "exact expected best number of signed passes and probability of complete success without replacement",
+  "secondary": [
+    "lightest mass and every passing drawing",
+    "distribution of signed pass counts at each mass",
+    "first full success within each ordering",
+    "first best signed count within each ordering",
+    "closest worst signed twist margin for fully resolved trials",
+    "observed minus forecast twist in each valid load",
+    "number of prior ranks changed by each correction",
+    "ties at the best signed count"
+  ],
+  "steps": [
+    "freeze every rank and check all 28 nominations plus 36 per-seed top choices",
+    "load 11 historical force records without changing those nominations",
+    "repeat one historical four-cut wheel and match all state records",
+    "measure remaining drawings using the identical fixture and solver",
+    "repeat each in reverse diameter and sign order",
+    "require identical state digests, energies, forces and grades",
+    "retain unresolved outcomes as failures"
+  ],
+  "independence": "one shared parent, related edits, repeated force calculations on the same host, no resampling of starts or claim of novel geometry transfer"
+}

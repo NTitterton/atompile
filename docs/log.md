@@ -5777,3 +5777,7 @@ The [prepared-drive controls](prepared-feedback.md#how-do-we-check-the-motor-han
 ## 2026-12-31 · Rebuild the launch from its starting conditions
 
 The [startup reader](sparse-feedback.md#follow-a-command-from-speed-to-work) separates real-time inputs, the applied command and later travel. On the Spark, converting models of the five rotors to tables recovered all 192 practice starts. The reader recovered all 960 prior command histories and reproduced their grades. The simulator recovered each complete trace for nine Cut 33 controls and three further starts, one per practice wheel. The reader and controller suite passed 76 tests with two pending results. Publication waits for both traversals of the sparse controllers.
+
+## 2026-12-31 · Find out what the first choice missed
+
+While the original nominations were repeating, set the question for the full 207-wheel set. Keep the 11 nominated drawings in their original comparison and reuse their checked measurements once. Freeze the complete path rankings from the same GPT-OSS-120B and spring scores before measuring the other 196 wheels. Compare the best signed count of four proposals to the prior and use exact sampling without replacement for a random reference.
