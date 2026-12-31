@@ -51,6 +51,20 @@ Count tooth positions from zero, going from left to right. Take the mean number 
 
 The [follow-up at five loads](cut-loads.md) reuses the same finalists. A strong launch result at 925 pN nm can still hide failures elsewhere.
 
+## Which patterns reached the direct test?
+
+Of the 2,048 patterns from nearby pairs, **321 reached 118 starts** on the first screen. The same budget for single teeth produced eight. None of the random patterns reached 118. Each method advanced 64 drawings, keeping only starts that worked at both smaller steps when making the final selection.
+
+| Method | Mean passes at 20 fs | First screen rank of finalist | Finalist | Passed both smaller steps | Passed all three |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Local pairs | 116.20 | 2 | `3322010133222233` | **119** | **119** |
+| Single teeth | 112.97 | 11 | `3322111000220231` | 118 | 117 |
+| Random | 105.41 | 5 | `2020011220100031` | 116 | 114 |
+
+The finalist for local pairs was the only one of the 192 refined patterns to reach 119. It stood **1,728th** in the fitted ranking of all patterns and 1,725th after exclusions. The very top eligible choice, `3322111133101233`, passed 116 at 20 fs and missed the shortlist. We keep it as a fourth entrant in direct integration. Its finer estimates are absent by design.
+
+All 835,584 estimated starts matched in the reverse traversal. The [selection](../reports/cut-order.json) and [screening records](../reports/cut-order.json.gz) fix these four patterns. The earlier result of 118 was measured directly. An estimate of 119 still needs a direct check to beat it.
+
 ## Reproduce the search
 
 Start with [the native libraries](../AGENTS.md#checks) and [indexed fields](indexed-motion.md#rebuild-the-fields). Keep a fresh directory in `RUNS` separate from `FIELD`. In a checkout containing the saved lists and results use the following commands. Verify the Git revision before computing local digests.

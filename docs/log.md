@@ -5529,3 +5529,7 @@ Packaged 256 starting poses and 251 endpoints on the Spark. An independent LAMMP
 ## 2026-12-31 · Freeze the first Preserve predictions
 
 Two Spark passes with the report conditions reversed gave the same 3,538,944 logits. The protected self-play ensemble departed from the conditional estimate on 837 of 2,048 new drawings and differed from training against a uniform tester on 178. Moving only the model input to the next report changed 317 edits. The four refinements and their parents require 7,396 different drawings. No alternative outcomes entered these choices.
+
+## 2026-12-31 · Compare equal screening budgets for whole gears
+
+Repeated 835,584 estimated launches on the Spark. The fitted local pairs supplied 321 of 2,048 candidates with at least 118 passes at 20 fs. Single teeth supplied eight and random patterns none. Across all 192 refinements only 3322010133222233 held 119 at both steps. Its rank before exclusions was 1,728. Kept all three finalists and the first eligible local choice for direct measurement. The direct record stands at 118. The screening and selection checks passed with the direct test pending.
