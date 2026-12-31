@@ -100,7 +100,14 @@ Use `check` alone to validate the summary against its archived readings and inpu
 
 ## Follow the same sites on both paths
 
-The AtomPile edition is in preparation. These examples need the completed archive. The `comparisons` split has one row per pose and interior, including every failed attempt. It has the same identifiers as [Peak Contacts](peak-contacts.md#inspect-a-held-contact). `matched_ABC` marks a complete force comparison on the original path. `matched_CD` marks a pair of usable endpoints, one reached from the original drawing and one from the prepared gears.
+Get the [public prepared-contacts tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/prepared-contacts) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py prepared-contacts
+export MANIFEST=aaeca5516e9de22aecf10bef28aeedb4f20ecea03d619896cbb824eb25f56c24
+```
+
+The `comparisons` split has one row per pose and interior, including every failed attempt. It has the same identifiers as [Peak Contacts](peak-contacts.md#inspect-a-held-contact). `matched_ABC` marks a complete force comparison on the original path. `matched_CD` marks a pair of usable endpoints, one reached from the original drawing and one from the prepared gears.
 
 ```python
 from atompile import prepared_contacts as prepared

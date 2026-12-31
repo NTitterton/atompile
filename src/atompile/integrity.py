@@ -27,6 +27,7 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "prepared-contacts",
     "repair-paths",
     "peak-contacts",
     "neighbor-repairs",

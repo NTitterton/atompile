@@ -5701,3 +5701,7 @@ The Spark replayed 50 recorded combinations of player and observation and recove
 ## 2026-12-31 · Separate changes in shape from changes in inertia
 
 Registered six controls at the original separation and a 15-distance search with two angle rules on eight even positions of prepared Move 42. The primary test uses both directions on the eight odd positions with a single selected setting at both integration steps. A spacing change can only count as a repair under the original motion, support and energy limits.
+
+## 2026-12-31 · Release Prepared Contacts for independent use
+
+Published [Prepared Contacts](https://huggingface.co/datasets/nicktitterton/atompile/tree/prepared-contacts) as a research edition. The Spark downloaded all six public splits, rejoined the comparison with Peak Contacts, and rechecked 303 states containing 4,493,246 atom records. Streaming the examples and using the file reader both worked without credentials. The guide now covers 978 splits across 76 datasets. These results concern static contact forces and held positions.

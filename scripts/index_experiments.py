@@ -5968,6 +5968,128 @@ def repair_paths(folder, reports, record, receipt):
         raise ValueError("Different repair paths or launch grades")
 
 
+def prepared_contacts(folder, reports, record, receipt):
+    specs = ("contact-preparation", "contact-bending")
+    docs = (
+        "separated-gears",
+        "contact-preparation",
+        "prepared-holds",
+        "peak-contacts",
+        "peak-contacts-dataset",
+    )
+    paths = {
+        **{"rules-" + k + ".json": Path("configs") / (k + ".json") for k in specs},
+        **{k + ".json": reports / (k + ".json") for k in docs},
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {k + ".json.gz": digest(reports / (k + ".json.gz")) for k in docs[:3]}
+    names = """atompile.prepared_contacts atompile.contact_preparation atompile.contact_bending
+        nanollm.workshop.contact_preparation nanollm.workshop.contact_bending nanollm.workshop.peak_archive
+        atompile.held_peaks atompile.peak_contacts atompile.loaded_gears atompile.mesh_state atompile.gear_states
+        nanollm.workshop.peak_contacts nanollm.workshop.loaded_pair nanollm.workshop.loaded_mesh nanollm.gears.stationary
+        nanollm.workshop.mesh_archive nanollm.workshop.body_archive nanollm.workshop.rim_archive
+        nanollm.rival.package nanollm.gears.turn_live"""
+    proof = read(reports / "prepared-contacts-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/prepared_archive.py")),
+        scripts=rebuild_digests(names),
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt,
+            **base,
+            counts=proof["counts"],
+            card=digest(Path("cards/prepared-contacts.md")),
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+        or set(proof)
+        != set(base)
+        | {
+            "dataset",
+            "counts",
+            "verified",
+            "states",
+            "atom_records",
+            "previous",
+            "controls",
+            "matched",
+            "same",
+            "triples",
+        }
+    ):
+        raise ValueError("Different prepared package")
+    isolated, first, last, peaks, previous = (read(paths[k + ".json"]) for k in docs)
+    n = last["finished"]
+    counts = dict(
+        rotors=dict(geometry=3),
+        comparisons=dict(practice=256),
+        isolated=dict(control=4),
+        states=dict(frozen=238, relaxed=n),
+        study=dict(practice=1),
+    )
+    checked = proof["verified"]
+    start, end = (checked[k] for k in ("frozen", "relaxed"))
+    sizes = {"both-34-042": 14645, "ring-94": 15114}
+    controls = 2 * sum(sizes.values())
+    usable = sum(
+        sizes[group.split("/")[1]]
+        * (
+            32
+            - sum(
+                any(reason.startswith("B_") for reason in row["reasons"])
+                for row in subset["missing"]
+            )
+        )
+        for group, subset in first["groups"].items()
+    )
+    matched = sum(g["matched"] for g in last["groups"].values())
+    same = sum(g["same"] for g in last["groups"].values())
+    if (
+        previous["sha256"] != first["manifest"]
+        or proof["previous"] != previous["sha256"]
+        or peaks["poses"] != 256
+        or previous["sources"]["peak-contacts.json"] != sources["peak-contacts.json"]
+        or isolated["archive"] != raw["separated-gears.json.gz"]
+        or isolated["issues"]
+        or first["rules"] != sources["rules-contact-preparation.json"]
+        or first["separated"] != sources["separated-gears.json"]
+        or first["archive"] != raw["contact-preparation.json.gz"]
+        or first["passes"] != 2
+        or last["passes"] != 2
+        or last["rules"] != first["rules"]
+        or last["manifest"] != first["manifest"]
+        or last["frozen"] != sources["contact-preparation.json"]
+        or last["separated"] != first["separated"]
+        or last["archive"] != raw["prepared-holds.json.gz"]
+        or proof["counts"] != counts
+        or proof["states"] != 242 + n
+        or len(first["matched"]) != 256
+        or proof["controls"] != dict(count=4, atoms=controls)
+        or proof["matched"] != matched
+        or proof["same"] != same
+        or proof["triples"] != first["triples"]
+        or start["valid"] != first["valid"]
+        or end["valid"] != last["valid"]
+        or start["count"] != 238
+        or end["count"] != n
+        or start["atoms"] != usable
+        or end["atoms"] != 14645 * n
+        or proof["atom_records"] != controls + usable + 14645 * n
+        or set(checked) != {"frozen", "relaxed"}
+        or any(len(v["sha256"]) != 64 for v in checked.values())
+    ):
+        raise ValueError("Incomplete preparation panel or missing forces")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -5983,6 +6105,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
         "peak-contacts": read(reports / "peak-contacts-dataset.json"),
         "neighbor-repairs": read(reports / "neighbor-repairs-dataset.json"),
@@ -6142,6 +6265,9 @@ def index(root, reports):
     )
     peak_contacts(root / "peak-contacts", reports, records["peak-contacts"], out["peak-contacts"])
     repair_paths(root / "repair-paths", reports, records["repair-paths"], out["repair-paths"])
+    prepared_contacts(
+        root / "prepared-contacts", reports, records["prepared-contacts"], out["prepared-contacts"]
+    )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}
