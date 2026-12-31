@@ -5421,3 +5421,7 @@ Across three seeds, [self-play](protected-starts.md#what-happened-during-trainin
 ## 2026-12-31 · Checked the protected launch grader on synthetic failures
 
 Each [strict repair](protected-starts.md#make-one-promise) starts from an exact mask. The scorer reports all changes and gives no credit for a gain with a loss. A test checks that resampling complete gears in batches matches direct resampling. Fifty-six checks passed on the Spark with four waiting on future reports.
+
+## 2026-12-31 · Fixed a simpler control before any new repair outcomes
+
+For the [one-challenge experiment](one-challenge.md) we chose the one condition favored on every protected training example. We will train one continuation against that challenge, after replaying the uniform arm. The same 2,048 gears support this secondary comparison.

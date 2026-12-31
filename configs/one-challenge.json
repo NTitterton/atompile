@@ -1,0 +1,55 @@
+{
+  "version": "one-challenge-1",
+  "timing": "After the three trained testers' modal condition agreed on every training prompt, before submissions and alternative measurements on the Protected Starts panel. A secondary comparison sharing the same data.",
+  "question": "Does learning an adversary help over always challenging the reverse moving torque start?",
+  "condition": 5,
+  "label": "torque moving -",
+  "training": 512,
+  "population": 2048,
+  "seeds": [
+    2731503,
+    2731504,
+    2731505
+  ],
+  "epochs": 6,
+  "batch": 16,
+  "optimizer": "Start from each checked protected supervised adapter. Keep the cached prefix, teacher anchor, KL settings, permutation, policy parameterization and number of updates. Repeat the known direct continuation as a control for all seeds and require the same intermediate scores and final weights. Replace each challenge column with column 5 and train another direct continuation. This exactly implements a tester that places unit probability on column 5.",
+  "inference": "Observed reports only. Average log probabilities across seeds with exactly the same centered correction and conditional prior. Two prediction traversals in opposite order of 512-row groups. Require exact frozen observations, scores and choices. Seal every choice on all 2,048 gears before opening proposed repairs. Do not change Protected Starts submissions.",
+  "score": "Original 20 fs pass masks. Win by restoring at least one start without losing any. Compare simultaneous self-play minus the new fixed challenger, then fixed challenger minus uniform. Keep the original proposal even if it loses starts. Report common choices, signed gains, hard wins, accepted recoveries and paired 95% intervals by gear.",
+  "diagnostic": "For the primary self-play proposals, report against each tester the probability of selecting a condition where any start previously working now fails. Compare the learned probabilities averaged across seeds with their own global average, a uniform and the fixed challenger, keeping proposed edits unchanged. Report the highest-risk condition by frequency. Use all drawings, including unchanged masks.",
+  "comparisons": [
+    [
+      "league",
+      "fixed"
+    ],
+    [
+      "fixed",
+      "uniform"
+    ]
+  ],
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 260106122,
+    "block": 250,
+    "interval": [
+      2.5,
+      97.5
+    ],
+    "method": "inverted_cdf"
+  },
+  "sources": {
+    "configs/protected-starts.json": "5b9267791954416b9b767df39e80db915818b0d2316f287ad5f5a0223723cbe1",
+    "reports/protected-training.json": "a39ba9c3b0f1177dec097354dcb0cacaa860dab8acd0d61edb1d1aa24336e714",
+    "reports/protected-drawings.json": "a4159284a87ba67a44cdd43139b7eb685e453849c75bee8bbd9539be48dd68a0",
+    "reports/protected-fit.json": "d9c3b8af1c2e7b5e8471900b0a0c4ca882a7ef75b1f2b937604ddfa086917cad",
+    "src/atompile/protected_starts.py": "3a8d0af6df2e4739698805ea6bd56401e53231852e6a14757946b68b979677e2",
+    "src/atompile/protected_choices.py": "f2bef92295828b88facf2a76e6f9983df8572b1e984c3ec1c3838501829dfe6c",
+    "src/nanollm/workshop/protected_fit.py": "dba9e6bce5fd7f0a4ccddb8811c1730e3371872e76d781dc45f68dc1d23f6ad0",
+    "src/nanollm/workshop/protected_players.py": "f25ad1fdeedd71aac676a79d652d6528fc52fd019b0d8255099c463bb742b443",
+    "src/atompile/protected_results.py": "4e9c2d0ba4162ff82ca07445a0676fc24b63045889db6c423f96e92221010f01",
+    "src/nanollm/workshop/centered_fit.py": "ad20233df2610966326d884ace97e832d990e792a8396a7e4d281d9590c3eb9d",
+    "src/nanollm/workshop/centered_loss.py": "ed244fee20906564484c5e79ef985820cb81cf99aada62e166f91cbf89c673da",
+    "src/nanollm/workshop/launch_fit.py": "b18e02d9d5362e2751df1224fe5ce8aa48945ec260d364a4cbe653d0a595963b",
+    "src/atompile/launch_repair.py": "33b6c2062a5dce33587305cb5db21753f0f103d983f664b336b5e7c001d11d9d"
+  }
+}

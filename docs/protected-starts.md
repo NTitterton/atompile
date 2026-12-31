@@ -55,7 +55,7 @@ The combined rule won on 59 of the 512 training gears. Supervision reduced the a
 | 2731504 | 54 | 66 | 65 | 216 |
 | 2731505 | 55 | 66 | 65 | 220 |
 
-All three learned testers put the most probability on the **reverse moving start under torque** on every training gear. On average they gave that condition 75–76% of their probability. The tester can pick a different challenge for every drawing, but here its first choice never changed. A one-condition challenger is a useful control for future work.
+All three learned testers put the most probability on the **reverse moving start under torque** on every training gear. On average they gave that condition 75–76% of their probability. The tester can pick a different challenge for every drawing, but here its first choice never changed. The [one-challenge control](one-challenge.md) tests whether that preference alone can explain the designer’s performance.
 
 The [training record](../reports/protected-fit.json) covers 1,536 updates and 24,576 presentations including 18,432 game examples. The Spark’s GPU used the original cached observations. Training and saving the 12 adapters took 386.73 seconds with peak device allocation of 7.92 GB. A CPU pass reproduced the average losses to within 8.89 × 10⁻¹⁶. The frozen predictions and order of examples matched Three Repairs exactly.
 
