@@ -20,7 +20,9 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 | Cut 34, move 123 | 122,294.479 | 6 | 64 | 48 |
 | Cut 34, move 163 | 122,294.479 | 6 | 64 | 48 |
 
-Two simple estimates chose move 42. The trained designers chose 123. The spring calculation chose 163. **Moves 42 and 163 restored the same six carbons.** Open **Equal mass** in the [gallery](site/README.md) to compare the sites they removed. The [motion test](docs/exchange-drive.md#did-the-six-carbon-repair-pass) held the wheels rigid. Every drawing missed the same 16 unassisted starts from rest under steady torque. [Changing the starting angle](docs/start-angle.md) is a separate intervention.
+Two simple estimates chose move 42. The trained designers chose 123. The spring calculation chose 163. **Moves 42 and 163 restored the same six carbons.** Open **Equal mass** in the [gallery](site/README.md) to compare the sites they removed. The [motion test](docs/exchange-drive.md#did-the-six-carbon-repair-pass) held the wheels rigid. Every drawing missed the same 16 unassisted starts from rest under steady torque.
+
+**One starting angle per position worked in either direction.** For Cut 33 and move 42, [holding the follower midway between the two loaded angles](docs/start-angle.md#did-one-angle-work-in-both-directions) recovered all 16 misses and kept every other success. That gives each prepared drawing **128 of 128 starts**. On move 42, the minimum mean braking torque across all starts and both integration steps was 960.33 pN nm. The fixture would have to hold the gear until release. Free 92 and Ring 94 each missed one start using the same method.
 
 **Can a model use failures to choose a tooth to replace?** On 128 new drafts, the ensemble gained 321 starts with the original reports, 281 with a neighbor’s reports and 272 when told that everything worked. Those [comparisons](docs/launch-feedback.md#did-the-right-report-help) use a 20 fs estimate. An elementary table learned on 512 training gears gained 425 starts without reading the reports.
 

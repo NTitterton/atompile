@@ -58,3 +58,43 @@ Use `verify` on both traversals with the same `--root` and `--plan` plus `--exch
 **All 32 predictions agreed** with the [original cold torque starts on move 42](exchange-drive.md#did-the-six-carbon-repair-pass). Each position again passed on just one side. The [prediction](https://github.com/NTitterton/atompile/blob/bd09451b0f1b4b9e9e0a43ea0937e83bc3841e5f/docs/start-angle.md#which-side-does-the-unloaded-gear-touch) was recorded while the original drive study was finishing, before reading its results. The [replay test](../tests/test_start_angle_run.py) checks the near-side rule against the signed launch records.
 
 This transfer is narrow. The surface atoms match and the scanned contacts at each tooth pair are identical. A copy of the earlier pass pattern would also be right on every start. Changing the angle itself is a stronger test of the explanation.
+
+## Did one angle work in both directions?
+
+**Yes for step 33 and move 42.** On the primary drawing, step 33, Middle gained 16 cold starts and lost none. The [six-carbon repair](exchange-drive.md#did-the-six-carbon-repair-pass) did the same at lower mass. Each went from one successful direction per tooth position to both directions at all 16 positions. With the 96 unchanged launches that makes **128 of 128** for each design. Each already passed the eight static tests.
+
+The table counts successful cold torque starts out of 32. Require the same start to pass at both 5 and 1.25 fs. The two steps always agreed on whether these starts passed.
+
+| Pair | Unloaded | Middle | Quarter | Full | Opposite | Positions working both ways with Middle |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Step 33 | 16 | **32** | 32 | 32 | 3 | 16 |
+| Step 34, move 42 | 16 | **32** | 32 | 32 | 3 | 16 |
+| Free 92 | 16 | 31 | 32 | 32 | 3 | 15 |
+| Ring 94 | 16 | 31 | 32 | 32 | 5 | 15 |
+
+The Middle angle depends on the tooth position. It ranges from −0.768° to +0.577° relative to the nominal mesh phase across the 16 positions. At each one, **the same setting** works for both commands on the two trimmed gears. A fixture still has to hold this angle. The 0.30 pitch limit applies to the absolute phase during preparation. The largest absolute phase was 0.201 pitch. The travel between two legal angles may be larger.
+
+The comparison between Full and Opposite keeps the magnitude of the setup torque fixed. Both use the same set of positions with the directions swapped. One passed 32 times on each drawing and the other passed at most five. Quarter also passed every time. The smaller holding torque needs the same knowledge of which way to start.
+
+### What changed on move 42?
+
+Take reverse motion from position 0. At the finer step, the unloaded pair peaked at **10.44 nN after 54.85 ps**. It also came too close. With the Middle start the peak was 5.83 nN at 31.57 ps and it passed. Over all 16 previously failed starts, every peak fell from the range 8.95–10.78 nN to 4.30–6.03 nN. Across all 32 starts the largest peak with Middle was 6.814 nN against the 8 nN limit.
+
+The timing complicates a simple impact explanation. None of the unloaded misses reached peak force in the first 42 ps. At the finer step, the peak times ranged from 43.48 to 141.15 ps with median 55.03 ps. With Middle, 30 of the 32 starts peaked in the first 42 ps. These results show that setting the angle changes the outcome. The time of peak force alone cannot identify which tooth contact caused the failure.
+
+The setup charge for Middle was at most 0.2532 eV and the largest sampled setup force was 0.344 nN or less. The largest follower torque magnitude along the setup path reached **1,416 pN nm**, above the nominal brake rating. A low energy charge does not show that a small fixture can supply that torque.
+
+The following comparison covers just the **16 cold starts that passed under both methods**, matched by position and direction. The table uses the lower mean braking torque across step sizes for each success. Supply and brake work use 1.25 fs. The supply includes setup.
+
+| Method | Mean braking torque (pN nm) | Mean supply (eV) | Mean brake work (eV) |
+| --- | ---: | ---: | ---: |
+| Unloaded | 973.73 | 38.27 | 37.57 |
+| Middle | 976.18 | 39.02 | 38.26 |
+
+On move 42 with Middle the minimum mean braking torque across all 128 starts and both step sizes was **960.33 pN nm**. On step 33 it was 956.48. These are rigid-motion measurements at one mounting over short trials, with the prepared angle used only for cold torque starts. The static observations come from separate flexible tests. We have no evidence here for long-term service.
+
+### Which starts still failed?
+
+Free 92 gained 15 starts and lost none with Middle. In reverse at position 7, it reached 89.82% of target speed over the second half of the finer run. The lower limit was 90%. Ring 94 gained 16 and lost one. Forward at position 14 now missed clearance at a separation ratio of 0.67946, just below 0.68. Neither control qualified with Middle.
+
+The Spark completed and repeated 1,280 attempts over 430,080,000 steps per traversal. All 256 original launches matched. Every setup passed the path checks, and reversing the traversal reproduced the same [path samples and launch summaries](../reports/start-angle.json.gz). The [full comparison](../reports/start-angle.json) gives the paired gains, losses and force diagnostics. The [next test](torque-rise.md) leaves the angle unloaded and changes the command instead.

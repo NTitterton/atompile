@@ -5209,3 +5209,7 @@ Use [Rise 42 against Step](torque-rise.md) on move 42 as the primary comparison.
 ## 2026-12-31 · Release Reply Designers for independent use
 
 Published [Reply Designers](https://huggingface.co/nicktitterton/nanollm/tree/reply-designers) as a research edition. The Spark recovered the archive of twelve adapters from its public revision and checked both sets of proposals against the training and evaluation records. Across six pairs of training traces it reconstructed all 4,608 updates. [Changing the opponent](best-reply.md) did not beat uniform testing on the original prompt. Checked 96 registry and reader tests and repeated the table guide checks at both widths.
+
+## 2026-12-31 · Start the same gear in either direction
+
+From the [middle angle](start-angle.md#did-one-angle-work-in-both-directions), step 33 and move 42 passed all 32 cold torque starts plus 96 unchanged launches. Move 42 delivered at least 960.33 pN nm of mean braking torque across both step sizes. Free 92 and Ring 94 each missed one start. Setting the wrong side at full holding torque passed just three to five starts per drawing. Over 1,280 attempts and 430,080,000 steps the Spark reproduced both traversals and all 256 original controls. Passed 36 checks. The angle depends on tooth position. These simulations omit the cost of the positioning device.
