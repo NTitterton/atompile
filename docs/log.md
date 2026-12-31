@@ -5769,3 +5769,7 @@ At both timesteps and two openings, all 32 direct force trajectories agreed with
 ## 2026-12-31 · Fix the controller before reading the calibration results
 
 The prepared-wheel trial keeps the spacing selected under a constant motor. To pass, the six-reading controller must sustain every one of the sixteen odd-position starts for three uninterrupted intervals at both steps. Register the clock, faster readings, angular errors and second wheel as separate diagnostics.
+
+## 2026-12-31 · Check the controller across three intervals
+
+The [prepared-drive controls](prepared-feedback.md#how-do-we-check-the-motor-handoff) on the Spark matched six constant-motor histories and four startup histories exactly. The first comparison includes three separate slips, one in each interval. The second includes Cut 33 with a 12 ps control period at 5 and 1.25 fs. The ten checks have digest `1f316539fc25a4d4be22b1579bfcfcbaff8c4decdff7150a6b5e5572be718169`. The focused checks passed 89 tests with four report-dependent skips. The choice of spacing and the two controller studies are still in progress. No test result on the selected assembly entered this implementation.
