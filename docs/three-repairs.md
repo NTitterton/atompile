@@ -323,6 +323,21 @@ python "$reader" --live --model-sha256 "$MODEL" --checkpoints "$CK" \
   --manifest "$MANIFEST" --index 6 --turn 2
 ```
 
+### A two-option live request
+
+To check the mask before connecting a simulator, put this synthetic observation in `request.json`. Only actions 9 and 11 are available.
+
+```json
+{"draft":"0000000000000000","passed":"fffffffffffffffffffffffffffffffe","eligible":"000000000a00"}
+```
+
+```sh
+python "$reader" --live --policy ensemble --model-sha256 "$MODEL" \
+  --checkpoints "$CK" --request request.json
+```
+
+With the downloaded weights on the Spark, one request at batch size one gave `unrestricted = 4` and `choice = 9`. The edit changed the fourth digit to 1, giving `0001000000000000`. The geometry rule also preferred 9. The input token digest was `8ec4c2aca873906dd5854106c8a3e7f3a0304c6662d01aab7c9dd418f371012e`. This checks that the live model obeys the allowed actions. The supplied start mask is artificial and says nothing about how that drawing runs.
+
 ### Rebuild the players
 
 The [exporter](../scripts/workshop/export_centered_players.py) expects the folder of centered training outputs and the first prediction folder from each turn. The [replay](../scripts/workshop/replay_centered_players.py) evaluates the base checkpoint and twelve centered adapters on the 391 inputs. It also checks the archived scores for the earlier, uncentered controls. Those earlier weights are distributed separately. Use the dataset digest for `MANIFEST` and the model digest printed by the exporter for `MODEL`. Use fresh output paths to rebuild. To check a published archive with existing receipts, run the audit with `--verify` and only the last replay.

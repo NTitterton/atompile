@@ -5905,3 +5905,7 @@ The new [budget exercise](all-cuts.md#play-a-search-budget) keeps the 246 balanc
 ## 2026-12-31 · Check a single wheel against both Eight Signs blocks
 
 The [Sign Players reader](eight-signs.md#try-the-sign-players) takes three physical inputs and reports eight probabilities, the expected number of passes and the inspector’s first choice. On the Spark all 196 individual encodings matched the two full token blocks. Three synthetic requests also encoded correctly. All 64 marker and digit checks agreed with a second tokenizer. Synthetic raw scores reproduced the batch grader exactly at both block boundaries. Closed-form checks allow rounding when averaging identical probabilities or exponentiating a log weight. There were 101 passes and five pending checks. This verifies the interface. Training, forecast accuracy and the Hub release are separate steps.
+
+## 2026-12-31 · Verify the live action mask
+
+Queried the downloaded Centered Players on the Spark with actions 9 and 11 available. Action 4 had the highest unrestricted score. The ensemble selected 9 after applying the mask. The [example](three-repairs.md#a-two-option-live-request) includes the request and input digest. These launch readings are synthetic. We did not count the decision as a successful repair.
