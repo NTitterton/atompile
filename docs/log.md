@@ -5545,3 +5545,7 @@ Two Spark traversals matched on 392,704 finer estimates. Using the intersection 
 ## 2026-12-31 · Release Neighbor Repairs for independent use
 
 Published [Neighbor Repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/neighbor-repairs) as a research edition. Rebuilt the old manifests from checked public file lists in the Spark workspace. Read the question stream without credentials, verified all 12 splits, and reconstructed the 512 decisions per designer and grades from the anonymous downloads. The guide covers 950 splits with 2,071 tested selections. The 96 reader and registry tests passed. The browser test covered phone and desktop widths. Existing 1.0.0 inputs are unchanged.
+
+## 2026-12-31 · Test an alternative starting shape at fixed angles
+
+We know the static force changes and the shift from the drawing when each gear settles alone. Before measuring forces on the prepared shapes, fixed a comparison at all 256 poses with the same axes, contact and energy checks. On the 64 cases with Move 42 as both source and installed pair, also compare two ways to start a fixed-hub minimization. Retain all failures on either path and compare coordinates in the same frame.

@@ -1,0 +1,48 @@
+{
+  "version": "contact-preparation-1",
+  "inputs": {
+    "scripts/workshop/contact_bending.py": "05707fe65eabf1fbc6d78f1b114ca0adf597fca013c9e5c90f0325be1b49a408",
+    "src/atompile/contact_bending.py": "3712b760482c5732d6f86f4856cf6b85db66579038bd0d1c6eec1036ba342c12",
+    "src/nanollm/workshop/contact_bending.py": "1cdb6c0de50598d9c1343587dac3736e501988ee78741e5009ea968af716c417",
+    "configs/contact-bending.json": "6e5a9a4cfbacc854ea070dfca4c2c5af84425c6c13d1beb30e7f4d80bdb18aed",
+    "reports/separated-gears.json": "bf7b506ff695da3025204877f1e42eca18979473295364c77c1a083f6cdbf371",
+    "reports/separated-gears.json.gz": "bdcdaabf8e3e4e9f11670a979b08cd194bc63e5d552d213cb9d78a2a58a8f1c0",
+    "reports/peak-contacts.json": "f5700a62497863034815b57c1aa5395d440ac8d6c1a33e0b398338c9a0b6e5b3",
+    "src/atompile/held_peaks.py": "1748c4f4da2343e0922b391e3d11e7f923bfe026b0329b3bc0c4016328eb81db"
+  },
+  "dataset": "23a202c07c843d6d606c3a0b7dcf92fbef31b7d59c68f15d1420cb16e5dafcda",
+  "poses": 256,
+  "span_A": 150,
+  "primary": "both-34-042",
+  "directions": [
+    "cold_forward",
+    "cold_reverse"
+  ],
+  "alignments": [
+    "unloaded",
+    "middle"
+  ],
+  "groups": [
+    "source",
+    "drawing",
+    "alignment"
+  ],
+  "frozen": {
+    "question": "How much of the change in the magnitude of support force already appears when we replace the drawing with the independently relaxed solids at the same shaft angles, without further minimization?",
+    "before": "A is the original rigid peak magnitude in Peak Contacts. B is the cross force with the atoms frozen at the separated reference in the prescribed rotated pose. C is the measured fixed-hub endpoint after starting from the drawing in Peak Contacts. Summarize A minus B and B minus C over identical rows, including negative contributions. These are differences of magnitudes, not vectors or a dynamic time sequence.",
+    "check": "Evaluate B using a switched pair sum between components and the full AIREBO calculation. Compare the follower force and projections onto both axes of rotation, and compare the potential energy with the separated reference plus the switched pair interaction. No new dynamics. Keep every exclusion. Apply the contact tests to B independently of the status of the original hold.",
+    "min_gap_sigma": 0.68,
+    "max_force_error_nN": 0.00001,
+    "max_energy_error_eV": 0.00001,
+    "max_moment_error_pN_nm": 0.01
+  },
+  "second": {
+    "question": "Does the same fixed-hub minimization reach the same shape starting from B instead of A?",
+    "scope": "All 64 poses with Move 42 as both launch source and installed pair, including original failures if B is usable. Use the Peak Contacts solver, fixed hubs and endpoint checks. No change to the original exclusions.",
+    "comparison": "D is the endpoint from B. Compare C and D only if both are usable and B passed its independent checks. Report the largest paired Euclidean distance over all atoms, absolute changes in support and total energy and the number within a site tolerance of 0.001 angstrom. Compare corresponding atoms in the lab frame. No best fit.",
+    "cases": 64,
+    "site_tolerance_A": 0.001
+  },
+  "descriptive": "Use arithmetic means, medians, extremes, counts of either sign and the exact indices for each omission. The primary comparison is on Move 42 at its own peaks. Keep the two alignments separate throughout. If any member is missing, do not report a full group conclusion. Only matched rows contribute to differences. These repeated positions on the same rotors are not independent test gears.",
+  "repeat": "Reverse the case order on the same host. Match all measurements, solver stops and any endpoint hashes exactly."
+}
