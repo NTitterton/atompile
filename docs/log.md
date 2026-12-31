@@ -5541,3 +5541,7 @@ The isolated Move 42 and Ring 94 follower carbons moved as much as 2.651 and 2.8
 ## 2026-12-31 · Follow the submitted paths without changing earlier decisions
 
 Two Spark traversals matched on 392,704 finer estimates. Using the intersection of 5 and 1.25 fs passes gave 834 extra starts for local pairs and 713 for fixed order. Original and centered self-play gained 828 and 792. Centered self-play minus original averaged −0.281 per draft with 95% paired interval −0.609 to 0.016. Twenty of 242 earlier accepted edits became net losses. Twenty-six tests passed. Direct integration remains separate.
+
+## 2026-12-31 · Release Neighbor Repairs for independent use
+
+Published [Neighbor Repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/neighbor-repairs) as a research edition. Rebuilt the old manifests from checked public file lists in the Spark workspace. Read the question stream without credentials, verified all 12 splits, and reconstructed the 512 decisions per designer and grades from the anonymous downloads. The guide covers 950 splits with 2,071 tested selections. The 96 reader and registry tests passed. The browser test covered phone and desktop widths. Existing 1.0.0 inputs are unchanged.

@@ -500,7 +500,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 67 additional datasets and 24 experimental model releases. The Spark verified all 5,597 files, 20,423,804,158 bytes. These folders live under `artifacts/experiments`. The datasets occupy 18,276,223,049 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 68 additional datasets and 24 experimental model releases. The Spark verified all 5,628 files, 20,436,147,403 bytes. These folders live under `artifacts/experiments`. The datasets occupy 18,288,566,294 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -565,6 +565,7 @@ The [research index](../reports/experiments.json) covers 67 additional datasets 
 | [atombench](atombench-data.md#download-the-questions) | Read all 896 prompts for 608 AtomBench problems without exposing scores | Hand a model the [question text](atombench-data.md) for practice and both transfers |
 | [trim-repairs](trim-repairs.md#compare-the-five-methods) | Compare five ways to repair a trim under the same mass limit | Study 247 possible transfers and the [seven tested exchanges](trim-exchange.md) |
 | [start-repairs](start-repairs.md#try-an-edit) | Make one equal-mass tooth change after seeing 128 starts | [Select one repair](launch-repair.md) and score its gains and losses with a CPU |
+| [neighbor-repairs](neighbor-repairs.md#play-a-recorded-repair) | Predict a one-tooth repair from local teeth and the starting report | [Replay a paired repair study](neighbor-repairs.md) across 512 new drafts |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |
 | [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |

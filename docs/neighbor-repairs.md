@@ -288,7 +288,14 @@ Verification checks every recorded decision against the original [scoring rules]
 
 ## Play a recorded repair
 
-We are preparing two research editions for these trials. The examples in this section need the completed table archive. Use a source checkout for the [reader](../src/atompile/neighbor_games.py) and the [exporter](../scripts/workshop/pack_neighbors.py).
+Get the [public neighbor-repairs tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/neighbor-repairs) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py neighbor-repairs
+export MANIFEST=b9a84a92f497d23c04626875aebe890eb90cde22d3419e672720fc32a5e9d1c2
+```
+
+Use a source checkout for the [reader](../src/atompile/neighbor_games.py) and the [exporter](../scripts/workshop/pack_neighbors.py).
 
 Each request includes a draft and the measured pass flags before repair. Read just the request when asking a player to submit an action. IDs 656 through 1,167 follow the 656 earlier drawings. Reader indices start at zero. Move `j` changes tooth `j // 3`. Take item `j % 3` from the sorted list of unused cuts. For instance, a tooth already cut to 1 allows 0, 2 and 3, so action 1 on the first tooth changes 1 to 2.
 
