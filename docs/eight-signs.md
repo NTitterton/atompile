@@ -117,3 +117,30 @@ Use `record` before `check` for a new result. The grading script reads all model
 For the inspection comparison, hold the self-play forecasts fixed. Compare uniform attention to the probabilities assigned by each inspector. Report mean squared error under that distribution, with a half-uniform mixture, and at the single most likely sign. An inspector wants to find the hardest test, so larger values are better for it.
 
 The separate shortlist comparison allocates one or four force tests **per mass class**. Rank by the sum of the eight pass probabilities. This is the expected number of passes even if they are correlated. It is not the probability of passing all eight. Use the same alphabetical tie rule for all lists. Compare with the lowest unrounded spring peak and a list chosen from the actual outcomes.
+
+## Try Eight Signs
+
+From the checkout root use Python 3.11 or later. The [practice extension](../examples/benchmark/predict_signs.py) uses only the standard library and the released AtomBench utilities. You can export both tasks before any of the 196 wheels has an answer key. Give a competitor only the files for its role. Keep the checkout out of its workspace.
+
+```sh
+export PYTHONPATH=src
+python examples/benchmark/predict_signs.py show forecaster 0
+python examples/benchmark/predict_signs.py export forecaster forecast-input
+python examples/benchmark/predict_signs.py export inspector inspection-input
+```
+
+Each folder contains 88 labelled historical examples in `practice.jsonl` and 784 questions in `questions.jsonl`. Use one line per question ID. Answer the eight signs **in the displayed order**, which changes between presentations. Both roles receive the same physical inputs. A model that uses its own probability estimates can answer directly. Our trained players instead read the relative scores of the digits 0 and 1 and use the [fitted play rules](../src/atompile/sign_review.py).
+
+- **Forecaster.** Submit eight pass probabilities. An example response with equal odds is `{"id":"sign-forecaster-000-0","probabilities":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5]}`.
+- **Inspector.** Submit eight nonnegative weights summing to one within 10⁻⁹. Small rounding errors are normalized. To challenge just the second load, submit `{"id":"sign-inspector-000-0","weights":[0,1,0,0,0,0,0,0]}`. The fixed opponent is the self-play forecast. You receive its squared error at the challenged load or the weighted average for a distribution.
+
+The grader restores the physical order and averages a wheel’s four presentations before scoring. Lower mean squared error wins for a forecaster. Higher weighted error wins for an inspector. Missing, repeated or invalid answers for any presentation cost the full wheel. A forecaster incurs error one on all eight signs. An inspector receives zero on that wheel. Neither can remove hard questions by omitting them. Unknown IDs and unreadable lines are counted separately. Each submission can use at most 4 MiB, 4,096 lines and 4,096 bytes per line.
+
+The source checkout and the two [1.0.0 releases](release-1.0.md) of the grader utilities produced identical question files on the Spark.
+
+| Role | Bytes | SHA-256 of questions.jsonl |
+| --- | ---: | --- |
+| Forecaster | 406,896 | `6953d19f1d4753781d7c2a5224426f478967333d5bb80d30953c06af46ae1924` |
+| Inspector | 462,560 | `a187b46a8001b6fe9d759e4765ed590a6dd828ee47da309893a41931e0ef29c0` |
+
+The scoring commands require the pinned [force results](all-cuts.md) and both prediction records. Until those are published, `show` and `export` work and scoring stops with an explanation. This practice extension leaves all 1.0.0 events and scores unchanged.

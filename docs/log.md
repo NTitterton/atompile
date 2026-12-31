@@ -5861,3 +5861,7 @@ Published [Startup Readings](https://huggingface.co/datasets/nicktitterton/atomp
 ## 2026-12-31 · Check the Common Drive solver
 
 The two-picosecond and steady motor paths on the Spark reproduced the first windows of four signed reference starts, including two continued drives. Each result carries a digest of all steps in the controlled interval. Added separate accounting for simulation and command generation and a comparison using the uniform component of brake work to diagnose any gain from uneven speed. After adding the time step to a missing-seat test fixture, 100 tests passed and five await the new measurements.
+
+## 2026-12-31 · Export questions for forecasting and inspection
+
+[Eight Signs](eight-signs.md#try-eight-signs) offers 88 historical examples and four presentations of each of the 196 prospective test wheels. Missing answers cost the whole wheel. The source, released wheel and standalone grader produced identical exports for both roles on the Spark. Fourteen checks passed and one awaits the published grades. No new force measurements were used in the export or tests.

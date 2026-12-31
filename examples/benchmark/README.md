@@ -64,3 +64,7 @@ The included GPT-OSS example uses `sectors.2731503-league`. The [full comparison
 Open [guess-torque.html](guess-torque.html) in your checkout or [save a copy](https://raw.githubusercontent.com/NTitterton/atompile/main/examples/benchmark/guess-torque.html). The gear is already moving when the push begins. Does the torque turn it clockwise or counterclockwise? Choose once to see what the same gear would have done with no push or the opposite one.
 
 The exercise selects one sign at random from each of [24 heated starts](../../docs/warm-rim.md). At the end, review any answer and compare your result with [two observers](../../docs/torque-reading.md) on exactly the same readings. The order and signs change on reload. This practice exercise includes the answers and has no effect on the seven scored events above.
+
+## Eight Signs
+
+Run [`predict_signs.py`](predict_signs.py) with the [checkout instructions](../../docs/eight-signs.md#try-eight-signs) to try a probability forecast or challenge a model on a signed load. Keep the four presentations of each wheel together. Each wheel contributes one observation to the final score.

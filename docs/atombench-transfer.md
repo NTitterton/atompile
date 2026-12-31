@@ -116,3 +116,7 @@ To [grade a submission](protected-starts.md#try-the-preserve-questions), run `PY
 Both studies freeze decisions before reading the measurements used for grading. In Interiors, the independent force calculations can run while the designers train. In Launch, only draft measurements are available on the withheld split before the choices are published. Use [the exact experimental rules for Interiors](../configs/bounded-chains-3.json) and [Launch](../configs/launch-repair.json) when reconstructing the original comparisons.
 
 The starting drawings derive from Tom Moore’s [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3). Retain the [original notice](../third_party/Diamond_Machine_Parts.LICENSE). New prompts, decisions and measurements © 2026 Nick Titterton, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Predict the eight signed loads
+
+[Eight Signs](eight-signs.md#try-eight-signs) asks for probabilities on 196 fresh wheel drawings. The inspector tries to choose the signed test on which the forecaster makes the largest error. Each role gets 88 historical examples and the same eight spring estimates per question. Export the practice files with `PYTHONPATH=src python examples/benchmark/predict_signs.py export forecaster forecast-input` or substitute `inspector` and a new folder.
