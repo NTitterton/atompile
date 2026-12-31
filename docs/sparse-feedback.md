@@ -28,6 +28,42 @@ Keep the [work accounting](startup-feedback.md#repeat-the-startup-test) at 0.5 p
 
 The drawings share the same contact surfaces and we already know the reference outcomes. This is a follow-up on the same rigid gears. Even the delayed controller assumes exact readings and an ideal actuator. No sensing energy or moving controller parts are included.
 
+## Did six readings preserve all starts?
+
+**No.** With six pairs of readings, Move 42 passed 28 of 32 starts under torque. Starting at full torque and leaving it there passed 16. Playing the seven time-averaged commands from the development run without any feedback passed 29. The corresponding numbers across all three wheels were 81, 48 and 86 out of 96.
+
+| Command during the first 84 ps | Speed pairs used after release | Move 42 | Free 92 | Ring 94 |
+| --- | ---: | ---: | ---: | ---: |
+| Full torque | 0 | 16 | 16 | 16 |
+| Every 0.5 ps, earlier test | 167 | 32 | 32 | 32 |
+| Every 1 ps | 83 | 31 | 32 | 32 |
+| Every 2 ps | 41 | **32** | **32** | **32** |
+| Every 3 ps | 27 | **32** | **32** | **32** |
+| Every 6 ps | 13 | 30 | 29 | 30 |
+| Every 12 ps, primary | 6 | 28 | 26 | 27 |
+| Every 21 ps | 3 | 23 | 22 | 23 |
+| Every 28 ps | 2 | 16 | 16 | 16 |
+| Every 42 ps | 1 | 27 | 25 | 23 |
+| Every 12 ps, one update late | 5 useful | 16 | 17 | 17 |
+| Every 12 ps, driver only | 6 driver readings | 27 | 26 | 25 |
+| Clock, 12 ps | 0 | 29 | 29 | 28 |
+
+Each count requires a pass at **both** integration steps. In particular, a shorter observation interval did not always help. On Move 42 at opening 7 in reverse, one-picosecond updates left the follower at **89.81% and 89.91%** of target travel during the second half, just below the 90% minimum. That was the only failed check on this start. Two-picosecond updates reached 92.44% and 92.51%. Three-picosecond updates reached 95.09% at both resolutions.
+
+### How much torque did the successful schedules deliver?
+
+The two schedules that preserved all 96 starts used 41 or 27 speed pairs instead of 167. The left columns give mean delivered brake torque for the 32 matched starts from rest at the finer step. The right columns give the minimum across the full 128 starts and both steps, keeping the 96 other starts per wheel unchanged. Units are pN nm.
+
+| Wheel | Mean at 2 ps | Mean at 3 ps | Minimum at 0.5 ps | Minimum at 2 ps | Minimum at 3 ps |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Move 42 | 948.44 | 947.86 | 920.60 | **925.54** | 919.99 |
+| Free 92 | 950.93 | 951.95 | 924.47 | 929.91 | **931.95** |
+| Ring 94 | 953.47 | 954.47 | 915.93 | **932.39** | 928.63 |
+
+For Move 42, changing from 0.5 to 2 ps reduced mean torque on these starts by 0.86 pN nm and raised the minimum across the full panel by about 5 pN nm. Across all three gears the largest minimum among these intervals came at **2 ps**. The 2 and 3 ps comparisons are secondary results on familiar gears. The exercise assumes instantaneous, exact sensing and rigid motion. It does not include the cost of sensing, changing the command or manufacturing the controller.
+
+The Spark reproduced all **2,112** added [trajectories](../reports/sparse-feedback.json.gz) in reverse order. Each traversal covered 709,632,000 integration steps. The [report](../reports/sparse-feedback.json) includes the individual passes and paired comparisons.
+
 ## Reproduce the test
 
 Use a checkout with the [startup measurements](startup-feedback.md#repeat-the-startup-test) and [native libraries](../AGENTS.md#checks). Give the run a fresh directory on a volume with at least 12 GB to spare. Use one thread per numerical library.

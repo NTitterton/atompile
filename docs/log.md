@@ -5836,4 +5836,8 @@ The 88 historical inputs and tokenizer revision passed the Spark preflight. Acro
 
 ## 2026-12-31 · Recover sign probabilities in physical order
 
-The Eight Signs reader puts probabilities back on the actual diameters before combining the four presentations. Synthetic tests recover the expected spring prior for a zero correction, put an inspector bias on the same physical sign in all views, and reject changed readouts or membership. The two new physical traversals have started on the Spark.
+The Eight Signs reader puts probabilities back on the actual diameters before combining the four presentations. Synthetic tests recover the expected spring prior for a zero correction, put an inspector bias on the same physical sign in all views, and reject changed readouts or membership. The Spark has begun the first of two physical traversals.
+
+## 2026-12-31 · Compare six readings with a clock and finer control
+
+The six samples gave 28 of 32 starts on Move 42. A timed replay of a different gear gave 29. Both 2 and 3 ps updates passed all 96 paired launches. At 1 ps a reverse start missed the second-half travel threshold at both integration steps. The Spark reproduced all 2,112 additional trajectories and passed 61 focused tests.
