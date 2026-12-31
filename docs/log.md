@@ -5781,3 +5781,7 @@ The [startup reader](sparse-feedback.md#follow-a-command-from-speed-to-work) sep
 ## 2026-12-31 · Find out what the first choice missed
 
 While the original nominations were repeating, set the question for the full 207-wheel set. Keep the 11 nominated drawings in their original comparison and reuse their checked measurements once. Freeze the complete path rankings from the same GPT-OSS-120B and spring scores before measuring the other 196 wheels. Compare the best signed count of four proposals to the prior and use exact sampling without replacement for a random reference.
+
+## 2026-12-31 · A changed ranking with the same shortlist
+
+All 64 first choices matched and the remaining 196 geometries and spring problems passed the input check. The Spark passed 55 tests with three still waiting for completed runs. In the group of 83 four-cut wheels, self-play moved 64 ranks relative to its prior. The first change came at 13. The two methods must tie on the best of four. Keep that comparison and the registered wider budgets unchanged.

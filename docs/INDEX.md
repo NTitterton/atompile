@@ -38,6 +38,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | Study | What the new experiment checks |
 | --- | --- |
 | [Two patterns at a stronger brake](crossed-gears.md) | Hold the mounting at 81.5 Å and compare three interiors with two tooth patterns each. [Gear Service](gear-service.md) joins the signed and rotating tests to twelve earlier drawings. |
+| [Ranking all the cuts](all-cuts.md) | Test all 207 balanced wheels, including 196 that the first nominations missed. How much does a budget of four tests buy? |
 | [Taking four chains off the wheel](four-cuts.md) | Can the GPT-OSS designer keep all eight loads and releases below 122,000 Da? Compare four mass budgets and a spring solve of each proposed shape. |
 | [Smaller trims under load](trim-service.md) | Test thirteen trimmed interiors and [try seven transfers](trim-exchange.md) suggested by five methods. [Drive the six-carbon repair](exchange-drive.md) alongside three equal-mass controls. [Change the angle at rest](start-angle.md) or [change how fast the motor pushes](torque-rise.md) to test why the start direction matters. The [Trim Repairs tables](trim-repairs.md) distinguish a spring forecast, a measurement and a model nomination. |
 | [Speed feedback during startup](startup-feedback.md) | Ease off the motor when one gear runs ahead. Compare an 84 ps correction to three fixed commands and full torque throughout. |

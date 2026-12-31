@@ -19,3 +19,32 @@ Use the same 1,070 pN nm [force test](trim-service.md#two-different-tests) as Fo
 Report every full success, the lightest successful mass if one exists and all ties for the largest signed count at each mass. Among fully resolved wheels report the best worst-case distance to the two twist limits, in millidegrees. A positive margin alone cannot qualify a wheel. A valid load still needs to meet the other conditions and return after unloading.
 
 This is a finite search over interior changes to one parent. Removing just the specified chains leaves the exterior, driver and tooth profiles unchanged. Static compliance does not establish motion. The same 11 wheels contribute to both reports and the same host repeats the force calculations. Count each wheel only once.
+
+## Will the correction change the shortlist?
+
+The [sealed lists](../reports/all-cuts-ranks.json) give 16 orderings per mass. They reproduce the first choices of all seven methods and all nine individual adapters. Only physical scores and model outputs entered these lists. There is already a consequence for the registered comparison.
+
+**Self-play and the prior submit the same first four wheels, in the same order, below 122,000 Da.** Their difference at a budget of four will be zero whatever the measurements say. We keep that comparison. Self-play eventually changes 64 of the 83 ranks. The first change is at rank 13. The base model and the spring search each use four entirely different wheels from the prior at a budget of four.
+
+| Cuts | Eligible | First rank changed by self-play | Different wheels in the first 4 | First 8 | First 16 | First 32 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 6 | None | 0 | — | — | — |
+| 2 | 38 | 11 | 0 | 0 | 0 | 1 |
+| 3 | 80 | 9 | 0 | 0 | 1 | 2 |
+| 4 | 83 | 13 | 0 | 0 | 1 | 2 |
+
+The last four columns count new inclusions compared with the prior. A swap of two entries already on the shortlist does not count. A change to the tail of a long ranking need not produce a different decision for someone with a small test budget.
+
+## Rebuild the rankings
+
+Use the original CAD and the [project environment](../AGENTS.md#checks). No GPU or new model calls are needed. The [scorer](../src/atompile/all_cuts.py) recovers the unrounded values for the individual players from the paired A and B logits.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+cuts=scripts/workshop/all_cuts.py
+ranks=7fcbc2d3bfda79000a6e20131112d291591b395b5712df09d58a0cc12f5f27b4
+python "$cuts" validate
+python "$cuts" inputs --ranks "$ranks"
+```
+
+Use `rank` before `validate` for a fresh build without the lists. The input check reconstructs the remaining 196 drawings, including the spring problems and the exterior comparisons.
