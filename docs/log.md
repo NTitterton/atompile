@@ -5465,3 +5465,7 @@ The individual reader reproduced all 384 choices from the centered self-play ens
 ## 2026-12-31 · Change the instruction without moving the observations
 
 Registered a paired follow-up before any protected replacements. Checked the entire 2,048-drawing panel on the Spark CPU. The explicit instruction changes exactly ten of 357 tokens on every prompt. All 17 marker positions and all 128 observed starts remain aligned. The protected self-play ensemble is the primary wording comparison. The original experiment retains its existing prompt and planned comparisons.
+
+## 2026-12-31 · Open the Preserve questions ahead of the labels
+
+The AtomBench follow-up asks for one equal-mass tooth edit that gains a start and loses none. Exported all 2,048 questions independently on the Spark with the current source, the 1.0.0 zipapp and the 1.0.0 wheel. Each export read only the original panel and matched all 1,789,952 bytes. Twelve tests passed, including exchanged starts, illegal moves and the denominator for incomplete answer files.

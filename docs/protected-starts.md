@@ -94,6 +94,24 @@ Each cell counts successes in 32,768 launches at 20 fs. The reverse torque start
 
 To recover the table from the [initial masks](../reports/protected-initial.json.gz), group the pass bits by their positions modulo eight. In order they cover positive and negative speed while moving, speed from rest, torque while moving and torque from rest.
 
+## Try the Preserve questions
+
+These 2,048 [AtomBench follow-up questions](atombench-transfer.md#preserve) use one edit and one binary score per gear. Every original success must stay a success, and at least one failure must become a success. A change from 109 to 112 passes can score zero if it breaks one of the 109.
+
+Use Python 3.11 or later from the current checkout. This [standard-library example](../examples/benchmark/preserve_play.py) reads only the unedited measurements and original drawings when it writes prompts.
+
+```sh
+preserve() { PYTHONPATH=src python examples/benchmark/preserve_play.py "$@"; }
+preserve show 0
+preserve export preserve-questions
+```
+
+Give a competitor only `preserve-questions/questions.jsonl`. The file has 1,789,952 bytes and SHA-256 `f5c7954240cdf5dd22352cfd670a074c53717761d79d308387a661ff1ab0d051`. IDs run from `preserve.0000` to `preserve.2047`. Record the model version, tools, cost and decoding settings. Do not expose prior predictions or proposed repairs to the model.
+
+Ask for a single JSON object with an integer `move` from 0 through 47. Append its ID outside the model. For example, `{"id":"preserve.0000","move":2}` changes tooth zero to the last available digit. A missing, malformed or duplicated answer gives zero credit and remains in the denominator. Only legal answers contribute to totals of starts gained or lost. The [instruction comparison](keep-every-pass.md) uses the same 128 readings but asks for scores at the query markers.
+
+The questions are available in advance of the answers. Record submissions before seeing the simulator labels. Grading against these new measurements will be available when all 98,304 replacement drawings have been evaluated.
+
 ## Repeat the experiment
 
 Start in the repository root with the [native libraries, training requirements](../AGENTS.md#checks) and the [launch fields](neighbor-repairs.md#reproduce-the-experiment). Set `FIELDS` to the Indexed Motion cache, `RUNS` to an empty working folder, `NET` to the original [centered adapters](three-repairs.md#fit-the-centered-adapters) and `TRAINED` to the protected adapters above. Use the same checkpoint root `CK`. The commands use `validate` and `verify` for existing files. When generating new files, use `draw` before `validate` and `record` before each new `verify`.

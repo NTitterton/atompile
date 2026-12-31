@@ -101,6 +101,10 @@ The example should reproduce all 128 choices of `atombench launch replay table`.
 
 The [Neighbor Repairs supplement](neighbor-repairs.md#play-the-512-follow-up-questions) exports another 512 prompts and grades one submission on the same 48 legal edits. It includes a fresh panel, a single-file answer format and recorded choices for both matching and shifted reports. Run the example from the current repository checkout. Keep the score separate from the original 128.
 
+## Preserve
+
+One improved launch cannot compensate for a broken one on this task. The [2,048 Preserve questions](protected-starts.md#try-the-preserve-questions) use fresh drawings and the Launch action numbering. Every answer gets one edit and one point at most. An unchanged total gets zero. This is a separate follow-up and leaves the 1.0.0 scores intact.
+
 ## Evidence and reuse
 
 Both studies freeze decisions before reading the measurements used for grading. In Interiors, the independent force calculations can run while the designers train. In Launch, only draft measurements are available on the withheld split before the choices are published. Use [the exact experimental rules for Interiors](../configs/bounded-chains-3.json) and [Launch](../configs/launch-repair.json) when reconstructing the original comparisons.
