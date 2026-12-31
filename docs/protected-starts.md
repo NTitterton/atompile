@@ -76,3 +76,69 @@ Use `--record` before `--verify` with no existing fit report. The [audit](../src
 Reuse the drafts and four proposals from the matching reports. These are the pure geometry rule, the older centered self-play policy, the protected prior and protected self-play. Check every start at 5 fs and 1.25 fs with full-grid estimates and rebuilt inertia. On the first two drafts also use direct contact forces.
 
 Count wins separately at each step. For the intersection score a start passes only if both timesteps succeed. An additional check requires no loss at either step and at least one *same* newly recovered start at both. These checks guard against a repair that wins only because the screen misplaced a failure. They describe short rigid-body simulations on one gear family.
+
+## Repeat the experiment
+
+Start in the repository root with the [native libraries, training requirements](../AGENTS.md#checks) and the [launch fields](neighbor-repairs.md#reproduce-the-experiment). Set `FIELDS` to the Indexed Motion cache, `RUNS` to an empty working folder, `NET` to the original [centered adapters](three-repairs.md#fit-the-centered-adapters) and `TRAINED` to the protected adapters above. Use the same checkpoint root `CK`. The commands use `validate` and `verify` for existing files. When generating new files, use `draw` before `validate` and `record` before each new `verify`.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+protected_digest() {
+    python -c 'import sys;from pathlib import Path;from atompile.fetch import digest;print(digest(Path(sys.argv[1])))' "$1"
+}
+trial=scripts/workshop/protected_trials.py
+python "$trial" validate
+PLAN=$(protected_digest reports/protected-drawings.json)
+FIT=$(protected_digest reports/protected-fit.json)
+trial_passes() {
+    for phase in measure repeat verify check; do
+        python "$trial" "$phase" --plan "$PLAN" --root "$RUNS/trials" --fields "$FIELDS" --workers 4 "$@" || return 1
+    done
+}
+trial_passes --split initial
+START=$(protected_digest reports/protected-initial.json)
+```
+
+The next two passes compute the same observations in opposite order. Shift the starting reports across the full 2,048 gears before splitting into groups. Every request uses a full batch. A fresh GPU process for each pass avoids carrying model state across traversals.
+
+```sh
+vote() {
+    python scripts/workshop/protected_players.py "$@" --plan "$PLAN" --observed "$START" --fit "$FIT" --checkpoints "$CK"
+}
+vote tokens
+vote predict --reference "$NET" --models "$TRAINED" --output "$RUNS/first"
+vote predict --reference "$NET" --models "$TRAINED" --output "$RUNS/second" --reverse
+vote verify --output "$RUNS/first" --repeat "$RUNS/second"
+PICKS=$(protected_digest reports/protected-choices.json)
+vote check --picks "$PICKS"
+```
+
+Before running the alternatives, publish the original proposals and any [one-challenge submissions](one-challenge.md#compare-the-same-proposals) being compared. The [CPU reader](../src/atompile/protected_choices.py) decodes the submitted scores as row-major float32 values from little-endian hex strings. `vote check` needs neither a GPU nor a model checkpoint. The [grader](../src/atompile/protected_results.py) keeps a separate column for every loss and recovery.
+
+```sh
+trial_passes --split alternatives --picks "$PICKS"
+ALT=$(protected_digest reports/protected-alternatives.json)
+python scripts/workshop/protected_results.py verify --plan "$PLAN" --observed "$START" --fit "$FIT" --picks "$PICKS" --alternatives "$ALT"
+GRADE=$(protected_digest reports/protected-starts.json)
+```
+
+## Repeat both finer checks
+
+The [replay](../src/atompile/protected_checks.py) keeps the originally submitted tooth on each gear. A passing proposal on the intersection can still have broken a start that worked at only one timestep. That is why we also check for zero losses at either timestep and a common gain.
+
+```sh
+recheck_protected() {
+    kind=$1
+    shift
+    python scripts/workshop/protected_checks.py "$kind" "$@" --score "$GRADE" --workers 4 --root "$RUNS/$kind"
+}
+for pass in measure repeat; do
+    recheck_protected fields "$pass" --fields "$FIELDS"
+    recheck_protected direct "$pass"
+done
+recheck_protected fields verify
+FINE=$(protected_digest reports/protected-steps.json)
+recheck_protected direct verify --refinement "$FINE"
+```
+
+Use `check` in place of `verify` on the two replay commands to grade the saved masks and contact data without the large working folders. Running the whole calculation requires both traversals. The direct subset comprises only the first two drafts, regardless of measured performance.

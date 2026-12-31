@@ -5437,3 +5437,7 @@ The first command looked for the token digest in the secondary specification and
 ## 2026-12-31 · Checked the challenger comparison before showing it any new grades
 
 The [paired check](one-challenge.md#compare-the-same-proposals) holds the designer’s edits fixed and changes only the challenge distribution. A separate comparison scores the designer trained against each challenger. Forty-seven checks passed on the Spark, with five still waiting on evidence.
+
+## 2026-12-31 · Distinguished common new starts from successes on an intersection
+
+A [synthetic example](protected-starts.md#repeat-both-finer-checks) passed a repair on the intersection even though it broke a start at one timestep. The replay checks each loss at both steps and asks for at least one shared gain. Twenty checks passed with seven waiting on simulations.
