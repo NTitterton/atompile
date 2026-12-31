@@ -5477,3 +5477,7 @@ The new [comparison](startup-feedback.md) fixes a controller before any new test
 ## 2026-12-31 · Check the command before the next half picosecond
 
 The [startup runner](startup-feedback.md#repeat-the-startup-test) verifies every state in the active period against an exact replay, then holds peak torque. The archived readings permit a second reconstruction of the command and the motor charge. The focused tests passed 41 checks before calibration, with two awaiting measured records.
+
+## 2026-12-31 · Record the commands on Cut 33
+
+The [fixed signal](startup-feedback.md#what-the-calibration-signal-does) contains 168 readings. The three signal controls will deliver 96.792% of the nominal angular impulse over a full start. Both passes over the development starts gave the same records, including all nine trace digests.

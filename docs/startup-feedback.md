@@ -42,6 +42,12 @@ Compare **Live against Step on Move 42** first. Count the same starts passing at
 
 Compare Live against Frozen to test the need for a response to each new start. Compare Frozen with Mean and Reversed to test timing. Report all five methods on all three drawings whether they help or hurt. Repeat all **960 launches** in reverse task and method order on the Spark and compare the complete records including trajectory digests. These short, rigid simulations leave flexibility, wear and sensing costs open.
 
+## What the calibration signal does
+
+On Cut 33 the [development recording](../reports/startup-signal.json) contains 75 half-picosecond intervals at full torque, 10 with the motor off and 83 at intermediate values. Its mean over the first 84 ps is 397.696 pN nm. Including the rest of the launch, Frozen, Mean and Reversed supply **96.792%** of the impulse of an uninterrupted motor.
+
+At position 2 forward in the development test, the peak was 4.659 nN with Live and 9.196 nN with Frozen. This example motivated testing the two commands on the other drawings. Two runs of the calibration produced identical signals, trajectories by digest and signed work accounts on the Spark.
+
 ## Repeat the startup test
 
 Use the [workshop setup](../AGENTS.md#checks) with the same CAD and launch records as the [motor ramp test](torque-rise.md#repeat-the-comparison). The [runner](../scripts/workshop/startup_feedback.py) checks all source pins. Supply a fresh `RUNS` directory on a volume with 12 GB to spare. Run from the project root with each numerical library restricted to one thread per process.
