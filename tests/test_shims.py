@@ -74,7 +74,8 @@ def test_shims_replay(monkeypatch, tmp_path):
         lambda pool, builds, site, spec: [fake_pair(i) for i in range(len(builds))],
     )
     monkeypatch.setattr(s.rows, "verify", lambda b, site, spec, p: s.rows.score(p))
-    result = s.run(tmp_path, "train", pool=True, stop=2)
+    # These two synthetic entries fit in a small temporary filesystem.
+    result = s.run(tmp_path, "train", pool=True, stop=2, reserve=1)
     assert result == s.run(tmp_path, "train", stop=2)
     with pytest.raises(ValueError):
         s.run(tmp_path, "train", stop=3)

@@ -99,11 +99,12 @@ def test_train_recovery(tmp_path, monkeypatch):
     monkeypatch.setattr(r.rows, "verify", lambda b, site, spec, p: r.rows.score(p))
     monkeypatch.setattr(r.study, "identity", lambda: {"version": 1})
     monkeypatch.setattr(r.study, "compatible", lambda host: None)
-    first = r.run(tmp_path, "train", pool=True, stop=2)
+    # These two synthetic entries fit in a small temporary filesystem.
+    first = r.run(tmp_path, "train", pool=True, stop=2, reserve=1)
     assert first[0]["launches"] == 64
     assert first[0]["steps"] == 256
     assert first == r.run(tmp_path, "train", stop=2)
-    assert first == r.run(tmp_path, "train", pool=True, stop=2)
+    assert first == r.run(tmp_path, "train", pool=True, stop=2, reserve=1)
     with pytest.raises(ValueError, match="Missing"):
         r.run(tmp_path, "train", stop=3)
     original = league.restore(tmp_path / r.directory("train", 0))

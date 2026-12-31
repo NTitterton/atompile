@@ -5237,3 +5237,7 @@ Published [Start Players](https://huggingface.co/nicktitterton/nanollm/tree/star
 ## 2026-12-31 · Compare a rising torque with a delayed step at equal impulse
 
 The [five commands](torque-rise.md#did-the-ramp-prevent-any-failures) gave the same 16 of 32 cold starts across all four drawings and both time steps. On move 42, increasing torque over 42 ps lowered mean delivery by 30.26 pN nm on successes relative to an immediate start and 3.01 relative to a 21 ps delay. Every failure still exceeded the shaft limit. Two Spark traversals reproduced all 1,280 attempts and 430,080,000 integration steps each. All 112 focused checks passed.
+
+## 2026-12-31 · Make the placement and recovery tests self-contained
+
+The public checkout passed 4,809 tests, skipped 169 optional cases and exposed three fixture problems. The forward and reverse [placement check](../tests/test_stream_result.py) now builds its two CAD rows from the bundled drawings as the command does. Two synthetic recovery tests reserve 1 GB on their temporary volume. Production storage limits, scores and placements are unchanged. The Spark rebuilt the public tree with these three test files replaced and passed all 28 tests in the affected modules without external data.

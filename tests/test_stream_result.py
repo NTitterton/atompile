@@ -3,13 +3,16 @@
 import json
 import math
 import re
+import shutil
 from pathlib import Path
 
 import pytest
 
 from atompile import distribution
 from atompile.fetch import digest
-from nanollm import cli, placement
+from nanollm import cli, demo, placement
+from nanollm.gears.parts import cad
+from nanollm.posttrain.arena import grid_for
 from nanollm.replay import Recorded
 from nanollm.search.env import Episode, Request, feedback, measurements
 
@@ -49,6 +52,26 @@ def score(brief, grid, moves):
     }
 
 
+@pytest.fixture
+def bundled_drive(tmp_path, monkeypatch):
+    """Use the same two bundled CAD records as the standalone placement command."""
+    demo.inputs(tmp_path, Path.cwd())
+    for item in (*placement.PINS, REPORT, REVERSE):
+        dest = tmp_path / item
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(item, dest)
+    monkeypatch.chdir(tmp_path)
+    # Both caches key on relative paths or mesh names. Isolate the working directory.
+    cad.cache_clear()
+    grid_for.cache_clear()
+    try:
+        yield
+    finally:
+        grid_for.cache_clear()
+        cad.cache_clear()
+
+
+@pytest.mark.usefixtures("bundled_drive")
 def test_placement_for_each_direction():
     result = read(REPORT)
     stock = read(placement.STOCK)["observations"]
