@@ -5609,3 +5609,7 @@ The Repair Paths candidate contains 128 test prompts and 3,456 proposals. The Sp
 ## 2026-12-31 · Fit 2304 prompts to the original AtomBench players
 
 The Spark recovered the original 27 adapter fingerprints and base tokenizer. All three groups of 768 prompts fit the existing 384-token width. Each group has exactly 241,980 input tokens. Two CPU traversals generated identical token receipts. The new reader aligns each physical choice, preserves all 112,896 earlier logits as checks and counts ties. 18 checks passed with two waiting for predictions and grades.
+
+## 2026-12-31 · One more start at the same mass and brake
+
+All four patterns finished both direct integrations twice. The local pair finalist kept the 119 passes identified in screening, five forward gains and four reverse losses against the earlier 118. Mean brake torque rose 1.74 pN nm on their 114 common passes at 1.25 fs. The single tooth and random methods reached 118 and 116. The best fitted score alone gave 116. Both passes used 346,752,000 steps. All 57 checks passed on the Spark. Compare the five loads separately with the same frozen proposals.

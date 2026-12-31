@@ -63,7 +63,25 @@ Of the 2,048 patterns from nearby pairs, **321 reached 118 starts** on the first
 
 The finalist for local pairs was the only one of the 192 refined patterns to reach 119. It stood **1,728th** in the fitted ranking of all patterns and 1,725th after exclusions. The very top eligible choice, `3322111133101233`, passed 116 at 20 fs and missed the shortlist. We keep it as a fourth entrant in direct integration. Its finer estimates are absent by design.
 
-All 835,584 estimated starts matched in the reverse traversal. The [selection](../reports/cut-order.json) and [screening records](../reports/cut-order.json.gz) fix these four patterns. The earlier result of 118 was measured directly. An estimate of 119 still needs a direct check to beat it.
+All 835,584 estimated starts matched in the reverse traversal. The [selection](../reports/cut-order.json) and [screening records](../reports/cut-order.json.gz) fix these four patterns. The earlier result of 118 was measured directly. The direct check uses the same test.
+
+## Did the extra start survive?
+
+**Yes.** The [direct integrations](../reports/cut-finals.json) gave `3322010133222233` the same 119 successes as all three estimates. The earlier irregular gear passed 118, the repeating cut 111. Every finalist passed all 64 starts with prescribed speed. The difference came from the other 64, where the motor applied steady torque.
+
+| Pattern | From rest forward | Moving forward | From rest reverse | Moving reverse | Both drives, of 128 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Local pairs | 16 | 16 | 7 | 16 | **119** |
+| Earlier irregular gear | 12 | 15 | **11** | 16 | 118 |
+| Single teeth | 14 | 16 | 8 | 16 | 118 |
+| Random | 12 | 15 | 9 | 16 | 116 |
+| First eligible local proposal | 13 | 16 | 7 | 16 | 116 |
+
+The new pattern recovered forward starts from rest at openings 3, 5, 14 and 15, and the moving forward start at 4. It gave up reverse starts from rest at 3, 7, 14 and 15. For a device that must start from rest in reverse, the **previous** drawing worked at four more openings. In the nine remaining failures of the new gear, eight violated the clearance limit and seven exceeded the shaft load limit. Some did both.
+
+On the 114 shared successes, mean brake torque rose from 880.83 to **882.57 pN nm** at 1.25 fs. At 5 fs it rose from 881.01 to 882.76. Taking the lower value for each start gave a gain of 1.84 pN nm. Against the repeating cut, this pattern kept every pass and added eight. Over those 111 shared starts it delivered **1.51 pN nm less** than the repeating cut at 1.25 fs. The two comparisons use different starts.
+
+The [full records](../reports/cut-finals.json.gz) include 1,024 launches and a separate repeat. Reversing the run order reproduced all outcomes over 346,752,000 integration steps per pass. The fitted rule alone picked a 116. The motion screen mattered, and the comparison with one random sample cannot tell us how often each method would win on a different installation.
 
 ## Reproduce the search
 
