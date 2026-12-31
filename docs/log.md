@@ -5173,3 +5173,7 @@ Published [Chain Players](https://huggingface.co/nicktitterton/nanollm/tree/chai
 ## 2026-12-31 · Compare the two repair objectives
 
 The [results guide](../RESULTS.md#two-ways-to-improve-a-gear) now distinguishes the equal-mass cut, its static test and the two drives. It also follows the launch repairs from a single estimate through both finer steps to the two direct checks. Neither the count of net gains nor the static margin guarantees that an installation keeps working.
+
+## 2026-12-31 · Recover Start Repairs without the model
+
+Built the [game tables](start-repairs.md) for 512 training drafts, 128 new drafts and 16 familiar examples. The 32,144 trial rows each preserve a complete start mask. The separate follow-ups keep 712 rows at finer steps and 1,536 individual direct measurements. The public reader recovered the paired difference between self-play and the table, −0.841 starts after fallback. The audit verified 60,690 atom records. The Spark passed all 96 checks with the package supplied.

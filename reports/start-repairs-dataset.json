@@ -1,0 +1,108 @@
+{
+  "kind": "dataset",
+  "sha256": "f075d3e80991e8e566ee66e9b7219ea045a37834e12faee64bb57124d3b8cc9b",
+  "files": 32,
+  "bytes": 4780242,
+  "counts": {
+    "requests": {
+      "train": 512,
+      "test": 128,
+      "example": 16
+    },
+    "trials": {
+      "train": 25088,
+      "test": 6272,
+      "example": 784
+    },
+    "decisions": {
+      "test": 1920,
+      "example": 240
+    },
+    "starts": {
+      "settings": 128
+    },
+    "refinements": {
+      "proposed": 712
+    },
+    "rotors": {
+      "geometry": 7
+    },
+    "launches": {
+      "direct": 1536
+    },
+    "plans": {
+      "settings": 11
+    }
+  },
+  "card": "f074eb0a36ab974179f8294ffb7f10b2f8fe680cbad798883e6fd98e81e3061e",
+  "package": "89b06ff9fd6746825678fabcfa208f3dfd46ba076a9ecd2d0e8fd9e1a6083dd7",
+  "sources": {
+    "rules-five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "rules-launch-repair.json": "99f4de3589c384bfd2510bef5e114bcb81ce4371305fd76c2c349af4a5c227ed",
+    "launch-repair-plan.json": "1431bf8f44e3cd6158a7782db53b1a26d694f75f56ef6172764fc9d7adce1421",
+    "launch-training.json": "7296c87b2a8ef0e8e28c98c6336a71740839980a667ea3e6046a3c857677a973",
+    "launch-tokens.json": "1222adc93fa4406dcc034161a153329375c0a1300b4ec31e8ae772a1eec3ec78",
+    "launch-fit.json": "26063a178a33cc2fffc732a048352f089a213e1fab8b039dd560a0e8fab30f61",
+    "launch-picks.json": "9f219fc5a1eeac26f0be7c60bd0dc35be54c5f1805ae8261523c0f9446d4cc31",
+    "launch-transfer.json": "fab94437a9a0d977113ca1c8807cbc24fcc31469df0b66a6789d92fb1b01752d",
+    "launch-repair.json": "82396924f90deb64af9bba5b5269ea151e56b32d10891f012982ce250f14b72d",
+    "launch-refinement.json": "2cf0a860a5e824e31931c046c836b108231f9e8f3c0a0c78d5175a63e1175ec1",
+    "launch-contact.json": "003960e519013dcf06754fa775d4e616bc4481d48a012d0e8ee2d2f627f8dbb7",
+    "tooth-motion.json": "8743ee007f2768696f2f1f7386367be680f76a664072063df3f435377c75540f",
+    "motion-trials.json": "5b1bb339b6f2e11aa3f458129328814f7bb9d31dee066c8664e421475ccf8a9c",
+    "motion-proposals.json": "fb5e0cef3be0d3ede007e29ff1361df6227b628f98ebacd5c3c6a4b0bf9a19be",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.start_repairs": "00b0042590afba9c5fe631e3cab5b3eb3e5828236454e23e6668e938cdb26494",
+    "atompile.launch_contact": "b9456d7a5ed12fc150b8125840d1cdde214c5e2b6d933a7a7c4fdc1c5f517506",
+    "atompile.launch_refinement": "e9d24f76810b3c82252b400b261810dccdefb39a5c435b19644ecd1f0645afeb",
+    "atompile.launch_results": "0f80a447bb5d0ba99ddb26cfbc633ae376e3da59d52907589142c1b9c2f601f6",
+    "atompile.launch_choices": "a9754acac503e018978c385727afde0e82393eb1603a8c3d480b8532d282fb73",
+    "atompile.pattern_choices": "043fe2e9e8e94792e22472eca5f6d6ef80719403d8b253c9e36ac5a915de2bfb",
+    "atompile.pattern_strategy": "bd97273b2ecb2e46e0cf0ca68629631229573742f8b609197444d7fe1e6f8cb1",
+    "atompile.launch_repair": "33b6c2062a5dce33587305cb5db21753f0f103d983f664b336b5e7c001d11d9d",
+    "atompile.motion_search": "ff80087a127a5fe3847a914aa5814aaa8ae15875e8f5741256f771e80dbfbc45",
+    "atompile.tooth_launches": "f8ffcfeec105758e86388046a745f016ea31d28f0a11904a149df42408fe9276",
+    "atompile.motion_trials": "4fbaa39ba3e124e47b3e564e2b10fd17732e88a592046f190f29c6baf13bea09",
+    "atompile.tooth_motion": "81696ec712a61eb201ffeffbad591c3d3c74f1eba27915556f2a3a85783fbd44",
+    "atompile.five_loads": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "atompile.brake": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+    "atompile.load_tables": "04fa083cc8ce41459402b1adc192628011d5d82b99b06e040a8301f0ea6f4028",
+    "atompile.limit_states": "9e8bc24861a0e317025a5d38f892820386702b3c63ebe1640f10d9b149536582",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "nanollm.workshop.launch_contact": "b3057e7f0cf6390e7420fc2c17814de8153fce520c489d03c1594e6e8e9002a7",
+    "nanollm.workshop.launch_refinement": "7a54425d60ea4f5e225a50bc0b2f73864e862464060479a4ff9ab9bd6b92c97b",
+    "nanollm.workshop.launch_players": "b79257d57e4834758831018c226522d8142a79aef91c437e3267c50d4e622f75",
+    "nanollm.workshop.launch_audit": "4dfa13d0c4a8a445bf4ea96cf4cd6320317be21acb7d987a6f974974ee9e11b7",
+    "nanollm.workshop.launch_fit": "b18e02d9d5362e2751df1224fe5ce8aa48945ec260d364a4cbe653d0a595963b",
+    "nanollm.workshop.launch_prefix": "d5466dbbca5ddcc49b789bcb89fbc385a204603b2e52f89fdb2a4b26c5efc029",
+    "nanollm.workshop.launch_screen": "406dd3a8c5a7fd1c89af903897e429db0a94071e58528d92f724780f5ea97af5",
+    "nanollm.workshop.motion_search": "ba06218d53e27c16d9b6d1b5f5da6e1a628d14a48457101690809908c19d1bb8",
+    "nanollm.workshop.indexed_candidates": "df118e444d865ab124af378e17ca00b42b1132bc378a06539b2de4b699afc3f1",
+    "nanollm.workshop.indexed_fields": "5379c9bd9670b71878d9c3dbe8e94cf4194750108b56b23ff942745f8fd5dac9",
+    "nanollm.workshop.motion_trials": "3a5239abb45aec2448ec727aa3e580a5fc4d2c4790ce6792d3024d360220a935",
+    "nanollm.workshop.tooth_motion": "38b44d8b1e27c682ff876fad204cc744e94157e3ef2b7753e43d9594e1de2cc2",
+    "nanollm.workshop.tooth_patterns": "c42f353c0e5d2d3381f613b9dcaa9fc5ea1e1f90be998edc3ccceb6229aa1b2f",
+    "nanollm.workshop.five_loads": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8",
+    "nanollm.workshop.small_rim_drive": "7b2e28ad5e109e03e71c8b43e1fa6941d4dc7ec5bd01a3fa33bc8f9ef2b5d02e",
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "nanollm.workshop.indexed_archive": "dc9b320c22ab87d009a2fee27e99fbf20fa4258015dbf9c1ccb85ad0149e1103",
+    "nanollm.workshop.limit_rows": "9c381999ec5398c18ae0224949def2afa19f7e3dcfe39a1ad473a60f2d4ba831",
+    "nanollm.workshop.signal_rows": "0676a1dc338ff9b93d2ff41ff1c80e562e1331bc918f8ef6d71767f68f4b76d6",
+    "nanollm.workshop.elastic_archive": "b2ad895ad4be0c0f8d4c1398f98d5bf8dfce4542e7cd13bc6e6c66fca4dd6c6b",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9"
+  },
+  "raw": {
+    "launch-training.json.gz": "5bb39f552f96e8cef8d884e9ab01f29abed77ee9b1fbf6db970d61735277687f",
+    "launch-transfer.json.gz": "f3a695dc4e538089ff2a89e39d7eea092ca9c9f0e5ea9915428adc5deafdff35",
+    "launch-repair.json.gz": "fa52d6114c9becf3053f220643775b14172c82b6e2d920e4f25960807146d88a",
+    "launch-scores.json.gz": "ae50c4145ece71b5dd13f29c5c2caae79f35d900d4bad647fc377af9ca1ed01a",
+    "launch-refinement.json.gz": "4e1605cf589319498551255c4f282d1dcfb2495b5d56fe2b66644dbb39351e6b",
+    "launch-contact.json.gz": "d657e64c7cee1c72b238eb7bba4d6b22180f348c9cd2122f403661893b96e9a8",
+    "tooth-motion.json.gz": "c5b4a72eb0207a00c360c32ec9d8ab0c6128c84363cd0f5c5247a80f8a54dd93",
+    "motion-trials.json.gz": "dbe7b343ad5dfbb3fc9c25fef814c71bdb0a7b668ef4c921823e29780acaa376"
+  }
+}
