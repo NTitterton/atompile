@@ -5857,3 +5857,7 @@ Pinned [Common Drive](common-drive.md) before its placement search. Matched both
 ## 2026-12-31 · Release Startup Readings for independent use
 
 Published [Startup Readings](https://huggingface.co/datasets/nicktitterton/atompile/tree/startup-readings) as a research edition. The Spark retrieved all nine splits without credentials and checked 3,072 practice attempts and nine controls. The 2,428 passes and 644 misses include 68,160 controller decisions. Reintegrating starts 0, 124 and 190 from downloaded atom coordinates recovered the complete records exactly, including the delayed feedback case. The release directory covers 72 research datasets and 26 model editions. All 96 release and table tests passed. The offline guide matched 2,149 estimates across 987 splits at both viewport widths.
+
+## 2026-12-31 · Check the Common Drive solver
+
+The two-picosecond and steady motor paths on the Spark reproduced the first windows of four signed reference starts, including two continued drives. Each result carries a digest of all steps in the controlled interval. Added separate accounting for simulation and command generation and a comparison using the uniform component of brake work to diagnose any gain from uneven speed. After adding the time step to a missing-seat test fixture, 100 tests passed and five await the new measurements.

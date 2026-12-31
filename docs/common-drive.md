@@ -30,3 +30,21 @@ Run **three consecutive intervals** from a single start, with no reset of angle,
 Also run the even positions, both directions, and repeat the full 32 starts after moving the chosen spacing by −0.25 and +0.25 Å, reseating each time. Count the nominal and perturbed passes out of 96. A robust win requires the primary win, 96/96 on Move 42 and a higher score across all 96. As a separate control run all positions at the chosen setting with full torque from the start. The two timesteps and reversed job order on the same computer are numerical checks. They do not add independent physical observations.
 
 These are **familiar drawings**. The odd positions are reserved from this placement search only. Related runs at the original fixture helped develop the motor, geometry and benchmark. Report every setting and every miss. The search is finite and the two axes are fixed in space throughout each drive. This is a rigid contact model. Body cuts can change inertia, but the solver cannot measure spoke flex, heating, wear or strength. The swept bounds of atom centers describe size without any extra housing clearance. This test asks about mass and work, with no common size cap.
+
+## Reproduce the comparison
+
+Follow the [machine setup](five-loads.md) to build the reference parts and the [native kernels](../AGENTS.md#checks). Start from the checkout root. `check` recomputes the grades from stored measurements once the corresponding archive is published. To measure again, work in a separate copy without the four Common Drive output files. Keep the earlier reports and check their digests. Use a fresh run directory.
+
+```sh
+python scripts/workshop/common_drive.py calibrate control --root runs/common-drive
+for stage in measure repeat record verify check
+do
+    python scripts/workshop/common_drive.py calibrate "$stage" --root runs/common-drive --workers 3
+done
+```
+
+This repeats all 2,496 starts in reverse group and direction order on the same host. Each traversal can use up to 335,462,400 integration steps plus 41,932,800 steps to generate the startup commands. The command generator and the final integration must agree on every step through handoff or an earlier stop. The solver preserves the full and abbreviated trace hashes, sampled speeds, motion under each motor command and the interval accounts. The scorer reconstructs the commands, impulse, work, changes in stored energy, interval joins and grades.
+
+Publish the SHA-256 of `reports/common-drive-mounts.json` before starting confirmation. Pass that value as `--choice` to `confirm` for the same five stages. The runner regrades the entire placement search before accepting a choice. It compares the first 672 ps of all 64 selected calibration starts to their longer continuations. Confirmation adds 1,024 trajectories per traversal, up to 1,032,192,000 integration steps plus 32,256,000 for control.
+
+Four control starts on the Spark reproduced earlier startup measurements exactly. The controls include both signs and time steps, full torque and two-picosecond feedback. Two of the replays extended through three intervals. The check compares the first interval to the saved short run. The four reference hashes and case names digest to `68421e8dc6b04adc7365f49f751453329459a1e55dd77950e95f94c54836acd4`.
