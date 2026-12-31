@@ -127,3 +127,16 @@ submit_turn 1
 Use `move record` with the same arguments as `move verify` to create a new receipt. After publishing the choices, run `launch_turn 1 "$submission"`. Alternate submissions and measurements through turns 2 and 3. The check step replays the rankings from saved raw scores on CPU. It does not use a checkpoint.
 
 Each new prompt describes one installed word and the result of its 128 launches. Identical inputs share the same scores regardless of which policy currently uses the drawing. The [inference code](../src/nanollm/workshop/repair_order.py) sorts new words, repeats the first row of the final group until its size reaches 16, then discards the padding. Each prompt yields 72 frozen scores, 64 scores for each of 12 designers and eight scores for each of three new testers. Two independent passes must agree on the prompt activations and all 864 float32 scores per real prompt. The [decoder](../src/atompile/repair_order.py) recomputes every designer ranking from those scores and the same 336 geometric terms. The tester readouts are for inspection only.
+
+## Score the installed drawings
+
+The [path grader](../src/atompile/repair_rounds.py) always follows the accept and reject decisions made on the 20 fs screen. It reports the proposed drawing’s change from the installed drawing and the gains of the proposed and installed drawings relative to the initial draft. It also reports the number of starts gained and lost separately. A positive net score can hide a lost start.
+
+At finer resolution an installed edit can turn out flat or worse. A rejected one can prove beneficial. The record counts both kinds of reversal without retroactively changing the installed design or the next request. The paired interval uses 10,000 resamples of whole initial drafts with seed 260102732.
+
+```sh
+last=$(series_digest reports/three-repairs-starts-3.json)
+python scripts/workshop/repair_rounds.py verify --plan "$plan" --last "$last"
+```
+
+The verification checks the complete submission history through the third launch record. Use `record` first to make the summary and path archive when absent.

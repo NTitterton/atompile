@@ -5321,3 +5321,7 @@ Two passes on the Spark agreed on all [128 initial words](../reports/three-repai
 ## 2026-12-31 · Hold the model inputs and inference order fixed
 
 Publish the inference procedure before measuring the new gears. [Each input](three-repairs.md#submit-pending-repairs) uses 864 raw scores from GPT-OSS-120B and its adapters. Reuse an unchanged input across attempts, apply the policy's own mask independently and require both passes to agree on the activations and every real score. On the Spark, 46 checks passed and seven wait for measured rounds and choices.
+
+## 2026-12-31 · Check how a stricter screen would reverse a decision
+
+[The path grader](three-repairs.md#score-the-installed-drawings) counts both newly passing and newly failing starts. A synthetic three-edit path improves on the first screen but ends two starts worse after regrading. The check requires a worse accepted move, a rejected improvement and a tie, with all three original decisions preserved. The Spark passed 55 focused checks, with four waiting for submissions or grades.
