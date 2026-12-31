@@ -19,3 +19,27 @@ For the main comparison, find the follower carbon that moved farthest from this 
 Translate the held shapes apart without allowing any atom to settle again. Subtract the potential energy of the separately relaxed gears. This difference measures excess energy in the two shapes together. As a check, adding the independent energy between teeth to the energy of the separated held shapes must recover the original held energy. Also check the net force on the follower. Repeat at both large spacings.
 
 The result can include movement to a different local minimum. We keep any negative differences and all failed checks visible. These static tests cannot determine how the gear responds to an impact or prove that any state is stable.
+
+
+## Repeat the comparison
+
+Use the [Peak Contacts tables](peak-contacts.md#inspect-a-held-contact) and the same [LAMMPS setup](peak-contacts.md#reproduce-the-contact-check) for both measured passes. Set `MANIFEST` to the trusted AtomPile manifest digest for that edition. Check your project revision before taking the report digests. During the force evaluation the engine translates both bodies by the same amount so the midpoint of their axes lies at the center of the simulation box.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+bending_digest() {
+  python -c 'import sys, hashlib, pathlib; print(hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest())' "$1"
+}
+contact_bending() {
+  python scripts/workshop/contact_bending.py "$@" --manifest "$MANIFEST" \
+    --folder artifacts/experiments/peak-contacts \
+    --measured "$(bending_digest reports/peak-contacts.json)"
+}
+contact_bending repeat-reference
+contact_bending validate
+reference=$(bending_digest reports/separated-gears.json)
+contact_bending repeat --separated "$reference"
+contact_bending check --separated "$reference"
+```
+
+For a first run with empty destinations, use `reference` before `repeat-reference` and `measure` before `repeat`. Both repeated passes reverse the order. The two modes `validate` and `check` use previously stored states and measurements. They do not invoke the external engine. All distances refer to atom centers. The root mean square includes clamped carbons. Site indices start at zero within each gear.

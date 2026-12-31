@@ -5505,3 +5505,7 @@ Added a [fixed-hub reader](peak-contacts.md#inspect-a-held-contact), builder and
 ## 2026-12-31 · Add an isolated reference for each held gear
 
 Registered the [separated-gear comparison](contact-bending.md) before looking at the paired force results. It uses the maximum displacement of a follower carbon relative to the same gear relaxed in isolation. Changing the separation checks the reference. Removing contact while preserving the measured shape separates the internal energy change from the energy between the teeth.
+
+## 2026-12-31 · Check carbon shifts and the energy balance
+
+Added the [reference solver and checks](contact-bending.md#repeat-the-comparison). Six focused tests covered the axes, signed differences, the effect of a missing pair and energy and force checks. Two full-record tests await the measurements. The protocol and inputs stay fixed. The new calculations use the Peak Contacts tables after their independent force audit.
