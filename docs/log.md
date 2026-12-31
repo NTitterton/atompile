@@ -5469,3 +5469,7 @@ Registered a paired follow-up before any protected replacements. Checked the ent
 ## 2026-12-31 · Open the Preserve questions ahead of the labels
 
 The AtomBench follow-up asks for one equal-mass tooth edit that gains a start and loses none. Exported all 2,048 questions independently on the Spark with the current source, the 1.0.0 zipapp and the 1.0.0 wheel. Each export read only the original panel and matched all 1,789,952 bytes. Twelve tests passed, including exchanged starts, illegal moves and the denominator for incomplete answer files.
+
+## 2026-12-31 · Switch off feedback before measuring new starts
+
+The new [comparison](startup-feedback.md) fixes a controller before any new test start. We tried three Cut 33 launches at 5 fs. Brief relative-speed feedback rescued two failures and kept a pass. Replaying the same command from position 0 lost one gain. Exclude Cut 33 from scoring. Compare Move 42 first and use both step sizes.

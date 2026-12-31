@@ -1,0 +1,43 @@
+# Can a brief speed correction start a lighter gear?
+
+[Increasing torque gradually](torque-rise.md) left all 16 misses on the six-carbon repair of Cut 34. When the input wheel is spinning ahead of its partner, what happens if we ease off the motor **just during startup**? This could limit an impact without delaying the full drive for an entire turn. The wheel starts from its original unloaded position without the [positioning fixture](start-angle.md).
+
+## Hand control back after two tooth pitches
+
+Normalize each shaft’s angular speed by its own signed target speed. At target, both fractions equal one even though the gears turn in opposite directions. Call these fractions `u` on the input and `v` on the output. Every 0.5 ps from release through 83.5 ps, set the motor to
+
+`535 × clip(1 + v − u, 0, 1)` pN nm in the commanded direction.
+
+When the input is running ahead by 30 percentage points, supply 70% of full torque. If the two wheels keep pace, use full torque. This command can never brake the input or exceed the original 535 pN nm. Hold the same command through both impulses of every time step. At **84 ps**, the nominal time for two pitches, switch to full torque for the remaining 588 ps. The output drives the same viscous brake rated at 1,070 pN nm at target speed. The shafts stay fixed in space.
+
+## What we tried before choosing the rule
+
+We used only **Cut 33** for development. All three starts used 5 fs steps. First we tried keeping feedback on for the entire 672 ps. At position 0 in reverse the rule above reduced peak support force from 10.48 to 4.03 nN, but the output speed in the second half fell from 92.24% to 81.25% of target. The minimum is 90%.
+
+Turning off feedback after 84 ps produced these exploratory results. The last column reuses the commands from the first row, with the appropriate direction on each start.
+
+| Cut 33 | Full motor | First 84 ps under feedback | Replay position 0 reverse |
+| --- | --- | --- | --- |
+| 0 reverse | Fail | Pass | Pass |
+| 0 forward | Pass | Pass | Pass |
+| 2 forward | Fail | Pass | Fail |
+
+We also tried corrections proportional to input speed error, weaker and stronger responses, a mix of the two speeds, and cutoffs of 42, 126 and 168 ps. The 42 ps cutoff missed both previously failing starts. Several other choices also rescued both. We selected the simple relative-speed rule with the shortest successful cutoff among those tested. The three development starts share the test gears’ exterior teeth. Exclude Cut 33 from all scored comparisons.
+
+## What would show that the readings matter?
+
+The [protocol](../configs/startup-feedback.json) compares five commands on Move 42, Free 92 and Ring 94. These have different interiors and share the same contact surfaces.
+
+| Command | First 84 ps | Information needed |
+| --- | --- | --- |
+| Step | Full torque | Direction |
+| Live | Read both shaft speeds every 0.5 ps | Direction, time and speeds |
+| Frozen | Replay the 168 commands from Cut 33, position 0 reverse | Direction and time |
+| Mean | Use the mean of the 168 commands | Direction and time |
+| Reversed | Play the same commands in reverse time order | Direction and time |
+
+Frozen, Mean and Reversed supply equal angular impulse over a complete start. Their work can differ. Use the 5 fs development tape at both integration steps. A different signal on each new launch is allowed only for Live. The simulated controller has perfect, instantaneous readings and consumes no energy itself. Any real sensor or controller would add its own requirements.
+
+Compare **Live against Step on Move 42** first. Count the same starts passing at both 5 and 1.25 fs. A start must meet the [mechanical limits](service-motion.md) for speed, ratio, support, clearance, phase and energy. Sum positive motor work and any drop in stored energy against an 80 eV budget. Calculate work from torque times actual rotation. Preserve individual wins and losses, positions working both ways and the average torque counting failures as zero. Report a torque floor only on complete coverage. Reuse the other 96 starts unchanged. A combined pass requires those and the eight earlier static tests too.
+
+Compare Live against Frozen to test the need for a response to each new start. Compare Frozen with Mean and Reversed to test timing. Report all five methods on all three drawings whether they help or hurt. Repeat all **960 launches** in reverse task and method order on the Spark and compare the complete records including trajectory digests. These short, rigid simulations leave flexibility, wear and sensing costs open.
