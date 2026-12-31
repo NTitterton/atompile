@@ -1,0 +1,103 @@
+{
+  "version": "neighbor-repairs-1",
+  "question": "Does accounting for interactions with both neighboring teeth improve a single repair? Does a learned GPT-OSS-120B correction improve on that rule?",
+  "origin": "Follow-up to Launch Repair. Development used eight folds of the original 512 training drawings. Original public transfer scores were already known. Only the new panel counts prospectively.",
+  "design": "Use exactly the Launch Repair drawings, cut vocabulary, balance rule, brake and shaft settings for training. Draw 512 additional drafts. Every parent and all 48 edits must balance. Reject distance less than three from any rotation of any of the 6656 earlier search words, the 640 launch training and evaluation words and all earlier acceptances in this panel.",
+  "draw_seed": 260102731,
+  "fresh": 512,
+  "old_train": 512,
+  "old_test": 128,
+  "group": 8,
+  "actions": 48,
+  "starts": 128,
+  "conditions": 8,
+  "load_pN_nm": 925,
+  "grid": [
+    2,
+    2,
+    20
+  ],
+  "passes": 2,
+  "coefficient_scale": 100000000,
+  "training_table_sha256": "0812c1f2e7463f326221734e6570df6f83ac9a9a1e899a04556a294a9c7eac50",
+  "baseline": "The original 192-entry table uses mean positive improvement with fallback by position, original cut and proposed cut.",
+  "local": "Encode digits 0,1,2,3 by the rows (+++),(+--),(-+-),(--+). Use 48 single-tooth terms and all 9 products per oriented pair at displacements 1 and 2 around the 16-tooth cycle. Fit the signed change in the number of passes by ridge regression on feature differences. Use the unnormalized sum of squared errors. No intercept. Round coefficients to 1e-8 before evaluating. Maximize the predicted signed change, breaking ties by original action index.",
+  "distances": {
+    "singles": [],
+    "adjacent": [
+      [
+        1
+      ]
+    ],
+    "distant": [
+      [
+        6
+      ],
+      [
+        7
+      ]
+    ],
+    "neighbors": [
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "ridge": 900,
+  "folds": 8,
+  "fold_rule": "For each training word, exclude its entire fold of 64 words and all their alternatives from the prior. Assign by original 0-based draft ID modulo eight. For new words fit one prior using all 512 training groups.",
+  "seeds": [
+    2731503,
+    2731504,
+    2731505
+  ],
+  "schedule": "Reuse the same 512 training prompts, 17 query markers, frozen GPT-OSS-120B prefix, adapter architecture, optimizer, batches, epochs, KL weights and tester as Launch Repair. The prior is external and neither changes the prompt nor receives gradients.",
+  "scale_starts": 0.5,
+  "max_correction_starts": 0.5,
+  "teacher_temperature": 1,
+  "supervision": "Use all 48 net gains with fallback. The teacher is a softmax over gains at temperature 1. Minimize cross entropy to this teacher. Let z be the signed difference from the frozen digit logit in the same batch. The proposed logit is 2 times the sum of the local estimate and 0.5 tanh(z). Thus an edit cannot overtake a competitor with more than one extra predicted pass.",
+  "self_play": "Start separate designers from the same supervised checkpoint. One faces a uniform tester. The other and its tester optimize the exact simultaneous mixed game with the original eight challenge types. Apply the original payoff and KL penalties to the corrected logits. No supervised steps use new rewards.",
+  "report_controls": "Include raw GPT-OSS, original three self-play designers, all new supervised, uniform and self-play designers and all corresponding three-seed ensembles. Report the original gain table, the four geometric controls, uniform random expectation and hindsight optimum. Use mean log probability across seeds. Resolve ties by the earliest original move.",
+  "ablation": "Swap each new draft's starting report with that of the next draft, wrapping around. Keep the words and pair rule fixed. Re-evaluate both self-play ensembles. Require two separate identical passes for both input conditions. Include the corrected policies with only the physical prior removed at readout as a diagnostic.",
+  "order": "Freeze the split and input reports first. Before evaluating any of their alternatives, publish the training checks, prompts, complete prediction record and decisions for the fresh panel. Generate all 48 edited masks per new draft after submission. Repeat measurements in reverse order.",
+  "outcome": "For the selected edit count max(0,passes after minus passes before). Compare paired means for neighbors minus table and new self-play ensemble minus neighbors. Also report no-fallback signed gains, wins/ties/losses, and the new ensemble minus the original and uniform ensembles. Use whole drafts for uncertainty.",
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 260102732,
+    "percentiles": [
+      2.5,
+      97.5
+    ]
+  },
+  "refinement": "For all 512 fresh drafts, retest the parent, table, neighbors and corrected self-play ensemble using both 5 fs and 1.25 fs estimates with full inertia. Count a pass only if that same start passes at both steps. Compare primary contrasts again. Report changed decisions. Deduplicate identical drawings.",
+  "direct": "Prespecify the first four new drafts in acceptance order. Use the same comparison as the refinement with direct rigid contact integration at both steps for each distinct drawing. Include every original start. Keep the direct subset separate from the estimated screen.",
+  "scope": "These controls use one simulator family and one load. They cannot assess material fatigue or manufacture. A fresh set of tooth cuts does not provide an independent test of the force law.",
+  "sources": {
+    "configs/launch-repair.json": "99f4de3589c384bfd2510bef5e114bcb81ce4371305fd76c2c349af4a5c227ed",
+    "reports/launch-repair-plan.json": "1431bf8f44e3cd6158a7782db53b1a26d694f75f56ef6172764fc9d7adce1421",
+    "reports/launch-training.json": "7296c87b2a8ef0e8e28c98c6336a71740839980a667ea3e6046a3c857677a973",
+    "reports/launch-training.json.gz": "5bb39f552f96e8cef8d884e9ab01f29abed77ee9b1fbf6db970d61735277687f",
+    "reports/launch-tokens.json": "1222adc93fa4406dcc034161a153329375c0a1300b4ec31e8ae772a1eec3ec78",
+    "reports/launch-fit.json": "26063a178a33cc2fffc732a048352f089a213e1fab8b039dd560a0e8fab30f61",
+    "reports/launch-picks.json": "9f219fc5a1eeac26f0be7c60bd0dc35be54c5f1805ae8261523c0f9446d4cc31",
+    "src/atompile/launch_repair.py": "33b6c2062a5dce33587305cb5db21753f0f103d983f664b336b5e7c001d11d9d",
+    "src/nanollm/workshop/launch_screen.py": "406dd3a8c5a7fd1c89af903897e429db0a94071e58528d92f724780f5ea97af5",
+    "src/nanollm/workshop/launch_prefix.py": "d5466dbbca5ddcc49b789bcb89fbc385a204603b2e52f89fdb2a4b26c5efc029",
+    "src/nanollm/workshop/launch_fit.py": "b18e02d9d5362e2751df1224fe5ce8aa48945ec260d364a4cbe653d0a595963b",
+    "src/nanollm/workshop/launch_players.py": "b79257d57e4834758831018c226522d8142a79aef91c437e3267c50d4e622f75",
+    "src/atompile/launch_choices.py": "a9754acac503e018978c385727afde0e82393eb1603a8c3d480b8532d282fb73",
+    "src/atompile/launch_results.py": "0f80a447bb5d0ba99ddb26cfbc633ae376e3da59d52907589142c1b9c2f601f6",
+    "src/nanollm/workshop/launch_refinement.py": "7a54425d60ea4f5e225a50bc0b2f73864e862464060479a4ff9ab9bd6b92c97b",
+    "src/atompile/launch_refinement.py": "e9d24f76810b3c82252b400b261810dccdefb39a5c435b19644ecd1f0645afeb",
+    "src/nanollm/workshop/launch_contact.py": "b3057e7f0cf6390e7420fc2c17814de8153fce520c489d03c1594e6e8e9002a7",
+    "src/atompile/launch_contact.py": "b9456d7a5ed12fc150b8125840d1cdde214c5e2b6d933a7a7c4fdc1c5f517506",
+    "src/atompile/motion_search.py": "ff80087a127a5fe3847a914aa5814aaa8ae15875e8f5741256f771e80dbfbc45",
+    "src/nanollm/workshop/pattern_fit.py": "a6622ac48fbf39ea6b8e103313f28995f5ada712346670aefc073aeea2650a37",
+    "src/nanollm/workshop/launch_audit.py": "4dfa13d0c4a8a445bf4ea96cf4cd6320317be21acb7d987a6f974974ee9e11b7",
+    "src/atompile/start_repairs.py": "00b0042590afba9c5fe631e3cab5b3eb3e5828236454e23e6668e938cdb26494",
+    "examples/benchmark/learn_launch.py": "cbce58245b7e8b29912772fc8f7eb9a273a206a6e747ee4b84c6ea843091c51b"
+  }
+}
