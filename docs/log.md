@@ -5341,3 +5341,7 @@ The [512-question supplement](neighbor-repairs.md#play-the-512-follow-up-questio
 ## 2026-12-31 · A wider range of corrections did not improve the score
 
 The first audit stopped because the diagnostic picked the first fallback maximum, while the main grader broke ties on signed gain, worst condition and reserve. [The corrected diagnostic](neighbor-repairs.md#did-removing-the-common-offset-help) records both. Different hindsight endpoints on 120 drawings left the ceiling at 3,087, with every submitted score unchanged. Centering only at inference shifted 69 self-play choices and reduced retained gains by 22. The paired interval included zero. Seventeen checks passed on the Spark.
+
+## 2026-12-31 · Register the first 1152 proposed repairs
+
+The original self-play designer departed from nearby pairs twice, the inference-only recentering did so 21 times and centered training 28 times. The two centered game ensembles picked the same moves on all 128 drafts. [All nine first attempts per draft](../reports/three-repairs-choices-1.json) use 393 distinct new words. Two Spark GPU passes agreed on all 110,592 raw scores, followed by a CPU replay. Forty-eight checks passed and five await later stages. No new proposal has a measured grade yet.
