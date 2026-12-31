@@ -24,6 +24,30 @@ This method takes **six model calls per decision** and no simulator calls. The o
 
 The [token check](../reports/six-orders-inputs.json) passed for all 2,304 prompts. Each two-order group uses exactly 241,980 prompt tokens, with at most 380 in any request. Each response letter needs a single token. The complete six-order run uses **725,940 prompt tokens** before sharing computations among the 28 players. The repeated run costs as much again.
 
+## Test a model with all six orders
+
+In the current checkout, the [external reader](../examples/benchmark/six_orders.py) works with Python 3.11 or newer and the standard library. Use new output files. The first command writes **2,304** prompts without answers. Only send the `prompt` field to the model, one at a time with fresh context.
+
+```sh
+export PYTHONPATH=src
+python examples/benchmark/six_orders.py export six.jsonl
+```
+
+For each ID return one JSON line with six finite next-token scores in the displayed A to F order. Here is one example of the file format, using illustrative values.
+
+```json
+{"id":"output.000.0","logits":[1.2,-0.5,2.1,0.7,0.1,-0.4]}
+```
+
+The program rounds each score to float32 before averaging. Use the model's raw letter logits or log probabilities. Keep the scale fixed. Every presentation is required exactly once, in any order. If you can obtain only the winning letter, use the [single-prompt track](atombench.md#run-your-model) instead.
+
+```sh
+python examples/benchmark/six_orders.py pool scores.jsonl answers.jsonl
+python atombench.pyz score answers.jsonl --strict
+```
+
+This writes 384 decisions expressed in the **original order**. The last command uses the [released AtomBench grader](https://github.com/NTitterton/atompile/releases/download/v1.0.0/atombench.pyz). Label submissions as six-call results. Do not count the six copies of the same question as six independent problems.
+
 ## Reproduce the model calls
 
 Use the [GPU environment](../AGENTS.md#checks) and the original [Machine Practice designers](machine-practice.md#the-28-players). Set `CK` to the directory of checkpoints. Download the three adapter editions with the command below. Use an empty directory for `RUNS`. The three groups each cover two complete orders. Each process computes the same frozen prefix for all 28 players of a given prompt.

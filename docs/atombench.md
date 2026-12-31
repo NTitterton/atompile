@@ -57,6 +57,8 @@ Missing, invalid and duplicated IDs cannot earn credit. Malformed rows, extra fi
 
 ## Run your model
 
+To check sensitivity to the answer letters, [give every option a turn in every position](six-orders.md#test-a-model-with-all-six-orders). This separate comparison uses six calls per question and needs a score for each of the six letters. It produces an original-order file compatible with the 1.0 grader.
+
 The runner makes one request at a time at batch size one, original order first. It adds no tools, examples or conversation history. Configure your adapter to start a new context for every prompt, set a timeout and disable automatic retries. It is responsible for the model call. The benchmark sends nothing to a provider on its own.
 
 This working example runs the first-letter control with the installed wheel. Change the callback and settings to evaluate a model. Record any template, padding, quantization, decoding, seed and token limits in the metadata. Supply the exact base revision and, if applicable, the adapter revision. Keep credentials out of this record. Use `None` for an unknown cost.

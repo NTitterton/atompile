@@ -5613,3 +5613,7 @@ The Spark recovered the original 27 adapter fingerprints and base tokenizer. All
 ## 2026-12-31 · One more start at the same mass and brake
 
 All four patterns finished both direct integrations twice. The local pair finalist kept the 119 passes identified in screening, five forward gains and four reverse losses against the earlier 118. Mean brake torque rose 1.74 pN nm on their 114 common passes at 1.25 fs. The single tooth and random methods reached 118 and 116. The best fitted score alone gave 116. Both passes used 346,752,000 steps. All 57 checks passed on the Spark. Compare the five loads separately with the same frozen proposals.
+
+## 2026-12-31 · Export unanswered presentations and pool scores offline
+
+The standard library example wrote all 2,304 presentations to a 1,817,610 byte file. A separate run supplied six scores per ID and pooled them back to 384 decisions. The released wheel and standalone 1.0 grader accepted the output. Eight example tests passed. The exporter never calls a provider. A response must cover each ID exactly once and supply a score for every displayed letter.
