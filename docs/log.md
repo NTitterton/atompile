@@ -5221,3 +5221,7 @@ The Spark [replayed](../reports/bounded-players-replay.json) the [export](../rep
 ## 2026-12-31 · Test the tagged adapter on two live placement requests
 
 The Spark downloaded and verified the public 1.0.0 placement adapter twice. [Loading experts by layer](training.md#make-a-fresh-prediction) reproduced the recorded five proposals, the 180 condition records and the exact 15,824-atom drawing. The probabilities differed slightly. Changing only the load sign gave a new order with a worse first choice. Both lists selected the same gear when comparing five proposals at that load. The [live commands](../reports/placement-stream.json) took 59.1 and 60.5 seconds with 9.57 GiB of peak Torch CUDA allocations, excluding system and other GPU memory. All 38 focused checks passed.
+
+## 2026-12-31 · Repeat Start Players from the exported adapters
+
+The Spark [replayed](../reports/start-players-replay.json) the [export](../reports/start-players-export.json) with GPT-OSS-120B. On 512 training drawings, the CPU audit replayed 512 updates per seed. The largest difference in epoch means was below 4.45 × 10⁻¹⁶. With the original prompt batches, two passes from the base checkpoint and exported adapters reproduced all 96,768 logit entries and 1,872 predictions on the 128 new drafts and 16 earlier examples. All 127 focused checks passed. The 47 files total 28,340,545 bytes before the Hub manifest.
