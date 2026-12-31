@@ -38,6 +38,43 @@ All cutoffs appear in the protocol. The [scorer](../src/atompile/peak_contacts.p
 
 For the [fixed-hub control](../reports/peak-control.json) we took the unthinned assembly with tooth mask 963 at 0.125 driver pitch from the [earlier rigid seat](loaded-mesh.md#does-the-calibration-agree). The pair has 15,792 atoms. It first had a rigid reaction of 0.217817 nN and reached 0.145919 nN after relaxation. The final mobile force norm was 0.0000009506 eV/Å. The force from energy differences agreed within 0.0000015 nN and the two holding moments within 0.00065 pN nm. The second run returned identical coordinates and force digests. We exclude this calibration from the peak comparison.
 
+## Inspect a held contact
+
+The AtomPile edition is in preparation. These examples need the completed archive. Read just `contacts / practice` for the 256 holds. A row identifies the drawing that provided the **peak angles** (`source`) and the drawing that **flexed** (`drawing`). Consecutive rows with the same `peak_id` share both angles and the rigid reaction. Compare them to isolate the effect of the interior. To compare starting methods on the original drawing, restrict the rows to `source == drawing` and match both position and direction.
+
+```python
+import os
+from atompile import held_peaks as holds
+
+db = holds.evidence("artifacts/experiments/peak-contacts", sha256=os.environ["MANIFEST"])
+trial = next(r for r in holds.contacts(db) if r["valid"] and r["source"] == r["drawing"])
+print(trial["id"], trial["alignment"], trial["rigid_nN"], trial["held_nN"])
+```
+
+Add `study / practice` for `holds.grade(db)`. It rechecks the paired groups, including the omissions. A solver stop has a reason and no relaxed state. A flagged endpoint has coordinates and diagnostic values in `measurement_json`. Neither contributes a value to `held_nN`.
+
+### Where did the gear flex?
+
+With the rotor table and both sets of states, identify the site that moved farthest between the two measurements. The stored forces are the internal AIREBO forces in eV/Å, including the reactions at clamped atoms. Axis directions and distances are in the common laboratory frame. Each coordinate is in Å.
+
+```python
+import numpy as np
+
+a = holds.read(db, trial["id"], "initial")
+b = holds.read(db, trial["id"], "relaxed")
+distance = np.linalg.norm(b.values[:, :3] - a.values[:, :3], axis=1)
+i = int(distance.argmax())
+n = len(a.assembly.driver.z)
+part, site = ("driver", i) if i < n else ("follower", i - n)
+print(part, site, int(a.assembly.z[i]), distance[i])
+print("Raw force on this site", b.values[i, 3:])
+print("Reaction on the follower in nN", holds.score.support(b.analysis))
+```
+
+The first 4,518 rows are the driver. `assembly.bonds` gives zero-based pairs on the combined drawing. `b.ase()` returns a nonperiodic ASE object with a single-point calculator and arrays for `component`, `site`, `hub` and the undeformed reference positions. The hub mask identifies the constraints used in the simulation. An ASE force query returns the raw forces on those sites. To process an entire set sequentially, use `holds.states(db, "initial")` or `holds.states(db, "relaxed")` and join on `sample.row["id"]`. The relaxed iterator skips the stops.
+
+These angles come from the [two machines in the gallery](../site/README.md#try-half-a-degree). All states share one driver and one of two related followers. Keep that relationship in mind when splitting the data for a prediction task. A random split by atom or state can leak most of a design between sets.
+
 ## Reproduce the contact check
 
 Use the [native build and pinned LAMMPS setup](../AGENTS.md#checks). This also needs the shared library for the [loaded gear tests](loaded-mesh.md). Use a checkout with the reference CAD and the original [alignment inputs](angle-tolerance.md#reproduce-the-comparison). The [runner](../scripts/workshop/peak_contacts.py) uses `.local/build/force/liblammps.so` on Linux by default. Use `--library` for a matching local path. Keep `RUNS` on a volume with at least 12 GB free after writing the states.
@@ -50,7 +87,7 @@ python "$task" confirm
 calibration=$(peak_digest reports/peak-control.json)
 ```
 
-Once both the alignment report and the selected peak angles are available, use the following commands. Check their Git revision before taking local digests.
+Check the Git revision of the alignment report and selected peak angles before taking local digests.
 
 ```sh
 report=$(peak_digest reports/angle-tolerance.json)
@@ -65,4 +102,12 @@ run_holds verify
 run_holds check
 ```
 
-In a checkout without those reports use `control` before `confirm`, `plan` before `validate` and `record` before `verify`. Each completed `states/NNN.bin` contains six little-endian binary64 values per atom, the three coordinates in Å followed by the force components in eV/Å. Use the order of the posed drawing, driver then follower. The final `check` only needs the compressed public summaries and original input drawings. Rechecking the force bytes requires the full run.
+In a checkout without those reports use `control` before `confirm`, `plan` before `validate` and `record` before `verify`. Each completed `states/NNN.bin` contains six little-endian binary64 values per atom, the three coordinates in Å followed by the force components in eV/Å. Use the order of the posed drawing, driver then follower. The final `check` only needs the compressed public summaries and original input drawings. The AtomPile archive also provides the exact terminal coordinates and forces. To create it, use the same settings as the two runs. The builder computes the initial forces anew at every pose, even for a solver stop, and checks every available initial reading. The first audit reruns a fresh static force evaluation for both stages, including flagged states, and requires identical energy and force bytes.
+
+```sh
+FOLDER=runs/fresh/peak-contacts
+python scripts/workshop/pack_peaks.py build --root "$RUNS" --folder "$FOLDER" --verify
+python scripts/workshop/pack_peaks.py audit --folder "$FOLDER" --sha256 "$MANIFEST" --verify --forces
+```
+
+Use a fresh output folder. The two commands above compare with the existing receipts. Leave off `--verify` when building and auditing the package for the first time without those receipts. For a downloaded table set in its own directory `$FOLDER`, use `python scripts/workshop/pack_peaks.py audit --sha256 "$MANIFEST" --verify --tables --folder "$FOLDER"`. This checks the contact mechanics and labels from the supplied coordinates and forces. Add `--forces` to repeat the static LAMMPS calculations with the pinned build.

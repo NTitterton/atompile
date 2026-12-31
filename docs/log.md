@@ -5497,3 +5497,7 @@ The Preserve Repairs reader and package tests on the Spark recovered the 512 tra
 ## 2026-12-31 · Restore all fifteen protected players
 
 The Spark recreated the original directories in RAM, loaded the 12 primary and three fixed-challenge adapters into PEFT and checked the attention projections. Auditing the 2,112 training updates from the archived traces gave a maximum mean error below 8.89 × 10⁻¹⁶. Small synthetic inputs produced identical one-at-a-time and batch decisions. The reader suite had 34 passes and three checks pending submissions or release. Predictions on the 2,048 actual drawings must still match in full before the model archive is ready.
+
+## 2026-12-31 · Keep the atoms behind every hold
+
+Added a [fixed-hub reader](peak-contacts.md#inspect-a-held-contact), builder and force check for AtomPile. On the Spark, an independent LAMMPS pass recovered the initial force measurements for all 256 attempted holds. All 251 available starting energies and contact summaries matched. The other five had stopped with an excessive displacement or invalid coordinates. The reader passed 49 checks with three pending results. A separate rebuild check confirmed that a mismatch leaves the original receipt intact. The reverse traversal is still running.
