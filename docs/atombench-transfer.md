@@ -73,6 +73,30 @@ Count the number of starts that pass after the change, subtract the count for th
 
 On the [original 20 fs test](launch-repair.md#did-self-play-beat-the-table), the training table gained 3.320 starts per drawing. Self-play averaged 2.479 across three training seeds. Its ensemble, which chooses a single move after combining model scores, gained 2.508. The original base model gained 1.391. Use the table as a reference when reporting a new model’s result. The benchmark scores these estimates even when a finer test changes the outcome.
 
+### Learn a repair rule from one training file
+
+How did the table beat the trained players? The [standalone example](../examples/benchmark/learn_launch.py) learns a lookup table. Each entry describes a tooth position, the existing cut and its replacement. Out of four cuts, each has three legal alternatives. That gives **192 entries** across 16 teeth.
+
+Install [the 1.0.0 wheel and Hub reader](release-1.0.md#install-the-command-lines). Run from a checkout or put the [example file](https://github.com/NTitterton/atompile/blob/v1.0.0/examples/benchmark/learn_launch.py) at the path below. The commands create `launch-input` and `my-repairs`. Both names must be unused.
+
+```sh
+atompile download start-repairs --table trials train --limit-mb 3
+atombench launch export launch-input
+python examples/benchmark/learn_launch.py \
+  artifacts/tables/start-repairs/data/trials/train/trials-train.parquet \
+  launch-input/questions.jsonl my-repairs
+atombench launch score my-repairs/answers.jsonl --strict
+atombench launch replay ensemble
+```
+
+The learner reads only the 1,686,119-byte training file and the 107,136-byte question packet. To run it in isolation, move the script and these two inputs to a separate directory and adjust the paths. It needs only Python and PyArrow. The script checks both input hashes. The exported question IDs connect answers to the grader. **Only the 16 current cuts influence the choice.** The rule ignores the draft’s launch feedback.
+
+For each of the 512 training drawings, count the passing starts of the original and all 48 edits. An edit that ties or loses earns zero because we keep the original. For each edit type, divide the total gains by the number of times it was available, including failures. Pick the largest mean on a new drawing. Break ties by move number.
+
+Open `my-repairs/table.csv` and find tooth 5 with current cut 2. The replacement cuts 0, 1 and 3 gained 270, 340 and 260 starts respectively over 116 training cases each. On `launch.000`, the best of all 48 scores is **340 / 116 ≈ 2.93**. Move 16 replaces cut 2 with 1. That training mean estimates the gain. The [direct check](launch-repair.md#which-repairs-held-up-under-direct-forces) gained one start when each start had to pass at both step sizes. It fixed five failures and lost four previous successes. At each step size separately the edit tied the original.
+
+The example should reproduce all 128 choices of `atombench launch replay table`. It improves 88 drafts, ties 15 and worsens 25 before fallback. Accepting only improvements gives **425 more starts**, or 3.3203 per draft. The trained ensemble gains 321 on the same 20 fs estimates. For a different policy, keep the same input files and change the selection function before scoring. The answers are public, so further tuning on this set is exploratory.
+
 ## Evidence and reuse
 
 Both studies freeze decisions before reading the measurements used for grading. In Interiors, the independent force calculations can run while the designers train. In Launch, only draft measurements are available on the withheld split before the choices are published. Use [the exact experimental rules for Interiors](../configs/bounded-chains-3.json) and [Launch](../configs/launch-repair.json) when reconstructing the original comparisons.

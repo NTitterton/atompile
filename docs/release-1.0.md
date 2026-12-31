@@ -63,6 +63,8 @@ for split in db.counts["questions"]:
     print(split, len(packet.splitlines()))
 ```
 
+To connect AtomPile to AtomBench, [learn which tooth to replace](atombench-transfer.md#learn-a-repair-rule-from-one-training-file) from one training table. Compare your 128 choices with the recorded model. This uses a small, separate [research edition](start-repairs.md).
+
 ## Make a placement
 
 Replay a recorded choice and compare up to five proposals with the rest of the menu. No other downloads or compiler are needed. Use new output paths on each run.

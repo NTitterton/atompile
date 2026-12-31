@@ -19,6 +19,8 @@ Only a forecast may include a probability. It gives the chance of **passing**, r
 
 The source drawings derive from Tom Moore’s [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3). Keep the [original notice](../../third_party/Diamond_Machine_Parts.LICENSE). The new practice questions are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+[Learn which tooth to change](../../docs/atombench-transfer.md#learn-a-repair-rule-from-one-training-file) from AtomPile and submit all 128 choices to the launch grader. The [learner](learn_launch.py) only needs PyArrow and two input files.
+
 ## Try it yourself
 
 Open [practice.html](practice.html) in a browser from your checkout. You can also [download the single file](https://raw.githubusercontent.com/NTitterton/atompile/main/examples/benchmark/practice.html) and open it locally. It contains the two public question lists. It has no model predictions or answer key. The page does not send responses to any service.

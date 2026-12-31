@@ -50,6 +50,8 @@ The mean is the gain in passing starts per draft, out of 128, after fallback. Th
 
 ## Use the training games
 
+[Fit the reference table](atombench-transfer.md#learn-a-repair-rule-from-one-training-file) using only the training trials. To play individual games with both agents, also fetch the training prompts.
+
 ```sh
 atompile download start-repairs --table requests train --limit-mb 3
 atompile download start-repairs --table trials train --limit-mb 12

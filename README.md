@@ -58,6 +58,8 @@ atompile download repairs --table edits test --take 1 --limit-mb 1
 atompile inspect artifacts/tables/repairs edits test --take 1 --columns id policy code
 ```
 
+[Learn a repair rule from one training file](docs/atombench-transfer.md#learn-a-repair-rule-from-one-training-file) and submit its choices to AtomBench. The 1.69 MB training table covers 512 gears. Compare your score with GPT-OSS after self-play.
+
 ## Run a match in under a minute
 
 These commands use Python alone and the [included decisions](examples/drive/README.md). On 72 requests the two policies pass 13 versus 9 with one attempt each, then 14 versus 15 with five attempts.

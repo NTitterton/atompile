@@ -5189,3 +5189,7 @@ Linked the placement adapter, AtomPile and 896 question prompts to their 1.0.0 t
 ## 2026-12-31 · Release Start Repairs for independent use
 
 Published [Start Repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/start-repairs) as a research edition. A fresh anonymous download on the Spark reproduced the scores from 32,144 trials, 60,690 atom records and 1,536 direct launches. The table guide now opens all 938 splits in 72 editions. Checked 2,047 selections at each of two widths, including all presets. The 512 training prompts, 128 tests and 16 worked examples have separate paths.
+
+## 2026-12-31 · Learn the reference repair from scratch
+
+The [new example](../examples/benchmark/learn_launch.py) uses only PyArrow and Python to learn 192 edit scores. On the Spark a fresh anonymous reader downloaded the 1,686,119-byte training table from Start Repairs with a 3 MB limit. In a separate directory with just the learner, that table and the ungraded questions, it reproduced all 128 answers byte for byte. The strict grader saw 88 improvements, 15 ties and 25 losses. Accepting only improvements gained 680 starts and lost 255. See [the worked example](atombench-transfer.md#learn-a-repair-rule-from-one-training-file) for the first move and its direct contact check. Ran 34 targeted tests.
