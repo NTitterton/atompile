@@ -5625,3 +5625,7 @@ At 1,070 pN nm Move 42 passed all 32 cold torque starts with 84 ps of speed feed
 ## 2026-12-31 · Reading shaft speeds less often
 
 Set a primary target of 32 cold torque starts on Move 42 using a correction every 12 ps. This gives six pairs of nontrivial readings. Test seven other periods and compare a one-period delay, a single input sensor and a clock using the averaged Cut 33 schedule. The same follow-up includes the two heavier gears, both integration steps and a reverse traversal. The existing fast and constant results are already known.
+
+## 2026-12-31 · Release Repair Paths for independent use
+
+Published [Repair Paths](https://huggingface.co/datasets/nicktitterton/atompile/tree/repair-paths) as a research edition. Rebuilt the results of 3,456 proposed edits over 128 drafts including every rejected edit. Downloaded all 17 new table splits on the Spark. Recovered the 1,534 measured drawings, both finer screens and 1,280 direct launches. The repeated local estimate added 886 passing starts, the original neural correction 881 and the centered league 867. The public guide now supports 972 splits and 2,117 selections. All 96 command and release checks passed. Both mobile and desktop widths showed the new tables.

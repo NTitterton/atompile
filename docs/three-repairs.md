@@ -236,7 +236,14 @@ Run `record` before each `verify` if starting without the reports. Use just `rec
 
 ## Follow a repair path
 
-The [reader](../src/atompile/repair_paths.py) and [archive builder](../scripts/workshop/pack_paths.py) use a source checkout. The complete Repair Paths archive is in preparation. Use the published reports above for the initial grades.
+Get the [public repair-paths tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/repair-paths) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py repair-paths
+export MANIFEST=f6bd9d9c4ba9662ef23adc5f85a3c3bd573bef9deec102bc9c5eb098bfb57d43
+```
+
+The [reader](../src/atompile/repair_paths.py) and [archive builder](../scripts/workshop/pack_paths.py) use a source checkout.
 
 There are 128 drafts with IDs 1,168 through 1,295. The reader uses zero-based positions. The requests table contains **only the original reports**. For example, here is how to show the prompt for draft 1,174, then replay the three proposals by the centered self-play ensemble.
 

@@ -5830,6 +5830,144 @@ def peak_contacts(folder, reports, record, receipt):
         raise ValueError("Incomplete trial coverage or atomic states")
 
 
+def repair_paths(folder, reports, record, receipt):
+    rules = (
+        "five-loads",
+        "three-repairs",
+    )
+    docs = (
+        "launch-training",
+        "tooth-neighbors",
+        "neighbor-fit",
+        "centered-fit",
+        "three-repairs-plan",
+        "three-repairs-starts-0",
+        "three-repairs-starts-1",
+        "three-repairs-starts-2",
+        "three-repairs-starts-3",
+        "three-repairs-choices-1",
+        "three-repairs-choices-2",
+        "three-repairs-choices-3",
+        "three-repairs",
+        "three-repairs-steps",
+        "three-repairs-direct",
+    )
+    paths = {
+        **{"rules-" + k + ".json": Path("configs") / (k + ".json") for k in rules},
+        **{k + ".json": reports / (k + ".json") for k in docs},
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k + ".json.gz": digest(reports / (k + ".json.gz"))
+        for k in (
+            "three-repairs-starts-0",
+            "three-repairs-starts-1",
+            "three-repairs-starts-2",
+            "three-repairs-starts-3",
+            "three-repairs-choices-1",
+            "three-repairs-choices-2",
+            "three-repairs-choices-3",
+            "three-repairs",
+            "three-repairs-steps",
+            "three-repairs-direct",
+            "motion-search",
+            "launch-training",
+        )
+    }
+    scripts = rebuild_digests("""
+        atompile.repair_paths atompile.repair_order atompile.repair_centering atompile.repair_checks atompile.repair_rounds atompile.repair_series atompile.cut_candidates nanollm.workshop.repair_checks nanollm.workshop.repair_rounds nanollm.workshop.repair_series nanollm.workshop.neighbor_archive atompile.neighbor_games atompile.neighbor_contacts atompile.neighbor_steps atompile.neighbor_results atompile.neighbor_actions atompile.neighbor_panels atompile.tooth_neighbors nanollm.workshop.neighbor_contacts nanollm.workshop.neighbor_steps nanollm.workshop.neighbor_players nanollm.workshop.neighbor_loss nanollm.workshop.neighbor_fit nanollm.workshop.neighbor_trials nanollm.workshop.start_archive atompile.start_repairs atompile.launch_contact atompile.launch_refinement atompile.launch_results atompile.launch_choices atompile.pattern_choices atompile.pattern_strategy atompile.launch_repair atompile.motion_search atompile.tooth_launches atompile.motion_trials atompile.tooth_motion atompile.five_loads atompile.brake atompile.load_tables atompile.limit_states atompile.gear_states nanollm.workshop.launch_contact nanollm.workshop.launch_refinement nanollm.workshop.launch_players nanollm.workshop.launch_audit nanollm.workshop.launch_fit nanollm.workshop.launch_prefix nanollm.workshop.launch_screen nanollm.workshop.motion_search nanollm.workshop.indexed_candidates nanollm.workshop.indexed_fields nanollm.workshop.motion_trials nanollm.workshop.tooth_motion nanollm.workshop.tooth_patterns nanollm.workshop.five_loads nanollm.workshop.small_rim_drive nanollm.workshop.body_cuts nanollm.workshop.indexed_archive nanollm.workshop.limit_rows nanollm.workshop.signal_rows nanollm.workshop.elastic_archive nanollm.workshop.body_archive
+    """)
+    proof = read(reports / "repair-paths-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/path_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/repair-paths.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong repair-paths inputs or release identity")
+    grade, fine, direct = (
+        read(paths[k + ".json"])
+        for k in ("three-repairs", "three-repairs-steps", "three-repairs-direct")
+    )
+    n = len(direct["drawings"])
+    counts = dict(
+        requests=dict(test=128),
+        attempts=dict(test=3456),
+        outcomes=dict(screen=1534),
+        refinements=dict(proposed=3068),
+        predictions=dict(first=2048, second=2112, third=2096),
+        openings=dict(first=640, second=640, third=640),
+        interactions=dict(fit=336),
+        excluded=dict(rotations=69239, balance=17619),
+        starts=dict(settings=128),
+        rotors=dict(geometry=n + 1),
+        launches=dict(direct=256 * n),
+        plans=dict(settings=17),
+    )
+
+    def gains(panel):
+        return {
+            k: a["starts"] - panel["initial"] for k, a in panel["rounds"][-1]["policies"].items()
+        }
+
+    for i, link in enumerate(grade["observations"]):
+        start = f"three-repairs-starts-{i}.json"
+        status = read(paths[start])
+        if link != sources[start] or status["archive"] != raw[start + ".gz"]:
+            raise ValueError("Different start record")
+        if i:
+            ballot = f"three-repairs-choices-{i}.json"
+            pick = read(paths[ballot])
+            if (
+                sources[ballot] != grade["choices"][i - 1]
+                or pick["logits"] != raw[ballot + ".gz"]
+                or pick["observed"] != grade["observations"][i - 1]
+                or pick["fit"] != sources["centered-fit.json"]
+                or pick["actual"] != (128, 132, 131)[i - 1]
+                or pick["stats"]["logits"] != 864 * pick["actual"]
+                or status["from_submission"] != sources[ballot]
+            ):
+                raise ValueError("Inconsistent chain of repair submissions")
+    if (
+        not 2 <= n <= 10
+        or proof["counts"] != counts
+        or proof["launches"] != 256 * n
+        or proof["launches"] != direct["recorded"]
+        or direct["recorded"] != direct["repeated"]
+        or len(grade["observations"]) != 4
+        or len(grade["choices"]) != 3
+        or proof["attempts"] != grade["attempts"]
+        or grade["attempts"] != 3456
+        or grade["unique"] != 1534
+        or gains(grade) != proof["primary"]
+        or gains(fine["results"]["both"]) != proof["fine"]
+        or grade["archive"] != raw["three-repairs.json.gz"]
+        or grade["plan"] != sources["three-repairs-plan.json"]
+        or fine["score"] != sources["three-repairs.json"]
+        or direct["refinement"] != sources["three-repairs-steps.json"]
+        or direct["archive"] != raw["three-repairs-direct.json.gz"]
+        or fine["archive"] != raw["three-repairs-steps.json.gz"]
+        or proof["direct"] != gains(direct["actual"]["results"]["both"])
+        or set(proof)
+        != set(base)
+        | {"dataset", "counts", "launches", "atom_records", "primary", "fine", "direct", "attempts"}
+    ):
+        raise ValueError("Different repair paths or launch grades")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -5845,6 +5983,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "repair-paths": read(reports / "repair-paths-dataset.json"),
         "peak-contacts": read(reports / "peak-contacts-dataset.json"),
         "neighbor-repairs": read(reports / "neighbor-repairs-dataset.json"),
         "start-repairs": read(reports / "start-repairs-dataset.json"),
@@ -6002,6 +6141,7 @@ def index(root, reports):
         root / "neighbor-repairs", reports, records["neighbor-repairs"], out["neighbor-repairs"]
     )
     peak_contacts(root / "peak-contacts", reports, records["peak-contacts"], out["peak-contacts"])
+    repair_paths(root / "repair-paths", reports, records["repair-paths"], out["repair-paths"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}
