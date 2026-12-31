@@ -41,3 +41,24 @@ Frozen, Mean and Reversed supply equal angular impulse over a complete start. Th
 Compare **Live against Step on Move 42** first. Count the same starts passing at both 5 and 1.25 fs. A start must meet the [mechanical limits](service-motion.md) for speed, ratio, support, clearance, phase and energy. Sum positive motor work and any drop in stored energy against an 80 eV budget. Calculate work from torque times actual rotation. Preserve individual wins and losses, positions working both ways and the average torque counting failures as zero. Report a torque floor only on complete coverage. Reuse the other 96 starts unchanged. A combined pass requires those and the eight earlier static tests too.
 
 Compare Live against Frozen to test the need for a response to each new start. Compare Frozen with Mean and Reversed to test timing. Report all five methods on all three drawings whether they help or hurt. Repeat all **960 launches** in reverse task and method order on the Spark and compare the complete records including trajectory digests. These short, rigid simulations leave flexibility, wear and sensing costs open.
+
+## Repeat the startup test
+
+Use the [workshop setup](../AGENTS.md#checks) with the same CAD and launch records as the [motor ramp test](torque-rise.md#repeat-the-comparison). The [runner](../scripts/workshop/startup_feedback.py) checks all source pins. Supply a fresh `RUNS` directory on a volume with 12 GB to spare. Run from the project root with each numerical library restricted to one thread per process.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+task=scripts/workshop/startup_feedback.py
+python "$task" confirm
+signal=$(python -c 'from pathlib import Path; from atompile.fetch import digest; print(digest(Path("reports/startup-signal.json")))')
+python "$task" measure --signal "$signal" --root "$RUNS" --workers 4
+python "$task" repeat --signal "$signal" --root "$RUNS" --workers 4
+python "$task" verify --signal "$signal" --root "$RUNS"
+python "$task" check --signal "$signal"
+```
+
+Run `control` before `confirm` only in a checkout without the signal. Use `record` before `verify` to create new outputs in a checkout without the measurement archive. The two traversals may resume. The last command regrades the stored summaries and action records without a new integration.
+
+The [driver](../src/nanollm/workshop/startup_feedback.py) runs the [existing controller](../src/nanollm/transmission/governor.c) on just the first 84 ps for Live. It then starts from the original conditions and supplies those exact motor commands, followed by full torque. Before accepting the complete trajectory, it checks that every state up to the handoff matches the live trajectory and every command before the handoff agrees. The repeated prefix is a computational check. The motor runs for 672 ps in total.
+
+In the [scorer](../src/atompile/startup_feedback.py) each travel entry contains the two signed speed fractions at the beginning of a command, its gain, forward travel and backward travel. Both distances are nonnegative angles in radians measured along or against the commanded direction. **Divide the gain by 1.5** for the fraction of motor torque. There are 168 half-picosecond entries before the handoff and one for all remaining travel. A run that stops early retains its partial travel. The scorer recovers impulse, signed and positive work, kinetic and contact energy changes, total and late travel, the mechanical decision and the supply charge.

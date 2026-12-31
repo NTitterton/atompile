@@ -5473,3 +5473,7 @@ The AtomBench follow-up asks for one equal-mass tooth edit that gains a start an
 ## 2026-12-31 · Switch off feedback before measuring new starts
 
 The new [comparison](startup-feedback.md) fixes a controller before any new test start. We tried three Cut 33 launches at 5 fs. Brief relative-speed feedback rescued two failures and kept a pass. Replaying the same command from position 0 lost one gain. Exclude Cut 33 from scoring. Compare Move 42 first and use both step sizes.
+
+## 2026-12-31 · Check the command before the next half picosecond
+
+The [startup runner](startup-feedback.md#repeat-the-startup-test) verifies every state in the active period against an exact replay, then holds peak torque. The archived readings permit a second reconstruction of the command and the motor charge. The focused tests passed 41 checks before calibration, with two awaiting measured records.
