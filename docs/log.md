@@ -5741,3 +5741,7 @@ Rebuilt the training and repeated repair decisions for the three-attempt study. 
 ## 2026-12-31 · Hold out entire neighborhoods for the training estimates
 
 Grouped 122,880 proposals by draft across eight folds. Two separate constructions reproduced the estimates used to train each player. Strict wins exist on 1,345 gears. Another 849 support the fallback target. The remaining 366 give no supervised designer loss. On the Spark 52 tests passed and two await new measurements.
+
+## 2026-12-31 · Release Centered Players for independent use
+
+Published [Centered Players](https://huggingface.co/nicktitterton/nanollm/tree/centered-players) as a research edition. The Spark fetched the public archive without credentials, matched the 56 manifest entries and reconstructed the optimizer traces, the aggregate results and the archived predictions. The guide checks passed for all 978 splits at desktop and phone widths. We keep this edition for comparison because the centered correction trailed the earlier method.

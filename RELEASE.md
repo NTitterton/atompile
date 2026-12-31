@@ -234,6 +234,8 @@ The [rival-policies branch](https://huggingface.co/nicktitterton/nanollm/tree/ri
 
 [Neighbor Players](https://huggingface.co/nicktitterton/nanollm/tree/neighbor-players) contains 12 adapters to [modify a local repair estimate](docs/neighbor-repairs.md#try-the-corrected-designer) or challenge the designer on a type of launch.
 
+[Centered Players](https://huggingface.co/nicktitterton/nanollm/tree/centered-players) contains 12 adapters to [choose among the remaining edits](docs/three-repairs.md#try-a-centered-designer) or challenge the designer on a type of launch.
+
 [Combination Players](https://huggingface.co/nicktitterton/nanollm/tree/combination-players) includes 24 GPT-OSS-120B adapters to [choose all 16 cuts or a load](docs/tooth-combinations.md#recover-one-designers-move). The two prompts name each cut by physical shape or by its rank in individual tests.
 
 [Tooth Repairers](https://huggingface.co/nicktitterton/nanollm/tree/tooth-repairers) includes 24 GPT-OSS-120B adapters for [one revision and its opposing load](docs/repair-tables.md#run-one-designer). Guided players start with an estimate based on the 49 measurements. Both experiments use the same gears, placements and test questions.
@@ -283,6 +285,7 @@ python scripts/download_experiments.py reply-designers
 python scripts/download_experiments.py bounded-players
 python scripts/download_experiments.py start-players
 python scripts/download_experiments.py neighbor-players
+python scripts/download_experiments.py centered-players
 python scripts/download_experiments.py tooth-combinations combination-players
 python scripts/download_experiments.py one-tooth tooth-repairers
 atompile verify artifacts/experiments/robust --index reports/experiments.json

@@ -295,7 +295,14 @@ python scripts/workshop/pack_paths.py audit --sha256 "$MANIFEST" --verify
 
 ## Try a centered designer
 
-This example needs the completed Centered Players and Repair Paths archives. The [decoder](../src/atompile/centered_designer.py) can score one step from the recorded predictions on a CPU. For a fresh input use the [GPU installation](../AGENTS.md#checks) and set `CK` to the base checkpoint root.
+Download the [12 GPT-OSS-120B adapters and saved scores](https://huggingface.co/nicktitterton/nanollm/tree/centered-players). Use the [tables above](#follow-a-repair-path) to replay the saved decisions without running the model.
+
+```sh
+python scripts/download_experiments.py centered-players
+export MODEL=556630fa8a5cc9928d07a01c78df48b62c77ad3624991b5085d4c57a00b87205
+```
+
+The [decoder](../src/atompile/centered_designer.py) can score one step from the recorded predictions on a CPU. For a fresh input use the [GPU installation](../AGENTS.md#checks) and set `CK` to the base checkpoint root.
 
 ```sh
 reader=scripts/workshop/try_centered.py
