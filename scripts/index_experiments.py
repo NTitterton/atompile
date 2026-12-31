@@ -1262,6 +1262,10 @@ def ranking_adapter(folder, reports):
 
 
 def adapter(folder, name, reports, machines, robust):
+    if name == "start-players":
+        from atompile import start_release
+
+        return start_release.adapter(folder, reports)
     if name == "bounded-players":
         from atompile import limited_release
 

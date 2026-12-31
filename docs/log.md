@@ -5229,3 +5229,7 @@ The Spark [replayed](../reports/start-players-replay.json) the [export](../repor
 ## 2026-12-31 · Release Bounded Players for independent use
 
 Published [Bounded Players](https://huggingface.co/nicktitterton/nanollm/tree/bounded-players) as a research edition. The Spark restored the public files anonymously and matched the 12 adapters and 6,720 predictions against the reference. The maximum difference in the replayed epoch means was below 1.78 × 10⁻¹⁵. All 96 release checks passed. The table guide retained 938 splits and 2,047 checked selections at both browser widths.
+
+## 2026-12-31 · Release Start Players for independent use
+
+Published [Start Players](https://huggingface.co/nicktitterton/nanollm/tree/start-players) as a research edition. The Spark downloaded all 12 adapters anonymously. The audit reproduced 1,872 decisions and checked all 512 training updates for each of three seeds against [Start Repairs](launch-repair.md#choose-one-tooth-with-a-trained-player). The largest difference in epoch means was below 4.45 × 10⁻¹⁶. The research index now verifies 5,597 files from 91 editions. All 96 checks passed. The browser tests exercised 938 splits and 2,047 selections at both widths.

@@ -296,7 +296,14 @@ We reused the 256 direct measurements of the uniform control. The Spark measured
 
 ## Choose one tooth with a trained player
 
-The adapter edition is in preparation. The following commands describe how to use the finished release.
+Download the [12 launch adapters and saved scores](https://huggingface.co/nicktitterton/nanollm/tree/start-players). The CPU example uses the two specified Start Repairs tables. A full training and evaluation replay needs the entire dataset.
+
+```sh
+python scripts/download_experiments.py start-players
+export MODEL=faf4a60a8637bae7d8d3815fc4c09eb6882e2b2647d23b238afbd6e5c9a80f8f
+# To replay the training and evaluation audit
+python scripts/download_experiments.py start-repairs
+```
 
 The [CPU example](../scripts/workshop/try_start.py) reads just the prompts and decisions for one split. It uses no trial outcomes and does not open the base checkpoint. For both commands below the default request is test index zero. The reported cut replaces a single digit in the draft. The paired tester chooses a start type separately.
 

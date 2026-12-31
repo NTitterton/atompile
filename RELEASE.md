@@ -226,6 +226,8 @@ The [rival-policies branch](https://huggingface.co/nicktitterton/nanollm/tree/ri
 
 [Bounded Players](https://huggingface.co/nicktitterton/nanollm/tree/bounded-players) contains 12 adapters that apply a limited correction to a physical prior or propose a test load. [Choose a transfer](docs/bounded-chains.md#try-the-bounded-designer) or use the included dictionary to combine familiar codes on another gear.
 
+[Start Players](https://huggingface.co/nicktitterton/nanollm/tree/start-players) contains 12 adapters for choosing a single tooth repair or challenging a type of start. [Try a repair](docs/launch-repair.md#choose-one-tooth-with-a-trained-player) with a saved example or an unseen pass mask.
+
 [Combination Players](https://huggingface.co/nicktitterton/nanollm/tree/combination-players) includes 24 GPT-OSS-120B adapters to [choose all 16 cuts or a load](docs/tooth-combinations.md#recover-one-designers-move). The two prompts name each cut by physical shape or by its rank in individual tests.
 
 [Tooth Repairers](https://huggingface.co/nicktitterton/nanollm/tree/tooth-repairers) includes 24 GPT-OSS-120B adapters for [one revision and its opposing load](docs/repair-tables.md#run-one-designer). Guided players start with an estimate based on the 49 measurements. Both experiments use the same gears, placements and test questions.
@@ -273,6 +275,7 @@ python scripts/download_experiments.py open-exchange exchange-players
 python scripts/download_experiments.py chain-players
 python scripts/download_experiments.py reply-designers
 python scripts/download_experiments.py bounded-players
+python scripts/download_experiments.py start-players
 python scripts/download_experiments.py tooth-combinations combination-players
 python scripts/download_experiments.py one-tooth tooth-repairers
 atompile verify artifacts/experiments/robust --index reports/experiments.json
