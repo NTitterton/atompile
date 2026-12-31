@@ -18,6 +18,40 @@ For the starts that are robust on **both** machines, take equal-weight means of 
 
 Summarize each load over that same intersection of robust starts and the five settings together. Report the drive modes separately as well. Per-load comparisons over *all* shared successes have larger, potentially different sets of starts. The masks in the report use [the original opening order](indexed-motion.md#choose-for-motion-first). Lists of failed load indices begin at zero.
 
+## Which gear kept working at every load?
+
+**The repeating tooth kept the most starts.** Its 81 include 63 with commanded speed and 18 with the steady torque motor. The finalist chosen at 925 pN nm kept **71**, two more than the older irregular gear but ten fewer than the repeating one.
+
+Each load column counts successes out of 128 at both steps. The last column keeps only starts that worked under all five brakes at both steps.
+
+| Pattern | 650 | 787.5 | 925 | 1,062.5 | 1,200 | All five |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Repeating | **88** | **111** | 111 | 111 | 112 | **81** |
+| Earlier irregular | 77 | 92 | 118 | 111 | 112 | 69 |
+| Local pairs | 81 | 104 | **119** | 111 | 111 | 71 |
+| Single teeth | 74 | 103 | 118 | 109 | 110 | 70 |
+| Random | 82 | 98 | 116 | 111 | **113** | 67 |
+| First eligible local proposal | 77 | 101 | 116 | **113** | 110 | 72 |
+
+Against the earlier irregular gear the primary finalist gained six starts and lost four, all under torque control. For this finalist, **38 starts passed at the middle and both higher settings yet failed at a lower one**. Even the minimum of 81 across its load columns overstates the coverage of the same starts by ten. The [scores](../reports/cut-loads.json) list each affected start and the settings where it failed. These five measurements do not test every intermediate load.
+
+## What did the extra starts cost?
+
+On 65 shared robust starts there were 325 measurements at each step size per design. Only one of these 65 starts used torque control. Means in this comparison mainly describe the speed motor.
+
+| At 1.25 fs | Earlier irregular | Local pairs |
+| --- | ---: | ---: |
+| Charged supply, eV | 63.452 | 65.139 |
+| Brake work, eV | 43.472 | 43.796 |
+| Output power, nW | 10.211 | 10.287 |
+| Mean torque, pN nm | 906.572 | 906.760 |
+| Brake work / charged supply | 68.51% | 67.23% |
+| Uniform-speed work / charged supply | 55.75% | 54.33% |
+
+The finalist delivered slightly more output and required more input. The work fraction fell by **1.28 percentage points** at both 1.25 fs and 5 fs. Counting only uniform-speed work, it fell by 1.42 and 1.43 points respectively.
+
+The [new trajectories](../reports/cut-loads.json.gz) cover 6,144 starts outside the middle setting, with 2,080,512,000 steps per traversal. Reversing the order reproduced them all on the Spark. We reused 1,536 integrations from the [original comparison](cut-order.md#did-the-extra-start-survive). These are rigid assemblies from the original drawings. [Preparing the rotors](prepared-launch.md#did-the-launches-survive) made large differences on a separate pair.
+
 ## Check the experiment
 
 The [new reader](../src/atompile/cut_loads.py) recovered all **512** nominal observations for the two references on the Spark. It matched the earlier grades and measured values. The regular pattern passed 111 starts at both steps and the irregular pattern passed 118. The [simulation driver](../src/nanollm/workshop/cut_loads.py) uses the same contact kernels and checks the drive mode, brake, inertia, shaft positions and elapsed time for the new observations.

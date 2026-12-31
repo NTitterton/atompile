@@ -5673,3 +5673,7 @@ At 81.5 Å and the original nominal setting, Move 42 went from 32 starts to none
 ## 2026-12-31 · The simple protected estimate beat the self-play correction
 
 A strict repair had to gain a pass and keep all previous ones. Of 2,048 fresh gears the protected self-play ensemble repaired 152, the combined estimate 185. The 95% paired interval for the difference was negative, from −2.59 to −0.63 percentage points. On 970 drawings no single edit qualified. All 27 scoring checks passed on the Spark. The next measurements keep the original choices and compare the same starts at two smaller timesteps.
+
+## 2026-12-31 · The repeating pattern kept the most starts
+
+The local pair winner reached 71 robust starts compared with 69 for the earlier irregular pattern, but the repeating gear reached 81. At 1.25 fs the finalist supplied 0.323 eV more output per common start while spending 1.687 eV more input. The work fraction fell by 1.28 percentage points at both step sizes. Both traversals reproduced all 6,144 new runs outside the middle setting. All 24 checks passed on the Spark.
