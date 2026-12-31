@@ -83,7 +83,7 @@ The reused feedback report asks for an increase in total passes, even during pro
 
 ## What worked before repair?
 
-The [two passes](../reports/protected-initial.json) on the [same drawings](../reports/protected-drawings.json) agreed on 262,144 starts. **216,224 passed**. The median gear passed 106 out of 128, with a range of 87 to 116. Every gear has at least twelve failures. Which of those can be fixed without losing a working start is still an open question.
+The [two passes](../reports/protected-initial.json) on the [same drawings](../reports/protected-drawings.json) agreed on 262,144 starts. **216,224 passed**. The median gear passed 106 out of 128, with a range of 87 to 116. Every gear has at least twelve failures. The results below ask which failures a single edit could repair while keeping every success.
 
 | Initial motion | Forward speed | Reverse speed | Forward torque | Reverse torque |
 | --- | ---: | ---: | ---: | ---: |
@@ -116,6 +116,30 @@ Two passes on the Spark with the prompt groups in opposite order reproduced all 
 The [measurement record](../reports/protected-alternatives.json) covers all 48 one-tooth substitutions on each of the 2,048 drafts. That is **98,304 alternative drawings**. Each has 128 launches at the original 20 fs screen. Every one of the **12,582,912 outcomes** in the [compressed archive](../reports/protected-alternatives.json.gz) agreed in the second traversal. The original 262,144 starts stay separate.
 
 The [protected policies](../reports/protected-choices.json), [fixed tester](one-challenge.md) and [explicit instruction](keep-every-pass.md) all submitted their answers before grading. These additional measurements also let us check whether *any* available edit could have won, independently of the one attempted by each policy.
+
+## Did self-play protect more starts?
+
+**The estimate won.** The protected self-play designer made 152 strict repairs in 2,048 attempts (7.42%). The estimate it started from made 185 (9.03%). They both won on 118. Self-play alone won on 34 and the estimate alone on 67. The paired difference was **−1.61 percentage points**, with a 95% interval from −2.59 to −0.63. The [scores](../reports/protected-starts.json) use 10,000 resamples of whole drawings.
+
+| Method | More passes overall | More passes but lost a start | Strict wins | Net change in passing starts |
+| --- | ---: | ---: | ---: | ---: |
+| Original GPT-OSS | 896 | 839 | 57 | +282 |
+| Single-tooth estimate | 1,465 | 1,367 | 98 | +5,169 |
+| Nearby pairs | 1,633 | 1,511 | 122 | +6,975 |
+| Earlier centered league | 1,641 | 1,526 | 115 | +6,932 |
+| Frequency | 941 | 782 | 159 | +397 |
+| Turnover penalty | 927 | 748 | 179 | +401 |
+| Conditional transitions | 978 | 797 | 181 | +724 |
+| Combined estimate | 998 | 813 | **185** | +854 |
+| Protected supervision | 1,058 | 880 | 178 | +1,477 |
+| Uniform tester | 956 | 805 | 151 | +760 |
+| Protected self-play | 950 | 798 | 152 | +708 |
+
+The earlier centered league had a different aim. It gained many more starts in total. Just 115 of its 1,641 net improvements protected every previous pass. Changing the training objective improved that count, but the combined estimate did better still.
+
+**How much room was there?** Just 2,330 of the 98,304 edits won. A uniform choice would yield 48.54 wins in expectation. On 970 gears none could win. On 506 there was exactly one winning edit. An oracle with all 48 outcomes could have won on **1,078 gears**.
+
+The self-play ensemble recovered 6,049 starts and broke 5,341. Its 152 strict wins accounted for 441 recovered starts. Giving only the neural correction a different gear’s report changed the winning set, with 13 wins lost and 13 gained. Shifting just the report used by the rule cost nine wins. Shifting both cost none in total and exchanged 27 in each direction. See the [paired decisions](../reports/protected-starts.json.gz) to follow individual gears. These are short, rigid 20 fs estimates.
 
 ## Try the Preserve questions
 
