@@ -5617,3 +5617,7 @@ All four patterns finished both direct integrations twice. The local pair finali
 ## 2026-12-31 · Export unanswered presentations and pool scores offline
 
 The standard library example wrote all 2,304 presentations to a 1,817,610 byte file. A separate run supplied six scores per ID and pooled them back to 384 decisions. The released wheel and standalone 1.0 grader accepted the output. Eight example tests passed. The exporter never calls a provider. A response must cover each ID exactly once and supply a score for every displayed letter.
+
+## 2026-12-31 · All three gears started in both directions with feedback
+
+At 1,070 pN nm Move 42 passed all 32 cold torque starts with 84 ps of speed feedback, up from 16 on Step. Free 92 and Ring 94 gave the same gain. Replaying the Cut 33 development commands gave 27, 26 and 30 respectively. At 1.25 fs Move 42 gave up 13.52 pN nm over the 16 starts already working. Its highest load on a shaft fell from 10.78 to 4.76 nN. All 960 runs repeated exactly over 322,560,000 integration steps in each traversal on the Spark. The 43 checks passed. Instantaneous readings are idealized.

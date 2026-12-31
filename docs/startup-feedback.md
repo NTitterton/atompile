@@ -48,6 +48,24 @@ On Cut 33 the [development recording](../reports/startup-signal.json) contains 7
 
 At position 2 forward in the development test, the peak was 4.659 nN with Live and 9.196 nN with Frozen. This example motivated testing the two commands on the other drawings. Two runs of the calibration produced identical signals, trajectories by digest and signed work accounts on the Spark.
 
+## Did the speed readings help?
+
+**All 32 starts on each gear passed with live feedback.** The [paired results](../reports/startup-feedback.json) count a start only if it passed at both step sizes. With full torque from rest, exactly one direction worked at each opening. Feedback kept those 16 and recovered the other 16 on every gear. All three reached 128 of 128 with the other 96 starts unchanged.
+
+| Gear | Step | Live | Frozen | Mean | Reversed | Worst shaft load with Live, nN | Lowest mean torque with Live, pN nm |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Move 42 | 16 | **32** | 27 | 25 | 18 | 4.76 | 920.60 |
+| Free 92 | 16 | **32** | 26 | 25 | 16 | 5.63 | 924.47 |
+| Ring 94 | 16 | **32** | 30 | 24 | 16 | 5.81 | 915.93 |
+
+The last two columns take the worst value over the 32 cold torque starts and both step sizes. The torque floor also holds when we include the other 96 starts. None of the three fixed schedules matched Live. Timing mattered even at fixed impulse. Playing the development signal backwards gave up most or all of the advantage over Step.
+
+**Move 42 traded some output for gentler starts.** Its largest shaft load fell from 10.78 to 4.76 nN. Across the 16 starts that passed both Step and Live, the mean brake torque fell from 974.64 to 961.13 pN nm at 1.25 fs. The mean charged supply fell from 38.27 to 37.21 eV and brake work from 37.57 to 36.58 eV. Giving failed starts zero torque and taking the lower torque of the two step sizes on each success raised the 32-start average from 486.87 to 949.08 pN nm. That is a gain in coverage, with a cost on the original successes.
+
+On the 27 starts shared with Frozen, Live delivered **9.27 pN nm more** on average at 1.25 fs. Timing alone explains some of the improvement. It does not explain all of it in these comparisons. Another fixed schedule could do better. The three gears share their outside shape, and we assume a controller with perfect readings and no delay.
+
+All [960 records](../reports/startup-feedback.json.gz) matched when we reversed the order on the Spark. Each traversal used 322,560,000 steps.
+
 ## Repeat the startup test
 
 Use the [workshop setup](../AGENTS.md#checks) with the same CAD and launch records as the [motor ramp test](torque-rise.md#repeat-the-comparison). The [runner](../scripts/workshop/startup_feedback.py) checks all source pins. Supply a fresh `RUNS` directory on a volume with 12 GB to spare. Run from the project root with each numerical library restricted to one thread per process.
