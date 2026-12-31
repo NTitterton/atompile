@@ -1,0 +1,66 @@
+{
+  "version": "six-orders-1",
+  "sources": {
+    "reports/practice-questions.json": "0cae5470beff5c361b679e22690029a0821515550eeaf90b87eb4cc10cff2985",
+    "examples/benchmark/questions.jsonl": "c56e96672a133992928b69dd686942c6f0f795e56af40b577fa5821b8d71d052",
+    "examples/benchmark/rotated.jsonl": "0113b467996f28f3e22b600c33dddf5d3f257385d1af05b1a7d686044a29206d",
+    "reports/practice-players.json": "de27942e578a821d3607458b1af3d784008f0e74ce215edbd869fbae06bbbd20",
+    "reports/practice-predictions.json.gz": "f323ea24806a50b3532b2109f8c36512d98ace00a98b8687c1bae6e6039d325d",
+    "reports/practice-replay.json": "ca7891ca35b747fd91120c6a319c7e7a7fbeb5e2fec7b7b1368dbdd4bfcf72a1",
+    "examples/benchmark/key.json": "849250534eeccea324ee7cbd7752417d47baa91b81f18dadec5ee82a858fc0db",
+    "src/atompile/practice.py": "909b6f02353315ee1e1fb46e26107edf67b0896f0bcf7d10a7c4e1e10d5939a4",
+    "src/atompile/practice_scores.py": "0c6dcb5290046e1ecf7ab74a2c5d5bab5a4f3370db4f11e03c5d239fb44ff37e",
+    "src/nanollm/workshop/practice_model.py": "e38cf1f08272dcd14b798a0b92bde6fda3d2914b67794dc7a184c318a3a5de48",
+    "src/nanollm/workshop/sector_prefix.py": "73007f6061a006d0a292c5826cba31b1fef2d2b29a0be0b9551d2aab77d538b9",
+    "src/atompile/practice_compare.py": "cacbae5fc59cc1406fdcbcb59def98ac5cd794381325acb375c82a75c901c0cb"
+  },
+  "models": {
+    "shims": "ea39ee8cc8cbf2edd6bdaca160625976801647085544325a2fca78ef7b547b43",
+    "rebuild": "724fb52861bdaa9eeeb10255be52a9dfaa9c34314c538e827668fe1d5cbe4c28",
+    "sectors": "45312ba2e0afb58a03e8ab9f45c0047a570bba70dd5fa7b1160cae2debaaa93a"
+  },
+  "events": {
+    "output": 48,
+    "light": 48,
+    "diameter": 48,
+    "forecast": 96,
+    "mount": 48,
+    "repair": 48,
+    "exchange": 48
+  },
+  "orders": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "groups": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      5
+    ]
+  ],
+  "batch": 1,
+  "players": 28,
+  "questions": 384,
+  "prompts": 2304,
+  "controls": 672,
+  "decisions": 64512,
+  "logits": 387072,
+  "passes": 2,
+  "primary": "Does the unmodified GPT-OSS-120B recognize both passes and failures on the 96 public Forecast questions when every status is scored at every letter? Compare binary balanced accuracy with its 0.5 in the original order. A gain requires strictly more than 0.5. Classify from the winner of the same six-way choice as before. Keep the exact status accuracy, pass and failure counts and mean squared probability error.",
+  "schedule": "Use only the original 384 public text prompts. Move the first k of the six option rows to the end, k from 0 through 5. Relabel in order A through F. No other content change. The half-turn must reproduce the existing 288 prompts in the rotated file. Forecast has only one published order. Measure every shift separately, including the original and the half-turn. All prior scores must agree exactly. Repeat in a second set of processes with group order reversed.",
+  "scoring": "Use the same 28 single-prompt models and six float32 vocabulary scores as Machine Practice. At shift k, original physical slot j gets the logit at (j-k) modulo six. Select the largest arithmetic mean of these logits over all six prompts, resolving exact ties by the lowest original slot. Report top ties. On each single prompt break ties by the first displayed letter. Use softmax of means for pass probability. Keep all previously reported practice scores unchanged.",
+  "secondary": "For each player and event show the primary metric from Machine Practice on each shift and after averaging. Compare to the arithmetic mean over the six individual presentations. Count repeated letters, unchanged choices of the same listed option, and frequency of selection of each letter. Count wins, ties and losses per question versus the original order. Match the base, supervised, uniform-opponent and self-play designers to Mount, Repair and Exchange, keeping seed-level differences. Group only by the prescribed seeds. No weighted overall score.",
+  "limitations": "All scores are descriptive. The old answers, scores and tendencies in two orders are already public. This is a new procedure with six times the input budget and no extra simulator calls. Do not fit a readout, choose a permutation, change tie-breaking, adjust the probability scale or modify training based on these results. A change in accuracy need not identify a mechanical reasoning capability."
+}

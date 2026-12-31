@@ -5593,3 +5593,7 @@ Two Spark traversals recovered identical scores for the three fixed-opponent bra
 ## 2026-12-31 · Prepare a second contact edition for AtomPile
 
 The public reader and writer retain four separated configurations, all 256 comparisons, the frozen forces and any measured second endpoints. On the Spark an independent force calculation reproduced all four controls and the 238 usable B states through the table schema, covering 3,540,383 B site records. The other 18 poses lack a force measurement on B. 85 tests passed. Three checks await the completed second path or the package receipts.
+
+## 2026-12-31 · Give each answer a turn at every letter
+
+On the original public questions the model predicted failure on every launch. We will test whether six cyclic presentations, with scores aligned to the physical choices, let the base model recognize passes and failures. Before evaluating any new scores we checked the layouts of all 2,304 text prompts. A half turn reproduces every old reordered prompt. The Spark also verified the original tokenizer, source versions and 27 adapter fingerprints.
