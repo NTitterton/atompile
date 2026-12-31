@@ -149,3 +149,28 @@ inspect_audit verify
 ```
 
 Use separate empty directories for the weights and scores. The CPU preflight checks every token group. For a new fit, use `inspect_audit record` before `verify` in a checkout with no existing fit receipt. Training duration and hardware readings are part of each run's receipt. Verify a receipt against the run it describes. Keep new drawing measurements out of the training directories.
+
+## Seal the nominations
+
+The [CPU reader](../src/atompile/inspection_choices.py) masks out the 128-start report's original failures. It restricts the designer to the three alternatives at each of 16 teeth. A tester nominates a start separately for each proposal. When we combine the three training seeds, we average log probabilities for the same physical choice and break ties by the lowest legal index.
+
+Each mode contains 17 testers and 16 designers, counting individual seeds, ensembles, the unmodified model and statistical baselines. The second mode shifts only the neural inputs. Statistical baselines and legality checks always use the actual observations. The duplicated controls make it possible to check that property. They add no independent evidence.
+
+The two traversals reverse the group and adapter order. They must reproduce all 7,208,960 raw scores bit for bit. The raw archive stores little-endian float32 scores in base64. The separate nomination record stores each choice in one byte. The inspection array has 2,048 rows with 48 entries per row. The column order is by tooth, then replacement digit with the existing digit skipped. Inspection number `8 × opening + condition` refers to the [eight physical launch conditions](../src/atompile/launch_repair.py) in their original order.
+
+```sh
+INITIAL=$(single_hash reports/inspection-initial.json)
+FIT=$(single_hash reports/inspection-fit.json)
+inspect_players() {
+    python scripts/workshop/inspection_players.py "$@" --plan "$PANEL" --initial "$INITIAL" \
+        --fit "$FIT" --models "$WORK/players" --output "$WORK/predictions" --checkpoints "$CHECKPOINTS"
+}
+for step in predict repeat verify
+do
+    inspect_players "$step"
+done
+PICKS=$(single_hash reports/inspection-choices.json)
+python scripts/workshop/inspection_players.py check --plan "$PANEL" --picks "$PICKS"
+```
+
+For a fresh run, record the nominations with `inspect_players record` before `verify`. The final CPU check reproduces the decisions from the scores without opening any repaired launch results.

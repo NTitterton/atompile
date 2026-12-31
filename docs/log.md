@@ -5753,3 +5753,7 @@ Validated 40,960 query locations and 327,680 possible continuations in both grou
 ## 2026-12-31 · Test the derivatives before training on the historical panels
 
 The CPU preflight rebuilt the five prompt groups from the historical trials. In 67 passing tests we checked losses, stopped gradients, a matched control branch and a CPU reconstruction that rejects altered derivatives. Three checks await measurements or training. The new training run has no access to proposed repair outcomes from the fresh panel.
+
+## 2026-12-31 · Test the full submission format on historical drawings
+
+Used synthetic readouts and 2,048 historical drafts to rehearse the submission format and legality checks. All 3,342,336 nominations and 65,536 edits round-tripped. The Spark passed 74 tests with four deferred. The evaluation panel's alternative outcomes remain unmeasured.
