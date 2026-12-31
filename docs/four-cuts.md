@@ -36,6 +36,19 @@ Run the [same AIREBO test](trim-service.md#two-different-tests) with four diamet
 
 These are related changes to a single known wheel. The model has seen similar endpoints. Its score for a path cannot change in the presence of a second cut. The tests give a comparison of proposed machines under static load. A passing machine would still need to demonstrate motion.
 
+## Which wheels stayed balanced?
+
+Only **83 of the 222** four-cut wheels passed the geometry checks. The other 139 shifted the center of mass by more than the 0.05 Å limit. Across all four groups, imbalance accounted for all 246 rejections. Every remaining spring system had a solution.
+
+| Paths | Eligible wheels | Rejected | Best predicted peak twist, millidegrees |
+| ---: | ---: | ---: | ---: |
+| 1 | 6 | 5 | 40.156 |
+| 2 | 38 | 17 | 40.628 |
+| 3 | 80 | 85 | 41.282 |
+| 4 | 83 | 139 | 41.238 |
+
+The [candidate list](../reports/four-cuts-list.json) contains the 20 markers, 453 sets of paths and the four elastic constants of each eligible wheel. Reversing the order reproduced the list exactly. The calibrated spring search predicts that **none** of the 207 wheels will stay within the limit of 40 millidegrees. The prediction leaves all 207 eligible for nomination. The measured force test decides whether a wheel passes.
+
 ## Rebuild the list
 
 Use a checkout with the [published six-carbon repair](../reports/trim-exchange.json) and the [CPU environment](../AGENTS.md#checks). Start with the same unmodified parts. The full spring comparison needs NumPy and SciPy. It needs neither a GPU nor new force measurements.

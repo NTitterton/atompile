@@ -5641,3 +5641,7 @@ Move 42 offers 20 paths. Before rebuilding or scoring any new wheel we counted 2
 ## 2026-12-31 · Twenty removal markers give 453 proposals
 
 The parent rebuild and the count of non-touching sets matched the plan. All 20 markers are distinct. The 18 paths with a possible fill partner reproduced the earlier loss calculation. The other two use the same energy calculation without requiring a fill. The Spark passed 16 checks with the planned spring replay pending. Preserve every rejected geometry in the inventory.
+
+## 2026-12-31 · Fewer than half of the trimmed wheels stay balanced
+
+Of 453 candidate sets, 207 passed geometry checks and all 207 had resolved spring calculations. Reversing the enumeration reproduced the full list. The best predicted peak for four cuts is 41.238 millidegrees, beyond the limit of 40. This estimate cannot eliminate a nomination. The actual measurements remain separate. All 17 tests passed on the Spark.
