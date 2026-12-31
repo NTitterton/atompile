@@ -101,3 +101,19 @@ done
 Use `record` before `verify` to create the prediction files. Each traversal has 784 contexts, 19 sets of weights, eight markers per context and two scores per marker. The base model supplies the same 16 scores to both roles. The reverse traversal changes both the block order and the order in which the weights are loaded. We require all **238,336 scores** and the frozen prefixes to match.
 
 The [probability reader](../src/atompile/sign_choices.py) puts each vector back in physical order before averaging probabilities across views and seeds. The JSON preview rounds probabilities to 11 decimal places. The grader will recover unrounded probabilities from the raw binary32 logits stored in the accompanying archive. It will score only the 196 new wheels.
+
+## Check the probability scores
+
+Once both the [predictions](../src/atompile/sign_choices.py) and [new measurements](all-cuts.md) are fixed, the [scorer](../src/atompile/sign_results.py) verifies all nominations, digests, torque signs, masses and input estimates. Set `PICKS` and `FORCES` to the SHA-256 digests of `reports/sign-predictions.json` and `reports/all-cuts.json`. Leave `sign_plan` at the earlier digest.
+
+```sh
+python scripts/workshop/sign_players.py check --plan "$sign_plan" --picks "$PICKS"
+python scripts/workshop/sign_results.py check --plan "$sign_plan" --picks "$PICKS" --result "$FORCES"
+python -m pytest -q tests/test_sign_results.py tests/test_sign_choices.py
+```
+
+Use `record` before `check` for a new result. The grading script reads all models and all signs. Primary error is the average difference **league minus logistic**, so a negative value favors self-play. For calibration, group by predicted probability in tenths with exact boundaries assigned to the higher bin, except that 1 belongs to the last bin.
+
+For the inspection comparison, hold the self-play forecasts fixed. Compare uniform attention to the probabilities assigned by each inspector. Report mean squared error under that distribution, with a half-uniform mixture, and at the single most likely sign. An inspector wants to find the hardest test, so larger values are better for it.
+
+The separate shortlist comparison allocates one or four force tests **per mass class**. Rank by the sum of the eight pass probabilities. This is the expected number of passes even if they are correlated. It is not the probability of passing all eight. Use the same alphabetical tie rule for all lists. Compare with the lowest unrounded spring peak and a list chosen from the actual outcomes.

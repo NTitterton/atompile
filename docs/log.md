@@ -5841,3 +5841,7 @@ The Eight Signs reader puts probabilities back on the actual diameters before co
 ## 2026-12-31 · Compare six readings with a clock and finer control
 
 The six samples gave 28 of 32 starts on Move 42. A timed replay of a different gear gave 29. Both 2 and 3 ps updates passed all 96 paired launches. At 1 ps a reverse start missed the second-half travel threshold at both integration steps. The Spark reproduced all 2,112 additional trajectories and passed 61 focused tests.
+
+## 2026-12-31 · Exercise the Eight Signs grader with synthetic labels
+
+Before opening the new measurements we exercised the grade computation, calibration bins, sign alignment and one or four drawing budgets on synthetic outcomes. The frozen comparison covers every sign including failed solves. All 45 available checks passed, with three waiting for new artifacts.
