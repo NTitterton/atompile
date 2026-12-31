@@ -179,6 +179,8 @@ For a fresh run, record the nominations with `inspect_players record` before `ve
 
 ## Try One Inspection
 
+[Reconstruct any 16-digit design](tooth-recipe.md) to see its 9,362 atoms, including the hydrogens added at the cut surfaces. The scoring task itself uses the 16 digits and 128 start readings.
+
 The [question exporter](../examples/benchmark/inspect_launches.py) runs with Python and a checkout. Use a new output directory for each role. The 1.0.0 AtomBench scores are unchanged.
 
 ```sh

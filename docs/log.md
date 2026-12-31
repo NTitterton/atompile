@@ -5865,3 +5865,7 @@ The two-picosecond and steady motor paths on the Spark reproduced the first wind
 ## 2026-12-31 · Export questions for forecasting and inspection
 
 [Eight Signs](eight-signs.md#try-eight-signs) offers 88 historical examples and four presentations of each of the 196 prospective test wheels. Missing answers cost the whole wheel. The source, released wheel and standalone grader produced identical exports for both roles on the Spark. Fourteen checks passed and one awaits the published grades. No new force measurements were used in the export or tests.
+
+## 2026-12-31 · Reconstruct inspection drawings from two stock rotors
+
+The Spark built the [tooth recipe](tooth-recipe.md) twice. A 28,401 byte index plus a 2,019,467 byte anonymous Gear Bodies download recovered exact element, Cartesian and bond records for all 133 references and 16 additional designs. The first reader assumed every carbon in both parts had four neighbors. The intact S8 lists 864 with three. Its exact stock hash now gates that exception. The sample file round trip matched, 31 tests passed and one awaits submitted decisions.

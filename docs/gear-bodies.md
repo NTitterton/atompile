@@ -91,3 +91,7 @@ python scripts/workshop/pack_bodies.py audit --folder "$ROOT" --sha256 "$DATA" -
 ```
 
 Keep the [Diamond Machine Parts license](../third_party/Diamond_Machine_Parts.LICENSE) with the derived geometries. The archive retains provenance and reports for both studies. Neither test establishes that a flexible machine in motion could sustain the measured load.
+
+## Change a single tooth
+
+The [tooth recipe](tooth-recipe.md) reuses the stock S8 and H16 in this rotor table. Reconstruct a 16-digit drawing or any of its 48 single edits without downloading a separate set of coordinates for each wheel.
