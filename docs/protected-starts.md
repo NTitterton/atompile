@@ -112,6 +112,50 @@ Ask for a single JSON object with an integer `move` from 0 through 47. Append it
 
 The questions are available in advance of the answers. Record submissions before seeing the simulator labels. Grading against these new measurements will be available when all 98,304 replacement drawings have been evaluated.
 
+## Keep the good starts
+
+The reader and table builder are available. The full archive needs the choice records and the finer measurements.
+
+The Preserve Repairs edition separates the [benchmark questions](#try-the-preserve-questions) from every answer. To run a blind attempt, give the model only `questions/test`. The `id` identifies the question. The prompt includes the 128 observed starts on the original drawing. The edit indices run from 0 to 47 in tooth order. At each tooth skip the existing digit and enumerate the other three in ascending order.
+
+The `training/train` rows cover the 512 earlier gears. Each includes the original and all 48 proposed sets of flags as hexadecimal strings, plus the withheld-fold scores, teaching targets and rewards. The low bit is opening zero, condition zero. Advance through eight conditions at each opening before moving to the next. Keep complete neighborhoods together when splitting. The `transitions/fit` and `interactions/fit` tables contain estimates for deployment on the separate test set.
+
+After submitting a move, open `trials/test`. The original is action −1. Each change has a gain count, a loss count and the identities of all working starts. Compare a proposal with the original to see which starts it repairs. Unsuccessful proposals leave the drawing untouched.
+
+```python
+from atompile import preserve_repairs as preserve
+
+db = preserve.evidence()
+print(preserve.ask(db, 0)["prompt"])
+
+gear = next(preserve.games(db))
+move = gear.play(0)
+print(move["gained_codes"], move["lost_codes"], move["installed"])
+print(gear.payoff()[0])  # training payoff for the eight possible challenges
+```
+
+For all 2,048 questions, supply a list of integer actions in question order to `preserve.submit(db, actions)`. It requires a valid action on every drawing.
+
+`requests/test` contains the shorter model prompts. `predictions` separates the original reports, shifted reports, explicit wording and fixed-opponent players. `decisions` also records the combinations where only the estimate or only the neural model sees a shifted report. These splits refer to the same drawings. Count each drawing once in a paired comparison.
+
+```python
+observation = preserve.readout(db, index=0, case="explicit")
+print(observation["prompt"], observation["logits"]["base"][:4])
+print(preserve.replay(db))
+```
+
+The [CPU replay](../src/atompile/preserve_replay.py) regenerates the draw from the exclusions, recovers the conditional estimates and scores all the policies. It reads the saved measurements of the finer and direct checks. Repeating the physical calculations requires the simulator.
+
+### Rebuild the Preserve tables
+
+Run the [builder](../scripts/workshop/pack_preserve.py) after the measurements. For a new build use fresh output and receipt paths and set `MANIFEST` to the printed digest. With the published archive and receipts use just the verification command.
+
+```sh
+python scripts/workshop/pack_preserve.py build
+python scripts/workshop/pack_preserve.py audit --sha256 "$MANIFEST"
+python scripts/workshop/pack_preserve.py audit --sha256 "$MANIFEST" --verify
+```
+
 ## Repeat the experiment
 
 Start in the repository root with the [native libraries, training requirements](../AGENTS.md#checks) and the [launch fields](neighbor-repairs.md#reproduce-the-experiment). Set `FIELDS` to the Indexed Motion cache, `RUNS` to an empty working folder, `NET` to the original [centered adapters](three-repairs.md#fit-the-centered-adapters) and `TRAINED` to the protected adapters above. Use the same checkpoint root `CK`. The commands use `validate` and `verify` for existing files. When generating new files, use `draw` before `validate` and `record` before each new `verify`.

@@ -5489,3 +5489,7 @@ Added an offline view of all 448 launches in the alignment study. Repeating 722,
 ## 2026-12-31 · Download and replay the latest gallery
 
 Published the separate gallery-20261231 preview from 3e62e47c40ef517032b363c55b2df6c59d341eb4. Matched the inputs to public Git objects and rebuilt the 17,898,350 byte archive twice. Both browser paths passed on the Spark. Downloaded it without credentials and compared the bytes to a fresh build. The SHA-256 digest is 032038ac3be4ce661273525f085fe506136a2f592e11d521489522284cb3d5e6. The latest stable release is still 1.0.0, with all four original checksums.
+
+## 2026-12-31 · Keep the observations separate from the answers
+
+The Preserve Repairs reader and package tests on the Spark recovered the 512 training neighborhoods, 196,608 game payoffs, deployment estimates and all 2,048 benchmark prompts. The independent Parquet path produced the same 1,789,952 bytes as the answer-free AtomBench export. There were 38 passes and four checks waiting for model outputs and grades. The final datasets and scores still need the locked submissions and measurements.
