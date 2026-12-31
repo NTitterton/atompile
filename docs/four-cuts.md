@@ -2,6 +2,8 @@
 
 [Move 42](trim-exchange.md#can-the-trained-designers-repair-either-trim) was the lightest trim that passed every static test at 1,070 pN nm. The pair weighs **122,294.479 Da**. Its worst twist was already 39.704 millidegrees, close to the limit of 40. We want a machine below **122,000 Da** that can still take the same load and return to its starting shape.
 
+Try the [interactive cutting experiment](gallery-cuts.md). Restore or remove a chain, compare the estimates with the loaded wheels and export an edited drawing.
+
 ## Change the inside of the wheel
 
 The [original gear](../reports/trim-exchange.json) has 20 removable chains. Each path connects two ends at the surface of an opening. Keep the teeth, shafts, hub and driver unchanged. Pick all the paths at once. They cannot share a carbon or a bond between them. Rebuild the full geometry with hydrogen caps and check its chemistry, clearance and balance.

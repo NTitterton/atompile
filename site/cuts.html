@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Cut the weight · nanoLLM</title>
+  <meta name="description" content="Take carbon chains out of a gear. Compare your wheel with GPT-OSS, an elastic estimate and atomistic measurements.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="alignment.css">
+  <link rel="stylesheet" href="cuts.css">
+  <script defer src="machines.js"></script>
+  <script defer src="repairs.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="chains.js"></script>
+  <script defer src="cuts.js"></script>
+</head>
+<body>
+  <a class="skip" href="#experiment">Skip to wheel</a>
+  <div hidden>
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="m8 10-5 0V5m.3 5A9 9 0 1 1 4 16"/></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 16c-4-.7-6-2-6-4 0-2.6 4.5-5 10-5s10 2.4 10 5-4.5 5-10 5m3-3-3 3 3 3"/><circle cx="12" cy="7" r="2.4" fill="currentColor"/></symbol>
+      <symbol id="mark" viewBox="0 0 36 36">
+        <g fill="currentColor" stroke="none">
+          <circle cx="18" cy="18" r="5.6"/>
+          <circle cx="18" cy="4.8" r="4.1"/><circle cx="18" cy="31.2" r="4.1"/>
+          <circle cx="6.57" cy="11.4" r="4.1"/><circle cx="29.43" cy="11.4" r="4.1"/>
+          <circle cx="6.57" cy="24.6" r="4.1"/><circle cx="29.43" cy="24.6" r="4.1"/>
+        </g>
+        <path d="M18 5v26M6.57 11.4l22.86 13.2M6.57 24.6l22.86-13.2" stroke-width="2.6"/>
+      </symbol>
+    </svg>
+  </div>
+  <header class="page cap">
+    <a href="index.html" class="brand" aria-label="nanoLLM home"><svg aria-hidden="true"><use href="#mark"/></svg>nanoLLM</a>
+    <a href="index.html#repair" class="return"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg>Gallery</a>
+  </header>
+  <main class="page" id="experiment">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><i></i>Design lab &nbsp;/&nbsp; Four cuts</p>
+        <h1>Cut the <em>weight.</em></h1>
+      </div>
+      <p>Can you bring the pair below <strong>122,000 Da</strong> and keep the wheel stiff enough? Choose carbon chains to remove from the inside of Move 42.</p>
+    </div>
+    <noscript>Use JavaScript to edit the wheel or <a href="../docs/four-cuts.md">read the study</a>.</noscript>
+    <p id="problem" role="alert" hidden></p>
+    <div id="workspace" hidden>
+      <div class="lab">
+        <figure id="board">
+          <div class="topline">
+            <div class="segments" role="group" aria-label="Wheel view">
+              <button id="plan" aria-pressed="true">Choose cuts</button>
+              <button id="spin" aria-pressed="false">Rotate in 3D</button>
+            </div>
+            <button id="compare" aria-pressed="false">Show original</button>
+          </div>
+          <div id="workbench" data-mode="plan">
+            <div id="gear" class="frame" role="group" aria-label="Atomic drawing of the follower" aria-describedby="hint"></div>
+            <svg id="leads" aria-hidden="true"></svg>
+            <div id="paths" role="group" aria-label="Carbon chain numbers"></div>
+            <div id="tools" hidden>
+              <button id="closer" aria-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              <button id="wider" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+              <button id="home" aria-label="Reset camera"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+            </div>
+            <span id="scale">1 nm</span>
+          </div>
+          <figcaption>
+            <p id="summary" aria-hidden="true"></p>
+            <p id="hint">Choose a number to cut or restore that chain. The small input gear stays unchanged.</p>
+            <p id="pose" class="small"></p>
+          </figcaption>
+        </figure>
+        <div class="controls">
+          <div class="load">
+            <label for="source">Start with a design</label>
+            <select id="source">
+              <option value="league">GPT-OSS · self-play</option>
+              <option value="base">GPT-OSS · base</option>
+              <option value="springs">Spring search</option>
+              <option value="unrounded">Unrounded loss</option>
+              <option value="original">Original · Move 42</option>
+              <option value="custom" disabled>Your cuts</option>
+            </select>
+          </div>
+          <div class="count-line">
+            <span id="count-label">Number of cuts</span>
+            <div class="segments" role="group" aria-label="Number of cuts for this design">
+              <button data-count="one">1</button><button data-count="two">2</button><button data-count="three">3</button><button data-count="four">4</button>
+            </div>
+          </div>
+          <div class="cut-tray">
+            <div class="cut-title">
+              <span id="removed">Cut chains</span>
+              <button id="clear">Restore all</button>
+            </div>
+            <div id="tokens" role="group" aria-labelledby="removed"></div>
+            <p id="action" class="small" aria-live="polite"></p>
+          </div>
+          <div id="totals" aria-live="polite" aria-atomic="true">
+            <p class="eyebrow" id="massLabel">Pair mass</p>
+            <p class="mass"><span id="weight"></span> <span>Da</span></p>
+            <p id="difference"></p>
+            <dl>
+              <div><dt>Center shift <small>≤ 0.05 Å</small></dt><dd id="balance"></dd></div>
+              <div><dt>Peak twist <small>spring estimate</small></dt><dd id="predicted"></dd></div>
+              <div><dt>Load tests <small>atomistic</small></dt><dd id="passed"></dd></div>
+            </dl>
+            <p id="meaning"></p>
+          </div>
+          <div class="end">
+            <a href="#loads" class="textlink">Compare loads <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <button id="save-drawing" class="button primary"><svg aria-hidden="true"><use href="#save"/></svg>Save drawing</button>
+          </div>
+        </div>
+      </div>
+      <div class="rule" id="path-info">
+        <figure>
+          <svg id="chain" role="img" aria-labelledby="atom-title"></svg>
+          <figcaption id="atom-title"></figcaption>
+        </figure>
+        <div>
+          <h2>A cut, <em>up close.</em></h2>
+          <label for="inspect">Inspect chain</label>
+          <select id="inspect"></select>
+          <p id="chain-stats" aria-live="polite"></p>
+          <p class="small">This is the chain before removal. A new hydrogen caps each exposed bond. Orange marks neighboring carbons. Hydrogen atoms are smaller. Each view is angled to separate nearby atoms.</p>
+          <details>
+            <summary>Which carbon sites?</summary>
+            <p id="numbers"></p>
+          </details>
+        </div>
+      </div>
+      <div class="rule" id="loads">
+        <div>
+          <p class="eyebrow"><i></i>Static test &nbsp;/&nbsp; 1,070 pN nm</p>
+          <h2>Will it <em>spring back?</em></h2>
+          <p id="who"></p>
+          <p>Hold the hub still and twist the rim in either direction across four diameters. The twist must be between <strong>20 and 40 millidegrees</strong>. Each load must also meet the force checks, and the gear has to return after release.</p>
+          <p class="small">All designs keep the input gear. We measure the center shift from the unmodified 16-tooth follower. The spring estimate uses the original wheel’s measured twist. Only the nominated shapes received these eight atomistic load tests. A passing wheel still has to work in motion.</p>
+        </div>
+        <div id="tests">
+          <table>
+            <caption id="load-caption">Twist along the load in millidegrees</caption>
+            <thead><tr><th scope="col">Sectors</th><th scope="col">Spring</th><th scope="col">AIREBO</th><th scope="col">Result</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p class="small" id="explain"></p>
+        </div>
+      </div>
+      <div class="rule" id="find">
+        <div>
+          <h2>Try the <em>other picks.</em></h2>
+          <p>Seven methods chose one wheel at each mass. The models trained against each other and a uniform opponent picked the same chains as the supervised models and the original scoring rule. We measured 11 distinct wheels.</p>
+          <p class="small">Every four-cut entry removes 24 carbons and a net eight hydrogens. Three cuts can remove the same number of carbons but save two fewer hydrogens, leaving the pair 0.167 Da over budget.</p>
+        </div>
+        <div>
+          <label for="alternatives">Measured wheels</label>
+          <select id="alternatives"></select>
+          <button class="button primary" id="try">Load wheel <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <p id="catalog-count" class="small"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="page">
+    <p>nanoLLM · Simulated machines based on Tom Moore’s Diamond Machine Parts.</p>
+    <a href="../docs/four-cuts.md">Four cuts</a>
+    <a href="../docs/gallery-cuts.md">Display method</a>
+    <a href="index.html#repair">Compare repairs</a>
+    <a href="alignment.html">Test an alignment</a>
+  </footer>
+</body>
+</html>

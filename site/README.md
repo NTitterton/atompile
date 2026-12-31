@@ -31,6 +31,12 @@ Every numbered position has a circle for a pass or a diamond for a failure. Sele
 
 **Get atom shifts** downloads a CSV for every site in the pair. The two configurations are separate static calculations. Colors show the same displacement in each view. **Replay** opens the rigid launch at the exact pose. [How to read the comparison](../docs/gallery-deflection.md) explains the limits, missing holds, color scale and precision.
 
+## Cut the weight
+
+Open [cuts.html](cuts.html) in the expanded gallery. It starts with four carbon chains removed from Move 42 by the GPT-OSS self-play choice. Try **Restore all**, then select **15** on the wheel. One path removes eight carbons and a net two hydrogens. Use **Show original** and **Rotate in 3D** to see the cuts. Switch back to **Choose cuts** and add **16**.
+
+The [cutting experiment](../docs/gallery-cuts.md) covers 453 combinations. You can export any of the 207 balanced drawings. The original panel of 11 nominated shapes has signed load and release measurements. The page shows which numbers are estimates. No new measurements run in the browser.
+
 ## Which drawings are included?
 
 | Study | Pairs | What to compare |

@@ -22,6 +22,9 @@ ASSETS = (
     "site/launches.js",
     "site/shifts.js",
     "site/prepared.js",
+    "site/chains.js",
+    "site/cuts.js",
+    "site/cuts.css",
     "site/deflection.js",
     "site/deflection.css",
     "site/alignment.js",
@@ -33,6 +36,7 @@ ASSETS = (
 PAGES = (
     LANDING,
     "site/alignment.html",
+    "site/cuts.html",
     "site/deflection.html",
     "examples/assembly/carbon-map.html",
     "examples/assembly/drives.html",
@@ -74,6 +78,9 @@ choose Go to peak to see the gears at the largest force on the supports.
 See where the gears bend opens deflection.html. Select Slice to inspect the follower
 carbon with the largest shift. Switch between Isolated and Held without moving the camera.
 Replay opens the original rigid trajectory at the first interval's support peak.
+Cut the weight opens cuts.html. Choose a number to restore or remove a chain.
+Compare loads shows the spring estimate and any measured twists for that wheel.
+Save drawing exports the selected pair. Show original only changes the view.
 
 Links to GitHub and Hugging Face need a connection. Links within the gallery
 open the included viewers. HTML examples intended for practice contain public answers.
@@ -178,8 +185,8 @@ def build(ref="main"):
             todo.update(linked)
         else:
             data = source(key)
-            if key in ("site/workshop.js", "site/alignment.js"):
-                data = data.replace(b"/blob/main/docs/", f"/blob/{ref}/docs/".encode())
+            if key in ("site/workshop.js", "site/alignment.js", "site/cuts.js"):
+                data = data.replace(b"/blob/main/", f"/blob/{ref}/".encode())
         entries[destination(key)] = data
     if set(entries) != {destination(k) for k in (*PAGES, *ASSETS)}:
         raise ValueError("Unreachable gallery asset")

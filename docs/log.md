@@ -5793,3 +5793,7 @@ All 185 saved states repeated in reverse order on the Spark. The 11 nominated wh
 ## 2026-12-31 · An unresolved twist after one cut
 
 Use the observed failure to motivate a separate loading path study. Keep the registered Four Cuts result fixed. The 122,196.375 Da drawing has seven signed passes and one unresolved force solve. Test all eight signs with two and five steps, together with Move 42, the self-play choice and the base wheel that stopped. Use the original unloaded state for every twist and displacement comparison.
+
+## 2026-12-31 · Compare the proposed cuts in the wheel
+
+The offline gallery reconstructs 207 candidate drawings and identifies the 11 named in the original comparison. Both browser paths verified the 453 viewer choices, load outcomes including the two incomplete solves, keyboard controls and downloadable records. The previous alignment, contact and pose replays still pass. The page makes no claim that a wheel ran under continuous load.
