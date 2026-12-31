@@ -82,6 +82,30 @@ With the centered rule, a learned tester beat a uniform tester by four starts (0
 
 The [round summaries](../reports/three-repairs.json) and [attempts in order](../reports/three-repairs.json.gz) include the unchanged drafts. These grades use the original 20 fs screen. The shorter-step checks keep each of these paths fixed.
 
+## Would the same paths work at shorter time steps?
+
+**Recomputing the score after each installed repair still helped.** The nearby-pair rule gained 121 more starts than following its original order. That is 0.945 per drawing, with a paired 95% interval of 0.570 to 1.336. It finished ahead on 45 drawings, tied on 71 and behind on 12.
+
+We kept all three proposals and decisions from the 20 fs run. No one could replace a rejected edit or roll back a new loss during this check. The first three numeric columns give the net change from each policy’s original 128 gears to its installed gears after three attempts. The last two count gears on which the final change was positive or negative when each start had to pass at both smaller steps.
+
+| Policy | 5 fs | 1.25 fs | Both | Better | Worse |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Local pairs | 781 | 770 | **834** | 108 | 3 |
+| Fixed order | 671 | 663 | 713 | 106 | 5 |
+| Table | 610 | 600 | 655 | 97 | 6 |
+| Random | 203 | 232 | 219 | 66 | 23 |
+| Original | 770 | 761 | 828 | 109 | 2 |
+| Recenter | 748 | 755 | 810 | 106 | 2 |
+| Supervised | 772 | 756 | 822 | 108 | 5 |
+| Uniform tester | 734 | 734 | 792 | 109 | 3 |
+| Centered self-play | 733 | 741 | 792 | 108 | 4 |
+
+At both steps together, the original gears started with 13,310 passes. Centered self-play finished 36 starts behind the earlier self-play policy. The paired difference per draft was −0.281 with interval −0.609 to 0.016. Training against a uniform tester gave the same total as centered self-play. The two policies tied on 124 gears and won twice each.
+
+For centered self-play, **39 of 242 accepted edits** stopped looking like improvements. Twenty lost starts on balance and 19 tied. Another 60 proposals that the original screen rejected would have helped under this criterion. These are local comparisons with the installed parent at each step. Changing an earlier decision could also have changed the later proposals.
+
+Both passes over the [392,704 estimates](../reports/three-repairs-steps.json.gz) matched on the Spark. Of 196,352 starts on 1,534 distinct drawings, 3,532 changed status between the smaller steps. Requiring both steps changed 7,829 statuses relative to the 20 fs screen. The [full report](../reports/three-repairs-steps.json) keeps every policy and round. All three estimates use rigid teeth.
+
 ## Fit the centered adapters
 
 Use the [training environment](../AGENTS.md#checks) and the [original launch cache](launch-repair.md#train-and-independently-replay-the-losses). Use a fresh output directory in `RUNS`. Set `CK` to the parent of the local checkpoint and `PREFIX` to the same activation directory used in the earlier comparison. Check the Git revision first. The loader verifies source and input digests.

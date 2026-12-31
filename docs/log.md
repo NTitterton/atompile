@@ -5537,3 +5537,7 @@ Repeated 835,584 estimated launches on the Spark. The fitted local pairs supplie
 ## 2026-12-31 · Separate both wheels before attributing shifts to contact
 
 The isolated Move 42 and Ring 94 follower carbons moved as much as 2.651 and 2.891 Å from their drawings. On the same Spark, the double pass over four separated pairs at 150 and 200 Å matched. No site differed by more than 0.000000797 Å when we changed the spacing. All reference criteria passed. Of 23 checks, 22 passed and one requires the paired measurements.
+
+## 2026-12-31 · Follow the submitted paths without changing earlier decisions
+
+Two Spark traversals matched on 392,704 finer estimates. Using the intersection of 5 and 1.25 fs passes gave 834 extra starts for local pairs and 713 for fixed order. Original and centered self-play gained 828 and 792. Centered self-play minus original averaged −0.281 per draft with 95% paired interval −0.609 to 0.016. Twenty of 242 earlier accepted edits became net losses. Twenty-six tests passed. Direct integration remains separate.
