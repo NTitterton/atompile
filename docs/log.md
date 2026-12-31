@@ -5309,3 +5309,7 @@ The first self-play seed placed 21,636 of 24,576 residuals within one percent of
 ## 2026-12-31 · More changes after centering the training signal
 
 The three GPT-OSS-120B self-play policies changed 123, 132 and 106 choices on the 512 training drawings. Original self-play had changed 1, 36 and 22. Centered game training recovered the starts lost after supervision in both continuations. [The training comparison](three-repairs.md#did-the-new-training-rule-change-the-repairs) distinguishes fitting from performance on new gears. The Spark needed 393.59 seconds of cached-prefix training. CPU replay checked all 1,536 optimizer steps. Twenty checks passed with the separate diagnostic awaiting results. No cloud cost.
+
+## 2026-12-31 · Fix which repairs count before drawing any test gears
+
+The [three-try environment](three-repairs.md#reproduce-the-panel-and-measurements) tracks each policy separately and replays the installed drawing from measured launch masks. It rejects substitutions in earlier rotation classes, refuses to try a word twice along one path and shares only the cost of identical measurements. Forty checks passed on the Spark including a synthetic nine-policy game, action tampering and independent score decoding. Five checks await the panel and launch records.

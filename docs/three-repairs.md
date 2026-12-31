@@ -71,3 +71,27 @@ centered_fit --verify
 ```
 
 Use `--record` before `--verify` when the training report is absent. The [CPU audit](../src/nanollm/workshop/centered_loss.py) verifies frozen predictions, training examples, batch order and cached inputs against the earlier uncentered run. It also reconstructs the supervised and game losses independently. The [tests](../tests/test_centered_fit.py) compare the two update loops directly and verify the gradient of the centered correction.
+
+## Reproduce the panel and measurements
+
+The [environment](../src/atompile/repair_series.py) enumerates edits in position order, then ascending digit order skipping the installed digit. A proposal records the current word, a 12-digit hexadecimal eligibility mask with bit zero for action zero, the action index and its resulting word. It spends the attempt even if another policy had already tried the same word. The fixed ranking excludes changed positions, so any available action still refers to the same substitution as in the initial ordering. The random order shuffles indices 0 through 47 from a fresh Python generator seeded with 260105282 plus three times the zero-based draft index plus the zero-based attempt index.
+
+Use the same contact [field cache](launch-repair.md) and native build. Set `FIELDS` to the directory containing the indexed fields. Use the `series_digest` shell function above. The plan is deterministic. To create it on an empty checkout run `draw` before `validate`. Keep an immutable copy of each input before measuring any proposals.
+
+```sh
+series=scripts/workshop/repair_series.py
+python "$series" validate
+plan=$(series_digest reports/three-repairs-plan.json)
+launch_turn() {
+  turn=$1
+  commit=$2
+  for phase in measure repeat verify
+  do
+    python "$series" "$phase" --turn "$turn" --plan "$plan" --commit "$commit" \
+      --root "$RUNS/trials" --fields "$FIELDS" --workers 4 || return 1
+  done
+}
+launch_turn 0 "$plan"
+```
+
+For each later turn use the digest of that turn’s **choice** record for `commit`. Use `record` before `verify` when creating the launch records. A second process repeats both word order and start order in reverse. To check a published turn on CPU without field files, replace the three phases in the loop with `check` alone. The reader reconstructs earlier submissions and the installed drawing at each attempt. It requires a single launch record per distinct new word, the original draft order and a complete set of nine policies.
