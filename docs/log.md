@@ -5405,3 +5405,7 @@ The [protected game](protected-starts.md#give-self-play-a-different-incentive) u
 ## 2026-12-31 · All nine designers completed three attempts
 
 Both traversals agreed on 70,656 starts for [552 new drawings](../reports/three-repairs-starts-3.json). The experiment covered 1,534 distinct drawings including the 128 drafts. All 45 checks passed on the Spark.
+
+## 2026-12-31 · Split the model and rule feedback controls
+
+The [two prediction passes](protected-starts.md#give-self-play-a-different-incentive) will read the same 2,048 observations and their cyclic shift in opposite order. The scorer can change just the estimated risk, just the prompt or both. We tested exact float32 recovery, ties and independent ensemble calculations. Thirty-six checks passed with three waiting on the run.
