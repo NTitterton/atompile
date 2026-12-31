@@ -11,6 +11,10 @@ from nanollm.workshop import one_challenge as run
 s = run.rules
 
 
+def test_original_token_source():
+    assert run.token_reference() == run.digest(run.r.enc.TOKENS)
+
+
 def test_held_challenge():
     assert s.settings()["condition"] == 5
     payoff = np.zeros((3, 48, 8), dtype=np.int64)

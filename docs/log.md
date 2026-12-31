@@ -5429,3 +5429,7 @@ For the [one-challenge experiment](one-challenge.md) we chose the one condition 
 ## 2026-12-31 · Checked the gradient for a one-condition opponent
 
 Two independent computations of the [fixed challenge](one-challenge.md#train-against-one-challenge) gave the same loss and gradient. The control must reproduce every earlier batch of logits and the final trained weights under the uniform tester. Forty-three checks passed, with two waiting on training or predictions.
+
+## 2026-12-31 · Confirmed the one-challenge inputs before loading the model
+
+The first command looked for the token digest in the secondary specification and stopped before any updates. The [original protocol](protected-starts.md#give-self-play-a-different-incentive) already fixes that digest. We now read it there and test it against the actual receipt. Neither the protocol nor the objective changed.

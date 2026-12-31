@@ -42,10 +42,13 @@ def training(root, run):
     return read(root / "base.safetensors")["base"]
 
 
+def token_reference():
+    rules.settings()
+    return p.settings()["sources"][str(r.enc.TOKENS)]
+
+
 def inputs(ck):
-    cfg = rules.settings()
-    pin = cfg["sources"][str(r.enc.TOKENS)]
-    data = earlier.inputs(pin, ck)
+    data = earlier.inputs(token_reference(), ck)
     _, _, plan, _, raw, *_ = data
     baseline = fit.read(p.FIT)
     if any(baseline["run"][k] != v for k, v in plan.items()):
