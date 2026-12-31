@@ -1,0 +1,100 @@
+{
+  "version": "prepared-feedback-1",
+  "timing": "Fix the controller and the question before opening either the shaft spacing or sparse feedback results. No feedback may influence the calibration. Keep the selected spacing and release angle rule even if calibration has no successes.",
+  "question": "Can six pairs of speed readings get the separately prepared Move 42 gear through three intervals on the positions reserved from calibration?",
+  "primary": {
+    "wheel": "both-34-042",
+    "setting": "chosen",
+    "control": "every12",
+    "positions": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15
+    ],
+    "target": 16,
+    "criterion": "All 16 launches, two directions on each odd position, must pass all three intervals at both integration steps. Compare to the matched constant drive at the same spacing and angle. Report count rescued, count lost and number successful under both."
+  },
+  "drawings": [
+    "both-34-042",
+    "ring-94"
+  ],
+  "starts": [
+    "cold_forward",
+    "cold_reverse"
+  ],
+  "steps_fs": [
+    5,
+    1.25
+  ],
+  "interval_ps": 672,
+  "intervals": 3,
+  "positions": 16,
+  "feedback_ps": 84,
+  "controller_ps": 12,
+  "fast_ps": 0.5,
+  "motor_pN_nm": 535,
+  "brake_pN_nm": 1070,
+  "axial_A": -5.75,
+  "original_A": 81.5,
+  "limits_eV": 80,
+  "jitter_deg": 0.5,
+  "profiles": [
+    [
+      "chosen",
+      "every12"
+    ],
+    [
+      "chosen",
+      "live"
+    ],
+    [
+      "chosen",
+      "clock12"
+    ],
+    [
+      "minus",
+      "every12"
+    ],
+    [
+      "plus",
+      "every12"
+    ],
+    [
+      "original",
+      "every12"
+    ]
+  ],
+  "reference": "Use the constant-drive comparison published in Shaft Spacing for each selected setup and the original nominal comparison in Prepared Launch. The only input to the chosen setting is the published calibration choice. Compare the same physical opening and direction every time.",
+  "timing_rule": "Start at full torque from rest. During the first 84 ps apply the existing clipped correction unless replaying a fixed clock. At exactly 84 ps restore the full motor and keep it on until the end of the third interval. Never reset a boundary or change the braking coefficient. Always charge the setup work to the first interval.",
+  "selection": "Use the exact chosen angle rule and its two predeclared half-degree errors. For the original setting use 81.5 angstrom and nominal. A coincident original and chosen setting remains a named control and must reproduce exactly. The clock control uses the seven block means from the prior Cut 33 signal.",
+  "diagnostics": "Report all 32 signed starts per drawing and all three intervals, plus both steps and their intersection. Compare failures and shaft loads, and compare energy and delivery on common successes. On each drawing count starts that survive the two alignment perturbations as well as the center. Secondary controls cannot change the primary result.",
+  "validation": "Rerun a full-drive history on the prepared reference. Recover the original three-window trajectory, including early termination. Check the speed controllers on an earlier drawing. Reconstruct commanded torque, work and impulse during the first window. Check continuity and energy balances in the next windows. Reproduce every run with the traversal reversed.",
+  "attempts": 768,
+  "steps_limit": 774144000,
+  "traversals": 2,
+  "scope": "The same two wheels were used for earlier experiments. Only odd positions on Move 42 are excluded from this calibration. This is rigid rotation using separately relaxed coordinates and an ideal controller. It does not test moving flexible teeth, noise or wear.",
+  "sources": {
+    "configs/sparse-feedback.json": "9dcf0a057a541f96d14f2cbfac6e6fee5293ab535f31bb213752aa5fef32e00e",
+    "src/atompile/sparse_feedback.py": "e51cb3d95b233c7d464825775be93e8b8bea59849608d20e892e8374f022bd7b",
+    "src/nanollm/workshop/sparse_feedback.py": "f004bc8869f7574ecc01717cbd6e3ae8950935c9dc5ba9eb5d952e0afab9bbd1",
+    "scripts/workshop/sparse_feedback.py": "062e53913984bd2f295fb112e01849fc3a6d6728df50bed7137dcc8781c91324",
+    "configs/shaft-spacing.json": "1a0e8c059718da40c46c8fd908bc63a6dcb76a435dbb4e3b751908e7cb3a9fb6",
+    "src/atompile/shaft_spacing.py": "954658aed6dfb0ed2f621b1cc398b36cb2abb8f0d67f497bd773a9a45bef3dd3",
+    "src/nanollm/workshop/shaft_spacing.py": "308bfaee8949b39423a4b3d55a8ce7b11f03d75fcd4f2c27683a963bd9a89234",
+    "scripts/workshop/shaft_spacing.py": "12a3384bd661b87a9bae8930cfc5797e3dd0d200fea3fef84d36e99932909930",
+    "configs/startup-feedback.json": "5f3f84284aeeed64d3cf488e95f8e9ce6c62f9550d2d43ecab97e547ac7749a5",
+    "src/atompile/startup_feedback.py": "f1223a6e5fd502393becd16adf5623dd538e5adb3192129086a5423fb4202339",
+    "src/nanollm/workshop/startup_feedback.py": "3c1d9dcfa2033fae5fb3d86a67f7a1fae59787f5a3c2b6ec06d8c89b4d228821",
+    "scripts/workshop/startup_feedback.py": "07c9a1a04b3d5ce67409e109c83ded2b3179c71a9d13d498678539be2482529e",
+    "src/atompile/angle_tolerance.py": "5c591bab6552788b62d055d12fe9040de8814f37aa90df19881a22e236ffe07b",
+    "src/nanollm/workshop/angle_tolerance.py": "990058dbe0dfcb138459ec023f4e37f42dde1e4a475768d315b6282424a1d7e1",
+    "src/nanollm/transmission/governor.py": "90c09480922d579e37dac21a4669519a8012be498f150cea55d8e904f78cf3fa",
+    "src/nanollm/transmission/governor.c": "8800ac439f06b9e160378618e0ec1e5304083c58126fe3ea05b9a76bc66a202f",
+    "reports/startup-signal.json": "79bf3389257433dc8c83433f7b541f538bc8dbcc7c80d36c721efa03204404a5"
+  }
+}

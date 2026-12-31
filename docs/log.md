@@ -5765,3 +5765,7 @@ With synthetic predictions the entire submission process recovered 95,775 damagi
 ## 2026-12-31 · Check the single-launch integrator against complete groups
 
 At both timesteps and two openings, all 32 direct force trajectories agreed with earlier groups of eight starts. The two paths have a common digest a610fc2c8a4239632234a878b93ccecb5171c288c5d86252012c52f8c02f69a3. New direct checks must use exactly the nominated launches on the first two gears.
+
+## 2026-12-31 · Fix the controller before reading the calibration results
+
+The prepared-wheel trial keeps the spacing selected under a constant motor. To pass, the six-reading controller must sustain every one of the sixteen odd-position starts for three uninterrupted intervals at both steps. Register the clock, faster readings, angular errors and second wheel as separate diagnostics.
