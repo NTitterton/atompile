@@ -5349,3 +5349,7 @@ The original self-play designer departed from nearby pairs twice, the inference-
 ## 2026-12-31 · Keep the same three attempts on both finer tests
 
 [The recheck](three-repairs.md#repeat-the-exact-proposals) intersects successful starts on the two grids before counting them. It keeps all losing attempts and all installed words. Direct forces apply only to the first draft and three preselected designers. Twenty-one focused checks passed on the Spark, six await the measurements. The synthetic check has two four-pass endings with no successful start in common.
+
+## 2026-12-31 · Install the improvements from the first attempt
+
+The [first round](../reports/three-repairs-starts-1.json) needed 393 new drawings for 1,152 proposals. Both simulator traversals matched across all 50,304 starts. Each of the nine policies kept only its own strict improvements. The initial and first-round ledgers now cover 521 distinct words. Forty-three checks passed on the Spark, with two future rounds pending.
