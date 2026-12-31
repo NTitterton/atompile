@@ -5605,3 +5605,7 @@ The Spark ran 433,440,000 direct integration steps per traversal. Both orders re
 ## 2026-12-31 · Audit both successful and rejected repairs
 
 The Repair Paths candidate contains 128 test prompts and 3,456 proposals. The Spark audit reconstructed all nine policies, including the eligibility masks on later attempts. It also checked 1,534 distinct drawings and all 1,280 direct trials. A single background checksum pass verified the transferred 5,569,794 bytes before upload. All 57 focused tests passed.
+
+## 2026-12-31 · Fit 2304 prompts to the original AtomBench players
+
+The Spark recovered the original 27 adapter fingerprints and base tokenizer. All three groups of 768 prompts fit the existing 384-token width. Each group has exactly 241,980 input tokens. Two CPU traversals generated identical token receipts. The new reader aligns each physical choice, preserves all 112,896 earlier logits as checks and counts ties. 18 checks passed with two waiting for predictions and grades.
