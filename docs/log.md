@@ -5909,3 +5909,7 @@ The [Sign Players reader](eight-signs.md#try-the-sign-players) takes three physi
 ## 2026-12-31 · Verify the live action mask
 
 Queried the downloaded Centered Players on the Spark with actions 9 and 11 available. Action 4 had the highest unrestricted score. The ensemble selected 9 after applying the mask. The [example](three-repairs.md#a-two-option-live-request) includes the request and input digest. These launch readings are synthetic. We did not count the decision as a successful repair.
+
+## 2026-12-31 · Measure improvement in three exchanges
+
+[Cut Walk](cut-walk.md) starts from each of the 196 new wheels and allows three one-path substitutions at exactly the same mass. The 79 lightest drawings form three connected groups. Only two of 249,466 paths run out of moves before the third swap. All 16 strategies gave identical paths and scores on synthetic labels when repeated in reverse order. The source, 1.0.0 wheel and zipapp matched on the clean export, observation and synthetic grader. The Spark passed 46 checks with one waiting for outcomes. The main test compares feedback with the same fixed self-play forecasts. Publish those inputs before opening any new force records.

@@ -1,0 +1,95 @@
+# Cut Walk
+
+**How much can a designer improve a gear in three changes if each change has to preserve its mass?** Start with a wheel that has already been tested under eight loads. Put back one path of atoms and cut another. Test the new wheel. Use the result to decide what to do next.
+
+[Exercise](../examples/benchmark/cut_walk.py) · [Registered comparison](../configs/cut-walk.json) · [Physical drawings](all-cuts.md#rebuild-a-balanced-drawing) · [Load predictions](eight-signs.md)
+
+## Why the starting wheel matters
+
+This task uses the same 196 new drawings as Eight Signs. The 11 previously measured nominations stay out, even as possible intermediate steps. A move must reach another balanced drawing in the same mass class. You may swap only one cut at a time and cannot visit a drawing twice in an episode.
+
+| Cuts in the wheel | Pair mass in Da | Starts | Possible exchanges¹ | Connected groups | Maximal paths |
+| --- | ---: | ---: | ---: | --- | ---: |
+| One | 122,196.375 | 5 | 10 | 5 | 120 |
+| Two | 122,098.271 | 35 | 223 | 35 | 63,428 |
+| Three | 122,000.167 | 77 | 513 | 77 | 162,524 |
+| Four | 121,998.151 | 79 | 281 | 34, 33 and 12 | 23,394 |
+
+¹ Each exchange can be made in either direction. Count the pair of drawings once.
+
+The [drawing graph](../reports/cut-walk-plan.json) has 1,027 exchanges. For the three heavier classes, every other wheel in the class can be reached from any start within three changes. For the lightest class, the starting drawing determines which of three groups is accessible. Even an unlimited number of these swaps cannot cross between groups.
+
+Two of the 249,466 paths run out of options after the second change. For instance, try `four-06-09-17-18`, then `four-06-11-17-18`, then `four-06-09-11-17`. Both neighbors of the last wheel have already been tested. Stop and use the best score so far. Otherwise make all three exchanges, even if the first result was good.
+
+## What counts
+
+Each drawing faces [eight separate static loads](all-cuts.md#what-constitutes-a-solution) at 1,070 pN nm. A sign passes if the wheel settles without damage, twists between 20 and 40 millidegrees inclusive in the intended direction and returns on release. A stopped or inconclusive result earns zero. Use the largest number of passes achieved on **one wheel** along the path, including the start. Passing different tests on different wheels cannot produce a complete score.
+
+The primary comparison is the average difference in the best signed count, **league with feedback minus league without feedback**, over the 79 lightest starting drawings. A positive value favors feedback. We show every start including those that cannot improve. Secondary comparisons count new complete passes, gains, losses and ties, and compare against other models with the same feedback.
+
+The experiment reuses the force results for a drawing whenever it appears. Starting wheels and paths overlap. We can compare every start in this finite collection. We cannot treat 249,466 routes as independent trials or infer performance after fabrication.
+
+## What can a measurement teach a designer?
+
+The [policies](../src/atompile/cut_policies.py) begin with the same probability forecasts for each sign under each method. The static version chooses the legal neighbor with the largest sum of its eight probabilities. The feedback version uses the observations in this episode. It never sees the results of an unvisited drawing.
+
+For each sign, take the estimated distance to the nearer edge of the allowed twist band. Count that margin as negative outside the band. A sign with an estimate of 38 millidegrees has a margin of 2. With a forecast of 60% and no observations its score is 0.60.
+
+- A pass on the same sign at a margin of 1 counts as one success. The candidate looked at least as favorable. The score becomes (0.60 + 1) / 2 = 0.80.
+- A failure on that sign at a margin of 3 counts as one failure. Even the more favorable drawing failed. With both observations the score becomes (0.60 + 1) / 3, about 0.53.
+- A pass at 3 or a failure at 1 adds nothing. It tells us less about this particular comparison.
+
+This heuristic can go wrong. The springs approximate angular response and cannot reliably predict damage or recovery. We apply exactly the same rule to the unmodified GPT-OSS model, supervised, fixed-opponent and self-play forecasters, the spring model with a smooth band and the fitted logistic model. We use the published 11-decimal probabilities, then integer arithmetic for all comparisons. Ties go to the first drawing name in alphabetical order. No weights change during an episode.
+
+Four more strategies follow the original geometry prior, the original self-play ranking, the original spring ranking or the smallest estimated peak deflection. The exact uniform control chooses each available move with equal probability. This gives different probabilities to paths with different numbers of choices. For an upper bound we also find the best wheel reachable from each start if all the outcomes were known.
+
+## Give another model a turn
+
+From the checkout, use Python 3.11 or later and the standard library. The [exercise](../examples/benchmark/cut_walk.py) works with the released wheel or zipapp on `PYTHONPATH`. It needs the reports in the source tree.
+
+```sh
+export PYTHONPATH=src
+walk=examples/benchmark/cut_walk.py
+python "$walk" catalog my-drawings
+python "$walk" observe one-02 --bits 01010000
+```
+
+That bit string is synthetic. The response gives a history, the number of exchanges left and the legal actions. Each action names a gear, a cut to restore, a path to remove and the eight spring estimates in microdegrees. To continue with synthetic observations, append the selected gear and the new bits.
+
+```sh
+python "$walk" observe one-02 one-03 --bits 01010000 01011100
+```
+
+The order is `04+ 04- 15+ 15- 26+ 26- 37+ 37-`. Send only the current response to the contestant and ask for one name from `actions`. Start with an empty model context for each request. Disallow cross-episode memory, tools and access to the score files. Every new drawing can also be a starting wheel in another episode. Giving a player all the initial observations at once would give away the answers.
+
+Once the [force results](all-cuts.md) are public, set `FORCES` to the recorded SHA-256 of `reports/all-cuts.json`. The host can use `--forces "$FORCES"` instead of `--bits ...`. Keep the force file with the host. The player can also be a Python callable. `play(board, answers, start, actor)` passes the observations to `actor` one at a time.
+
+```sh
+python "$walk" example --forces "$FORCES" peak.jsonl
+python "$walk" score --forces "$FORCES" peak.jsonl
+```
+
+Submit one JSON line per starting drawing. For example, this is one of the two allowed two-move paths.
+
+```json
+{"start":"four-06-09-17-18","moves":["four-06-11-17-18","four-06-09-11-17"]}
+```
+
+The grader rejects repeated starts, unavailable moves, early stopping with moves left and incomplete submissions. The four `by_budget` totals count the best scores after one through four measurements. Divide a total by `episodes` to get signed passes per episode at that budget.
+
+## Reproduce the registered comparison
+
+Use the project environment. The graph and code were fixed before reading any of the new force results. The next step is to fix the probability table before scoring.
+
+```sh
+export PYTHONPATH=.:src
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+study=scripts/workshop/cut_walk.py
+plan=f8cafa74473dc7f8e003aafee922adb37f9d85337e71c62bce20df94b16b43ca
+python "$study" plan
+python "$study" forecast --plan "$plan" --predictions "$PICKS"
+python "$study" grade --plan "$plan" --predictions "$PICKS" \
+    --forecasts "$FORECASTS" --forces "$FORCES" --export my-paths
+```
+
+`PICKS` names the Eight Signs prediction digest. `FORECASTS` is the digest produced by the forecast stage. Add `--write` for first creation in a fresh tree without the corresponding record. Use `--export` only on a verification pass. Verification reverses the order of players and starting wheels, recomputes the exact random baseline and checks each submission against the public grader. The repeated scoring uses the same load measurements.

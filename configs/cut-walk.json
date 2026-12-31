@@ -1,0 +1,91 @@
+{
+  "version": "cut-walk-1",
+  "inputs": {
+    "examples/benchmark/cut_walk.py": "b963e20fb81beb3e782f80aa01c442e43fec9f603a56df22d7a72f704ecedbbd",
+    "src/atompile/cut_policies.py": "80cfa84f243be7d2bb476ce5b8de0455a588f06b2260c1ae504196fcf7a0c555",
+    "reports/sign-examples.json": "705a140eecdd44e1d5dad58e95ebebbbfa6808b1f6e25165f0d86865f2a8fa33",
+    "reports/all-cuts-ranks.json": "7fcbc2d3bfda79000a6e20131112d291591b395b5712df09d58a0cc12f5f27b4",
+    "reports/cut-recipe.json": "e9f9dc7a9fef77d57752fdcdde0f8eff26e9349f4fa138a2b504d941a5cf122d",
+    "src/atompile/eight_signs.py": "f887c3b32b0ce0253e2924d99606fe05359aa7ead3455d1b80255e8e2dc92e1d",
+    "src/atompile/sign_choices.py": "bb789f2ce6f36a5ca2931da44d4f38c84949759375bbf69c24caacf5734c5a62",
+    "src/atompile/sign_review.py": "a7f4f66d27bc62717ad3a9841f965e29ad31cc943f5df0aa6d9a8af757c675b0",
+    "src/atompile/sign_models.py": "bbec3a33cae26e92150d5dc6fe790bce71c49392ed37e9789405a86854bc787b",
+    "src/atombench/files.py": "6807fa80c3e5b30115082fa904b442e8f8d16a3fd8fd479ad510ab8e93d69307",
+    "src/atombench/transfer.py": "4d4f39c289ec834f7b102dfe3a37b31628ea045009863ffc146640f5479e57c9",
+    "src/atompile/practice.py": "909b6f02353315ee1e1fb46e26107edf67b0896f0bcf7d10a7c4e1e10d5939a4"
+  },
+  "catalog": "a6c4c46500f5dc7cf939cdfad3b7af3c15421b3dd593a7d923a482b6a50338f5",
+  "subject": "One starting wheel per fresh Eight Signs drawing. Keep each episode independent.",
+  "masses_mDa": {
+    "one": 122196375,
+    "two": 122098271,
+    "three": 122000167,
+    "four": 121998151
+  },
+  "components": {
+    "one": [
+      5
+    ],
+    "two": [
+      35
+    ],
+    "three": [
+      77
+    ],
+    "four": [
+      34,
+      33,
+      12
+    ]
+  },
+  "paths": {
+    "one": 120,
+    "two": 63428,
+    "three": 162524,
+    "four": 23394
+  },
+  "unit": "Eight static 1070 pN nm tests and releases per drawing. Count passes.",
+  "budget": 3,
+  "action": "Restore one path and delete one other in the current drawing. Same mass, eligible, fresh, no revisits.",
+  "stop": "Always use all three swaps unless there is no legal swap left. Include the starting score and the best earlier score.",
+  "interaction": "Reveal the eight signed pass bits after each purchase. Hide other measurements and never transfer them across episodes.",
+  "decimals": 11,
+  "forecasters": [
+    "base",
+    "soft-band",
+    "logistic",
+    "supervised",
+    "fixed",
+    "league"
+  ],
+  "rankings": [
+    "prior",
+    "league",
+    "springs"
+  ],
+  "controls": [
+    "smallest-peak",
+    "uniform-next",
+    "reachable-best"
+  ],
+  "feedback": "Use the unmodified predicted probability as one trial per sign. Add one success for every earlier pass at an equal or smaller predicted margin. Add one failure for every earlier failure at an equal or larger predicted margin. Compare the sum of eight updated fractions. Use only this route, including the current wheel.",
+  "margin": "min(estimated_microdegrees-20000,40000-estimated_microdegrees)",
+  "ties": "First gear identifier in ascending ASCII order.",
+  "primary": [
+    "four",
+    "league-feedback",
+    "league-static",
+    "mean best count difference",
+    "higher"
+  ],
+  "secondary": [
+    "paired gain for each predictor",
+    "league vs logistic, supervised and fixed with feedback",
+    "connected components",
+    "new complete passes",
+    "exact uniform and reachable limits"
+  ],
+  "repetition": "Reverse order of episodes and controllers. Require identical paths and scores. Reuse the earlier physical measurements once per distinct wheel.",
+  "scope": "Conditional behavior in one finite collection. The 196 starts share drawings and paths. No independence assumption, extrapolation or confidence interval.",
+  "timing": "The graph, earlier 11 measurements and all spring estimates were known before freezing this rule. Fix the probability table before opening any extended force results."
+}

@@ -74,3 +74,7 @@ The exercise selects one sign at random from each of [24 heated starts](../../do
 ## Eight Signs
 
 Run [`predict_signs.py`](predict_signs.py) with the [checkout instructions](../../docs/eight-signs.md#try-eight-signs) to try a probability forecast or challenge a model on a signed load. Keep the four presentations of each wheel together. Each wheel contributes one observation to the final score.
+
+## Cut Walk
+
+[Take three turns](../../docs/cut-walk.md#give-another-model-a-turn) with the [host script](cut_walk.py). Exchange one carbon path at a time while keeping the same mass. Each observation includes the results so far and the legal next drawings. Test the interface with synthetic pass bits or export the 196-drawing catalog without answers.
