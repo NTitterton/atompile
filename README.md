@@ -34,6 +34,8 @@ Try the [browser questions](examples/benchmark/README.md#try-it-yourself) or [ru
 
 ## What worked
 
+**The shape at startup matters.** [Move 42](docs/prepared-launch.md#did-the-launches-survive) passed all 32 starts from rest under torque at one alignment when we used the original atomic coordinates. Letting the rotors settle in isolation first took that to **0 of 32** at the same spacing. The gears were rigid once moving in both tests. Treat results on the drawings as specific to those shapes.
+
 The placement model trained on worked examples and then played **1,248,768 duels**. The benefit depended on the machine. Each cell below counts first proposals that passed all required tests.
 
 | Held-out request | Base GPT-OSS | Supervised | After self-play | Solvable on grid |

@@ -34,6 +34,23 @@ On **8 of 16 Move 42 positions**, the Middle angle changed by more than the enti
 
 Both preparations reduced the driver's moment by 0.42%. The [calibration](../reports/prepared-seats.json) agreed in both scan orders, including all [sampled setup paths](../reports/prepared-seats.json.gz). Each of the 256 paths cleared the initial checks. No equilibrium was missing. The largest support load on any sampled path was 0.374 nN. Earlier in the calculation, all 238 eligible frozen contacts agreed within 2.30 × 10⁻¹³ nN in support load. These measurements only cover setup and previously selected poses.
 
+## Did the launches survive?
+
+**No. Move 42 fell from 32 of 32 to zero at the same nominal angle.** Every new run exceeded the allowed phase error in the first 672 ps. Resetting each seat from the new equilibria did not restore a single success. Both gears remained rigid throughout motion. This is evidence of sensitivity to the assumed geometry.
+
+| Wheel and angle | Original passes of 32 | Prepared passes of 32 | First interval phase failures | Clearance failures | Support failures |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Move 42, nominal | 32 | 0 | 64 | 62 | 60 |
+| Move 42, middle | 32 | 0 | 64 | 62 | 60 |
+| Ring 94, nominal | 31 | 0 | 64 | 60 | 58 |
+| Ring 94, middle | 30 | 0 | 64 | 62 | 58 |
+
+The three failure columns each count 64 integrations, one at each resolution per start. A run can break more than one limit. Across **all 1,024 integrations** the smallest peak phase error in the first interval was 0.350 pitches. The limit is 0.30. The median peak shaft force was 12.03 nN against an 8 nN limit. The 246 early stops were due to slip. The remaining 778 runs reached the end of the first interval and failed at least one check. At Move 42’s nominal setting each step size had nine early stops and 23 completed first intervals.
+
+The [full records](../reports/prepared-launch.json.gz) include the initial state, boundaries, peak force, closest contact and maximum phase deviation for each available interval. The [report](../reports/prepared-launch.json) matched the reverse traversal over 753,805,925 steps per pass. The maximum relative energy error in a completed first interval was below 0.00000042.
+
+Passing the setup checks only means that a gear can be placed at those angles. Once the motor runs, the teeth must also transmit the load. The old 32-start result and the [speed feedback result](startup-feedback.md#did-the-speed-readings-help) use the original drawn shapes. The controller has yet to be tested on the separately prepared shapes. We do not know from these results how a flexible gear would move.
+
 ## Reproduce the launch comparison
 
 Use the [native build](../AGENTS.md#checks), the [original drawings and scans](angle-tolerance.md#reproduce-the-comparison), the [Peak Contacts edition](peak-contacts.md#inspect-a-held-contact) and the checked [frozen states](contact-preparation.md#reproduce-the-comparison). Supply a fresh `RUNS` directory. The configuration pins the measurements and source code.

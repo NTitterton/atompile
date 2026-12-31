@@ -5665,3 +5665,7 @@ On the Spark, both input and adapter orders reproduced the hidden state digest a
 ## 2026-12-31 · All 98,304 one-tooth variants measured twice
 
 Finished both traversal orders on the Spark. All 12,582,912 launch decisions at the 20 fs screen matched. These cover 48 replacements on each of 2,048 drawings. The second pass confirms reproducibility on the same machine. The original, fixed-challenge and reworded proposals have been published separately. All 23 screening and inventory checks passed.
+
+## 2026-12-31 · Changing the starting shape erased every launch pass
+
+At 81.5 Å and the original nominal setting, Move 42 went from 32 starts to none. All 1,024 integrations of the prepared shapes exceeded the 0.30 pitch limit during the first 672 ps. There were 246 early stops due to slip in that interval. The other 778 reached the interval boundary. No pose failed setup. Both passes reproduced the same records across 753,805,925 steps each and all 27 checks passed on the Spark. The comparison keeps the rotors rigid once motion begins.
