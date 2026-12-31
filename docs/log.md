@@ -5689,3 +5689,7 @@ A single reverse moving torque challenge caught broken starts on 1,290 of 2,048 
 ## 2026-12-31 · Rewording the objective changed which repairs worked
 
 A direct instruction to keep every pass changed 364 protected self-play proposals on 2,048 drafts. The league gained 21 wins and lost 21. Both instructions produced 152 strict repairs on the same published screen. The paired interval spans −0.63 to +0.63 percentage points.
+
+## 2026-12-31 · Check all prepared contact records before release
+
+Packaged 4,493,246 atom records for 238 rigid poses, 61 relaxed endpoints and four isolated controls. The CPU audit reproduced the complete archive, compared corresponding peak contacts and validated the 198,445,773 byte edition. All 88 focused tests passed on the Spark.
