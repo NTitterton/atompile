@@ -140,3 +140,32 @@ python scripts/workshop/repair_rounds.py verify --plan "$plan" --last "$last"
 ```
 
 The verification checks the complete submission history through the third launch record. Use `record` first to make the summary and path archive when absent.
+
+## Repeat the exact proposals
+
+Use [the same pass criterion](../src/atompile/repair_checks.py) for every installed drawing and for the original. A start counts only if it works at 5 fs and at 1.25 fs. Intersect the two sets of successful starts *before* counting. Two runs can agree on their totals and fail on different launches.
+
+For the finer field estimates, rebuild the moments of inertia from the atom lists. Reverse the order of the panels, words, timesteps and launches on the second pass. For direct contact forces use the same native code and both timesteps on the first draft. Reverse the queue of 16 starting positions per drawing and timestep. Each position has eight launch conditions. These direct runs check the three selected paths only. They cannot measure the population error rate.
+
+```sh
+three_score=$(series_digest reports/three-repairs.json)
+recheck() {
+  kind=$1
+  shift
+  python scripts/workshop/repair_checks.py "$kind" "$@" --score "$three_score" \
+    --root "$RUNS/recheck-$kind" --workers 4
+}
+for phase in measure repeat
+do
+  recheck fields "$phase" --fields "$FIELDS" || exit 1
+done
+recheck fields verify
+steps=$(series_digest reports/three-repairs-steps.json)
+for phase in measure repeat
+do
+  recheck direct "$phase" || exit 1
+done
+recheck direct verify --refinement "$steps"
+```
+
+Run `record` before each `verify` if starting without the reports. Use just `recheck fields check` and `recheck direct check --refinement "$steps"` with the published files to regrade without launching any gear.

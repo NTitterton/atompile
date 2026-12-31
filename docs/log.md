@@ -5345,3 +5345,7 @@ The first audit stopped because the diagnostic picked the first fallback maximum
 ## 2026-12-31 · Register the first 1152 proposed repairs
 
 The original self-play designer departed from nearby pairs twice, the inference-only recentering did so 21 times and centered training 28 times. The two centered game ensembles picked the same moves on all 128 drafts. [All nine first attempts per draft](../reports/three-repairs-choices-1.json) use 393 distinct new words. Two Spark GPU passes agreed on all 110,592 raw scores, followed by a CPU replay. Forty-eight checks passed and five await later stages. No new proposal has a measured grade yet.
+
+## 2026-12-31 · Keep the same three attempts on both finer tests
+
+[The recheck](three-repairs.md#repeat-the-exact-proposals) intersects successful starts on the two grids before counting them. It keeps all losing attempts and all installed words. Direct forces apply only to the first draft and three preselected designers. Twenty-one focused checks passed on the Spark, six await the measurements. The synthetic check has two four-pass endings with no successful start in common.
