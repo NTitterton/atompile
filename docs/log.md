@@ -5305,3 +5305,7 @@ The first self-play seed placed 21,636 of 24,576 residuals within one percent of
 ## 2026-12-31 · Give each designer three applications of the one-step policy
 
 [Register the new panel and its primary comparison](three-repairs.md) before inspecting the Neighbor Repairs grades. Reuse the earlier 512 training groups. Apply the same subtraction of the within-drawing mean during supervision, the reference calculation and self-play. The optimizer and seed loops match the published run. Checked the vanishing shared gradient and the single-start correction bound with paired synthetic logits. Keep each new draft at least seven substitutions from any rotation of another, so three edits on each side cannot meet.
+
+## 2026-12-31 · More changes after centering the training signal
+
+The three GPT-OSS-120B self-play policies changed 123, 132 and 106 choices on the 512 training drawings. Original self-play had changed 1, 36 and 22. Centered game training recovered the starts lost after supervision in both continuations. [The training comparison](three-repairs.md#did-the-new-training-rule-change-the-repairs) distinguishes fitting from performance on new gears. The Spark needed 393.59 seconds of cached-prefix training. CPU replay checked all 1,536 optimizer steps. Twenty checks passed with the separate diagnostic awaiting results. No cloud cost.

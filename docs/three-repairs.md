@@ -42,6 +42,20 @@ On rejection, the same current drawing gets its next untried move. A policy neve
 
 All outcomes describe the same simulated 8-tooth driver, 16-tooth follower and fixed installation. They leave open whether the rule transfers to new hardware, works with bending teeth or permits long operation.
 
+## Did the new training rule change the repairs?
+
+Yes, on the training problems. Each cell gives **net additional passing starts retained after rejecting unhelpful edits** over the 512 drafts, followed by the number of decisions different from the local-pair estimate. The same out-of-fold local estimates alone retained 1,833 additional starts. The adapters trained on these labels. This comparison tests whether they learned to make different choices. Only the new panel tests whether those choices carry over.
+
+| Seed | Original self-play | Centered supervised | Centered uniform tester | Centered self-play |
+| --- | ---: | ---: | ---: | ---: |
+| 2731503 | 1,833 / 1 | 1,752 / 116 | 1,890 / 125 | 1,873 / 123 |
+| 2731504 | 1,844 / 36 | 1,794 / 111 | 1,862 / 128 | 1,883 / 132 |
+| 2731505 | 1,822 / 22 | 1,749 / 108 | 1,881 / 109 | 1,875 / 106 |
+
+Both kinds of game updates reversed the decline after supervision. Against a uniform tester the centered designers retained more starts than the self-play designers in two of three seeds. That makes the fixed opponent an important control.
+
+The [training record](../reports/centered-fit.json) covers 12 checkpoints, 24,576 example presentations including 18,432 games, and 1,536 batch updates. Each seed branches into two continuations from the same supervised checkpoint. The GPU fit on the Spark took 393.59 seconds with cached prefix states and peaked at 7.92 GB of allocated device memory. The independent CPU loss calculation differed from the recorded averages by at most 8.89 × 10⁻¹⁶. Compare with the [earlier run](../reports/neighbor-fit.json).
+
 ## Fit the centered adapters
 
 Use the [training environment](../AGENTS.md#checks) and the [original launch cache](launch-repair.md#train-and-independently-replay-the-losses). Use a fresh output directory in `RUNS`. Set `CK` to the parent of the local checkpoint and `PREFIX` to the same activation directory used in the earlier comparison. Check the Git revision first. The loader verifies source and input digests.
