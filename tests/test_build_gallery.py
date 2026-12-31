@@ -58,6 +58,15 @@ def test_release(tmp_path, monkeypatch):
         assert z.read("repairs.js") == site.source("site/repairs.js")
         assert b'src="repairs.js"' in z.read("index.html")
         assert b"blob/v1.0.0/docs/trim-exchange.md" in z.read("index.html")
+        assert len(site.PAGES) == 18
+        assert b'href="alignment.html"' in landing and b"launches.js" not in landing
+        launch = z.read("alignment.html")
+        assert b'src="launches.js"' in launch and b'src="alignment.js"' in launch
+        assert b'href="alignment.css"' in launch and b'href="index.html#repair"' in launch
+        assert b"blob/v1.0.0/docs/gallery-alignment.md" in launch
+        assert b"blob/v1.0.0/docs/angle-tolerance.md" in z.read("alignment.js")
+        assert b"/blob/main/" not in z.read("alignment.js")
+        assert z.read("launches.js") == site.source("site/launches.js")
         for p in site.PAGES:
             name = site.destination(p)
             for clickable, link in site.links(z.read(name).decode()):

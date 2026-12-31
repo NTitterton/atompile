@@ -56,4 +56,4 @@ Use `record` before `verify` to create new outputs. Use `check` to regrade the s
 
 ## Inspect a launch
 
-The [gallery plan](gallery-alignment.md) follows the same pair of shafts through all three intervals. The control checks compare each starting orientation with the actual coordinates in the drawing.
+[Half a degree](../site/README.md#try-half-a-degree) follows the same pair of shafts through all three intervals. The [sampling checks](gallery-alignment.md#three-starts-to-inspect) compare each starting orientation with the actual coordinates in the drawing and each replay with the recorded trajectory.

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Half a degree · nanoLLM</title>
+  <meta name="description" content="Rotate a pair of atomic gears and inspect 448 cold starts under the same load.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="alignment.css">
+  <script defer src="machines.js"></script>
+  <script defer src="repairs.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="launches.js"></script>
+  <script defer src="alignment.js"></script>
+</head>
+<body>
+  <a class="skip" href="#experiment">Skip to launch</a>
+  <div hidden>
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="m8 10-5 0V5m.3 5A9 9 0 1 1 4 16"/></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 16c-4-.7-6-2-6-4 0-2.6 4.5-5 10-5s10 2.4 10 5-4.5 5-10 5m3-3-3 3 3 3"/><circle cx="12" cy="7" r="2.4" fill="currentColor"/></symbol>
+      <symbol id="mark" viewBox="0 0 36 36">
+        <g fill="currentColor" stroke="none">
+          <circle cx="18" cy="18" r="5.6"/>
+          <circle cx="18" cy="4.8" r="4.1"/><circle cx="18" cy="31.2" r="4.1"/>
+          <circle cx="6.57" cy="11.4" r="4.1"/><circle cx="29.43" cy="11.4" r="4.1"/>
+          <circle cx="6.57" cy="24.6" r="4.1"/><circle cx="29.43" cy="24.6" r="4.1"/>
+        </g>
+        <path d="M18 5v26M6.57 11.4l22.86 13.2M6.57 24.6l22.86-13.2" stroke-width="2.6"/>
+      </symbol>
+    </svg>
+  </div>
+  <header class="page cap">
+    <a href="index.html" class="brand" aria-label="nanoLLM home"><svg aria-hidden="true"><use href="#mark"/></svg>nanoLLM</a>
+    <a href="index.html#repair" class="return"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg>Gallery</a>
+  </header>
+  <main class="page" id="experiment">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><i></i>Starting alignment</p>
+        <h1>Half a <em>degree.</em></h1>
+      </div>
+      <p>Start two gears from rest. How much difference can a slight turn of the orange wheel make to the force on the shafts?</p>
+    </div>
+    <noscript>This offline comparison needs JavaScript. <a href="../docs/angle-tolerance.md">Read the study</a>.</noscript>
+    <p id="problem" role="alert" hidden></p>
+    <div id="experiment-body" hidden>
+      <div class="experiment">
+        <div class="conditions">
+          <div class="choice">
+            <label for="drawing">Gear pair</label>
+            <select id="drawing">
+              <option value="both-34-042">Cut 34 · Move 42</option>
+              <option value="ring-94">Ring 94</option>
+            </select>
+          </div>
+          <p class="annotation" id="mass"></p>
+          <div id="phase" role="group" aria-label="Starting alignment">
+            <div class="segments">
+              <button type="button" data-phase="unloaded">Unloaded</button>
+              <button type="button" data-phase="middle">Middle</button>
+              <button type="button" data-phase="nominal">Nominal</button>
+            </div>
+            <p id="setting" class="annotation"></p>
+          </div>
+          <div id="errors" role="group" aria-label="Angular error">
+            <span>Setting error</span>
+            <div class="segments">
+              <button type="button" data-error="minus">−0.5°</button>
+              <button type="button" data-error="exact">0°</button>
+              <button type="button" data-error="plus">+0.5°</button>
+            </div>
+          </div>
+          <div id="positions">
+            <div class="strip">
+              <span>Start position</span>
+              <div class="segments" role="group" aria-label="Motor direction">
+                <button type="button" data-side="cold_forward">Forward</button>
+                <button type="button" data-side="cold_reverse">Reverse</button>
+              </div>
+            </div>
+            <div id="positions-grid" role="group" aria-label="Choose a starting position"></div>
+            <div class="grid-key">
+              <span class="mark ok">Pass</span><span class="mark no">Fail</span>
+              <span id="passes"></span>
+            </div>
+          </div>
+          <div id="verdict" role="status" aria-atomic="true">
+            <p id="pick"></p>
+            <strong id="judgement"></strong>
+            <p id="reason"></p>
+          </div>
+          <button type="button" id="see-start">View this launch <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <figure aria-label="Simulated launch" id="simulation">
+          <div id="stage">
+            <div id="scene" class="frame" tabindex="0" role="group" aria-describedby="help" aria-label="Atomic gear pair"></div>
+            <div class="look" role="group" aria-label="Camera">
+              <button type="button" data-camera="pair" aria-pressed="true">Pair</button>
+              <button type="button" data-camera="teeth" aria-pressed="false">Teeth</button>
+            </div>
+            <div class="lens">
+              <button type="button" id="closer" aria-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              <button type="button" id="wider" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+              <button type="button" id="recenter" aria-label="Reset camera"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+            </div>
+            <div id="ruler"></div>
+            <span id="atoms"></span>
+          </div>
+          <div class="playline">
+            <button type="button" id="run"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="shape" fill="currentColor" stroke="none" d="M6 4v16l14-8z"/></svg><span id="action">Play</span></button>
+            <input id="sample" type="range" min="0" step="1" value="0" aria-label="Recorded time">
+            <output id="time" for="sample" aria-live="off"></output>
+          </div>
+          <div class="line-meta">
+            <span>Support force <strong id="instant"></strong></span>
+            <button type="button" id="peak">Go to peak <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <svg id="series" role="img" aria-label="Support reaction at recorded times"></svg>
+          <figcaption id="caption"></figcaption>
+        </figure>
+      </div>
+      <section id="windows">
+        <div>
+          <p class="eyebrow"><i></i>Same start, smaller step</p>
+          <h2>Does it <em>last?</em></h2>
+          <p>Each interval lasts 672 picoseconds. The gears keep turning between intervals. Each interval must pass at both integration steps. The simulation charges the energy to set the angle only once.</p>
+          <p id="current"></p>
+          <button type="button" id="download"><svg aria-hidden="true"><use href="#save"/></svg>Get this launch <span>JSON</span></button>
+        </div>
+        <div>
+          <div class="interval-label">
+            <p>Interval</p><p>Peak force · Mean output torque</p>
+          </div>
+          <div id="intervals"></div>
+          <p class="annotation">Select an interval to see its peak on the 1.25 fs run. The two step sizes can give different results.</p>
+        </div>
+      </section>
+      <section id="details">
+        <div>
+          <h3>What changed?</h3>
+          <p>The two orange gears have different interiors and the same outer teeth. Their shafts sit 8.15 nm apart. A constant 535 pN nm motor turns the blue gear against a viscous brake rated at 1,070 pN nm at target speed on the orange gear.</p>
+        </div>
+        <div>
+          <h3>How to read a run</h3>
+          <p>The movie shows sampled positions in a rigid simulation. Peaks include the highest force between regular samples. The line connects recorded samples only. A gear can fail while still turning. These tests cannot establish wear resistance or service life.</p>
+        </div>
+        <div>
+          <h3>Inspect the atoms</h3>
+          <p id="help">Drag or use the arrow keys to turn the pair. Use + or − to zoom and Home to reset the camera. Focus the time slider to step through samples with the arrow keys. One picosecond is a trillionth of a second.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="page">
+    <p>nanoLLM · Simulated machines based on Tom Moore’s Diamond Machine Parts.</p>
+    <a href="../docs/angle-tolerance.md">Study</a>
+    <a href="../docs/gallery-alignment.md">Replay method</a>
+    <a href="index.html#machines">More machines</a>
+  </footer>
+</body>
+</html>

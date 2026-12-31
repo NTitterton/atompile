@@ -12,9 +12,21 @@ The gallery uses one reference orientation for all drawings. Position `j` starts
 
 The [sampling program](../scripts/workshop/gallery_alignment.py) checks both wheels against their atoms, bonds and masses in the existing gallery. It rotates the reference coordinates and compares them to an independent placement of the simulation meshes, to within 10⁻¹¹ Å. It then repeats each fine trajectory and checks the SHA-256 digest of **every integration step together** against both earlier passes. The movie retains one step in 2,800, every 3.5 ps. It includes each interval’s peak support force and final sample even if they fall between these instants. Playback can skip samples. The largest recorded force in each interval remains available directly. Short fluctuations between samples can be invisible.
 
+## Three starts to inspect
+
+[Open Half a degree](../site/alignment.html) from a local copy of the current source. The [walkthrough](../site/README.md#try-half-a-degree) explains the controls. The [receipt](../reports/gallery-alignment.json) covers 259,838 samples from the [448 launches](../site/launches.js). Repeating the finer simulation on the same Spark reproduced all 722,534,400 integration steps by trajectory digest. The force threshold is inclusive at 8 nN. The speed in the second half of each interval must reach 90–110% of target.
+
+| Drawing, position and setting | Observation at 1.25 fs |
+| --- | --- |
+| Move 42, 4 forward, Middle −0.5° | The support force peaks at 7.975 nN. The teeth get too close and the speed in the second half reaches 88.69% of target. |
+| Move 42, 6 reverse, Nominal −0.5° | Both calculations pass the first interval. In the second the speed falls just short at 89.84% of target on the finer run. |
+| Ring 94, 10 reverse, Nominal +0.5° | The reaction peaks at 8.001 nN. Two decimals would conceal this failure. |
+
+The chart connects selected samples. **Go to peak** selects the true highest point from the finer record. The corresponding pose may occur between regular samples. The separate **Get this launch** export saves signed angles relative to the gallery drawing in radians, time in ps and force in nN. It also carries both trace digests and every interval grade. Download the pair’s XYZ from the [main gallery](../site/index.html) for the reference pose.
+
 ## Reproduce the samples
 
-Use the [CAD and native build](../AGENTS.md#checks). Before the alignment results are available, run the controls alone. They use the earlier neutral angles and check the initial placement of all the atoms in both directions at all 16 positions.
+Use the [CAD and native build](../AGENTS.md#checks). Start with the placement controls. They use the earlier neutral angles and check the initial placement of all the atoms in both directions at all 16 positions.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -22,7 +34,7 @@ gallery=scripts/workshop/gallery_alignment.py
 python "$gallery" controls
 ```
 
-After publication, verify the revision and the [angle comparison](angle-tolerance.md#reproduce-the-comparison). Supply a new directory as `RUNS`. A capture can resume if interrupted.
+Verify the revision and the [angle comparison](angle-tolerance.md#reproduce-the-comparison). Supply a new directory as `RUNS`. A capture can resume if interrupted.
 
 ```sh
 pin=$(python -c 'from pathlib import Path; from atompile.fetch import digest; print(digest(Path("reports/angle-tolerance.json")))')

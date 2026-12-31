@@ -19,12 +19,16 @@ ASSETS = (
     "site/machines.js",
     "site/motion.js",
     "site/repairs.js",
+    "site/launches.js",
+    "site/alignment.js",
+    "site/alignment.css",
     "site/renderer.js",
     "site/workshop.js",
     "site/style.css",
 )
 PAGES = (
     LANDING,
+    "site/alignment.html",
     "examples/assembly/carbon-map.html",
     "examples/assembly/drives.html",
     "examples/assembly/learned.html",
@@ -60,6 +64,8 @@ Select Inspect the gears for camera controls, measured starts and exports.
 Play opens a recorded launch. Switch between From rest and In motion to change the start.
 Reference pose returns to the exact geometry in the download.
 The Equal mass section locates three carbon exchanges and their load and launch results.
+Try half a degree opens alignment.html with all 448 launches. Select a position and
+choose Go to peak to see the gears at the largest force on the supports.
 
 Links to GitHub and Hugging Face need a connection. Links within the gallery
 open the included viewers. HTML examples intended for practice contain public answers.
@@ -164,7 +170,7 @@ def build(ref="main"):
             todo.update(linked)
         else:
             data = source(key)
-            if key == "site/workshop.js":
+            if key in ("site/workshop.js", "site/alignment.js"):
                 data = data.replace(b"/blob/main/docs/", f"/blob/{ref}/docs/".encode())
         entries[destination(key)] = data
     if set(entries) != {destination(k) for k in (*PAGES, *ASSETS)}:

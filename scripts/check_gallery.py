@@ -440,6 +440,8 @@ def test_offline(browser, root, data, film, software):
     try:
         page.goto((root / "index.html").as_uri())
         page.wait_for_selector("#bar-length[style]")
+        assert page.evaluate("typeof window.nanoAlignment === 'undefined'")
+        assert page.locator('a[href="alignment.html"]').count() == 1
         if not software:
             geometry(page, data, film)
             grading(page, data)
@@ -454,7 +456,7 @@ def test_offline(browser, root, data, film, software):
             for key in build_gallery.PAGES:
                 if key == build_gallery.LANDING:
                     continue
-                page.goto((root / key).as_uri())
+                page.goto((root / build_gallery.destination(key)).as_uri())
                 assert page.title() and page.locator("body").inner_text().strip(), key
                 assert not errors, (key, errors[:4])
             print("Loaded", len(build_gallery.PAGES), "pages offline", flush=True)

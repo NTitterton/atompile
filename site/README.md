@@ -15,6 +15,16 @@ Choose **Ring 94** with uniform teeth and select **In motion**. Press **Play** o
 
 There are two [forward launches](../docs/gallery-motion.md) on each of 25 measured pairs. The slider visits stored samples of the finer run. Playback can skip frames on a slow device. Select **Reference pose** to return to the original drawing. The three untested parents have no playback controls.
 
+## Try half a degree
+
+From a local copy of the current source, open [Half a degree](alignment.html) or choose **Try half a degree** in the gallery. This comparison was added after the 1.0.0 ZIP. All 448 new launches come from the [same study](../docs/angle-tolerance.md). The main page loads none of these extra samples.
+
+1. Choose **Cut 34 · Move 42**, **Middle**, **Forward** and position **4**. The exact setting works. Try **−0.5°**. Watch the force peak, then check why the start failed even though the peak was under 8 nN.
+2. Keep that error and switch to **Nominal**, **Reverse** and position **6**. The first interval passes. The next interval fails at one integration step. Select the second peak to inspect that part of the run.
+3. Choose **Ring 94**, **Nominal**, **Reverse**, **+0.5°** and position **10**. Choose **Go to peak**. The force just crosses the limit.
+
+Every numbered position has a circle for a pass or a diamond for a failure. Select a different condition to see the same instant, to the nearest stored sample. The movie follows the 1.25 fs calculation. **Get this launch** downloads the decoded time, both angles, the magnitude of the support force and the grades at both integration steps. See [how we checked the samples](../docs/gallery-alignment.md).
+
 ## Which drawings are included?
 
 | Study | Pairs | What to compare |
@@ -46,7 +56,7 @@ python scripts/build_gallery.py gallery.zip
 python scripts/build_gallery.py gallery.zip --verify
 ```
 
-The [packager](../scripts/build_gallery.py) includes the page, 16 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`. The check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
+The [packager](../scripts/build_gallery.py) includes the main gallery, the alignment comparison, 16 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py` and `python scripts/check_alignment.py`. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
 
 ## Rebuild the drawings
 
@@ -56,7 +66,7 @@ Use the [reference CAD and build environment](../AGENTS.md#checks), including th
 python scripts/workshop/gallery.py --check
 python scripts/workshop/gallery_repairs.py validate
 python -m pytest -q tests/test_gallery.py tests/test_build_gallery.py \
-    tests/test_gallery_motion.py tests/test_gallery_repairs.py
+    tests/test_gallery_motion.py tests/test_gallery_repairs.py tests/test_gallery_alignment.py
 ```
 
 The drawings derive from [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3) by Tom Moore. Retain the [MIT notice](../third_party/Diamond_Machine_Parts.LICENSE). New measurements and annotations © 2026 Nick Titterton, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code under [MIT](../LICENSE). Keep the [source terms](../NOTICE.md) with any copy.

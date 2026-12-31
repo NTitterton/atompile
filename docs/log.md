@@ -5481,3 +5481,7 @@ The [startup runner](startup-feedback.md#repeat-the-startup-test) verifies every
 ## 2026-12-31 · Record the commands on Cut 33
 
 The [fixed signal](startup-feedback.md#what-the-calibration-signal-does) contains 168 readings. The three signal controls will deliver 96.792% of the nominal angular impulse over a full start. Both passes over the development starts gave the same records, including all nine trace digests.
+
+## 2026-12-31 · Inspect a half degree of error
+
+Added an offline view of all 448 launches in the alignment study. Repeating 722,534,400 integration steps on the Spark recovered the earlier fine-step measurements. The 259,838 samples include the maximum force in each interval. The page shows the 5 fs comparison, the setup energy and which condition failed. The viewer passed the Spark browser checks with both renderers, including downloads and the first and last launch on each drawing. The offline archive now has 18 pages on the main branch. All 27 focused tests passed. The original 1.0.0 ZIP is unchanged.
