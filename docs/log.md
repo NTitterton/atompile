@@ -5261,3 +5261,7 @@ Drew 522 candidates in the sequence specified by the [registered study](../confi
 ## 2026-12-31 · Measure the 512 new gears before repair
 
 [Recorded the unedited gears](../reports/neighbor-initial.json) twice at 20 fs on the Spark. The contact estimate passed 53,807 of 65,536 starts (82.10%). Reversing traversal order reproduced the masks exactly. Each of the two prompt sets has 512 entries. The shifted set gives each gear the following gear’s start report and wraps around. Neither set includes an edited result. The training data remain the 512 earlier drawings.
+
+## 2026-12-31 · Fit three corrections using the original 512 training gears
+
+[Trained twelve last-block adapters](../reports/neighbor-fit.json) on the Spark. Each seed saw four supervised epochs and two six-epoch branches. Self-play changed 1, 36 and 22 of the local rule’s 512 training choices, respectively. Supervision alone changed 109, 89 and 119. The CPU audit reproduced all 1,536 batches within 10⁻¹⁵ absolute error for the checked averages. Each role has distinct weights. Keep all three seeds. These training numbers do not establish a gain on new drawings.
