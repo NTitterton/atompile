@@ -425,6 +425,13 @@
       "bytes": 5164176,
       "experiment": "gpt-oss-drive-selector-v1"
     },
+    "reply-designers": {
+      "kind": "adapter",
+      "sha256": "7914069010b02396683bb373278bd69b80c17040ffbb19c7a194726d19a968c2",
+      "files": 61,
+      "bytes": 331218739,
+      "experiment": "gpt-oss-reply-designers-v1"
+    },
     "chain-players": {
       "kind": "adapter",
       "sha256": "3c03bb89abf51354fecf40005ae11162befc40dc0cbe6cc563b6368f0b7b63be",
@@ -552,6 +559,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 5436,
-  "bytes": 19963651101
+  "files": 5497,
+  "bytes": 20294869840
 }

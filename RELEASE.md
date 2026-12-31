@@ -222,6 +222,8 @@ The [rival-policies branch](https://huggingface.co/nicktitterton/nanollm/tree/ri
 
 [Chain Players](https://huggingface.co/nicktitterton/nanollm/tree/chain-players) contains 24 adapters that rate each candidate chain independently. [Choose a transfer](docs/single-chains.md#choose-two-chains-on-a-cpu) or use the included dictionary to combine familiar codes on another gear.
 
+[Reply Designers](https://huggingface.co/nicktitterton/nanollm/tree/reply-designers) contains twelve GPT-OSS-120B adapters from the [comparison with an exact opponent](docs/best-reply.md#try-a-best-reply-designer). Each chooses one more trial, given the plain or load-aware prompt.
+
 [Combination Players](https://huggingface.co/nicktitterton/nanollm/tree/combination-players) includes 24 GPT-OSS-120B adapters to [choose all 16 cuts or a load](docs/tooth-combinations.md#recover-one-designers-move). The two prompts name each cut by physical shape or by its rank in individual tests.
 
 [Tooth Repairers](https://huggingface.co/nicktitterton/nanollm/tree/tooth-repairers) includes 24 GPT-OSS-120B adapters for [one revision and its opposing load](docs/repair-tables.md#run-one-designer). Guided players start with an estimate based on the 49 measurements. Both experiments use the same gears, placements and test questions.
@@ -267,6 +269,7 @@ python scripts/download_experiments.py pair-trial pair-designers
 python scripts/download_experiments.py load-feedback feedback-designers
 python scripts/download_experiments.py open-exchange exchange-players
 python scripts/download_experiments.py chain-players
+python scripts/download_experiments.py reply-designers
 python scripts/download_experiments.py tooth-combinations combination-players
 python scripts/download_experiments.py one-tooth tooth-repairers
 atompile verify artifacts/experiments/robust --index reports/experiments.json

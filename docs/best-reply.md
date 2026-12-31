@@ -89,7 +89,16 @@ For each of 2,880 matched decisions, subtract the reference designer’s gain fr
 
 ## Try a Best Reply designer
 
-After the release, the manifest for `reply-designers` will cover twelve adapters. The same package will contain the two blind submissions, optimizer traces and six sets of matched supervised predictions. Use the repository at the matching revision. The first two examples require only CPU and the evaluation package. See the [installation instructions](training.md) for the model extras.
+Download [the twelve adapters](https://huggingface.co/nicktitterton/nanollm/tree/reply-designers), both blind submissions, optimizer traces and six sets of matched supervised predictions.
+
+```sh
+python scripts/download_experiments.py reply-designers
+export SHA=7914069010b02396683bb373278bd69b80c17040ffbb19c7a194726d19a968c2
+# For the retracing commands below
+python scripts/download_experiments.py load-feedback pair-designers feedback-designers
+```
+
+Use the repository at the matching revision. The first two examples require only CPU and the evaluation package. See the [installation instructions](training.md) for the model extras.
 
 ```sh
 python scripts/workshop/try_reply.py --view informed --policy reply

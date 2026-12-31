@@ -5205,3 +5205,7 @@ The Spark [replayed](../reports/reply-designers-replay.json) the [export](../rep
 ## 2026-12-31 · Set a motor command before testing the repaired gear
 
 Use [Rise 42 against Step](torque-rise.md) on move 42 as the primary comparison. Also compare with a 21 ps wait at the same total impulse. Keep the unloaded starting position, 672 ps deadline, 535 pN nm motor limit, brake and 80 eV supply limit. Two unit commands in the existing governor reproduced all 134,401 forward and 537,601 reverse trajectory rows from the constant motor on the Spark. We tested variable commands on separate small fixtures and checked 110 tests. Two require the pending study results. The runs on the four selected drawings have yet to start.
+
+## 2026-12-31 · Release Reply Designers for independent use
+
+Published [Reply Designers](https://huggingface.co/nicktitterton/nanollm/tree/reply-designers) as a research edition. The Spark recovered the archive of twelve adapters from its public revision and checked both sets of proposals against the training and evaluation records. Across six pairs of training traces it reconstructed all 4,608 updates. [Changing the opponent](best-reply.md) did not beat uniform testing on the original prompt. Checked 96 registry and reader tests and repeated the table guide checks at both widths.
