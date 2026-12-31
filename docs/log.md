@@ -5417,3 +5417,7 @@ On the [three-turn panel](three-repairs.md#did-recomputing-the-repair-help) the 
 ## 2026-12-31 · The tester favored one starting condition on every training gear
 
 Across three seeds, [self-play](protected-starts.md#what-happened-during-training) won on 65–66 of 512 training drafts. Uniform testing gave 63–66 wins. Every learned tester favored the reverse moving start under torque. The Spark fit took 386.73 seconds with the original cached prompts. All 23 checks passed.
+
+## 2026-12-31 · Checked the protected launch grader on synthetic failures
+
+Each [strict repair](protected-starts.md#make-one-promise) starts from an exact mask. The scorer reports all changes and gives no credit for a gain with a loss. A test checks that resampling complete gears in batches matches direct resampling. Fifty-six checks passed on the Spark with four waiting on future reports.
