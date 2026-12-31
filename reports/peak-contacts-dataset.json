@@ -1,0 +1,54 @@
+{
+  "kind": "dataset",
+  "sha256": "23a202c07c843d6d606c3a0b7dcf92fbef31b7d59c68f15d1420cb16e5dafcda",
+  "files": 78,
+  "bytes": 318385292,
+  "package": "c062b6df5c75822bcbe87715ec3cb5b590475e241a7a886b974cc495a2b21816",
+  "sources": {
+    "rules-angle-tolerance.json": "c8ac923b532f83a01eacc9903249dae57d48e81ad4d02d590a21aa4c52003405",
+    "rules-peak-contacts.json": "f09693e7326a904c5d29a0394b18302a1f1c8ac9d71409c885cbf555eaa6bce5",
+    "angle-tolerance.json": "0a62af2e0fdbeaaffbc0d271dfc63fba7f289857d6b9febfd7d48d93d6214afa",
+    "peak-control.json": "eb5d0dca11b8f2e4672c6149241c584881d344a26519b4e886c6a794d5bfbe50",
+    "peak-contact-plan.json": "4bf9bc23bcb4689e7967406c3bf2b40b03e6ccd41b6af41a323113daf261cd77",
+    "peak-contacts.json": "f5700a62497863034815b57c1aa5395d440ac8d6c1a33e0b398338c9a0b6e5b3",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "raw": {
+    "angle-tolerance.json.gz": "5b13da504de1b41c0d6fde37486d270690d8439089346f01ec781ea8cd9b8462",
+    "peak-contacts.json.gz": "05cef1c94b591a2a3a440e7c01292549baebbcd1f37d553147b365c2820ca80f"
+  },
+  "scripts": {
+    "atompile.held_peaks": "1748c4f4da2343e0922b391e3d11e7f923bfe026b0329b3bc0c4016328eb81db",
+    "atompile.peak_contacts": "e8966f1adcf03c415f8508370039d7389b5b61b00459e152f6ba3a1da4168a95",
+    "atompile.loaded_gears": "a9f81001f450f3bc8f2c0dbd4032f2389aabf760e86b51a43260bd74093b8359",
+    "atompile.mesh_state": "5715c199d16743f7cc30147d17792e2555cf9d2ba415bcbc52804307f07c236c",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "nanollm.workshop.peak_contacts": "ee06a00e8a1a6e616dde5f38ef8a2bb3baec0441c87ddd6e88d21b345a2e00b8",
+    "nanollm.workshop.loaded_pair": "846c1843e7a8c4ce65f25dd1a8ee6ec00a49994891cd05b0804a7b19b5ae71a9",
+    "nanollm.workshop.loaded_mesh": "63b6f16f0bed36857b44f5daead366590f0c739a2eb7d6f12603ce16bf8622f4",
+    "nanollm.gears.stationary": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+    "nanollm.workshop.mesh_archive": "7127a20faf26572efd58938d605a02930e536f4d6108ec396e672ac567b7bcaa",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.workshop.rim_archive": "2707a19760f310e28e7f9400e64eec4318c75f5f01ef8df7bf9c5a5f07992d7e",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b"
+  },
+  "counts": {
+    "contacts": {
+      "practice": 256
+    },
+    "rotors": {
+      "geometry": 3
+    },
+    "states": {
+      "initial": 256,
+      "relaxed": 251
+    },
+    "study": {
+      "practice": 1
+    }
+  },
+  "card": "5ce5f9a0a9352c349db4c86424c12fcecc38721f9d11be44fa73dc4c79d51127"
+}

@@ -5521,3 +5521,7 @@ Recomputed the first four repair comparisons from atom pairs at every step. Two 
 ## 2026-12-31 · Package the complete one tooth repair panel
 
 Built and independently decoded the Neighbor Repairs research edition on the Spark. Its 31 files cover 512 questions, all 25,088 unedited and edited trials, 49,152 recorded decisions and 2,816 direct integrations. Recovering the measurements and geometry from these files reproduced the three policy scores, 336 fitted coefficients and the paired checks. All 26 focused tests passed. The manifest identifies 12,343,245 bytes before publication.
+
+## 2026-12-31 · Replay the forces on every recorded hold
+
+Packaged 256 starting poses and 251 endpoints on the Spark. An independent LAMMPS evaluation reproduced the stored energy and force records for 507 states covering 7,543,672 atoms. We retained the starting coordinates of all five solver stops and kept the flagged endpoints separate from the 227 usable comparisons. The 78 files contain 318,385,292 bytes. All 53 focused checks passed.
