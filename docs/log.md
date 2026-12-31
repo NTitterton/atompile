@@ -5433,3 +5433,7 @@ Two independent computations of the [fixed challenge](one-challenge.md#train-aga
 ## 2026-12-31 · Confirmed the one-challenge inputs before loading the model
 
 The first command looked for the token digest in the secondary specification and stopped before any updates. The [original protocol](protected-starts.md#give-self-play-a-different-incentive) already fixes that digest. We now read it there and test it against the actual receipt. Neither the protocol nor the objective changed.
+
+## 2026-12-31 · Checked the challenger comparison before showing it any new grades
+
+The [paired check](one-challenge.md#compare-the-same-proposals) holds the designer’s edits fixed and changes only the challenge distribution. A separate comparison scores the designer trained against each challenger. Forty-seven checks passed on the Spark, with five still waiting on evidence.

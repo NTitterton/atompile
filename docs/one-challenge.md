@@ -28,3 +28,20 @@ python "$task" verify --reference "$TRAINED" --checkpoints "$CK" --output "$FIXE
 ```
 
 Use `record` before `verify` for a fresh fit report. The [checker](../src/nanollm/workshop/one_challenge.py) compares the initial scores on the first batch and reconstructs every loss of the new run on CPU. The [gradient check](../tests/test_one_challenge.py) separately compares the replacement reward and its gradient against a direct calculation for condition 5.
+
+## Compare the same proposals
+
+Use the two-pass [Protected Starts](protected-starts.md) submissions and the new fit. `PLAN`, `START`, `PRIMARY` and `CONTROL` are the SHA-256 digests of `reports/protected-drawings.json`, `reports/protected-initial.json`, `reports/protected-choices.json` and `reports/one-challenge-fit.json`. Choose two new output folders in `FIRST` and `SECOND`.
+
+```sh
+challenge() {
+    python scripts/workshop/challenge_play.py "$@" --plan "$PLAN" --observed "$START" --primary "$PRIMARY" --fixed "$CONTROL"
+}
+challenge predict --models "$FIXED" --checkpoints "$CK" --output "$FIRST"
+challenge predict --models "$FIXED" --checkpoints "$CK" --output "$SECOND" --reverse
+challenge verify --output "$FIRST" --repeat "$SECOND"
+```
+
+Use `record` before `verify` to create a submission. The [runner](../src/nanollm/workshop/challenge_play.py) requires the same prompt tokens, prefix activation digests and frozen logits as Protected Starts. To check a saved submission on CPU, set `PICKS` to the SHA-256 of `reports/one-challenge-choices.json` and run `challenge check --picks "$PICKS"`.
+
+After the primary study, set `GRADE` to the SHA-256 of `reports/protected-starts.json` and run `challenge regrade --picks "$PICKS" --score "$GRADE"`. Use `grade` first for a fresh report. The scorer verifies the shared controls and reads the original 128-bit launch results.
