@@ -5681,3 +5681,7 @@ The local pair winner reached 71 robust starts compared with 69 for the earlier 
 ## 2026-12-31 · Check the force calculation before testing the lighter wheels
 
 The Spark reproduced all seventeen earlier Move 42 states under the pinned LAMMPS build. The eleven distinct drawings on the sealed ballot passed the input checks. Each still needs the full set of signed loads and releases in both traversal orders.
+
+## 2026-12-31 · A fixed challenge caught more damage
+
+A single reverse moving torque challenge caught broken starts on 1,290 of 2,048 learned proposals. The learned tester predicted it first on every draft. Training against this distribution yielded 152 strict repairs against 150 from the fixed challenge. The paired interval covers zero.

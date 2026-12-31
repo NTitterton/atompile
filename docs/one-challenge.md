@@ -35,6 +35,22 @@ On **132 of 2,048 new drafts** the fixed challenger and the learned tester led t
 
 These are [proposals](../reports/one-challenge-choices.json) made before evaluating any of the replacements. Two Spark passes visited the four groups in opposite orders. All three fixed-opponent adapters produced identical [scores](../reports/one-challenge-choices.json.gz) across the two passes. Every frozen observation and base score matched [Protected Starts](protected-starts.md). The number of different repairs limits how many drafts could separate two designers, but says nothing about which choices will hold up.
 
+## Did learning a challenger help?
+
+**Two more wins in 2,048 attempts.** Training against a learned challenger produced 152 repairs that kept every working start. The fixed challenger produced 150 and the uniform challenger 151. The learned and fixed designers shared 143 wins. The former gained nine and gave up seven. That difference amounts to +0.10 percentage points with a paired 95% interval of −0.29 to +0.49. We cannot separate their performance on this test.
+
+When the designer stays fixed, a challenger gets one chance to detect a broken start. The table gives the [expected fraction of all 2,048 designs flagged](../reports/one-challenge.json), including designs that have no broken start.
+
+| Challenger against the learned designer | Detection rate |
+| --- | ---: |
+| Uniform random condition | 22.74% |
+| Same average learned probabilities for every drawing | 57.02% |
+| Probabilities learned for this drawing | 57.05% |
+| Always reverse moving torque | **62.99%** |
+| Choose after seeing all failures | 91.60% |
+
+The learned tester assigned the largest probability to reverse moving torque on **every** drawing. It put 75.17% of its probability there on average. That one challenge caught 1,290 drawings. Conditioning the probabilities on each draft added just 0.026 percentage points over reusing the average distribution. This tester learned where to look in general. We found little evidence it adapted the test to individual drawings.
+
 ## Fit and replay the fixed opponent
 
 Follow the [Protected Starts training setup](protected-starts.md#reproduce-the-protected-training-run). Keep the original activations and training directory. Set `FIXED` to a new output directory. To reproduce the control use the same checkpoint, CUDA stack, model code and batch order.
