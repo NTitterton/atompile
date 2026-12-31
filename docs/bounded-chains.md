@@ -118,7 +118,14 @@ python scripts/workshop/try_bounded.py --index 0 --player bounded-direct-2731505
 
 Indices 0–95 refer to eligible drawings in test order. The ID in the output preserves the candidate number within each family. `remove` and `fill` use original carbon site IDs. The `scores` array is in chain order. A move sums a pair of these entries. Equal scores retain the earliest pair. Only the self-play designer has a corresponding `tester`.
 
-The adapter release is in preparation. It includes the three seeds, the two controls for each seed, all testers and the original readouts.
+Download the [12 adapters and score dictionary](https://huggingface.co/nicktitterton/nanollm/tree/bounded-players). The CPU lookup only needs Bounded Players. For the training and evaluation replay also fetch the original Open Exchange tables and the guided controls.
+
+```sh
+python scripts/download_experiments.py bounded-players
+export MODEL=33c331d38c7204455dfdb9337eadd09e14124f0774b694b4deb19ef708a20c88
+# To replay the training and evaluation audit
+python scripts/download_experiments.py open-exchange chain-players
+```
 
 The score table can also handle new combinations of the same codes. For an unknown code use live inference. An inventory is one JSON object in the [original exchange format](exchange-tables.md#play-on-cpu), with site IDs, chain descriptions, legal pairs and the screen record. Model inference assumes the menu has already been checked for legal moves.
 

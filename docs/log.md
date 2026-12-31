@@ -5225,3 +5225,7 @@ The Spark downloaded and verified the public 1.0.0 placement adapter twice. [Loa
 ## 2026-12-31 · Repeat Start Players from the exported adapters
 
 The Spark [replayed](../reports/start-players-replay.json) the [export](../reports/start-players-export.json) with GPT-OSS-120B. On 512 training drawings, the CPU audit replayed 512 updates per seed. The largest difference in epoch means was below 4.45 × 10⁻¹⁶. With the original prompt batches, two passes from the base checkpoint and exported adapters reproduced all 96,768 logit entries and 1,872 predictions on the 128 new drafts and 16 earlier examples. All 127 focused checks passed. The 47 files total 28,340,545 bytes before the Hub manifest.
+
+## 2026-12-31 · Release Bounded Players for independent use
+
+Published [Bounded Players](https://huggingface.co/nicktitterton/nanollm/tree/bounded-players) as a research edition. The Spark restored the public files anonymously and matched the 12 adapters and 6,720 predictions against the reference. The maximum difference in the replayed epoch means was below 1.78 × 10⁻¹⁵. All 96 release checks passed. The table guide retained 938 splits and 2,047 checked selections at both browser widths.

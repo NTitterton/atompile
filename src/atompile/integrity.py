@@ -409,6 +409,7 @@ HEADS = {
     "joint-head": JOINT_HEAD,
     "motor-repair": MOTOR_EDIT,
     "drive-selector": DRIVE_SELECTOR,
+    "bounded-players": BOUNDED_PLAYERS,
     "reply-designers": REPLY_DESIGNERS,
     "chain-players": CHAIN_PLAYERS,
     "exchange-players": EXCHANGE_PLAYERS,
