@@ -5797,3 +5797,7 @@ Use the observed failure to motivate a separate loading path study. Keep the reg
 ## 2026-12-31 · Compare the proposed cuts in the wheel
 
 The offline gallery reconstructs 207 candidate drawings and identifies the 11 named in the original comparison. Both browser paths verified the 453 viewer choices, load outcomes including the two incomplete solves, keyboard controls and downloadable records. The previous alignment, contact and pose replays still pass. The page makes no claim that a wheel ran under continuous load.
+
+## 2026-12-31 · Start each inspection from a measured draft
+
+The 2,048 new drawings have 215,818 working starts out of 262,144. Reversing the traversal reproduced their launch readings. All testers and designers will receive the same originals. The grading archive of edited gears remains separate.

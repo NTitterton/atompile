@@ -90,6 +90,8 @@ done
 
 To reproduce the draw from scratch use `draw` before `validate`. For a fresh measurement file, use `record` before `verify`. With published files, only `validate` and `check` are needed. Keep the initial observations separate from the later `alternatives` run. Every submitted challenge must be fixed before that run.
 
+The [initial measurements](../reports/inspection-initial.json) contain 128 launches on each of the 2,048 drafts. **215,818 of 262,144** launches passed (82.33%). Only these starts can be lost and caught. The reverse traversal reproduced the observations. The [archive](../reports/inspection-initial.json.gz) covers the drafts before any edits. No alternative was needed to construct it.
+
 ## Build the training inputs
 
 Use [the training receipt](../reports/inspection-training.json) to check the 2,560 historical drafts. The builder takes Launch first and Preserve second. It fits on seven folds and supplies estimates for the eighth. Each draft, its 48 alternatives and all reverse comparisons stay in one fold. The second implementation rebuilds the same tables by subtracting held-out counts from the full bank. It fits the geometry model directly on the seven remaining folds. Both methods produced the same rounded estimates for every edit and start.
