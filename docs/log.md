@@ -5377,3 +5377,7 @@ One nominal phase gave 32 of 32 starts on [move 42](angle-tolerance.md#did-one-n
 ## 2026-12-31 · All 128 rigid peaks matched at fixed angles
 
 Two independent reconstructions gave the same [angles of peak support load](../reports/peak-contact-plan.json). A separate contact search agreed with the original rigid forces at all poses for both drawings. Of 25 checks, 24 passed and the last awaits the two sets of stationary relaxations.
+
+## 2026-12-31 · Verified the protected reward on matched launches
+
+The [protection scorer](protected-starts.md#make-one-promise) compares all 128 starts individually. The game penalizes breaking any start in the challenged condition. Grouped folds withhold all 48 edits of a drawing. The check for reversing an edit initially counted one eligible failure where two qualified. Fixing the test expectation gave 36 passes and one pending archive check. A separate Spark run reproduced all 591 winning training edits.
