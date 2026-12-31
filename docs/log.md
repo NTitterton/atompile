@@ -5825,3 +5825,7 @@ Eight Signs will use 704 archived signs at 88 combinations of wheel and torque, 
 ## 2026-12-31 · Identify the force measurements available for training
 
 The sign archive has 491 passes and 213 failures on the historical tests. Every one of the 196 test rows has estimates only. The Spark verified all original nominations and compared the logistic coefficients under a reversed training order. No new force files enter this stage.
+
+## 2026-12-31 · Keep the eight forecasts independent of earlier answers
+
+The 1,136 signed contexts are distinct. The Spark used the pinned GPT-OSS-120B tokenizer to check every 0 and 1 continuation and reversed the groups to reproduce the same receipt. The later queries see the estimates and earlier questions without any intervening decisions.

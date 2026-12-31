@@ -48,3 +48,17 @@ python -m pytest -q tests/test_eight_signs.py tests/test_sign_models.py
 ```
 
 Use `record` in place of `check` to extract a missing file. The [statistical control](../src/atompile/sign_models.py) fits one logistic model to all 704 signs. It uses the distance to the nearer twist limit, the mean and worst distances on the same wheel, total mass, applied torque, eight indicators for the sign and eight interactions between the sign and the distance. A unit squared-norm penalty applies to slopes only. We checked that reversing the training rows changes no coefficient by more than 10⁻⁸. All controls read the same angles rounded to millionths of a degree.
+
+## Read the eight predictions
+
+Each prompt first shows all eight estimates. The model then sees eight queries such as `Q37+ 40986=`. Here the estimate for a positive load on the 3–7 diameter is 40.986 millidegrees. At the equals sign we collect two logits, one for `0` and one for `1`. No digit is actually inserted. Later questions cannot read an earlier decision.
+
+The four orders start on diameters 0–4, 1–5, 2–6 and 3–7. Each physical label stays with its angle throughout. The two traversals reproduced **1,136 unique contexts**, each with 255 tokens before padding, and confirmed all 18,176 possible single-digit continuations. The [receipt](../reports/sign-tokens.json) identifies the tokenizer and the input and position tensors for each block. Eight answers share the computation of one prefix.
+
+Use the [training environment](../AGENTS.md#checks) and the pinned GPT-OSS-120B tokenizer under `CHECKPOINTS`. Use `record` to replace `check` only for a fresh extraction.
+
+```sh
+sign_plan=705a140eecdd44e1d5dad58e95ebebbbfa6808b1f6e25165f0d86865f2a8fa33
+python scripts/workshop/sign_prompts.py check --plan "$sign_plan" --checkpoints "$CHECKPOINTS"
+python -m pytest -q tests/test_sign_prompts.py
+```
