@@ -25,3 +25,34 @@ Rank the 30 combinations by how many of the 16 calibration starts pass all three
 **The primary test is all 16 odd-position starts of Move 42 at the selected setting.** A start must pass at both 5 and 1.25 fs. Compare the same starts at 81.5 Å using both the original angle and the chosen angle rule. Also test the even positions at both steps, sample errors of ±0.5° and apply the single selected setting to Ring 94 without another search.
 
 Both stages repeat in reverse order on the Spark. Check the full trace digests, recorded boundaries, setup arcs, peak forces and energy accounting. These tests revisit previously studied shapes. They ask if changing the assembly can restore motion. They leave out the energy required to manufacture and position the shafts, ongoing deformation, thermal noise and wear.
+
+## Repeat the comparison
+
+Use the [native build](../AGENTS.md#checks) and the [same isolated parts](prepared-launch.md). Set `PEAKS` to the verified Peak Contacts directory, `RUNS` to a new working directory and `PICK` to the SHA-256 of `reports/shaft-spacing-choice.json` when the choice is available.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+spacing() {
+    python scripts/workshop/shaft_spacing.py "$@" --root "$RUNS" --folder "$PEAKS" --workers 2
+}
+spacing calibrate control
+for phase in measure repeat verify check
+do
+    spacing calibrate "$phase"
+done
+```
+
+For a new report use `record` before `verify`. Keep the [calibration decision](../src/atompile/shaft_spacing.py) fixed for confirmation. The [runner](../scripts/workshop/shaft_spacing.py) needs the matching choice digest before it will use any new setting on odd positions. With the published records alone, run just `check` for each stage.
+
+```sh
+for phase in measure repeat verify check
+do
+    spacing confirm "$phase" --choice "$PICK"
+done
+```
+
+### Why the order of operations matters
+
+An early control differed from the historical trajectory at position 2. The first implementation computed the driver moment before rotating the driver into its indexed start. The old integrator computed it afterward. A rigid rotation preserves inertia in exact arithmetic, but the two reductions differed by one unit in the last place. We moved the calculation after registration for every assembly, including both crossed controls. The [integrator](../src/nanollm/workshop/shaft_spacing.py) still uses the same drag coefficient, motor torque, step sizes and boundaries. We kept the requirement for an exact match.
+
+On the Spark the corrected calculation reproduced **32 of 32 trajectories** including all three intervals or an earlier stop. All 16 original starts passed. All 16 with prepared shapes failed. The controls used only the eight even positions at 5 fs.

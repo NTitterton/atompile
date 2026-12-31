@@ -5705,3 +5705,7 @@ Registered six controls at the original separation and a 15-distance search with
 ## 2026-12-31 · Release Prepared Contacts for independent use
 
 Published [Prepared Contacts](https://huggingface.co/datasets/nicktitterton/atompile/tree/prepared-contacts) as a research edition. The Spark downloaded all six public splits, rejoined the comparison with Peak Contacts, and rechecked 303 states containing 4,493,246 atom records. Streaming the examples and using the file reader both worked without credentials. The guide now covers 978 splits across 76 datasets. These results concern static contact forces and held positions.
+
+## 2026-12-31 · Match the original driver moment after registration
+
+A control at position 2 changed in the last bits when the new code computed inertia before rotating the driver. The historical code used the indexed coordinates. Restoring that order for every moment including both numerical controls reproduced all 32 reference histories on the Spark. The 54 focused tests passed. Two report checks await the measurements.
