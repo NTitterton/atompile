@@ -5317,3 +5317,7 @@ The [three-try environment](three-repairs.md#reproduce-the-panel-and-measurement
 ## 2026-12-31 · Draw 128 previously unseen repair paths
 
 Two passes on the Spark agreed on all [128 initial words](../reports/three-repairs-plan.json), with 1,086 rejections for distance and two more for eligibility. A separate string comparison confirmed every pair differs in at least seven cuts in every cyclic alignment. Forty-one checks passed, four await measured launches. The first draw 1300302023201233 fixes which paths get direct contact replays.
+
+## 2026-12-31 · Hold the model inputs and inference order fixed
+
+Publish the inference procedure before measuring the new gears. [Each input](three-repairs.md#submit-pending-repairs) uses 864 raw scores from GPT-OSS-120B and its adapters. Reuse an unchanged input across attempts, apply the policy's own mask independently and require both passes to agree on the activations and every real score. On the Spark, 46 checks passed and seven wait for measured rounds and choices.

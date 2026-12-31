@@ -97,3 +97,33 @@ launch_turn 0 "$plan"
 ```
 
 For each later turn use the digest of that turn’s **choice** record for `commit`. Use `record` before `verify` when creating the launch records. A second process repeats both word order and start order in reverse. To check a published turn on CPU without field files, replace the three phases in the loop with `check` alone. The reader reconstructs earlier submissions and the installed drawing at each attempt. It requires a single launch record per distinct new word, the original draft order and a complete set of nine policies.
+
+## Submit pending repairs
+
+Use separate folders for each prediction pass. Set `EARLY` to the path of the trained [Neighbor Repairs](neighbor-repairs.md) adapters, `RUNS/models` to the centered training folder and `CK` to the parent of the checkpoint. Keep the same working directory for all turns.
+
+```sh
+submit_turn() {
+  try=$1
+  before=$((try-1))
+  observed=$(series_digest "reports/three-repairs-starts-$before.json")
+  move() {
+    python scripts/workshop/repair_order.py "$@" --plan "$plan" --turn "$try" \
+      --observed "$observed" --checkpoints "$CK"
+  }
+  move tokens || return 1
+  for pass in first repeat
+  do
+    move predict --reference "$EARLY" --models "$RUNS/models" \
+      --output "$RUNS/move-$try-$pass" || return 1
+  done
+  move verify --output "$RUNS/move-$try-first" --repeat "$RUNS/move-$try-repeat" || return 1
+  submission=$(series_digest "reports/three-repairs-choices-$try.json")
+  move check --picks "$submission"
+}
+submit_turn 1
+```
+
+Use `move record` with the same arguments as `move verify` to create a new receipt. After publishing the choices, run `launch_turn 1 "$submission"`. Alternate submissions and measurements through turns 2 and 3. The check step replays the rankings from saved raw scores on CPU. It does not use a checkpoint.
+
+Each new prompt describes one installed word and the result of its 128 launches. Identical inputs share the same scores regardless of which policy currently uses the drawing. The [inference code](../src/nanollm/workshop/repair_order.py) sorts new words, repeats the first row of the final group until its size reaches 16, then discards the padding. Each prompt yields 72 frozen scores, 64 scores for each of 12 designers and eight scores for each of three new testers. Two independent passes must agree on the prompt activations and all 864 float32 scores per real prompt. The [decoder](../src/atompile/repair_order.py) recomputes every designer ranking from those scores and the same 336 geometric terms. The tester readouts are for inspection only.
