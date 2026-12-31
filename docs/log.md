@@ -5805,3 +5805,7 @@ The 2,048 new drawings have 215,818 working starts out of 262,144. Reversing the
 ## 2026-12-31 · Check the start and end points of each load path
 
 The four single-step controls matched their published records including the failed solves. The new calculation always measures final twist relative to the original unloaded drawing. Intermediate steps cannot count as passing the full load.
+
+## 2026-12-31 · Reproduce the reference wheel for All Cuts
+
+All 17 records matched in a new calculation on the original four-cut self-play nomination. We will compare the other 196 balanced wheels against that fixed reference and keep their measured results separate from the original selection.
