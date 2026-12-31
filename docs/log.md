@@ -5517,3 +5517,7 @@ For [Move 42](peak-contacts.md#did-the-alignment-advantage-survive-relaxation) t
 ## 2026-12-31 · The pass counts matched but individual outcomes differed
 
 Recomputed the first four repair comparisons from atom pairs at every step. Two Spark passes matched for 2,816 integrations per pass. Estimated and direct counts both came to 1,169 passes out of 1,408 across 11 drawings. The estimates added 22 and missed 22. Two table decisions changed. The table gained 12 starts after fallback, the rule and corrected self-play both gained 29 with identical edits. Only one of these four repairs retained every working start. The small panel cannot separate the learned correction from the rule.
+
+## 2026-12-31 · Package the complete one tooth repair panel
+
+Built and independently decoded the Neighbor Repairs research edition on the Spark. Its 31 files cover 512 questions, all 25,088 unedited and edited trials, 49,152 recorded decisions and 2,816 direct integrations. Recovering the measurements and geometry from these files reproduced the three policy scores, 336 fitted coefficients and the paired checks. All 26 focused tests passed. The manifest identifies 12,343,245 bytes before publication.

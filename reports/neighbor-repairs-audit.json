@@ -1,0 +1,329 @@
+{
+  "dataset": "b9a84a92f497d23c04626875aebe890eb90cde22d3419e672720fc32a5e9d1c2",
+  "counts": {
+    "requests": {
+      "test": 512
+    },
+    "trials": {
+      "test": 25088
+    },
+    "decisions": {
+      "observed": 24576,
+      "swapped": 24576
+    },
+    "starts": {
+      "settings": 128
+    },
+    "interactions": {
+      "fit": 336
+    },
+    "excluded": {
+      "search": 6656,
+      "balance": 17619
+    },
+    "refinements": {
+      "proposed": 2860
+    },
+    "rotors": {
+      "geometry": 12
+    },
+    "launches": {
+      "direct": 2816
+    },
+    "plans": {
+      "settings": 14
+    }
+  },
+  "package": "660710949e7bdb42b20873724ed2c6284f26c4bcf421a11b3e9fe13dae751597",
+  "sources": {
+    "rules-five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "rules-neighbor-repairs.json": "882c6f32d56a55fac619014d5048fd0eed85453f2790a080650dbbca50ab9812",
+    "launch-training.json": "7296c87b2a8ef0e8e28c98c6336a71740839980a667ea3e6046a3c857677a973",
+    "launch-repair-plan.json": "1431bf8f44e3cd6158a7782db53b1a26d694f75f56ef6172764fc9d7adce1421",
+    "launch-fit.json": "26063a178a33cc2fffc732a048352f089a213e1fab8b039dd560a0e8fab30f61",
+    "tooth-neighbors.json": "fcf2e3c05d59298dff871c1336f61feb0a50b0d93896a2c3b7ffcdcd4ef7a213",
+    "neighbor-drawings.json": "4d09f6110d97dbd431134154352aec8a544c3b31ddc0f7203faf2e59bc37ee66",
+    "neighbor-initial.json": "5de958ca40ae137c66fa1fbb3222fb05f95cb24fdab7566545be95e70f76e40f",
+    "neighbor-fit.json": "9d06052bd9928db4b204864e4501c5a3628427902d7089cee2ce8c70b9096246",
+    "neighbor-choices.json": "f207e32b6c7ae3a99fd6149b6a332974e6e63c1fa86d8ddc3eb612f4e3765e37",
+    "neighbor-alternatives.json": "5e27f2b858b1cc80155a3857a3ea6c4745de0e26300e2bf146d2174755a6ce58",
+    "neighbor-results.json": "43e7e59ca0c73606d9930729934b187ad33a90e0c54cd8bcef144aeca217bc62",
+    "neighbor-steps.json": "21e7349e0784c876e929a0a681bb8288a55d815af29ba2c07776f6e75e1a7d4a",
+    "neighbor-contacts.json": "78654cac4e0253af43084155a18a4570254e61328c8d63424caf692595fe9928",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.neighbor_games": "47e3042be388b50433aa32085c8b3da32584ae79bfd283a79cd8c23a1bd5c68d",
+    "atompile.neighbor_contacts": "7b2966a5cc5fe15d109d6663c555ccc6e1fa8635eadca488add744db302a2793",
+    "atompile.neighbor_steps": "427b4b375b6d2aea2683c8fe4560dc289d7fbc3fcfb771a88523efa48d3df12a",
+    "atompile.neighbor_results": "c8d949863d22d9bef593554c1e48c44619959bc5b58eb542697daeccb2296344",
+    "atompile.neighbor_actions": "3e301bfb1efe402429b0a5288a560827dd6814fd8219fc3899b9b617877506ce",
+    "atompile.neighbor_panels": "c9b7b1bc6eb739d025c644b1eba85f7e5c4e2fc3022bd95d39afed3f88e9cf39",
+    "atompile.tooth_neighbors": "8d8886e88038e9e7944f017881380e90e13757d4ad0c954619791a3f8a6edc2f",
+    "nanollm.workshop.neighbor_contacts": "3bf064ac5927c61f445bc14acd4ecf69916ab82c893b89dcdcb6807b65d7969d",
+    "nanollm.workshop.neighbor_steps": "f80e6e7a58e356c1ef99e655dfcf2c84cdda0a36ee832304b234fc765254418a",
+    "nanollm.workshop.neighbor_players": "029889182513d44bf964247499edfa3fde563b04b9cd5ce6d685838c2731371e",
+    "nanollm.workshop.neighbor_loss": "86952c69453f564ee2915d651e5b56efbb765a5e1516a99d1e88bc2ad691afe8",
+    "nanollm.workshop.neighbor_fit": "b3103890a88ed1fc57922248a6b42b9c17e6810c0e2c80fd362685c9f252a2cf",
+    "nanollm.workshop.neighbor_trials": "fc2fa060803d7eedba2364130359516d264bd81a0381479348051445293d173d",
+    "nanollm.workshop.start_archive": "89b06ff9fd6746825678fabcfa208f3dfd46ba076a9ecd2d0e8fd9e1a6083dd7",
+    "atompile.start_repairs": "00b0042590afba9c5fe631e3cab5b3eb3e5828236454e23e6668e938cdb26494",
+    "atompile.launch_contact": "b9456d7a5ed12fc150b8125840d1cdde214c5e2b6d933a7a7c4fdc1c5f517506",
+    "atompile.launch_refinement": "e9d24f76810b3c82252b400b261810dccdefb39a5c435b19644ecd1f0645afeb",
+    "atompile.launch_results": "0f80a447bb5d0ba99ddb26cfbc633ae376e3da59d52907589142c1b9c2f601f6",
+    "atompile.launch_choices": "a9754acac503e018978c385727afde0e82393eb1603a8c3d480b8532d282fb73",
+    "atompile.pattern_choices": "043fe2e9e8e94792e22472eca5f6d6ef80719403d8b253c9e36ac5a915de2bfb",
+    "atompile.pattern_strategy": "bd97273b2ecb2e46e0cf0ca68629631229573742f8b609197444d7fe1e6f8cb1",
+    "atompile.launch_repair": "33b6c2062a5dce33587305cb5db21753f0f103d983f664b336b5e7c001d11d9d",
+    "atompile.motion_search": "ff80087a127a5fe3847a914aa5814aaa8ae15875e8f5741256f771e80dbfbc45",
+    "atompile.tooth_launches": "f8ffcfeec105758e86388046a745f016ea31d28f0a11904a149df42408fe9276",
+    "atompile.motion_trials": "4fbaa39ba3e124e47b3e564e2b10fd17732e88a592046f190f29c6baf13bea09",
+    "atompile.tooth_motion": "81696ec712a61eb201ffeffbad591c3d3c74f1eba27915556f2a3a85783fbd44",
+    "atompile.five_loads": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "atompile.brake": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+    "atompile.load_tables": "04fa083cc8ce41459402b1adc192628011d5d82b99b06e040a8301f0ea6f4028",
+    "atompile.limit_states": "9e8bc24861a0e317025a5d38f892820386702b3c63ebe1640f10d9b149536582",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "nanollm.workshop.launch_contact": "b3057e7f0cf6390e7420fc2c17814de8153fce520c489d03c1594e6e8e9002a7",
+    "nanollm.workshop.launch_refinement": "7a54425d60ea4f5e225a50bc0b2f73864e862464060479a4ff9ab9bd6b92c97b",
+    "nanollm.workshop.launch_players": "b79257d57e4834758831018c226522d8142a79aef91c437e3267c50d4e622f75",
+    "nanollm.workshop.launch_audit": "4dfa13d0c4a8a445bf4ea96cf4cd6320317be21acb7d987a6f974974ee9e11b7",
+    "nanollm.workshop.launch_fit": "b18e02d9d5362e2751df1224fe5ce8aa48945ec260d364a4cbe653d0a595963b",
+    "nanollm.workshop.launch_prefix": "d5466dbbca5ddcc49b789bcb89fbc385a204603b2e52f89fdb2a4b26c5efc029",
+    "nanollm.workshop.launch_screen": "406dd3a8c5a7fd1c89af903897e429db0a94071e58528d92f724780f5ea97af5",
+    "nanollm.workshop.motion_search": "ba06218d53e27c16d9b6d1b5f5da6e1a628d14a48457101690809908c19d1bb8",
+    "nanollm.workshop.indexed_candidates": "df118e444d865ab124af378e17ca00b42b1132bc378a06539b2de4b699afc3f1",
+    "nanollm.workshop.indexed_fields": "5379c9bd9670b71878d9c3dbe8e94cf4194750108b56b23ff942745f8fd5dac9",
+    "nanollm.workshop.motion_trials": "3a5239abb45aec2448ec727aa3e580a5fc4d2c4790ce6792d3024d360220a935",
+    "nanollm.workshop.tooth_motion": "38b44d8b1e27c682ff876fad204cc744e94157e3ef2b7753e43d9594e1de2cc2",
+    "nanollm.workshop.tooth_patterns": "c42f353c0e5d2d3381f613b9dcaa9fc5ea1e1f90be998edc3ccceb6229aa1b2f",
+    "nanollm.workshop.five_loads": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8",
+    "nanollm.workshop.small_rim_drive": "7b2e28ad5e109e03e71c8b43e1fa6941d4dc7ec5bd01a3fa33bc8f9ef2b5d02e",
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "nanollm.workshop.indexed_archive": "dc9b320c22ab87d009a2fee27e99fbf20fa4258015dbf9c1ccb85ad0149e1103",
+    "nanollm.workshop.limit_rows": "9c381999ec5398c18ae0224949def2afa19f7e3dcfe39a1ad473a60f2d4ba831",
+    "nanollm.workshop.signal_rows": "0676a1dc338ff9b93d2ff41ff1c80e562e1331bc918f8ef6d71767f68f4b76d6",
+    "nanollm.workshop.elastic_archive": "b2ad895ad4be0c0f8d4c1398f98d5bf8dfce4542e7cd13bc6e6c66fca4dd6c6b",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9"
+  },
+  "raw": {
+    "neighbor-initial.json.gz": "ef143c0816bc50e3e08ab5406f8615ce55444d068778671b887308924f577f60",
+    "neighbor-choices.json.gz": "86f5016aa6e64d945f106d6d8f7d9d5d4592005ad3bee85b3a02155ead14bf3e",
+    "neighbor-alternatives.json.gz": "855995804640490e68b8bb1e3949af9bb9fce80a31640a124ebe9250a1536c5c",
+    "neighbor-results.json.gz": "47501cd53d84a6b9852ce6b4f4ae9dea0a33c7ef4165d65333d24e277b6a1a7c",
+    "neighbor-steps.json.gz": "865f7a35a7980a15f919e93f030399e2ffc21d4654d806cc7c13bc672d29c03a",
+    "neighbor-contacts.json.gz": "e2a97b823c51590b54bb98055cd3b8eaa8b21727780fe11730dcb0a6f8c620b5",
+    "motion-search.json.gz": "dc961ec07b651ce034030f22d4d1565d1e54fdca1a87f739309d0c2057f9c1ab",
+    "launch-training.json.gz": "5bb39f552f96e8cef8d884e9ab01f29abed77ee9b1fbf6db970d61735277687f"
+  },
+  "primary": {
+    "table": 1606,
+    "neighbors": 1919,
+    "corrected-league": 1922,
+    "best": 3087
+  },
+  "fine": {
+    "initial": 52949,
+    "paired": {
+      "neighbors-minus-table": {
+        "fallback": {
+          "requests": 512,
+          "total": 340,
+          "mean": 0.6640625,
+          "wins": 199,
+          "ties": 205,
+          "losses": 108,
+          "paired95": [
+            0.4375,
+            0.8984375
+          ],
+          "omit_one": [
+            0.6379647749510763,
+            0.6868884540117417
+          ]
+        },
+        "committed": {
+          "requests": 512,
+          "total": 471,
+          "mean": 0.919921875,
+          "wins": 217,
+          "ties": 174,
+          "losses": 121,
+          "paired95": [
+            0.6484375,
+            1.203125
+          ],
+          "omit_one": [
+            0.8884540117416829,
+            0.9432485322896281
+          ]
+        },
+        "identical": 124
+      },
+      "corrected-league-minus-neighbors": {
+        "fallback": {
+          "requests": 512,
+          "total": -18,
+          "mean": -0.03515625,
+          "wins": 5,
+          "ties": 499,
+          "losses": 8,
+          "paired95": [
+            -0.09765625,
+            0.01953125
+          ],
+          "omit_one": [
+            -0.043052837573385516,
+            -0.019569471624266144
+          ]
+        },
+        "committed": {
+          "requests": 512,
+          "total": -14,
+          "mean": -0.02734375,
+          "wins": 8,
+          "ties": 496,
+          "losses": 8,
+          "paired95": [
+            -0.09375,
+            0.03125
+          ],
+          "omit_one": [
+            -0.03522504892367906,
+            -0.011741682974559686
+          ]
+        },
+        "identical": 492
+      }
+    },
+    "methods": {
+      "table": {
+        "requests": 512,
+        "total": 1787,
+        "mean": 3.490234375,
+        "mean_raw": 2.9921875,
+        "better": 379,
+        "same": 39,
+        "worse": 94,
+        "accepted_speed": 48,
+        "accepted_torque": 1739,
+        "accepted_new": 3200,
+        "accepted_lost": 1413
+      },
+      "neighbors": {
+        "requests": 512,
+        "total": 2127,
+        "mean": 4.154296875,
+        "mean_raw": 3.912109375,
+        "better": 428,
+        "same": 28,
+        "worse": 56,
+        "accepted_speed": 65,
+        "accepted_torque": 2062,
+        "accepted_new": 3570,
+        "accepted_lost": 1443
+      },
+      "corrected-league": {
+        "requests": 512,
+        "total": 2109,
+        "mean": 4.119140625,
+        "mean_raw": 3.884765625,
+        "better": 427,
+        "same": 30,
+        "worse": 55,
+        "accepted_speed": 66,
+        "accepted_torque": 2043,
+        "accepted_new": 3556,
+        "accepted_lost": 1447
+      }
+    }
+  },
+  "launches": 2816,
+  "atom_records": 107500,
+  "direct": {
+    "initial": 414,
+    "paired": {
+      "neighbors-minus-table": {
+        "fallback": {
+          "requests": 4,
+          "total": 17,
+          "mean": 4.25,
+          "wins": 3,
+          "ties": 1,
+          "losses": 0
+        },
+        "committed": {
+          "requests": 4,
+          "total": 21,
+          "mean": 5.25,
+          "wins": 3,
+          "ties": 1,
+          "losses": 0
+        },
+        "identical": 1
+      },
+      "corrected-league-minus-neighbors": {
+        "fallback": {
+          "requests": 4,
+          "total": 0,
+          "mean": 0.0,
+          "wins": 0,
+          "ties": 4,
+          "losses": 0
+        },
+        "committed": {
+          "requests": 4,
+          "total": 0,
+          "mean": 0.0,
+          "wins": 0,
+          "ties": 4,
+          "losses": 0
+        },
+        "identical": 4
+      }
+    },
+    "methods": {
+      "table": {
+        "requests": 4,
+        "total": 12,
+        "mean": 3.0,
+        "mean_raw": 2.0,
+        "better": 2,
+        "same": 0,
+        "worse": 2,
+        "accepted_speed": 1,
+        "accepted_torque": 11,
+        "accepted_new": 17,
+        "accepted_lost": 5
+      },
+      "neighbors": {
+        "requests": 4,
+        "total": 29,
+        "mean": 7.25,
+        "mean_raw": 7.25,
+        "better": 4,
+        "same": 0,
+        "worse": 0,
+        "accepted_speed": 1,
+        "accepted_torque": 28,
+        "accepted_new": 37,
+        "accepted_lost": 8
+      },
+      "corrected-league": {
+        "requests": 4,
+        "total": 29,
+        "mean": 7.25,
+        "mean_raw": 7.25,
+        "better": 4,
+        "same": 0,
+        "worse": 0,
+        "accepted_speed": 1,
+        "accepted_torque": 28,
+        "accepted_new": 37,
+        "accepted_lost": 8
+      }
+    }
+  }
+}
