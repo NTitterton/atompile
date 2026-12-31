@@ -1,0 +1,105 @@
+{
+  "dataset": "f9890b63b827dce25eaee15d93a295456d71735aba4a92fd48cf67a4ebcc5d39",
+  "counts": {
+    "launches": {
+      "calibration": 9,
+      "practice": 3072
+    },
+    "plans": {
+      "settings": 6
+    },
+    "readings": {
+      "calibration": 9,
+      "practice": 3072
+    },
+    "reference": {
+      "practice": 768
+    },
+    "rotors": {
+      "geometry": 5
+    },
+    "starts": {
+      "calibration": 3,
+      "practice": 192
+    }
+  },
+  "package": "ade2ffb4faf66f09088f94d98518960650738bd515cb3da292483026f2d8be4f",
+  "sources": {
+    "rules-start-angle.json": "c5276dcc4ba8caf063ea8cd769801909044978b6c5b5126297d064dac9be80e4",
+    "rules-torque-rise.json": "75e03d2af3b683bdccce678d6cbfc864999422eb650c84a07700b5b13b7aa5fe",
+    "rules-startup-feedback.json": "5f3f84284aeeed64d3cf488e95f8e9ce6c62f9550d2d43ecab97e547ac7749a5",
+    "rules-sparse-feedback.json": "9dcf0a057a541f96d14f2cbfac6e6fee5293ab535f31bb213752aa5fef32e00e",
+    "service-motion.json": "edf65014034caa798536b23b84a943f59b6cbceae1afba664718326c6054fd57",
+    "trim-drive.json": "bfdb355fec651877dda9d26c9f766501761ea4099aa1fbe7e08e8c8784643880",
+    "exchange-drive.json": "4c9549b8a8e903e7a47be542a91aea9645f8cf012cb34065e82affd1c1ae4120",
+    "start-angle-plan.json": "8e67b1bedbf3d0ba6fd9b83025e73efbd27b404b5a771fa33370e61a90f868ae",
+    "startup-signal.json": "79bf3389257433dc8c83433f7b541f538bc8dbcc7c80d36c721efa03204404a5",
+    "startup-feedback.json": "c55d9a509fa79bee392febde41a82cb88d681a5059ea2b6a2f84ffce88e4f153",
+    "sparse-feedback.json": "73588365292e23057aeef3f3da74527632ede892698c0da6465da75cc8a1bc65",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.startup_readings": "4aa04b484c7cf2ffbf46fa3ecab3d607b2fb342a3573fe1cdccfbdb6f349af8f",
+    "atompile.startup_feedback": "f1223a6e5fd502393becd16adf5623dd538e5adb3192129086a5423fb4202339",
+    "atompile.sparse_feedback": "e51cb3d95b233c7d464825775be93e8b8bea59849608d20e892e8374f022bd7b",
+    "atompile.angle_tolerance": "5c591bab6552788b62d055d12fe9040de8814f37aa90df19881a22e236ffe07b",
+    "atompile.tooth_motion": "81696ec712a61eb201ffeffbad591c3d3c74f1eba27915556f2a3a85783fbd44",
+    "atompile.start_angle": "df121ee3c8e284d1b232bf3a41b451ea8fe6fadba672170f8a8b123bf701f7b1",
+    "atompile.torque_rise": "95535664d83c2a2acada3c96e084532f1b7f92db37460cf4d6885728d8f419c8",
+    "atompile.held_peaks": "1748c4f4da2343e0922b391e3d11e7f923bfe026b0329b3bc0c4016328eb81db",
+    "atompile.loaded_gears": "a9f81001f450f3bc8f2c0dbd4032f2389aabf760e86b51a43260bd74093b8359",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "atompile.load_tables": "04fa083cc8ce41459402b1adc192628011d5d82b99b06e040a8301f0ea6f4028",
+    "nanollm.workshop.sparse_feedback": "f004bc8869f7574ecc01717cbd6e3ae8950935c9dc5ba9eb5d952e0afab9bbd1",
+    "nanollm.workshop.startup_feedback": "3c1d9dcfa2033fae5fb3d86a67f7a1fae59787f5a3c2b6ec06d8c89b4d228821",
+    "nanollm.workshop.torque_rise": "33560a66d2a2505c0638617c1d0e80c54befde77def2df2f5808c64b384dc51d",
+    "nanollm.transmission.governor": "90c09480922d579e37dac21a4669519a8012be498f150cea55d8e904f78cf3fa",
+    "nanollm.gears.parts": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+    "nanollm.gears.beam": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+    "nanollm.gears.dynamics": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+    "nanollm.workshop.mesh_archive": "7127a20faf26572efd58938d605a02930e536f4d6108ec396e672ac567b7bcaa",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.workshop.rim_archive": "2707a19760f310e28e7f9400e64eec4318c75f5f01ef8df7bf9c5a5f07992d7e",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b"
+  },
+  "raw": {
+    "startup-feedback.json.gz": "e59307fd66b32270e3e2bcd43a50cb8da86e71c1867167e6e3c38ff6d9c98307",
+    "sparse-feedback.json.gz": "868703f9e4f553c4e6ca6c657f8db8d5492341e311ede832885827fecaaedcbf"
+  },
+  "measured": {
+    "calibration": {
+      "launches": 9,
+      "passed": 6,
+      "steps": 1209600,
+      "intervals": 1521,
+      "decisions": 501
+    },
+    "practice": {
+      "launches": 3072,
+      "passed": 2428,
+      "steps": 1032192000,
+      "intervals": 519168,
+      "decisions": 68160
+    }
+  },
+  "atoms": 45801,
+  "keep": {
+    "both-34-042": [
+      2,
+      3
+    ],
+    "free-92": [
+      1,
+      2,
+      3
+    ],
+    "ring-94": [
+      1,
+      2,
+      3
+    ]
+  }
+}

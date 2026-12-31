@@ -5845,3 +5845,7 @@ The six samples gave 28 of 32 starts on Move 42. A timed replay of a different g
 ## 2026-12-31 · Exercise the Eight Signs grader with synthetic labels
 
 Before opening the new measurements we exercised the grade computation, calibration bins, sign alignment and one or four drawing budgets on synthetic outcomes. The frozen comparison covers every sign including failed solves. All 45 available checks passed, with three waiting for new artifacts.
+
+## 2026-12-31 · Recover motor commands from 3,081 histories
+
+The 25-file Startup Readings candidate includes 45,801 atoms, 3,072 measured launches and nine calibration runs. The data reader reconstructed all 519,168 practice intervals and checked every motor decision. The transferred copy has the same digest as the Spark build. The 78 related tests passed.
