@@ -1,6 +1,6 @@
 # Where the gears bend
 
-Extract the full [gallery](../site/README.md#build-a-portable-copy) and open `deflection.html`. The first view uses Move 42, Middle, reverse, position 11 to select an instant. Ring 94 occupies the same follower shaft. Switch the held gear to Move 42. At the same angles the largest follower carbon displacement drops from **1.389 to 0.206 Å**. This example was selected for its large contrast. Across [all matched cases](contact-bending.md#where-did-the-largest-shifts-occur) the typical difference is much smaller.
+[Download the gallery](https://github.com/NTitterton/atompile/releases/download/gallery-contact-20261231/gallery.zip), [verify and extract it](../site/README.md#build-a-portable-copy) and open `deflection.html`. The first view uses Move 42, Middle, reverse, position 11 to select an instant. Ring 94 occupies the same follower shaft. Switch the held gear to Move 42. At the same angles the largest follower carbon displacement drops from **1.389 to 0.206 Å**. This example was selected for its large contrast. Across [all matched cases](contact-bending.md#where-did-the-largest-shifts-occur) the typical difference is much smaller.
 
 ## Follow a single carbon
 

@@ -5569,3 +5569,7 @@ Verified 238 independent force calculations and 211 complete triples. The initia
 ## 2026-12-31 · Follow a carbon at the same shaft angles
 
 The [new contact view](gallery-deflection.md) compares 227 usable holds, flags 29 missing ones and marks the 18 isolated placements too close for a force reading. The Spark checked all 3,377,412 displacement vectors in WebGL and the software renderer and verified two complete atom exports. All 19 pages loaded offline. Replaying a contact takes the reader to the first peak in the original launch. The 46 focused checks passed.
+
+## 2026-12-31 · Downloadable contact views
+
+Published [the full contact gallery](https://github.com/NTitterton/atompile/releases/download/gallery-contact-20261231/gallery.zip) as a separate prerelease from 8267512c3e28b58549afd160921c0472a5fdaa3e. The Spark matched all inputs to the public tree, built the archive twice, then compared both public downloads without credentials with another rebuild. The 27,857,466 bytes of the ZIP matched exactly. The four stable assets and both files of the previous preview kept their published checksums.

@@ -12,9 +12,7 @@
 
 [Download the gallery](https://github.com/NTitterton/atompile/releases/download/v1.0.0/gallery.zip) and open `index.html` after extracting the ZIP. The browser runs it offline. Or open [the project site](site/index.html) from a local copy. Rotate 28 pairs, compare three equal-mass edits, cut through a wheel or [play a recorded launch](site/README.md#read-a-launch). Pause to inspect a failed start. Download the atoms, bonds, motion samples and test results. To share just the site, [build an offline ZIP](site/README.md#build-a-portable-copy).
 
-[**Download the gallery preview**](https://github.com/NTitterton/atompile/releases/download/gallery-20261231/gallery.zip) for a new experiment. Open `alignment.html` to change the starting angle and compare 448 launches on two pairs. Try [position 4 on Move 42](site/README.md#try-half-a-degree). The teeth can get too close even when the force on the shafts stays below the limit.
-
-In the latest checkout, [follow a single carbon](site/README.md#follow-a-single-carbon). Compare the two interiors at 128 recorded peaks, rotate the gears or switch to a thin slice and see which atoms changed position.
+[**Download the expanded gallery**](https://github.com/NTitterton/atompile/releases/download/gallery-contact-20261231/gallery.zip) for the two newer experiments. Open `deflection.html` to [follow a single carbon](site/README.md#follow-a-single-carbon). Open `alignment.html` to change the starting angle and compare 448 launches on two pairs. Try [position 4 on Move 42](site/README.md#try-half-a-degree). The teeth can get too close even when the force on the shafts stays below the limit.
 
 [Download AtomBench](https://github.com/NTitterton/atompile/releases/download/v1.0.0/atombench.pyz) or build it with the first command below. With Python 3.11–3.13 and the standard library you can read a question, score a recorded player and verify the archive.
 

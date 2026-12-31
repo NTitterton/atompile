@@ -27,7 +27,7 @@ Every numbered position has a circle for a pass or a diamond for a failure. Sele
 
 ## Follow a single carbon
 
-Open [deflection.html](deflection.html) in the current checkout. The starting view picks a force peak from Move 42 and puts Ring 94 on the same shaft. Try **Slice**, then switch between **Isolated** and **Held**. The circle marks the reference position of the follower carbon with the largest displacement. **Move 42** changes the interior and centers the slice on its own most displaced carbon. For a shared view of both gears use **Teeth** or **Pair**.
+[Download the contact gallery](https://github.com/NTitterton/atompile/releases/download/gallery-contact-20261231/gallery.zip) (27.86 MB), extract the whole archive and open [deflection.html](deflection.html). This preview also includes all 448 launches. The starting view picks a force peak from Move 42 and puts Ring 94 on the same shaft. Try **Slice**, then switch between **Isolated** and **Held**. The circle marks the reference position of the follower carbon with the largest displacement. **Move 42** changes the interior and centers the slice on its own most displaced carbon. For a shared view of both gears use **Teeth** or **Pair**.
 
 **Get atom shifts** downloads a CSV for every site in the pair. The two configurations are separate static calculations. Colors show the same displacement in each view. **Replay** opens the rigid launch at the exact pose. [How to read the comparison](../docs/gallery-deflection.md) explains the limits, missing holds, color scale and precision.
 
@@ -61,6 +61,8 @@ From the project root, use Python 3.11 or later. The builder uses the standard l
 python scripts/build_gallery.py gallery.zip
 python scripts/build_gallery.py gallery.zip --verify
 ```
+
+For the contact gallery, compare the ZIP to its [published checksum](https://github.com/NTitterton/atompile/releases/download/gallery-contact-20261231/SHA256SUMS). The SHA-256 is `f7258ddcb2f40152ea9d09294ac2a04c5632d9dc6beafaee588df547dec1f4ba`. For a byte comparison use [the release checkout](https://github.com/NTitterton/atompile/tree/8267512c3e28b58549afd160921c0472a5fdaa3e) and pass `--revision 8267512c3e28b58549afd160921c0472a5fdaa3e` to both commands.
 
 To verify the original alignment preview, use the [published checksum](https://github.com/NTitterton/atompile/releases/download/gallery-20261231/SHA256SUMS). To reproduce it from source, use the [exact checkout](https://github.com/NTitterton/atompile/tree/3e62e47c40ef517032b363c55b2df6c59d341eb4) and pass `--revision 3e62e47c40ef517032b363c55b2df6c59d341eb4` to both commands.
 
