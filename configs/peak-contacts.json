@@ -1,0 +1,88 @@
+{
+  "version": "peak-contacts-1",
+  "purpose": "Check how much of the rigid contact force remains after both gears flex at the peak angles. Separate the effect of the interior from the choice of the instant and starting alignment.",
+  "primary": "Use all 32 starts on Cut 34 move 42. Compare the relaxed support force at each unprepared peak with the relaxed force at the corresponding Middle peak. Compare mean paired differences in nN and individual values at all positions in both directions. Include the rigid comparison. A positive reduction means the Middle peak is smaller.",
+  "transfer": "Repeat on Ring 94. In addition, use the exact same two hub angles with both interiors. At every source peak, compare relaxed reaction on the lighter repair minus the reaction on the regular rim. Keep the two source drawings and both alignment choices separate.",
+  "interpretation": "These are static holds. A pair of angles giving the largest rigid force need not maximize a flexible force. Do not replace the launch grades, infer a lower impact during motion or treat the related poses as independent draws.",
+  "source_designs": [
+    "both-34-042",
+    "ring-94"
+  ],
+  "positions": 16,
+  "directions": [
+    "cold_forward",
+    "cold_reverse"
+  ],
+  "alignments": [
+    "unloaded",
+    "middle"
+  ],
+  "window_ps": 672,
+  "step_fs": 1.25,
+  "peaks": 128,
+  "poses": 256,
+  "repeat": 2,
+  "choice": "Use the earliest peak of support force from the first interval, even if later intervals fail. Select on the finer integration only. Place each body at these exact angles. Use the stored register, driver rotation and follower orientation. No velocity or thermal energy enters relaxation.",
+  "shafts_A": [
+    81.5,
+    0,
+    -5.75
+  ],
+  "hubs": "Clamp carbon atoms with radial distance at most 10 angstroms from their own shaft. Both hub angles remain fixed. No external work during the minimization. All other atoms mobile. Hold the same centers, gap and axial shift for both interiors.",
+  "relaxation": "Use full nonperiodic LAMMPS AIREBO with cutoff 3 and both optional terms. Use the loaded mesh preconditioner. Project out the follower angle and check its value stays zero. Minimize in Cartesian displacements with L-BFGS-B for at most 1200 iterations, then solve for the small residual with at most 512 refinement steps.",
+  "engine": {
+    "binary": "41c24c5632f9e24c4f055d9c5f6676d1364693214d531f06b27a8794a4837185",
+    "library": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+    "version": 20250722,
+    "potential": "5204da703cce106d3290221d016faa773608c61dd541a4e9efe22f892b0e4bcd"
+  },
+  "recheck": "At both endpoints compare the total force and moment on the two parts with a separate pair sum and a check for near neighbors. At the final state check a fresh energy and forces, the hub reactions and derivatives by centered energy differences. Repeat in reverse task order using fresh processes, starting from the original drawings and matching every coordinate and force bit for bit.",
+  "reporting": "Withhold any full comparison missing a valid participant, and also give its matched subset and invalid IDs and reasons. List means, medians, extrema, signs and paired gaps. Keep distances, solver diagnostics and extra contacts. Apply no dynamic passing score to a static pose.",
+  "sources": {
+    "src/atompile/mesh_state.py": "5715c199d16743f7cc30147d17792e2555cf9d2ba415bcbc52804307f07c236c",
+    "src/nanollm/workshop/sector_metric.py": "5ab043e3db6dc35624f378755c8294b74da844dd1c9d01750c1940e7ba7b21db",
+    "src/nanollm/workshop/body_response.py": "a25a67e85c122068962a6fbbc21cba2e51413cd1fc2ebd79d28461718398d64e",
+    "src/nanollm/workshop/loaded_mesh.py": "63b6f16f0bed36857b44f5daead366590f0c739a2eb7d6f12603ce16bf8622f4",
+    "src/nanollm/workshop/loaded_pair.py": "846c1843e7a8c4ce65f25dd1a8ee6ec00a49994891cd05b0804a7b19b5ae71a9",
+    "src/nanollm/gears/stationary.py": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+    "src/nanollm/lammps.py": "a585da5f0d47ae9e9c70eca7678e98e053abde7bc1237181c4bf2640f1a2d346",
+    "src/nanollm/geometry.py": "82659606fc6773382d1eef9632049fe54f97e9c7e9c79fbc6763d0cbefe32077",
+    "src/nanollm/gears/parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+    "src/nanollm/mechanics.py": "b1f545ad4940f39dad5a312ea46db8950f4884b28796919ab7a28fbb275505e5",
+    "src/nanollm/gears/beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+    "src/nanollm/gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+    "scripts/workshop/start_angle.py": "5839ba61be9cde24d3274f6e40c02fce54fc1e7063d5375891f343c210c2ff0f",
+    "scripts/workshop/angle_tolerance.py": "d4d180c7446f33335716de6e2cf7a61b2ea80e220fb54143326819dbd90c58ee",
+    "src/atompile/angle_tolerance.py": "5c591bab6552788b62d055d12fe9040de8814f37aa90df19881a22e236ffe07b",
+    "src/nanollm/workshop/angle_tolerance.py": "990058dbe0dfcb138459ec023f4e37f42dde1e4a475768d315b6282424a1d7e1",
+    "configs/angle-tolerance.json": "c8ac923b532f83a01eacc9903249dae57d48e81ad4d02d590a21aa4c52003405",
+    "reports/start-angle.json": "9551ef41ec0a6eb7cd9f7b08bbc9dfc05ad788b3366e89aa96ff9468e6e6cab6",
+    "reports/start-angle.json.gz": "1c92e42b9a3583f991a70cc0f87c92ab838bed8977119abc2a44331e7c6fd3e0",
+    "src/nanollm/transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+    "src/nanollm/transmission/chain.c": "db91ddeb197da8a6045ea151f9184a7b6478a28c52963f2a2ea212eab748589a",
+    "reports/mesh-control.json": "2a2153955de04d55748c4d1cf4126bad585bd602e9fe9764167e42541ea8c96a",
+    "src/atompile/brake.py": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+    "scripts/workshop/gallery_alignment.py": "e109839e3f4a37e74485a5cc1065045315752886ff9362375a5aed253370604a",
+    "configs/gallery-alignment.json": "6b14729fc6e0b71a6467f1036099e15bf045bfa935bda94a6d1ab16a3e3bf053",
+    "src/nanollm/transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d"
+  },
+  "limits": {
+    "max_mobile_eV_A": 0.000001,
+    "mismatched_initial_field": 1e-8,
+    "max_contact_force_error_nN": 0.00001,
+    "max_contact_torque_error_pN_nm": 0.01,
+    "max_net_force_eV_A": 0.000001,
+    "max_net_moment_eV": 0.00001,
+    "max_hub_moment_error_pN_nm": 0.05,
+    "max_hub_force_error_nN": 0.0005,
+    "fresh_energy_eV": 0.000002,
+    "fresh_force_eV_A": 0.000002,
+    "max_force_derivative_error_nN": 0.0001,
+    "max_torque_derivative_error_pN_nm": 0.02,
+    "min_gap_sigma": 0.68,
+    "max_follower_angle_rad": 2e-13
+  },
+  "safety": "Flag a lost original bond, a new within-part neighbor inside the inner cutoff, a cross-part reactive contact, or separation below 0.68 pair diameters. Include all counts. These are endpoint checks. Label neither extra neighbors nor lack of flags as bond formation or proof of stability.",
+  "forces": "At the relaxed coordinates sum across the entire follower. Compare against each separate hub and the independent switched pair force in nN. Use centered differences from total energies along all three positive global axes with 0.0004 and 0.0002 angstrom displacements of the follower. Use 0.0001 and 0.00005 radian rotations of each part. Extrapolate by Richardson cancellation of the quadratic term.",
+  "control": "Before accessing measured peaks use the unthinned 963.reference pair at driver turn 0.125 and the positive 925 pN nm rigid seat from Loaded Mesh. Here both hubs are fixed. The pilot stopped L-BFGS-B by energy change before attaining 0.0001 eV per angstrom. Add the existing gradient refinement with the angular direction projected out for every run, including this control."
+}

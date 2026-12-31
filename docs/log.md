@@ -5269,3 +5269,7 @@ Drew 522 candidates in the sequence specified by the [registered study](../confi
 ## 2026-12-31 · Check 64 starting poses for the gallery
 
 The [alignment replay](gallery-alignment.md) will include the lighter repair and Ring 94 at all 16 positions in both directions with all seven settings. Checked the atomic coordinates, masses, element labels, bonds and starting orientations against the two original drawings. The example traces test end stops, peak capture and signed rotations. The viewer will use the fine trajectory and grade both time steps. New trajectories must reproduce the full fine-step digests before their samples can enter the gallery.
+
+## 2026-12-31 · Cross two flexible gears at the same rigid peak angles
+
+The earlier energy stopping rule left a mobile residual of 0.000698 eV/Å on an unthinned calibration pair. The [projected solver](../src/nanollm/workshop/peak_contacts.py) brought the residual below 0.000001 eV/Å at zero rotation of either hub. The reaction on that calibration changed from 0.217817 to 0.145919 nN. Repeated the calculation and compared independent contact sums, energy derivatives, fresh forces and final state digests. For the new [fixed-hub study](peak-contacts.md) use all 128 first-interval peaks for the unloaded and midpoint starts. Place both the repaired and regular gear at every peak. Freeze these comparisons before measuring any of their flexible reactions. A stationary relaxation cannot regrade a moving start.
