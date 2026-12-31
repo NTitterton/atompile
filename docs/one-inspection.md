@@ -197,3 +197,28 @@ inspect_grade recount
 ```
 
 A new run needs `record` after its two measurement passes and `inspect_grade grade` before the last two commands. The recount uses six packed bytes per tester and draft. Bit 0 in the first byte corresponds to the first of the 48 edits. Reading those bits recovers the primary contrast, the interval and the cross-play counts.
+
+## Repeat just the registered inspections
+
+On the first 32 drafts, repeat all 49 drawings and 128 launches on the full contact grid at each of the two shorter steps. This gives 401,408 measurements per traversal. Keep the same decisions as at 20 fs. A tester must identify **the very same start** as a pass before and a failure after the edit at both 5 and 1.25 fs. An original failure at either resolution counts as unavailable and earns no credit.
+
+For the first two drafts, run the direct contact solver on the selected starts only. A repeated request for the same drawing, launch and step costs one integration. It still contributes to every comparison in which it was requested. The [single-launch solver](../src/nanollm/workshop/inspection_checks.py) matched 32 prior trajectories exactly, including all eight failures, for gear `0101002331323203` at openings 3 and 12.
+
+```sh
+inspect_step() {
+    kind="$1"
+    shift
+    python scripts/workshop/inspection_checks.py "$kind" "$@" --root "$WORK/check-$kind" --workers 4 --picks "$PICKS"
+}
+inspect_step direct controls
+for step in measure repeat
+do
+    inspect_step fields "$step" --fields "$FIELDS"
+    inspect_step direct "$step"
+done
+inspect_step fields verify
+REFINED=$(single_hash reports/inspection-steps.json)
+inspect_step direct verify --refinement "$REFINED"
+```
+
+Use `record` before each `verify` for new receipts. To use only the saved trials, use `replay` in place of `controls`, skip the measurement loop and use `check` for each verification. Direct comparisons use the margin table, ridge correction and self-play ensemble. There are only two gears in this last test.

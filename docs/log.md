@@ -5761,3 +5761,7 @@ Used synthetic readouts and 2,048 historical drafts to rehearse the submission f
 ## 2026-12-31 · Check the grader against published outcomes before the new repairs
 
 With synthetic predictions the entire submission process recovered 95,775 damaging edits and 455,293 lost starts on the old Preserve panel. The separate recount reproduced the paired contrast, whole-gear bootstrap and cross-play matrix. The Spark passed 77 tests. Five require upcoming results.
+
+## 2026-12-31 · Check the single-launch integrator against complete groups
+
+At both timesteps and two openings, all 32 direct force trajectories agreed with earlier groups of eight starts. The two paths have a common digest a610fc2c8a4239632234a878b93ccecb5171c288c5d86252012c52f8c02f69a3. New direct checks must use exactly the nominated launches on the first two gears.
