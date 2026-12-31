@@ -5749,3 +5749,7 @@ Published [Centered Players](https://huggingface.co/nicktitterton/nanollm/tree/c
 ## 2026-12-31 · Fix the GPT-OSS inputs for every historical gear
 
 Validated 40,960 query locations and 327,680 possible continuations in both group orders. All 2,560 training cases fit in 377 tokens before padding. An earlier separator merged across markers, so we replaced it before training.
+
+## 2026-12-31 · Test the derivatives before training on the historical panels
+
+The CPU preflight rebuilt the five prompt groups from the historical trials. In 67 passing tests we checked losses, stopped gradients, a matched control branch and a CPU reconstruction that rejects altered derivatives. Three checks await measurements or training. The new training run has no access to proposed repair outcomes from the fresh panel.

@@ -123,3 +123,29 @@ TOKENS=$(single_hash reports/inspection-tokens.json)
 ```
 
 To reproduce the original token record from the training input receipt, run `record` before `verify`.
+
+## Train both players and check their updates
+
+Each seed starts with two fresh low-rank adapters. Four supervised epochs teach one player to choose an edit and the other to inspect a start. Fork that pair twice. In one branch, each player trains for six epochs against its original supervised opponent. In the other, both players adjust after each minibatch. The two branches use the same first readouts, reference policies, shuffled examples, learning rates and number of updates.
+
+For example, take a proposal that breaks three of the original starts. Its contribution to the inspector's supervised loss is the mean negative log probability of those three starts divided by 48. During self-play, add up the probabilities of selecting the three starts. That is the exact chance of catching the failure. The designer loses half that probability in reward. The inspector learns from a mixture of what its opponent proposes and all possible edits. See the [training rules](../configs/one-inspection.json) and [two objectives](../src/nanollm/workshop/inspection_game.py).
+
+A single GPU holds the final layers. To encode each batch the trainer streams the frozen prefix layer by layer and keeps its output in memory. The rest of the model stays frozen. Each of the two adapters has 331,776 parameters. The optimizer records the scores of all legal edits and all 128 starts before masking, the relevant unmodified model scores, step order, individual losses, the gradient for every score and the norm of each adapter gradient before clipping.
+
+Use those scores to reconstruct losses and gradients with the [independent NumPy calculation](../src/atompile/inspection_fit.py). The numerical comparison checks derivatives of the objective with respect to the readouts. Verifying the projection tensors also requires the [training run](../src/nanollm/workshop/inspection_fit.py), which reloads each pair and checks every final readout.
+
+```sh
+inspect_train() {
+    python scripts/workshop/inspection_fit.py --output "$WORK/players" --scores "$WORK/scores" \
+        --tokens "$TOKENS" --checkpoints "$CHECKPOINTS"
+}
+inspect_audit() {
+    python scripts/workshop/inspection_audit.py "$@" --output "$WORK/players" --scores "$WORK/scores" \
+        --tokens "$TOKENS" --checkpoints "$CHECKPOINTS"
+}
+inspect_audit preflight
+inspect_train
+inspect_audit verify
+```
+
+Use separate empty directories for the weights and scores. The CPU preflight checks every token group. For a new fit, use `inspect_audit record` before `verify` in a checkout with no existing fit receipt. Training duration and hardware readings are part of each run's receipt. Verify a receipt against the run it describes. Keep new drawing measurements out of the training directories.
