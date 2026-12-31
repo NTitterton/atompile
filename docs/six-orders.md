@@ -14,7 +14,7 @@ Use the same rule for the six statuses. For example, the probability assigned to
 
 ## Compare equal questions and disclose the cost
 
-The [original evaluation](machine-practice.md#the-28-players) supplies the base model and three families of nine adapters each. Every player sees each prompt in isolation with a batch size of one. We will repeat all six presentations, including the old prompts, and check every old logit. A second traversal visits the three groups of orders in reverse. Keep the prompts and scores separate from the answer key until both traversals agree.
+The [original evaluation](machine-practice.md#the-28-players) supplies the base model and three families of nine adapters each. Every player sees each prompt in isolation with a batch size of one. We repeated all six presentations, including the old prompts, and checked every old logit. A second traversal visited the three groups of orders in reverse. We kept the prompts and new scores separate from the answer key until both traversals agreed.
 
 For each event, report the result of pooling and the score for each single order. A separate comparison with the mean of the individual grades asks whether combining six readings helped more than picking an order at random. Check how often the same letter won all six times and how often the same physical option won. Here “same” means the same row in the original list. Two different choices can lead to the same installed machine.
 
@@ -23,6 +23,10 @@ This method takes **six model calls per decision** and no simulator calls. The o
 ## Which information changes?
 
 The [token check](../reports/six-orders-inputs.json) passed for all 2,304 prompts. Each two-order group uses exactly 241,980 prompt tokens, with at most 380 in any request. Each response letter needs a single token. The complete six-order run uses **725,940 prompt tokens** before sharing computations among the 28 players. The repeated run costs as much again.
+
+## Did changing the order reproduce the original scores?
+
+Yes. Both traversals of the [six presentations](../reports/six-orders-choices.json) produced the same **387,072 raw scores**. The comparison includes all 112,896 previous scores, covering 384 original prompts and the 288 existing half-turns for each of the 28 players. The public record commits to all 28 sets of answers before grading. Each set covers the same 384 questions.
 
 ## Test a model with all six orders
 
