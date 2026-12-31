@@ -155,3 +155,32 @@ The [table reader](../src/atompile/balanced_cuts.py) shares its wheel identifier
 - For model comparisons, `readouts/test` stores pairs of binary32 digit scores for the eight markers **in prompt order**. `decisions` stores a probability or inspection weight **in physical order** for each sign. The physical order is `04+ 04- 15+ 15- 26+ 26- 37+ 37-`.
 
 `plans` includes results. Keep that table away from a competitor. The [independent replay](../src/atompile/cut_replay.py) reconstructs examples, refits the statistical control, checks both traversals and grades from the raw scores. The [standalone question exporter](../examples/benchmark/predict_signs.py) already works from the source checkout.
+
+## Try the Sign Players
+
+The [CPU reader](../src/atompile/sign_duel.py) and [inference script](../scripts/workshop/try_signs.py) support an indexed example and a new request. The weights and model archive are in preparation. To replay a recorded wheel, use either the model folder or the `inputs/test` and `readouts/test` splits from Balanced Cuts.
+
+```sh
+try=scripts/workshop/try_signs.py
+python "$try" --folder "$MODEL" --model-sha256 "$MODEL_SHA" --index 96
+python "$try" --archive "$DATA" --manifest "$DATA_SHA" --index 96
+```
+
+Indices run from 0 to 195. Choose `--policy base` for the unmodified model, `supervised` for the historical labels, `fixed` for a fixed opponent, or `league` for self-play. Omit `--seed` to average all three trained seeds. The base has no trained inspector.
+
+For a new request supply the total pair mass in millidaltons, nominal torque in pN nm and eight positive spring estimates in millionths of a degree. For example, these **synthetic inputs** straddle the upper angle limit.
+
+```json
+{"mass_mDa":121998151,"nominal_pN_nm":1070,"estimate_udeg":[39800,40100,36820,37140,33500,33300,38250,37710]}
+```
+
+Save that as `wheel.json`. Use the original CUDA environment and checkpoint for live requests.
+
+```sh
+python "$try" --folder "$MODEL" --model-sha256 "$MODEL_SHA" \
+    --live --checkpoints "$CHECKPOINTS" --request wheel.json
+```
+
+The signed order is always `04+ 04- 15+ 15- 26+ 26- 37+ 37-` in the response, including the four individual presentations. `forecaster.values` gives the estimated probability of passing each load. Their sum is an expected count of passes. The outcomes share the same wheel, so multiplying the eight probabilities does not give a reliable chance of a complete pass. `inspector.first` names the load assigned the most weight for a forecast error. It can differ from the least likely pass.
+
+The input format accepts 875, 1,070 or 1,265 pN nm, pair masses from 100,000,000 to 149,999,999 mDa and estimates from 1,000 to 99,999 microdegrees. The held-out test covers only the middle torque and the four balanced mass groups. A model can accept inputs far outside the tested conditions.

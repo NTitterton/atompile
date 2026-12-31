@@ -5901,3 +5901,7 @@ The [24,178 byte recipe](all-cuts.md#rebuild-a-balanced-drawing) matched all 207
 ## 2026-12-31 · Build the Balanced Cuts reader before grading
 
 The new [budget exercise](all-cuts.md#play-a-search-budget) keeps the 246 balance rejections separate from the 207 eligible drawings. The Spark round-tripped the input and historical Parquet tables, including all 3,312 ranking entries, 88 training examples and 185 recorded states of the 11 earlier wheels. All 1,568 model prompts matched the independent exporter. The reader recovered 238,336 synthetic binary32 readouts exactly. The new force labels remain closed. There were 64 passes and two pending tests. A Hub edition needs the final measurements and the signed prediction audit.
+
+## 2026-12-31 · Check a single wheel against both Eight Signs blocks
+
+The [Sign Players reader](eight-signs.md#try-the-sign-players) takes three physical inputs and reports eight probabilities, the expected number of passes and the inspector’s first choice. On the Spark all 196 individual encodings matched the two full token blocks. Three synthetic requests also encoded correctly. All 64 marker and digit checks agreed with a second tokenizer. Synthetic raw scores reproduced the batch grader exactly at both block boundaries. Closed-form checks allow rounding when averaging identical probabilities or exponentiating a log weight. There were 101 passes and five pending checks. This verifies the interface. Training, forecast accuracy and the Hub release are separate steps.

@@ -108,6 +108,7 @@ NEIGHBOR_PLAYERS = "gpt-oss-neighbor-players-v1"
 CENTERED_PLAYERS = "gpt-oss-centered-players-v1"
 PRESERVE_PLAYERS = "gpt-oss-preserve-players-v1"
 INSPECTION_PLAYERS = "gpt-oss-inspection-players-v1"
+SIGN_PLAYERS = "gpt-oss-sign-players-v1"
 CHAIN_PLAYERS = "gpt-oss-chain-players-v1"
 BOUNDED_PLAYERS = "gpt-oss-bounded-players-v1"
 REPLY_DESIGNERS = "gpt-oss-reply-designers-v1"
@@ -371,6 +372,24 @@ MODEL_LAYOUTS[INSPECTION_PLAYERS] = {
         for role in ("designer", "tester")
         for phase in ("supervised", "fixed", "league")
         for seed in (2731503, 2731504, 2731505)
+        for name in ("adapter_model.safetensors", "adapter_config.json")
+    ),
+}
+MODEL_LAYOUTS[SIGN_PLAYERS] = {
+    "README.md",
+    "architecture.json",
+    "rules-eight-signs.json",
+    "sign-examples.json",
+    "sign-tokens.json",
+    "sign-fit.json",
+    "sign-predictions.json",
+    "example.json",
+    *(f"logits/test-{j}.safetensors" for j in range(2)),
+    *(
+        f"{role}/{phase}/{seed}/{name}"
+        for role in ("forecast", "inspector")
+        for phase in ("supervised", "fixed", "league")
+        for seed in (2731506, 2731507, 2731508)
         for name in ("adapter_model.safetensors", "adapter_config.json")
     ),
 }
