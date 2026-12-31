@@ -5581,3 +5581,7 @@ Revisit the 32 starts on Move 42 using the shapes that settled far from contact 
 ## 2026-12-31 · Run the original motor with prepared shapes
 
 The prepared launch runner builds both rigid rotors from isolated positions, checks all eligible frozen poses, then recalculates inertias and starting equilibria. It preserves the original viscous brake and grades every direction, offset and interval at both integration steps. Tests cover initial collisions, missing settings and paired statistics. On the Spark 26 passed, with one waiting for the launches.
+
+## 2026-12-31 · The new seats move in both directions
+
+All 238 eligible rigid controls reproduced the frozen support loads within 2.30 × 10⁻¹³ nN. Two opposite traversals on the Spark agreed on all 256 mounting paths. Every seat was available. Middle shifted by more than 0.5° on 8 of the 16 Move 42 positions and 10 of the 16 Ring 94 positions. The maximum support load on a sampled path was 0.374 nN. Motion remains unmeasured.

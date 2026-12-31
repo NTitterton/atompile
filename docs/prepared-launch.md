@@ -23,6 +23,17 @@ Apply the same angle errors in the laboratory frame for both motor directions. C
 
 Both parts stay rigid once they are prepared. Any change in grade can involve new tooth geometry, alignment and inertia. This test cannot establish whether the machine would work with flexible teeth in motion.
 
+## How far did the equilibria move?
+
+On **8 of 16 Move 42 positions**, the Middle angle changed by more than the entire 0.5° error tested on one side of the target. At position 0 it moved −1.327°, while at position 14 it moved +1.205°. A single correction to the fixture would miss that reversal.
+
+| Follower | Change in moment of inertia | Mean absolute change in Middle | Over 0.5° | Range of new Unloaded seats |
+| --- | ---: | ---: | ---: | ---: |
+| Move 42 | −2.57% | 0.568° | 8/16 | −6.218° to +5.822° |
+| Ring 94 | −2.83% | 0.625° | 10/16 | −5.838° to +5.930° |
+
+Both preparations reduced the driver's moment by 0.42%. The [calibration](../reports/prepared-seats.json) agreed in both scan orders, including all [sampled setup paths](../reports/prepared-seats.json.gz). Each of the 256 paths cleared the initial checks. No equilibrium was missing. The largest support load on any sampled path was 0.374 nN. Earlier in the calculation, all 238 eligible frozen contacts agreed within 2.30 × 10⁻¹³ nN in support load. These measurements only cover setup and previously selected poses.
+
 ## Reproduce the launch comparison
 
 Use the [native build](../AGENTS.md#checks), the [original drawings and scans](angle-tolerance.md#reproduce-the-comparison), the [Peak Contacts edition](peak-contacts.md#inspect-a-held-contact) and the checked [frozen states](contact-preparation.md#reproduce-the-comparison). Supply a fresh `RUNS` directory. The configuration pins the measurements and source code.
