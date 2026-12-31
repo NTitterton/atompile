@@ -97,6 +97,10 @@ Open `my-repairs/table.csv` and find tooth 5 with current cut 2. The replacement
 
 The example should reproduce all 128 choices of `atombench launch replay table`. It improves 88 drafts, ties 15 and worsens 25 before fallback. Accepting only improvements gives **425 more starts**, or 3.3203 per draft. The trained ensemble gains 321 on the same 20 fs estimates. For a different policy, keep the same input files and change the selection function before scoring. The answers are public, so further tuning on this set is exploratory.
 
+### Try 512 new Launch questions
+
+The [Neighbor Repairs supplement](neighbor-repairs.md#play-the-512-follow-up-questions) exports another 512 prompts and grades one submission on the same 48 legal edits. It includes a fresh panel, a single-file answer format and recorded choices for both matching and shifted reports. Run the example from the current repository checkout. Keep the score separate from the original 128.
+
 ## Evidence and reuse
 
 Both studies freeze decisions before reading the measurements used for grading. In Interiors, the independent force calculations can run while the designers train. In Launch, only draft measurements are available on the withheld split before the choices are published. Use [the exact experimental rules for Interiors](../configs/bounded-chains-3.json) and [Launch](../configs/launch-repair.json) when reconstructing the original comparisons.

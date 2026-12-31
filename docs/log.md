@@ -5333,3 +5333,7 @@ The Spark measured each of [128 new drafts](../reports/three-repairs-starts-0.js
 ## 2026-12-31 · Nearby teeth accounted for most of the improvement
 
 Two passes through [24,576 proposed edits](neighbor-repairs.md#did-nearby-teeth-improve-the-repair) agreed on the 3,145,728 launches. Among 512 drafts, the pair estimate gained 1,919 starts compared with 1,606 from the table. The corrected GPT-OSS-120B self-play ensemble gained 1,922. Its three-start edge over the pair estimate spans zero in the paired comparison. The reference ceiling was 3,087 starts. Twenty-eight measurement checks and 34 result checks passed on the Spark. The finer steps and direct contacts are separate tests.
+
+## 2026-12-31 · Add an answer-free supplement for the new gear panel
+
+The [512-question supplement](neighbor-repairs.md#play-the-512-follow-up-questions) uses the original Launch rules. The 429,568-byte export matched when graded from source, the archived 1.0.0 wheel and the standalone zipapp. All three reproduced 86 score rows and counted 511 missing answers in the partial submission check. Ten focused tests passed and one needs a separate original training table. The frozen 1.0.0 assets remain unchanged.

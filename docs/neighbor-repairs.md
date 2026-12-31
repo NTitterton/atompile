@@ -214,6 +214,26 @@ python scripts/workshop/neighbor_results.py verify --picks "$picks" --measuremen
 
 The [scorer](../src/atompile/neighbor_results.py) rebuilds the estimates from the original labels and the decisions from float32 scores. It checks the words, order, masks and reported gains. It needs neither model weights nor native kernels. Use `record` for a new run. The finer checks keep the proposals unchanged and report decisions to accept or reject each edit again after the new measurement.
 
+## Play the 512 follow-up questions
+
+Use this [standard-library example](../examples/benchmark/neighbor_play.py) from the root of the current checkout. The extra questions use the same [AtomBench Launch rules](atombench-transfer.md#launch) as the 128 earlier questions. They form a separate test with new drawings and new IDs. They do not change the frozen 1.0.0 board.
+
+```sh
+play_repairs() { PYTHONPATH=src python examples/benchmark/neighbor_play.py "$@"; }
+play_repairs show 0
+play_repairs export new-repairs
+play_repairs replay neighbors
+play_repairs replay corrected-league
+play_repairs replay corrected-league --swapped
+play_repairs verify
+```
+
+Give your model only `new-repairs/questions.jsonl` in a separate directory. There are 512 rows, from `neighbor.000` to `neighbor.511`. The file is 429,568 bytes with SHA-256 `0eb88469134349084da6618be2ee0afebf321fef68d84a5803f7073680ebe307`. Each question ends with instructions to reply with a single move. The trained adapters use 17 queries instead. They receive the same cut pattern and starting outcomes.
+
+Save one line like `{"id":"neighbor.000","move":2}` per question in `answers.jsonl`. Number the edits from 0 through 47 in tooth order, then increasing new digit, skipping the old digit. Use `play_repairs score answers.jsonl`. Missing replies stay in the denominator. Inspect both the net gain after rejecting bad edits and the number of lost starts.
+
+Verification checks every recorded decision against the original [scoring rules](../src/atombench/launch.py), including both report conditions and a hindsight ceiling. The Spark reproduced 86 rows of scores from source and with each published 1.0.0 grader, using Python’s standard library. The checkout supplies the extra question files and example in all three runs.
+
 ## Play a recorded repair
 
 We are preparing two research editions for these trials. The examples in this section need the completed table archive. Use a source checkout for the [reader](../src/atompile/neighbor_games.py) and the [exporter](../scripts/workshop/pack_neighbors.py).
