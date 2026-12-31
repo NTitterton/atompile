@@ -198,6 +198,7 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [trim-repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/trim-repairs) | Trace [one constant-mass repair](docs/trim-repairs.md#compare-the-five-methods) through eight signed loads and releases |
 | [start-repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/start-repairs) | [Play a one-tooth repair game](docs/start-repairs.md#try-an-edit) and compare finer estimates and direct launches |
 | [neighbor-repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/neighbor-repairs) | [Measure the net gain of a tooth change](docs/neighbor-repairs.md#play-a-recorded-repair) and compare the direct subset |
+| [peak-contacts](https://huggingface.co/datasets/nicktitterton/atompile/tree/peak-contacts) | [Locate the atom that moved farthest](docs/peak-contacts.md#where-did-the-gear-flex) when two gears flexed |
 | [screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) | Inspect contact fields and approximate motions for ten gear pairs, 7.56 MB |
 | [cold-starts](https://huggingface.co/datasets/nicktitterton/atompile/tree/cold-starts) | Compare [4:1 drives](docs/bidirectional.md#could-the-same-drive-start-in-either-direction) on paired launches from rest, 4.84 MB |
 | [governor](https://huggingface.co/datasets/nicktitterton/atompile/tree/governor) | Replay 691,200 feedback decisions or [try new ones](docs/starting-speed.md#try-a-new-controller) on a 198,230-site drive |

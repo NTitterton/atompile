@@ -5557,3 +5557,7 @@ Added a fixed-coordinate check of prepared gears and a second route into the sam
 ## 2026-12-31 · Carbon displacement after allowing the gears to settle
 
 Recovered 227 held pairs at both large separations and repeated the calculation in reverse order. Move 42 had a smaller maximum carbon shift in 63 of 111 matched poses. Sixteen holds retained negative energy differences relative to the isolated shapes. Keep the signs because the starting minimum may matter.
+
+## 2026-12-31 · Release Peak Contacts for independent use
+
+Published [Peak Contacts](https://huggingface.co/datasets/nicktitterton/atompile/tree/peak-contacts) as a research edition. Read all 507 records back without credentials on the Spark and checked 7,543,672 sites, including every force and the atom order. The guide now offers the five parts of this edition. Excluded holds retain their flags and the public reader refuses to score them as successful.

@@ -56,6 +56,12 @@
       "files": 15,
       "bytes": 117635911
     },
+    "peak-contacts": {
+      "kind": "dataset",
+      "sha256": "23a202c07c843d6d606c3a0b7dcf92fbef31b7d59c68f15d1420cb16e5dafcda",
+      "files": 78,
+      "bytes": 318385292
+    },
     "neighbor-repairs": {
       "kind": "dataset",
       "sha256": "b9a84a92f497d23c04626875aebe890eb90cde22d3419e672720fc32a5e9d1c2",
@@ -579,6 +585,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 5628,
-  "bytes": 20436147403
+  "files": 5706,
+  "bytes": 20754532695
 }

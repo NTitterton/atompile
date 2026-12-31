@@ -78,7 +78,14 @@ At the 251 endpoints the largest discrepancy in support force against the indepe
 
 ## Inspect a held contact
 
-The AtomPile edition is in preparation. These examples need the completed archive. Read just `contacts / practice` for the 256 holds. A row identifies the drawing that provided the **peak angles** (`source`) and the drawing that **flexed** (`drawing`). Consecutive rows with the same `peak_id` share both angles and the rigid reaction. Compare them to isolate the effect of the interior. To compare starting methods on the original drawing, restrict the rows to `source == drawing` and match both position and direction.
+Get the [public peak-contacts tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/peak-contacts) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py peak-contacts
+export MANIFEST=23a202c07c843d6d606c3a0b7dcf92fbef31b7d59c68f15d1420cb16e5dafcda
+```
+
+Read just `contacts / practice` for the 256 holds. A row identifies the drawing that provided the **peak angles** (`source`) and the drawing that **flexed** (`drawing`). Consecutive rows with the same `peak_id` share both angles and the rigid reaction. Compare them to isolate the effect of the interior. To compare starting methods on the original drawing, restrict the rows to `source == drawing` and match both position and direction.
 
 ```python
 import os

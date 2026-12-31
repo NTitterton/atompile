@@ -5755,6 +5755,81 @@ def neighbor_repairs(folder, reports, record, receipt):
         raise ValueError("Different neighborhood, responses or launch grades")
 
 
+def peak_contacts(folder, reports, record, receipt):
+    specs = ("angle-tolerance", "peak-contacts")
+    docs = ("angle-tolerance", "peak-control", "peak-contact-plan", "peak-contacts")
+    paths = {
+        **{"rules-" + k + ".json": Path("configs") / (k + ".json") for k in specs},
+        **{k + ".json": reports / (k + ".json") for k in docs},
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {k + ".json.gz": digest(reports / (k + ".json.gz")) for k in specs}
+    names = """atompile.held_peaks atompile.peak_contacts atompile.loaded_gears atompile.mesh_state atompile.gear_states
+        nanollm.workshop.peak_contacts nanollm.workshop.loaded_pair nanollm.workshop.loaded_mesh nanollm.gears.stationary
+        nanollm.workshop.mesh_archive nanollm.workshop.body_archive nanollm.workshop.rim_archive
+        nanollm.rival.package nanollm.gears.turn_live"""
+    proof = read(reports / "peak-contacts-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/peak_archive.py")),
+        scripts=rebuild_digests(names),
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/peak-contacts.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+        or set(proof)
+        != set(base) | {"dataset", "counts", "verified", "states", "atom_records", "reasons"}
+    ):
+        raise ValueError("Different fixed-hub package")
+    original, control, plan, result = (read(paths[k + ".json"]) for k in docs)
+    n = result["completed"]
+    counts = dict(
+        rotors=dict(geometry=3),
+        contacts=dict(practice=256),
+        states=dict(initial=256, relaxed=n),
+        study=dict(practice=1),
+    )
+    checked = proof["verified"]
+    start, end = (checked[k] for k in ("initial", "relaxed"))
+    expected = 128 * (14645 + 15114)
+    sizes = {"both-34-042": 14645, "ring-94": 15114}
+    lost = sum(sizes[k[-1]] for k, flags in result["omissions"] if flags == ["stop"])
+    if (
+        control["rules"] != sources["rules-peak-contacts.json"]
+        or plan["calibration"] != sources["peak-control.json"]
+        or plan["source"] != sources["angle-tolerance.json"]
+        or original["archive"] != raw["angle-tolerance.json.gz"]
+        or result["plan"] != sources["peak-contact-plan.json"]
+        or result["archive"] != raw["peak-contacts.json.gz"]
+        or proof["counts"] != counts
+        or proof["states"] != 256 + n
+        or n != result["states"]
+        or len(plan["peaks"]) != 128
+        or result["traversals"] != 2
+        or result["poses"] != 256
+        or result["valid"] + len(result["omissions"]) != 256
+        or start["count"] != 256
+        or end["count"] != n
+        or start["atoms"] != expected
+        or end["atoms"] != expected - lost
+        or proof["atom_records"] != 2 * expected - lost
+        or set(checked) != {"initial", "relaxed"}
+        or any(v["valid"] != result["valid"] or len(v["sha256"]) != 64 for v in checked.values())
+        or proof["reasons"] != result["reasons"]
+    ):
+        raise ValueError("Incomplete trial coverage or atomic states")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -5770,6 +5845,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "peak-contacts": read(reports / "peak-contacts-dataset.json"),
         "neighbor-repairs": read(reports / "neighbor-repairs-dataset.json"),
         "start-repairs": read(reports / "start-repairs-dataset.json"),
         "trim-repairs": read(reports / "trim-repairs-dataset.json"),
@@ -5925,6 +6001,7 @@ def index(root, reports):
     neighbor_repairs(
         root / "neighbor-repairs", reports, records["neighbor-repairs"], out["neighbor-repairs"]
     )
+    peak_contacts(root / "peak-contacts", reports, records["peak-contacts"], out["peak-contacts"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}
