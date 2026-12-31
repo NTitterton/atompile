@@ -151,3 +151,60 @@ python scripts/workshop/neighbor_results.py verify --picks "$picks" --measuremen
 ```
 
 The [scorer](../src/atompile/neighbor_results.py) rebuilds the estimates from the original labels and the decisions from float32 scores. It checks the words, order, masks and reported gains. It needs neither model weights nor native kernels. Use `record` for a new run. The finer checks keep the proposals unchanged and report decisions to accept or reject each edit again after the new measurement.
+
+## Play a recorded repair
+
+We are preparing two research editions for these trials. The examples in this section need the completed table archive. Use a source checkout for the [reader](../src/atompile/neighbor_games.py) and the [exporter](../scripts/workshop/pack_neighbors.py).
+
+Each request includes a draft and the measured pass flags before repair. Read just the request when asking a player to submit an action. IDs 656 through 1,167 follow the 656 earlier drawings. Reader indices start at zero. Move `j` changes tooth `j // 3`. Take item `j % 3` from the sorted list of unused cuts. For instance, a tooth already cut to 1 allows 0, 2 and 3, so action 1 on the first tooth changes 1 to 2.
+
+```py
+import os
+from atompile import neighbor_games as ng
+
+db = ng.evidence(sha256=os.environ["MANIFEST"])
+print(ng.ask(db, 0)["prompt"])
+job = next(ng.games(db))
+move = job.play(1)
+print(move["word"], move["change"], move["accepted"])
+print("New passes", move["gained_codes"], "new failures", move["lost_codes"])
+print(job.payoff().shape)  # 48 repairs by 8 opposing start conditions
+```
+
+The signed change counts new passes minus new failures. The installed drawing changes only if the difference is positive. A payoff matrix gives the adversarial training objective for that drawing. To score a list of 512 integer choices in request order, use `ng.submit(db, choices)`. Check `raw` for the signed total, `gain` for gains after fallback and `accepted_losses` for lost starts in accepted changes. Use `ng.replay(db)` on the full edition to check all three levels of measurement from the tables.
+
+## Try the corrected designer
+
+This example needs the completed research archives. The CPU reader uses three tables. It reads requests, the 336 fitted coefficients and decisions under the selected feedback. It never reads the new outcomes. The tester and the designer act together. For a self-play seed, the tester names a condition without seeing which edit its partner chose.
+
+```sh
+reader=scripts/workshop/try_neighbor.py
+python "$reader" --manifest "$MANIFEST" --index 0 --policy league --seed 2731503
+python "$reader" --manifest "$MANIFEST" --index 0 --policy ensemble
+python "$reader" --manifest "$MANIFEST" --index 0 --policy ensemble --swapped
+```
+
+The [decoder](../src/atompile/neighbor_policy.py) gives the chosen edit and the rule’s highest estimate before adding the correction. The five signed terms in `terms` explain the estimate for the chosen change. They are the single tooth and its four pairs. They sum to that edit’s entry in `estimated_changes`. The ensemble’s scores additionally depend on all three neural corrections and their normalization. A score is unsuitable as a forecast of torque.
+
+For a new drawing, use the [GPU environment](../AGENTS.md#checks) with the frozen base checkpoint and exported adapters. Supply exactly `draft` and `passed` as in the [synthetic example](launch-repair.md#choose-one-tooth-with-a-trained-player). The first is a string of 16 digits. The second can be a list of 128 Booleans or a string of 32 lowercase hexadecimal digits. Start zero is the least significant bit of the rightmost digit. The single-request path can round differently from the 16-request batches used in the original comparison.
+
+```sh
+python "$reader" --live --policy ensemble --request request.json \
+  --checkpoints "$CK" --model-sha256 "$MODEL"
+```
+
+### Rebuild and check both archives
+
+After recording all grades, start with fresh output paths. Run the [data exporter](../scripts/workshop/pack_neighbors.py) and use the SHA-256 it prints for `MANIFEST`. The [weight exporter](../scripts/workshop/export_neighbor_players.py) writes a separate manifest whose digest is `MODEL`. In the build step `picks` is the digest of the original submissions. Run the last command twice, first with `--record` to create the comparison and then with `--verify`. In a checkout containing the published receipts, use only the two audits with `--verify` and the final verification.
+
+```sh
+data=scripts/workshop/pack_neighbors.py
+weights=scripts/workshop/export_neighbor_players.py
+python "$data" build
+python "$data" audit --sha256 "$MANIFEST"
+python "$weights" build --models "$RUNS/models" --predictions "$RUNS/first" \
+  --manifest "$MANIFEST" --seal "$picks"
+python "$weights" audit --model-sha256 "$MODEL" --checkpoints "$CK"
+python scripts/workshop/replay_neighbor_players.py --model-sha256 "$MODEL" \
+  --checkpoints "$CK" --verify reports/neighbor-players-replay.json
+```

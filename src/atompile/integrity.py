@@ -99,6 +99,7 @@ TOOTH_REPAIRERS = "gpt-oss-tooth-repairers-v1"
 PAIR_DESIGNERS = "gpt-oss-pair-designers-v1"
 FEEDBACK_DESIGNERS = "gpt-oss-feedback-designers-v1"
 START_PLAYERS = "gpt-oss-start-players-v1"
+NEIGHBOR_PLAYERS = "gpt-oss-neighbor-players-v1"
 CHAIN_PLAYERS = "gpt-oss-chain-players-v1"
 BOUNDED_PLAYERS = "gpt-oss-bounded-players-v1"
 REPLY_DESIGNERS = "gpt-oss-reply-designers-v1"
@@ -299,6 +300,12 @@ MODEL_LAYOUTS[FEEDBACK_DESIGNERS] = MODEL_LAYOUTS[PAIR_DESIGNERS] | {
 MODEL_LAYOUTS[START_PLAYERS] = (MODEL_LAYOUTS[PATTERN_PLAYERS] - {"teacher.json"}) | {
     "tokens.json",
     "questions.json",
+}
+MODEL_LAYOUTS[NEIGHBOR_PLAYERS] = (MODEL_LAYOUTS[START_PLAYERS] - {"logits/scores.safetensors"}) | {
+    "prior.json",
+    "previous.json",
+    "logits/observed.safetensors",
+    "logits/swapped.safetensors",
 }
 MODEL_LAYOUTS[CHAIN_PLAYERS] = {
     "README.md",

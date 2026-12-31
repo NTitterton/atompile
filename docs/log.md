@@ -5281,3 +5281,7 @@ Collected [all choices](../reports/neighbor-choices.json) twice on the Spark, re
 ## 2026-12-31 · Run a custom repair through the released players
 
 The [source example](launch-repair.md#choose-one-tooth-with-a-trained-player) failed before inference because the JSON field `draft` did not match the Python parameter name `word`. Reproduced the failure in a test, then passed the two fields explicitly. Kept the exact input schema and checked hexadecimal and Boolean inputs, missing fields and excess fields. Ten tests passed. Ran the synthetic request on the Spark with GPT-OSS-120B and the anonymously downloaded Start Players. All 48 scores were finite and the unique maximum was action 31. The [release guide](release-1.0.md#sending-a-new-gear-to-start-players) includes the one-line correction for the tagged source.
+
+## 2026-12-31 · Prepare a CPU reader and an independent model check
+
+Append new question IDs after the 656 original drawings. Keep their unedited starts separate from answers. Save the tooth indices and contrast coordinates of all 336 local terms and test that they sum to the fitted estimate. Use separate splits for observed and shifted feedback. On synthetic data the table reader recovered all 25,088 original and alternative rows and 49,152 designer and tester decisions. The model reader matched the batched decoder and every tested single edit. The real tables and adapters still need a complete replay.
