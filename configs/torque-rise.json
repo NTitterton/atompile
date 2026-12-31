@@ -1,0 +1,72 @@
+{
+  "version": "torque-rise-1",
+  "question": "Can one predetermined motor command start the six-carbon repair from its unloaded angle in both directions without a positioning fixture?",
+  "primary": "both-34-042",
+  "controls": [
+    "both-33",
+    "free-92",
+    "ring-94"
+  ],
+  "baseline": "step",
+  "candidate": "rise42",
+  "matched": "wait21",
+  "profiles_ps": {
+    "step": {
+      "wait": 0,
+      "rise": 0
+    },
+    "wait21": {
+      "wait": 21,
+      "rise": 0
+    },
+    "rise42": {
+      "wait": 0,
+      "rise": 42
+    },
+    "rise21": {
+      "wait": 0,
+      "rise": 21
+    },
+    "rise84": {
+      "wait": 0,
+      "rise": 84
+    }
+  },
+  "interval_ps": 0.5,
+  "rule": "At each 0.5 ps boundary set the torque magnitude to the value of the specified linear rise at the interval midpoint. Hold for 0.5 ps, including both impulses on each integration step. A zero rise reaches full torque immediately after the wait. Reverse only the sign. No feedback or change of starting position.",
+  "impulse": "Match wait21 and rise42 over 672 ps. Use full torque for the remaining time. No extra time, energy allowance or peak torque.",
+  "torque_pN_nm": 535,
+  "nominal_pN_nm": 1070,
+  "duration_ps": 672,
+  "starts": [
+    "cold_forward",
+    "cold_reverse"
+  ],
+  "steps_fs": [
+    5,
+    1.25
+  ],
+  "attempts": 1280,
+  "repeats": 1,
+  "accounting": "Use original cold torque checks and brake, rated at 1070 pN nm. Multiply each angular increment by the command during that step. Sum signed and positive input separately. Charge any loss of stored energy on top of positive input. The supply cap remains 80 eV. Count slip, clearance, support, speed, ratio, phase, work and budget failures, including incomplete trajectories.",
+  "measure": "Primary comparison is rise42 versus step for cold starts of both-34-042 passing both integration steps. Compare rise42 separately to wait21. Report individual gains and losses, positions working both ways, minimum mean braking torque if all pass and torque with misses worth zero. Compare matched passes separately. Show both other rise times on every drawing.",
+  "evidence": "All four drawings share their surface teeth and differ internally. Match the original launches with unit gains. Check equality of both traversal records including trace digests. Carry over the other 96 starts unchanged. A combined pass requires all 128 starts and all eight earlier static passes. Keep this separate from steady torque and from a prepared angle. No inference about fatigue, flexible motion or lifetime.",
+  "sources": {
+    "configs/start-angle.json": "c5276dcc4ba8caf063ea8cd769801909044978b6c5b5126297d064dac9be80e4",
+    "reports/start-angle-plan.json": "8e67b1bedbf3d0ba6fd9b83025e73efbd27b404b5a771fa33370e61a90f868ae",
+    "reports/exchange-drive.json": "4c9549b8a8e903e7a47be542a91aea9645f8cf012cb34065e82affd1c1ae4120",
+    "src/atompile/start_angle.py": "df121ee3c8e284d1b232bf3a41b451ea8fe6fadba672170f8a8b123bf701f7b1",
+    "src/nanollm/workshop/start_angle.py": "1a46d5108730530bc0bf9535f97d3932500ce9049573a815ad0a7e22f663b261",
+    "scripts/workshop/start_angle.py": "5839ba61be9cde24d3274f6e40c02fce54fc1e7063d5375891f343c210c2ff0f",
+    "src/nanollm/transmission/governor.c": "8800ac439f06b9e160378618e0ec1e5304083c58126fe3ea05b9a76bc66a202f",
+    "src/nanollm/transmission/governor.py": "90c09480922d579e37dac21a4669519a8012be498f150cea55d8e904f78cf3fa",
+    "src/nanollm/transmission/coupled.py": "4215b27201f53fa29a7ba79045fbee1d11c422780416df1a779f007552b4b7a0",
+    "src/nanollm/transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+    "src/nanollm/transmission/chain.c": "db91ddeb197da8a6045ea151f9184a7b6478a28c52963f2a2ea212eab748589a",
+    "src/nanollm/mechanics.py": "b1f545ad4940f39dad5a312ea46db8950f4884b28796919ab7a28fbb275505e5",
+    "src/atompile/brake.py": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+    "src/atompile/motion_trials.py": "4fbaa39ba3e124e47b3e564e2b10fd17732e88a592046f190f29c6baf13bea09",
+    "src/atompile/service_motion.py": "bcf4e94825efd19d522dde62fbb69d6b142512c55a917b09666b42f5fe85d00a",
+    "src/nanollm/workshop/five_loads.py": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8"
+  }
+}

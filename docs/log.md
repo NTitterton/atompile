@@ -5201,3 +5201,7 @@ The [new example](../examples/benchmark/learn_launch.py) uses only PyArrow and P
 ## 2026-12-31 · Repeat Reply Designers from the exported adapters
 
 The Spark [replayed](../reports/reply-designers-replay.json) the [export](../reports/reply-designers-export.json) with GPT-OSS-120B. Two full runs with the exported weights reproduced 11,520 choices and 8,309,760 logits on 960 requests. Both prompts used their original controls, weights, encodings and prior. Rechecked the two training branches on 1,024 training requests. Passed 126 targeted tests. The 61 files total 331,218,739 bytes before the Hub manifest.
+
+## 2026-12-31 · Set a motor command before testing the repaired gear
+
+Use [Rise 42 against Step](torque-rise.md) on move 42 as the primary comparison. Also compare with a 21 ps wait at the same total impulse. Keep the unloaded starting position, 672 ps deadline, 535 pN nm motor limit, brake and 80 eV supply limit. Two unit commands in the existing governor reproduced all 134,401 forward and 537,601 reverse trajectory rows from the constant motor on the Spark. We tested variable commands on separate small fixtures and checked 110 tests. Two require the pending study results. The runs on the four selected drawings have yet to start.
