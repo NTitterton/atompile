@@ -77,6 +77,19 @@ Reuse the drafts and four proposals from the matching reports. These are the pur
 
 Count wins separately at each step. For the intersection score a start passes only if both timesteps succeed. An additional check requires no loss at either step and at least one *same* newly recovered start at both. These checks guard against a repair that wins only because the screen misplaced a failure. They describe short rigid-body simulations on one gear family.
 
+## What worked before repair?
+
+The [two passes](../reports/protected-initial.json) on the [same drawings](../reports/protected-drawings.json) agreed on 262,144 starts. **216,224 passed**. The median gear passed 106 out of 128, with a range of 87 to 116. Every gear has at least twelve failures. Which of those can be fixed without losing a working start is still an open question.
+
+| Initial motion | Forward speed | Reverse speed | Forward torque | Reverse torque |
+| --- | ---: | ---: | ---: | ---: |
+| Moving | 32,768 | 32,768 | 28,301 | 25,885 |
+| From rest | 32,222 | 31,723 | 21,126 | **11,431** |
+
+Each cell counts successes in 32,768 launches at 20 fs. The reverse torque start from rest was the hardest. The trained tester focused on reverse torque while moving. These outcomes measure different things. A common failure in an original drawing can give the tester very few working starts to challenge after an edit.
+
+To recover the table from the [initial masks](../reports/protected-initial.json.gz), group the pass bits by their positions modulo eight. In order they cover positive and negative speed while moving, speed from rest, torque while moving and torque from rest.
+
 ## Repeat the experiment
 
 Start in the repository root with the [native libraries, training requirements](../AGENTS.md#checks) and the [launch fields](neighbor-repairs.md#reproduce-the-experiment). Set `FIELDS` to the Indexed Motion cache, `RUNS` to an empty working folder, `NET` to the original [centered adapters](three-repairs.md#fit-the-centered-adapters) and `TRAINED` to the protected adapters above. Use the same checkpoint root `CK`. The commands use `validate` and `verify` for existing files. When generating new files, use `draw` before `validate` and `record` before each new `verify`.

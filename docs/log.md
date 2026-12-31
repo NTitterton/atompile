@@ -5445,3 +5445,7 @@ A [synthetic example](protected-starts.md#repeat-both-finer-checks) passed a rep
 ## 2026-12-31 · Every uniform replay matched the original weights
 
 We reran 576 uniform-opponent updates and checked every score batch. Training against [only reverse moving torque](one-challenge.md#did-we-reproduce-the-original-training) for the same budget repaired 67, 64 and 63 of the 512 training drafts. Forty-five checks passed with only the protected submissions pending.
+
+## 2026-12-31 · Every protected draft has room to improve
+
+Recorded the original 2,048 gears twice in opposite orders on the Spark. All 262,144 launch results agreed, including 216,224 passes. Before any repair, reverse torque from rest passed 11,431 times in 32,768 attempts. The moving reverse torque start preferred by the learned testers passed 25,885. Both orders of input reports are now pinned before submitting proposals.
