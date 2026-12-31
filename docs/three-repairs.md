@@ -106,6 +106,22 @@ For centered self-play, **39 of 242 accepted edits** stopped looking like improv
 
 Both passes over the [392,704 estimates](../reports/three-repairs-steps.json.gz) matched on the Spark. Of 196,352 starts on 1,534 distinct drawings, 3,532 changed status between the smaller steps. Requiring both steps changed 7,829 statuses relative to the 20 fs screen. The [full report](../reports/three-repairs-steps.json) keeps every policy and round. All three estimates use rigid teeth.
 
+## Did direct forces change the decision?
+
+**All nine attempts still left the first draft in place.** The three policies tested four distinct changes. The first two proposals were common to all three. On the last attempt the centered ensemble changed a different tooth from the other policies. Neither choice produced a net gain, even though each fixed several failures.
+
+| Attempt | Drawing | Passes on the grid | Passes with direct forces | Gained | Lost |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Initial | `1300302023201233` | 109 | 107 | — | — |
+| First, all three | `1300302013201233` | 102 | 101 | 5 | 11 |
+| Second, all three | `1300302033201233` | 106 | 106 | 7 | 8 |
+| Third, local pairs and original self-play | `1300300023201233` | 105 | 107 | 5 | 5 |
+| Third, centered self-play | `1300302003201233` | 102 | 107 | 6 | 6 |
+
+Passes require both 5 fs and 1.25 fs. Gains and losses compare direct results with the initial drawing under the same starting conditions. The grid estimates rejected both third proposals by several starts. The direct calculations brought both to a tie. Each proposal still falls short under the [stricter rule](protected-starts.md) of keeping every previous pass.
+
+Across all five drawings the grid and direct calculations agreed on 622 of 640 starts. The grid missed 11 successes and counted seven failures as successes. The two step sizes disagreed on 19 direct outcomes. The Spark repeated all [1,280 direct launches](../reports/three-repairs-direct.json.gz) in reverse order. The [comparison](../reports/three-repairs-direct.json) covers only the first draft chosen in advance. It cannot rank these three policies on the other 127.
+
 ## Fit the centered adapters
 
 Use the [training environment](../AGENTS.md#checks) and the [original launch cache](launch-repair.md#train-and-independently-replay-the-losses). Use a fresh output directory in `RUNS`. Set `CK` to the parent of the local checkpoint and `PREFIX` to the same activation directory used in the earlier comparison. Check the Git revision first. The loader verifies source and input digests.

@@ -5597,3 +5597,7 @@ The public reader and writer retain four separated configurations, all 256 compa
 ## 2026-12-31 · Give each answer a turn at every letter
 
 On the original public questions the model predicted failure on every launch. We will test whether six cyclic presentations, with scores aligned to the physical choices, let the base model recognize passes and failures. Before evaluating any new scores we checked the layouts of all 2,304 text prompts. A half turn reproduces every old reordered prompt. The Spark also verified the original tokenizer, source versions and 27 adapter fingerprints.
+
+## 2026-12-31 · Two ties changed different starts
+
+The Spark ran 433,440,000 direct integration steps per traversal. Both orders reproduced all 1,280 outcomes. On 640 starts requiring both steps, 18 classifications differed from the grid. All nine attempted edits on the first draft were still rejected. The two different third proposals traded five for five and six for six. 27 checks passed.
