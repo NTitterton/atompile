@@ -1,6 +1,6 @@
 # AtomBench transfer tests
 
-[Public practice](atombench.md) measures seven skills on familiar machines. These two tests ask whether a player can use one proposed edit on **new drawings**. Each study has its own target and measurement budget. Keep the results separate.
+[Public practice](atombench.md) measures seven skills on familiar machines. These tests ask whether a player can use one proposed edit on **new drawings**. Each study has its own target and measurement budget. Keep the results separate.
 
 | Test | New starting drawings | Legal edits per drawing | Main comparison |
 | --- | ---: | ---: | --- |
@@ -106,6 +106,10 @@ The [Neighbor Repairs supplement](neighbor-repairs.md#play-the-512-follow-up-que
 One improved launch cannot compensate for a broken one on this task. The [2,048 Preserve questions](protected-starts.md#try-the-preserve-questions) use fresh drawings and the Launch action numbering. Every answer gets one edit and one point at most. An unchanged total gets zero. This is a separate follow-up and leaves the 1.0.0 scores intact.
 
 To [grade a submission](protected-starts.md#try-the-preserve-questions), run `PYTHONPATH=src python examples/benchmark/preserve_play.py score answers.jsonl` from a current checkout. Use `verify` to reproduce 50 reference scores and the maximum of 1,078 wins. The [historical screen](protected-starts.md#did-self-play-protect-more-starts) measured all 48 replacements per gear at 20 fs. This score refers to that screen even if a finer test changes an individual grade.
+
+## Inspect a proposed change
+
+[One Inspection](one-inspection.md#try-one-inspection) gives you 128 original starts on each of 2,048 new drawings. As a tester you get one check per proposed edit. Catch a start that used to work and now fails. As a designer you get one edit. Make another start work while keeping every previous success. The same set of drafts supports both roles.
 
 ## Evidence and reuse
 

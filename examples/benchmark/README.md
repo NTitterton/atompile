@@ -21,6 +21,10 @@ The source drawings derive from Tom Moore’s [Diamond Machine Parts](https://gi
 
 [Learn which tooth to change](../../docs/atombench-transfer.md#learn-a-repair-rule-from-one-training-file) from AtomPile and submit all 128 choices to the launch grader. The [learner](learn_launch.py) only needs PyArrow and two input files.
 
+## One Inspection
+
+[Export the two sets of questions](../../docs/one-inspection.md#try-one-inspection) with [inspect_launches.py](inspect_launches.py). Read a gear and 128 original launch results. You can propose a repair or predict where each proposed edit will break a good start. This extension has its own scores.
+
 ## Try it yourself
 
 Open [practice.html](practice.html) in a browser from your checkout. You can also [download the single file](https://raw.githubusercontent.com/NTitterton/atompile/main/examples/benchmark/practice.html) and open it locally. It contains the two public question lists. It has no model predictions or answer key. The page does not send responses to any service.

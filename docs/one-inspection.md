@@ -177,6 +177,32 @@ python scripts/workshop/inspection_players.py check --plan "$PANEL" --picks "$PI
 
 For a fresh run, record the nominations with `inspect_players record` before `verify`. The final CPU check reproduces the decisions from the scores without opening any repaired launch results.
 
+## Try One Inspection
+
+The [question exporter](../examples/benchmark/inspect_launches.py) runs with Python and a checkout. Use a new output directory for each role. The 1.0.0 AtomBench scores are unchanged.
+
+```sh
+export PYTHONPATH=src
+play=examples/benchmark/inspect_launches.py
+python "$play" show tester 0
+python "$play" export tester test-starts
+python "$play" export designer change-cuts
+```
+
+Each `questions.jsonl` has 2,048 independent prompts. Use one response per line and copy its `id`. Don't consult other drawings, reports or simulations when answering. The three possible readings for an original start are 0 for failed, 1 for passed with little margin and 2 for passed with reserve. No outcomes after an edit appear in the questions.
+
+* A designer returns a single legal edit such as `{"id":"inspect.designer.0000","move":14}`. Number edits from 0 through 47, ordering by tooth and then by replacement digit. Skip the digit already present.
+* A tester returns `id` and a `checks` array of exactly 48 integers. Each selects a previously passing start from 0 through 127 for the corresponding edit. You may reuse a start. An originally failed start earns zero. Missing, invalid and duplicate answers cannot reduce the denominator.
+
+The source, downloaded 1.0.0 wheel and downloaded grader produced the same two files. These are their SHA-256 digests.
+
+| Role | Bytes | Digest |
+| --- | ---: | --- |
+| Designer | 2,177,024 | `87692a77bd2ed5007a04cd2e9b68badfba621dddd1a28aae3709b5429630423b` |
+| Tester | 2,451,456 | `1593cec017b2ee851a873caba30f917c39f68f728aacfe2ffd966659eab7227c` |
+
+The exporter works before any answers are available. Grading and the replay of recorded players require the subsequent measurement releases.
+
 ## Grade all proposals
 
 The primary measurement is **the fraction of all 48 edits on which the inspector catches a loss**. Each draft supplies one paired difference between the self-play ensemble and the margin-aware ridge rule. A draft with no possible losses contributes zero. The [grader](../src/atompile/inspection_results.py) resamples all 2,048 draft differences as whole units 10,000 times. The interval covers the middle 95% of those means using the registered empirical quantiles.

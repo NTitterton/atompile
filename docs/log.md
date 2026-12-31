@@ -5813,3 +5813,7 @@ All 17 records matched in a new calculation on the original four-cut self-play n
 ## 2026-12-31 · Open the cutting experiment offline
 
 The [cutting gallery](https://github.com/NTitterton/atompile/releases/download/gallery-cuts-20261231/gallery.zip) includes all 453 combinations, the 11 original force tests with eight loads each and 207 exportable drawings. Downloading the ZIP and its checksum without credentials on the Spark matched both local builds from 69df5c0ca736e17e3ddff3d4fa3f40dcf9c78af4. The release remains a preview and the stable release still points to 1.0.0.
+
+## 2026-12-31 · Ask one question about each proposed repair
+
+The new AtomBench transfer questions cover 2,048 drafts and 98,304 possible edits. The project checkout and the two downloadable 1.0.0 Python archives reproduced both exports with the same digests in isolated runs on the Spark. The questions contain only the original readings.
