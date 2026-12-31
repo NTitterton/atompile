@@ -5301,3 +5301,7 @@ Require the same [starts to pass across five brake settings](cut-loads.md). Keep
 ## 2026-12-31 · Center the same logits before applying the correction limit
 
 The first self-play seed placed 21,636 of 24,576 residuals within one percent of their limit. We saw this in the [submitted scores](../reports/neighbor-choices.json) while alternative simulations were running. Centering 48 logits at a time cut this to 1,000. Registered the [exploratory choices](../reports/repair-centering-choices.json) before inspecting any alternative results. The new ensemble differs from the original on 69 drawings. Keep the published comparison, proposals and refinement list fixed.
+
+## 2026-12-31 · Give each designer three applications of the one-step policy
+
+[Register the new panel and its primary comparison](three-repairs.md) before inspecting the Neighbor Repairs grades. Reuse the earlier 512 training groups. Apply the same subtraction of the within-drawing mean during supervision, the reference calculation and self-play. The optimizer and seed loops match the published run. Checked the vanishing shared gradient and the single-start correction bound with paired synthetic logits. Keep each new draft at least seven substitutions from any rotation of another, so three edits on each side cannot meet.

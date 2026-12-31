@@ -1,0 +1,104 @@
+{
+  "version": "three-repairs-1",
+  "question": "Can removing a common shift during training improve a repeated one-tooth repair? How much does revising the design after each measurement help?",
+  "stage": "Before inspecting results of Neighbor Repairs and after the post-fit offset diagnostic on ungraded submissions. No alternatives from the new panels enter training.",
+  "design": "Re-use training groups, out-of-fold estimates, legal logits, last-layer rank-16 LoRA adapters and supervised and game schedules exactly. Change one operation. Remove the mean of all 48 legal logit differences for each individual training question before applying tanh. Use the same operation when calculating the supervised anchor and when decoding these models. Keep the same uncentered tester rule.",
+  "train": 512,
+  "seeds": [
+    2731503,
+    2731504,
+    2731505
+  ],
+  "supervision_epochs": 4,
+  "game_epochs": 6,
+  "correction_limit": 0.5,
+  "draw_seed": 260105281,
+  "random_seed": 260105282,
+  "new": 128,
+  "minimum_distance": 7,
+  "edits": 3,
+  "choices": 48,
+  "load_pN_nm": 925,
+  "starts": 128,
+  "step_fs": 20,
+  "refine_fs": [
+    5,
+    1.25
+  ],
+  "methods": [
+    "neighbors",
+    "table",
+    "fixed",
+    "random",
+    "original",
+    "recenter",
+    "supervised",
+    "uniform",
+    "league"
+  ],
+  "primary": [
+    "league",
+    "original"
+  ],
+  "controls": [
+    [
+      "league",
+      "neighbors"
+    ],
+    [
+      "league",
+      "recenter"
+    ],
+    [
+      "league",
+      "supervised"
+    ],
+    [
+      "league",
+      "uniform"
+    ],
+    [
+      "neighbors",
+      "fixed"
+    ]
+  ],
+  "direct_methods": [
+    "neighbors",
+    "original",
+    "league"
+  ],
+  "direct_index": 0,
+  "eligibility": "Reject earlier tested or proposed drawings under any rotation. Exclude every one-tooth alternative of the 656 Start Repairs drawings and the 512 Neighbor Repairs drawings, all 6656 initial search entries and the new 6144 Cut Order candidates. Include all 17619 balance exclusions. Accept only if all first edits are allowed and no orientation lies within six edits of another new parent. Each policy also skips any later trial within a previously excluded rotation class or already tested on its own trajectory.",
+  "inference": "One common GPU prediction per distinct model input first encountered in the trial. Reuse the same prediction on later visits by any policy. Sort by word. For forward passes use fixed groups of sixteen, padding the final group by repeating the first real prompt in that group. No padding enters scores. Reuse exact decisions at a stationary drawing within a path. A new action must be untried. Measure the distinct new proposals, then keep only a strict increase of successes. Report paths and masks for every round. The fixed rule computes scores once from the original draft and follows the original order of substitutions, skipping positions it has already changed. Break ties by tooth then new cut. Use independent reproducible random priorities per draft and round. Stop a path if there is no untried legal repair and carry its last grade forward.",
+  "timing": "Commit the 128 words. Publish each set of proposed alternatives before their launches. Never use grades from a different candidate to make a decision. Charge one simulation to each path, including duplicate proposals across methods. Test only the observed reports. Shorter steps evaluate the same proposed and final drawings. Do not reselect outcomes. Report signed differences from the original measured parent, which can be negative at finer resolutions.",
+  "interval": "Percentile limits of paired mean differences of gains. Draw entire parent groups using the Neighbor Repairs algorithm. Report all three rounds. Only the final comparison of centered training minus original self-play with the 20 fs screen is primary.",
+  "sources": {
+    "configs/neighbor-repairs.json": "882c6f32d56a55fac619014d5048fd0eed85453f2790a080650dbbca50ab9812",
+    "reports/tooth-neighbors.json": "fcf2e3c05d59298dff871c1336f61feb0a50b0d93896a2c3b7ffcdcd4ef7a213",
+    "reports/neighbor-fit.json": "9d06052bd9928db4b204864e4501c5a3628427902d7089cee2ce8c70b9096246",
+    "reports/neighbor-drawings.json": "4d09f6110d97dbd431134154352aec8a544c3b31ddc0f7203faf2e59bc37ee66",
+    "src/atompile/tooth_neighbors.py": "8d8886e88038e9e7944f017881380e90e13757d4ad0c954619791a3f8a6edc2f",
+    "src/atompile/neighbor_panels.py": "c9b7b1bc6eb739d025c644b1eba85f7e5c4e2fc3022bd95d39afed3f88e9cf39",
+    "src/nanollm/workshop/neighbor_fit.py": "b3103890a88ed1fc57922248a6b42b9c17e6810c0e2c80fd362685c9f252a2cf",
+    "src/nanollm/workshop/neighbor_loss.py": "86952c69453f564ee2915d651e5b56efbb765a5e1516a99d1e88bc2ad691afe8",
+    "src/atompile/neighbor_actions.py": "3e301bfb1efe402429b0a5288a560827dd6814fd8219fc3899b9b617877506ce",
+    "src/atompile/neighbor_results.py": "c8d949863d22d9bef593554c1e48c44619959bc5b58eb542697daeccb2296344",
+    "src/nanollm/workshop/neighbor_players.py": "029889182513d44bf964247499edfa3fde563b04b9cd5ce6d685838c2731371e",
+    "configs/repair-centering.json": "a806bd00106f56a039676763bfb74c6bb090b02b3603e40cf15597a75de8ecf8",
+    "reports/repair-centering-choices.json": "269a9293472b7089297b8741efab719eb16b10d8265e0e2a764ab7bab3139f80",
+    "src/atompile/repair_centering.py": "c9240ab9bd5bce6fd67ca54882bb0ff31258c1cbf1bae819889ee5f958474e4d",
+    "configs/cut-order.json": "35ba398a727194a1ab26ebe913d9d34dd60cc62c603fe5d8386d708b8d711ade",
+    "reports/cut-candidates.json": "b1e8667c355cbd98ab7fbb3992fc8c140f01ea24de460ff935800740cd3d3c1d",
+    "configs/launch-repair.json": "99f4de3589c384bfd2510bef5e114bcb81ce4371305fd76c2c349af4a5c227ed",
+    "reports/launch-repair-plan.json": "1431bf8f44e3cd6158a7782db53b1a26d694f75f56ef6172764fc9d7adce1421",
+    "reports/launch-training.json": "7296c87b2a8ef0e8e28c98c6336a71740839980a667ea3e6046a3c857677a973",
+    "reports/launch-tokens.json": "1222adc93fa4406dcc034161a153329375c0a1300b4ec31e8ae772a1eec3ec78",
+    "reports/motion-search.json.gz": "dc961ec07b651ce034030f22d4d1565d1e54fdca1a87f739309d0c2057f9c1ab",
+    "src/nanollm/workshop/launch_fit.py": "b18e02d9d5362e2751df1224fe5ce8aa48945ec260d364a4cbe653d0a595963b",
+    "src/nanollm/workshop/launch_audit.py": "4dfa13d0c4a8a445bf4ea96cf4cd6320317be21acb7d987a6f974974ee9e11b7",
+    "src/nanollm/workshop/launch_players.py": "b79257d57e4834758831018c226522d8142a79aef91c437e3267c50d4e622f75",
+    "src/nanollm/workshop/neighbor_trials.py": "fc2fa060803d7eedba2364130359516d264bd81a0381479348051445293d173d"
+  },
+  "model_arms": "Original uses the three Neighbor Repairs self-play weights and their original decoder. Recenter applies the diagnostic readout to the same weights. Supervised, uniform and league use the three new seeds after supervision, fixed-opponent updates and simultaneous self-play, respectively. Every ensemble uses the arithmetic mean of log probabilities. Re-use the same geometric rule for each. At any step exclude illegal actions only after computing the 48-action distribution.",
+  "recheck": "Use direct contacts on the complete trajectories of the first accepted draft for neighbors, original and league. On all 128 drafts recompute both finer estimates for every unique drawing tested by any policy. Report the final installed trajectories unchanged, regrading every candidate with respect to the originally installed parent, and separately count stepwise disagreement in acceptance."
+}
