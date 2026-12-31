@@ -113,6 +113,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | [Does the adversary need to learn?](one-challenge.md) | Compare self-play to practicing against the one condition that all three testers preferred in training. |
 | [Does asking for protection change the choice?](keep-every-pass.md) | Change ten tokens while holding the observed launches, marker positions, weights and estimates fixed. |
 | [Can a repair preserve every working start?](protected-starts.md) | Make one edit on each of 2,048 new gears. Compare a conditional estimate and a GPT-OSS-120B designer against a tester that can expose lost starts. |
+| [Which single start should we inspect?](one-inspection.md) | Given the edit and the original observations, try to expose a broken start in one test. |
 | [Three successive repairs](three-repairs.md) | Let nine policies change the same gears over three rounds. Test whether centering the correction during training helps. |
 | [Choosing teeth for motion](indexed-motion.md) | The [earlier pattern](mixed-teeth.md#did-the-irregular-teeth-help-the-gears-turn) passed 103 starts to the uniform gear’s 111. The [motion search](indexed-motion.md#did-the-irregular-teeth-help) predicted 119 passes for a different irregular pattern. Direct simulation confirmed 118. |
 | [Using a repair rule to choose every tooth](cut-order.md) | Rank a space of 4,294,967,296 possible gears. Test the same number of proposals with nearest pairs, single teeth and random choice. |

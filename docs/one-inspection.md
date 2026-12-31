@@ -1,0 +1,48 @@
+# Which start should we check after a repair?
+
+An engineer shows you a proposed change to a gear. You have time to rerun one previously successful launch. Which launch is most likely to fail now?
+
+The [earlier tester](one-challenge.md#did-learning-a-challenger-help) always preferred reverse motion under torque. It made that choice before seeing the proposed change, then got to check all sixteen opening positions under one condition. Here the tester sees the proposed edit and can inspect **one opening under one condition**. A failed check proves that something broke. A successful check cannot certify a safe repair.
+
+## What can we learn from the published repairs?
+
+We fitted simple rules on the [original 512 training gears](launch-repair.md). For development, we used the 2,048 [Preserve drawings](protected-starts.md) and every one of their 48 one-tooth edits. Those results were already public. This comparison helps choose what to train and measure next.
+
+Of **98,304 changes**, 95,775 broke at least one working start. Every tester gets the 128 starts of the original drawing and one chance to catch a failure per proposed edit. We count all 98,304 proposals, including the 2,529 on which there is nothing to catch.
+
+| How to choose one working start | Proposals caught | Rate |
+| --- | ---: | ---: |
+| Uniform draw from the original passes | Expected rate | 4.41% |
+| Highest average risk over the 48 possible edits to this gear | 18,758 | 19.08% |
+| Learn which start is at risk for this tooth and substitution | 47,876 | 48.70% |
+| Also distinguish passes with little margin | 48,837 | 49.68% |
+| Fit a correction using the drawing and pass flags alone | 50,434 | 51.30% |
+| Fit the correction with margin flags too | **51,178** | **52.06%** |
+| Choose after seeing every answer | 95,775 | 97.43% |
+
+**The proposed substitution matters.** The rule that sees the proposed tooth, old cut and new cut caught 29,118 more regressions than averaging the risks over the options on the same gear. It can do this with a table of counts. The test still missed more than half of all proposals with that rule. We have yet to see if a trained tester can improve the stronger corrected rule on new drawings.
+
+### Which starts were vulnerable?
+
+The original [motion screen](../src/atompile/motion_search.py) records an extra bit for passes with more margin. For that bit to be set, clearance must reach 0.685 in units of the contact diameter, support must stay at or below 7.8 nN, and the late speed under torque must be within 9% of the target. These are measurements on the original gear. We use the ordinary pass rule on the proposed edit.
+
+The Preserve drawings contained **11,094** working starts that missed the tighter standard. Across the 48 possible changes, 93,313 of 532,512 such starts broke (17.52%). The other 205,130 working starts broke on 361,980 of 9,846,240 changes (3.68%). The counts share gear designs and are descriptive. The tester still needs to know which edit is proposed to make good use of the flags.
+
+### How we estimated risk
+
+1. For each opening, condition and change of cut at a fixed tooth, count the working starts and how many subsequently failed. Include the reverse reading of the opposite substitution. The recorded status of the starting end travels with the example. Crossing from a larger to a smaller margin alone never counts as a broken start.
+2. Estimate risk by dividing losses by the number of eligible starts plus three. For the two margin classes, pull each class estimate toward the pooled risk by adding 20 observations at that rate. Choose the largest risk among working starts. Ties go to the lower index, with conditions numbered fastest.
+3. Ask which starts are especially vulnerable on this particular draft. For each working start, compare its loss frequency across all 48 edits to its average estimated risk. Add 0.025 to both and take the log ratio. Give failed starts a zero target. Fit ridge regression with an intercept and penalty 25 to these 128 values. The inputs are one indicator for each possible digit at each tooth, the pass mask and optionally the margin mask. Multiply each substitution risk by the exponential of the predicted correction clipped to [−4, 4] before choosing the start.
+
+We tried several degrees of pooling, both differences and log ratios, three ridge penalties and five multipliers. The [development report](../reports/inspection-pilot.json) includes the entire comparison, including the settings that reduced accuracy. Its `oracle_log_ratio` diagnostic uses measured outcomes to explain how errors in the correction matter. It is excluded from prediction. All fits and scores above refer to rigid 20 fs launch estimates at a brake rating of 925 pN nm.
+
+## Replay the development comparison
+
+Use the [CPU environment](../AGENTS.md#checks). The [reader](../src/atompile/inspection_history.py) checks the original compressed measurement files and the 2,330 recorded strict wins, then fits the [risk tables and corrections](../src/atompile/inspection_rules.py). Set each BLAS library to a single thread for the published comparison.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+python scripts/workshop/inspection_history.py verify
+```
+
+Use `record` in a clean output directory before verifying a new calculation. These data will be training examples for the next players. Those players cannot be judged on the old Preserve questions as an unseen benchmark. The original scores and public 1.0.0 release stay fixed.

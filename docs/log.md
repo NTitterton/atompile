@@ -5717,3 +5717,7 @@ The Spark loaded the 12 released GPT-OSS-120B adapters and original model for bo
 ## 2026-12-31 · Fix the Neighbor Players cross-check before publication
 
 The first index build mistakenly treated the model card as a dataset source because the filenames shared a prefix. The reader now compares all nine shared sources by role and continues to verify each card against its own package. Integration tests resolve an archive on either configured volume. The Spark passed 64 checks including the full staged Neighbor Players release. Three await later exports.
+
+## 2026-12-31 · Use the proposed change to choose a revealing start
+
+In a retrospective comparison of 98,304 edits, expected random detection was 4.41%. A substitution table identified 47,876 losses and a tuned margin-aware correction found 51,178. We used the 512 earlier training cases to fit and the public Preserve outcomes for development. Both calculations reproduced the same report. The Spark passed all 33 focused checks.
