@@ -5393,3 +5393,7 @@ Teams started the final turn with 131 distinct unscored inputs. All 1,152 [attem
 ## 2026-12-31 · Reserved a new 2,048-gear test
 
 The [new panel](protected-starts.md#make-one-promise) excludes all earlier drawings even under rotation. A radius-four check also excludes any gear reachable in three edits from the previous panel, including its last attempted drawings. Nineteen checks passed and four await new measurements or draws.
+
+## 2026-12-31 · Verified 100,352 new drawings under rotation
+
+The [new drafts](../reports/protected-drawings.json) and all 48 alternatives on each have 100,352 distinct rotation classes. We rejected 168 proposals near the earlier three-turn study, ten near accepted parents and fourteen for other exclusions. Two draws agreed exactly. Twenty checks passed and three await results.
