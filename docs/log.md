@@ -5193,3 +5193,7 @@ Published [Start Repairs](https://huggingface.co/datasets/nicktitterton/atompile
 ## 2026-12-31 · Learn the reference repair from scratch
 
 The [new example](../examples/benchmark/learn_launch.py) uses only PyArrow and Python to learn 192 edit scores. On the Spark a fresh anonymous reader downloaded the 1,686,119-byte training table from Start Repairs with a 3 MB limit. In a separate directory with just the learner, that table and the ungraded questions, it reproduced all 128 answers byte for byte. The strict grader saw 88 improvements, 15 ties and 25 losses. Accepting only improvements gained 680 starts and lost 255. See [the worked example](atombench-transfer.md#learn-a-repair-rule-from-one-training-file) for the first move and its direct contact check. Ran 34 targeted tests.
+
+## 2026-12-31 · Repeat each push from an identical heated state
+
+[Stock’s 7.215 millidegree change](same-temperature.md#how-much-came-from-the-drive) splits into 3.282 from the drive and 3.933 from the preparation on the first seed. A further halving with preparation fixed shifted it back by 0.851. None of seven observers changed a sign on any of the three gears. Even at 0.0625 fs, four of six loaded branches triggered the energy warning. These are selected states. The Spark completed 18 new drives and repeated their 324,000 steps in reverse order per gear. Samples and endpoints agreed exactly. Recomputed endpoint forces and energies, rescored the published samples and passed 101 checks.
