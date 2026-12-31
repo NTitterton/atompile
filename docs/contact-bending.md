@@ -33,6 +33,25 @@ The first three columns use the 150 Å spacing. The last column compares each fo
 
 Both Spark traversals produced identical [reference states](../reports/separated-gears.json.gz). The [energy and coordinate checks](../reports/separated-gears.json) passed. Repeating the minimization from the same initial shape tests numerical consistency. Another initial conformation could still find a different local minimum.
 
+## Where did the largest shifts occur?
+
+For a concrete example, start Move 42 in the middle alignment at position 1 going forward. Hold both hubs at the recorded angles. The most displaced follower carbon on Move 42 lies **0.714 Å** from its isolated reference. Fit Ring 94 on the same shaft at the same angle and its most displaced carbon lies **1.780 Å** from its own reference. Reverse the direction at that position and the order changes, 0.219 versus 0.200 Å.
+
+These are the mean maximum carbon distances on each follower, in Å. The last two columns compare each pair first and then summarize the differences. A negative difference favors less movement on Move 42.
+
+| Angles from | Alignment | Pairs of 32 | Move 42 | Ring 94 | Median difference | Move 42 lower |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Move 42 | Middle | 31 | 0.386 | 0.527 | −0.024 | 17 |
+| Move 42 | Unloaded | 25 | 0.341 | 0.415 | −0.020 | 16 |
+| Ring 94 | Middle | 29 | 0.374 | 0.430 | −0.005 | 15 |
+| Ring 94 | Unloaded | 26 | 0.450 | 0.537 | −0.027 | 15 |
+
+Move 42 had the smaller maximum on 63 of 111 pairs. The averages are sensitive to a few large differences. With Middle and the angles from Move 42, the mean difference was −0.142 Å, six times the size of the median difference. Looking across all follower carbons also changes the picture. For this group the mean RMS shift was 0.052 versus 0.057 Å. In the two groups with Ring 94 angles the mean RMS shift was slightly larger on Move 42.
+
+The [full comparison](../reports/contact-bending.json) includes 227 usable holds. The original gap check excluded 24 poses and the optimizer stopped outside tolerance on five others. All 227 passed the additional checks. In both spacings the energy balance closed to within 7 × 10⁻¹⁰ eV and the force balance to within 6 × 10⁻¹³ nN. The [per-pose readings](../reports/contact-bending.json.gz) repeated exactly in reverse order.
+
+The median excess energy was 0.0091 eV. In **16 of 227** cases the separated held shapes had *lower* energy than the two isolated reference shapes, by up to 0.0382 eV. Contact can take the optimizer to a different minimum. This limits how much movement we can attribute to reversible bending. The [starting shape experiment](contact-preparation.md) tests this directly by repeating the hold from another initial state.
+
 ## Repeat the comparison
 
 Use the [Peak Contacts tables](peak-contacts.md#inspect-a-held-contact) and the same [LAMMPS setup](peak-contacts.md#reproduce-the-contact-check) for both measured passes. Set `MANIFEST` to the trusted AtomPile manifest digest for that edition. Check your project revision before taking the report digests. During the force evaluation the engine translates both bodies by the same amount so the midpoint of their axes lies at the center of the simulation box.

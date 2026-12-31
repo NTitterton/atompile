@@ -5553,3 +5553,7 @@ We know the static force changes and the shift from the drawing when each gear s
 ## 2026-12-31 · Starting shape control
 
 Added a fixed-coordinate check of prepared gears and a second route into the same clamped minimization. Both preserve atom identities and the original checks. The simulator records the two traversals separately and requires identical coordinates when both produce a state.
+
+## 2026-12-31 · Carbon displacement after allowing the gears to settle
+
+Recovered 227 held pairs at both large separations and repeated the calculation in reverse order. Move 42 had a smaller maximum carbon shift in 63 of 111 matched poses. Sixteen holds retained negative energy differences relative to the isolated shapes. Keep the signs because the starting minimum may matter.
