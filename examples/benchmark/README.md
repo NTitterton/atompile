@@ -59,6 +59,12 @@ python score.py --control rule
 
 The included GPT-OSS example uses `sectors.2731503-league`. The [full comparison](../../reports/practice-scores.json) includes each seed separately.
 
+## Follow a choice across six orders
+
+Open [six-orders.html](six-orders.html) or [download a standalone copy](https://raw.githubusercontent.com/NTitterton/atompile/main/examples/benchmark/six-orders.html). It displays the correct answers. Try the questions first.
+
+Choose an event and a GPT-OSS player. Each row is the same physical option under six different letters. A diamond marks the model’s choice for that call. Select any call number and expand the prompt to see the exact inputs. The last column combines all six calls. To reproduce that player’s answers, [download the scores and pool them](../../docs/six-orders.md#test-a-model-with-all-six-orders).
+
 ## Guess a torque direction
 
 Open [guess-torque.html](guess-torque.html) in your checkout or [save a copy](https://raw.githubusercontent.com/NTitterton/atompile/main/examples/benchmark/guess-torque.html). The gear is already moving when the push begins. Does the torque turn it clockwise or counterclockwise? Choose once to see what the same gear would have done with no push or the opposite one.

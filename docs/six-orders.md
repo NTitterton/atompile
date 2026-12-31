@@ -74,6 +74,14 @@ On Exchange, trained designers benefited from pooling. The three self-play seeds
 
 The [sealed answers](https://github.com/NTitterton/atompile/commit/31c55d6b43cbaae7aa9484a784c7d8258ecc0422) preceded the [complete grades](../reports/six-orders.json). The source, 1.0.0 wheel and standalone AtomBench grader agreed on all 28 submissions on the Spark. The six GPU groups took 12,292 seconds combined across the two traversals. The same hardware ran both. The public questions and existing single-call results remain available separately.
 
+## Follow one option through all six calls
+
+[Open the offline comparison](../examples/benchmark/six-orders.html) from a local checkout, or [save the HTML file](https://raw.githubusercontent.com/NTitterton/atompile/main/examples/benchmark/six-orders.html) and open it in a browser. The file includes outcomes. Complete any [practice questions](../examples/benchmark/README.md#try-it-yourself) first.
+
+The page opens on `forecast.005`, the first failed launch in the published question order. It completed but missed the motion limits. The base model chose “unseated” in the original order. In that call it gave a pass only 3.6% of the probability among the six letters. After pooling the logits it gave a pass **96.1%**. Select a call number to see its exact question and measured result. Switch to **Exchange** to see how often moving a design changes the model’s choice.
+
+**Download player scores** exports every question in all six orders for the selected player. The file goes straight into the `pool` command below. The [builder](../scripts/workshop/order_atlas.py) checks every score against the original results. Run `python scripts/workshop/order_atlas.py` from the root to verify the page and its [receipt](../reports/six-orders-atlas.json). No network or GPU is required.
+
 ## Test a model with all six orders
 
 In the current checkout, the [external reader](../examples/benchmark/six_orders.py) works with Python 3.11 or newer and the standard library. Use new output files. The first command writes **2,304** prompts without answers. Only send the `prompt` field to the model, one at a time with fresh context.

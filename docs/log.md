@@ -5889,3 +5889,7 @@ Two Spark traversals of the [six orders](six-orders.md) agreed on 387,072 scores
 ## 2026-12-31 · Every forecast changed and the failure detector still missed a class
 
 [Pooling all six orders](six-orders.md#did-the-model-recognize-both-outcomes) changed all 28 players from predicting failure on all 96 launches to predicting success on all 96. Balanced accuracy stayed at 50%. Sectors self-play scored 0.5690 on Exchange versus 0.5634 for supervision and 0.1745 for the base. All 28 tests passed on the Spark. The source, release wheel and standalone grader agreed on all 28 submissions. A separate check matched all 92 entries in the three tables to the report.
+
+## 2026-12-31 · Inspect one forecast or download every call
+
+The [offline score comparison](six-orders.md#follow-one-option-through-all-six-calls) shows the six letter assignments, logits, selected options and outcome for any of 384 questions. The first failed launch went from 3.6% assigned to passing to 96.1% after pooling. The Spark browser test checked all 196 player and event combinations, 13 screen widths and six exact prompt texts. The 28 downloads reproduced every sealed submission digest. No network calls were made by the page. Thirty-six Python checks passed.

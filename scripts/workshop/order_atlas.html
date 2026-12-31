@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>AtomBench · Six orders</title>
+<style>
+:root {
+  color-scheme:light;
+  --page:#f4f4ed;--card:#fffffa;--ink:#132b29;--muted:#4b615c;--rule:#cdd6cd;
+  --accent:#036654;--deep:#103936;--lime:#cdf692;--rose:#9b3a19;--warm:#ffe1bf;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font:100%/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  background:var(--page);color:var(--ink);font-variant-numeric:tabular-nums
+}
+@media(prefers-color-scheme:dark){
+  :root{color-scheme:dark;--page:#101e1c;--card:#172925;--ink:#f2f7ec;--muted:#b3c8bf;--rule:#415551;--accent:#94dcc2;--deep:#203c38;--rose:#ffd3a2;--warm:#54371f}
+}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 clamp(.9rem,4vw,4rem) 2rem;max-width:93rem}
+h1,h2,h3,p,ol,ul,figure,pre{margin:0}
+button,select{font:inherit;line-height:1.2;color:inherit;min-width:0;max-width:100%;padding:.6rem .8rem;background:var(--card);border:1px solid var(--rule);border-radius:.45rem;min-height:2.85rem;cursor:pointer}
+select{width:100%;font-size:1rem}
+a{color:var(--accent);text-underline-offset:3px}
+button:enabled:hover,select:hover,summary:hover{border-color:var(--accent);color:var(--accent)}
+button:disabled{opacity:.46;cursor:default}
+:focus-visible{outline:3px solid #d47716;outline-offset:3px}
+header,.spread,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:.9rem;flex-wrap:wrap}
+header{padding:1.1rem 0;border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:.65rem;font-weight:720;letter-spacing:-.035em;font-size:1.18rem}
+.brand svg{width:2.1rem;height:2.1rem;color:var(--accent)}
+.brand span{font-weight:500;color:var(--muted);border-left:1px solid var(--rule);margin-left:.3rem;padding-left:.9rem}
+header a,footer a,header .cap{font-size:.87rem;font-weight:550}
+.cap,.locator,.field>span,.order-number{font:650 .72rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.085em}
+.intro{display:flex;align-items:flex-end;flex-wrap:wrap;gap:.85rem 2rem;justify-content:space-between;padding:clamp(1.3rem,2.5vw,2.1rem) 0}
+h1{font-size:clamp(1.95rem,3.55vw,3.6rem);font-weight:640;letter-spacing:-.053em;line-height:1.06;text-wrap:balance}
+h2{font-size:1.4rem;line-height:1.2;letter-spacing:-.03em;font-weight:640}
+.intro p{max-width:46ch;color:var(--muted);font-size:.97rem}
+.forms{display:grid;grid-template-columns:minmax(10rem,.85fr) minmax(15rem,1fr) minmax(17rem,1.7fr);gap:.95rem;margin-bottom:1.4rem}
+.field{display:flex;flex-direction:column;gap:.36rem;min-width:0}
+.field>span{color:var(--muted)}
+.stepper{display:grid;grid-template-columns:2.85rem minmax(0,1fr) 2.85rem;gap:.32rem}
+.stepper button{font-size:1.35rem;padding:0}
+.layout{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(19.4rem,1fr);gap:1.2rem;align-items:stretch}
+.panel{padding:clamp(.9rem,1.6vw,1.45rem);border-radius:.9rem;background:var(--card);border:1px solid var(--rule);min-width:0}
+#analysis{display:flex;flex-direction:column;gap:.9rem}
+.locator{color:var(--accent);font-size:.78rem}
+.toggle{display:flex;gap:1px;padding:3px;background:var(--page);border-radius:.52rem;align-items:stretch}
+.toggle button{font-size:.86rem;padding:.35rem .78rem;min-height:2.15rem;background:transparent;border-color:transparent}
+.toggle button[aria-pressed=true]{background:var(--deep);color:#fff}
+.matrix{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.matrix th,.matrix td{padding:2px}
+.matrix .labels{width:28%;text-align:left;font-size:.87rem;overflow-wrap:anywhere;line-height:1.25;font-weight:530}
+.matrix thead th{vertical-align:bottom;font-size:.74rem;font-weight:600;text-align:center;color:var(--muted);padding-bottom:.42rem}
+.matrix thead th:first-of-type{text-align:left}
+.matrix th:last-child,.matrix td:last-child{padding-left:.65rem}
+.matrix td:last-child{border-left:1px solid var(--rule)}
+.matrix td:nth-last-child(2){padding-right:.65rem}
+.matrix tbody .labels{padding-right:.55rem}
+.matrix .option{display:block}
+.matrix .labels .numeric{font-family:var(--mono);font-size:.79rem}
+.cell{padding:.36rem .05rem;min-height:3.05rem;display:grid;align-content:center;justify-items:center;gap:.12rem;border-radius:.35rem;background:var(--heat);color:var(--text);line-height:1.1}
+.letter{font:560 .82rem/1 var(--mono)}
+.value{font:570 clamp(.71rem,.92vw,.87rem)/1.3 var(--mono);letter-spacing:-.035em}
+.pick .letter{font-weight:750}
+.pick .letter::after{content:" ◆";font-size:.7em;vertical-align:.08em}
+.outcome{display:inline-block;width:max-content;margin-top:.22rem;font-weight:650;color:var(--accent);font-size:.75rem}
+.call[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
+td.selected .cell{box-shadow:inset 0 0 0 2px var(--text)}
+.matrix td.selected.pick .cell{outline:1px solid var(--accent);outline-offset:0}
+.call{padding:.32rem 0;background:transparent;color:inherit;width:100%;min-height:2.55rem;font-size:.78rem;border-color:transparent}
+.call[aria-pressed=true]{color:var(--accent);font-weight:700}
+.call span{display:block}
+.hint,.muted,.comparison dt,footer{font-size:.88rem;color:var(--muted)}
+.key{display:flex;justify-content:space-between;gap:.4rem .9rem;align-items:center;flex-wrap:wrap;font-size:.79rem;color:var(--muted)}
+.legend{display:flex;align-items:center;gap:.35rem}
+#scale{display:inline-flex;gap:1px;border-radius:.22rem;overflow:hidden}
+#scale i{width:.67rem;height:.67rem}
+#legendText{max-width:45ch}
+.comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;border-top:1px solid var(--rule);margin:auto 0 0;padding-top:.92rem}
+.comparison dt{font-size:.8rem}
+.comparison dd{font-weight:620;margin:.22rem 0 0;overflow-wrap:anywhere;font-size:1rem;line-height:1.28}
+.comparison dd small{font-weight:440;font-size:.84rem;color:var(--muted);display:block;margin-top:.25rem}
+#cohort{background:var(--deep);color:#f6faeb;border:none;display:flex;flex-direction:column;gap:.84rem}
+#cohort .cap,#cohort .subtle{color:#c4dfd6}
+#cohort button{color:inherit;background:var(--deep);border-color:#71928a;font-size:.81rem;padding:.34rem .62rem;min-height:2.15rem}
+#cohort button:hover{border-color:var(--lime);color:var(--lime)}
+#cohort h2{font-size:1.36rem}
+#big{font-size:clamp(2.4rem,3.8vw,3.6rem);color:var(--lime);font-weight:570;line-height:1;letter-spacing:-.055em}
+#metric{font-size:.91rem;color:#d4e9e0}
+#scores{display:grid;gap:.5rem;padding:.2rem 0}
+.srow{display:grid;grid-template-columns:4.7rem minmax(0,1fr) 4.75rem;align-items:center;gap:.35rem;line-height:1.4}
+.srow span{font-size:.86rem}
+.srow output{font:500 .84rem var(--mono);text-align:right}
+.srow.current span{font-weight:650;text-decoration:underline;text-underline-offset:.2rem}
+.srow:last-child{color:var(--lime)}
+.srow:last-child span{font-weight:700}
+.track{position:relative;height:.56rem;border-radius:2px;background:#31534e}
+.fill,.zero{position:absolute;top:0;height:100%;border-radius:2px;background:#b3d9d1}
+.zero{width:1px;height:calc(100% + 6px);top:-3px;background:#cbd9c9}
+.srow:last-child .fill{background:var(--lime)}
+.srow .negative{background:#ffbb8c}
+#cohort .subtle{font-size:.84rem}
+#summary{margin-top:auto;font-size:.97rem;line-height:1.45;border-top:1px solid #50726a;padding-top:.9rem}
+#summary strong{font-weight:620;color:var(--lime)}
+.context{margin-top:1.25rem}
+details{border-block-start:1px solid var(--rule)}
+summary{font-size:1.05rem;font-weight:630;letter-spacing:-.018em;cursor:pointer;padding:1.08rem 0;min-height:2.75rem}
+summary .muted{font-weight:400;margin-left:.35rem;letter-spacing:0}
+details[open]{padding-bottom:1.15rem}
+.promptGrid{display:grid;grid-template-columns:1.4fr 1fr;gap:1.2rem}
+pre{color:var(--ink);font:.9rem/1.57 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+#measures{padding:0;list-style:none;display:grid;align-content:start}
+#measures li{display:flex;gap:.7rem;padding:.56rem 0;font-size:.9rem}
+#measures li+li{border-top:1px solid var(--rule)}
+#measures b{color:var(--accent);font-family:var(--mono)}
+#method p{max-width:80ch;margin:0 0 .85rem;font-size:.95rem}
+#source{overflow-wrap:anywhere;font:.76rem/1.5 var(--mono);color:var(--muted)}
+footer{padding-top:1.1rem;border-top:1px solid var(--rule)}
+#download{display:flex;align-items:center;gap:.6rem;font-size:.9rem}
+.visually-hidden{position:absolute;clip-path:inset(50%);overflow:hidden;height:1px;width:1px;white-space:nowrap}
+@media(max-width:73rem){
+  body{padding-inline:2vw}
+  .intro p{max-width:72ch}
+  .layout{grid-template-columns:minmax(0,1.95fr) minmax(17.5rem,1fr);gap:.9rem}
+  .matrix .labels{width:27%}
+  .panel{padding:.9rem}
+  .matrix .value{font-size:.72rem}
+  .matrix th:last-child,.matrix td:last-child{padding-left:.32rem}
+  .matrix td:nth-last-child(2){padding-right:.32rem}
+}
+@media(max-width:61rem){
+  body{padding-inline:3vw}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  #cohort{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;column-gap:1.25rem}
+  #cohort .spread{grid-column:1/-1}
+  #scores{grid-column:2;grid-row:2/6}
+  .forms{grid-template-columns:minmax(10rem,.75fr) minmax(14rem,1fr) minmax(15rem,1.65fr)}
+  .matrix .value{font-size:.86rem}
+  .promptGrid{grid-template-columns:minmax(0,1fr)}
+  .intro{gap:.6rem}
+}
+@media(max-width:52rem){
+  .forms{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:.75rem}
+  .forms .field:last-child{grid-column:span 2}
+  .intro p{font-size:.92rem}
+  .matrix .labels{width:26%}
+  .matrix .value{font-size:.74rem}
+  #cohort{display:flex}
+  .comparison{gap:.6rem}
+  .comparison dd{font-size:.91rem}
+  header{gap:.3rem}
+  header a{font-size:.8rem}
+  .key{font-size:.74rem}
+}
+@media(max-width:38rem){
+  body{padding-inline:3vw}
+  .brand{font-size:1rem}
+  .brand span{margin-left:0;padding-left:.65rem}
+  .brand svg{width:1.75rem;height:1.75rem}
+  .intro{padding:1rem 0}
+  .intro p{line-height:1.4}
+  .matrix,.matrix thead,.matrix tbody{display:block}
+  .matrix tr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+  .matrix thead .labels{display:none}
+  .matrix tbody .labels{width:auto;grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:.1rem .5rem;padding:.54rem 0 .14rem}
+  .matrix .labels .option{font-size:.85rem}
+  .matrix .outcome{margin-top:0}
+  #analysis{gap:.55rem}
+  .matrix th,.matrix td{padding:1px}
+  .matrix .cell{min-height:2.72rem}
+  .matrix thead th{padding-bottom:0}
+  .matrix .value{font-size:clamp(.64rem,2.89vw,.81rem)}
+  .matrix .letter{font-size:.78rem}
+  .matrix td:last-child{border:0}
+  .call{font-size:.76rem;min-height:2.55rem}
+  .panel{padding:.78rem}
+  .comparison{margin-top:.5rem;gap:.7rem;display:flex;flex-direction:column}
+  .comparison div{display:grid;grid-template-columns:5.2rem 1fr;align-items:start}
+  .comparison dd{margin:0}
+  .comparison dt{padding-top:.12rem}
+  .comparison dd small{margin-top:.1rem}
+  .intro p{max-width:none}
+  #cohort{padding:1.1rem}
+}
+@media(max-width:25rem){
+  .forms{gap:.5rem}
+  .stepper{grid-template-columns:2.25rem minmax(0,1fr) 2.25rem;gap:.2rem}
+  select{padding:.43rem}
+  .forms{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+  .panel{padding:.6rem}
+  #analysis .spread{gap:.3rem}
+  .matrix th:last-child,.matrix td:last-child{padding-left:2px}
+  .matrix td:nth-last-child(2){padding-right:1px}
+  .matrix .value{font-size:.66rem}
+  .brand span{display:none}
+  #analysis .toggle button{padding:.3rem .45rem}
+}
+@media(pointer:coarse){
+  .call,.toggle button,#cohort button{min-height:2.75rem}
+}
+@media(forced-colors:active){
+  .cell{border:1px solid CanvasText}
+  button[aria-pressed=true],.pick{outline:2px solid Highlight;outline-offset:-3px}
+  .fill,.zero{background:Highlight;forced-color-adjust:none}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+<path d="M18 3 31 10.5v15L18 33 5 25.5v-15zM6 11l12 7 12-7M18 18v14"/>
+<circle cx="18" cy="18" r="3.5" fill="currentColor"/><circle cx="5" cy="10.5" r="2.4" fill="currentColor"/><circle cx="31" cy="25.5" r="2.4" fill="currentColor"/><circle cx="18" cy="3.5" r="2.4" fill="currentColor"/>
+</svg>
+AtomBench <span>Six orders</span>
+</div>
+<div class="row"><a href="#method" id="how">How it works</a><a href="https://github.com/NTitterton/atompile/blob/ec7f876a01fba22dbd5328dbde6cf10128623908/docs/six-orders.md">Study ↗</a></div>
+</header>
+<main>
+<div class="intro">
+<h1>How much does order matter?</h1>
+<p>Each option takes a turn under every letter. Follow the same row across six calls to see when the model changes its mind.</p>
+</div>
+<noscript>Enable JavaScript to read these saved results offline.</noscript>
+<div class="forms">
+<label class="field"><span>Event</span><select id="event">
+<option value="forecast">Forecast</option>
+<option value="exchange">Exchange</option>
+<option value="repair">Repair</option>
+<option value="mount">Mount</option>
+<option value="output">Output</option>
+<option value="light">Light</option>
+<option value="diameter">Diameter</option>
+</select></label>
+<div class="field"><span id="questionLabel">Question</span><div class="stepper">
+<button id="previous" type="button" aria-label="Previous question">←</button>
+<select id="question" aria-labelledby="questionLabel"></select>
+<button id="next" type="button" aria-label="Next question">→</button>
+</div></div>
+<label class="field"><span>GPT-OSS-120B · 28 players</span><select id="player"></select></label>
+</div>
+<div class="layout">
+<section id="analysis" class="panel" aria-labelledby="questionTitle">
+<div class="spread">
+<h2 class="locator" id="questionTitle"></h2>
+<div class="toggle" role="group" aria-label="Cell values">
+<button type="button" aria-pressed="true" id="prob">Probability</button>
+<button type="button" aria-pressed="false" id="logit">Logit</button>
+</div>
+</div>
+<p id="units" class="hint" hidden></p>
+<table class="matrix" aria-label="Options aligned across the six displayed letter orders">
+<thead><tr id="columns"><th class="labels" scope="col">Original option</th></tr></thead>
+<tbody id="heat"></tbody>
+</table>
+<div class="key"><span class="legend"><span>0%</span><span id="scale" aria-hidden="true"></span><span>100%</span></span>
+<span id="legendText">Cell shading follows probability</span><span>◆ Top choice</span></div>
+<dl id="explain" class="comparison" aria-live="polite" aria-atomic="true"></dl>
+</section>
+<section id="cohort" class="panel" aria-labelledby="scope">
+<div class="spread"><span class="cap" id="scope"></span><button type="button" id="switch">Change metric</button></div>
+<h2 id="goal"></h2>
+<div><div id="big"></div><div id="metric"></div></div>
+<div id="scores"></div>
+<div class="subtle" id="definition"></div>
+<p id="summary"></p>
+</section>
+</div>
+<div class="context">
+<details id="input">
+<summary>Inspect the prompt and measurements <span id="which" class="muted"></span></summary>
+<div class="promptGrid"><pre id="prompt" class="panel"></pre><ul id="measures" aria-label="Outcomes by displayed letter"></ul></div>
+</details>
+<details id="method">
+<summary>How to read these calls</summary>
+<p>Start with a question. Call 1 uses its published order. Call 2 moves the first option to the end and relabels the choices A through F. We repeat until every option has appeared in every position. Select a call number to inspect the exact prompt and its winner.</p>
+<p>Each score is a raw next-token logit. We normalize across just the six letters to display probability. These numbers describe the model’s preference. They do not measure whether the machine will work. The last column (μ) uses the mean logit of each option across the six calls, then applies the same normalization. A constant preference for a letter cancels out. Other effects can remain.</p>
+<p>Each event uses its own grading rule. “Best” marks every tied best option. A perfect mounting requires all eight starts to pass, even when no available option achieves that. The event scores use all questions in the selected event, counting each question once. The six-call method costs six times as many prompts. The 28 players are one frozen model and 27 adapters from three tasks. The numbers 1, 2 and 3 denote seeds 2731503, 2731504 and 2731505. Uniform means training against a uniform opponent. All decisions are recorded. Changing the controls makes no model calls.</p>
+<p>These are public practice questions. The outcomes are simulated. Download a player’s full 2,304 rows of scores to recreate its 384 pooled answers using the <a href="https://github.com/NTitterton/atompile/blob/ec7f876a01fba22dbd5328dbde6cf10128623908/examples/benchmark/six_orders.py">pooling script</a>. The <a href="https://github.com/NTitterton/atompile/blob/ec7f876a01fba22dbd5328dbde6cf10128623908/reports/six-orders.json">published grades</a> include the submission digests.</p>
+<div id="source"></div>
+</details>
+</div>
+</main>
+<footer><span>AtomBench · 384 practice questions · 387,072 recorded logits</span>
+<button id="download" type="button">↓ Download player scores <span class="cap">JSONL</span></button></footer>
+<script type="application/json" id="records">__ATOMBENCH_ORDERS__</script>
+<script>
+"use strict";
+(() => {
+const $ = id => document.getElementById(id);
+const {items, models, grades, record} = JSON.parse($("records").textContent);
+const letters = "ABCDEF", all = [0,1,2,3,4,5];
+const conditions = {
+  output: ["Maximize output","optimal choice","Choose the highest output floor among eligible machines."],
+  light: ["Minimize mass","optimal choice","Choose the lightest eligible pair. A tie earns full credit."],
+  diameter: ["Minimize diameter","optimal choice","Find the smallest qualified follower under the stated constraints."],
+  mount: ["Pass every start","perfect mount","A mounting earns credit only if all eight starts work."],
+  repair: ["Improve the draft","mean gain","Change in game score relative to the draft. Zero means no change."],
+  exchange: ["Move carbon","mean game score","Half the score rewards passing all eight sectors. Half rewards the fraction that improve."],
+  forecast: ["Detect a failure","exact status","Predict the specific outcome, including the type of failure."]
+};
+const field = {
+  balanced_accuracy:["balanced accuracy","Pass and failure recall count equally. Either constant prediction earns 50%."],
+  status:["exact status","Only the right physical status counts. A different failure type earns zero."],
+  brier:["Brier score","Mean squared error of the pass probability. Lower is better."]
+};
+const metrics = Object.keys(field);
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const number = (n, places=1) => Math.abs(n).toFixed(places);
+const pct = (n,d=1) => number(100*n,d)+"%";
+const decimal = (n,d=3) => (n<0?"−":"")+number(n,d);
+const el = (tag,cls="",value="") => {
+  const node = document.createElement(tag);
+  if(cls) node.className=cls;
+  node.textContent=value;
+  return node;
+};
+const many = (n,word) => n+" "+word+(n===1?"":word==="pass"?"es":"s");
+function modelName(key){
+  if(key==="base") return "Base model";
+  const [family,number,route] = key.split(/[.-]/);
+  const names = {supervised:"Supervised",direct:"Uniform",league:"Self-play"};
+  return names[route]+" "+(Number(number)-2731502);
+}
+function modelOptions(){
+  const groups = new Map();
+  for(const [i,{id}] of models.entries()){
+    const family=id.split(".")[0];
+    if(!groups.has(family)){
+      const group=el("optgroup");
+      group.label=family==="base"?"GPT-OSS-120B":family.slice(0,1).toUpperCase()+family.slice(1);
+      $("player").append(group);
+      groups.set(family,group);
+    }
+    const label=family==="base"?"Base model · no adapter":groups.get(family).label+" · "+modelName(id);
+    groups.get(family).append(new Option(label,i));
+  }
+}
+let model, data, list, selected=0, display="prob", metric=0;
+function loadPlayer(){
+  model=models[Number($("player").value)];
+  const bytes=Uint8Array.from(atob(model.raw),c=>c.charCodeAt(0));
+  if(bytes.length!==items.length*36*4) throw Error("Incomplete player scores");
+  data=new DataView(bytes.buffer);
+}
+function setList(index){
+  const event=$("event").value;
+  list=items.flatMap((q,i)=>q.event===event?[i]:[]);
+  $("question").replaceChildren(...list.map((j,k)=>new Option((k+1)+" / "+list.length,j)));
+  $("question").value=String(list[index]);
+}
+function raw(j,k){
+  const pos=(k*items.length+j)*24;
+  return all.map(l=>data.getFloat32(pos+4*l,true));
+}
+function probabilities(z){
+  const peak=Math.max(...z);
+  const p=z.map(x=>Math.exp(x-peak));
+  const sum=p.reduce((a,b)=>a+b,0);
+  return p.map(x=>x/sum);
+}
+function calls(j){
+  const rows=all.map(k=>{
+    const base=raw(j,k), win=base.indexOf(Math.max(...base));
+    const scores=all.map(i=>base[(i-k+6)%6]);
+    return {k,scores,prob:probabilities(scores),win:(win+k)%6};
+  });
+  const scores=all.map(i=>rows.reduce((s,row)=>s+row.scores[i],0)/6);
+  rows.push({k:6,scores,prob:probabilities(scores),win:scores.indexOf(Math.max(...scores))});
+  return rows;
+}
+function shade(p){
+  const darkMode=dark.matches;
+  const from=darkMode?[34,57,54]:[240,244,237];
+  const to=darkMode?[154,233,196]:[2,91,76];
+  const t=Math.sqrt(Math.max(0,Math.min(p,1)));
+  const rgb=from.map((x,i)=>Math.round(x+(to[i]-x)*t));
+  const luminance=rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+  const lightness=.2126*luminance[0]+.7152*luminance[1]+.0722*luminance[2];
+  return ["rgb("+rgb.join(",")+")",lightness>.179?"#000":"#fff"];
+}
+function redrawScale(){
+  $("scale").replaceChildren(...Array.from({length:12},(_,i)=>{
+    const mark=el("i");mark.style.background=shade(i/11)[0];return mark;
+  }));
+}
+function makeHeaders(){
+  for(const k of all){
+    const cell=el("th"),button=el("button","call");
+    cell.scope="col";
+    button.type="button";
+    button.setAttribute("aria-label","Inspect call "+(k+1));
+    button.append(el("span","","Call"),el("span","",String(k+1)));
+    button.addEventListener("click",()=>{selected=k;redraw()});
+    cell.append(button);
+    $("columns").append(cell);
+  }
+  const mean=el("th","","Pool");
+  mean.scope="col";$("columns").append(mean);
+}
+function quantity(x){
+  const p=100*x;
+  if(p>0 && p<.1) return "<0.1%";
+  if(p>99.95) return ">99%";
+  const tight=matchMedia("(max-width: 38rem)").matches;
+  if(tight && p>=99.5) return ">99%";
+  if(tight && p<1) return "<1%";
+  return pct(x,tight?0:1);
+}
+function heatmap(q,rows){
+  $("questionTitle").textContent=q.id;
+  const seeds=model.id==="base" ? "Unmodified GPT-OSS-120B" : model.id;
+  $("source").textContent=seeds+" · Choices SHA-256 "+record+" · Grades SHA-256 "+grades;
+  const units={
+    output:"Pair mass (Da), follower inertia (Da Å²), brake rating (pN nm).",
+    light:"Mass (Da), deflection range (mdeg), return error (mdeg and Å), validity.",
+    diameter:"Diameter (Å), pair mass (Da), mask, old deflection range (mdeg), old validity.",
+    mount:"Spacing (Å), axial offset (Å), register (teeth).",
+    repair:"Cut mask, spacing (Å), offset (Å), register (teeth).",
+    exchange:"Chain length, cut and fill sites, then estimated loss, gain and net change (ppm)."
+  };
+  $("units").hidden=q.event==="forecast";
+  $("units").textContent=units[q.event]||"";
+  $("heat").replaceChildren();
+  const forecast=q.event==="forecast";
+  const tight=matchMedia("(max-width: 38rem)").matches;
+  for(const i of all){
+    const tr=el("tr");
+    const name=el("th","labels");
+    name.scope="row";
+    const visible=q.options[i];
+    const numeric=/^[-0-9]/.test(visible);
+    const option=el("span",numeric?"option numeric":"option",visible);
+    name.append(option);
+    if(q.best.includes(i)) name.append(el("span","outcome",forecast?"Observed":"Best"));
+    tr.append(name);
+    for(const {k,scores,prob,win} of rows){
+      const td=el("td",(k===selected?"selected ":"")+(win===i?"pick":""));
+      const [bg,fg]=shade(prob[i]);
+      const cell=el("div","cell");
+      cell.style.setProperty("--heat",bg);cell.style.setProperty("--text",fg);
+      const token=k===6?"μ":letters[(i-k+6)%6];
+      const val=display==="prob"?quantity(prob[i]):decimal(scores[i],tight?1:2);
+      cell.append(el("div","letter",token),el("div","value",val));
+      td.setAttribute("aria-label",(k===6?"Pooled":"Call "+(k+1)+" letter "+token)+", "+pct(prob[i],3)+", logit "+scores[i].toFixed(5)+(win===i?", top choice":""));
+      td.append(cell);tr.append(td);
+    }
+    $("heat").append(tr);
+  }
+  document.querySelectorAll(".call").forEach((b,k)=>b.setAttribute("aria-pressed",String(k===selected)));
+  for(const id of ["prob","logit"]) $(id).setAttribute("aria-pressed",String(display===id));
+  $("legendText").textContent=display==="prob"?"Shading follows probability":"Raw scores · shading follows probability";
+}
+function explain(q,rows){
+  const forecast=q.event==="forecast";
+  const brief=(k)=>{
+    const {win,prob}=rows[k], out=el("div");
+    const dt=el("dt","",k===6?"Pooled":"Call "+(k+1));
+    const dd=el("dd","",q.options[win]);
+    dd.append(el("small","",forecast?pct(prob[0])+" assigned to pass":q.observed[win]));
+    out.append(dt,dd);
+    return out;
+  };
+  const solution=el("div");
+  const best=q.best.includes(rows[6].win)?rows[6].win:q.best[0],n=q.best.length;
+  const txt=el("dd","",q.options[best]);
+  if(n>1) txt.append(el("small","","One of "+n+" tied options"));
+  else if(!forecast) txt.append(el("small","",q.observed[best]));
+  solution.append(el("dt","",forecast?"Observed":"Best"),txt);
+  $("explain").replaceChildren(brief(selected),brief(6),solution);
+  $("which").textContent="· Call "+(selected+1);
+  const lines=[], results=[];
+  all.forEach(l=>{
+    const i=(l+selected)%6;
+    lines.push(letters[l]+" "+q.options[i]);
+    const li=el("li");
+    const label=(q.best.includes(i)&&!forecast?"Best · ":"")+q.observed[i];
+    li.append(el("b","",letters[l]),el("span","",label+(rows[selected].win===i?" · Model choice":"")));
+    results.push(li);
+  });
+  $("prompt").textContent=[q.head,...lines,q.tail].filter(Boolean).join("\n");
+  $("measures").replaceChildren(...results);
+}
+function cohort(q){
+  const event=q.event, forecast=event==="forecast";
+  const [title,label,definition]=conditions[event];
+  const id=forecast?metrics[metric]:"status";
+  const values=forecast&&id!=="status"?model.forecast[id]:model.events[event];
+  const measure=forecast?field[id][0]:label;
+  const formatted=v=>["repair","exchange"].includes(event)||id==="brier"?decimal(v):pct(v);
+  $("scope").textContent=list.length+(forecast?" launches":" questions");
+  $("goal").textContent=title;
+  $("big").textContent=formatted(values[6]);
+  $("metric").textContent="Pooled "+measure;
+  $("definition").textContent=forecast?field[id][1]:definition;
+  $("switch").hidden=!forecast;
+  $("switch").textContent="Show "+field[metrics[(metric+1)%metrics.length]][0];
+  const baseline=event==="repair"?-.25:0;
+  const span=event==="repair"?.5:1;
+  const edge=v=>100*(v-baseline)/span+"%";
+  const lines=values.map((val,k)=>{
+    const row=el("div","srow"+(k===selected?" current":""));
+    const name=el("span","",k===6?"Pooled":"Call "+(k+1));
+    const track=el("div","track");
+    if(baseline<0) {
+      const zero=el("div","zero");
+      zero.style.left=edge(0);
+      track.append(zero);
+    }
+    const fill=el("div",val<0?"fill negative":"fill");
+    fill.style.left=edge(Math.min(0,val));
+    fill.style.width=(100*Math.abs(val)/span)+"%";
+    track.append(fill);
+    row.append(name,track,el("output","",formatted(val)));
+    return row;
+  });
+  $("scores").replaceChildren(...lines);
+  if(event==="repair") $("definition").textContent+=" Scale −0.25 to +0.25.";
+  if(forecast){
+    const total=list.filter(i=>items[i].best[0]===0).length, bad=list.length-total;
+    const hits=k=>Math.round(total*model.forecast.pass_recall[k]);
+    const catches=k=>Math.round(bad*model.forecast.failure_recall[k]);
+    const passes=k=>hits(k)+bad-catches(k);
+    $("summary").replaceChildren(el("strong","","Call "+(selected+1)+" predicts "+many(passes(selected),"pass")+". "),
+      "Pooling finds "+hits(6)+" of "+total+" passes and "+catches(6)+" of "+bad+" failures.");
+  } else {
+    const picks=list.map(i=>calls(i));
+    const fixed=picks.filter(v=>new Set(v.slice(0,6).map(r=>r.win)).size===1).length;
+    const repeated=picks.filter(v=>new Set(v.slice(0,6).map(r=>(r.win-r.k+6)%6)).size===1).length;
+    $("summary").replaceChildren(el("strong","",fixed+" of "+list.length+" questions kept the same option. "),
+      "The model chose one letter in all six orders on "+many(repeated,"question")+".");
+  }
+}
+function redraw(){
+  const i=Number($("question").value),q=items[i],rows=calls(i);
+  $("previous").disabled=i===list[0];$("next").disabled=i===list[list.length-1];
+  heatmap(q,rows);explain(q,rows);cohort(q);
+}
+function download(){
+  const lines=[];
+  for(const k of all){
+    items.forEach((q,j)=>{
+      lines.push(JSON.stringify({id:q.id+"."+k,logits:raw(j,k)})+"\n");
+    });
+  }
+  const blob=new Blob(lines,{type:"application/x-ndjson"});
+  const url=URL.createObjectURL(blob);
+  const a=el("a");
+  a.href=url;a.download="six-orders-"+model.id+".jsonl";
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+$("event").addEventListener("change",()=>{setList(0);redraw()});
+$("question").addEventListener("change",redraw);
+$("player").addEventListener("change",()=>{loadPlayer();redraw()});
+for(const [name,delta] of [["previous",-1],["next",1]]) {
+  $(name).addEventListener("click",()=>{
+    const dest=$("question").selectedIndex+delta;
+    if(dest>=0 && dest<list.length){$("question").selectedIndex=dest;redraw()}
+  });
+}
+for(const kind of ["prob","logit"]) $(kind).addEventListener("click",()=>{display=kind;redraw()});
+$("switch").addEventListener("click",()=>{metric=(metric+1)%metrics.length;cohort(items[Number($("question").value)])});
+$("how").addEventListener("click",()=>{$("method").open=true});
+$("download").addEventListener("click",download);
+dark.addEventListener("change",()=>{redrawScale();redraw()});
+matchMedia("(max-width: 38rem)").addEventListener("change",redraw);
+modelOptions();loadPlayer();makeHeaders();redrawScale();setList(5);redraw();
+})();
+</script>
+</body>
+</html>
