@@ -5877,3 +5877,7 @@ At 81.5 Å changing the moments preserved all 16 starts. Preparing just the foll
 ## 2026-12-31 · Recover the questions before the inspections
 
 [Gear Inspections](one-inspection.md#inspect-a-gear-from-tables) reproduced both files of 2,048 prompts and all 2,560 training examples using just the inputs. The Spark checked that 125,440 historical drawings and 100,352 evaluation drawings shared no rotational class. The two stock parts and the cut table also reproduced the 32 historical probe outcomes. Thirty-four tests passed and six await new evidence.
+
+## 2026-12-31 · Try both roles before scoring an inspection
+
+The [inspection reader](one-inspection.md#try-the-inspection-players) separates the draft and starting report from the measured edits. Artificial scores reproduced the registered votes over all three phases and seeds, including when only one start was eligible. On the Spark the two tokenizers agreed on 128 continuations and fourteen grouped requests used the expected reports. The historical counts and 336 geometry coefficients survived serialization. Ninety-five tests passed. Nine await further evidence, including a complete model export.

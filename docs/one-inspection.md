@@ -277,3 +277,40 @@ print(gear.mass_mDa, gear.xyz.shape)
 `caught` means the nominated start failed after the edit. `wins` means the edit gained a start without losing any. Both can be zero, for example when the inspector misses a different broken start. The [geometry recipe](tooth-recipe.md) rebuilds the proposed follower with its carbon and hydrogen coordinates and bonds. The driver is common to every case.
 
 The [full replay](../src/atompile/inspection_replay.py) refits the historical controls, decodes model scores and reconstructs both assignments before scoring. It calculates the moment of inertia from the selected follower's atoms for each direct-contact comparison. `game.replay(db)` reads the full archive and needs no GPU. It checks saved measurements. To integrate the motions again, use the simulator commands above.
+
+## Try the inspection players
+
+The [reader](../src/atompile/inspection_release.py) and [live model interface](../src/nanollm/workshop/inspection_duel.py) are ready for testing. The model archive still requires verified weights, two prediction runs and the matching data release.
+
+For example, let the self-play designer choose an edit. Ask the tester which start to inspect if you made that change. Then check its answer against the simulation. Use the checkout containing the readers, the model folder `players` and its manifest digest `pin`. This example uses the verified `db` from the previous section.
+
+```python
+from atompile import inspection_release
+
+turn = inspection_release.recorded(players, 0, sha256=pin)
+move = turn["designer"]["move"]
+check = turn["tester"]["checks"][move]
+print(turn["designer"]["edited"], turn["tester"]["opening"], turn["tester"]["condition"])
+print(game.play(db, 0, move, check))
+```
+
+Only the last line looks at the edited machine's outcomes. The model archive includes the original inputs, raw scores and the historical counts and coefficients. For an independent replay, import `inspection_duel` from `atompile` and substitute `inspection_duel.recorded(db, 0)`. That version fits the statistics from the historical training rows.
+
+```sh
+python scripts/workshop/try_inspection.py --folder "$PLAYERS" --model-sha256 "$PIN" --index 0
+python scripts/workshop/try_inspection.py --archive "$GEARS" --manifest "$GEAR_PIN" --index 0
+```
+
+Use `--policy base` for the original logits. The trained policies are `supervised`, `fixed` and `league`. Each uses the mean of three log probabilities unless you select a seed. In all three cases the designer and tester adjust historical estimates. Even if an edit looks favorable to the designer, the tester must nominate one original pass for it. The base model has no estimate specific to that edit. It probes the same start for all 48 substitutions.
+
+### Score a new drawing
+
+Set `PLAYERS` to the model folder, `PIN` to its manifest digest and `CHECKPOINTS` to your local base model directory. Use the [GPU environment](../AGENTS.md#checks) for a live call. Supply 16 cut digits and exactly 128 readings in opening order. This example uses invented readings to illustrate the format. Only starts 0 and 127 are available for inspection.
+
+```sh
+python -c 'import json; print(json.dumps(dict(draft="2103"*4, initial="1"+"0"*126+"2")))' > draft.json
+python scripts/workshop/try_inspection.py --folder "$PLAYERS" --model-sha256 "$PIN" \
+    --live --checkpoints "$CHECKPOINTS" --request draft.json
+```
+
+For measured inputs, follow the original launch screen. A new request runs alone. To reproduce a published example on the original GPU stack, replace `--request draft.json` with `--index 0`. The reader recreates the entire 16-drawing batch and checks the raw score bytes of the specified example. For an indexed example, `--case shifted` changes the network prompt only. The estimates and list of legal starts still come from the true report.

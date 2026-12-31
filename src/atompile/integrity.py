@@ -107,6 +107,7 @@ START_PLAYERS = "gpt-oss-start-players-v1"
 NEIGHBOR_PLAYERS = "gpt-oss-neighbor-players-v1"
 CENTERED_PLAYERS = "gpt-oss-centered-players-v1"
 PRESERVE_PLAYERS = "gpt-oss-preserve-players-v1"
+INSPECTION_PLAYERS = "gpt-oss-inspection-players-v1"
 CHAIN_PLAYERS = "gpt-oss-chain-players-v1"
 BOUNDED_PLAYERS = "gpt-oss-bounded-players-v1"
 REPLY_DESIGNERS = "gpt-oss-reply-designers-v1"
@@ -349,6 +350,28 @@ MODEL_LAYOUTS[PRESERVE_PLAYERS] = (MODEL_LAYOUTS[START_PLAYERS] - {"logits/score
         f"fixed/{seed}/{name}"
         for seed in (2731503, 2731504, 2731505)
         for name in ("adapter_config.json", "adapter_model.safetensors")
+    ),
+}
+MODEL_LAYOUTS[INSPECTION_PLAYERS] = {
+    "README.md",
+    "architecture.json",
+    "rules-one-inspection.json",
+    "inspection-training.json",
+    "inspection-tokens.json",
+    "inspection-fit.json",
+    "inspection-drawings.json",
+    "inspection-initial.json",
+    "inspection-choices.json",
+    "questions.json",
+    "statistics.json",
+    "example.json",
+    *(f"logits/{case}-{j}.safetensors" for case in ("observed", "shifted") for j in range(4)),
+    *(
+        f"{role}/{phase}/{seed}/{name}"
+        for role in ("designer", "tester")
+        for phase in ("supervised", "fixed", "league")
+        for seed in (2731503, 2731504, 2731505)
+        for name in ("adapter_model.safetensors", "adapter_config.json")
     ),
 }
 MODEL_LAYOUTS[CHAIN_PLAYERS] = {
