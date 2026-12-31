@@ -35,3 +35,18 @@ The primary target is **eight passing load and release tests for the four-cut se
 Run the [same AIREBO test](trim-service.md#two-different-tests) with four diameters and both load signs. Use the original fixed hub, torque, motion limits and unloading conditions. Keep all failed and unresolved trials. Repeat with drawing, diameter and sign order reversed. Compare the state hashes as well as the outcomes.
 
 These are related changes to a single known wheel. The model has seen similar endpoints. Its score for a path cannot change in the presence of a second cut. The tests give a comparison of proposed machines under static load. A passing machine would still need to demonstrate motion.
+
+## Rebuild the list
+
+Use a checkout with the [published six-carbon repair](../reports/trim-exchange.json) and the [CPU environment](../AGENTS.md#checks). Start with the same unmodified parts. The full spring comparison needs NumPy and SciPy. It needs neither a GPU nor new force measurements.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+select_cuts=scripts/workshop/four_cuts.py
+python "$select_cuts" control
+python "$select_cuts" verify
+```
+
+When creating a new list, use `record` before `verify`. The two commands visit all candidate sets in opposite orders. With a verified checkout, use `check --plan "$PLAN"` to check just the enumeration, digests and ranking inputs. Set `PLAN` to the SHA-256 of `reports/four-cuts-list.json`.
+
+The [inventory](../src/nanollm/workshop/four_cuts.py) numbers the paths before checking for contacts. Removing `c` carbons in `p` pieces must reduce the hydrogen count by `2p` and the number of carbon bonds by `2c − p`. The [selection code](../src/atompile/four_cuts.py) checks the expected mass and set count independently for each group. The four elastic constants use the original diameter order 04, 15, 26 and 37.
