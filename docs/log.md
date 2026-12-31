@@ -5833,3 +5833,7 @@ The 1,136 signed contexts are distinct. The Spark used the pinned GPT-OSS-120B t
 ## 2026-12-31 · Check the adversarial probabilities before fitting
 
 The 88 historical inputs and tokenizer revision passed the Spark preflight. Across supervision and both game branches, separate CPU calculations checked the two losses and score derivatives against the training implementation. The forecaster and inspector use independent adapters.
+
+## 2026-12-31 · Recover sign probabilities in physical order
+
+The Eight Signs reader puts probabilities back on the actual diameters before combining the four presentations. Synthetic tests recover the expected spring prior for a zero correction, put an inspector bias on the same physical sign in all views, and reject changed readouts or membership. The two new physical traversals have started on the Spark.

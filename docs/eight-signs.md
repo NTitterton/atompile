@@ -84,3 +84,20 @@ python "$audit" verify --tokens "$sign_tokens" --checkpoints "$CHECKPOINTS" \
 ```
 
 Use `record` before `verify` when creating the receipt. The [replay](../src/atompile/sign_review.py) recalculates all losses and gradients with respect to both raw digit scores in NumPy, using explicit derivatives. It checks the recorded adapter gradient norms for finite values and file digests but does not repeat the backpropagation through GPT-OSS on the CPU.
+
+## Publish forecasts first
+
+After fitting all players, run these commands using the folders above and a fresh `PREDICTIONS` directory. The [prediction runner](../src/nanollm/workshop/sign_players.py) accepts the question archive, training receipt, model and adapters. Its inputs exclude the later force measurements.
+
+```sh
+sign_fit=$(python -c 'import hashlib, pathlib; print(hashlib.sha256(pathlib.Path("reports/sign-fit.json").read_bytes()).hexdigest())')
+for phase in predict repeat verify
+do
+    python scripts/workshop/sign_players.py "$phase" --plan "$sign_plan" --fit "$sign_fit" \
+        --checkpoints "$CHECKPOINTS" --models "$MODELS" --output "$PREDICTIONS"
+done
+```
+
+Use `record` before `verify` to create the prediction files. Each traversal has 784 contexts, 19 sets of weights, eight markers per context and two scores per marker. The base model supplies the same 16 scores to both roles. The reverse traversal changes both the block order and the order in which the weights are loaded. We require all **238,336 scores** and the frozen prefixes to match.
+
+The [probability reader](../src/atompile/sign_choices.py) puts each vector back in physical order before averaging probabilities across views and seeds. The JSON preview rounds probabilities to 11 decimal places. The grader will recover unrounded probabilities from the raw binary32 logits stored in the accompanying archive. It will score only the 196 new wheels.
