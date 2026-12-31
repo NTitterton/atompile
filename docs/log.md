@@ -5601,3 +5601,7 @@ On the original public questions the model predicted failure on every launch. We
 ## 2026-12-31 · Two ties changed different starts
 
 The Spark ran 433,440,000 direct integration steps per traversal. Both orders reproduced all 1,280 outcomes. On 640 starts requiring both steps, 18 classifications differed from the grid. All nine attempted edits on the first draft were still rejected. The two different third proposals traded five for five and six for six. 27 checks passed.
+
+## 2026-12-31 · Audit both successful and rejected repairs
+
+The Repair Paths candidate contains 128 test prompts and 3,456 proposals. The Spark audit reconstructed all nine policies, including the eligibility masks on later attempts. It also checked 1,534 distinct drawings and all 1,280 direct trials. A single background checksum pass verified the transferred 5,569,794 bytes before upload. All 57 focused tests passed.
