@@ -65,3 +65,27 @@ Both networks change the final attention block of GPT-OSS-120B through rank-16 a
 ### Does a detected failure survive finer measurements?
 
 For the first 32 gears, check the unmodified and edited drawings again on a finer contact grid at 5 and 1.25 fs. A detection must start from a pass at both steps and turn into a failure at both. Keep an originally unavailable start in the denominator. On the first two gears, also use direct rigid contact for the inspections chosen by the margin table, ridge correction and self-play. The benchmark keeps its original 20 fs scores.
+
+## Recreate the panel
+
+The [new list](../reports/inspection-drawings.json) contains **2,048 drafts** in draw order. We rejected 147 draws near the earlier three-attempt study, 28 whose neighborhoods would intersect the new or Preserve drawings, and 13 through the remaining historical and centering checks. The [second check](../src/atompile/inspection_panels.py) explicitly enumerates complete neighborhoods. They occupy 100,352 distinct rotation classes and share none with the 100,352 classes from Preserve.
+
+Use the [native CPU build](../AGENTS.md#checks) and set `FIELDS` to the [indexed contact cache](indexed-motion.md). Set `WORK` to a fresh run directory. The scripts retain the same 20 fs pass conditions, gear dimensions and register order as [Protected Starts](protected-starts.md). The two passes use opposite block orders on the same machine.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+single_hash() {
+    python -c 'from pathlib import Path; from atompile.fetch import digest; import sys; print(digest(Path(sys.argv[1])))' "$1"
+}
+inspect_trials() {
+    python scripts/workshop/inspection_trials.py "$@" --root "$WORK" --fields "$FIELDS" --workers 4
+}
+inspect_trials validate
+PANEL=$(single_hash reports/inspection-drawings.json)
+for phase in measure repeat verify check
+do
+    inspect_trials "$phase" --plan "$PANEL" --split initial
+done
+```
+
+To reproduce the draw from scratch use `draw` before `validate`. For a fresh measurement file, use `record` before `verify`. With published files, only `validate` and `check` are needed. Keep the initial observations separate from the later `alternatives` run. Every submitted challenge must be fixed before that run.

@@ -5725,3 +5725,7 @@ In a retrospective comparison of 98,304 edits, expected random detection was 4.4
 ## 2026-12-31 · Plan a single inspection after each proposed repair
 
 The 512 Launch training drafts and 2,048 public Preserve drawings will train the next players. Their evaluation excludes the earlier panels under rotation. The main comparison on 2,048 fresh drafts asks whether a self-play tester can find a broken launch in one check more often than the margin-aware ridge rule. The original 1.0.0 release stays fixed.
+
+## 2026-12-31 · Freeze the 2,048 new inspection gears
+
+The new parents and their 98,304 edits cover 100,352 distinct rotation classes, disjoint from the earlier Preserve set. Recreating the panel gave the same digest. The Spark passed 47 focused tests. Two archive checks await the new measurements. Only the original drawings can be evaluated at this stage.
