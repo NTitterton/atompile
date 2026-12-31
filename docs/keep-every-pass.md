@@ -1,0 +1,43 @@
+# Does asking the model to protect every start help?
+
+[Protected Starts](protected-starts.md) changed what earned a reward. It reused the training prompts from [Launch Repair](launch-repair.md), which still ask for more working starts. That wording would allow an edit that fixes two failures and breaks one working start. The strict grader rejects it.
+
+This follow-up changes two sentences at inference. Both forms carry the same sixteen cuts and 128 launch results. Neither shows a candidate outcome. We chose the new text by meaning and token count, before seeing any replacement measurements.
+
+| In the training text | In the explicit instruction |
+| --- | --- |
+| Keep the change only for more passing starts. | Keep every pass and fix a failed start. |
+| Increase total passes. | Allow no losses. |
+
+All 2,048 questions have exactly 357 tokens after adding the 17 query markers. Only ten tokens change, at zero-based positions 83–89 and 278–280. This leaves every observation and marker in the same position. The [encoder check](../src/nanollm/workshop/repair_instruction.py) verifies all token positions and allowed digit continuations before inference.
+
+## What counts as evidence?
+
+The [protocol](../configs/keep-every-pass.json) keeps the original inputs and fitted estimates. Use fixed weights and the original order of microbatches. Record the four groups of 512 in opposite group orders and require identical hidden states and all 1,769,472 raw output scores between passes. Each player gets one choice on each gear. The rules based only on geometry and launch statistics cannot read either sentence.
+
+The primary contrast here is the change in strict wins for the protected self-play ensemble on the real reports. Count gears on which only one instruction produced a win. Divide the difference between those two counts by all 2,048 gears. Report a paired 95% interval over 10,000 bootstrap samples of whole drafts. The frozen base, the earlier centered self-play policy, supervised training and the uniform tester are descriptive comparisons. The [original experiment](protected-starts.md#make-one-promise) keeps its own primary comparison.
+
+A wording effect would show sensitivity to this pair of instructions. It would not establish whether the model can follow arbitrary task descriptions or design a different machine family. All outcomes are from the same 20 fs rigid-body screen.
+
+## Repeat the comparison
+
+Follow the [protected training and input preparation](protected-starts.md#repeat-the-experiment). Use a fresh directory `TEXT`. Set `NET` to the previous centered weights, `TRAINED` to the protected ones and `CK` to the checkpoint root. Use `record` before `verify` and `grade` before `regrade` only when creating new records.
+
+```sh
+script=scripts/workshop/repair_instruction.py
+instruction() {
+    python "$script" "$@" --checkpoints "$CK"
+}
+instruction tokens
+instruction predict --reference "$NET" --models "$TRAINED" --output "$TEXT/first"
+instruction predict --reference "$NET" --models "$TRAINED" --output "$TEXT/repeat" --reverse
+instruction verify --output "$TEXT/first" --repeat "$TEXT/repeat"
+CHOICES=$(protected_digest reports/keep-every-pass.json)
+instruction check --picks "$CHOICES"
+```
+
+Publish the new proposals before inspecting the replacement results for this comparison. Wait for the [original grades](protected-starts.md#repeat-the-experiment), which supply the digest `GRADE`. The [paired reader](../src/atompile/repair_instruction.py) verifies that the old scores match before reporting the new ones. The last two checks need no GPU.
+
+```sh
+instruction regrade --picks "$CHOICES" --grade "$GRADE"
+```

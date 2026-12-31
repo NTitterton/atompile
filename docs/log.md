@@ -5461,3 +5461,7 @@ A new set of 1,920 observations separates the input to each of five model polici
 ## 2026-12-31 · Reapply the mask after centering each correction
 
 The individual reader reproduced all 384 choices from the centered self-play ensemble on the Spark CPU. The second turn of draft 1174 chose 32 after a tie in total passing starts ruled out its highest ranked action, 31. A separate test denied the reader access to any results. Added an adapter exporter and replay with the original batch boundaries and padding for the two partial groups. Public packages still require complete measurements, weight checks and GPU replay.
+
+## 2026-12-31 · Change the instruction without moving the observations
+
+Registered a paired follow-up before any protected replacements. Checked the entire 2,048-drawing panel on the Spark CPU. The explicit instruction changes exactly ten of 357 tokens on every prompt. All 17 marker positions and all 128 observed starts remain aligned. The protected self-play ensemble is the primary wording comparison. The original experiment retains its existing prompt and planned comparisons.

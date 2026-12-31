@@ -77,6 +77,10 @@ Reuse the drafts and four proposals from the matching reports. These are the pur
 
 Count wins separately at each step. For the intersection score a start passes only if both timesteps succeed. An additional check requires no loss at either step and at least one *same* newly recovered start at both. These checks guard against a repair that wins only because the screen misplaced a failure. They describe short rigid-body simulations on one gear family.
 
+### Does the wording match the reward?
+
+The reused feedback report asks for an increase in total passes, even during protection training. The [instruction comparison](keep-every-pass.md) changes two sentences at inference to name the stricter goal. It keeps the same weights and marker positions. Its scores are separate from this comparison.
+
 ## What worked before repair?
 
 The [two passes](../reports/protected-initial.json) on the [same drawings](../reports/protected-drawings.json) agreed on 262,144 starts. **216,224 passed**. The median gear passed 106 out of 128, with a range of 87 to 116. Every gear has at least twelve failures. Which of those can be fixed without losing a working start is still an open question.

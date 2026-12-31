@@ -1,0 +1,46 @@
+{
+  "version": "keep-every-pass-1",
+  "question": "Will naming the strict requirement in the prompt change how often a trained designer recovers a failure without losing any working start?",
+  "timing": "Follow-up specified after examining the training behavior and original unedited reports. The first protected predictions are in progress. Freeze the wording, decision rule and analysis before committing any protected proposals or simulating any replacements.",
+  "changes": [
+    [
+      "Keep the change only for more passing starts.",
+      "Keep every pass and fix a failed start."
+    ],
+    [
+      "Increase total passes.",
+      "Allow no losses."
+    ]
+  ],
+  "held_constant": "Same 2,048 original gear reports in the same order, tokenizer, 357 tokens including the same 17 markers, base and twelve protected adapters, previous centered self-play controls, decision rules, geometric scores and priors. Read the actual feedback only. Do not retrain or select an instruction by scores. Preserve the original registered comparison.",
+  "players": [
+    "base",
+    "net",
+    "supervised",
+    "uniform",
+    "league"
+  ],
+  "population": 2048,
+  "group": 512,
+  "width": 384,
+  "queries": 17,
+  "tokens": 357,
+  "primary": "league",
+  "outcome": "Difference in strict win rate after changing the wording, computed on the paired original drafts. Positive values favor the explicit instruction. Use the original 10,000 resamples of whole drafts. Report choice changes and transitions in both directions. Other players are descriptive.",
+  "order": "Process the four groups in panel order and then reverse group order, preserving microbatch contents. Require matching input token metadata, hidden tensor digests and exact raw predictions between passes. Publish all actions before opening the alternative measurements for scoring. The alternatives are exhaustive and identical regardless of these predictions.",
+  "sources": {
+    "configs/protected-starts.json": "5b9267791954416b9b767df39e80db915818b0d2316f287ad5f5a0223723cbe1",
+    "reports/protected-drawings.json": "a4159284a87ba67a44cdd43139b7eb685e453849c75bee8bbd9539be48dd68a0",
+    "reports/protected-fit.json": "d9c3b8af1c2e7b5e8471900b0a0c4ca882a7ef75b1f2b937604ddfa086917cad",
+    "reports/protected-initial.json": "2e4af3a578bde8332004fe4bde3c1ca1fdce10327700e246206ba825439c567e",
+    "reports/protected-training.json": "a39ba9c3b0f1177dec097354dcb0cacaa860dab8acd0d61edb1d1aa24336e714",
+    "src/atompile/protected_choices.py": "f2bef92295828b88facf2a76e6f9983df8572b1e984c3ec1c3838501829dfe6c",
+    "src/nanollm/workshop/protected_players.py": "f25ad1fdeedd71aac676a79d652d6528fc52fd019b0d8255099c463bb742b443",
+    "src/atompile/protected_starts.py": "3a8d0af6df2e4739698805ea6bd56401e53231852e6a14757946b68b979677e2",
+    "src/atompile/protected_panels.py": "41611a30cfff9f473a4b92ad7765e68d066974fa440c7f0c7662eb649c2e2da4",
+    "src/atompile/protected_results.py": "4e9c2d0ba4162ff82ca07445a0676fc24b63045889db6c423f96e92221010f01",
+    "src/atompile/launch_repair.py": "33b6c2062a5dce33587305cb5db21753f0f103d983f664b336b5e7c001d11d9d",
+    "src/atombench/launch.py": "b38c2e69b9cc02446688642dcc62af838a4505afa13648f1f91a87915b4cbaa7",
+    "src/nanollm/workshop/pattern_prefix.py": "8608bda7079be794dcdbc32fbfd16ddc07732d1e09987d6fd465ef238577d276"
+  }
+}
