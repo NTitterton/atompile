@@ -5313,3 +5313,7 @@ The three GPT-OSS-120B self-play policies changed 123, 132 and 106 choices on th
 ## 2026-12-31 · Fix which repairs count before drawing any test gears
 
 The [three-try environment](three-repairs.md#reproduce-the-panel-and-measurements) tracks each policy separately and replays the installed drawing from measured launch masks. It rejects substitutions in earlier rotation classes, refuses to try a word twice along one path and shares only the cost of identical measurements. Forty checks passed on the Spark including a synthetic nine-policy game, action tampering and independent score decoding. Five checks await the panel and launch records.
+
+## 2026-12-31 · Draw 128 previously unseen repair paths
+
+Two passes on the Spark agreed on all [128 initial words](../reports/three-repairs-plan.json), with 1,086 rejections for distance and two more for eligibility. A separate string comparison confirmed every pair differs in at least seven cuts in every cyclic alignment. Forty-one checks passed, four await measured launches. The first draw 1300302023201233 fixes which paths get direct contact replays.

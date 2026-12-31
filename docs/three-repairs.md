@@ -16,6 +16,8 @@ Draw 128 new gears. Reject an unbalanced gear or one with an unbalanced first ed
 
 Require at least **seven different cuts** between every two starting patterns even after rotating the first relative to the second. Each policy can move at most three positions away from its initial drawing in three attempts. The two reachable neighborhoods cannot share a drawing, even after rotation.
 
+The [128 frozen drafts](../reports/three-repairs-plan.json) took 1,216 draws. The distance rule rejected 1,086. Eligibility checks rejected two more. There were 69,239 excluded rotation classes and 17,619 unbalanced words. The first accepted draft for direct contact replay is `1300302023201233`.
+
 ## Give each policy three attempts
 
 All policies see the same 16 positions with four cuts each. One action substitutes a different cut on one tooth without changing mass. Skip illegal proposals and words that the same policy has already tried on that draft. Break ties by tooth, then replacement digit. The ensemble of each fitted policy averages log probabilities across all three seeds. Compute the correction across all 48 single edits before masking unavailable actions.
