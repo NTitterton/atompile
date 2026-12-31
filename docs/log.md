@@ -5401,3 +5401,7 @@ The [new drafts](../reports/protected-drawings.json) and all 48 alternatives on 
 ## 2026-12-31 · Tested the new loss before fitting the designers
 
 The [protected game](protected-starts.md#give-self-play-a-different-incentive) uses the original frozen GPT-OSS prompts. The designer and tester both train on changed targets. The tests check gradient directions on a two-edit example, compare training inputs and require the new recipe. Twenty-two checks passed with the real fit still pending.
+
+## 2026-12-31 · All nine designers completed three attempts
+
+Both traversals agreed on 70,656 starts for [552 new drawings](../reports/three-repairs-starts-3.json). The experiment covered 1,534 distinct drawings including the 128 drafts. All 45 checks passed on the Spark.
