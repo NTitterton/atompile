@@ -5265,3 +5265,7 @@ Drew 522 candidates in the sequence specified by the [registered study](../confi
 ## 2026-12-31 · Fit three corrections using the original 512 training gears
 
 [Trained twelve last-block adapters](../reports/neighbor-fit.json) on the Spark. Each seed saw four supervised epochs and two six-epoch branches. Self-play changed 1, 36 and 22 of the local rule’s 512 training choices, respectively. Supervision alone changed 109, 89 and 119. The CPU audit reproduced all 1,536 batches within 10⁻¹⁵ absolute error for the checked averages. Each role has distinct weights. Keep all three seeds. These training numbers do not establish a gain on new drawings.
+
+## 2026-12-31 · Check 64 starting poses for the gallery
+
+The [alignment replay](gallery-alignment.md) will include the lighter repair and Ring 94 at all 16 positions in both directions with all seven settings. Checked the atomic coordinates, masses, element labels, bonds and starting orientations against the two original drawings. The example traces test end stops, peak capture and signed rotations. The viewer will use the fine trajectory and grade both time steps. New trajectories must reproduce the full fine-step digests before their samples can enter the gallery.

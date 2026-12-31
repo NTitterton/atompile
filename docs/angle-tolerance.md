@@ -36,3 +36,7 @@ python "$task" verify --root "$RUNS"
 ```
 
 Use `record` before `verify` to create new outputs. Use `check` to regrade the saved summaries with the original setup geometry. The [runner](../scripts/workshop/angle_tolerance.py) requires exact first-interval results for the earlier Unloaded and Middle cases. It compares all trace digests, interval endpoints, sampled setup paths and grades across traversals in opposite order. Each interval includes the full 14 values at the midpoint and at the highest support force, driver speed and tooth phase error and the smallest contact gap. These samples let you check the reported extrema. Verifying that no earlier or larger peak was missed requires repeating the integration. The [reader](../src/atompile/angle_tolerance.py) uses a shared boundary between intervals, checks signed work and energy changes, then intersects passes by position and direction.
+
+## Inspect a launch
+
+The [gallery plan](gallery-alignment.md) follows the same pair of shafts through all three intervals. The control checks compare each starting orientation with the actual coordinates in the drawing.

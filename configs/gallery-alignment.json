@@ -1,0 +1,46 @@
+{
+  "version": "gallery-alignment-1",
+  "goal": "Inspect any alignment trial in the two-drawing study. Compare the interval grades at both step sizes with their original precision. Draw the 1.25 fs trajectory and the reaction on the support.",
+  "inputs": "The two passes in Angle Tolerance must agree. Rebuild the trajectories separately at the finer step. Require every full-trace SHA-256 to match the corresponding measured record before sampling for release.",
+  "drawings": [
+    "both-34-042",
+    "ring-94"
+  ],
+  "methods": [
+    "unloaded",
+    "middle",
+    "middle-minus",
+    "middle-plus",
+    "nominal",
+    "nominal-minus",
+    "nominal-plus"
+  ],
+  "positions": 16,
+  "directions": [
+    "cold_forward",
+    "cold_reverse"
+  ],
+  "windows": 3,
+  "window_ps": 672,
+  "step_fs": 1.25,
+  "stride": 2800,
+  "clips": 448,
+  "extra": "Include the exact peak support step and final step of each interval, even at an early stop. Deduplicate repeated sample indices. Do not interpolate or rescale the physical motion.",
+  "frame": "Pack each retained step as four little-endian doubles. Store elapsed ps, driver rotation from the reference pose in radians, follower rotation from that pose in radians and instantaneous support force in nN. The reference pose places driver tooth zero at register five. Rotate the driver by its actual starting index before applying its simulated turn. Subtract the physical reference orientation of the follower from its absolute simulated angle.",
+  "scope": "The rigid simulation omits shaft compliance, wear and heat. Results and traces are measurements of this solver. Preparation has an energy charge but is outside the motion time series.",
+  "sources": {
+    "configs/angle-tolerance.json": "c8ac923b532f83a01eacc9903249dae57d48e81ad4d02d590a21aa4c52003405",
+    "src/atompile/angle_tolerance.py": "5c591bab6552788b62d055d12fe9040de8814f37aa90df19881a22e236ffe07b",
+    "src/nanollm/workshop/angle_tolerance.py": "990058dbe0dfcb138459ec023f4e37f42dde1e4a475768d315b6282424a1d7e1",
+    "scripts/workshop/angle_tolerance.py": "d4d180c7446f33335716de6e2cf7a61b2ea80e220fb54143326819dbd90c58ee",
+    "site/machines.js": "e805cf6ad7248f163bd9dc0cd192cc6830bd68eef3b78bc09af53e8fdb8d51e6",
+    "site/repairs.js": "805d5f6dd7e6c9dfe0eef0e86ee321ee6b7ab92e0a756c6ab061beceb8a33c70",
+    "site/renderer.js": "71a5d5d2a455e49aef30cab9699eb93d3c51d5949a20d1913710259553e88450",
+    "scripts/workshop/gallery.py": "6bd15e6ece715a2da44ef0d22b7edc8be53a882edf8c4857178a282923b7abd5",
+    "src/nanollm/gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+    "src/nanollm/gears/beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+    "src/nanollm/gears/parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+    "src/nanollm/mechanics.py": "b1f545ad4940f39dad5a312ea46db8950f4884b28796919ab7a28fbb275505e5",
+    "scripts/workshop/gallery_repairs.py": "85ef191b653fc31765703aceaa508b7770102681da915f72b3b092bba28f67a5"
+  }
+}
