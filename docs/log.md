@@ -5809,3 +5809,7 @@ The four single-step controls matched their published records including the fail
 ## 2026-12-31 · Reproduce the reference wheel for All Cuts
 
 All 17 records matched in a new calculation on the original four-cut self-play nomination. We will compare the other 196 balanced wheels against that fixed reference and keep their measured results separate from the original selection.
+
+## 2026-12-31 · Open the cutting experiment offline
+
+The [cutting gallery](https://github.com/NTitterton/atompile/releases/download/gallery-cuts-20261231/gallery.zip) includes all 453 combinations, the 11 original force tests with eight loads each and 207 exportable drawings. Downloading the ZIP and its checksum without credentials on the Spark matched both local builds from 69df5c0ca736e17e3ddff3d4fa3f40dcf9c78af4. The release remains a preview and the stable release still points to 1.0.0.

@@ -33,7 +33,7 @@ Every numbered position has a circle for a pass or a diamond for a failure. Sele
 
 ## Cut the weight
 
-Open [cuts.html](cuts.html) in the expanded gallery. It starts with four carbon chains removed from Move 42 by the GPT-OSS self-play choice. Try **Restore all**, then select **15** on the wheel. One path removes eight carbons and a net two hydrogens. Use **Show original** and **Rotate in 3D** to see the cuts. Switch back to **Choose cuts** and add **16**.
+[Download the cutting gallery](https://github.com/NTitterton/atompile/releases/download/gallery-cuts-20261231/gallery.zip) (27.95 MB), extract the whole folder and open [cuts.html](cuts.html). It starts with four carbon chains removed from Move 42 by the GPT-OSS self-play choice. Try **Restore all**, then select **15** on the wheel. One path removes eight carbons and a net two hydrogens. Use **Show original** and **Rotate in 3D** to see the cuts. Switch back to **Choose cuts** and add **16**.
 
 The [cutting experiment](../docs/gallery-cuts.md) covers 453 combinations. You can export any of the 207 balanced drawings. The original panel of 11 nominated shapes has signed load and release measurements. The page shows which numbers are estimates. No new measurements run in the browser.
 
@@ -67,6 +67,8 @@ From the project root, use Python 3.11 or later. The builder uses the standard l
 python scripts/build_gallery.py gallery.zip
 python scripts/build_gallery.py gallery.zip --verify
 ```
+
+For the cutting gallery, the [published checksum](https://github.com/NTitterton/atompile/releases/download/gallery-cuts-20261231/SHA256SUMS) is `df6ce26ef4667e5155ea1d9411c2d42070a80fcab63fbea0f3c2a9b26f71b440`. Use [this checkout](https://github.com/NTitterton/atompile/tree/69df5c0ca736e17e3ddff3d4fa3f40dcf9c78af4) with `--revision 69df5c0ca736e17e3ddff3d4fa3f40dcf9c78af4` in both commands to reproduce it. The newest download also has both earlier experiments.
 
 For the contact gallery, compare the ZIP to its [published checksum](https://github.com/NTitterton/atompile/releases/download/gallery-contact-20261231/SHA256SUMS). The SHA-256 is `f7258ddcb2f40152ea9d09294ac2a04c5632d9dc6beafaee588df547dec1f4ba`. For a byte comparison use [the release checkout](https://github.com/NTitterton/atompile/tree/8267512c3e28b58549afd160921c0472a5fdaa3e) and pass `--revision 8267512c3e28b58549afd160921c0472a5fdaa3e` to both commands.
 

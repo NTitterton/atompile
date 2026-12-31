@@ -1,6 +1,6 @@
 # Take weight out of Move 42
 
-Which matters more, how much carbon you remove or where you remove it? [Open the cutting experiment](../site/cuts.html) from an extracted gallery or a local checkout. The starting wheel is the [four-cut choice](four-cuts.md#which-cuts-did-the-models-make) of the GPT-OSS-120B self-play designers. All results are simulations.
+Which matters more, how much carbon you remove or where you remove it? [Download the cutting gallery](https://github.com/NTitterton/atompile/releases/download/gallery-cuts-20261231/gallery.zip), extract it and open [cuts.html](../site/cuts.html). The [published checksum and build steps](../site/README.md#build-a-portable-copy) identify the files. A local checkout works too. The starting wheel is the [four-cut choice](four-cuts.md#which-cuts-did-the-models-make) of the GPT-OSS-120B self-play designers. All results are simulations.
 
 ## Try two comparisons
 
