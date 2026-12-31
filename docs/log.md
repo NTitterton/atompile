@@ -5397,3 +5397,7 @@ The [new panel](protected-starts.md#make-one-promise) excludes all earlier drawi
 ## 2026-12-31 · Verified 100,352 new drawings under rotation
 
 The [new drafts](../reports/protected-drawings.json) and all 48 alternatives on each have 100,352 distinct rotation classes. We rejected 168 proposals near the earlier three-turn study, ten near accepted parents and fourteen for other exclusions. Two draws agreed exactly. Twenty checks passed and three await results.
+
+## 2026-12-31 · Tested the new loss before fitting the designers
+
+The [protected game](protected-starts.md#give-self-play-a-different-incentive) uses the original frozen GPT-OSS prompts. The designer and tester both train on changed targets. The tests check gradient directions on a two-edit example, compare training inputs and require the new recipe. Twenty-two checks passed with the real fit still pending.

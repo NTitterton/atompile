@@ -45,6 +45,18 @@ The designers see exactly the same cached GPT-OSS-120B prompts about failed star
 
 Use the actual starting report, then shift the reports cyclically by one drawing while leaving each gear itself in place. Change the input to the learned player, to the conditional estimate, or to both. Two prediction passes must agree before we commit proposals. Only then measure the alternatives. No group can share an evaluated drawing with another group, even under rotation.
 
+### Reproduce the protected training run
+
+Use a checkout with the [earlier training receipts and cached prefix](three-repairs.md#fit-the-centered-adapters). Set `TOKENS` to the SHA-256 of `reports/launch-tokens.json`, `CK` to the checkpoint root and `CACHE` to the original Launch training prefix directory. Use a separate empty directory `TRAINED` for the new run.
+
+```sh
+fit=scripts/workshop/protected_fit.py
+python "$fit" --fit --tokens "$TOKENS" --output "$TRAINED" --checkpoints "$CK" --cache "$CACHE"
+python "$fit" --verify --tokens "$TOKENS" --output "$TRAINED" --checkpoints "$CK"
+```
+
+Use `--record` before `--verify` with no existing fit report. The [audit](../src/nanollm/workshop/protected_fit.py) compares each order of examples, the cached states, the frozen base predictions and the original observations with Three Repairs. It recomputes the losses of every training branch on CPU. The supervised edit distribution, the fixed estimate and the per-condition rewards must all differ from the previous run.
+
 ## Test the same proposed edits more closely
 
 Reuse the drafts and four proposals from the matching reports. These are the pure geometry rule, the older centered self-play policy, the protected prior and protected self-play. Check every start at 5 fs and 1.25 fs with full-grid estimates and rebuilt inertia. On the first two drafts also use direct contact forces.
