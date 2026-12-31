@@ -5677,3 +5677,7 @@ A strict repair had to gain a pass and keep all previous ones. Of 2,048 fresh ge
 ## 2026-12-31 · The repeating pattern kept the most starts
 
 The local pair winner reached 71 robust starts compared with 69 for the earlier irregular pattern, but the repeating gear reached 81. At 1.25 fs the finalist supplied 0.323 eV more output per common start while spending 1.687 eV more input. The work fraction fell by 1.28 percentage points at both step sizes. Both traversals reproduced all 6,144 new runs outside the middle setting. All 24 checks passed on the Spark.
+
+## 2026-12-31 · Check the force calculation before testing the lighter wheels
+
+The Spark reproduced all seventeen earlier Move 42 states under the pinned LAMMPS build. The eleven distinct drawings on the sealed ballot passed the input checks. Each still needs the full set of signed loads and releases in both traversal orders.

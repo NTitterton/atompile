@@ -93,3 +93,22 @@ done
 Use `record` just before `verify` to create a missing report. Use `check --choices "$PICKS"` to repeat the selection without a GPU, with the digest of the recorded choices in `PICKS`.
 
 The [GPU runner](../src/nanollm/workshop/cut_deletions.py) presents each 136-token input at batch size one. It reads the base logits before loading any adapter. It changes the order of the inputs and the adapters in the second process and restores the physical order before comparison. The [reader](../src/atompile/cut_deletions.py) reconstructs scores for each seed, resolves shared choices and sends only the seven registered methods per mass to the load tests.
+
+## Repeat the signed tests
+
+Use the [pinned LAMMPS library and CH potential](bevel-flex.md#reproduce-the-comparison) and the [same service test](trim-service.md) as the parent. Set `LIBRARY` to the path of the shared library, `WORK` to a fresh directory and `PICKS` to the SHA-256 of `reports/four-cuts-choices.json`.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+forces=scripts/workshop/cut_load_test.py
+python "$forces" control --library "$LIBRARY" --root "$WORK"
+for mode in inputs measure repeat verify
+do
+    python "$forces" "$mode" --root "$WORK" --choices "$PICKS" --workers 2 --library "$LIBRARY"
+done
+python "$forces" check --choices "$PICKS"
+```
+
+Use `record` before `verify` to create a new report. The [runner](../scripts/workshop/cut_load_test.py) checks the state digests while intermediate coordinates and forces are in a temporary directory. It saves the digests and the measured responses. The [reader](../src/atompile/cut_load_test.py) checks the full ballot against the physical results.
+
+Before running the eleven distinct nominations, we matched all **17** published states of Move 42 on the Spark. Those include the unloaded reference and a load and release for each sign of four diameters. The input check also recovered the expected masses and unchanged outer teeth for each nomination.
