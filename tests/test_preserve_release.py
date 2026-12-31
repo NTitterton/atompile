@@ -38,8 +38,13 @@ def test_release():
     assert report["sources"] == q.checks.pins(q.files(REPORTS))
     assert sorted({**proof["operators"], **proof["fixed_operators"]}) == sorted(report["adapters"])
     assert proof["recovery"]["predictions"] == 106496 and proof["recovery"]["logits"] == 5849088
-    if pkg.STAGE.is_dir() and (REPORTS / "preserve-players-replay.json").is_file():
-        assert q.adapter(pkg.STAGE, REPORTS) == report["model"]
+
+
+def test_complete_archive(release_snapshot):
+    if not (REPORTS / "preserve-players-replay.json").is_file():
+        pytest.skip("Waiting for the complete model replay")
+    folder = release_snapshot(q.NAME)
+    assert q.adapter(folder, REPORTS) == q.read(pkg.EXPORT)["model"]
 
 
 def test_records():

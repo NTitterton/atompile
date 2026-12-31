@@ -161,6 +161,24 @@ def layout(folder, report, source, proof, code):
     return found, replay, recovery
 
 
+def dataset_sources(reports, source):
+    """Use report identities. The model card is checked against the model alone."""
+    names = (
+        "inputs",
+        "training",
+        "measurements",
+        "previous",
+        "prior",
+        "choices",
+        "evaluation",
+        "results",
+    )
+    paths = files(reports)
+    expected = {paths[name + ".json"].name: source[name + ".json"] for name in names}
+    expected["rules-neighbor-repairs.json"] = source["settings.json"]
+    return expected
+
+
 def adapter(folder, reports):
     data = read(reports / "neighbor-repairs-dataset.json")
     release = read(reports / (NAME + "-export.json"))
@@ -178,13 +196,7 @@ def adapter(folder, reports):
         or proof["probe"] != digest(SCRIPTS / "hf_probe.py")
         or proof["package"] != code["package"]
         or release["dataset"] != data["sha256"]
-        or any(
-            data["sources"][path.name] != source[k]
-            for k, path in files(reports).items()
-            if k != "settings.json"
-            and (path.name.startswith("neighbor-") or k in ("prior.json", "previous.json"))
-        )
-        or data["sources"]["rules-neighbor-repairs.json"] != source["settings.json"]
+        or any(data["sources"].get(k) != pin for k, pin in dataset_sources(reports, source).items())
     ):
         raise ValueError("Changed study, sources or release")
     hashes, expected, work = layout(folder, data, source, proof, code)

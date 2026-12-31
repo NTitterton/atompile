@@ -5713,3 +5713,7 @@ A control at position 2 changed in the last bits when the new code computed iner
 ## 2026-12-31 · Replay every saved Neighbor Players decision
 
 The Spark loaded the 12 released GPT-OSS-120B adapters and original model for both the observed and shifted reports. Two complete passes agreed with the saved 13,312 predictions and 688,128 raw scores. The model archive contains 50 files and 34,946,758 bytes. All 58 focused tests passed.
+
+## 2026-12-31 · Fix the Neighbor Players cross-check before publication
+
+The first index build mistakenly treated the model card as a dataset source because the filenames shared a prefix. The reader now compares all nine shared sources by role and continues to verify each card against its own package. Integration tests resolve an archive on either configured volume. The Spark passed 64 checks including the full staged Neighbor Players release. Three await later exports.

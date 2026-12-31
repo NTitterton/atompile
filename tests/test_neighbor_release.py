@@ -40,5 +40,21 @@ def test_release():
     assert (
         proof["recovery"]["predictions"] == 25 * 1024 and proof["recovery"]["logits"] == 1272 * 1024
     )
-    if pkg.STAGE.is_dir() and (REPORTS / "neighbor-players-replay.json").is_file():
-        assert q.adapter(pkg.STAGE, REPORTS) == report["model"]
+
+
+def test_complete_archive(release_snapshot):
+    if not (REPORTS / "neighbor-players-replay.json").is_file():
+        pytest.skip("Waiting for the complete model replay")
+    folder = release_snapshot(q.NAME)
+    assert q.adapter(folder, REPORTS) == q.read(pkg.EXPORT)["model"]
+
+
+def test_model_and_data_have_different_cards():
+    sources = q.read(pkg.EXPORT)["sources"]
+    archive = q.read(pkg.archive.RECEIPT)["sources"]
+    expected = q.dataset_sources(REPORTS, sources)
+    assert len(expected) == 9
+    assert all(archive[k] == v for k, v in expected.items())
+    assert "neighbor-players.md" not in expected
+    assert q.dataset_sources(REPORTS, {**sources, "README.md": "0" * 64}) == expected
+    assert q.dataset_sources(REPORTS, {**sources, "training.json": "0" * 64}) != expected
