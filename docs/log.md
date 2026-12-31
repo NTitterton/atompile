@@ -5577,3 +5577,7 @@ Published [the full contact gallery](https://github.com/NTitterton/atompile/rele
 ## 2026-12-31 · Test the nominal alignment after both parts settle
 
 Revisit the 32 starts on Move 42 using the shapes that settled far from contact and their new inertias. Keep the same axes and motor. Compare a common setting, a fresh calibration, the older calibration and the new neutral seat. Register both time steps, three intervals and the exact setup rules before measuring these launches. The experiment uses rigid motion after preparation.
+
+## 2026-12-31 · Run the original motor with prepared shapes
+
+The prepared launch runner builds both rigid rotors from isolated positions, checks all eligible frozen poses, then recalculates inertias and starting equilibria. It preserves the original viscous brake and grades every direction, offset and interval at both integration steps. Tests cover initial collisions, missing settings and paired statistics. On the Spark 26 passed, with one waiting for the launches.

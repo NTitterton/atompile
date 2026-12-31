@@ -22,3 +22,23 @@ Before any new launches, compare the rigid contact engine with the independent c
 Apply the same angle errors in the laboratory frame for both motor directions. Count missing seats as failures. For each eligible start, let both gears turn under 535 pN nm of input torque and the same viscous brake as in the [original study](angle-tolerance.md#set-the-follower-once). Keep the full 2,016 ps trace continuous across three intervals. Each interval must pass at **both 5 fs and 1.25 fs**. Keep the separate grades when they disagree. For the tolerance test require all three measured offsets per start.
 
 Both parts stay rigid once they are prepared. Any change in grade can involve new tooth geometry, alignment and inertia. This test cannot establish whether the machine would work with flexible teeth in motion.
+
+## Reproduce the launch comparison
+
+Use the [native build](../AGENTS.md#checks), the [original drawings and scans](angle-tolerance.md#reproduce-the-comparison), the [Peak Contacts edition](peak-contacts.md#inspect-a-held-contact) and the checked [frozen states](contact-preparation.md#reproduce-the-comparison). Supply a fresh `RUNS` directory. The configuration pins the measurements and source code.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+prepared_launch() {
+  python scripts/workshop/prepared_launch.py "$@" \
+    --root "$RUNS" --folder artifacts/experiments/peak-contacts --workers 2
+}
+prepared_launch repeat-scan
+prepared_launch validate
+seats=$(python -c 'import hashlib, pathlib; print(hashlib.sha256(pathlib.Path("reports/prepared-seats.json").read_bytes()).hexdigest())')
+prepared_launch measure --seats "$seats"
+prepared_launch repeat --seats "$seats"
+prepared_launch verify --seats "$seats"
+```
+
+For an independent run without the outputs, use `scan` before `repeat-scan` and `record` before `verify`. The two scan passes visit the positions in opposite orders. The second traverse of the launch groups also reverses the eight settings. Measurements are resumable. Use `check` instead of `verify` to grade the archived intervals without the run directory. Checking stored samples alone cannot establish whether a more extreme value occurred between samples.
