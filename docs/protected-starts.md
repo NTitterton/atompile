@@ -94,6 +94,23 @@ Each cell counts successes in 32,768 launches at 20 fs. The reverse torque start
 
 To recover the table from the [initial masks](../reports/protected-initial.json.gz), group the pass bits by their positions modulo eight. In order they cover positive and negative speed while moving, speed from rest, torque while moving and torque from rest.
 
+## How often did the designer change its mind?
+
+On the 2,048 fresh drawings, the protected self-play ensemble chose a different repair from the combined rule **837 times**. The two game continuations, uniform tester and learned tester, disagreed with each other on only 178 drawings. Both used the same starting weights for each of the three seeds.
+
+The first column compares each policy with the rule it uses before the neural correction, with the real observations throughout. The remaining columns count departures from that policy’s own first choice after replacing the observed launches with the next drawing’s report. The tooth pattern stays fixed. Each row counts drawings, with the three seeds combined before we count changes.
+
+| Policy | Different from its rule | Shift model input | Shift rule input | Shift both |
+| --- | ---: | ---: | ---: | ---: |
+| Earlier net gain self-play | 441 | 271 | 0 | 271 |
+| Protected supervision | 282 | 98 | 1,018 | 1,020 |
+| Protected uniform tester | 810 | 339 | 456 | 577 |
+| Protected self-play | 837 | 317 | 432 | 534 |
+
+The earlier rule uses only the geometry. The protected rule alone changed its choice on 787 drawings when the report changed. The neural part matters too. Holding the rule’s estimate fixed and shifting only the report given to GPT-OSS-120B changed **317 choices** after self-play. This measures sensitivity to the input. We need the alternative outcomes to learn whether it helps.
+
+Two passes on the Spark with the prompt groups in opposite order reproduced all [3,538,944 logits per pass](../reports/protected-choices.json.gz) exactly. The [submitted edits](../reports/protected-choices.json) and the originals specify 7,396 distinct drawings for the finer tests. We recorded them before simulating the alternatives.
+
 ## Try the Preserve questions
 
 These 2,048 [AtomBench follow-up questions](atombench-transfer.md#preserve) use one edit and one binary score per gear. Every original success must stay a success, and at least one failure must become a success. A change from 109 to 112 passes can score zero if it breaks one of the 109.

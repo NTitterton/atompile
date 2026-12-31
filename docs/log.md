@@ -5525,3 +5525,7 @@ Built and independently decoded the Neighbor Repairs research edition on the Spa
 ## 2026-12-31 · Replay the forces on every recorded hold
 
 Packaged 256 starting poses and 251 endpoints on the Spark. An independent LAMMPS evaluation reproduced the stored energy and force records for 507 states covering 7,543,672 atoms. We retained the starting coordinates of all five solver stops and kept the flagged endpoints separate from the 227 usable comparisons. The 78 files contain 318,385,292 bytes. All 53 focused checks passed.
+
+## 2026-12-31 · Freeze the first Preserve predictions
+
+Two Spark passes with the report conditions reversed gave the same 3,538,944 logits. The protected self-play ensemble departed from the conditional estimate on 837 of 2,048 new drawings and differed from training against a uniform tester on 178. Moving only the model input to the next report changed 317 edits. The four refinements and their parents require 7,396 different drawings. No alternative outcomes entered these choices.
