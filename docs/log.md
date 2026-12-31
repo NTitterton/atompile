@@ -5661,3 +5661,7 @@ Replayed the four groups of 512 on the Spark in reverse order and recovered all 
 ## 2026-12-31 · Every trained designer retained the prior choices
 
 On the Spark, both input and adapter orders reproduced the hidden state digest and all 400 logits. Each of the nine trained designers picked the same chain sets as the fixed prior at all four masses. All seven policies included path 15 in every choice. The 28 nominations map to 11 distinct wheels. The 21 selection and geometry tests passed. The nominations are fixed for all 88 signed tests.
+
+## 2026-12-31 · All 98,304 one-tooth variants measured twice
+
+Finished both traversal orders on the Spark. All 12,582,912 launch decisions at the 20 fs screen matched. These cover 48 replacements on each of 2,048 drawings. The second pass confirms reproducibility on the same machine. The original, fixed-challenge and reworded proposals have been published separately. All 23 screening and inventory checks passed.

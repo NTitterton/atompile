@@ -111,6 +111,12 @@ The earlier rule uses only the geometry. The protected rule alone changed its ch
 
 Two passes on the Spark with the prompt groups in opposite order reproduced all [3,538,944 logits per pass](../reports/protected-choices.json.gz) exactly. The [submitted edits](../reports/protected-choices.json) and the originals specify 7,396 distinct drawings for the finer tests. We recorded them before simulating the alternatives.
 
+## Have all alternatives been measured?
+
+The [measurement record](../reports/protected-alternatives.json) covers all 48 one-tooth substitutions on each of the 2,048 drafts. That is **98,304 alternative drawings**. Each has 128 launches at the original 20 fs screen. Every one of the **12,582,912 outcomes** in the [compressed archive](../reports/protected-alternatives.json.gz) agreed in the second traversal. The original 262,144 starts stay separate.
+
+The [protected policies](../reports/protected-choices.json), [fixed tester](one-challenge.md) and [explicit instruction](keep-every-pass.md) all submitted their answers before grading. These additional measurements also let us check whether *any* available edit could have won, independently of the one attempted by each policy.
+
 ## Try the Preserve questions
 
 These 2,048 [AtomBench follow-up questions](atombench-transfer.md#preserve) use one edit and one binary score per gear. Every original success must stay a success, and at least one failure must become a success. A change from 109 to 112 passes can score zero if it breaks one of the 109.
