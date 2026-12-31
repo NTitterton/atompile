@@ -4,6 +4,8 @@ Which launch put the most force on the supports? Can the same pair start from re
 
 The [alignment study](angle-tolerance.md) compares two pairs on fixed shafts. The lighter one uses a six-carbon repair to Cut 34. Ring 94 has a regular interior. Both use the same outer teeth, mounting, steady motor and brake. Each has 16 starting positions and can run in either direction. There are seven initial alignments per start. The full comparison has **448 launches** at each of two integration steps.
 
+[Download all 448 launches](https://github.com/NTitterton/atompile/releases/download/gallery-20261231/gallery.zip) in the offline gallery. Open `alignment.html` and try [three starts](../site/README.md#try-half-a-degree) near a limit.
+
 ## Compare the drawing with the simulation
 
 [The sampling plan](../configs/gallery-alignment.json) covers every fine-step launch, including failures. It keeps the original time, both signed angles and the magnitude of the reaction on the support. This is the force needed to maintain the prescribed shaft positions in a rigid model. It is distinct from output torque and from [rim deflection under a static load](service-loads.md).

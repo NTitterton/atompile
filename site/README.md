@@ -17,7 +17,7 @@ There are two [forward launches](../docs/gallery-motion.md) on each of 25 measur
 
 ## Try half a degree
 
-From a local copy of the current source, open [Half a degree](alignment.html) or choose **Try half a degree** in the gallery. This comparison was added after the 1.0.0 ZIP. All 448 new launches come from the [same study](../docs/angle-tolerance.md). The main page loads none of these extra samples.
+[Download the gallery preview](https://github.com/NTitterton/atompile/releases/download/gallery-20261231/gallery.zip) (17.90 MB) and extract it. Open [alignment.html](alignment.html) or choose **Try half a degree** on the home page. The preview includes the original gallery. The 1.0.0 download predates the alignment study. All 448 new launches come from the [same study](../docs/angle-tolerance.md). The main page loads none of these extra samples.
 
 1. Choose **Cut 34 · Move 42**, **Middle**, **Forward** and position **4**. The exact setting works. Try **−0.5°**. Watch the force peak, then check why the start failed even though the peak was under 8 nN.
 2. Keep that error and switch to **Nominal**, **Reverse** and position **6**. The first interval passes. The next interval fails at one integration step. Select the second peak to inspect that part of the run.
@@ -55,6 +55,8 @@ From the project root, use Python 3.11 or later. The builder uses the standard l
 python scripts/build_gallery.py gallery.zip
 python scripts/build_gallery.py gallery.zip --verify
 ```
+
+To verify this particular preview, use the [published checksum](https://github.com/NTitterton/atompile/releases/download/gallery-20261231/SHA256SUMS). To reproduce it from source, use the [exact checkout](https://github.com/NTitterton/atompile/tree/3e62e47c40ef517032b363c55b2df6c59d341eb4) and pass `--revision 3e62e47c40ef517032b363c55b2df6c59d341eb4` to both commands.
 
 The [packager](../scripts/build_gallery.py) includes the main gallery, the alignment comparison, 16 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py` and `python scripts/check_alignment.py`. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
 

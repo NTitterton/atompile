@@ -12,7 +12,7 @@
 
 [Download the gallery](https://github.com/NTitterton/atompile/releases/download/v1.0.0/gallery.zip) and open `index.html` after extracting the ZIP. The browser runs it offline. Or open [the project site](site/index.html) from a local copy. Rotate 28 pairs, compare three equal-mass edits, cut through a wheel or [play a recorded launch](site/README.md#read-a-launch). Pause to inspect a failed start. Download the atoms, bonds, motion samples and test results. To share just the site, [build an offline ZIP](site/README.md#build-a-portable-copy).
 
-**New on the main branch** · [Half a degree](site/README.md#try-half-a-degree) lets you shift the starting angle of a gear and inspect the result in 3D. Compare 448 launches on two pairs of gears. Try position 4 on Move 42. The teeth can get too close even when the force on the shafts stays below the limit.
+[**Download the gallery preview**](https://github.com/NTitterton/atompile/releases/download/gallery-20261231/gallery.zip) for a new experiment. Open `alignment.html` to change the starting angle and compare 448 launches on two pairs. Try [position 4 on Move 42](site/README.md#try-half-a-degree). The teeth can get too close even when the force on the shafts stays below the limit.
 
 [Download AtomBench](https://github.com/NTitterton/atompile/releases/download/v1.0.0/atombench.pyz) or build it with the first command below. With Python 3.11–3.13 and the standard library you can read a question, score a recorded player and verify the archive.
 

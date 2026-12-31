@@ -5485,3 +5485,7 @@ The [fixed signal](startup-feedback.md#what-the-calibration-signal-does) contain
 ## 2026-12-31 · Inspect a half degree of error
 
 Added an offline view of all 448 launches in the alignment study. Repeating 722,534,400 integration steps on the Spark recovered the earlier fine-step measurements. The 259,838 samples include the maximum force in each interval. The page shows the 5 fs comparison, the setup energy and which condition failed. The viewer passed the Spark browser checks with both renderers, including downloads and the first and last launch on each drawing. The offline archive now has 18 pages on the main branch. All 27 focused tests passed. The original 1.0.0 ZIP is unchanged.
+
+## 2026-12-31 · Download and replay the latest gallery
+
+Published the separate gallery-20261231 preview from 3e62e47c40ef517032b363c55b2df6c59d341eb4. Matched the inputs to public Git objects and rebuilt the 17,898,350 byte archive twice. Both browser paths passed on the Spark. Downloaded it without credentials and compared the bytes to a fresh build. The SHA-256 digest is 032038ac3be4ce661273525f085fe506136a2f592e11d521489522284cb3d5e6. The latest stable release is still 1.0.0, with all four original checksums.
