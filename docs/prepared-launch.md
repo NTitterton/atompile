@@ -1,0 +1,24 @@
+# Do the launches survive a change of shape?
+
+The lighter gear, Move 42, [passed all 32 starts](angle-tolerance.md) at the same nominal shaft alignment. But it changed shape even on its own. In the [static comparison](contact-preparation.md#how-much-of-the-lower-force-came-from-the-initial-shape), bringing two separately settled gears to the original peak angles gave very different forces. The angles where the original gears hit their peak need not be the ones where the prepared gears feel the largest force. We need to run the motor again.
+
+The [plan](../configs/prepared-launch.json) asks first whether **the same nominal setting still works in every position and both directions on Move 42**. The earlier 32 launches are the paired reference. The heavier Ring 94 is a second case with the same original tooth pattern. We are deliberately revisiting known designs.
+
+## Freeze the new shape before turning
+
+Start from the [isolated atom positions](contact-bending.md#let-each-rotor-settle-by-itself). Keep both hubs, the axes, tooth indexing, atom identities and masses. Calculate the moment of inertia from the new positions. Bring the axes back to a spacing of 81.5 Å with a −5.75 Å axial offset. With the driver held, look for the follower’s new equilibria. Allow up to 8 nN on the support, including during the sampled setup arc. This counts the work to move the follower once from its new neutral position. The energy released while preparing the isolated parts is outside the drive test.
+
+Before any new launches, compare the rigid contact engine with the independent calculation on all 238 usable [frozen poses](contact-preparation.md). Check energy, all three force components, the two torques and the closest scaled separation. The other 18 poses failed a check at angles from the old launches. They exclude no new starts.
+
+## Keep the fixture, change the calibration
+
+| Setting | Follower phase | Additional errors |
+| --- | --- | --- |
+| Nominal | Same geometric reference at all positions | −0.5° and +0.5° |
+| Middle | Halfway between the two new loaded equilibria | −0.5° and +0.5° |
+| Transferred | Old Middle angle at this position | None |
+| Unloaded | New neutral equilibrium | None |
+
+Apply the same angle errors in the laboratory frame for both motor directions. Count missing seats as failures. For each eligible start, let both gears turn under 535 pN nm of input torque and the same viscous brake as in the [original study](angle-tolerance.md#set-the-follower-once). Keep the full 2,016 ps trace continuous across three intervals. Each interval must pass at **both 5 fs and 1.25 fs**. Keep the separate grades when they disagree. For the tolerance test require all three measured offsets per start.
+
+Both parts stay rigid once they are prepared. Any change in grade can involve new tooth geometry, alignment and inertia. This test cannot establish whether the machine would work with flexible teeth in motion.

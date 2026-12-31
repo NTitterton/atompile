@@ -1,0 +1,83 @@
+{
+  "version": "prepared-launch-1",
+  "inputs": {
+    "configs/angle-tolerance.json": "c8ac923b532f83a01eacc9903249dae57d48e81ad4d02d590a21aa4c52003405",
+    "src/nanollm/workshop/angle_tolerance.py": "990058dbe0dfcb138459ec023f4e37f42dde1e4a475768d315b6282424a1d7e1",
+    "scripts/workshop/angle_tolerance.py": "d4d180c7446f33335716de6e2cf7a61b2ea80e220fb54143326819dbd90c58ee",
+    "src/atompile/angle_tolerance.py": "5c591bab6552788b62d055d12fe9040de8814f37aa90df19881a22e236ffe07b",
+    "reports/angle-tolerance.json": "0a62af2e0fdbeaaffbc0d271dfc63fba7f289857d6b9febfd7d48d93d6214afa",
+    "reports/angle-tolerance.json.gz": "5b13da504de1b41c0d6fde37486d270690d8439089346f01ec781ea8cd9b8462",
+    "configs/contact-bending.json": "6e5a9a4cfbacc854ea070dfca4c2c5af84425c6c13d1beb30e7f4d80bdb18aed",
+    "src/atompile/contact_bending.py": "3712b760482c5732d6f86f4856cf6b85db66579038bd0d1c6eec1036ba342c12",
+    "reports/separated-gears.json": "bf7b506ff695da3025204877f1e42eca18979473295364c77c1a083f6cdbf371",
+    "reports/separated-gears.json.gz": "bdcdaabf8e3e4e9f11670a979b08cd194bc63e5d552d213cb9d78a2a58a8f1c0",
+    "scripts/workshop/contact_bending.py": "05707fe65eabf1fbc6d78f1b114ca0adf597fca013c9e5c90f0325be1b49a408",
+    "configs/contact-preparation.json": "b832f3f77a4ea6cafc02c32012ae1d47f8cbcda22ea7ca6c94c83ec04ec0beec",
+    "src/atompile/contact_preparation.py": "e200c820ec2f2aee7f88ed09ca8a47d7a204c92a547be86a4760e70c7130383b",
+    "reports/contact-preparation.json": "95f64e87c95ee56b0d83fed61b9175b58d23895b4ff4b5ad9f87770d0766035e",
+    "reports/contact-preparation.json.gz": "0ada6a8f47967a579e7467a62bf280d41f6d85374ce11dd78afa247df2e21fc4",
+    "scripts/workshop/contact_preparation.py": "95eb77dabeb1da29671c1c990c691e8888879fba9e5dcdac0929960da103c7c1",
+    "src/nanollm/workshop/contact_preparation.py": "be199899cb5b8396a56769f67edaa2aa84efebfc81cb5e067f6667d1cae200ee",
+    "src/atompile/held_peaks.py": "1748c4f4da2343e0922b391e3d11e7f923bfe026b0329b3bc0c4016328eb81db",
+    "src/atompile/start_angle.py": "df121ee3c8e284d1b232bf3a41b451ea8fe6fadba672170f8a8b123bf701f7b1",
+    "src/nanollm/workshop/start_angle.py": "1a46d5108730530bc0bf9535f97d3932500ce9049573a815ad0a7e22f663b261",
+    "src/nanollm/gears/parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+    "src/nanollm/gears/beam.py": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+    "src/nanollm/gears/dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+    "src/nanollm/transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+    "src/nanollm/workshop/torque_rise.py": "33560a66d2a2505c0638617c1d0e80c54befde77def2df2f5808c64b384dc51d"
+  },
+  "atompile": "23a202c07c843d6d606c3a0b7dcf92fbef31b7d59c68f15d1420cb16e5dafcda",
+  "primary": "both-34-042",
+  "comparison": "ring-94",
+  "start": [
+    "cold_forward",
+    "cold_reverse"
+  ],
+  "positions": 16,
+  "shafts_A": [
+    81.5,
+    0,
+    -5.75
+  ],
+  "isolated_span_A": 150,
+  "motor_pN_nm": 535,
+  "brake_rating_pN_nm": 1070,
+  "pitch_ps": 42,
+  "interval_ps": 672,
+  "intervals": 3,
+  "step_fs": [
+    5,
+    1.25
+  ],
+  "sampled_errors_deg": [
+    -0.5,
+    0,
+    0.5
+  ],
+  "cap_eV_per_interval": 80,
+  "setup_samples": 257,
+  "control_poses": 256,
+  "control_eligible": 238,
+  "contact_tolerance": 1e-8,
+  "methods": [
+    "unloaded",
+    "middle",
+    "middle-minus",
+    "middle-plus",
+    "nominal",
+    "nominal-minus",
+    "nominal-plus",
+    "transferred"
+  ],
+  "max_attempts": 1024,
+  "max_steps": 1032192000,
+  "traversals": 2,
+  "question": "Does the nominal alignment of Move 42 still pass all exact starts if we let both gears relax by themselves before a rigid run? Count passes of all three intervals at both step sizes. Compare to the 32 original paired starts. Do not replace any case.",
+  "preparation": "Take the separately minimized 150 angstrom reference for each pair from the isolated gear study. No refit, recentering, change to masses, atom identities, hub poses or reference tooth axes. Use the inertia of the newly prepared atoms. Use the unchanged rigid torque model. Energy used during isolated relaxation is excluded as preparation before assembly.",
+  "check": "Before launching, compare the new rigid contact function at all eligible frozen poses with the independent prior calculation of energy, three forces, two torques and minimum scaled separation, in the units of the rigid integrator. Require the same 238 usable cases. Retain all 18 preparation exclusions for this control. They do not determine launch eligibility. Repeat the initial seat calculations in reverse order.",
+  "settings": "Unloaded finds a fresh zero-torque seat. Middle bisects the new seats at either sign of 1070 pN nm. Nominal preserves the zero reference phase. Test each of the last two settings at 0 and plus and minus half a degree in the laboratory frame. Transferred uses the former exact Middle target from the drawing. All changes are made from the new zero-torque seat and charged once. Count an unavailable seat as a failure. Keep the same energy, spacing, phase, motor, brake, duration, support and speed rules as the earlier panel.",
+  "comparisons": "Secondary comparisons report starts gained or lost relative to the matching drawing run, including previous Middle for transferred. For both gears count successes of Nominal and Middle over all three sampled offsets per start at both time steps. Compare transferred to fresh Middle. Give the positions passing both directions and identify the first failing interval. Treat the same positions as paired and descriptive. No general inference across gear families.",
+  "primary_scope": "The full panel consists of two drawings, sixteen starts per direction, two directions, eight settings and two time steps per traversal. Repeat measurements in reverse task and setting order. Require identical summaries and trace hashes across traversals. Keep the original grades unchanged.",
+  "limitations": "The wheels remain rigid once assembled. The external axes and simplified brake supply idealized boundary conditions. These are short, deterministic simulations without thermal perturbations or wear."
+}

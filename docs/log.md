@@ -5573,3 +5573,7 @@ The [new contact view](gallery-deflection.md) compares 227 usable holds, flags 2
 ## 2026-12-31 · Downloadable contact views
 
 Published [the full contact gallery](https://github.com/NTitterton/atompile/releases/download/gallery-contact-20261231/gallery.zip) as a separate prerelease from 8267512c3e28b58549afd160921c0472a5fdaa3e. The Spark matched all inputs to the public tree, built the archive twice, then compared both public downloads without credentials with another rebuild. The 27,857,466 bytes of the ZIP matched exactly. The four stable assets and both files of the previous preview kept their published checksums.
+
+## 2026-12-31 · Test the nominal alignment after both parts settle
+
+Revisit the 32 starts on Move 42 using the shapes that settled far from contact and their new inertias. Keep the same axes and motor. Compare a common setting, a fresh calibration, the older calibration and the new neutral seat. Register both time steps, three intervals and the exact setup rules before measuring these launches. The experiment uses rigid motion after preparation.
