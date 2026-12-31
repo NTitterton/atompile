@@ -20,6 +20,18 @@ Translate the held shapes apart without allowing any atom to settle again. Subtr
 
 The result can include movement to a different local minimum. We keep any negative differences and all failed checks visible. These static tests cannot determine how the gear responds to an impact or prove that any state is stable.
 
+## How much did the isolated gears settle?
+
+The follower carbons on Move 42 moved as much as **2.651 Å without touching the driver**. On Ring 94 the largest carbon shift was 2.891 Å. We therefore use the individually settled coordinates when measuring the change associated with contact.
+
+| Follower | Largest carbon shift, Å | RMS carbon shift, Å | Energy released by both gears, eV | Largest site difference between spacings, Å |
+| --- | ---: | ---: | ---: | ---: |
+| Move 42 | 2.6513 | 0.8644 | 376.436 | 0.000000352 |
+| Ring 94 | 2.8908 | 0.9087 | 342.325 | 0.000000796 |
+
+The first three columns use the 150 Å spacing. The last column compares each follower with itself at 200 Å. The shared driver agreed across all four measurements to within 0.000000020 Å. None of the original neighbors were lost under the distance test. Additional pairs entered the wider proximity cutoff, including eight carbon pairs on Move 42 and seven on Ring 94 at 150 Å. None entered the inner cutoff. The counts do not establish a change in chemical bonds.
+
+Both Spark traversals produced identical [reference states](../reports/separated-gears.json.gz). The [energy and coordinate checks](../reports/separated-gears.json) passed. Repeating the minimization from the same initial shape tests numerical consistency. Another initial conformation could still find a different local minimum.
 
 ## Repeat the comparison
 

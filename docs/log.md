@@ -5533,3 +5533,7 @@ Two Spark passes with the report conditions reversed gave the same 3,538,944 log
 ## 2026-12-31 · Compare equal screening budgets for whole gears
 
 Repeated 835,584 estimated launches on the Spark. The fitted local pairs supplied 321 of 2,048 candidates with at least 118 passes at 20 fs. Single teeth supplied eight and random patterns none. Across all 192 refinements only 3322010133222233 held 119 at both steps. Its rank before exclusions was 1,728. Kept all three finalists and the first eligible local choice for direct measurement. The direct record stands at 118. The screening and selection checks passed with the direct test pending.
+
+## 2026-12-31 · Separate both wheels before attributing shifts to contact
+
+The isolated Move 42 and Ring 94 follower carbons moved as much as 2.651 and 2.891 Å from their drawings. On the same Spark, the double pass over four separated pairs at 150 and 200 Å matched. No site differed by more than 0.000000797 Å when we changed the spacing. All reference criteria passed. Of 23 checks, 22 passed and one requires the paired measurements.
