@@ -1,0 +1,62 @@
+{
+  "version": "load-steps-1",
+  "question": "Can the wheel missing chain 15 satisfy every static check if we approach the final torque in smaller increments?",
+  "reason": "Four Cuts had one unresolved solve and one stopped load. This is a follow-up using those outcomes.",
+  "sources": {
+    "configs/four-cuts.json": "c36b3c9dabfce339ebb2cbfa8ddba1ae129d7ef34b2821ace8f42029cf59653e",
+    "src/atompile/cut_load_test.py": "1a5ede1b9fdde68f6c3562a87a37b283ff2d927eee29707b5d357e6a2cd21629",
+    "scripts/workshop/cut_load_test.py": "cac6d8e5f435f92420f5a0763906f071dbbfa0ea8afa798c83253864e12af38b",
+    "reports/four-cuts-list.json": "868fd94e286ace94004283196531c07b7baaca5e5d4b70a340da84c4cda3595f",
+    "reports/four-cuts-choices.json": "5c45346b65e3a1922705857edaac30f1853a40e99244ef3811fbccaabf07da07",
+    "reports/four-cuts.json": "467247d0fab2779095a635b64e25e5b7790c8af34e4163d93c2cd47a2e5cb918",
+    "reports/four-cuts.json.gz": "6855a4155a721126bf7815a0c45dbfd5547c06a956def842b02e6d00da1f10b5",
+    "reports/trim-exchange.json": "e38387a55dc30857dc37c1edd7a01cd469f2289c80e181134f2c0b1f9e1a9f91",
+    "reports/trim-exchange.json.gz": "cf15865f6e4f169c140a490dfc36d35df7645bde347ba9dc9be26af85eab070a",
+    "src/atompile/service_loads.py": "e21f6c8a0a18455e146842a287e09aacb890d2e8324c6aa2bd0c60a74833c5bb",
+    "src/atompile/rim_thresholds.py": "3cd4cc3db7180a98484c3544a684668c81e9a7d4b443a44be5adbb804272253c",
+    "src/atompile/shared_states.py": "da5c8fca62f81709112575c73c983d3536f640acbd3b2dcfa5d297f30ecc1e0f",
+    "src/nanollm/workshop/sector_forces.py": "7147368c61277630f3c6aa63cfdc4d801a2f55b9230785bd3c3a48f7ed417262",
+    "scripts/workshop/flex_reference.py": "0fe7442441884b7d496e67c783ab71fb49b0473966c9ef10c250d02600b179c6",
+    "scripts/workshop/flex_conditioned.py": "ac60a395dc6f632c6cc0a835bf1e32ae74d2e7adeff2016ee15bbd2343f18675",
+    "scripts/workshop/shared_cycles.py": "a7eb752c692ed54f3709f8f7228468d39792d146e9ded184ca30102743f7e9b0",
+    "scripts/workshop/service_loads.py": "5bc4191c7f2da42c8c2752cfa9fd6e7ab11b9ed61340cfacc3f91ef2508d1513"
+  },
+  "groups": [
+    "both-34-042",
+    "one-15",
+    "four-09-10-15-19",
+    "four-04-07-14-15"
+  ],
+  "primary": "one-15",
+  "issue": "37+",
+  "comparison": [
+    "four-04-07-14-15",
+    "26+"
+  ],
+  "torque_pN_nm": 1070,
+  "increments": {
+    "half": [
+      535,
+      1070
+    ],
+    "fifth": [
+      215,
+      430,
+      640,
+      855,
+      1070
+    ]
+  },
+  "condition": "same eight signed fixtures, local relaxation and state checks at every step, reuse the preceding endpoint as the optimizer start, one complete release",
+  "reference": "final twists, work at final fixed load and displacements measured from the original unloaded state, reversal measured from the loaded state",
+  "stop": "If a point is stopped, damaged or unresolved, keep it and stop that chain of loading. Do not attempt later points or release.",
+  "outcome": "a sign requires all requested load states to resolve with no damage, final twist in [20,40] millidegrees and the registered release tests",
+  "decision": "require eight of eight at both load subdivisions for the one-cut drawing, keep the earlier single-jump trial separate",
+  "safeguards": [
+    "run the single jump again for the previously unresolved and stopped signs and a resolved comparison",
+    "check the common unloaded state of each gear from its digest",
+    "test every signed load for all four gears and both subdivisions",
+    "repeat wheel, path, diameter and sign order in reverse on the same host",
+    "use each force and coordinate digest, including invalid points when available"
+  ]
+}

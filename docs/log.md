@@ -5789,3 +5789,7 @@ All 64 first choices matched and the remaining 196 geometries and spring problem
 ## 2026-12-31 · No four-cut nomination passed all loads
 
 All 185 saved states repeated in reverse order on the Spark. The 11 nominated wheels earned 62 of 88 signed passes and 81 credited returns. The 121,998.151 Da self-play choice passed six and returned eight times. Positive and negative 2–6 loads exceeded the twist limit. Keep one stopped job and one unresolved load in the count. The grade test fixture now supplies the registered load level and rejects a wrong level. The solver and scoring rule are unchanged. The combined tests passed 57 with just the expanded force panel pending.
+
+## 2026-12-31 · An unresolved twist after one cut
+
+Use the observed failure to motivate a separate loading path study. Keep the registered Four Cuts result fixed. The 122,196.375 Da drawing has seven signed passes and one unresolved force solve. Test all eight signs with two and five steps, together with Move 42, the self-play choice and the base wheel that stopped. Use the original unloaded state for every twist and displacement comparison.
