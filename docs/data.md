@@ -500,7 +500,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 71 additional datasets and 26 experimental model releases. The Spark verified all 5,905 files, 21,024,011,961 bytes. These folders live under `artifacts/experiments`. The datasets occupy 18,810,967,153 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 72 additional datasets and 26 experimental model releases. The Spark verified all 5,930 files, 21,038,747,147 bytes. These folders live under `artifacts/experiments`. The datasets occupy 18,825,702,339 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -569,6 +569,7 @@ The [research index](../reports/experiments.json) covers 71 additional datasets 
 | [peak-contacts](peak-contacts.md#inspect-a-held-contact) | Hold two gear interiors at the same peak angles | [Recover forces](peak-contacts.md) at 256 fixed-hub contacts |
 | [repair-paths](three-repairs.md#follow-a-repair-path) | Trace three tries on each of 128 unseen gears | [Follow one draft](three-repairs.md#follow-a-repair-path) through three measured edits |
 | [prepared-contacts](contact-preparation.md#follow-the-same-sites-on-both-paths) | Separate a change of shape from the effect of tooth contact | [Compare the forces](contact-preparation.md) after letting each gear settle on its own |
+| [startup-readings](sparse-feedback.md#follow-a-command-from-speed-to-work) | Read the speeds and replay the startup motor | [Follow one command](sparse-feedback.md#follow-a-command-from-speed-to-work) from shaft speeds to work |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |
 | [governor](starting-speed.md#read-one-control-trajectory) | 144 controlled launches of a 4:1 transmission, 691,200 actions, 691,344 observations, five indexed rigid bodies | Predict failure from earlier readings, imitate the controller or restart in a live simulation |

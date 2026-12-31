@@ -6098,6 +6098,90 @@ def prepared_contacts(folder, reports, record, receipt):
         raise ValueError("Incomplete preparation panel or missing forces")
 
 
+def startup_readings(folder, reports, record, receipt):
+    specs = ("start-angle", "torque-rise", "startup-feedback", "sparse-feedback")
+    docs = (
+        "service-motion",
+        "trim-drive",
+        "exchange-drive",
+        "start-angle-plan",
+        "startup-signal",
+        *specs[2:],
+    )
+    paths = {
+        **{"rules-" + k + ".json": Path("configs") / (k + ".json") for k in specs},
+        **{k + ".json": reports / (k + ".json") for k in docs},
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {k + ".json.gz": digest(reports / (k + ".json.gz")) for k in specs[2:]}
+    scripts = rebuild_digests("""atompile.startup_readings atompile.startup_feedback atompile.sparse_feedback atompile.angle_tolerance
+        atompile.tooth_motion atompile.start_angle atompile.torque_rise atompile.held_peaks atompile.loaded_gears
+        atompile.gear_states atompile.load_tables nanollm.workshop.sparse_feedback nanollm.workshop.startup_feedback
+        nanollm.workshop.torque_rise nanollm.transmission.governor nanollm.gears.parts nanollm.gears.beam
+        nanollm.gears.dynamics nanollm.workshop.mesh_archive nanollm.workshop.body_archive
+        nanollm.workshop.rim_archive nanollm.rival.package nanollm.gears.turn_live""")
+    proof = read(reports / "startup-readings-audit.json")
+    runs = dict(calibration=9, practice=3072)
+    counts = dict(
+        rotors=dict(geometry=5),
+        plans=dict(settings=6),
+        starts=dict(calibration=3, practice=192),
+        reference=dict(practice=768),
+        launches=runs,
+        readings=runs,
+    )
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/reading_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+        counts=counts,
+    )
+    if (
+        record != dict(**receipt, **base, card=digest(Path("cards/startup-readings.md")))
+        or read(folder / "manifest.json")["counts"] != counts
+        or any(proof[k] != v for k, v in base.items())
+        or set(proof) != set(base) | {"dataset", "atoms", "measured", "keep"}
+        or proof["dataset"] != receipt["sha256"]
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Inconsistent startup readings archive")
+    fast, slow = (read(paths[k + ".json"]) for k in specs[2:])
+    plan = read(paths["start-angle-plan.json"])
+    calibration = read(paths["startup-signal.json"])
+    a, b = (proof["measured"][k] for k in ("calibration", "practice"))
+    if (
+        not fast["attempts"] == fast["repeated"] == 960
+        or not slow["attempts"] == slow["repeated"] == 2112
+        or fast["protocol"] != sources["rules-startup-feedback.json"]
+        or slow["protocol"] != sources["rules-sparse-feedback.json"]
+        or fast["archive"] != raw["startup-feedback.json.gz"]
+        or slow["archive"] != raw["sparse-feedback.json.gz"]
+        or fast["signal"] != sources["startup-signal.json"]
+        or slow["source"] != sources["startup-feedback.json"]
+        or b["steps"] != fast["steps"] + slow["steps"]
+        or b["launches"] != 3072
+        or a["launches"] != 9
+        or a["steps"]
+        != sum(r["result"]["steps"] for t in calibration["groups"] for r in t["rows"].values())
+        or set(proof["measured"]) != set(runs)
+        or proof["atoms"] != 4518 + sum(v["follower_atoms"] for v in plan["drawings"].values())
+        or proof["keep"]
+        != {n: entry["complete_intervals_ps"] for n, entry in slow["grades"].items()}
+    ):
+        raise ValueError("Missing startup measurements or different control setup")
+    for row in (a, b):
+        if (
+            set(row) != {"steps", "launches", "passed", "intervals", "decisions"}
+            or not 0 <= row["passed"] <= row["launches"]
+            or not 0 < row["decisions"] < row["intervals"] <= 169 * row["launches"]
+        ):
+            raise ValueError("Different decision or launch totals")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -6113,6 +6197,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
         "peak-contacts": read(reports / "peak-contacts-dataset.json"),
@@ -6275,6 +6360,9 @@ def index(root, reports):
     repair_paths(root / "repair-paths", reports, records["repair-paths"], out["repair-paths"])
     prepared_contacts(
         root / "prepared-contacts", reports, records["prepared-contacts"], out["prepared-contacts"]
+    )
+    startup_readings(
+        root / "startup-readings", reports, records["startup-readings"], out["startup-readings"]
     )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (

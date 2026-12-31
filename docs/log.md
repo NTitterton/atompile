@@ -5853,3 +5853,7 @@ The 25-file Startup Readings candidate includes 45,801 atoms, 3,072 measured lau
 ## 2026-12-31 · Compare work per unit mass on four gear pairs
 
 Pinned [Common Drive](common-drive.md) before its placement search. Matched both intact atom and bond signatures to the original S8 and H16 drawings on the Spark. Give all four designs 39 placements and the same motor. Reserve odd positions from that search. Require all 16 of those launches at both time steps and higher work per kDa for a primary win. The 96-start spacing check and the fixed motor control are separate comparisons. The earlier motor results were available when choosing this test.
+
+## 2026-12-31 · Release Startup Readings for independent use
+
+Published [Startup Readings](https://huggingface.co/datasets/nicktitterton/atompile/tree/startup-readings) as a research edition. The Spark retrieved all nine splits without credentials and checked 3,072 practice attempts and nine controls. The 2,428 passes and 644 misses include 68,160 controller decisions. Reintegrating starts 0, 124 and 190 from downloaded atom coordinates recovered the complete records exactly, including the delayed feedback case. The release directory covers 72 research datasets and 26 model editions. All 96 release and table tests passed. The offline guide matched 2,149 estimates across 987 splits at both viewport widths.

@@ -86,7 +86,14 @@ The [audit](../src/atompile/sparse_feedback.py) checks every change of command a
 
 ## Follow a command from speed to work
 
-The AtomPile tables are in preparation. The examples below need the completed archive. The [reader](../src/atompile/startup_readings.py) keeps starting conditions, speed readings and results in separate tables. Start with the six updates to the motor on Move 42. For each update, print the time in ps, each shaft's speed as a fraction of target and the next command as a fraction of full torque.
+Get the [public startup-readings tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/startup-readings) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py startup-readings
+export MANIFEST=f9890b63b827dce25eaee15d93a295456d71735aba4a92fd48cf67a4ebcc5d39
+```
+
+The [reader](../src/atompile/startup_readings.py) keeps starting conditions, speed readings and results in separate tables. Start with the six updates to the motor on Move 42. For each update, print the time in ps, each shaft's speed as a fraction of target and the next command as a fraction of full torque.
 
 ```python
 import os
