@@ -5169,3 +5169,7 @@ Published [Chain Players](https://huggingface.co/nicktitterton/nanollm/tree/chai
 ## 2026-12-31 · Compare start gains on the two direct checks
 
 [The table proposal](launch-repair.md#which-repairs-held-up-under-direct-forces) passed 108 starts against 107 on the first test drawing. Each step considered alone gave a tie. The ensemble lost one before fallback. Neither edit improved the familiar example. The two-step interpolation gave nine false passes and three false rejections over the six drawings. The Spark repeated 1,280 new trials in reverse order and reused 256 from the uniform control. All 81 checks passed.
+
+## 2026-12-31 · Compare the two repair objectives
+
+The [results guide](../RESULTS.md#two-ways-to-improve-a-gear) now distinguishes the equal-mass cut, its static test and the two drives. It also follows the launch repairs from a single estimate through both finer steps to the two direct checks. Neither the count of net gains nor the static margin guarantees that an installation keeps working.

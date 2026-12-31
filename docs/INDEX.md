@@ -1,6 +1,6 @@
 # Reading nanoLLM
 
-[1.0.0 guide](release-1.0.md) · [Quickstart](../README.md#try-it) · [Examples and commands](../GUIDE.md) · [Results by question](../RESULTS.md) · [Choose a release](../RELEASE.md) · [Research question](../project-design.md#research-question)
+[1.0.0 guide](release-1.0.md) · [Quickstart](../README.md#try-it) · [Examples and commands](../GUIDE.md) · [Results by question](../RESULTS.md) · [Two ways to improve a gear](../RESULTS.md#two-ways-to-improve-a-gear) · [Choose a release](../RELEASE.md) · [Research question](../project-design.md#research-question)
 
 ## Start with the product you want
 
@@ -38,7 +38,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | Study | What the new experiment checks |
 | --- | --- |
 | [Two patterns at a stronger brake](crossed-gears.md) | Hold the mounting at 81.5 Å and compare three interiors with two tooth patterns each. [Gear Service](gear-service.md) joins the signed and rotating tests to twelve earlier drawings. |
-| [Smaller trims under load](trim-service.md) | Test thirteen trimmed interiors and [try seven transfers](trim-exchange.md) suggested by five methods. [Drive the six-carbon repair](exchange-drive.md) alongside three equal-mass controls. The [Trim Repairs tables](trim-repairs.md) distinguish a spring forecast, a measurement and a model nomination. |
+| [Smaller trims under load](trim-service.md) | Test thirteen trimmed interiors and [try seven transfers](trim-exchange.md) suggested by five methods. [Drive the six-carbon repair](exchange-drive.md) alongside three equal-mass controls. [Change the angle at rest](start-angle.md) to test why the start direction matters. The [Trim Repairs tables](trim-repairs.md) distinguish a spring forecast, a measurement and a model nomination. |
 | [What happens on the next push?](repeated-loads.md) | Compare two starting states of the same wheel. Apply [two paths of 24 cycles](repair-sequences.md) to four new repairs with the same mass and [recover each atomic state](repair-cycles.md). |
 | [Do the models choose the same sites?](site-preference.md) | Check how often a trained policy repeats a location across different wheels. [Limited updates](bounded-chains.md) helped against previous self-play on 96 new wheels. The engineering prior retained the better mean reward. |
 | [Repair one tooth](start-repairs.md) | Use only the draft and its starting failures to choose one edit. [AtomBench](atombench-transfer.md#launch) keeps new designs separate from the sixteen repeated examples. |
@@ -98,7 +98,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | [Choosing a gear for a known mix](reversible-teeth.md#what-if-we-know-the-exact-mix) | Seventeen patterns take the lead as the fraction of positive loads increases. On the search grid, a uniform tooth catches up near 59.55%. |
 | [Reversible teeth](reversible-teeth.md#which-teeth-survived-the-two-directions) | One change beat the reference at a 40–60% mix of positive loads on [three new grids](reversible-teeth.md#did-a-single-tooth-still-help-on-new-angles). The smallest margins were below a single reading’s rounding increment. |
 | [Angular resolution](angular-resolution.md#did-the-finer-grid-help) | A finer search reduced midpoint torque error by 0.14%. [Which direction the load turns](angular-resolution.md#does-it-help-in-both-directions) can reverse the ranking. |
-| [One repair after a bad start](launch-repair.md) | Can a designer use the launch report to choose one of 48 equal-mass tooth edits on a new gear? |
+| [One repair after a bad start](launch-repair.md) | Let the designer choose one of 48 edits. [Change the launch report](launch-feedback.md#did-the-right-report-help) or [check the same edits with direct forces](launch-repair.md#which-repairs-held-up-under-direct-forces). |
 | [Choosing teeth for motion](indexed-motion.md) | The [earlier pattern](mixed-teeth.md#did-the-irregular-teeth-help-the-gears-turn) passed 103 starts to the uniform gear’s 111. The [motion search](indexed-motion.md#did-the-irregular-teeth-help) predicted 119 passes for a different irregular pattern. Direct simulation confirmed 118. |
 | [Individual tooth shapes](mixed-teeth.md) | An [irregular pattern](mixed-teeth.md#did-a-repeating-pattern-win) reduced stationary torque error by 3.09% against a uniform tooth on the search grid. [Quadrupling the angles](mixed-teeth.md#what-happened-between-the-sampled-angles) reversed that result to 5.24% more error. |
 | [Five Loads](five-loads.md#how-much-torque-did-the-lighter-gears-deliver) | Under a 90% mass budget, ten pairs reached about 1,141 pN nm at prescribed speed. At steady torque none passed every start. [Check a body and its loading history](gear-bodies.md). |

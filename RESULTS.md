@@ -8,6 +8,24 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 **Which machine would you pick?** Try the [seven practice events](examples/benchmark/README.md#try-it-yourself) before you [review the answers](examples/benchmark/README.md#review-after-an-attempt). On the 48 questions about moving material inside a gear, self-play lifted the GPT-OSS score from 0.333 to **0.488**. A rule estimating the net gain scored **0.780**. On 96 launch forecasts, every GPT-OSS player always predicted failure and Inkling always predicted success. [Check the scores by event](docs/machine-practice.md#what-did-the-models-get-right) or [see what changed when the options moved](docs/practice-pairs.md#which-machines-did-the-models-prefer). These public questions include familiar machines.
 
+## Two ways to improve a gear
+
+**Can an irregular interior carry as much load at lower mass?** At the 1,070 pN nm brake setting, the pair with the six-carbon repair weighs **4.29% less** than Ring 94, the lightest regular pattern that passed the same checks. It passes every prescribed-speed start. At the same mass and with identical teeth, moving the cut to a different part of the gear makes it fail the static test.
+
+| Pair | Mass, Da | Static passes of 8 | Speed starts of 64 | Torque starts of 64 |
+| --- | ---: | ---: | ---: | ---: |
+| [Cut 33](docs/trim-service.md#can-step-33-start-under-load) | 122,416.605 | 8 | 64 | 48 |
+| [Cut 34](docs/trim-exchange.md#can-the-trained-designers-repair-either-trim) | 122,294.479 | 5 | 64 | 48 |
+| Cut 34, move 42 | 122,294.479 | **8** | 64 | 48 |
+| Cut 34, move 123 | 122,294.479 | 6 | 64 | 48 |
+| Cut 34, move 163 | 122,294.479 | 6 | 64 | 48 |
+
+Two simple estimates chose move 42. The trained designers chose 123. The spring calculation chose 163. **Moves 42 and 163 restored the same six carbons.** Open **Equal mass** in the [gallery](site/README.md) to compare the sites they removed. The [motion test](docs/exchange-drive.md#did-the-six-carbon-repair-pass) held the wheels rigid. Every drawing missed the same 16 unassisted starts from rest under steady torque. [Changing the starting angle](docs/start-angle.md) is a separate intervention.
+
+**Can a model use failures to choose a tooth to replace?** On 128 new drafts, the ensemble gained 321 starts with the original reports, 281 with a neighbor’s reports and 272 when told that everything worked. Those [comparisons](docs/launch-feedback.md#did-the-right-report-help) use a 20 fs estimate. An elementary table learned on 512 training gears gained 425 starts without reading the reports.
+
+We kept an edit only if it produced a net gain. When we repeated the original proposals with [two finer steps](docs/launch-repair.md#which-wins-survived-both-steps), the table gained 424 and the ensemble gained 291. Even a winning edit could break a working start. The 424 extra starts came from **740 gains and 316 losses**. The [direct contact check](docs/launch-repair.md#which-repairs-held-up-under-direct-forces) covered two drafts. On the new one the table gained a start and the ensemble lost one before fallback. On the familiar draft neither edit helped.
+
 ## Weight, size and springback
 
 **How light can we make a compliant gear pair?** [CD](examples/assembly/compact-cd.png) kept two carbon chains inside a smaller rim. It was the [lightest static pass among 68 tested drawings](docs/balanced-rim.md#one-repair-clears-both-limits). The pair weighed **112,412.754 Da**, 17.55% less than the solid reference with trimmed teeth. It had just 0.0855 millidegrees of twist to spare. Against a 925 pN nm brake it passed [21 of 64 starts at its better spacing](docs/compact-drive.md#what-happened-on-the-brake), all under speed control. [Compare the static and moving records](docs/balanced-gears.md#does-a-gear-that-bends-also-turn) or [find a gear that meets your limits](examples/assembly/limits.html).
