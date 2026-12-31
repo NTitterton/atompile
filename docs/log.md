@@ -5165,3 +5165,7 @@ The browser recovered all atoms and bonds from all 28 downloads, checked 392 sig
 ## 2026-12-30 · Release Chain Players for independent use
 
 Published [Chain Players](https://huggingface.co/nicktitterton/nanollm/tree/chain-players) as a research edition. Verified the complete anonymous download, all 24 adapters and the score lookup. The [paired results](single-chains.md) preserve a strong negative finding. The fixed estimate reached the required stiffness increase on 318 of 440 test drawings. Guided self-play reached it on 38 of 1,320 attempts. All 96 release checks passed and the browser reproduced the same 911 table splits at both screen widths.
+
+## 2026-12-31 · Compare start gains on the two direct checks
+
+[The table proposal](launch-repair.md#which-repairs-held-up-under-direct-forces) passed 108 starts against 107 on the first test drawing. Each step considered alone gave a tie. The ensemble lost one before fallback. Neither edit improved the familiar example. The two-step interpolation gave nine false passes and three false rejections over the six drawings. The Spark repeated 1,280 new trials in reverse order and reused 256 from the uniform control. All 81 checks passed.

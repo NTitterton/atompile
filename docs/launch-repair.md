@@ -273,6 +273,27 @@ done
 
 Set `CONTACT` to another fresh folder. To replay just the recorded results, use `check` without `--root`. The calculations hold each rotor rigid. These two checks can expose a failure in the estimates or a change in which design leads. They cannot establish a population improvement.
 
+### Which repairs held up under direct forces?
+
+**The training table gained one start on the new drawing.** It fixed five failures but lost four previously working starts. With the ensemble edit, five failures became successes and six working starts failed. Keep the table edit only. On the familiar example keep the original in both cases.
+
+Each row covers the same 128 starts on its drawing. The two direct columns use one timestep each. For **Both** a given start must pass at both steps. The estimate uses the same intersection applied to the two finer interpolated runs.
+
+| Drawing | Proposal | Estimate | Direct 5 fs | Direct 1.25 fs | Both | Gained | Lost |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| New | Draft | 109 | 108 | 109 | 107 | — | — |
+| New | Table | 110 | 108 | 109 | **108** | 5 | 4 |
+| New | Ensemble | 108 | 108 | 107 | 106 | 5 | 6 |
+| Familiar | Draft | 111 | 111 | 112 | **111** | — | — |
+| Familiar | Table | 110 | 110 | 111 | 110 | 2 | 3 |
+| Familiar | Ensemble | 109 | 111 | 109 | 109 | 2 | 4 |
+
+On the new draft the table edit tied the original at **each step separately**. It gained one because the successful starts overlapped more across steps. The [individual decisions](../reports/launch-contact.json) changed 11 times across 768 comparisons between direct runs at the two timesteps. Against the direct intersection, the interpolated estimate incorrectly accepted nine starts and rejected three. It still gave the correct net change for all four edits.
+
+All six drawings passed 63 of the 64 prescribed-speed starts. All gains and losses came under torque control. On the 103 starts that passed for both the new draft and the table edit, the lower of the two torque readings per start improved by 0.114 pN nm on average. Across the 64 torque-controlled starts, counting misses as zero, mean delivery increased from 584.19 to 597.49 pN nm. No drawing passed every start with either motor.
+
+We reused the 256 direct measurements of the uniform control. The Spark measured the remaining 1,280 twice in opposite traversal orders. Both passes over 433,440,000 steps gave the same [launch records](../reports/launch-contact.json.gz). This comparison tests two particular repairs per drawing. Both drafts use the same gear family.
+
 ## Choose one tooth with a trained player
 
 The adapter edition is in preparation. The following commands describe how to use the finished release.
