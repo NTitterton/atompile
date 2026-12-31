@@ -1,0 +1,84 @@
+{
+  "version": "angle-tolerance-1",
+  "primary": "both-34-042",
+  "control": "ring-94",
+  "mass_mDa": {
+    "both-34-042": 122294479,
+    "ring-94": 127773596
+  },
+  "hypothesis": "The known cold torque improvement on the six-carbon repair survives a signed half-degree setting error and two further intervals. Test the same near and far offsets about nominal mesh phase without per-tooth calibration.",
+  "references": "Use the pre-existing unloaded and middle phases from Start Angle and require agreement with all their first-window launch records. Nominal means the clock alone without the local equilibrium correction.",
+  "methods": {
+    "unloaded": [
+      "unloaded",
+      0
+    ],
+    "middle": [
+      "middle",
+      0
+    ],
+    "middle-minus": [
+      "middle",
+      -0.5
+    ],
+    "middle-plus": [
+      "middle",
+      0.5
+    ],
+    "nominal": [
+      "nominal",
+      0
+    ],
+    "nominal-minus": [
+      "nominal",
+      -0.5
+    ],
+    "nominal-plus": [
+      "nominal",
+      0.5
+    ]
+  },
+  "direction": "Use each angle for both directions at a given position. The offset sign is measured as a positive or negative angle of the stationary follower in the fixed laboratory frame.",
+  "positions": 16,
+  "starts": [
+    "cold_forward",
+    "cold_reverse"
+  ],
+  "panels": {
+    "5fs": 0.005,
+    "1.25fs": 0.00125
+  },
+  "motor_pN_nm": 535,
+  "brake_rating_pN_nm": 1070,
+  "pitch_ps": 42,
+  "window_ps": 672,
+  "windows": 3,
+  "cap_eV_per_window": 80,
+  "setup_samples": 257,
+  "pitch_degrees": 22.5,
+  "protocol": "One continuous integration. Split at 672 and 1344 ps without resetting the velocities, phase or contacts. Preserve the physical state. Grade each interval independently, charging setup once in the first, with no work credit for braking or releasing stored energy. Any incomplete interval fails.",
+  "criterion": "Require all three intervals to pass at both step sizes, for each matched start. Primary count is the number passing at Middle and at Middle minus and plus 0.5 degrees. Compare with the count at perfect Middle. Repeat at Nominal and compare with Middle. Assess only these three settings at each center. No inference over a continuous range.",
+  "comparisons": "Report starts gained and lost, two-way positions, new failures after the first interval, individual step disagreements, peak reaction and the minimum of all window mean brake torques on common passes. Treat an invalid preparation as a miss. The broader 128-start service comparison is unchanged.",
+  "attempts_per_pass": 896,
+  "max_steps": 903168000,
+  "passes": 2,
+  "sources": {
+    "configs/start-angle.json": "c5276dcc4ba8caf063ea8cd769801909044978b6c5b5126297d064dac9be80e4",
+    "reports/start-angle-plan.json": "8e67b1bedbf3d0ba6fd9b83025e73efbd27b404b5a771fa33370e61a90f868ae",
+    "reports/start-angle.json": "9551ef41ec0a6eb7cd9f7b08bbc9dfc05ad788b3366e89aa96ff9468e6e6cab6",
+    "reports/start-angle.json.gz": "1c92e42b9a3583f991a70cc0f87c92ab838bed8977119abc2a44331e7c6fd3e0",
+    "src/atompile/start_angle.py": "df121ee3c8e284d1b232bf3a41b451ea8fe6fadba672170f8a8b123bf701f7b1",
+    "src/nanollm/workshop/start_angle.py": "1a46d5108730530bc0bf9535f97d3932500ce9049573a815ad0a7e22f663b261",
+    "scripts/workshop/start_angle.py": "5839ba61be9cde24d3274f6e40c02fce54fc1e7063d5375891f343c210c2ff0f",
+    "src/nanollm/transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+    "src/nanollm/transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+    "src/atompile/five_loads.py": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "src/atompile/brake.py": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+    "src/nanollm/workshop/tooth_rows.py": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+    "src/nanollm/gears/dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+    "src/nanollm/gears/contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866",
+    "src/nanollm/gears/contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+    "src/atompile/torque_rise.py": "95535664d83c2a2acada3c96e084532f1b7f92db37460cf4d6885728d8f419c8",
+    "src/nanollm/workshop/torque_rise.py": "33560a66d2a2505c0638617c1d0e80c54befde77def2df2f5808c64b384dc51d"
+  }
+}
