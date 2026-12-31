@@ -1,0 +1,37 @@
+# Can we remove four chains and keep the gear working?
+
+[Move 42](trim-exchange.md#can-the-trained-designers-repair-either-trim) was the lightest trim that passed every static test at 1,070 pN nm. The pair weighs **122,294.479 Da**. Its worst twist was already 39.704 millidegrees, close to the limit of 40. We want a machine below **122,000 Da** that can still take the same load and return to its starting shape.
+
+## Change the inside of the wheel
+
+The [original gear](../reports/trim-exchange.json) has 20 removable chains. Each path connects two ends at the surface of an opening. Keep the teeth, shafts, hub and driver unchanged. Pick all the paths at once. They cannot share a carbon or a bond between them. Rebuild the full geometry with hydrogen caps and check its chemistry, clearance and balance.
+
+Each path removes its carbon atoms and a net two hydrogens. **Removing 24 carbons in three pieces would miss the target by just 0.167 Da.** Removing the same number in four pieces saves two more hydrogens and crosses the threshold.
+
+| Paths | Carbon atoms | Sets before contact check | Non-touching sets | Pair mass, Da |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 8 | 11 | 11 | 122,196.375 |
+| 2 | 16 | 55 | 55 | 122,098.271 |
+| 3 | 24 | 165 | 165 | 122,000.167 |
+| 4 | 24 | 282 | 222 | **121,998.151** |
+
+We counted these paths before setting the [protocol](../configs/four-cuts.json). These are counts before rebuilding the candidate wheels. Keep a reason for each rejection. Rank all eligible sets at each mass independently. A winner may use a completely different set of cuts from the next heavier winner.
+
+## Ask the same model a new question
+
+The [bounded GPT-OSS-120B designers](bounded-chains.md) learned to move material. Here we use only their **removal** scores. The original prompt, token positions, A and B logits and adapter weights stay fixed. Each endpoint has its own context. A marker tells the model the action, length, location and a rounded estimate of how much strain energy the cut removes. Two paths can have the same marker. The legal combinations always use their physical identities.
+
+* **Prior** uses the negative inverse hyperbolic sine of the estimated loss divided by 2,000 parts per million. Recover the estimate from the marker as in the original task.
+* **Self-play, supervision and uniform opponent** add the learned correction to the prior. For each path compute the change in the A minus B logit contrast in float32. Add `0.25 × tanh(change / 4)` to the prior in float64. Average across the three training seeds within each method.
+* **Base** uses the unmodified model’s A minus B contrast. **Unrounded** uses the negative loss in parts per million before rounding or binning. Both see one chain at a time.
+* **Spring search** sees the whole new shape. Solve for its stiffness on each diameter. Multiply the parent’s measured angle in each signed direction by the ratio of old to new stiffness for that diameter. Maximize the smallest predicted margin to either twist limit in millidegrees. Put unresolved solves last, keeping such drawings available to all methods.
+
+Sum path scores within a set for every method except spring search. Round each final score to the nearest 10⁻⁸, with ties to even. Take the highest and break ties by the lowest ordered tuple of path numbers. Number paths from zero by sorted carbon indices. Each method gets one nomination per mass. We will publish predictions in both traversal orders before looking at new force measurements.
+
+## What will count as a win?
+
+The primary target is **eight passing load and release tests for the four-cut self-play nomination**. Separately report whether any method found a qualifying gear below 122,000 Da and the lightest passing nomination at any mass. Never substitute one method’s success for another’s. If a method has no eligible set at a mass, it cannot succeed there.
+
+Run the [same AIREBO test](trim-service.md#two-different-tests) with four diameters and both load signs. Use the original fixed hub, torque, motion limits and unloading conditions. Keep all failed and unresolved trials. Repeat with drawing, diameter and sign order reversed. Compare the state hashes as well as the outcomes.
+
+These are related changes to a single known wheel. The model has seen similar endpoints. Its score for a path cannot change in the presence of a second cut. The tests give a comparison of proposed machines under static load. A passing machine would still need to demonstrate motion.

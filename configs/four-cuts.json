@@ -1,0 +1,102 @@
+{
+  "version": "four-cuts-1",
+  "question": "Can the bounded GPT-OSS-120B designer remove four chains from Move 42 and stay compliant below 122,000 Da?",
+  "parent": "both-34-042",
+  "primary_group": "four",
+  "primary_policy": "league",
+  "designs": [
+    [
+      "one",
+      1,
+      8,
+      11,
+      11,
+      122196375
+    ],
+    [
+      "two",
+      2,
+      16,
+      55,
+      55,
+      122098271
+    ],
+    [
+      "three",
+      3,
+      24,
+      165,
+      165,
+      122000167
+    ],
+    [
+      "four",
+      4,
+      24,
+      282,
+      222,
+      121998151
+    ]
+  ],
+  "starting_chains": 20,
+  "parent_mDa": 122294479,
+  "max_mDa_exclusive": 122000000,
+  "torque_pN_nm": 1070,
+  "agents": [
+    "league",
+    "supervised",
+    "direct",
+    "base",
+    "prior",
+    "unrounded",
+    "springs"
+  ],
+  "seeds": [
+    2731503,
+    2731504,
+    2731505
+  ],
+  "model": "bounded-players",
+  "adapter_manifest": "33c331d38c7204455dfdb9337eadd09e14124f0774b694b4deb19ef708a20c88",
+  "rule": "Rank disjoint nonadjacent paths from the original shell. Keep only valid rebuilt bodies. Retain unresolved spring estimates for all methods. At fixed count and mass maximize summed removal score. Average the bounded scores over three seeds for each trained method. Sum full precision loss estimates for unrounded. Springs minimize the signed worst violation using the measured parent twist times initial over final stiffness. Resolve ties by the sorted list of chain indices.",
+  "ranking_scale": 100000000,
+  "attempts": 1,
+  "repeats": 1,
+  "contrast": "Report each nomination, all eight signs and returns, even on failure. The primary outcome requires eight passing AIREBO loads and releases on the four-cut league choice. Secondary any qualifying four-cut choice and lightest passing nomination. Compare all cuts with the same reference. Rebuild before each force test. Repeat in reverse drawing, diameter and sign order.",
+  "scope": "Known parent and marker vocabulary. The model trained on one removal and one addition. Here only removals contribute. No trained choice is conditioned on another cut. These scores on one wheel are descriptive. No launch outcome is assumed.",
+  "sources": {
+    "reports/trim-exchange.json": "e38387a55dc30857dc37c1edd7a01cd469f2289c80e181134f2c0b1f9e1a9f91",
+    "reports/trim-exchange.json.gz": "cf15865f6e4f169c140a490dfc36d35df7645bde347ba9dc9be26af85eab070a",
+    "reports/trim-exchange-choices.json": "a02eb501936f90c77a5afaec9e3cdbcd5eeb39f30492db9ad2eec0551ea4c6e7",
+    "reports/service-loads-plan.json": "c4f4255efa288cc5b50ee2bcbddee6efbb1e76089bdcc46c850ce3ead7c0ffa9",
+    "src/atompile/trim_transfer.py": "33893efeed15ac94eaf6919a4da9f92f5ac8a18649d27262fca81f4355b4ad71",
+    "src/nanollm/workshop/trim_exchange.py": "65f44d1763a5b37d409578bbbbf4dd0a2066fb1b9c1b7592f3fff7563575376b",
+    "src/nanollm/workshop/trim_policies.py": "fb33c02abe469a03c4f6eef44d0695e14809b7737f304ceecd5ae82aa0a63c25",
+    "scripts/workshop/trim_transfer.py": "049a7af415124e59b5e140fa27fb4c5507eb38d950250d3d0c0ff398afc32fae",
+    "src/atompile/trim_exchange.py": "6989e6e25cac2e468d18631502ab1350527a1f21c43f934f6ba0031b62a5a453",
+    "src/nanollm/workshop/edge_trimming.py": "0735c6692e65d92080e8a2b75f432d2f7148ec58e15879e8191bf35067489f25",
+    "src/atompile/edge_trimming.py": "c620367c1204932dc1268ddf34cb5c45dd247a33d0e83ddeb7a3a70ca416c020",
+    "scripts/workshop/trim_loads.py": "3a7d062a556481fafa8eb2b165a16aedcc8c2da09443c55ea48acaefcb64e040",
+    "src/nanollm/workshop/chain_pairs.py": "a92b29ff3f616f81038f87cfff87d0052b150dcda999ba84084cabc76e8a7a4e",
+    "src/atompile/open_exchange.py": "8c62d46c92289d608a556928ae731018a7c7c97a7bc14b6787f02c29509b08c3",
+    "src/atompile/exchange_prompt.py": "884c31a7e08a1ae8c81d480c5c82b2671bd46795bcf01392de6136b8a34ce6fb",
+    "src/nanollm/workshop/limited_player.py": "2e7d0bb3d84ee46ab5fb0d3d3f5b7a7a16cb6ff5cad47db8c94a595cd52a889b",
+    "src/atompile/bounded_chains.py": "dbc02358f54372ac45199fa7ac57fdf14fd149cffcecab3ac3a78c348c3f7f25",
+    "src/atompile/single_choices.py": "07a59bc99c3f88e95e96b62cc97ba1618f4a02c6fe1ae621a3f5c26a303f34d4",
+    "src/nanollm/workshop/trim_candidates.py": "90292ee2d54455eb2f3dad44ec49d1c00b11a5ae75003994d0714c3dd6104b5f",
+    "src/nanollm/workshop/path_search.py": "9809c9ada75bf96a186ff16139d8347afbdc6cc6c6f769c5e3af00ffef2a1983",
+    "src/nanollm/workshop/patches.py": "ea3978f18f921b1e66dc0d93903e603a415716753cf8e503f00201751d2c44a6",
+    "src/nanollm/workshop/body_cuts.py": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "src/nanollm/workshop/body_response.py": "a25a67e85c122068962a6fbbc21cba2e51413cd1fc2ebd79d28461718398d64e",
+    "src/nanollm/workshop/sector_inputs.py": "536792abd94521f1b4c4dcbda77c54317cf43436a503c89156769a732b92fc14",
+    "src/atompile/service_loads.py": "e21f6c8a0a18455e146842a287e09aacb890d2e8324c6aa2bd0c60a74833c5bb",
+    "scripts/workshop/service_loads.py": "5bc4191c7f2da42c8c2752cfa9fd6e7ab11b9ed61340cfacc3f91ef2508d1513",
+    "src/atompile/single_chains.py": "b79d9368fb1db3dfe80711a8ba4b99327bc1eec09d85134f1771bc9571d09e9a",
+    "src/atompile/limited_lookup.py": "09ea398c6753871414745879ab9658bd901ea20f9321e8e304350e36e9c6bfc2",
+    "src/nanollm/workshop/limited_package.py": "46afb5210cec590558b9d544236310c8bc6feb6faef18210dd88bb64c54f9915",
+    "src/nanollm/workshop/single_players.py": "4db7a92ecf02c008bdfccdb7a2d71176041d819b45a9ac1d4071046b3a002222",
+    "scripts/workshop/trim_service.py": "ea59c2caa4eb0faedd9df6c34860ae86e5741440a4b0bf3ef48bb2c90e8aa883",
+    "configs/bounded-chains.json": "63e20d6929c0f710ac7d28cc4c69110bfc9bad377d1f2dfc21ab16b0ed517681",
+    "reports/bounded-players-export.json": "ff0de9c73891ee11dc5a4061144f9653f9456a70384b8283ac6c4f937ae20ff2"
+  }
+}

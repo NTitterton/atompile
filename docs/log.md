@@ -5633,3 +5633,7 @@ Published [Repair Paths](https://huggingface.co/datasets/nicktitterton/atompile/
 ## 2026-12-31 · Check the six readings on a development gear
 
 Four controllers completed the Cut 33 development start with seven commands each. The delayed command only sees a reading from a previous interval. The single-sensor and clocked motors never require the follower speed. The Spark passed 60 checks including the original launch suite. One check awaits the measured archive. The full test uses the three other gears.
+
+## 2026-12-31 · Choose several cuts on the same interior
+
+Move 42 offers 20 paths. Before rebuilding or scoring any new wheel we counted 222 non-touching ways to remove 24 carbons in four pieces. This would bring the pair below 122,000 Da. Removing the same number of carbons in three pieces leaves two more hydrogens. Freeze the four mass comparisons, seven methods and the primary target of eight signed loads and releases for the four-cut GPT-OSS self-play nomination. Test the designers trained to move material by using their removal scores alone.
