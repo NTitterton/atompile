@@ -5737,3 +5737,7 @@ Published [Neighbor Players](https://huggingface.co/nicktitterton/nanollm/tree/n
 ## 2026-12-31 · Reconstruct the Centered Players archive
 
 Rebuilt the training and repeated repair decisions for the three-attempt study. Both orders reproduced the stored 5,083 predictions and 262,752 action logits on the Spark. All 38 selected tests passed. Also corrected the Neighbor Players description above. The count of 25,600 includes held-out predictions from additional controls.
+
+## 2026-12-31 · Hold out entire neighborhoods for the training estimates
+
+Grouped 122,880 proposals by draft across eight folds. Two separate constructions reproduced the estimates used to train each player. Strict wins exist on 1,345 gears. Another 849 support the fallback target. The remaining 366 give no supervised designer loss. On the Spark 52 tests passed and two await new measurements.

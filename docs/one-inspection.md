@@ -89,3 +89,22 @@ done
 ```
 
 To reproduce the draw from scratch use `draw` before `validate`. For a fresh measurement file, use `record` before `verify`. With published files, only `validate` and `check` are needed. Keep the initial observations separate from the later `alternatives` run. Every submitted challenge must be fixed before that run.
+
+## Build the training inputs
+
+Use [the training receipt](../reports/inspection-training.json) to check the 2,560 historical drafts. The builder takes Launch first and Preserve second. It fits on seven folds and supplies estimates for the eighth. Each draft, its 48 alternatives and all reverse comparisons stay in one fold. The second implementation rebuilds the same tables by subtracting held-out counts from the full bank. It fits the geometry model directly on the seven remaining folds. Both methods produced the same rounded estimates for every edit and start.
+
+| Best teacher available on a training draft | Drafts | Designer target |
+| --- | ---: | --- |
+| Gain at least one start, lose none | 1,345 | Uniform among those edits |
+| Otherwise gain at least two and lose one | 849 | Uniform among those edits |
+| Neither | 366 | No supervised designer loss |
+
+The tester can still learn from the third group. Of the 122,880 proposals across all groups, 119,690 broke at least one previously working start. Each contributes the same weight to its draft's tester loss regardless of how many passes it broke. The 3,190 other changes contribute zero. This distinction matters later when grading the tester on *all* proposals.
+
+```sh
+python scripts/workshop/one_inspection.py verify
+TRAINING=$(single_hash reports/inspection-training.json)
+```
+
+Use `record` for a fresh receipt. No fine-tuning targets or estimates depend on the new drawing list. The resulting weights are ineligible for held-out evaluation on Preserve.
