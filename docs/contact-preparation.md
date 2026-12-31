@@ -31,6 +31,29 @@ Test D on all 64 primary cases eligible after measuring B. Use the same minimiza
 
 The gears never travel from the separated positions into contact in this calculation. Velocities are zero. It tests the sensitivity of a fixed-angle comparison to preparation. The moving launch still needs its own measurements.
 
+## How much of the lower force came from the initial shape?
+
+**Most of it was already present with the individually settled gears frozen.** On Move 42 at its own Middle peaks, the mean support force fell from **5.258 to 0.250 nN** when we changed the shape alone. Relaxing the original gears together gave 0.154 nN. The difference between A and B was 98.1% of the difference between A and C. On Unloaded the corresponding fraction was 95.7%. These are ratios of mean differences within two different sets of usable poses.
+
+Each row uses one common subset for A, B and C. Forces are means in nN. The last column counts poses in which C was lower than B. No row covers all 32 planned cases.
+
+| Peak from | Gear held | Start | Poses | A | B | C | A − B | B − C | C lower |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Move 42 | Move 42 | Middle | 28 | 5.258 | 0.250 | 0.154 | 5.008 | 0.096 | 14 |
+| Move 42 | Move 42 | Unloaded | 27 | 6.088 | 0.389 | 0.132 | 5.699 | 0.257 | 20 |
+| Move 42 | Ring 94 | Middle | 28 | 5.255 | 0.352 | 0.156 | 4.903 | 0.196 | 15 |
+| Move 42 | Ring 94 | Unloaded | 23 | 6.297 | 0.215 | 0.121 | 6.082 | 0.094 | 14 |
+| Ring 94 | Move 42 | Middle | 28 | 5.565 | 0.472 | 0.158 | 5.093 | 0.314 | 15 |
+| Ring 94 | Move 42 | Unloaded | 25 | 5.857 | 0.258 | 0.158 | 5.599 | 0.100 | 17 |
+| Ring 94 | Ring 94 | Middle | 27 | 5.577 | 0.273 | 0.151 | 5.305 | 0.121 | 16 |
+| Ring 94 | Ring 94 | Unloaded | 25 | 5.857 | 0.452 | 0.149 | 5.405 | 0.303 | 17 |
+
+On Move 42 at its own Middle peaks, C was lower than B in only **14 of 28** cases. The median difference B − C was 0.000035 nN. One difference reached 2.061 nN. On two other poses, IDs 213 and 246, the new initial shape increased the force above the original rigid peak. Preparing a gear separately can also bring it too close to its partner.
+
+Both Spark passes reproduced the [frozen readings](../reports/contact-preparation.json.gz). Of 256 poses, 238 passed the independent checks on B. Eighteen had a gap below the threshold and 13 of those had an atom pair within the reactive cutoff. No force on B is reported for them. The [matched triples](../reports/contact-preparation.json) retain 211 poses across the eight groups. The missing cases include large rigid peaks. Do not substitute these subsets for the paired alignment comparison in [Peak Contacts](peak-contacts.md#did-the-alignment-advantage-survive-relaxation).
+
+The preparation difference leaves a much smaller change to explain in the available static measurements. The A to C drop alone overstates the evidence for tooth compliance. None of the three states measures how a flexible gear would transmit power in motion.
+
 ## Reproduce the comparison
 
 Install the [force engine](peak-contacts.md#reproduce-the-contact-check), obtain the [Peak Contacts files](peak-contacts.md#inspect-a-held-contact) and verify the [isolated references](contact-bending.md#repeat-the-comparison). The configuration pins both inputs. Use an empty directory on a machine with sufficient free space for the coordinates. Both calculations use one thread per worker.

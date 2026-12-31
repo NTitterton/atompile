@@ -5561,3 +5561,7 @@ Recovered 227 held pairs at both large separations and repeated the calculation 
 ## 2026-12-31 · Release Peak Contacts for independent use
 
 Published [Peak Contacts](https://huggingface.co/datasets/nicktitterton/atompile/tree/peak-contacts) as a research edition. Read all 507 records back without credentials on the Spark and checked 7,543,672 sites, including every force and the atom order. The guide now offers the five parts of this edition. Excluded holds retain their flags and the public reader refuses to score them as successful.
+
+## 2026-12-31 · Prepared contacts before allowing the atoms to yield
+
+Verified 238 independent force calculations and 211 complete triples. The initial shape comparison already accounts for 98.1% of the mean drop on 28 Middle poses of Move 42 and 95.7% on 27 Unloaded poses. The 18 excluded preparations include 13 below the reactive cutoff. The alternate minimization starts from eligible cases only.
