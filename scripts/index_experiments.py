@@ -1262,6 +1262,10 @@ def ranking_adapter(folder, reports):
 
 
 def adapter(folder, name, reports, machines, robust):
+    if name == "neighbor-players":
+        from atompile import neighbor_release
+
+        return neighbor_release.adapter(folder, reports)
     if name == "start-players":
         from atompile import start_release
 

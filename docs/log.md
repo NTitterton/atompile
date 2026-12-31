@@ -5729,3 +5729,7 @@ The 512 Launch training drafts and 2,048 public Preserve drawings will train the
 ## 2026-12-31 · Freeze the 2,048 new inspection gears
 
 The new parents and their 98,304 edits cover 100,352 distinct rotation classes, disjoint from the earlier Preserve set. Recreating the panel gave the same digest. The Spark passed 47 focused tests. Two archive checks await the new measurements. Only the original drawings can be evaluated at this stage.
+
+## 2026-12-31 · Release Neighbor Players for independent use
+
+Published [Neighbor Players](https://huggingface.co/nicktitterton/nanollm/tree/neighbor-players) as a research edition. The Spark downloaded all 12 adapters anonymously and checked every byte against the export receipt. The 25,600 training scores and the step histories match for all three seeds. Two evaluations in opposite orders from the private originals reproduced the decisions and digit scores. The public catalogue passes on desktop and mobile widths.

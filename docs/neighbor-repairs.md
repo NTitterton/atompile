@@ -316,7 +316,14 @@ The signed change counts new passes minus new failures. The installed drawing ch
 
 ## Try the corrected designer
 
-This example needs the completed research archives. The CPU reader uses three tables. It reads requests, the 336 fitted coefficients and decisions under the selected feedback. It never reads the new outcomes. The tester and the designer act together. For a self-play seed, the tester names a condition without seeing which edit its partner chose.
+Download the [12 GPT-OSS-120B adapters and saved scores](https://huggingface.co/nicktitterton/nanollm/tree/neighbor-players). Use the [tables above](#play-a-recorded-repair) to replay the saved decisions without running the model.
+
+```sh
+python scripts/download_experiments.py neighbor-players
+export MODEL=6ec4c3a61d940fced31a461b7d5ecf714d7f2682cfd3b75a0b9a7dfc1b583d81
+```
+
+The CPU reader uses three tables. It reads requests, the 336 fitted coefficients and decisions under the selected feedback. It never reads the new outcomes. The tester and the designer act together. For a self-play seed, the tester names a condition without seeing which edit its partner chose.
 
 ```sh
 reader=scripts/workshop/try_neighbor.py
