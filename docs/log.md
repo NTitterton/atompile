@@ -5697,3 +5697,7 @@ Packaged 4,493,246 atom records for 238 rigid poses, 61 relaxed endpoints and fo
 ## 2026-12-31 · Grade 2,048 new AtomBench repair questions
 
 The Spark replayed 50 recorded combinations of player and observation and recovered an exhaustive maximum of 1,078 successes from 98,304 alternatives. The current example gave the same scores and question digest with the checkout, 1.0.0 wheel and 1.0.0 zipapp. One supplied answer left all 2,047 missing decisions in the denominator. Preserve is a separate follow-up.
+
+## 2026-12-31 · Separate changes in shape from changes in inertia
+
+Registered six controls at the original separation and a 15-distance search with two angle rules on eight even positions of prepared Move 42. The primary test uses both directions on the eight odd positions with a single selected setting at both integration steps. A spacing change can only count as a repair under the original motion, support and energy limits.
