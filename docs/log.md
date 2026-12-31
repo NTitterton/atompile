@@ -5893,3 +5893,7 @@ Two Spark traversals of the [six orders](six-orders.md) agreed on 387,072 scores
 ## 2026-12-31 · Inspect one forecast or download every call
 
 The [offline score comparison](six-orders.md#follow-one-option-through-all-six-calls) shows the six letter assignments, logits, selected options and outcome for any of 384 questions. The first failed launch went from 3.6% assigned to passing to 96.1% after pooling. The Spark browser test checked all 196 player and event combinations, 13 screen widths and six exact prompt texts. The 28 downloads reproduced every sealed submission digest. No network calls were made by the page. Thirty-six Python checks passed.
+
+## 2026-12-31 · Verify each balanced wheel before scoring it
+
+The [24,178 byte recipe](all-cuts.md#rebuild-a-balanced-drawing) matched all 207 eligible followers using a public Gear Bodies download. The checks cover 2,090,413 atom records, bond order in the arrays and every original list of removed carbons. The Spark reproduced the recipe twice and read the NumPy example back without pickle. Seventeen tests passed. The new force outcomes remain sealed.

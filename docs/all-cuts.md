@@ -35,6 +35,39 @@ The [sealed lists](../reports/all-cuts-ranks.json) give 16 orderings per mass. T
 
 The last four columns count new inclusions compared with the prior. A swap of two entries already on the shortlist does not count. A change to the tail of a long ranking need not produce a different decision for someone with a small test budget.
 
+## Rebuild a balanced drawing
+
+The [cut recipe](../reports/cut-recipe.json) is **24,178 bytes**. With the stock rotor table from [Gear Bodies](gear-bodies.md), it recovers Move 42 and all 207 balanced candidates. No model or force labels are required. Use a checkout with the [reader](../src/atompile/cut_recipe.py) and the project environment.
+
+```python
+from pathlib import Path
+import numpy as np
+from atompile import cut_recipe, tables
+from atompile.snapshot import Snapshot
+
+root = Path("artifacts/balanced-example")
+entry = tables.obtain("gear-bodies", tables=[("rotors", "geometry")], out=root, limit_mb=4)
+db = Snapshot(root / "gear-bodies", sha256=entry["manifest"])
+gears = cut_recipe.from_tables(db)
+
+name = "four-01-04-10-15"
+part = gears.follower(name)
+print(part.xyz.shape, part.bonds.shape)
+assert part.signature() == gears.references[name]
+assert part.mass_mDa + gears.driver.mass_mDa == 121998151
+with (root / (name + ".npz")).open("xb") as stream:
+    np.savez(stream, atomic_numbers=part.numbers, positions_angstrom=part.xyz,
+             bond_index=part.bonds)
+```
+
+The example has 10,095 atoms and 14,931 bonds in the follower. Coordinates are in its local frame in ångströms. The bond array contains zero-based index pairs. The two moving parts together weigh 121,998.151 Da. This is the first wheel on the evaluation list in name order. It carries no claim of mechanical success.
+
+* `gears.follower("both-34-042")` recovers the starting wheel. `gears.driver` is the S8 common to every pair.
+* `gears.removed(name)` returns all 1,195 carbon indices removed from the example’s stock. The **reference** stock already has tooth mask 963. The common interior removes 1,171 carbons. Four more chains remove 24. Apply those removals together, before renumbering the retained atoms and adding the hydrogen caps.
+* `gears.verify()` checks 207 follower hashes covering 2,090,413 atom records in addition to the parent. On the Spark we matched every element, coordinate and bond index from the public rotor table to the [original generator](../scripts/workshop/cut_recipe.py). We also recovered all 207 carbon-list digests in the sealed rankings. These checks use the drawings alone.
+
+The two original parts are by Tom Moore. The [source license](../third_party/Diamond_Machine_Parts.LICENSE) applies to the drawings. The [interactive gallery](../site/README.md) shows the balance screen, including the 246 combinations excluded before ranking.
+
 ## Rebuild the rankings
 
 Use the original CAD and the [project environment](../AGENTS.md#checks). No GPU or new model calls are needed. The [scorer](../src/atompile/all_cuts.py) recovers the unrounded values for the individual players from the paired A and B logits.
