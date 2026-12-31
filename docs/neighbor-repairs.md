@@ -55,6 +55,20 @@ After reinforcement learning, **every designer chose fewer departures from the r
 
 On the DGX Spark, the [training run](../reports/neighbor-fit.json) used the earlier frozen prefix and 331,776 trainable parameters per adapter. It took 348 seconds to fit the three seeds and their branches, excluding prefix creation. Peak tensor allocation was 7.92 GB. The CPU check covered 1,536 batches, 24,576 example presentations and 18,432 games including both tester types. It reproduced the logged batch averages with maximum absolute error below 10⁻¹⁵.
 
+## What did the designers submit?
+
+The [locked choices](../reports/neighbor-choices.json) include both copies of the task. All drawings kept their actual cut patterns. For the second copy, each received the next drawing’s report of successful and failed starts. The first two columns count disagreements with the same geometric rule across the 512 drawings. The last column compares the two choices for the same drawing. Each designer combines the same three seeds.
+
+| Designer | Original report vs. rule | Shifted report vs. rule | Changed with report |
+| --- | ---: | ---: | ---: |
+| Supervised correction | 105 | 107 | 41 |
+| Correction with a uniform tester | 16 | 14 | 19 |
+| Self-play correction | 20 | 13 | 18 |
+| Self-play correction by itself | 508 | 509 | 447 |
+| Earlier self-play designer | 448 | 445 | 131 |
+
+The table and nearest-pair rule differed on 388 drawings. The corrected self-play ensemble followed the rule on **492 of 512**. It could improve the primary comparison only on the other 20. Two passes through GPT-OSS-120B with the two prompt sets in opposite order reproduced the same [scores](../reports/neighbor-choices.json.gz). We saved 1,302,528 logits per combined pass. The finer simulations require 1,430 distinct drawings including the originals. These counts describe the proposals before scoring.
+
 ## Reproduce the experiment
 
 Use a source checkout for this study. The [training-only program](../scripts/workshop/tooth_neighbors.py) fits on the compressed [original training records](../reports/launch-training.json.gz). Optionally, pass `--train-parquet` and the path to the [single public training table](https://huggingface.co/datasets/nicktitterton/atompile/resolve/start-repairs/data/trials/train/trials-train.parquet) to check every action and signed target a second way. The [fit report](../reports/tooth-neighbors.json) includes all four sets of coefficients. Read the weights as integers scaled by 10⁸.

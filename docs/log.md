@@ -5273,3 +5273,7 @@ The [alignment replay](gallery-alignment.md) will include the lighter repair and
 ## 2026-12-31 · Cross two flexible gears at the same rigid peak angles
 
 The earlier energy stopping rule left a mobile residual of 0.000698 eV/Å on an unthinned calibration pair. The [projected solver](../src/nanollm/workshop/peak_contacts.py) brought the residual below 0.000001 eV/Å at zero rotation of either hub. The reaction on that calibration changed from 0.217817 to 0.145919 nN. Repeated the calculation and compared independent contact sums, energy derivatives, fresh forces and final state digests. For the new [fixed-hub study](peak-contacts.md) use all 128 first-interval peaks for the unloaded and midpoint starts. Place both the repaired and regular gear at every peak. Freeze these comparisons before measuring any of their flexible reactions. A stationary relaxation cannot regrade a moving start.
+
+## 2026-12-31 · Freeze the submitted repairs and the shifted feedback control
+
+Collected [all choices](../reports/neighbor-choices.json) twice on the Spark, reversing the order of the prompt sets. Both passes reproduced the saved logits. The nearest-pair rule differed from the table on 388 of 512 drawings. With observed starts the new self-play ensemble changed 20 of the rule’s edits. Shifting the reports changed 18 of the ensemble’s proposals. Publish both sets before measuring any alternative or refining the three shortlisted policies.
