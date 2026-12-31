@@ -5457,3 +5457,7 @@ An offline reader reconstructs 3,456 proposals, including rejected edits, on 128
 ## 2026-12-31 · Ask for an edit before seeing a proposal
 
 A new set of 1,920 observations separates the input to each of five model policies on three turns for 128 drafts from the proposed edit. A drawing seen twice keeps one model evaluation, even if earlier rejected moves have changed the available actions. The Spark replay recovered all paths and all three proposals in the worked example, including the first reused score. The comparison still uses the original submissions.
+
+## 2026-12-31 · Reapply the mask after centering each correction
+
+The individual reader reproduced all 384 choices from the centered self-play ensemble on the Spark CPU. The second turn of draft 1174 chose 32 after a tie in total passing starts ruled out its highest ranked action, 31. A separate test denied the reader access to any results. Added an adapter exporter and replay with the original batch boundaries and padding for the two partial groups. Public packages still require complete measurements, weight checks and GPU replay.

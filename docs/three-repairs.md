@@ -245,3 +245,42 @@ python scripts/workshop/pack_paths.py build
 python scripts/workshop/pack_paths.py audit --sha256 "$MANIFEST"
 python scripts/workshop/pack_paths.py audit --sha256 "$MANIFEST" --verify
 ```
+
+## Try a centered designer
+
+This example needs the completed Centered Players and Repair Paths archives. The [decoder](../src/atompile/centered_designer.py) can score one step from the recorded predictions on a CPU. For a fresh input use the [GPU installation](../AGENTS.md#checks) and set `CK` to the base checkpoint root.
+
+```sh
+reader=scripts/workshop/try_centered.py
+python "$reader" --manifest "$MANIFEST" --index 6 --turn 2
+python "$reader" --manifest "$MANIFEST" --index 6 --turn 2 --policy league --seed 2731503
+python "$reader" --manifest "$MANIFEST" --index 6 --turn 2 --policy base
+```
+
+The default is the three-seed self-play ensemble on its own recorded path. Compare `unrestricted`, the highest of the 48 scores, with `choice`, the best of the still available actions. Here the two values are 31 and 32. When the drawing stays the same, the player reuses the earlier scores. For a single self-play seed the output also includes the tester’s choice.
+
+Use `--path supervised` to start from the observations that the supervised ensemble actually received, for example. The path option selects an observation. The policy option selects who acts on it. Choosing a different action leaves the recorded next turn unchanged. To test a different trajectory, simulate each proposed drawing and supply fresh launch measurements.
+
+For a live decision, supply a JSON file as in the [one-tooth example](launch-repair.md#choose-one-tooth-with-a-trained-player). It contains `draft` and `passed`. An optional `eligible` field gives the available actions as 12 lowercase hexadecimal digits with action zero at the low bit. To bar action 31 only, use `ffff7fffffff`. In this mode the caller supplies the mask. Omit it to consider every replacement. The single-question calculation may round differently from the original batches.
+
+```sh
+python "$reader" --live --model-sha256 "$MODEL" --checkpoints "$CK" --request request.json
+python "$reader" --live --model-sha256 "$MODEL" --checkpoints "$CK" \
+  --manifest "$MANIFEST" --index 6 --turn 2
+```
+
+### Rebuild the players
+
+The [exporter](../scripts/workshop/export_centered_players.py) expects the folder of centered training outputs and the first prediction folder from each turn. The [replay](../scripts/workshop/replay_centered_players.py) evaluates the base checkpoint and twelve centered adapters on the 391 inputs. It also checks the archived scores for the earlier, uncentered controls. Those earlier weights are distributed separately. Use the dataset digest for `MANIFEST` and the model digest printed by the exporter for `MODEL`. Use fresh output paths to rebuild. To check a published archive with existing receipts, run the audit with `--verify` and only the last replay.
+
+```sh
+seal=$(series_digest reports/three-repairs.json)
+weights=scripts/workshop/export_centered_players.py
+python "$weights" build --models "$RUNS/models" \
+  --predictions "$RUNS/move-1-first" "$RUNS/move-2-first" "$RUNS/move-3-first" \
+  --seal "$seal" --manifest "$MANIFEST"
+python "$weights" audit --model-sha256 "$MODEL" --checkpoints "$CK"
+replay=scripts/workshop/replay_centered_players.py
+python "$replay" --model-sha256 "$MODEL" --checkpoints "$CK" --record reports/centered-players-replay.json
+python "$replay" --model-sha256 "$MODEL" --checkpoints "$CK" --verify reports/centered-players-replay.json
+```

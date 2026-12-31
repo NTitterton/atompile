@@ -100,6 +100,7 @@ PAIR_DESIGNERS = "gpt-oss-pair-designers-v1"
 FEEDBACK_DESIGNERS = "gpt-oss-feedback-designers-v1"
 START_PLAYERS = "gpt-oss-start-players-v1"
 NEIGHBOR_PLAYERS = "gpt-oss-neighbor-players-v1"
+CENTERED_PLAYERS = "gpt-oss-centered-players-v1"
 CHAIN_PLAYERS = "gpt-oss-chain-players-v1"
 BOUNDED_PLAYERS = "gpt-oss-bounded-players-v1"
 REPLY_DESIGNERS = "gpt-oss-reply-designers-v1"
@@ -306,6 +307,18 @@ MODEL_LAYOUTS[NEIGHBOR_PLAYERS] = (MODEL_LAYOUTS[START_PLAYERS] - {"logits/score
     "previous.json",
     "logits/observed.safetensors",
     "logits/swapped.safetensors",
+}
+MODEL_LAYOUTS[CENTERED_PLAYERS] = (MODEL_LAYOUTS[START_PLAYERS] - {"logits/scores.safetensors"}) | {
+    "prior.json",
+    "previous.json",
+    "reference.json",
+    "choices-2.json",
+    "choices-3.json",
+    "after-1.json",
+    "after-2.json",
+    "logits/first.safetensors",
+    "logits/second.safetensors",
+    "logits/third.safetensors",
 }
 MODEL_LAYOUTS[CHAIN_PLAYERS] = {
     "README.md",
