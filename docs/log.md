@@ -5357,3 +5357,7 @@ The [first round](../reports/three-repairs-starts-1.json) needed 393 new drawing
 ## 2026-12-31 · Design a larger test of repair without regression
 
 Only 26 of the 423 accepted self-play changes on the previous 512 drafts kept every earlier passing launch. The [new protocol](protected-starts.md) counts a win only if a gear recovers a start and loses none. It fixes 2,048 new groups, two shorter timesteps and a tester that challenges specific losses. Exploratory model and smoothing choices used the original training groups. No new test drawings have been generated.
+
+## 2026-12-31 · Fix the second repair before measuring any new proposals
+
+Revising the geometric ranking changed 39 of the 128 decisions relative to keeping the initial ranking. The two centered game policies now proposed different drawings four times. Two GPU passes agreed on all 114,048 scores on 132 new inputs. Padding to 144 requests contributed no scores. [The second round](../reports/three-repairs-choices-2.json) needs 461 new simulated drawings. Fifty checks passed on the Spark, with three awaiting later stages.
