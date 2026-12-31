@@ -5257,3 +5257,7 @@ On the previous 512 training drawings, eight folds suggested an advantage for a 
 ## 2026-12-31 · Draw the new repair questions
 
 Drew 522 candidates in the sequence specified by the [registered study](../configs/neighbor-repairs.json). Rejected 0 for balance and 10 for proximity to any rotation of the 7,296 earlier drawings or another accepted draft. Reconstructed all [512 accepted gears](../reports/neighbor-drawings.json) in the same order on the Spark. The first four determine the direct check. Only the original 512 from Launch Repair supply labels for fitting the estimates and training the players.
+
+## 2026-12-31 · Measure the 512 new gears before repair
+
+[Recorded the unedited gears](../reports/neighbor-initial.json) twice at 20 fs on the Spark. The contact estimate passed 53,807 of 65,536 starts (82.10%). Reversing traversal order reproduced the masks exactly. Each of the two prompt sets has 512 entries. The shifted set gives each gear the following gear’s start report and wraps around. Neither set includes an edited result. The training data remain the 512 earlier drawings.
