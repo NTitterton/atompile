@@ -27,3 +27,23 @@ Use Move 42, Free 92 and Ring 94 with their unloaded starting angles and the sam
 Keep the [work accounting](startup-feedback.md#repeat-the-startup-test) at 0.5 ps resolution. These extra observations check the motion and energy after the fact. The motor sees only the scheduled readings. Compare energy and output on shared successes. Report a torque floor only for complete coverage.
 
 The drawings share the same contact surfaces and we already know the reference outcomes. This is a follow-up on the same rigid gears. Even the delayed controller assumes exact readings and an ideal actuator. No sensing energy or moving controller parts are included.
+
+## Reproduce the test
+
+Use a checkout with the [startup measurements](startup-feedback.md#repeat-the-startup-test) and [native libraries](../AGENTS.md#checks). Give the run a fresh directory on a volume with at least 12 GB to spare. Use one thread per numerical library.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+p=scripts/workshop/sparse_feedback.py
+python "$p" control
+python "$p" measure --root "$RUNS" --workers 4
+python "$p" repeat --root "$RUNS" --workers 4
+python "$p" verify --root "$RUNS"
+python "$p" check
+```
+
+Use `record` before `verify` when creating both output files in a fresh checkout. Use `check` alone to audit the recorded outcomes without integrating. A repeat must agree with every file in the first run. The output excludes the known development start on Cut 33 used by `control`.
+
+The [driver](../src/nanollm/workshop/sparse_feedback.py) requests a new motor gain from the native solver only at the stated interval. For delayed or single-shaft feedback it simulates just enough of the startup to obtain the next reading. It checks each resulting prefix against the complete motion. Reintegrating those prefixes costs extra computation. A step count in the report counts the steps in each complete recorded trajectory once.
+
+The [audit](../src/atompile/sparse_feedback.py) checks every change of command against the allowed readings and verifies that the command stays exactly constant between updates. The [original scoring code](../src/atompile/startup_feedback.py) then checks the work, impulse, motion and final decision with those commands.
