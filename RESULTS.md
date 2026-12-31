@@ -32,6 +32,8 @@ We kept an edit only if it produced a net gain. When we repeated the original pr
 
 **How much do the nearby cuts matter?** On a [fresh set of 512 drafts](docs/neighbor-repairs.md#did-nearby-teeth-improve-the-repair), accounting for pairs of teeth one and two positions apart raised the gain from **1,606 to 1,919 starts** at 20 fs. The self-play correction brought the total to 1,922. Its advantage over the pair estimate was 0.006 starts per draft with a paired 95% interval from −0.031 to 0.041. Of the 423 edits it kept, 397 lost at least one previously successful start.
 
+[Checking each start at both 5 fs and 1.25 fs](docs/neighbor-repairs.md#which-repairs-worked-at-both-shorter-steps) kept the advantage for nearby teeth. The table gained 1,787 starts, pairs gained 2,127 and the corrected self-play model gained 2,109. The shorter steps disagreed on 3,992 individual launches despite differing by only four in total successes.
+
 ## Weight, size and springback
 
 **How light can we make a compliant gear pair?** [CD](examples/assembly/compact-cd.png) kept two carbon chains inside a smaller rim. It was the [lightest static pass among 68 tested drawings](docs/balanced-rim.md#one-repair-clears-both-limits). The pair weighed **112,412.754 Da**, 17.55% less than the solid reference with trimmed teeth. It had just 0.0855 millidegrees of twist to spare. Against a 925 pN nm brake it passed [21 of 64 starts at its better spacing](docs/compact-drive.md#what-happened-on-the-brake), all under speed control. [Compare the static and moving records](docs/balanced-gears.md#does-a-gear-that-bends-also-turn) or [find a gear that meets your limits](examples/assembly/limits.html).

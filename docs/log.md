@@ -5361,3 +5361,7 @@ Only 26 of the 423 accepted self-play changes on the previous 512 drafts kept ev
 ## 2026-12-31 · Fix the second repair before measuring any new proposals
 
 Revising the geometric ranking changed 39 of the 128 decisions relative to keeping the initial ranking. The two centered game policies now proposed different drawings four times. Two GPU passes agreed on all 114,048 scores on 132 new inputs. Padding to 144 requests contributed no scores. [The second round](../reports/three-repairs-choices-2.json) needs 461 new simulated drawings. Fifty checks passed on the Spark, with three awaiting later stages.
+
+## 2026-12-31 · The nearby pair advantage survived both smaller timesteps
+
+The two shorter timesteps disagreed on 3,992 starts across 1,430 drawings despite just four passes separating their totals. [Requiring success on both](neighbor-repairs.md#which-repairs-worked-at-both-shorter-steps) put the nearby-pair estimate 340 starts ahead of the table. Self-play trailed the estimate by 18. Both traversals agreed, 366,080 launches each. Thirteen checks passed on the Spark.

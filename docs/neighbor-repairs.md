@@ -131,6 +131,23 @@ The combined self-play policy kept 423 repairs. Of those, **397 also broke a pre
 
 In hindsight, 509 drafts had some improvement available and 212 had multiple best edits. The best of 48 choices would have gained 3,087 starts in total. Nearby pairs found 62.2% of that gain. Uniform random choices have an expected gain of 713.15 starts with fallback, averaged over the complete set of 24,576 alternatives. The hindsight rule can see those measurements. A prospective designer sees only the unedited gear’s report.
 
+## Which repairs worked at both shorter steps?
+
+Nearby pairs gained **340 more starts than the table**. The correction from self-play finished 18 starts behind the geometric estimate alone. Its small lead on the fast screen changed sign at both shorter timesteps. Each column uses the same submitted moves and re-evaluates whether to keep each one.
+
+| Measurement | Initial passes | Table gain | Pair gain | Pair and self-play gain |
+| --- | ---: | ---: | ---: | ---: |
+| 20 fs | 53,807 | 1,606 | 1,919 | 1,922 |
+| 5 fs | 53,802 | 1,638 | 1,908 | 1,897 |
+| 1.25 fs | 53,736 | 1,655 | 1,999 | 1,983 |
+| Each start must pass at both shorter steps | 52,949 | 1,787 | 2,127 | 2,109 |
+
+A larger gain in the last row can come from more failures on the initial gears. For a fixed set of 1,430 words, the two shorter steps gave 153,028 and 153,032 successful starts. Those totals differ by just four. Yet **3,992 of 183,040 individual starts** changed status. Only 151,034 worked at both steps.
+
+On the intersection, the mean advantage of nearby pairs over the table was 0.664 starts per drawing, paired 95% interval 0.438 to 0.898. The self-play correction’s difference from nearby pairs was −0.035, interval −0.098 to 0.020. Of its 423 earlier improvements, 373 improved again, 17 tied and 33 lost starts on balance. Another 54 edits became improvements.
+
+The [refinement report](../reports/neighbor-steps.json) includes the [two sets of masks](../reports/neighbor-steps.json.gz). For each of 366,080 estimates the reverse pass matched. This comparison changed both the field resolution and the inertia calculation relative to 20 fs. It tests estimated contact fields. The direct forces on four initial drafts are a separate check.
+
 ## Did removing the common offset help?
 
 Changing only the final readout made more choices differ. It did not improve the observed count of passing starts for any ensemble. The [diagnostic](../reports/repair-centering.json) uses the original 20 fs grid only. These are additional starts retained after rejecting unhelpful submissions.
