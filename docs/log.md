@@ -5297,3 +5297,7 @@ The [6,144 proposals](../reports/cut-candidates.json) belong to separate rotatio
 ## 2026-12-31 · Set the service test before selecting the finalists
 
 Require the same [starts to pass across five brake settings](cut-loads.md). Keep 925 pN nm as the selection setting. Check matched work and supply separately at both step sizes. The new reader recovered all 512 launch records and both earlier paired counts from the original control files. A test with six different failures reproduced the case in which the worst individual setting overstates reliability over all loads.
+
+## 2026-12-31 · Center the same logits before applying the correction limit
+
+The first self-play seed placed 21,636 of 24,576 residuals within one percent of their limit. We saw this in the [submitted scores](../reports/neighbor-choices.json) while alternative simulations were running. Centering 48 logits at a time cut this to 1,000. Registered the [exploratory choices](../reports/repair-centering-choices.json) before inspecting any alternative results. The new ensemble differs from the original on 69 drawings. Keep the published comparison, proposals and refinement list fixed.

@@ -69,6 +69,31 @@ The [locked choices](../reports/neighbor-choices.json) include both copies of th
 
 The table and nearest-pair rule differed on 388 drawings. The corrected self-play ensemble followed the rule on **492 of 512**. It could improve the primary comparison only on the other 20. Two passes through GPT-OSS-120B with the two prompt sets in opposite order reproduced the same [scores](../reports/neighbor-choices.json.gz). We saved 1,302,528 logits per combined pass. The finer simulations require 1,430 distinct drawings including the originals. These counts describe the proposals before scoring.
 
+## Why did the trained players make so few changes?
+
+A correction can overturn a lead of at most one estimated start. Only 32 of 512 drawings force the first choice even under that bound. A total of 2,517 actions, including the rule’s 512 choices, lie within one start of their drawing’s best estimate. The [diagnostic](../configs/repair-centering.json) below came after we saw the submitted choices and the spread of scores. New simulations were in progress. We had not inspected the alternative outcomes.
+
+Consider two equally spaced sets of residual logits for two repairs. With values of 5 and 6, the hyperbolic tangent gives 0.99991 and 0.99999. With values of −0.5 and 0.5 it gives −0.46 and 0.46. A common shift can almost erase a preference before we add it to the fitted rule. To isolate this effect, subtract each seed’s mean across the 48 legal edits for a given drawing **before** applying the hyperbolic tangent. Keep the same weights, scores, reports, limits, aggregation and order of actions.
+
+We count a correction as near its limit when its absolute value exceeds 0.99. Each row below uses 24,576 logits from a self-play designer with the observed reports.
+
+| Seed | Mean raw correction | Near limit as trained | Near limit after centering |
+| --- | ---: | ---: | ---: |
+| 2731503 | −4.153 | 21,636 | 1,000 |
+| 2731504 | +2.351 | 9,552 | 522 |
+| 2731505 | +3.461 | 17,558 | 2,087 |
+
+The [second set of choices](../reports/repair-centering-choices.json) differed from the original self-play ensemble on 69 drawings. It departed from the nearest-pair estimate on 76, compared with 20 for the original. Counting more departures alone cannot tell us if they helped. Keep all original comparisons and the three main proposals used for refinement. Evaluate centering separately at 20 fs. As a ceiling, report what perfect hindsight could achieve among actions within one estimated start of the best.
+
+To reproduce these choices from the frozen logits, training fit and question records, use `python scripts/workshop/repair_centering.py validate`. After scoring the main experiment, use the following commands with a verified checkout. For a fresh comparison, use `submit` before `validate`, then `record` before `verify`.
+
+```sh
+file_sha() { python -c 'from pathlib import Path; import sys; from atompile.fetch import digest; print(digest(Path(sys.argv[1])))' "$1"; }
+python scripts/workshop/repair_centering.py verify \
+  --proposals "$(file_sha reports/repair-centering-choices.json)" \
+  --reference "$(file_sha reports/neighbor-results.json)"
+```
+
 ## Reproduce the experiment
 
 Use a source checkout for this study. The [training-only program](../scripts/workshop/tooth_neighbors.py) fits on the compressed [original training records](../reports/launch-training.json.gz). Optionally, pass `--train-parquet` and the path to the [single public training table](https://huggingface.co/datasets/nicktitterton/atompile/resolve/start-repairs/data/trials/train/trials-train.parquet) to check every action and signed target a second way. The [fit report](../reports/tooth-neighbors.json) includes all four sets of coefficients. Read the weights as integers scaled by 10⁸.

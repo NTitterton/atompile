@@ -1,0 +1,37 @@
+{
+  "version": "repair-centering-1",
+  "timing": "Exploratory readout after viewing submitted repair choices and the raw score spread across actions. The measurement queue is running. No alternative labels used. Original trials and their scoring remain fixed.",
+  "question": "Does removing the common offset within each query restore the ability to choose between nearby estimates? Does the resulting self-play ensemble gain more starts than the published one?",
+  "arms": [
+    "supervised",
+    "direct",
+    "league"
+  ],
+  "cases": [
+    "observed",
+    "swapped"
+  ],
+  "seeds": [
+    2731503,
+    2731504,
+    2731505
+  ],
+  "correction_starts": 0.5,
+  "threshold": 0.99,
+  "readout": "Take each seed's 48 legal differences in float32 and convert to float64. Subtract the mean across the 48 actions on each drawing before tanh. Add each correction to two times the unchanged integer prediction divided by its scale. Average log probabilities across seeds before choosing the first maximum. Keep the same coefficient fit for both feedback modes.",
+  "effect": "Report starts gained after fallback, signed gains, gains and losses per change and differences on matched drawings. Report centered minus original and centered minus the fitted rule. Also check the best positive gain for an edit at most one estimated start behind the rule.",
+  "sources": {
+    "configs/neighbor-repairs.json": "882c6f32d56a55fac619014d5048fd0eed85453f2790a080650dbbca50ab9812",
+    "reports/tooth-neighbors.json": "fcf2e3c05d59298dff871c1336f61feb0a50b0d93896a2c3b7ffcdcd4ef7a213",
+    "reports/neighbor-choices.json": "f207e32b6c7ae3a99fd6149b6a332974e6e63c1fa86d8ddc3eb612f4e3765e37",
+    "reports/neighbor-choices.json.gz": "86f5016aa6e64d945f106d6d8f7d9d5d4592005ad3bee85b3a02155ead14bf3e",
+    "reports/neighbor-fit.json": "9d06052bd9928db4b204864e4501c5a3628427902d7089cee2ce8c70b9096246",
+    "reports/neighbor-drawings.json": "4d09f6110d97dbd431134154352aec8a544c3b31ddc0f7203faf2e59bc37ee66",
+    "reports/neighbor-initial.json": "5de958ca40ae137c66fa1fbb3222fb05f95cb24fdab7566545be95e70f76e40f",
+    "reports/neighbor-initial.json.gz": "ef143c0816bc50e3e08ab5406f8615ce55444d068778671b887308924f577f60",
+    "src/atompile/neighbor_actions.py": "3e301bfb1efe402429b0a5288a560827dd6814fd8219fc3899b9b617877506ce",
+    "src/atompile/neighbor_results.py": "c8d949863d22d9bef593554c1e48c44619959bc5b58eb542697daeccb2296344",
+    "src/atompile/tooth_neighbors.py": "8d8886e88038e9e7944f017881380e90e13757d4ad0c954619791a3f8a6edc2f",
+    "src/atompile/neighbor_panels.py": "c9b7b1bc6eb739d025c644b1eba85f7e5c4e2fc3022bd95d39afed3f88e9cf39"
+  }
+}
