@@ -94,6 +94,43 @@ python scripts/workshop/repair_centering.py verify \
   --reference "$(file_sha reports/neighbor-results.json)"
 ```
 
+## Did nearby teeth improve the repair?
+
+**Yes. The rule fitted to nearby cuts recovered 313 more starts than the original table.** Adding a correction from the GPT-OSS-120B self-play ensemble recovered three more. On these drawings the second difference is too small to distinguish from variation across drafts.
+
+At 20 fs, the 512 initial drafts passed 53,807 of 65,536 starts. Each player submitted one edit per draft before learning any alternative outcomes. Here, better, tied and worse compare that edit with the unedited drawing. The last two columns count the total extra starts if we install every edit, then if we keep only improvements.
+
+| Designer | Better | Tied | Worse | Install all | Keep improvements |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Frozen GPT-OSS-120B | 224 | 67 | 221 | 147 | 738 |
+| Earlier self-play | 275 | 47 | 190 | 596 | 1,122 |
+| Training table | 386 | 44 | 82 | 1,405 | 1,606 |
+| Single positions | 386 | 43 | 83 | 1,418 | 1,630 |
+| Positions six and seven away | 359 | 55 | 98 | 1,268 | 1,519 |
+| Adjacent pairs | 417 | 33 | 62 | 1,767 | 1,890 |
+| Pairs one and two positions away | 421 | 30 | 61 | 1,796 | 1,919 |
+| Pairs and supervision | 417 | 29 | 66 | 1,755 | 1,880 |
+| Pairs and a uniform tester | 424 | 28 | 60 | 1,805 | 1,919 |
+| Pairs and self-play | 423 | 28 | 61 | 1,802 | 1,922 |
+| Self-play correction alone | 216 | 65 | 231 | −80 | 625 |
+| Best of all 48 in hindsight | 509 | 2 | 1 | 3,085 | 3,087 |
+
+The [full report](../reports/neighbor-results.json) includes every seed. The [individual decisions](../reports/neighbor-results.json.gz) retain the draft, action, resulting word and outcomes by starting condition. Two passes on the Spark reproduced all 3,145,728 [alternative launches](../reports/neighbor-alternatives.json) after reversing the order. These are estimates from a rigid, short-duration launch screen.
+
+### How much of the improvement came from each part?
+
+- **Nearby pairs versus the table.** The pair estimate did better on 202 drafts, tied on 200 and did worse on 110 after rejecting bad edits. Its advantage was 0.611 starts per draft with a paired 95% interval of 0.404 to 0.822. Installing every submitted edit would have left an advantage of 391 starts.
+- **Self-play correction versus nearby pairs.** There were nine wins, 497 ties and six losses. The mean advantage was 0.006 starts, interval −0.031 to 0.041. Omitting one draft at a time could change the sign. Against training with a uniform tester it gained three starts, with just two wins and one loss.
+- **Information in the failures.** Replacing each report with the next draft’s changed all 512 inputs but only 18 self-play decisions. Those proposals gained 1,929 starts. The real reports gained seven fewer, a difference of −0.014 per draft with interval −0.061 to 0.029. Neither this test nor the earlier designer’s 1,122 versus 1,149 demonstrates an advantage for the real reports here.
+
+The testers found difficult conditions. For each of the three corrected players, the tester’s chosen condition gave a mean payoff between 0.938 and 0.942, below the 0.993 to 0.998 range under uniform sampling. All three testers picked only prescribed-speed conditions. The reward can decline when a condition gains fewer starts than others, even when the gear passes that condition. This is a limitation of the game as a way to elicit specific failure cases.
+
+### What did a net gain hide?
+
+The combined self-play policy kept 423 repairs. Of those, **397 also broke a previously working start**. The 1,922 additional passes came from 3,181 recoveries and 1,259 losses. Torque-controlled starts accounted for 1,856 of the net improvement. The same policy found a best improving move on 128 drafts.
+
+In hindsight, 509 drafts had some improvement available and 212 had multiple best edits. The best of 48 choices would have gained 3,087 starts in total. Nearby pairs found 62.2% of that gain. Uniform random choices have an expected gain of 713.15 starts with fallback, averaged over the complete set of 24,576 alternatives. The hindsight rule can see those measurements. A prospective designer sees only the unedited gear’s report.
+
 ## Reproduce the experiment
 
 Use a source checkout for this study. The [training-only program](../scripts/workshop/tooth_neighbors.py) fits on the compressed [original training records](../reports/launch-training.json.gz). Optionally, pass `--train-parquet` and the path to the [single public training table](https://huggingface.co/datasets/nicktitterton/atompile/resolve/start-repairs/data/trials/train/trials-train.parquet) to check every action and signed target a second way. The [fit report](../reports/tooth-neighbors.json) includes all four sets of coefficients. Read the weights as integers scaled by 10⁸.

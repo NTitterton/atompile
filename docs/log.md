@@ -5329,3 +5329,7 @@ Publish the inference procedure before measuring the new gears. [Each input](thr
 ## 2026-12-31 · Measure the new starting gears
 
 The Spark measured each of [128 new drafts](../reports/three-repairs-starts-0.json) twice, reversing both the drawing order and the start order on the second pass. All 16,384 launches matched. The starting gears passed 13,485 starts, ranging from 93 to 115 of 128. Forty-two checks passed and three await proposals and measurements.
+
+## 2026-12-31 · Nearby teeth accounted for most of the improvement
+
+Two passes through [24,576 proposed edits](neighbor-repairs.md#did-nearby-teeth-improve-the-repair) agreed on the 3,145,728 launches. Among 512 drafts, the pair estimate gained 1,919 starts compared with 1,606 from the table. The corrected GPT-OSS-120B self-play ensemble gained 1,922. Its three-start edge over the pair estimate spans zero in the paired comparison. The reference ceiling was 3,087 starts. Twenty-eight measurement checks and 34 result checks passed on the Spark. The finer steps and direct contacts are separate tests.
