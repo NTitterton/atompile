@@ -30,3 +30,32 @@ Group the 32 position and direction pairs by each combination of source, interio
 Test D on all 64 primary cases eligible after measuring B. Use the same minimization, checks, fixed hubs and tolerances as C. Compare every atom of the two usable endpoints in the laboratory frame. Count how many pairs agree to 0.001 Å at every site. Keep absolute differences in force and energy even when the coordinates agree. Record stops on either path. Repeat both parts in reverse order on the Spark.
 
 The gears never travel from the separated positions into contact in this calculation. Velocities are zero. It tests the sensitivity of a fixed-angle comparison to preparation. The moving launch still needs its own measurements.
+
+## Reproduce the comparison
+
+Install the [force engine](peak-contacts.md#reproduce-the-contact-check), obtain the [Peak Contacts files](peak-contacts.md#inspect-a-held-contact) and verify the [isolated references](contact-bending.md#repeat-the-comparison). The configuration pins both inputs. Use an empty directory on a machine with sufficient free space for the coordinates. Both calculations use one thread per worker.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+RUNS=$(mktemp -d)
+prepared_contact() {
+  python scripts/workshop/contact_preparation.py "$@" \
+    --folder artifacts/experiments/peak-contacts --root "$RUNS/$1" --workers 1
+}
+for operation in measure repeat verify check
+do
+  prepared_contact frozen "$operation" || break
+done
+```
+
+With the published reports in place, use `verify` to compare every result to the original. When producing new reports in a clean checkout without the outputs, add `record` between `repeat` and `verify`. After verifying the first measurement, supply its SHA-256 digest to the second pass.
+
+```sh
+frozen=$(python -c 'import hashlib, pathlib; print(hashlib.sha256(pathlib.Path("reports/contact-preparation.json").read_bytes()).hexdigest())')
+for operation in measure repeat verify check
+do
+  prepared_contact holds "$operation" --frozen "$frozen" || break
+done
+```
+
+Use `check` alone to validate the summary against its archived readings and inputs without running LAMMPS. Only a new pair of engine runs can reproduce the terminal coordinates.

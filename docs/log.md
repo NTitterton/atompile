@@ -5549,3 +5549,7 @@ Published [Neighbor Repairs](https://huggingface.co/datasets/nicktitterton/atomp
 ## 2026-12-31 · Test an alternative starting shape at fixed angles
 
 We know the static force changes and the shift from the drawing when each gear settles alone. Before measuring forces on the prepared shapes, fixed a comparison at all 256 poses with the same axes, contact and energy checks. On the 64 cases with Move 42 as both source and installed pair, also compare two ways to start a fixed-hub minimization. Retain all failures on either path and compare coordinates in the same frame.
+
+## 2026-12-31 · Starting shape control
+
+Added a fixed-coordinate check of prepared gears and a second route into the same clamped minimization. Both preserve atom identities and the original checks. The simulator records the two traversals separately and requires identical coordinates when both produce a state.
