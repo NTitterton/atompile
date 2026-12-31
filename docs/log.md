@@ -5897,3 +5897,7 @@ The [offline score comparison](six-orders.md#follow-one-option-through-all-six-c
 ## 2026-12-31 · Verify each balanced wheel before scoring it
 
 The [24,178 byte recipe](all-cuts.md#rebuild-a-balanced-drawing) matched all 207 eligible followers using a public Gear Bodies download. The checks cover 2,090,413 atom records, bond order in the arrays and every original list of removed carbons. The Spark reproduced the recipe twice and read the NumPy example back without pickle. Seventeen tests passed. The new force outcomes remain sealed.
+
+## 2026-12-31 · Build the Balanced Cuts reader before grading
+
+The new [budget exercise](all-cuts.md#play-a-search-budget) keeps the 246 balance rejections separate from the 207 eligible drawings. The Spark round-tripped the input and historical Parquet tables, including all 3,312 ranking entries, 88 training examples and 185 recorded states of the 11 earlier wheels. All 1,568 model prompts matched the independent exporter. The reader recovered 238,336 synthetic binary32 readouts exactly. The new force labels remain closed. There were 64 passes and two pending tests. A Hub edition needs the final measurements and the signed prediction audit.

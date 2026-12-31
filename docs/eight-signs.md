@@ -144,3 +144,14 @@ The source checkout and the two [1.0.0 releases](release-1.0.md) of the grader u
 | Inspector | 462,560 | `a187b46a8001b6fe9d759e4765ed590a6dd828ee47da309893a41931e0ef29c0` |
 
 The scoring commands require the pinned [force results](all-cuts.md) and both prediction records. Until those are published, `show` and `export` work and scoring stops with an explanation. This practice extension leaves all 1.0.0 events and scores unchanged.
+
+## Use the Balanced Cuts tables
+
+The [table reader](../src/atompile/balanced_cuts.py) shares its wheel identifiers with [All Cuts](all-cuts.md#play-a-search-budget). The table edition is in preparation.
+
+- Use `training/train` for 88 historical wheel and torque combinations. The 11 original Four Cuts nominations are included here.
+- Use `inputs/test` for 196 new wheels and `questions/forecaster` or `questions/inspector` for the model-facing requests. Each request contains only an identifier and text. All four orders of a wheel belong together.
+- Open `loads/fresh` to grade after fixing the predictions. The 1,568 signed tests are grouped by wheel. Never count the 11 older nominations as new predictions.
+- For model comparisons, `readouts/test` stores pairs of binary32 digit scores for the eight markers **in prompt order**. `decisions` stores a probability or inspection weight **in physical order** for each sign. The physical order is `04+ 04- 15+ 15- 26+ 26- 37+ 37-`.
+
+`plans` includes results. Keep that table away from a competitor. The [independent replay](../src/atompile/cut_replay.py) reconstructs examples, refits the statistical control, checks both traversals and grades from the raw scores. The [standalone question exporter](../examples/benchmark/predict_signs.py) already works from the source checkout.

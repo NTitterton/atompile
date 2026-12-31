@@ -101,3 +101,43 @@ Use `record` before `verify` when creating new results. The [runner](../scripts/
 As a calibration check, we measured the original self-play choice of chains 9, 10, 15 and 19 again before testing the rest. The unloaded drawing, eight loaded states and eight releases reproduced **all 17 records** exactly. It remains one of the 11 original nominations.
 
 [Eight Signs](eight-signs.md) will use the remaining 196 drawings to test predictions for individual loads. It trains on the 11 old nominations and earlier studies. It has no influence on the rankings or search budgets here.
+
+## Play a search budget
+
+The [Balanced Cuts reader](../src/atompile/balanced_cuts.py) separates choosing a shortlist from looking up the tests. For example, give the self-play ranking a budget of four inspections in the lightest class. Change `league` to `prior` or `springs` to compare the same number of drawings at exactly the same mass.
+
+The table edition is in preparation. The sealed [rankings](../reports/all-cuts-ranks.json) are already available. This command reads only the list of choices.
+
+```sh
+python -c 'import json, pathlib; d=json.loads(pathlib.Path("reports/all-cuts-ranks.json").read_bytes()); print(d["ranks"]["four"]["league"]["order"][:4])'
+```
+
+With the table edition, use the manifest digest printed by the [builder](../scripts/workshop/pack_balanced_cuts.py) to open a local copy.
+
+```python
+from atompile import balanced_cuts as cuts
+
+db = cuts.evidence(folder, sha256=manifest)
+names = cuts.recommend(db, "four", "league", 4)
+print(names)
+parts = cuts.geometry(db)
+follower = parts.follower(names[0])
+print(follower.xyz.shape, follower.bonds.shape)
+
+# Open the answers only after choosing the shortlist.
+print(cuts.play(db, "four", names))
+```
+
+`play` accepts a ranking of your own. Supply different eligible names from the same group. The result gives the best count out of eight, the wheels that attained it and the failed signs for every attempt. A complete wheel must pass all eight.
+
+| What to read | Tables |
+| --- | --- |
+| Rebuild any of the 207 wheels | `rotors` and `cuts` |
+| Screen designs and compare lists before measurement | `drawings` and `rankings` |
+| Forecast individual loads | [Eight Signs](eight-signs.md#use-the-balanced-cuts-tables) |
+| Look up tests after choosing a design | `loads` and `trials` |
+| Repeat the analysis | All tables, including `plans` |
+
+Of 453 proposals, 246 failed the balance screen. They have no force labels. Each of the 207 eligible drawings has an integer score and a position within its own mass class for each of 16 methods. Scores have different meanings across methods. Use positions to compare the order.
+
+There are two splits for the measurements. `nominated` contains the 11 earlier wheels. `fresh` contains the other 196. The trial records include state digests and measurement summaries. Rebuilding the full atomic displacement history requires rerunning the simulator.
