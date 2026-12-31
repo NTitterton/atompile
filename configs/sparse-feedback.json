@@ -1,0 +1,63 @@
+{
+  "version": "sparse-feedback-1",
+  "question": "Can Move 42 retain all 32 cold torque starts using six pairs of shaft speed readings during the first 84 ps?",
+  "primary": "both-34-042",
+  "primary_contrast": [
+    "every12",
+    "live"
+  ],
+  "primary_success": "Pass all 32 signed torque launches from rest on Move 42 at both steps. Never compensate a loss with torque elsewhere.",
+  "drawings": [
+    "both-34-042",
+    "free-92",
+    "ring-94"
+  ],
+  "starts": [
+    "cold_forward",
+    "cold_reverse"
+  ],
+  "steps_fs": [
+    5,
+    1.25
+  ],
+  "duration_ps": 672,
+  "feedback_ps": 84,
+  "motor_pN_nm": 535,
+  "brake_pN_nm": 1070,
+  "report_interval_ps": 0.5,
+  "intervals_ps": [
+    1,
+    2,
+    3,
+    6,
+    12,
+    21,
+    28,
+    42
+  ],
+  "controls": [
+    "delayed12",
+    "driver12",
+    "clock12"
+  ],
+  "control_period_ps": 12,
+  "rule": "First command at release uses known zero speeds. Thereafter hold the previous gain until a scheduled update. Clip 1 + v - u to [0,1]. At 84 ps return to full drive. Perfect sensing and no dead time except in delayed12.",
+  "ablations": [
+    "One period late using only the last pair of readings. Release at full torque.",
+    "Set v to zero at each update, so only the input speed is read.",
+    "No speed readings. Average each 12 ps block of the prior Cut 33 recording separately. Preserve its impulse."
+  ],
+  "diagnostics": "Report both directions and every interval without assuming monotone dependence on timing. Retain all failed starts. Report the 96 other launches unchanged. Inspect worst loads, minimum torque if complete, work on mutual passes and exact groups changing either way. Use the earlier Step and Live for all comparisons.",
+  "attempts": 2112,
+  "repeats": 1,
+  "scope": "Matched reuse of three drawings. Shares surfaces with the development drawing. Exploratory controls and timing comparisons on already studied machines.",
+  "sources": {
+    "configs/startup-feedback.json": "5f3f84284aeeed64d3cf488e95f8e9ce6c62f9550d2d43ecab97e547ac7749a5",
+    "src/atompile/startup_feedback.py": "f1223a6e5fd502393becd16adf5623dd538e5adb3192129086a5423fb4202339",
+    "src/nanollm/workshop/startup_feedback.py": "3c1d9dcfa2033fae5fb3d86a67f7a1fae59787f5a3c2b6ec06d8c89b4d228821",
+    "scripts/workshop/startup_feedback.py": "07c9a1a04b3d5ce67409e109c83ded2b3179c71a9d13d498678539be2482529e",
+    "reports/startup-feedback.json": "c55d9a509fa79bee392febde41a82cb88d681a5059ea2b6a2f84ffce88e4f153",
+    "reports/startup-feedback.json.gz": "e59307fd66b32270e3e2bcd43a50cb8da86e71c1867167e6e3c38ff6d9c98307",
+    "reports/startup-signal.json": "79bf3389257433dc8c83433f7b541f538bc8dbcc7c80d36c721efa03204404a5"
+  }
+}

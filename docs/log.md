@@ -5621,3 +5621,7 @@ The standard library example wrote all 2,304 presentations to a 1,817,610 byte f
 ## 2026-12-31 · All three gears started in both directions with feedback
 
 At 1,070 pN nm Move 42 passed all 32 cold torque starts with 84 ps of speed feedback, up from 16 on Step. Free 92 and Ring 94 gave the same gain. Replaying the Cut 33 development commands gave 27, 26 and 30 respectively. At 1.25 fs Move 42 gave up 13.52 pN nm over the 16 starts already working. Its highest load on a shaft fell from 10.78 to 4.76 nN. All 960 runs repeated exactly over 322,560,000 integration steps in each traversal on the Spark. The 43 checks passed. Instantaneous readings are idealized.
+
+## 2026-12-31 · Reading shaft speeds less often
+
+Set a primary target of 32 cold torque starts on Move 42 using a correction every 12 ps. This gives six pairs of nontrivial readings. Test seven other periods and compare a one-period delay, a single input sensor and a clock using the averaged Cut 33 schedule. The same follow-up includes the two heavier gears, both integration steps and a reverse traversal. The existing fast and constant results are already known.
