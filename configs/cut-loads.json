@@ -1,0 +1,51 @@
+{
+  "version": "cut-loads-1",
+  "question": "Does the complete pattern selected at the nominal brake pass more starts across all five loads than the earlier irregular design?",
+  "prior": "2121011122020131",
+  "reference": "0000000000000000",
+  "primary": "neighbors",
+  "proposals": [
+    "neighbors",
+    "singles",
+    "random",
+    "neighbors_unfiltered"
+  ],
+  "loads_pN_nm": [
+    650,
+    787.5,
+    925,
+    1062.5,
+    1200
+  ],
+  "reuse": 2,
+  "steps_fs": [
+    5,
+    1.25
+  ],
+  "groups": 16,
+  "starts": 128,
+  "mass_mDa": 115570736,
+  "rule": "Count openings, drive, direction and initial velocity combinations passing at all ten step and brake settings. A win requires more robust starts than the earlier irregular reference. Retain all other results. Do not backfill from another design.",
+  "accounting": "For every matching robust start report means at each resolution over the five settings and per setting. Retain supply, brake work, work at uniform speed, mean torque and the ratio of summed work to summed charged supply. Use positive motor work plus any net loss of stored energy. No inference to untested brake settings.",
+  "sources": {
+    "configs/cut-order.json": "35ba398a727194a1ab26ebe913d9d34dd60cc62c603fe5d8386d708b8d711ade",
+    "reports/cut-candidates.json": "b1e8667c355cbd98ab7fbb3992fc8c140f01ea24de460ff935800740cd3d3c1d",
+    "src/atompile/cut_finals.py": "b72d0810b0c79c424ed7cf398d71c03a382122af620e90d0f817499b63914bbd",
+    "src/nanollm/workshop/cut_finals.py": "21836e5294f6d78c27a3bbc8053b296860e8a5ebb890937ff8b5232f77e3d421",
+    "src/atompile/cut_candidates.py": "0939290b779ef5fd833efb0f8303fc5dc796c1193c91f3bd6417c5392e01c27b",
+    "src/nanollm/workshop/cut_order.py": "456f96655a01f76a827c980f3e43e72139777b486ec8a5b26262f9bb5a74ccec",
+    "src/atompile/cut_order.py": "87de9948f0468b97fe3de8a4135f44f7e1658148546b40ea28dbc325436d775c",
+    "configs/five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "src/atompile/five_loads.py": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "src/atompile/brake.py": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+    "src/atompile/tooth_motion.py": "81696ec712a61eb201ffeffbad591c3d3c74f1eba27915556f2a3a85783fbd44",
+    "src/atompile/motion_trials.py": "4fbaa39ba3e124e47b3e564e2b10fd17732e88a592046f190f29c6baf13bea09",
+    "src/nanollm/workshop/tooth_motion.py": "38b44d8b1e27c682ff876fad204cc744e94157e3ef2b7753e43d9594e1de2cc2",
+    "src/nanollm/workshop/five_loads.py": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8",
+    "src/nanollm/workshop/tooth_rows.py": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+    "reports/tooth-motion.json": "8743ee007f2768696f2f1f7386367be680f76a664072063df3f435377c75540f",
+    "reports/tooth-motion.json.gz": "c5b4a72eb0207a00c360c32ec9d8ab0c6128c84363cd0f5c5247a80f8a54dd93",
+    "reports/motion-trials.json": "5b1bb339b6f2e11aa3f458129328814f7bb9d31dee066c8664e421475ccf8a9c",
+    "reports/motion-trials.json.gz": "dbe7b343ad5dfbb3fc9c25fef814c71bdb0a7b668ef4c921823e29780acaa376"
+  }
+}

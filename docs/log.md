@@ -5293,3 +5293,7 @@ Append new question IDs after the 656 original drawings. Keep their unedited sta
 ## 2026-12-31 · Freeze all 6,144 complete gears
 
 The [6,144 proposals](../reports/cut-candidates.json) belong to separate rotation classes across all three methods. Checked against 63,670 earlier words including every one-tooth change in both repair panels. Three high-scoring local proposals were removed by the exclusion list. The best eligible local guess is `3322111133101233`. It goes to direct evaluation regardless of the screen. The primary comparison is still the local finalist selected after the two fine estimates.
+
+## 2026-12-31 · Set the service test before selecting the finalists
+
+Require the same [starts to pass across five brake settings](cut-loads.md). Keep 925 pN nm as the selection setting. Check matched work and supply separately at both step sizes. The new reader recovered all 512 launch records and both earlier paired counts from the original control files. A test with six different failures reproduced the case in which the worst individual setting overstates reliability over all loads.

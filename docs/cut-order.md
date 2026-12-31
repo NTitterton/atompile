@@ -49,6 +49,8 @@ The [candidate lists](../reports/cut-candidates.json) contain 6,144 different ro
 
 Count tooth positions from zero, going from left to right. Take the mean number of unequal digits compared with the first pattern, including the first pattern itself. The two fitted methods concentrate the same number of simulations on much narrower sets of shapes. These initial rankings contain no evidence that the new drawings will work.
 
+The [follow-up at five loads](cut-loads.md) reuses the same finalists. A strong launch result at 925 pN nm can still hide failures elsewhere.
+
 ## Reproduce the search
 
 Start with [the native libraries](../AGENTS.md#checks) and [indexed fields](indexed-motion.md#rebuild-the-fields). Keep a fresh directory in `RUNS` separate from `FIELD`. In a checkout containing the saved lists and results use the following commands. Verify the Git revision before computing local digests.
