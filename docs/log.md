@@ -5289,3 +5289,7 @@ Append new question IDs after the 656 original drawings. Keep their unedited sta
 ## 2026-12-31 · Extend a one-tooth estimate to complete rings
 
 [Register the three searches](cut-order.md) before drawing any candidates. Verified exact ordering, including all ties, against exhaustive search for four to six positions. Checked the cyclic terms against the 16-tooth fit. Exercised both levels of launch screening with synthetic inputs. Recovered 118 of 128 passes and 111 of 128 for the two earlier controls from their raw direct starts. Only the local rule’s finalist can improve the primary result. Give each method 2,048 full screens, 64 finer tests and a direct nomination. Take the first eligible local guess to direct simulation as a separate control.
+
+## 2026-12-31 · Freeze all 6,144 complete gears
+
+The [6,144 proposals](../reports/cut-candidates.json) belong to separate rotation classes across all three methods. Checked against 63,670 earlier words including every one-tooth change in both repair panels. Three high-scoring local proposals were removed by the exclusion list. The best eligible local guess is `3322111133101233`. It goes to direct evaluation regardless of the screen. The primary comparison is still the local finalist selected after the two fine estimates.

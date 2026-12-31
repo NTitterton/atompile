@@ -37,6 +37,18 @@ The [direct experiment](../src/nanollm/workshop/cut_finals.py) uses a fixed 115,
 
 Repeat all 835,584 screening launches in reverse group order within each stage. Rebuild contacts at each step of the direct integrations and repeat those groups in reverse. All runs use the same DGX Spark. The short tests use rigid rotors. They cannot establish lifetime, performance under bending, or robustness across installations.
 
+## Which drawings did the rules favor?
+
+The [candidate lists](../reports/cut-candidates.json) contain 6,144 different rotation classes. None overlaps the 63,095 classes in the exclusion set of 63,670 earlier words. Three of the first 2,051 local proposals had already appeared. No other filter rejected a proposal in these lists.
+
+| Method | First eligible pattern | Cuts shared by all 2,048 | Mean changes from first |
+| --- | --- | --- | ---: |
+| Local pairs | `3322111133101233` | Teeth 0 and 1 use cut 3 | 4.94 |
+| Single teeth | `3222113003220231` | Teeth 2 and 3 use cut 2, tooth 14 uses cut 3 | 4.36 |
+| Random | `1130011232012211` | None | 11.96 |
+
+Count tooth positions from zero, going from left to right. Take the mean number of unequal digits compared with the first pattern, including the first pattern itself. The two fitted methods concentrate the same number of simulations on much narrower sets of shapes. These initial rankings contain no evidence that the new drawings will work.
+
 ## Reproduce the search
 
 Start with [the native libraries](../AGENTS.md#checks) and [indexed fields](indexed-motion.md#rebuild-the-fields). Keep a fresh directory in `RUNS` separate from `FIELD`. In a checkout containing the saved lists and results use the following commands. Verify the Git revision before computing local digests.
