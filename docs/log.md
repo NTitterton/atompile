@@ -5493,3 +5493,7 @@ Published the separate gallery-20261231 preview from 3e62e47c40ef517032b363c55b2
 ## 2026-12-31 · Keep the observations separate from the answers
 
 The Preserve Repairs reader and package tests on the Spark recovered the 512 training neighborhoods, 196,608 game payoffs, deployment estimates and all 2,048 benchmark prompts. The independent Parquet path produced the same 1,789,952 bytes as the answer-free AtomBench export. There were 38 passes and four checks waiting for model outputs and grades. The final datasets and scores still need the locked submissions and measurements.
+
+## 2026-12-31 · Restore all fifteen protected players
+
+The Spark recreated the original directories in RAM, loaded the 12 primary and three fixed-challenge adapters into PEFT and checked the attention projections. Auditing the 2,112 training updates from the archived traces gave a maximum mean error below 8.89 × 10⁻¹⁶. Small synthetic inputs produced identical one-at-a-time and batch decisions. The reader suite had 34 passes and three checks pending submissions or release. Predictions on the 2,048 actual drawings must still match in full before the model archive is ready.

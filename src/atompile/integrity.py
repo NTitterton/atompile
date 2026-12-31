@@ -101,6 +101,7 @@ FEEDBACK_DESIGNERS = "gpt-oss-feedback-designers-v1"
 START_PLAYERS = "gpt-oss-start-players-v1"
 NEIGHBOR_PLAYERS = "gpt-oss-neighbor-players-v1"
 CENTERED_PLAYERS = "gpt-oss-centered-players-v1"
+PRESERVE_PLAYERS = "gpt-oss-preserve-players-v1"
 CHAIN_PLAYERS = "gpt-oss-chain-players-v1"
 BOUNDED_PLAYERS = "gpt-oss-bounded-players-v1"
 REPLY_DESIGNERS = "gpt-oss-reply-designers-v1"
@@ -319,6 +320,31 @@ MODEL_LAYOUTS[CENTERED_PLAYERS] = (MODEL_LAYOUTS[START_PLAYERS] - {"logits/score
     "logits/first.safetensors",
     "logits/second.safetensors",
     "logits/third.safetensors",
+}
+MODEL_LAYOUTS[PRESERVE_PLAYERS] = (MODEL_LAYOUTS[START_PLAYERS] - {"logits/scores.safetensors"}) | {
+    "prior.json",
+    "previous.json",
+    "reference.json",
+    "learning.json",
+    "transitions.json",
+    "fixed-settings.json",
+    "fixed-training.json",
+    "fixed-choices.json",
+    "fixed-results.json",
+    "explicit-settings.json",
+    "explicit-choices.json",
+    "explicit-results.json",
+    *(
+        f"logits/{case}-{i}.safetensors"
+        for case in ("observed", "shifted", "explicit", "fixed")
+        for i in range(4)
+    ),
+    *(f"logits/{seed}-fixed.safetensors" for seed in (2731503, 2731504, 2731505)),
+    *(
+        f"fixed/{seed}/{name}"
+        for seed in (2731503, 2731504, 2731505)
+        for name in ("adapter_config.json", "adapter_model.safetensors")
+    ),
 }
 MODEL_LAYOUTS[CHAIN_PLAYERS] = {
     "README.md",

@@ -156,6 +156,45 @@ python scripts/workshop/pack_preserve.py audit --sha256 "$MANIFEST"
 python scripts/workshop/pack_preserve.py audit --sha256 "$MANIFEST" --verify
 ```
 
+## Try the Preserve designer
+
+This example needs the completed Preserve Players and Preserve Repairs archives. With the dataset alone, replay the designer from [saved scores on a CPU](../src/atompile/preserve_designer.py). Try the same drawing with the original instruction, the [explicit instruction](keep-every-pass.md) and the [fixed challenge](one-challenge.md).
+
+```sh
+reader=scripts/workshop/try_preserve.py
+python "$reader" --index 0 --manifest "$MANIFEST"
+python "$reader" --index 0 --manifest "$MANIFEST" --case explicit
+python "$reader" --index 0 --manifest "$MANIFEST" --policy fixed
+```
+
+The default `ensemble` averages log probabilities from three self-play seeds. `base` uses the frozen model. Choose `supervised`, `direct` or `league` and a seed for an individual designer. Here `direct` trains against the uniform tester. The fixed control uses condition 5 and gives the three-seed ensemble unless you supply a seed. Only the original prompts have fixed-control scores. The two instruction variants use identical observed starts. With `--case shifted` both the model and the conditional rule get the next drawing’s starts. That diagnostic cannot measure real-world repair success.
+
+The returned `decision` includes the choice before and after the neural correction. `estimates.neighbors` estimates a change in net passes. `estimates.hazard` estimates the log chance of gaining a start while preserving all passes. The combined score `estimates.prior` also includes a term from the geometry. Never interpret these scores as a certificate. Run the proposed geometry and compare its actual set of working starts.
+
+For a new request, supply a 16-digit drawing and its 128 launch flags as described in the [one-tooth example](launch-repair.md#choose-one-tooth-with-a-trained-player). Put them in `request.json` as `draft` and `passed`. With the full GPT-OSS-120B base and [CUDA environment](../AGENTS.md#checks), run the [live reader](../src/nanollm/workshop/preserve_designer.py). A single request may round differently from the original batch.
+
+```sh
+python "$reader" --live --model-sha256 "$MODEL" --checkpoints "$CK" --request request.json
+python "$reader" --live --model-sha256 "$MODEL" --checkpoints "$CK" --manifest "$MANIFEST" --index 0
+```
+
+### Rebuild the Preserve players
+
+Run the [exporter](../scripts/workshop/export_preserve_players.py) with the training outputs and first prediction folders from the three studies. Use the variables in the experiment instructions below, [One Challenge](one-challenge.md) and [Keep Every Pass](keep-every-pass.md). In order, the three prediction folders hold the original and shifted runs together, the explicit wording and the fixed challenge. Start with new output and receipt paths. Set `MODEL` to the printed model SHA-256. When checking a published archive with existing receipts, use `--verify` for the audit and only the final replay command.
+
+```sh
+seal=$(protected_digest reports/protected-starts.json)
+exporter=scripts/workshop/export_preserve_players.py
+python "$exporter" build --models "$TRAINED" --fixed "$FIXED" \
+  --predictions "$RUNS/first" "$TEXT/first" "$FIRST" --seal "$seal" --manifest "$MANIFEST"
+python "$exporter" audit --model-sha256 "$MODEL" --checkpoints "$CK"
+replay=scripts/workshop/replay_preserve_players.py
+python "$replay" --model-sha256 "$MODEL" --checkpoints "$CK" --record reports/preserve-players-replay.json
+python "$replay" --model-sha256 "$MODEL" --checkpoints "$CK" --verify reports/preserve-players-replay.json
+```
+
+The [audit](../src/nanollm/workshop/preserve_package.py) reconstructs both training runs and compares 5,849,088 raw scores with the data tables. The GPU replay checks 4,669,440 of these against GPT-OSS and the 15 new adapters. The rest belong to the old [centered controls](three-repairs.md#try-a-centered-designer), which ship separately.
+
 ## Repeat the experiment
 
 Start in the repository root with the [native libraries, training requirements](../AGENTS.md#checks) and the [launch fields](neighbor-repairs.md#reproduce-the-experiment). Set `FIELDS` to the Indexed Motion cache, `RUNS` to an empty working folder, `NET` to the original [centered adapters](three-repairs.md#fit-the-centered-adapters) and `TRAINED` to the protected adapters above. Use the same checkpoint root `CK`. The commands use `validate` and `verify` for existing files. When generating new files, use `draw` before `validate` and `record` before each new `verify`.
