@@ -5425,3 +5425,7 @@ Each [strict repair](protected-starts.md#make-one-promise) starts from an exact 
 ## 2026-12-31 · Fixed a simpler control before any new repair outcomes
 
 For the [one-challenge experiment](one-challenge.md) we chose the one condition favored on every protected training example. We will train one continuation against that challenge, after replaying the uniform arm. The same 2,048 gears support this secondary comparison.
+
+## 2026-12-31 · Checked the gradient for a one-condition opponent
+
+Two independent computations of the [fixed challenge](one-challenge.md#train-against-one-challenge) gave the same loss and gradient. The control must reproduce every earlier batch of logits and the final trained weights under the uniform tester. Forty-three checks passed, with two waiting on training or predictions.

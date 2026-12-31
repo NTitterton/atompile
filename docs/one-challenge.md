@@ -16,3 +16,15 @@ A strict success is still worth one point and requires preserving every previous
 2. Hold the designer fixed. Use only the proposals from the original learned-tester branch. For each draft, mark which of the eight challenges would catch at least one broken start. Estimate how often each tester would catch a loss. Compare the learned distribution with its global average across drafts, then with a fixed challenge and with a uniform draw. A single most likely choice can hide differences in the other probabilities.
 
 Keep the same numerical settings and the [same paired resampling by initial drawing](protected-starts.md#make-one-promise). This comparison is specific to the S8 and H16 simulations. It cannot tell us how a challenger would transfer to other gears.
+
+## Fit and replay the fixed opponent
+
+Follow the [Protected Starts training setup](protected-starts.md#reproduce-the-protected-training-run). Keep the original activations and training directory. Set `FIXED` to a new output directory. To reproduce the control use the same checkpoint, CUDA stack, model code and batch order.
+
+```sh
+task=scripts/workshop/one_challenge.py
+python "$task" fit --reference "$TRAINED" --cache "$CACHE" --checkpoints "$CK" --output "$FIXED"
+python "$task" verify --reference "$TRAINED" --checkpoints "$CK" --output "$FIXED"
+```
+
+Use `record` before `verify` for a fresh fit report. The [checker](../src/nanollm/workshop/one_challenge.py) compares the initial scores on the first batch and reconstructs every loss of the new run on CPU. The [gradient check](../tests/test_one_challenge.py) separately compares the replacement reward and its gradient against a direct calculation for condition 5.
