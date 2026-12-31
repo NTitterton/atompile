@@ -5389,3 +5389,7 @@ The [combined rule](protected-starts.md#what-could-we-recover-in-training) won o
 ## 2026-12-31 · Two passes agreed on the final 113,184 scores
 
 Teams started the final turn with 131 distinct unscored inputs. All 1,152 [attempts](../reports/three-repairs-choices-3.json) are committed before simulating the 552 new drawings. The centered and original self-play players chose different targets on 69 of 128 drafts. The Spark recorded 52 passes and one pending check.
+
+## 2026-12-31 · Reserved a new 2,048-gear test
+
+The [new panel](protected-starts.md#make-one-promise) excludes all earlier drawings even under rotation. A radius-four check also excludes any gear reachable in three edits from the previous panel, including its last attempted drawings. Nineteen checks passed and four await new measurements or draws.
