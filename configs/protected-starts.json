@@ -1,0 +1,163 @@
+{
+  "version": "protected-starts-1",
+  "question": "Can a repair recover at least one failed start without breaking any start that passed on the draft?",
+  "timing": "After measuring the one-edit Neighbor Repairs grid and the first round of Three Repairs. Sparse objectives and smoothing parameters were explored by grouped cross-validation on the original 512 training drawings. Both earlier evaluation panels remain outside this fit. Fix this protocol before drawing a larger independent panel.",
+  "population": 2048,
+  "seed": 260106121,
+  "group": 16,
+  "options": 48,
+  "starts": 128,
+  "training": 512,
+  "folds": 8,
+  "eligibility": "Draw uniform 32-bit words from Python Random. Exclude the 69,239 rotation classes and 17,619 imbalanced words used in Three Repairs, checking all 49 variants. Reject parents within four substitutions under rotation of any Three Repairs parent and within two substitutions of any previously accepted parent here. Verify orbit-level disjointness of all evaluated groups.",
+  "setting": {
+    "brake_pN_nm": 925,
+    "first_fs": 20,
+    "grid": [
+      2,
+      2
+    ],
+    "replay_fs": [
+      5,
+      1.25
+    ],
+    "full": [
+      1,
+      1
+    ]
+  },
+  "observation": "Use the frozen Launch token format, including all 128 start flags. Teach the protection requirement by changing training labels and payoff only. Do not alter any test prompt based on a proposed action. Re-evaluate models on the cyclically next draft's start report with each word unchanged. Fit on the old 512 measured neighborhoods, excluding the draft's fold when deriving training scores. Evaluate with estimates fitted to all 512.",
+  "prior": {
+    "add": 3,
+    "minimum": 0.001,
+    "geometry": 0.15,
+    "precision": 100000000,
+    "turnover": 1.5,
+    "formula": "For the same tooth and substitution, include forward and reversed training changes in the physical orientation of the request. Estimate chance of pass loss per currently passing start and chance of gain per currently failing start from those eligible, adding three no-change cases to each denominator. Approximate log success by log probability of preserving all passing starts plus log probability of recovering any failure. Bound each survival factor and the total probability of any recovery below by 0.001. Add 0.15 times the signed local-pair estimate in starts. Round the sum using ties to even at 1e-8. For the turnover baseline use signed estimate minus 1.5 times the training mean number of status changes of either sign for the same tooth and unordered substitution."
+  },
+  "training_rule": {
+    "seeds": [
+      2731503,
+      2731504,
+      2731505
+    ],
+    "epochs": [
+      4,
+      6
+    ],
+    "batch": 16,
+    "rank": 16,
+    "near": 2,
+    "ideal": 6,
+    "credit": 8,
+    "challenge": 4,
+    "description": "Use the existing centered GPT-OSS-120B optimizer and the same 512 cached prompts. Start both game arms from the supervised checkpoint. During supervision train against the softmax of 6 for strict success, 2 for a net gain with a single lost start, 0 otherwise. In the game use (8 times strict success minus 4 if a working start breaks in the challenged condition) divided by 8. One opponent is uniform. One learns simultaneously. Decode with the centered bounded correction added to twice the prior. Keep the baseline centered self-play ensemble from Three Repairs with its original signed geometric prior."
+  },
+  "controls": [
+    "table",
+    "neighbors",
+    "turnover",
+    "frequency",
+    "hazard",
+    "prior",
+    "base",
+    "net",
+    "supervised",
+    "uniform",
+    "league"
+  ],
+  "variants": [
+    "observed",
+    "swap_model",
+    "swap_rule",
+    "swap_both"
+  ],
+  "predictions": "Use 16-row batches in panel order. Require agreement on two separate passes for all raw scores, once observed then shifted, once shifted then observed. Average log probabilities across the three seeds for each fitted arm. Break ties by position and digit. Also score the empirical frequency of strict successes by ordered substitution, the conditional estimate without the geometric term, and a uniform random policy in expectation. Report shifts of either the rule or model feedback, and both. Freeze all action indices before measuring any alternatives.",
+  "primary": [
+    "league",
+    "prior"
+  ],
+  "comparisons": [
+    [
+      "prior",
+      "neighbors"
+    ],
+    [
+      "prior",
+      "turnover"
+    ],
+    [
+      "league",
+      "net"
+    ],
+    [
+      "league",
+      "uniform"
+    ],
+    [
+      "league",
+      "supervised"
+    ],
+    [
+      "league",
+      "neighbors"
+    ]
+  ],
+  "outcome": "Use all 2,048 drafts equally. Count a success only if the 20 fs candidate recovers at least one failed start and loses no earlier success. Primary comparison is the paired difference in this event rate between the protected self-play ensemble and its analytical prior. Also report how many starts these strict wins recover, signed change, positive net gain, total changes and the exhaustive ceiling. Report event count and paired differences by whole initial drawing. No selecting a different metric based on the results.",
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 260106122,
+    "block": 250,
+    "interval": [
+      2.5,
+      97.5
+    ],
+    "method": "inverted_cdf"
+  },
+  "refine": [
+    "neighbors",
+    "net",
+    "prior",
+    "league"
+  ],
+  "direct": [
+    0,
+    1
+  ],
+  "check": "Rebuild full inertia and evaluate both timesteps for the original and these four fixed observed submissions. Compute a strict win on the two-step intersection, and independently on each timestep. As a stronger sensitivity test count only wins on both separate timesteps where at least one recovered start is common to both. Repeat by direct contacts on the first two new groups, without population intervals.",
+  "sources": {
+    "configs/three-repairs.json": "09e00a5e37113b6284e25eaa30c3c2bc00897fde626db3fbd15efe97a3028320",
+    "reports/three-repairs-plan.json": "7d6c4af12750e3c8efe0723d990a89dbf7c9079fb5b73d39b5869926888d345c",
+    "reports/centered-fit.json": "3db04c0f6c27531dd1f324d95c7c9292b208c98b5ae89ed2e0af41d2949be53d",
+    "src/nanollm/workshop/centered_fit.py": "ad20233df2610966326d884ace97e832d990e792a8396a7e4d281d9590c3eb9d",
+    "src/nanollm/workshop/centered_loss.py": "ed244fee20906564484c5e79ef985820cb81cf99aada62e166f91cbf89c673da",
+    "src/atompile/repair_series.py": "d19da3090794cf448dbdf0e8da65ef5f9c61e3e0c577783732b7173466b986ed",
+    "src/atompile/repair_order.py": "1012086181f24152b42b1e4053d9ef6e5355e596a3b26f7fdc8f0de57fcdf024",
+    "src/nanollm/workshop/repair_order.py": "936daeec0c1383df2feecc1c840220061949117642a874ec71ca83019cdc89e0",
+    "src/nanollm/workshop/repair_series.py": "d37af2b6d21a13e988a85875ae9d254eb1c677c33189acfe4a034682362ce25e",
+    "src/atompile/repair_rounds.py": "ac5333453900149d8f38cd43e3d3b400a9165a09fc68ab00633ec5f8ed29b401",
+    "src/nanollm/workshop/repair_rounds.py": "011d94c552eec13575548a2138db6e4227db50b8af4be766ad244f384ab444fa",
+    "src/nanollm/workshop/repair_checks.py": "dee22aac8a113299a9e08810e942ce6b9edfda6c6c76b784ec04ccbaefddf1dc",
+    "src/atompile/repair_checks.py": "f063b84b4d14f4f193119ff300479758680075f2f17c2de517ec6585b2363d05",
+    "src/nanollm/workshop/neighbor_players.py": "029889182513d44bf964247499edfa3fde563b04b9cd5ce6d685838c2731371e",
+    "src/nanollm/workshop/neighbor_trials.py": "fc2fa060803d7eedba2364130359516d264bd81a0381479348051445293d173d",
+    "src/nanollm/workshop/neighbor_steps.py": "f80e6e7a58e356c1ef99e655dfcf2c84cdda0a36ee832304b234fc765254418a",
+    "src/nanollm/workshop/neighbor_contacts.py": "3bf064ac5927c61f445bc14acd4ecf69916ab82c893b89dcdcb6807b65d7969d",
+    "src/atompile/launch_repair.py": "33b6c2062a5dce33587305cb5db21753f0f103d983f664b336b5e7c001d11d9d",
+    "src/nanollm/workshop/launch_refinement.py": "7a54425d60ea4f5e225a50bc0b2f73864e862464060479a4ff9ab9bd6b92c97b",
+    "src/atompile/launch_refinement.py": "e9d24f76810b3c82252b400b261810dccdefb39a5c435b19644ecd1f0645afeb",
+    "src/nanollm/workshop/tooth_motion.py": "38b44d8b1e27c682ff876fad204cc744e94157e3ef2b7753e43d9594e1de2cc2",
+    "src/nanollm/workshop/motion_search.py": "ba06218d53e27c16d9b6d1b5f5da6e1a628d14a48457101690809908c19d1bb8",
+    "src/atompile/motion_search.py": "ff80087a127a5fe3847a914aa5814aaa8ae15875e8f5741256f771e80dbfbc45",
+    "src/atompile/launch_results.py": "0f80a447bb5d0ba99ddb26cfbc633ae376e3da59d52907589142c1b9c2f601f6",
+    "src/atompile/neighbor_results.py": "c8d949863d22d9bef593554c1e48c44619959bc5b58eb542697daeccb2296344",
+    "configs/neighbor-repairs.json": "882c6f32d56a55fac619014d5048fd0eed85453f2790a080650dbbca50ab9812",
+    "reports/neighbor-fit.json": "9d06052bd9928db4b204864e4501c5a3628427902d7089cee2ce8c70b9096246",
+    "reports/neighbor-drawings.json": "4d09f6110d97dbd431134154352aec8a544c3b31ddc0f7203faf2e59bc37ee66",
+    "reports/tooth-neighbors.json": "fcf2e3c05d59298dff871c1336f61feb0a50b0d93896a2c3b7ffcdcd4ef7a213",
+    "reports/launch-training.json": "7296c87b2a8ef0e8e28c98c6336a71740839980a667ea3e6046a3c857677a973",
+    "reports/launch-training.json.gz": "5bb39f552f96e8cef8d884e9ab01f29abed77ee9b1fbf6db970d61735277687f",
+    "reports/launch-tokens.json": "1222adc93fa4406dcc034161a153329375c0a1300b4ec31e8ae772a1eec3ec78"
+  },
+  "scaling": "Report the rule that maximizes the empirical rate of strict success for each ordered substitution as a descriptive control. Turnover charges the average number of changed starts using both orientations. All probabilities of transition are estimates from matched starts. Outcomes of different starts can be correlated."
+}

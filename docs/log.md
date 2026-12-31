@@ -5353,3 +5353,7 @@ The original self-play designer departed from nearby pairs twice, the inference-
 ## 2026-12-31 · Install the improvements from the first attempt
 
 The [first round](../reports/three-repairs-starts-1.json) needed 393 new drawings for 1,152 proposals. Both simulator traversals matched across all 50,304 starts. Each of the nine policies kept only its own strict improvements. The initial and first-round ledgers now cover 521 distinct words. Forty-three checks passed on the Spark, with two future rounds pending.
+
+## 2026-12-31 · Design a larger test of repair without regression
+
+Only 26 of the 423 accepted self-play changes on the previous 512 drafts kept every earlier passing launch. The [new protocol](protected-starts.md) counts a win only if a gear recovers a start and loses none. It fixes 2,048 new groups, two shorter timesteps and a tester that challenges specific losses. Exploratory model and smoothing choices used the original training groups. No new test drawings have been generated.

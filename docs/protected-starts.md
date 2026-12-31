@@ -1,0 +1,35 @@
+# Can we improve one start without breaking another?
+
+On a [previous set of 512 gears](neighbor-repairs.md#what-did-a-net-gain-hide), self-play proposed 423 changes that improved the total. Of those, 397 broke at least one previously working start. Suppose that getting the old machine to work from a particular starting position took a lot of effort. Its owner might care much more about preserving that ability than about the average.
+
+## Make one promise
+
+**A repair wins if it recovers a failed start and preserves every working start.** Each drawing gets a single proposed change to one of its 16 follower teeth. No material is added. Keep a bit for each of the 128 starts, across 16 positions, both directions, two initial speeds and two motors. Compare the same start before and after. A net gain of five from six new passes and one loss counts as a failure.
+
+The [protocol](../configs/protected-starts.json) fixes 2,048 new drawings for the S8 driver and H16 follower, a brake rated at 925 pN nm and all 48 substitutions on each drawing. The primary outcome is the fraction of the 2,048 drafts with a win at 20 fs. The primary comparison is the protected GPT-OSS-120B self-play ensemble minus the estimate it starts from. Use a 95% paired interval over 10,000 resamples of whole drafts. The same draft always contributes all its methods and all its launches.
+
+## Learn from the direction of a change
+
+A given edit changes one position from cut A to cut B. Gather measured training edits at that position, including B to A cases read in reverse. For each of the 128 starts separately, count how often a pass became a failure and how often a failure became a pass. Divide each by the appropriate number of initial passes or failures, adding three unchanged examples to each denominator. These are conditional estimates. A working start is at risk and a failed one has room for improvement.
+
+For the working starts on a new request, multiply their estimated survival probabilities. For the failed starts, multiply their probabilities of staying failed and subtract from one. Multiply the two results. This approximation ignores correlations. It ranks candidate repairs and does not establish the probability that a manufactured gear works.
+
+Use the log of the result, with a floor of 0.001 for each survival factor and for the chance of recovering at least one start. Add 0.15 times the signed gain from the [nearby-pair fit](neighbor-repairs.md#how-to-predict-a-repair). Round to multiples of 10⁻⁸. Call this combined estimate the prior. Keep the transition rule alone, two tables and the nearby-pair estimate as controls. A further control penalizes every start likely to change, regardless of whether it currently passes. It subtracts 1.5 times the average count of changed starts for the unordered substitution from the nearby-pair estimate.
+
+The original 512 training groups serve both development and fitting. We explored mean turnover, transition tables, sparse regression on neighboring positions, penalties on estimated losses and the smoothing and geometry weights using eight folds of whole drafts. Report those values as development results. All choices for the next panel are fixed before the panel is drawn. The original 128 and 512 evaluation panels and the [three-attempt study](three-repairs.md) provide no training labels.
+
+## Give self-play a different incentive
+
+The designers see exactly the same cached GPT-OSS-120B prompts about failed starts during training. The original questions ask for higher total passes. We convey the extra constraint through the supervision and the game. For each training draft fit both components of its prior without that draft’s fold. Fit to all 512 groups for new predictions.
+
+1. Train a rank-16 adapter on the final attention block for four epochs. Give a winning edit six points, an edit with one loss and a net gain two points, and other edits zero. Fit to the softmax across the 48 scores.
+2. From the same supervised weights, train two separate six-epoch continuations. One tester is uniform. The other learns simultaneously. The designer receives one point for a win and loses half a point if it breaks any working start in the condition challenged by the tester. A tester chooses one of eight conditions, each covering all 16 positions.
+3. As in [Three Repairs](three-repairs.md#change-how-the-correction-is-trained), center the changes in the 48 legal logits before applying the hyperbolic tangent, add the bounded corrections to twice the prior, then average log probabilities across three seeds. The older centered self-play ensemble keeps its original geometric rule and net-gain training objective.
+
+Use the actual starting report, then shift the reports cyclically by one drawing while leaving each gear itself in place. Change the input to the learned player, to the conditional estimate, or to both. Two prediction passes must agree before we commit proposals. Only then measure the alternatives. No group can share an evaluated drawing with another group, even under rotation.
+
+## Test the same proposed edits more closely
+
+Reuse the drafts and four proposals from the matching reports. These are the pure geometry rule, the older centered self-play policy, the protected prior and protected self-play. Check every start at 5 fs and 1.25 fs with full-grid estimates and rebuilt inertia. On the first two drafts also use direct contact forces.
+
+Count wins separately at each step. For the intersection score a start passes only if both timesteps succeed. An additional check requires no loss at either step and at least one *same* newly recovered start at both. These checks guard against a repair that wins only because the screen misplaced a failure. They describe short rigid-body simulations on one gear family.
