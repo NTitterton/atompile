@@ -5185,3 +5185,7 @@ Published [Trim Repairs](https://huggingface.co/datasets/nicktitterton/atompile/
 ## 2026-12-31 · Give each gallery section a stable download
 
 Linked the placement adapter, AtomPile and 896 question prompts to their 1.0.0 tags. Listed the grader separately because it includes the public answers. The gallery builder now pins repository tree links as well as file links. Repeated all coordinate checks, 392 static grades and 50 launches offline in the browser, tested both renderers and passed all 29 gallery checks.
+
+## 2026-12-31 · Release Start Repairs for independent use
+
+Published [Start Repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/start-repairs) as a research edition. A fresh anonymous download on the Spark reproduced the scores from 32,144 trials, 60,690 atom records and 1,536 direct launches. The table guide now opens all 938 splits in 72 editions. Checked 2,047 selections at each of two widths, including all presets. The 512 training prompts, 128 tests and 16 worked examples have separate paths.

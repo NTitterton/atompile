@@ -5533,6 +5533,108 @@ def trim_repairs(folder, reports, record, receipt):
         raise ValueError("Changed trimmed drawings or repairs")
 
 
+def start_repairs(folder, reports, record, receipt):
+    rules = (
+        "five-loads",
+        "launch-repair",
+    )
+    docs = (
+        "launch-repair-plan",
+        "launch-training",
+        "launch-tokens",
+        "launch-fit",
+        "launch-picks",
+        "launch-transfer",
+        "launch-repair",
+        "launch-refinement",
+        "launch-contact",
+        "tooth-motion",
+        "motion-trials",
+        "motion-proposals",
+    )
+    paths = {
+        **{"rules-" + k + ".json": Path("configs") / (k + ".json") for k in rules},
+        **{k + ".json": reports / (k + ".json") for k in docs},
+        "catalog.json": Path("sources/catalog.json"),
+        "objects.csv": Path("sources/objects.csv"),
+        "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+    }
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k + ".json.gz": digest(reports / (k + ".json.gz"))
+        for k in (
+            "launch-training",
+            "launch-transfer",
+            "launch-repair",
+            "launch-scores",
+            "launch-refinement",
+            "launch-contact",
+            "tooth-motion",
+            "motion-trials",
+        )
+    }
+    scripts = rebuild_digests("""
+        atompile.start_repairs atompile.launch_contact atompile.launch_refinement atompile.launch_results atompile.launch_choices atompile.pattern_choices atompile.pattern_strategy atompile.launch_repair atompile.motion_search atompile.tooth_launches atompile.motion_trials atompile.tooth_motion atompile.five_loads atompile.brake atompile.load_tables atompile.limit_states atompile.gear_states nanollm.workshop.launch_contact nanollm.workshop.launch_refinement nanollm.workshop.launch_players nanollm.workshop.launch_audit nanollm.workshop.launch_fit nanollm.workshop.launch_prefix nanollm.workshop.launch_screen nanollm.workshop.motion_search nanollm.workshop.indexed_candidates nanollm.workshop.indexed_fields nanollm.workshop.motion_trials nanollm.workshop.tooth_motion nanollm.workshop.tooth_patterns nanollm.workshop.five_loads nanollm.workshop.small_rim_drive nanollm.workshop.body_cuts nanollm.workshop.indexed_archive nanollm.workshop.limit_rows nanollm.workshop.signal_rows nanollm.workshop.elastic_archive nanollm.workshop.body_archive
+    """)
+    proof = read(reports / "start-repairs-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/start_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/start-repairs.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong start-repairs inputs or release identity")
+    trial, grade, fine, direct = (
+        read(paths[k + ".json"])
+        for k in ("launch-picks", "launch-repair", "launch-refinement", "launch-contact")
+    )
+    n, f = len(direct["drawings"]), fine["drawings"]
+    counts = dict(
+        requests=dict(train=512, test=128, example=16),
+        trials=dict(train=25088, test=6272, example=784),
+        decisions=dict(test=1920, example=240),
+        starts=dict(settings=128),
+        refinements=dict(proposed=2 * f),
+        rotors=dict(geometry=n + 1),
+        launches=dict(direct=256 * n),
+        plans=dict(settings=11),
+    )
+    if (
+        not 4 <= n <= 6
+        or not 258 <= f <= 387
+        or proof["counts"] != counts
+        or proof["launches"] != 256 * n
+        or proof["launches"] != direct["recorded"] + direct["reused"]
+        or direct["recorded"] != direct["repeated"]
+        or trial["picks"]["logits"] != 96768
+        or trial["archive"] != raw["launch-scores.json.gz"]
+        or grade["primary"] != proof["primary"]
+        or fine["results"]["both"]["paired"] != proof["fine"]
+        or grade["choices"] != sources["launch-picks.json"]
+        or grade["details"] != raw["launch-repair.json.gz"]
+        or fine["grade"] != sources["launch-repair.json"]
+        or direct["refinement"] != sources["launch-refinement.json"]
+        or direct["archive"] != raw["launch-contact.json.gz"]
+        or direct["earlier"]["report"] != sources["motion-trials.json"]
+        or fine["rows"] != raw["launch-refinement.json.gz"]
+        or proof["cases"]
+        != {key: case["observed"]["both"] for key, case in direct["trials"].items()}
+        or set(proof)
+        != set(base) | {"dataset", "counts", "launches", "atom_records", "primary", "fine", "cases"}
+    ):
+        raise ValueError("Different launch repairs or control groups")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -5548,6 +5650,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "start-repairs": read(reports / "start-repairs-dataset.json"),
         "trim-repairs": read(reports / "trim-repairs-dataset.json"),
         "atombench": read(reports / "atombench-dataset.json"),
         "open-exchange": read(reports / "open-exchange-dataset.json"),
@@ -5697,6 +5800,7 @@ def index(root, reports):
     )
     atombench(root / "atombench", reports, records["atombench"], out["atombench"])
     trim_repairs(root / "trim-repairs", reports, records["trim-repairs"], out["trim-repairs"])
+    start_repairs(root / "start-repairs", reports, records["start-repairs"], out["start-repairs"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

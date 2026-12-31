@@ -27,6 +27,7 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "start-repairs",
     "trim-repairs",
     "atombench",
     "open-exchange",

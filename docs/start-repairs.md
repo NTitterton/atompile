@@ -2,11 +2,15 @@
 
 **Can you rescue more starts by changing one tooth?** A 16-tooth follower runs against the same eight-tooth driver under a nominal 925 pN nm brake. You get the cut on every tooth and 128 pass or fail observations for the starting drawing. You may change one cut. If the trial passes more starts, install the change. Otherwise keep the draft.
 
-This edition is being prepared. The examples below use the completed release.
-
 Read [how the players were trained](launch-repair.md) and [how the four cut shapes work](indexed-motion.md). The [filed rules](../configs/launch-repair.json) define the split, reward and two follow-ups.
 
 ## Try an edit
+
+Get the [public start-repairs tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/start-repairs) with the [reader installation](data.md#install-just-the-reader). Run these commands from the repository root.
+
+```sh
+python scripts/download_experiments.py start-repairs
+```
 
 For a smaller download, use the public questions on their own. The following commands keep a partial copy under `artifacts/tables`. If you have the full archive, you can point `evidence` at that folder instead. The test file contains 128 fresh drafts. The 16 familiar examples have their own split.
 
