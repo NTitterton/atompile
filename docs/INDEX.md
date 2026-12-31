@@ -42,6 +42,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | [Speed feedback during startup](startup-feedback.md) | Ease off the motor when one gear runs ahead. Compare an 84 ps correction to three fixed commands and full torque throughout. |
 | [Starting alignment errors](angle-tolerance.md) | Test the lighter repair and the regular rim at the unloaded angle, two alignment targets and offsets of half a degree. Score three continuous intervals from one release. |
 | [Relaxing a peak contact](peak-contacts.md) | Hold both hubs at the moment of peak rigid force. Compare the support reactions after the teeth can move. |
+| [Bending from contact](contact-bending.md) | Relax the same gears far apart. Check how much an atom moves when its partner is present and how much energy the change stores. |
 | [What happens on the next push?](repeated-loads.md) | Compare two starting states of the same wheel. Apply [two paths of 24 cycles](repair-sequences.md) to four new repairs with the same mass and [recover each atomic state](repair-cycles.md). |
 | [Do the models choose the same sites?](site-preference.md) | Check how often a trained policy repeats a location across different wheels. [Limited updates](bounded-chains.md) helped against previous self-play on 96 new wheels. The engineering prior retained the better mean reward. |
 | [Repair one tooth](start-repairs.md) | Use only the draft and its starting failures to choose one edit. [AtomBench](atombench-transfer.md#launch) keeps new designs separate from the sixteen repeated examples. |

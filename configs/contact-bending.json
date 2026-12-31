@@ -1,0 +1,55 @@
+{
+  "version": "contact-bending-1",
+  "purpose": "Separate the movement during relaxation of the drawing itself from the additional movement in a static contact. Locate the largest shifts and measure the associated change of internal energy.",
+  "status": "Secondary study. We know the rigid launch results and the first traversal's counts of completed and flagged holds. Freeze this plan before inspecting the matched reaction outcomes or solving for the separated shapes.",
+  "primary": "Compare the follower in a held contact with that same follower relaxed far from its partner. Take the maximum Euclidean shift of any carbon on the follower in angstroms. At identical angles use Move 42 minus Ring 94. Report paired differences, means, medians, extrema and signs, by source and alignment. Withhold the full-panel difference whenever even one pair fails a check.",
+  "secondary": "Repeat for root mean square follower carbon shift, maximum driver carbon shift, and the change in total internal energy when the separated shapes are replaced by the shapes from the hold. Also report the largest shift over all elements, site ID and element for each rotor. Keep changes from CAD distinct from changes relative to the separated reference.",
+  "interpretation": "A local equilibrium may depend on the minimization path. An energy difference can include switching between minima. Retain any negative excess energy. These tests cannot establish material stiffness, a stable minimum, a lower dynamic impact or in-use survival.",
+  "evidence": "Use the independently checked Peak Contacts archive. Keep the original exclusions, signs and all 256 keys. Compute secondary results for valid holds only. Retain the stop and flag information for every original case. No new optimization of touching pairs.",
+  "sources": {
+    "configs/peak-contacts.json": "f09693e7326a904c5d29a0394b18302a1f1c8ac9d71409c885cbf555eaa6bce5",
+    "src/atompile/peak_contacts.py": "e8966f1adcf03c415f8508370039d7389b5b61b00459e152f6ba3a1da4168a95",
+    "src/nanollm/workshop/peak_contacts.py": "ee06a00e8a1a6e616dde5f38ef8a2bb3baec0441c87ddd6e88d21b345a2e00b8",
+    "reports/peak-contact-plan.json": "4bf9bc23bcb4689e7967406c3bf2b40b03e6ccd41b6af41a323113daf261cd77",
+    "src/atompile/held_peaks.py": "1748c4f4da2343e0922b391e3d11e7f923bfe026b0329b3bc0c4016328eb81db",
+    "src/nanollm/workshop/peak_archive.py": "c062b6df5c75822bcbe87715ec3cb5b590475e241a7a886b974cc495a2b21816",
+    "src/atompile/loaded_gears.py": "a9f81001f450f3bc8f2c0dbd4032f2389aabf760e86b51a43260bd74093b8359",
+    "src/atompile/gear_states.py": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "src/atompile/mesh_state.py": "5715c199d16743f7cc30147d17792e2555cf9d2ba415bcbc52804307f07c236c",
+    "src/nanollm/workshop/loaded_pair.py": "846c1843e7a8c4ce65f25dd1a8ee6ec00a49994891cd05b0804a7b19b5ae71a9",
+    "src/nanollm/workshop/loaded_mesh.py": "63b6f16f0bed36857b44f5daead366590f0c739a2eb7d6f12603ce16bf8622f4",
+    "src/nanollm/gears/stationary.py": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+    "src/nanollm/gears/parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+    "src/nanollm/lammps.py": "a585da5f0d47ae9e9c70eca7678e98e053abde7bc1237181c4bf2640f1a2d346"
+  },
+  "reference": {
+    "shafts_A": [
+      150,
+      200
+    ],
+    "rotations_rad": [
+      0,
+      0
+    ],
+    "axial_A": 0,
+    "anchor_radius_A": 10,
+    "method": "Place the original S8 and one follower far apart in a nonperiodic box. Require the projected separation between all sites along x to exceed 10.2 angstroms throughout minimization. Clamp the original hub carbons. Use the same potential, preconditioner, Cartesian displacements, fixed angles, 1200-step first solve and 512-step refinement as Peak Contacts.",
+    "repeat": "Measure all four references twice in reverse order. Require coordinates and forces to agree byte for byte. Compare both distances for each design and compare the driver across designs. Use each pair's 150 angstrom result.",
+    "checks": "At every relaxed reference check hub locations, mobile residual, a fresh force evaluation, whole-rotor force and moment, all original bonds and close neighbors. A lost original bond or a new neighbor inside the inner cutoff prevents use. Keep all counts.",
+    "max_mobile_eV_A": 0.000001,
+    "max_force_eV_A": 0.000001,
+    "max_moment_eV": 0.00001,
+    "max_fresh_energy_eV": 0.000002,
+    "max_fresh_force_eV_A": 0.000002,
+    "max_position_disagreement_A": 0.0001,
+    "max_energy_disagreement_eV": 0.00001
+  },
+  "measurement": {
+    "procedure": "Rotate the two relaxed separated rotors to their prescribed global angles and translate to the contact axes. No rigid best fit. Compare the measured held coordinates to this reference and the original pose. To measure internal energy, separate the two held shapes along the laboratory x axis without changing internal coordinates. Repeat at both distances and require agreement.",
+    "energetics": "Reconstruct the held energy as the separated energy of the held shapes plus an independent switched pair sum between components. Define excess as separated energy of the held shapes minus the energy of the same bodies relaxed far apart. Keep the sign. Verify force change on the follower against the cross-part force. Report the isolated relaxation energy from CAD separately.",
+    "max_closure_eV": 0.00001,
+    "max_force_error_nN": 0.00001,
+    "max_clamp_error_A": 3e-11,
+    "repeat": "Repeat the energy and displacement measurements in reverse case order with fresh engine instances. Require all recorded values to match exactly."
+  }
+}

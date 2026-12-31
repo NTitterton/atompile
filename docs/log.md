@@ -5501,3 +5501,7 @@ The Spark recreated the original directories in RAM, loaded the 12 primary and t
 ## 2026-12-31 · Keep the atoms behind every hold
 
 Added a [fixed-hub reader](peak-contacts.md#inspect-a-held-contact), builder and force check for AtomPile. On the Spark, an independent LAMMPS pass recovered the initial force measurements for all 256 attempted holds. All 251 available starting energies and contact summaries matched. The other five had stopped with an excessive displacement or invalid coordinates. The reader passed 49 checks with three pending results. A separate rebuild check confirmed that a mismatch leaves the original receipt intact. The reverse traversal is still running.
+
+## 2026-12-31 · Add an isolated reference for each held gear
+
+Registered the [separated-gear comparison](contact-bending.md) before looking at the paired force results. It uses the maximum displacement of a follower carbon relative to the same gear relaxed in isolation. Changing the separation checks the reference. Removing contact while preserving the measured shape separates the internal energy change from the energy between the teeth.
