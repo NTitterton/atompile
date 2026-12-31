@@ -84,3 +84,49 @@ done
 ```
 
 Use `check` alone to validate the summary against its archived readings and inputs without running LAMMPS. Only a new pair of engine runs can reproduce the terminal coordinates.
+
+## Follow the same sites on both paths
+
+The AtomPile edition is in preparation. These examples need the completed archive. The `comparisons` split has one row per pose and interior, including every failed attempt. It has the same identifiers as [Peak Contacts](peak-contacts.md#inspect-a-held-contact). `matched_ABC` marks a complete force comparison on the original path. `matched_CD` marks a pair of usable endpoints, one reached from the original drawing and one from the prepared gears.
+
+```python
+from atompile import prepared_contacts as prepared
+
+db = prepared.evidence()
+trials = list(prepared.trials(db))
+print(sum(t["matched_ABC"] for t in trials))
+print([(t["id"], t["B_flags"]) for t in trials if t["B_nN"] is None])
+
+case = next(t for t in trials if t["matched_CD"])
+frozen = prepared.read(db, case["id"], "frozen")
+settled = prepared.read(db, case["id"], "relaxed")
+print(case["A_nN"], case["B_nN"], case["C_nN"], case["D_nN"])
+print(settled.energy_eV - frozen.energy_eV)
+```
+
+The two `states` splits in this edition hold B and D. Both store the driver first, then the follower. The six columns of `values` are positions in Å followed by internal forces in eV/Å. `settled.initial` gives the prepared starting positions at the same pose. `settled.assembly.initial` gives the original drawing. With ASE installed, `settled.ase()` includes both as per-atom arrays named `reference` and `drawing`. The hub mask identifies fixed sites. A stored endpoint may have failed a physical check. Inspect `settled.row["valid"]` before using one.
+
+The four `isolated` controls contain both separated gears and the original solver notes. To reconstruct local coordinates, use `bodies, points = prepared.references(db)`. For example, `points["both-34-042", 150]` gives two arrays with shaft origins at zero. The code subtracts the separation before it rotates the follower.
+
+To repeat the full displacement check, also download the [earlier edition](peak-contacts.md#inspect-a-held-contact), which stores A and C. Join on `id`. Within a split, the row number can differ when another case has no endpoint.
+
+```python
+from atompile import held_peaks
+
+old = held_peaks.evidence()
+original = held_peaks.read(old, case["id"], "relaxed")
+result = prepared.compare(original, settled)
+print(result["max_shift_A"], result["largest_pair_index"])
+print(result["different"], "sites differ by more than 0.001 Å")
+```
+
+### Build the prepared tables
+
+Start with both traversals above and the same Peak Contacts folder. The [writer](../scripts/workshop/pack_prepared.py) calculates the B forces again, checks their exact hashes and takes the D states from the repeated measurements. On the first audit, it independently evaluates every set of coordinates with the pinned LAMMPS library.
+
+```sh
+python scripts/workshop/pack_prepared.py build --root "$RUNS/holds" --verify
+python scripts/workshop/pack_prepared.py audit --sha256 "$MANIFEST" --verify --forces
+```
+
+Use a fresh output folder for the build. If the default folder already contains the published files, pass the same new `--folder` to both commands. When no receipts exist yet, omit `--verify` and use the new manifest digest for the audit. Without `--forces`, an audit with `--verify` reconstructs the reactions and all matched displacements using the stored force vectors.

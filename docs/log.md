@@ -5589,3 +5589,7 @@ All 238 eligible rigid controls reproduced the frozen support loads within 2.30 
 ## 2026-12-31 · A fixed tester changed 132 of the proposed repairs
 
 Two Spark traversals recovered identical scores for the three fixed-opponent branches, including the same base scores and observations as Protected Starts. The ensemble changed 132 choices relative to the learned tester, 208 relative to the uniform tester and 860 relative to the prior on the 2,048 reserved drawings. The published choices precede the replacement runs. 51 tests passed and one awaits the primary grades.
+
+## 2026-12-31 · Prepare a second contact edition for AtomPile
+
+The public reader and writer retain four separated configurations, all 256 comparisons, the frozen forces and any measured second endpoints. On the Spark an independent force calculation reproduced all four controls and the 238 usable B states through the table schema, covering 3,540,383 B site records. The other 18 poses lack a force measurement on B. 85 tests passed. Three checks await the completed second path or the package receipts.
