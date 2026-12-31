@@ -5217,3 +5217,7 @@ From the [middle angle](start-angle.md#did-one-angle-work-in-both-directions), s
 ## 2026-12-31 · Repeat Bounded Players from the exported adapters
 
 The Spark [replayed](../reports/bounded-players-replay.json) the [export](../reports/bounded-players-export.json) with GPT-OSS-120B. The audit matched all 996 training items. The two inference paths covered 2,508 distinct chain descriptions on 96 transfer questions. A repeat on the same host reproduced 6,720 predictions and 471,504 logit entries. All 151 focused checks passed. The 53 files total 100,593,773 bytes before the Hub manifest.
+
+## 2026-12-31 · Test the tagged adapter on two live placement requests
+
+The Spark downloaded and verified the public 1.0.0 placement adapter twice. [Loading experts by layer](training.md#make-a-fresh-prediction) reproduced the recorded five proposals, the 180 condition records and the exact 15,824-atom drawing. The probabilities differed slightly. Changing only the load sign gave a new order with a worse first choice. Both lists selected the same gear when comparing five proposals at that load. The [live commands](../reports/placement-stream.json) took 59.1 and 60.5 seconds with 9.57 GiB of peak Torch CUDA allocations, excluding system and other GPU memory. All 38 focused checks passed.

@@ -337,6 +337,25 @@ python -m nanollm.cli place live --adapter artifacts/snapshots/v1/nanollm --budg
 
 The path above assumes the [original adapter](#v1-adapter-snapshots). For the tagged 1.0.0 copy, run `atompile release --get nanollm` before setting the offline flags, then substitute `artifacts/snapshots/1.0.0/nanollm` for the adapter path. Pass `--checkpoints PATH` if the parent of `gpt-oss/REVISION` is elsewhere. On a prepared CUDA host the live command needs the placement adapter and base model, with no separate AtomPile checkout. The worker loads a single local checkpoint and uses the same 75-action prompt as the recording.
 
+From the checkout on a Linux CUDA machine, use `--stream-experts` to keep just one transformer layer's expert weights on the GPU at a time. This uses the same local 120B checkpoint, native packed weights and attention adapter. The attention layers and vocabulary weights stay on the GPU. Each prediction reads about **61 GB** of expert tensors from local files. This mode is for occasional inference and requires the [Spark dependencies](#execution), including the CUDA build of Torch, Triton and the Python development headers.
+
+The following two commands assume you verified the tagged adapter and prepared the base checkpoint as above. Use fresh output directories. The second command changes the sign of the load, including the overload test.
+
+```sh
+adapter=artifacts/snapshots/1.0.0/nanollm
+python -m nanollm.cli place forward --stream-experts --adapter "$adapter" --budget 5 --compare-all
+python -m nanollm.cli place reverse --stream-experts --adapter "$adapter" --budget 5 --compare-all \
+    --brief examples/briefs/drive-reverse.json
+```
+
+The [two live runs](../reports/placement-stream.json) used the [public placement adapter](https://huggingface.co/nicktitterton/nanollm/tree/v1.0.0). We downloaded all 24 files anonymously and verified them before each run. At +810 pN nm the fresh order was `302 202 301 220 201`. The [earlier recording](../examples/recordings/drive.json) gave the same order. All 180 condition records and the 15,824-atom coordinate file matched exactly. The five conditional probabilities differed by at most 8.46 × 10⁻⁹. The total probability assigned to the 75 legal actions differed by 1.30 × 10⁻⁶ or less. Live inference and replay use different precision when normalizing logits and storing probabilities.
+
+At −810 pN nm the model proposed `202 302 220 212 200`. Its first choice passed 14 of 36 checks, down from 19 if we had simply reused `302` from the original list. With five tries the two lists tied. Evaluating either one at the new load selected `302`, which passed the most conditions and ranked third by utility. Code `400` ranked first by utility. Repeating the selected code manually gave the same coordinates and 36 results as the live run. [Check both examples on a CPU](../tests/test_stream_result.py).
+
+These are two examples on the same S8–S16 training grid. The policy sees a reference trial, then proposes five mountings before any of their scores are revealed. The comparison ranks the selected mounting by the [utility used by the game](#try-the-placement-model). No mounting passed all 36 conditions for either direction. For a held-out result, see [the full placement test](#held-out-placement-results).
+
+On the project DGX Spark, the two complete placement commands took 59.1 and 60.5 seconds respectively, after download and verification. Peak allocated CUDA memory reported by PyTorch through prediction was 9.57 GiB in both runs. The streaming worker limits its PyTorch allocator to the smaller of 16 GiB and 80% of device memory. These measurements exclude other CUDA allocations, filesystem caches and host memory. They do not establish a minimum GPU size or predict the runtime of a different disk.
+
 For another task, copy the `brief` object from [beam.json](../configs/beam.json), change `goal` to `reaction` or `tracking`, and pass `--brief request.json` with `--adapter` or `--opening`. Keep S8–S16. The included table also covers signed loads ±360 and ±810 pN nm and both 18 and 54 ps per pitch. A changed request requires a new prediction or a manual move. Use [the full workspace](data.md#run-a-design-episode-from-a-snapshot) for other gear pairs.
 
 To verify the offline measurements, run `python scripts/placement_table.py PATH_TO_MACHINES` in a checkout with nanoLLM installed. It checks the three source hashes, reads all trajectories and compares each entry in 19 arrays. Add `--write new.npz` to rebuild the extract. On the Spark, [the original command](#replay-the-proposals-on-a-cpu) and the compact five-proposal run produced byte-identical design reports and coordinates.

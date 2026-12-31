@@ -77,6 +77,8 @@ nanollm place mine --opening 440 --no-xyz
 
 The recorded first choice, 302, passes 15/36. The best of five, 301, passes 16. No placement clears all 36 conditions in this example. Try another three-digit code and read `conditions.json` to find when the gears fail. With a C11 compiler, drop `--no-xyz` to export the atoms. The [placement guide](training.md#try-the-placement-model) explains the measurements and the separate procedure to [run the 120B model](training.md#make-a-fresh-prediction).
 
+For local GPT-OSS-120B predictions on Linux with CUDA, add `--stream-experts` to a [live placement command](training.md#make-a-fresh-prediction) with `--adapter`. The Spark [reproduced](../reports/placement-stream.json) the five recorded proposals and the exact coordinate file with this option. Plan for 65.28 GB of base files and a fresh read of the expert weights for each prediction.
+
 ## Replay the seven adapters
 
 The wheel includes recordings, input requests and small configuration files for 13 [worked examples](training.md#check-the-release-in-a-clean-directory). The following installs the full Machines edition and all seven adapters. The files total about 1.21 GB. Leave additional space for a temporary workspace and the results. Use a C11 compiler and a fresh destination.

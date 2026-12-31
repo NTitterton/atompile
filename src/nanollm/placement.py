@@ -44,6 +44,11 @@ def configure(command):
         "--adapter", type=Path, help="Local GPT-OSS placement adapter for live GPU inference"
     )
     p.add_argument(
+        "--stream-experts",
+        action="store_true",
+        help="Read GPT-OSS experts one layer at a time for a live placement on Linux/CUDA",
+    )
+    p.add_argument(
         "--checkpoints",
         type=Path,
         help="Directory containing gpt-oss/REVISION (default .local/checkpoints)",
@@ -159,7 +164,7 @@ def comparison(brief, game, report):
     )
 
 
-def worker(spec, budget, opening, adapter, xyz, compare_all):
+def worker(spec, budget, opening, adapter, xyz, compare_all, stream_experts=False):
     from .replay import Recorded
     from .search.design import save_result
     from .search.env import Episode, Request, feedback, measurements
@@ -185,9 +190,17 @@ def worker(spec, budget, opening, adapter, xyz, compare_all):
             mode = "live"
             from .posttrain.inference import Designer
 
-            policy = Designer.open(Path(adapter))
+            policy = Designer.open(Path(adapter), stream_experts=stream_experts)
             source["language"] = digest(Path(adapter) / "designer.json")
         predictions = policy.predict(request.prompt, request.actions, keep=budget)
+        if stream_experts:
+            import torch
+
+            print(
+                "Streamed experts. Peak Torch allocation in bytes",
+                torch.cuda.max_memory_allocated(),
+                flush=True,
+            )
         actions = predictions["moves"]
     for code in actions:
         episode.step(code)
@@ -203,6 +216,7 @@ def worker(spec, budget, opening, adapter, xyz, compare_all):
         dest / "conditions.json",
         dict(
             mode=mode,
+            **({"expert_loading": "streamed"} if stream_experts else {}),
             grid_sha256=PINS[GRID],
             design_sha256=digest(dest / "design.json"),
             source="AtomPile gear_moving/train",
@@ -218,6 +232,8 @@ def run(args):
     dest = args.dest.absolute()
     if dest.exists() or dest.is_symlink():
         raise FileExistsError("Choose a new design directory")
+    if args.stream_experts and args.adapter is None:
+        raise ValueError("--stream-experts requires --adapter")
     if args.checkpoints is not None and args.adapter is None:
         raise ValueError("--checkpoints requires --adapter")
     if args.opening is not None and (args.opening not in GEAR_ACTIONS or args.budget != 1):
@@ -289,7 +305,15 @@ def run(args):
             ],
             cwd=work,
             input=json.dumps(
-                [spec, args.budget, args.opening, adapter, not args.no_xyz, args.compare_all]
+                [
+                    spec,
+                    args.budget,
+                    args.opening,
+                    adapter,
+                    not args.no_xyz,
+                    args.compare_all,
+                    args.stream_experts,
+                ]
             ),
             env=env,
             text=True,

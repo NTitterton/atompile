@@ -103,7 +103,7 @@ class Designer:
         self.device = model.projection.weight.device
 
     @classmethod
-    def open(cls, folder: Path, *, assembly=False):
+    def open(cls, folder: Path, *, assembly=False, stream_experts=False):
         filename = "assembly.json" if assembly else "designer.json"
         manifest = json.loads((folder / filename).read_bytes())
         name = manifest["model"]
@@ -122,8 +122,15 @@ class Designer:
         tokens = torch.tensor([codec.single(k) for k in ACTIONS])
         if tokens.tolist() != manifest["token_ids"]:
             raise ValueError("Tokenizer changed")
-        torch.cuda.set_per_process_memory_fraction(0.80)
-        model = load(name)
+        if stream_experts:
+            if name != "gpt-oss":
+                raise ValueError("Only GPT-OSS supports streaming")
+            from . import stream_experts as streaming
+
+            model = streaming.load()
+        else:
+            torch.cuda.set_per_process_memory_fraction(0.80)
+            model = load(name)
         decoder = read_peft(folder, model, tokens, spec)
         return cls(model, decoder, codec)
 

@@ -1,0 +1,164 @@
+{
+  "format": "atompile-placement-stream-1",
+  "device": "DGX Spark GB10",
+  "allocator_limit_bytes": 17179869184,
+  "scope": "One CLI run per load, after the adapter download and verification. Peak bytes from the Torch CUDA allocator through prediction.",
+  "snapshot": {
+    "repo_id": "nicktitterton/nanollm",
+    "repo_type": "model",
+    "tag": "v1.0.0",
+    "revision": "65c6e0e29f0943417cce0336e52da3235941a167",
+    "manifest": "e644b493f90ee533d53ac36d7ebfd8f20a8ac3e097edd0aa5bf49dfa242f0923",
+    "files": 24,
+    "bytes": 63398898
+  },
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "adapter_sha256": "e3b40785c29e65909241a225ed9808554865e799dfc52304eb0e91a6c7063016",
+  "weights_sha256": "053d0cc11b9b70cd7f73fbca2236dfbeb71e8f2eba9f09645df65a4eef039c2c",
+  "checkpoint": "self_play",
+  "inputs": {
+    "src/nanollm/posttrain/stream_experts.py": "04a543cf151b4e80310071ff986cd2c93ecff908d98ad9a62f75c2d9e7ee984b",
+    "src/nanollm/posttrain/inference.py": "1af65ca53ef6ee96abc86d318935ef219b2ae944de25c4df445c141ecd65437b",
+    "src/nanollm/placement.py": "53ed762fd620c82420b8ebc88c7dc2262598d5b433e45da98e3eb1e6c1aa11b3",
+    "src/nanollm/posttrain/packed.py": "e03ef054c6776dfcdfbb9c6bd41f06981078141ceef32884eaf116f6ee82020b",
+    "src/nanollm/workshop/blocks.py": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+    "src/nanollm/posttrain/backbone.py": "6bb791bb06ba2880eaeb5543a7b4a08d9093f344e8595bf73c3a5ec66d0394f6",
+    "src/nanollm/posttrain/decoder.py": "9c027ad58f3c63897a08266e55c4d6ca843958e38f4925a994b44792dabb6fed",
+    "src/nanollm/posttrain/text.py": "23a69816a72ab487438647e07a48c5d82860d57dd40dce6e121406c05b5dd4a4",
+    "src/nanollm/search/design.py": "e4750e64cda9a7e244b493278fa4e7a2e2bc03a9ac5d907c182a479f7689ac1e",
+    "src/nanollm/search/env.py": "18241e63cfd30a4f9cc3a2428051ae7974d21b51b33c7c949baff33410e739a7",
+    "examples/recordings/drive.json": "f4f9f3ae09abf9b4ad55d6856184dd8d25de9dd4bab04dba3771e03aabb80933",
+    "examples/drive/placement.npz": "b612d884f6c6180d2099d95bb67975c2cc748a4f57c44f4a6b9908b3cbc387f9",
+    "configs/models.json": "14db95c0dc7a8b51d010f8601834f6312de1b5b4d639cef9a1dc8b85dfc9080d",
+    "configs/spark.txt": "6941e5b25424a579c2260859c695101e7482f0768b1562e036b1aabeaea81563",
+    "reports/hub-1.0.0.json": "a1e1428ed8b70c285fb9b3a37374e606cd92e046fdb1788324ffee457888bb84",
+    "examples/briefs/drive-reverse.json": "3ff77d733ee1b28461a9751120dbf2bdc3ad3b6674616c6f274ab1eebbc07e8e"
+  },
+  "forward": {
+    "all_ok": 0,
+    "atoms": 15824,
+    "conditions": 180,
+    "design": "b01741a782dd9a2201620c8e67e5c79a5015e47e19f466e62775710afbb58592",
+    "frozen": {
+      "legal_mass": 0.9971398879503601,
+      "moves": [
+        "302",
+        "202",
+        "301",
+        "220",
+        "201"
+      ],
+      "probabilities": [
+        0.1753485324875558,
+        0.10158813644656324,
+        0.07617675426128664,
+        0.06886500056301174,
+        0.06054164467238481
+      ],
+      "unconstrained_top_is_legal": true
+    },
+    "live": {
+      "legal_mass": 0.9971411824226379,
+      "moves": [
+        "302",
+        "202",
+        "301",
+        "220",
+        "201"
+      ],
+      "probabilities": [
+        0.17534853518009186,
+        0.10158814489841461,
+        0.07617675513029099,
+        0.06886500865221024,
+        0.06054164841771126
+      ],
+      "unconstrained_top_is_legal": true
+    },
+    "matching_order": true,
+    "passed": {
+      "201": 9,
+      "202": 10,
+      "220": 3,
+      "301": 16,
+      "302": 15
+    },
+    "peak_bytes": 10280629248,
+    "placement": "e3b40785c29e65909241a225ed9808554865e799dfc52304eb0e91a6c7063016",
+    "rank": 4,
+    "same_values": false,
+    "seconds": 59.1,
+    "selected": "301",
+    "structure": {
+      "driver_rad": 0,
+      "first_atoms": 4518,
+      "follower_rad": 3.7497945362869696,
+      "phase_teeth": 0.048773376464843796,
+      "pose": "loaded equilibrium, fixed parallel axes",
+      "second_atoms": 11306,
+      "sha256": "ad53fa407b7d653d75e8ed8ce28361883e62308dec72aa2f571445c27ef5f3e2"
+    },
+    "top": "440",
+    "xyz": "ad53fa407b7d653d75e8ed8ce28361883e62308dec72aa2f571445c27ef5f3e2"
+  },
+  "reverse": {
+    "all_ok": 0,
+    "atoms": 15824,
+    "conditions": 180,
+    "design": "36d9696cc3fad7618b2a6785402caf879b80bad09b61428f08ad3b69c05776ef",
+    "live": {
+      "legal_mass": 0.9966601133346558,
+      "moves": [
+        "202",
+        "302",
+        "220",
+        "212",
+        "200"
+      ],
+      "probabilities": [
+        0.2383519411087036,
+        0.08989129960536957,
+        0.08671216666698456,
+        0.08041206747293472,
+        0.07692785561084747
+      ],
+      "unconstrained_top_is_legal": true
+    },
+    "passed": {
+      "200": 14,
+      "202": 14,
+      "212": 9,
+      "220": 7,
+      "302": 19
+    },
+    "peak_bytes": 10280910848,
+    "placement": "e3b40785c29e65909241a225ed9808554865e799dfc52304eb0e91a6c7063016",
+    "rank": 3,
+    "seconds": 60.5,
+    "selected": "302",
+    "structure": {
+      "driver_rad": 0,
+      "first_atoms": 4518,
+      "follower_rad": 4.5057251204967335,
+      "phase_teeth": -0.02626519775390622,
+      "pose": "loaded equilibrium, fixed parallel axes",
+      "second_atoms": 11306,
+      "sha256": "a6a2362ffc6e4f00c2edae607870a0246955245501e3e1637917f7c18644d501"
+    },
+    "top": "400",
+    "xyz": "a6a2362ffc6e4f00c2edae607870a0246955245501e3e1637917f7c18644d501"
+  },
+  "reuse_on_reverse": {
+    "selected": "302",
+    "rank": 3,
+    "top": "400",
+    "all_ok": 0,
+    "passed": {
+      "201": 15,
+      "202": 14,
+      "220": 7,
+      "301": 17,
+      "302": 19
+    }
+  }
+}

@@ -46,7 +46,7 @@ The design space starts with [Tom Moore’s Diamond Machine Parts](https://githu
 
 ## Use the v1 snapshots
 
-Install the [1.0.0 wheel](docs/release-1.0.md#install-the-command-lines) in a fresh environment. With no additional downloads, `nanollm place first --no-xyz` replays the designer’s first mounting and checks it against 36 conditions. Run `atompile release` to list the 13 tagged editions or [replay all seven adapters](docs/release-1.0.md#replay-the-seven-adapters) on a CPU. For a new prediction use [the live model](docs/training.md#make-a-fresh-prediction).
+Install the [1.0.0 wheel](docs/release-1.0.md#install-the-command-lines) in a fresh environment. With no additional downloads, `nanollm place first --no-xyz` replays the designer’s first mounting and checks it against 36 conditions. Run `atompile release` to list the 13 tagged editions or [replay all seven adapters](docs/release-1.0.md#replay-the-seven-adapters) on a CPU. For a new prediction, [run GPT-OSS-120B](docs/training.md#make-a-fresh-prediction) with the full model in GPU memory or load each layer’s experts as needed on Linux with CUDA.
 
 The source collection spans **2.268 TB of verified inputs**. The largest downloadable AtomPile edition is **42.85 GB**. The smaller editions overlap. The model trained on selected examples. Use [the original v1 files](RELEASE.md#recover-the-exact-v1-files) for studies that name the original manifest or `artifacts/snapshots/v1`. The [download guide](RELEASE.md) also covers licenses and later research branches. Adapters require the indicated base checkpoint for live inference.
 
