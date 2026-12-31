@@ -63,3 +63,20 @@ python "$select_cuts" verify
 When creating a new list, use `record` before `verify`. The two commands visit all candidate sets in opposite orders. With a verified checkout, use `check --plan "$PLAN"` to check just the enumeration, digests and ranking inputs. Set `PLAN` to the SHA-256 of `reports/four-cuts-list.json`.
 
 The [inventory](../src/nanollm/workshop/four_cuts.py) numbers the paths before checking for contacts. Removing `c` carbons in `p` pieces must reduce the hydrogen count by `2p` and the number of carbon bonds by `2c − p`. The [selection code](../src/atompile/four_cuts.py) checks the expected mass and set count independently for each group. The four elastic constants use the original diameter order 04, 15, 26 and 37.
+
+## Reproduce model nominations
+
+Use the [CUDA environment](../AGENTS.md#checks), set `CK` to the local checkpoint root and set `VOTES` to a fresh directory. The [published adapters](https://huggingface.co/nicktitterton/nanollm/tree/bounded-players) must match the manifest in the protocol. Keep the default model folder or pass `--folder` with the downloaded directory. This uses GPT-OSS-120B revision `b5c939de8f754692c1647ca79fbf85e8c1e70f8a`.
+
+```sh
+python scripts/download_experiments.py bounded-players --out artifacts/experiments
+cut_player=scripts/workshop/cut_deletions.py
+for mode in control first repeat verify
+do
+    python "$cut_player" "$mode" --plan "$PLAN" --checkpoints "$CK" --root "$VOTES"
+done
+```
+
+Use `record` just before `verify` to create a missing report. Use `check --choices "$PICKS"` to repeat the selection without a GPU, with the digest of the recorded choices in `PICKS`.
+
+The [GPU runner](../src/nanollm/workshop/cut_deletions.py) presents each 136-token input at batch size one. It reads the base logits before loading any adapter. It changes the order of the inputs and the adapters in the second process and restores the physical order before comparison. The [reader](../src/atompile/cut_deletions.py) reconstructs scores for each seed, resolves shared choices and sends only the seven registered methods per mass to the load tests.
