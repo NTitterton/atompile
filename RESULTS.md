@@ -38,6 +38,8 @@ We kept an edit only if it produced a net gain. When we repeated the original pr
 
 [Checking each start at both 5 fs and 1.25 fs](docs/neighbor-repairs.md#which-repairs-worked-at-both-shorter-steps) kept the advantage for nearby teeth. The table gained 1,787 starts, pairs gained 2,127 and the corrected self-play model gained 2,109. The shorter steps disagreed on 3,992 individual launches despite differing by only four in total successes.
 
+On the [first four repair questions](docs/neighbor-repairs.md#did-direct-forces-change-the-decision), replacing the field estimate with direct forces left the total unchanged at 1,169 passes. **44 individual starts switched status.** The table’s install decision changed twice. The pair estimate and self-play chose the same four repairs and gained 29 starts each. Only one of those repairs preserved every working start.
+
 **Should a repair change the next recommendation?** On [128 fresh gears with three attempts each](docs/three-repairs.md#did-recomputing-the-repair-help), recomputing local scores gained 886 starts compared with 762 for a fixed ranking. Centering the learned correction during training changed the choices but gave no clear improvement. Centered GPT-OSS self-play gained 867 starts and original self-play gained 881 at 20 fs.
 
 ## Weight, size and springback

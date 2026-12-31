@@ -148,6 +148,23 @@ On the intersection, the mean advantage of nearby pairs over the table was 0.664
 
 The [refinement report](../reports/neighbor-steps.json) includes the [two sets of masks](../reports/neighbor-steps.json.gz). For each of 366,080 estimates the reverse pass matched. This comparison changed both the field resolution and the inertia calculation relative to 20 fs. It tests estimated contact fields. The direct forces on four initial drafts are a separate check.
 
+## Did direct forces change the decision?
+
+**The two ways of computing contact gave exactly the same total, 1,169 successful starts out of 1,408. They disagreed on 44 individual starts.** The field estimate missed 22 passes and counted 22 extra. Using it to decide whether to install the table’s repair would change two of four decisions.
+
+The first four questions in the file gave us 11 distinct drawings including the originals. In both tests a start had to pass at 5 fs and 1.25 fs. Each arrow below goes from the estimated change in passes to the change when we recompute contacts from the atoms at every step. The final columns count individual changes under direct integration for the repair chosen by both the nearby-pair estimate and the corrected self-play ensemble.
+
+| Question | Initial direct passes | Table | Pairs and self-play | New passes | Lost passes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 000 | 102 | +1 → −3 | +5 → +8 | 10 | 2 |
+| 001 | 108 | −1 → −1 | +3 → +4 | 4 | 0 |
+| 002 | 101 | −1 → +5 | +8 → +10 | 13 | 3 |
+| 003 | 103 | +7 → +7 | +7 → +7 | 10 | 3 |
+
+After rejecting losses the table gained 12 starts. The other two players chose the **same four moves**, gaining 29 each. There is no comparison here between using the model and using the rule alone. Of the 29 extra passes, 28 came under torque control. Only question 001 improved without sacrificing a working start.
+
+The [report](../reports/neighbor-contacts.json) includes the exact starts and torque comparisons. We repeated all [2,816 integrations](../reports/neighbor-contacts.json.gz) on the Spark, with 953,568,000 time steps in each pass. The results matched. Even within direct integration, 38 starts changed status between the two time steps. The 11 selected drawings share the same drive, installation and rigid-rotor approximation. These spot checks do not estimate error across the full panel.
+
 ## Did removing the common offset help?
 
 Changing only the final readout made more choices differ. It did not improve the observed count of passing starts for any ensemble. The [diagnostic](../reports/repair-centering.json) uses the original 20 fs grid only. These are additional starts retained after rejecting unhelpful submissions.

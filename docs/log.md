@@ -5513,3 +5513,7 @@ Added the [reference solver and checks](contact-bending.md#repeat-the-comparison
 ## 2026-12-31 · Recheck every peak with flexible teeth
 
 For [Move 42](peak-contacts.md#did-the-alignment-advantage-survive-relaxation) the mean rigid advantage of the middle alignment became a small disadvantage after relaxation at the measured angles. Only 26 of 32 comparisons survived. The six missing pairs all had large rigid peaks. Across both interiors and all attempts, the Spark repeated 251 endpoints byte for byte. Five optimizations stopped and 24 other poses failed the initial spacing check. All 25 focused tests passed. We left the moving launch scores unchanged.
+
+## 2026-12-31 · The pass counts matched but individual outcomes differed
+
+Recomputed the first four repair comparisons from atom pairs at every step. Two Spark passes matched for 2,816 integrations per pass. Estimated and direct counts both came to 1,169 passes out of 1,408 across 11 drawings. The estimates added 22 and missed 22. Two table decisions changed. The table gained 12 starts after fallback, the rule and corrected self-play both gained 29 with identical edits. Only one of these four repairs retained every working start. The small panel cannot separate the learned correction from the rule.
