@@ -5801,3 +5801,7 @@ The offline gallery reconstructs 207 candidate drawings and identifies the 11 na
 ## 2026-12-31 · Start each inspection from a measured draft
 
 The 2,048 new drawings have 215,818 working starts out of 262,144. Reversing the traversal reproduced their launch readings. All testers and designers will receive the same originals. The grading archive of edited gears remains separate.
+
+## 2026-12-31 · Check the start and end points of each load path
+
+The four single-step controls matched their published records including the failed solves. The new calculation always measures final twist relative to the original unloaded drawing. Intermediate steps cannot count as passing the full load.

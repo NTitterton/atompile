@@ -25,3 +25,22 @@ Begin from the same relaxed, unloaded drawing for every sign. Fix the hub, force
 We require a resolved, undamaged state after each increment. An unresolved, damaged or stopped point ends that attempt. Keep the sign in the score. At full load measure the twist relative to the original unloaded drawing. Apply the 20 to 40 millidegree band only there. Release directly to zero, then check the displacement of every atom and the energy relative to the same original state. The recorded work at full load is the final force pattern dotted with the total displacement. It is not an integral along the loading path.
 
 The primary wheel must pass all eight signs under both schedules. Compare each gear with its single-jump measurements. Keep missing results visible. A repeat reverses the order of gears, schedules, diameters and signs, preserving the increasing load within each attempt. Compare the state digests and grades. These are static calculations. They say nothing about the time a real motor would need to reach that torque.
+
+## Repeat the calculation
+
+From the project root use the [same LAMMPS library](bevel-flex.md#reproduce-the-comparison) as the original study. Set `LIBRARY` to the shared library and `WORK` to a fresh working directory. These commands use two CPU workers.
+
+```sh
+step=scripts/workshop/load_steps.py
+python "$step" inputs
+python "$step" control --root "$WORK-check" --library "$LIBRARY"
+for mode in measure repeat verify
+do
+    python "$step" "$mode" --root "$WORK" --library "$LIBRARY" --workers 2
+done
+python "$step" check
+```
+
+For a new study run `record` just before `verify`. With both published files `check` needs no new force solves. The [runner](../scripts/workshop/load_steps.py) checks the original single-step force records and reproduces the exact unloaded state for every new path. The [independent scorer](../src/atompile/load_steps.py) checks that the reference stays fixed, that every increment was attempted in order until a stop, and that no second measurement was substituted for a missing release.
+
+Before running either schedule we repeated the **one-step** 3–7 positive load for Move 42 and chain 15, then the 2–6 positive load for the two four-cut wheels. All four records matched, including the unsolved 3–7 and the stopped 2–6.
