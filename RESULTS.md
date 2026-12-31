@@ -36,6 +36,8 @@ We kept an edit only if it produced a net gain. When we repeated the original pr
 
 [Checking each start at both 5 fs and 1.25 fs](docs/neighbor-repairs.md#which-repairs-worked-at-both-shorter-steps) kept the advantage for nearby teeth. The table gained 1,787 starts, pairs gained 2,127 and the corrected self-play model gained 2,109. The shorter steps disagreed on 3,992 individual launches despite differing by only four in total successes.
 
+**Should a repair change the next recommendation?** On [128 fresh gears with three attempts each](docs/three-repairs.md#did-recomputing-the-repair-help), recomputing local scores gained 886 starts compared with 762 for a fixed ranking. Centering the learned correction during training changed the choices but gave no clear improvement. Centered GPT-OSS self-play gained 867 starts and original self-play gained 881 at 20 fs.
+
 ## Weight, size and springback
 
 **How light can we make a compliant gear pair?** [CD](examples/assembly/compact-cd.png) kept two carbon chains inside a smaller rim. It was the [lightest static pass among 68 tested drawings](docs/balanced-rim.md#one-repair-clears-both-limits). The pair weighed **112,412.754 Da**, 17.55% less than the solid reference with trimmed teeth. It had just 0.0855 millidegrees of twist to spare. Against a 925 pN nm brake it passed [21 of 64 starts at its better spacing](docs/compact-drive.md#what-happened-on-the-brake), all under speed control. [Compare the static and moving records](docs/balanced-gears.md#does-a-gear-that-bends-also-turn) or [find a gear that meets your limits](examples/assembly/limits.html).

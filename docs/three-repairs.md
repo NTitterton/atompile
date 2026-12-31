@@ -58,6 +58,30 @@ Both kinds of game updates reversed the decline after supervision. Against a uni
 
 The [training record](../reports/centered-fit.json) covers 12 checkpoints, 24,576 example presentations including 18,432 games, and 1,536 batch updates. Each seed branches into two continuations from the same supervised checkpoint. The GPU fit on the Spark took 393.59 seconds with cached prefix states and peaked at 7.92 GB of allocated device memory. The independent CPU loss calculation differed from the recorded averages by at most 8.89 × 10⁻¹⁶. Compare with the [earlier run](../reports/neighbor-fit.json).
 
+## Did recomputing the repair help?
+
+**Recomputing the local scores after each installed change recovered 124 additional starts** compared with keeping the original ranking. These two rules started with identical choices and ended with the same number of improved drafts. Their final drawings differed on 63 drafts. Recomputing won on 46, tied on 72 and lost on 10. Its average advantage was 0.969 starts per draft, with a paired 95% interval of 0.617 to 1.336.
+
+The primary question was whether centering the model’s correction during training helped relative to the original self-play rule. **The centered ensemble gained 867 starts, the original gained 881.** The difference was −0.109 per draft (95% interval −0.336 to 0.117). Eighteen drafts favored centering, 23 favored the original and 87 tied. Centering changed the proposals but gave no clear improvement in final performance.
+
+| Policy | Gain after one | After two | After three | Drafts improved | Starts recovered | Starts lost |
+| --- | --- | --- | --- | --- | --- | --- |
+| Local pairs | 397 | 706 | 886 | 114 | 1,154 | 268 |
+| Fixed order | 397 | 634 | 762 | 114 | 1,052 | 290 |
+| Table | 376 | 585 | 724 | 105 | 1,013 | 289 |
+| Random | 155 | 248 | 348 | 95 | 632 | 284 |
+| Original | 405 | 700 | 881 | 114 | 1,147 | 266 |
+| Recenter | 397 | 690 | 856 | 113 | 1,119 | 263 |
+| Supervised | 414 | 700 | 879 | 116 | 1,140 | 261 |
+| Uniform tester | 406 | 691 | 863 | 115 | 1,138 | 275 |
+| Centered self-play | 406 | 694 | 867 | 115 | 1,140 | 273 |
+
+Gains are cumulative changes in the number of passing starts on installed drawings relative to the 13,485 initial passes. Recoveries and losses compare individual starts after the last attempt with their initial status. Reversals erase the rejected edit, but still use an attempt. A total of 3,456 attempts on 128 drafts used 1,534 distinct drawings including the originals. Both traversals of all 196,352 launches on the Spark matched.
+
+With the centered rule, a learned tester beat a uniform tester by four starts (0.031 per drawing, interval −0.055 to 0.109). Those two ensembles ended with the same drawing on 122 drafts. The nearby-pair rule alone gained 19 more starts than centered self-play (self-play minus pairs −0.148 per draft, interval −0.391 to 0.086).
+
+The [round summaries](../reports/three-repairs.json) and [attempts in order](../reports/three-repairs.json.gz) include the unchanged drafts. These grades use the original 20 fs screen. The shorter-step checks keep each of these paths fixed.
+
 ## Fit the centered adapters
 
 Use the [training environment](../AGENTS.md#checks) and the [original launch cache](launch-repair.md#train-and-independently-replay-the-losses). Use a fresh output directory in `RUNS`. Set `CK` to the parent of the local checkpoint and `PREFIX` to the same activation directory used in the earlier comparison. Check the Git revision first. The loader verifies source and input digests.

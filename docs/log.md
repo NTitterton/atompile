@@ -5409,3 +5409,7 @@ Both traversals agreed on 70,656 starts for [552 new drawings](../reports/three-
 ## 2026-12-31 · Split the model and rule feedback controls
 
 The [two prediction passes](protected-starts.md#give-self-play-a-different-incentive) will read the same 2,048 observations and their cyclic shift in opposite order. The scorer can change just the estimated risk, just the prompt or both. We tested exact float32 recovery, ties and independent ensemble calculations. Thirty-six checks passed with three waiting on the run.
+
+## 2026-12-31 · Recomputing local scores gained 124 additional starts
+
+On the [three-turn panel](three-repairs.md#did-recomputing-the-repair-help) the corrected model gained 867 starts and the earlier self-play model gained 881. Their paired difference of −0.109 starts per gear had a 95% interval from −0.336 to 0.117. Recomputing the local scores after each installation gained 0.969 over the fixed order. All 59 checks passed.
