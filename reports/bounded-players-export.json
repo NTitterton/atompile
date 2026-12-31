@@ -1,0 +1,46 @@
+{
+  "model": {
+    "kind": "adapter",
+    "sha256": "33c331d38c7204455dfdb9337eadd09e14124f0774b694b4deb19ef708a20c88",
+    "files": 53,
+    "bytes": 100593773,
+    "experiment": "gpt-oss-bounded-players-v1"
+  },
+  "dataset": "ee2767b61b50804e1b990a0a236d82351473faeff57af9def2c21e8864d7556d",
+  "sources": {
+    "README.md": "4a43197d7957cb21c7533f0cb29447d3a43d9efadc842d3c3d57f5a13b3a6938",
+    "settings.json": "258d997f2083afd64574a3e2144ffe7f002c43b063243034d8f4bf2a3be50228",
+    "exchange.json": "686c5461fa89226613cd2f52f979dc4de8191c4a69fcec072da693ebb5dce452",
+    "shims.json": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15",
+    "hardware.json": "028ec11aec7de70ff3a1675f816836808b6b4918cf31b9bce3aa9f8247cbfe8a",
+    "inputs.json": "e7757a661b38f943ba8f8346dddd049f4fb3fcc25aa883c4aa7496d3da3ef8dd",
+    "measurements.json": "d457450d5dd333a2497a5ae1326e5131212c92782cbab37156e8e08d76ae3bcb",
+    "training.json": "ce3b5ef6ab22f3893f3725a8ce19ee1d83eb1a47b046c52eb8ed97946edd3603",
+    "parent.json": "726bd267a06ad39b915c31e7f8a9877655daa6ac39e7c79e2b18be4dddce6ca0",
+    "queries.json": "97029f091992ffb5bd075c6268523532166073037e7e1d6dc54cb07ae2d20cda",
+    "choices.json": "9c417da4c8bf57cd775dbf428d38244b51ccf01f710df80234769a696eee9cdb",
+    "evaluation.json": "fd6b209a78753583dbd587935935d642842a4c59f8d9396653aad00b93eb5d87",
+    "dictionary.json": "14786d47a189920d5e220ea0569582d89ef1a6a6cde93dc7441c058c4c5d0c67",
+    "menus.json": "07f16e06f2e30ffacf20df61e6e5e914eaffe4078131636c19918975f4983580",
+    "comparison.json": "6a20caffb3a96644b8a23644acf5ae0414ab83d56c8492e3e3ce14b70e38ebf1",
+    "results.json": "484b49c77f670149f6c8882b2db790c9a493f97a4c78984e5a6d8b63858c3d8f"
+  },
+  "adapters": {
+    "bounded-supervised-2731503": "d8c34e01a1f54771715ce5ad01dace143fe6039ce61d9ff913657631cbdeeeee",
+    "bounded-direct-2731503": "29d3858541ae6e6f94a39b8eda9e09beb96145cb26cfeebd91c579fb1090cc39",
+    "bounded-league-2731503": "2a428a28c3c622ae8cf898a9654b2bd6c8ca6cbb1c285269714965e74051a548",
+    "bounded-tester-2731503": "c8b7d25e0bbb7c29d3decb1ab075eab26b3ff0190ff77e0fe04915c5d5f5f06b",
+    "bounded-supervised-2731504": "8b280b450298a7eced8b94a7c242ef8cb2ac6cdc98903d0dc22bb8acfe1a2ff7",
+    "bounded-direct-2731504": "0408c62a8c91a384bbfe98dea9a876d90c618b4505f013d2e0b97fb28f9aec9b",
+    "bounded-league-2731504": "6adf38159146a785fdb9d439855c84ae646123834bfe6ec65b4aca1ec2d2343c",
+    "bounded-tester-2731504": "680378099797e241c1ac897c4690946eb8df09b4ffab28793f88c1989e19984c",
+    "bounded-supervised-2731505": "18a595b6dfc347b9f87a0ace20f70526b45bd45b19fddb8fa1585a2310345a5e",
+    "bounded-direct-2731505": "bcf5f98dbbde083f726a53d896c55b5b4cfef253acda116b97770837fec04560",
+    "bounded-league-2731505": "bdebe2c911826b560b95db607581e0fc915fa36a0b70dfcd1c501bedc9c1fa71",
+    "bounded-tester-2731505": "9363d6b2fdeeebacf91d897f5563a937003f49d17b88379f9fbe3a951258cd58"
+  },
+  "package": "46afb5210cec590558b9d544236310c8bc6feb6faef18210dd88bb64c54f9915",
+  "reader": "09ea398c6753871414745879ab9658bd901ea20f9321e8e304350e36e9c6bfc2",
+  "live": "2e7d0bb3d84ee46ab5fb0d3d3f5b7a7a16cb6ff5cad47db8c94a595cd52a889b",
+  "code": "c6b9960b585c8412b5293940abfafd4d3aca672dfece0d99b95cb9c6f5b8d68d"
+}

@@ -5213,3 +5213,7 @@ Published [Reply Designers](https://huggingface.co/nicktitterton/nanollm/tree/re
 ## 2026-12-31 · Start the same gear in either direction
 
 From the [middle angle](start-angle.md#did-one-angle-work-in-both-directions), step 33 and move 42 passed all 32 cold torque starts plus 96 unchanged launches. Move 42 delivered at least 960.33 pN nm of mean braking torque across both step sizes. Free 92 and Ring 94 each missed one start. Setting the wrong side at full holding torque passed just three to five starts per drawing. Over 1,280 attempts and 430,080,000 steps the Spark reproduced both traversals and all 256 original controls. Passed 36 checks. The angle depends on tooth position. These simulations omit the cost of the positioning device.
+
+## 2026-12-31 · Repeat Bounded Players from the exported adapters
+
+The Spark [replayed](../reports/bounded-players-replay.json) the [export](../reports/bounded-players-export.json) with GPT-OSS-120B. The audit matched all 996 training items. The two inference paths covered 2,508 distinct chain descriptions on 96 transfer questions. A repeat on the same host reproduced 6,720 predictions and 471,504 logit entries. All 151 focused checks passed. The 53 files total 100,593,773 bytes before the Hub manifest.

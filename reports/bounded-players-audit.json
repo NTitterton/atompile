@@ -1,0 +1,375 @@
+{
+  "model": {
+    "kind": "adapter",
+    "sha256": "33c331d38c7204455dfdb9337eadd09e14124f0774b694b4deb19ef708a20c88",
+    "files": 53,
+    "bytes": 100593773,
+    "experiment": "gpt-oss-bounded-players-v1"
+  },
+  "recovery": {
+    "dataset": "ee2767b61b50804e1b990a0a236d82351473faeff57af9def2c21e8864d7556d",
+    "training": 996,
+    "seeds": [
+      2731503,
+      2731504,
+      2731505
+    ],
+    "checks": {
+      "bounded-2731503": {
+        "supervised_population": 996,
+        "examples": 15936,
+        "games": 11952,
+        "steps": 1008,
+        "queries": 1298269,
+        "max_mean_error": 1.7763568394002505e-15,
+        "largest_correction": 0.2499997714412192
+      },
+      "bounded-2731504": {
+        "supervised_population": 996,
+        "examples": 15936,
+        "games": 11952,
+        "steps": 1008,
+        "queries": 1299331,
+        "max_mean_error": 8.881784197001252e-16,
+        "largest_correction": 0.24999970546096767
+      },
+      "bounded-2731505": {
+        "supervised_population": 996,
+        "examples": 15936,
+        "games": 11952,
+        "steps": 1008,
+        "queries": 1299410,
+        "max_mean_error": 8.881784197001252e-16,
+        "largest_correction": 0.2499994023873182
+      }
+    },
+    "choices": "9c417da4c8bf57cd775dbf428d38244b51ccf01f710df80234769a696eee9cdb",
+    "scores": "484b49c77f670149f6c8882b2db790c9a493f97a4c78984e5a6d8b63858c3d8f",
+    "questions": 96,
+    "codes": 2508,
+    "predictions": 6720,
+    "logits": 471504
+  },
+  "package": "46afb5210cec590558b9d544236310c8bc6feb6faef18210dd88bb64c54f9915",
+  "peft": "0.22.0",
+  "transformers": "5.27.1",
+  "tokenizer": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+  "operators": {
+    "bounded-supervised-2731503": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "bounded-direct-2731503": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "bounded-league-2731503": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "bounded-tester-2731503": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "bounded-supervised-2731504": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "bounded-direct-2731504": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "bounded-league-2731504": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "bounded-tester-2731504": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "bounded-supervised-2731505": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "bounded-direct-2731505": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "bounded-league-2731505": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "bounded-tester-2731505": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    }
+  },
+  "targets": "957df36c788f4384fad87a91def8b963b66c21286b07b76131725001456ee3ed",
+  "loader": "bf8d702f2a63c7591a972b0d332332b6f3b3d656e1390836630c6eb75ececd31",
+  "script": "75515983ad1880765955e00a564fb825498c52f48e61a76a9abdb1102e08beec",
+  "probe": "0e2900256e3e312dd8e329631050faff5591b59d2f4473430aeba677b62a7c52"
+}
