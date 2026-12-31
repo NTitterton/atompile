@@ -8,6 +8,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 **Which machine would you pick?** Try the [seven practice events](examples/benchmark/README.md#try-it-yourself) before you [review the answers](examples/benchmark/README.md#review-after-an-attempt). On the 48 questions about moving material inside a gear, self-play lifted the GPT-OSS score from 0.333 to **0.488**. A rule estimating the net gain scored **0.780**. On 96 launch forecasts, every GPT-OSS player always predicted failure and Inkling always predicted success. [Check the scores by event](docs/machine-practice.md#what-did-the-models-get-right) or [see what changed when the options moved](docs/practice-pairs.md#which-machines-did-the-models-prefer). These public questions include familiar machines.
 
+**Rotating the options changed every forecast.** When we [averaged all six orders](docs/six-orders.md#did-the-model-recognize-both-outcomes), GPT-OSS and its 27 adapters predicted success on every launch. Each got 72 right and missed all 24 failures. Balanced accuracy stayed at 50%. On Exchange, pooling raised self-play to **0.569** and supervision to **0.563** while the base model dropped to **0.174**. This comparison takes six calls per question.
+
 ## Two ways to improve a gear
 
 **Can an irregular interior carry as much load at lower mass?** At the 1,070 pN nm brake setting, the pair with the six-carbon repair weighs **4.29% less** than Ring 94, the lightest regular pattern that passed the same checks. It passes every prescribed-speed start. At the same mass and with identical teeth, moving the cut to a different part of the gear makes it fail the static test.

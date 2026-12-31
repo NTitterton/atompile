@@ -5885,3 +5885,7 @@ The [inspection reader](one-inspection.md#try-the-inspection-players) separates 
 ## 2026-12-31 · Rotate all the options before grading
 
 Two Spark traversals of the [six orders](six-orders.md) agreed on 387,072 scores. The 112,896 earlier scores were identical, including all 288 previously rotated prompts for each player. Sealed 28 files of 384 decisions by digest. The six views remain one question when grading.
+
+## 2026-12-31 · Every forecast changed and the failure detector still missed a class
+
+[Pooling all six orders](six-orders.md#did-the-model-recognize-both-outcomes) changed all 28 players from predicting failure on all 96 launches to predicting success on all 96. Balanced accuracy stayed at 50%. Sectors self-play scored 0.5690 on Exchange versus 0.5634 for supervision and 0.1745 for the base. All 28 tests passed on the Spark. The source, release wheel and standalone grader agreed on all 28 submissions. A separate check matched all 92 entries in the three tables to the report.

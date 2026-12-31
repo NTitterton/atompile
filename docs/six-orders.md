@@ -28,6 +28,52 @@ The [token check](../reports/six-orders-inputs.json) passed for all 2,304 prompt
 
 Yes. Both traversals of the [six presentations](../reports/six-orders-choices.json) produced the same **387,072 raw scores**. The comparison includes all 112,896 previous scores, covering 384 original prompts and the 288 existing half-turns for each of the 28 players. The public record commits to all 28 sets of answers before grading. Each set covers the same 384 questions.
 
+## Did the model recognize both outcomes?
+
+**No. Every player switched from predicting 96 failures to predicting 96 passes.** This happened for the unmodified GPT-OSS-120B and all 27 adapters. The pooled decision got all 72 passing launches right and missed all 24 failures. The base model’s exact six-way accuracy went from 0% to 75%. Its balanced accuracy stayed at **50%**, the same score either constant prediction earns.
+
+| Position of “pass” | Predicted passes | Passes found, of 72 | Failures found, of 24 | Balanced accuracy | Exact status | Brier score ↓ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A, original | 0 | 0 | 24 | 50.00% | 0.00% | 0.6831 |
+| F | 96 | 72 | 0 | 50.00% | 75.00% | 0.2498 |
+| E | 96 | 72 | 0 | 50.00% | 75.00% | 0.2485 |
+| D | 96 | 72 | 0 | 50.00% | 75.00% | 0.2488 |
+| C | 66 | 51 | 9 | 54.17% | 53.13% | 0.3089 |
+| B | 10 | 6 | 20 | 45.83% | 9.38% | 0.5813 |
+| Mean logits, six calls | 96 | 72 | 0 | 50.00% | 75.00% | 0.2356 |
+
+Each row uses the same 96 questions and the base model. A correct failure type counts toward exact status. Any predicted failure on a failed question counts toward failure recall. The Brier score is the mean squared error of the pass probability. For scale, a constant probability of 0.75, the observed pass fraction, has error 0.1875 on this set. The fraction uses the answers and is only a reference.
+
+The base model never picked A on **any** of the 576 Forecast presentations. On Mount it picked A on 284 of 288. This difference matters when trying to correct a letter preference. Even a single model can show very different preferences across tasks.
+
+## Which choices benefited from six calls?
+
+| Base model, same questions | Original | Mean of six separate grades | Grade after pooling | Same letter all six | Same original option all six |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Output, optimal fraction | 0.0208 | 0.0556 | 0.0000 | 0 | 0 |
+| Light, optimal fraction | 0.3125 | 0.2708 | 0.2917 | 0 | 2 |
+| Diameter, optimal fraction | 0.0625 | 0.0833 | 0.0417 | 0 | 17 |
+| Forecast, exact status | 0.0000 | 0.4792 | 0.7500 | 0 | 0 |
+| Mount, perfect fraction | 0.0833 | 0.0729 | 0.0625 | 44 | 0 |
+| Repair, gain | 0.0729 | 0.0653 | 0.0729 | 42 | 0 |
+| Exchange, game score | 0.3333 | 0.3529 | 0.1745 | 4 | 0 |
+
+Each event has 48 questions except Forecast, which has 96. Pooling can hurt. On Exchange the base model scored worse after pooling than in **any** of the six individual orders. On Output it missed every optimum. No player needed the pooled tie rule anywhere on this panel.
+
+### Did training change that pattern?
+
+These grades use mean logits within each player. For trained players we then average the grades over the three seeds of the corresponding specialist.
+
+| Event | Base | Supervised | Uniform opponent | Self-play | Self-play less supervised |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mount, Shims | 0.0625 | 0.0694 | 0.0417 | 0.0486 | −0.0208 |
+| Repair, Rebuild | 0.0729 | 0.0781 | 0.0677 | 0.0608 | −0.0174 |
+| Exchange, Sectors | 0.1745 | 0.5634 | 0.5556 | 0.5690 | +0.0056 |
+
+On Exchange, trained designers benefited from pooling. The three self-play seeds averaged **0.5690**, up from 0.4995 for a random presentation and 0.4878 for the original order. Most of the gap to the base model was already present after supervision. The self-play advantage over supervision was 0.0000, 0.0078 and 0.0091 by seed. The [estimate of net gain](machine-practice.md#what-did-the-models-get-right) still scored better at 0.780.
+
+The [sealed answers](https://github.com/NTitterton/atompile/commit/31c55d6b43cbaae7aa9484a784c7d8258ecc0422) preceded the [complete grades](../reports/six-orders.json). The source, 1.0.0 wheel and standalone AtomBench grader agreed on all 28 submissions on the Spark. The six GPU groups took 12,292 seconds combined across the two traversals. The same hardware ran both. The public questions and existing single-call results remain available separately.
+
 ## Test a model with all six orders
 
 In the current checkout, the [external reader](../examples/benchmark/six_orders.py) works with Python 3.11 or newer and the standard library. Use new output files. The first command writes **2,304** prompts without answers. Only send the `prompt` field to the model, one at a time with fresh context.
