@@ -40,7 +40,7 @@ Two simple estimates chose move 42. The trained designers chose 123. The spring 
 
 **Can a repair keep every working start?** On [2,048 new gears](docs/protected-starts.md#did-self-play-protect-more-starts), the combined estimate made 185 such repairs, supervised GPT-OSS 178 and protected self-play 152. Self-play trailed the estimate by 1.61 percentage points (paired 95% interval −2.59 to −0.63). Of the 950 times self-play raised the total number of passes, 798 also broke an existing pass. On 970 gears there was no winning one-tooth edit in the 20 fs screen.
 
-A [fixed challenge](docs/one-challenge.md#did-learning-a-challenger-help) during training produced 150 successful repairs, a uniform tester 151 and a learned challenger 152. Checking reverse motion under torque every time would have caught more damage than sampling the learned challenger's predictions.
+A [fixed challenge](docs/one-challenge.md#did-learning-a-challenger-help) during training produced 150 successful repairs, a uniform tester 151 and a learned challenger 152. Checking reverse motion under torque every time would have caught more damage than sampling the learned challenger's predictions. [Asking explicitly](docs/keep-every-pass.md#did-the-explicit-instruction-help) to preserve every working start changed 364 self-play decisions but gained and lost 21 wins each.
 
 **Can a model use failures to choose a tooth to replace?** On 128 new drafts, the ensemble gained 321 starts with the original reports, 281 with a neighbor’s reports and 272 when told that everything worked. Those [comparisons](docs/launch-feedback.md#did-the-right-report-help) use a 20 fs estimate. An elementary table learned on 512 training gears gained 425 starts without reading the reports.
 

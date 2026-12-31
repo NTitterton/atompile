@@ -5685,3 +5685,7 @@ The Spark reproduced all seventeen earlier Move 42 states under the pinned LAMMP
 ## 2026-12-31 · A fixed challenge caught more damage
 
 A single reverse moving torque challenge caught broken starts on 1,290 of 2,048 learned proposals. The learned tester predicted it first on every draft. Training against this distribution yielded 152 strict repairs against 150 from the fixed challenge. The paired interval covers zero.
+
+## 2026-12-31 · Rewording the objective changed which repairs worked
+
+A direct instruction to keep every pass changed 364 protected self-play proposals on 2,048 drafts. The league gained 21 wins and lost 21. Both instructions produced 152 strict repairs on the same published screen. The paired interval spans −0.63 to +0.63 percentage points.

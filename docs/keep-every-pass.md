@@ -33,6 +33,20 @@ The protected self-play ensemble changed **364 of 2,048** decisions when we aske
 
 The [choices](../reports/keep-every-pass.json) and [raw scores](../reports/keep-every-pass.json.gz) cover only the real reports. The independent GPU passes took 1,651 and 1,685 seconds of recorded inference time on the Spark and reproduced all 1,769,472 scores. The simulator ran separately during inference. We published these decisions before reading the alternative grades.
 
+## Did the explicit instruction help?
+
+The protected league finished at **152 wins with either instruction**. Explicitly asking it to preserve every pass gained 21 wins and lost another 21. The paired difference is zero with a 95% interval of −0.63 to +0.63 percentage points. We see a change in decisions without a gain in this test.
+
+| Player | Original wins | Explicit wins | Gained | Lost |
+| --- | ---: | ---: | ---: | ---: |
+| Base | 57 | 56 | 40 | 41 |
+| Earlier centered league | 115 | 109 | 10 | 16 |
+| Protected supervision | 178 | 178 | 4 | 4 |
+| Uniform opponent | 151 | 156 | 24 | 19 |
+| Protected self-play | 152 | 152 | 21 | 21 |
+
+Each column of wins is out of 2,048. The [paired grades](../reports/keep-every-pass-result.json) reuse the same 98,304 measured alternatives. The other rows are descriptive. The same total can hide different outcomes for individual machines.
+
 ## Repeat the comparison
 
 Follow the [protected training and input preparation](protected-starts.md#repeat-the-experiment). Use a fresh directory `TEXT`. Set `NET` to the previous centered weights, `TRAINED` to the protected ones and `CK` to the checkpoint root. Use `record` before `verify` and `grade` before `regrade` only when creating new records.
