@@ -26,6 +26,8 @@ The [sampling program](../scripts/workshop/gallery_alignment.py) checks both whe
 
 The chart connects selected samples. **Go to peak** selects the true highest point from the finer record. The corresponding pose may occur between regular samples. The separate **Get this launch** export saves signed angles relative to the gallery drawing in radians, time in ps and force in nN. It also carries both trace digests and every interval grade. Download the pair’s XYZ from the [main gallery](../site/index.html) for the reference pose.
 
+In the current gallery, **Hold the first peak** opens the [static comparison](gallery-deflection.md). This link is available for Middle with no error and for Unloaded. It selects the largest support reaction in the **first** interval, even if a later one is larger. Use **Replay** to return to that sample.
+
 ## Reproduce the samples
 
 Use the [CAD and native build](../AGENTS.md#checks). Start with the placement controls. They use the earlier neutral angles and check the initial placement of all the atoms in both directions at all 16 positions.

@@ -20,6 +20,10 @@ ASSETS = (
     "site/motion.js",
     "site/repairs.js",
     "site/launches.js",
+    "site/shifts.js",
+    "site/prepared.js",
+    "site/deflection.js",
+    "site/deflection.css",
     "site/alignment.js",
     "site/alignment.css",
     "site/renderer.js",
@@ -29,6 +33,7 @@ ASSETS = (
 PAGES = (
     LANDING,
     "site/alignment.html",
+    "site/deflection.html",
     "examples/assembly/carbon-map.html",
     "examples/assembly/drives.html",
     "examples/assembly/learned.html",
@@ -66,6 +71,9 @@ Reference pose returns to the exact geometry in the download.
 The Equal mass section locates three carbon exchanges and their load and launch results.
 Try half a degree opens alignment.html with all 448 launches. Select a position and
 choose Go to peak to see the gears at the largest force on the supports.
+See where the gears bend opens deflection.html. Select Slice to inspect the follower
+carbon with the largest shift. Switch between Isolated and Held without moving the camera.
+Replay opens the original rigid trajectory at the first interval's support peak.
 
 Links to GitHub and Hugging Face need a connection. Links within the gallery
 open the included viewers. HTML examples intended for practice contain public answers.

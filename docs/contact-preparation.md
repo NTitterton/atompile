@@ -54,6 +54,8 @@ Both Spark passes reproduced the [frozen readings](../reports/contact-preparatio
 
 The preparation difference leaves a much smaller change to explain in the available static measurements. The A to C drop alone overstates the evidence for tooth compliance. None of the three states measures how a flexible gear would transmit power in motion.
 
+The [offline view](gallery-deflection.md#read-the-force-table) shows these forces as Drawing, Isolated and Held. A warning flags references that failed the gap check.
+
 ## Reproduce the comparison
 
 Install the [force engine](peak-contacts.md#reproduce-the-contact-check), obtain the [Peak Contacts files](peak-contacts.md#inspect-a-held-contact) and verify the [isolated references](contact-bending.md#repeat-the-comparison). The configuration pins both inputs. Use an empty directory on a machine with sufficient free space for the coordinates. Both calculations use one thread per worker.

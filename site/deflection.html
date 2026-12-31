@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Where the gears bend · nanoLLM</title>
+  <meta name="description" content="Compare the atoms of two gears after letting the teeth settle at the same shaft angles.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="alignment.css">
+  <link rel="stylesheet" href="deflection.css">
+  <script defer src="machines.js"></script>
+  <script defer src="repairs.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="shifts.js"></script>
+  <script defer src="prepared.js"></script>
+  <script defer src="deflection.js"></script>
+</head>
+<body>
+  <a class="skip" href="#experiment">Skip to contact</a>
+  <div hidden>
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="m8 10-5 0V5m.3 5A9 9 0 1 1 4 16"/></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 16c-4-.7-6-2-6-4 0-2.6 4.5-5 10-5s10 2.4 10 5-4.5 5-10 5m3-3-3 3 3 3"/><circle cx="12" cy="7" r="2.4" fill="currentColor"/></symbol>
+      <symbol id="mark" viewBox="0 0 36 36">
+        <g fill="currentColor" stroke="none">
+          <circle cx="18" cy="18" r="5.6"/>
+          <circle cx="18" cy="4.8" r="4.1"/><circle cx="18" cy="31.2" r="4.1"/>
+          <circle cx="6.57" cy="11.4" r="4.1"/><circle cx="29.43" cy="11.4" r="4.1"/>
+          <circle cx="6.57" cy="24.6" r="4.1"/><circle cx="29.43" cy="24.6" r="4.1"/>
+        </g>
+        <path d="M18 5v26M6.57 11.4l22.86 13.2M6.57 24.6l22.86-13.2" stroke-width="2.6"/>
+      </symbol>
+    </svg>
+  </div>
+  <header class="page cap">
+    <a href="index.html" class="brand" aria-label="nanoLLM home"><svg aria-hidden="true"><use href="#mark"/></svg>nanoLLM</a>
+    <a href="index.html#repair" class="return"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg>Gallery</a>
+  </header>
+  <main class="page" id="experiment">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><i></i>Static contact</p>
+        <h1>Where it <em>bends.</em></h1>
+      </div>
+      <p>Stop the gears at a peak in shaft force. Let the atoms settle separately or in contact. Which atoms move the most?</p>
+    </div>
+    <noscript>Use JavaScript for the interactive view or <a href="../docs/contact-bending.md">read the study</a>.</noscript>
+    <p id="problem" role="alert" hidden></p>
+    <div id="experiment-body" hidden>
+      <div class="bench">
+        <figure aria-label="Motion of atoms during a static hold">
+          <div id="stage">
+            <div id="scene" class="frame" tabindex="0" role="group" aria-describedby="help" aria-label="Atomic gear pair"></div>
+            <div class="look" role="group" aria-label="Camera">
+              <button type="button" data-camera="pair" aria-pressed="false">Pair</button>
+              <button type="button" data-camera="teeth" aria-pressed="true">Teeth</button>
+              <button type="button" data-camera="section" aria-pressed="false">Slice</button>
+            </div>
+            <div class="lens">
+              <button type="button" id="closer" aria-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              <button type="button" id="wider" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+              <button type="button" id="recenter" aria-label="Reset camera"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+            </div>
+            <div id="ruler"></div>
+            <span id="atoms"></span>
+          </div>
+          <div class="underlay" id="states">
+            <div class="segments" role="group" aria-label="Gear now held in place">
+              <button type="button" data-target="both-34-042">Move 42</button>
+              <button type="button" data-target="ring-94">Ring 94</button>
+            </div>
+            <div class="segments" role="group" aria-label="Displayed coordinates">
+              <button type="button" data-state="separate">Isolated</button>
+              <button type="button" data-state="held">Held</button>
+            </div>
+          </div>
+          <p id="between" class="annotation" aria-live="polite"></p>
+          <div id="legend">
+            <div class="readout"><span>Distance moved · square root scale</span><span>Å</span></div>
+            <div id="ramp"></div>
+            <div id="ticks"></div>
+          </div>
+          <figcaption id="caption"></figcaption>
+          <p id="warning" class="annotation" role="status" hidden></p>
+        </figure>
+        <div class="settings">
+          <div class="choose">
+            <h2>Find a peak</h2>
+            <a id="movie" href="alignment.html">Replay <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <div class="choice">
+            <label for="source">Peak from</label>
+            <select id="source">
+              <option value="both-34-042">Cut 34 · Move 42</option>
+              <option value="ring-94">Ring 94</option>
+            </select>
+          </div>
+          <div class="strip">
+            <span>Alignment</span>
+            <div class="segments" role="group" aria-label="Initial alignment">
+              <button type="button" data-phase="unloaded">Unloaded</button>
+              <button type="button" data-phase="middle">Middle</button>
+            </div>
+          </div>
+          <div class="strip">
+            <span>Motor</span>
+            <div class="segments" role="group" aria-label="Motor direction">
+              <button type="button" data-side="cold_forward">Forward</button>
+              <button type="button" data-side="cold_reverse">Reverse</button>
+            </div>
+          </div>
+          <div class="position-head"><label for="position">Position</label><output for="position" id="current-position"></output></div>
+          <div class="range">
+            <button type="button" id="prev" aria-label="Previous position"><svg aria-hidden="true" class="prev"><use href="#arrow"/></svg></button>
+            <input type="range" id="position" min="0" max="15" value="1" step="1">
+            <button type="button" id="next" aria-label="Next position"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <p id="launch" class="annotation"></p>
+          <h2 id="current-gear"></h2>
+          <div id="details-now" aria-live="polite" aria-atomic="true">
+            <p id="unavailable" hidden></p>
+            <dl id="metrics">
+              <div><dt>Isolated support force</dt><dd id="frozen"></dd></div>
+              <div><dt>Held support force</dt><dd id="force"></dd></div>
+              <div><dt>RMS carbon shift</dt><dd id="rms"></dd></div>
+              <div><dt>Largest carbon shift<small id="location"></small></dt><dd id="shift"></dd></div>
+              <div><dt>Excess energy</dt><dd id="energy"></dd></div>
+            </dl>
+          </div>
+          <button type="button" id="download"><svg aria-hidden="true"><use href="#save"/></svg>Get atom shifts <span>CSV</span></button>
+        </div>
+      </div>
+      <section id="compare">
+        <div>
+          <p class="eyebrow"><i></i>Side by side</p>
+          <h2>Same <em>angles.</em></h2>
+          <p>The gears share a tooth pattern but have different interiors. Both columns use the shaft angles from the same instant of the selected launch.</p>
+          <p id="paired" class="annotation"></p>
+          <p class="annotation">Both gears contribute to excess energy. A negative value means the shapes separated after the hold have less energy than the isolated reference.</p>
+        </div>
+        <div>
+          <table>
+            <caption>Static holds at the selected peak</caption>
+            <thead><tr><th scope="col">Measurement</th><th scope="col">Move 42</th><th scope="col">Ring 94</th></tr></thead>
+            <tbody id="measures"></tbody>
+          </table>
+          <p class="annotation">The first two rows use frozen coordinates. The third lets the teeth settle in contact. Carbon shifts refer to the larger gear. A dash means a measurement failed a check.</p>
+        </div>
+      </section>
+      <section id="details">
+        <div>
+          <h3>What was held?</h3>
+          <p>The launch uses rigid gears. We take its first 672 ps and find the largest force in the finer run. For <strong>Held</strong> we start from that drawing, fix the hubs and let the rest settle. This static force cannot tell us the impact force while turning.</p>
+        </div>
+        <div>
+          <h3>What does the color mean?</h3>
+          <p>Even a gear on its own can change shape. We first let each gear settle far from its partner. We put those shapes at the selected angles for <strong>Isolated</strong>. Color shows the distance between the two final positions of each atom.</p>
+        </div>
+        <div>
+          <h3>Where is the largest shift?</h3>
+          <p id="help">Choose <strong>Slice</strong> to center on the reference site of the most displaced carbon in the large gear. Drag or use the arrow keys to turn the view. Use + or − to zoom and Home to reset. The shifts are shown at their actual scale.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="page">
+    <p>nanoLLM · Simulated machines based on Tom Moore’s Diamond Machine Parts.</p>
+    <a href="../docs/contact-bending.md">Study</a>
+    <a href="../docs/contact-preparation.md">Preparation</a>
+    <a href="../docs/gallery-deflection.md">Display method</a>
+    <a href="https://huggingface.co/datasets/nicktitterton/atompile/tree/peak-contacts">AtomPile</a>
+  </footer>
+</body>
+</html>

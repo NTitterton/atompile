@@ -442,6 +442,8 @@ def test_offline(browser, root, data, film, software):
         page.wait_for_selector("#bar-length[style]")
         assert page.evaluate("typeof window.nanoAlignment === 'undefined'")
         assert page.locator('a[href="alignment.html"]').count() == 1
+        assert page.evaluate("typeof window.nanoBending === 'undefined'")
+        assert page.locator('a[href="deflection.html"]').count() == 1
         if not software:
             geometry(page, data, film)
             grading(page, data)

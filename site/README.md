@@ -25,6 +25,12 @@ There are two [forward launches](../docs/gallery-motion.md) on each of 25 measur
 
 Every numbered position has a circle for a pass or a diamond for a failure. Select a different condition to see the same instant, to the nearest stored sample. The movie follows the 1.25 fs calculation. **Get this launch** downloads the decoded time, both angles, the magnitude of the support force and the grades at both integration steps. See [how we checked the samples](../docs/gallery-alignment.md).
 
+## Follow a single carbon
+
+Open [deflection.html](deflection.html) in the current checkout. The starting view picks a force peak from Move 42 and puts Ring 94 on the same shaft. Try **Slice**, then switch between **Isolated** and **Held**. The circle marks the reference position of the follower carbon with the largest displacement. **Move 42** changes the interior and centers the slice on its own most displaced carbon. For a shared view of both gears use **Teeth** or **Pair**.
+
+**Get atom shifts** downloads a CSV for every site in the pair. The two configurations are separate static calculations. Colors show the same displacement in each view. **Replay** opens the rigid launch at the exact pose. [How to read the comparison](../docs/gallery-deflection.md) explains the limits, missing holds, color scale and precision.
+
 ## Which drawings are included?
 
 | Study | Pairs | What to compare |
@@ -56,9 +62,9 @@ python scripts/build_gallery.py gallery.zip
 python scripts/build_gallery.py gallery.zip --verify
 ```
 
-To verify this particular preview, use the [published checksum](https://github.com/NTitterton/atompile/releases/download/gallery-20261231/SHA256SUMS). To reproduce it from source, use the [exact checkout](https://github.com/NTitterton/atompile/tree/3e62e47c40ef517032b363c55b2df6c59d341eb4) and pass `--revision 3e62e47c40ef517032b363c55b2df6c59d341eb4` to both commands.
+To verify the original alignment preview, use the [published checksum](https://github.com/NTitterton/atompile/releases/download/gallery-20261231/SHA256SUMS). To reproduce it from source, use the [exact checkout](https://github.com/NTitterton/atompile/tree/3e62e47c40ef517032b363c55b2df6c59d341eb4) and pass `--revision 3e62e47c40ef517032b363c55b2df6c59d341eb4` to both commands.
 
-The [packager](../scripts/build_gallery.py) includes the main gallery, the alignment comparison, 16 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py` and `python scripts/check_alignment.py`. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
+The [packager](../scripts/build_gallery.py) includes the main gallery, the alignment and displacement comparisons, 16 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py` and `python scripts/check_deflection.py`. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
 
 ## Rebuild the drawings
 
@@ -68,7 +74,7 @@ Use the [reference CAD and build environment](../AGENTS.md#checks), including th
 python scripts/workshop/gallery.py --check
 python scripts/workshop/gallery_repairs.py validate
 python -m pytest -q tests/test_gallery.py tests/test_build_gallery.py \
-    tests/test_gallery_motion.py tests/test_gallery_repairs.py tests/test_gallery_alignment.py
+    tests/test_gallery_motion.py tests/test_gallery_repairs.py tests/test_gallery_alignment.py tests/test_gallery_deflection.py
 ```
 
 The drawings derive from [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3) by Tom Moore. Retain the [MIT notice](../third_party/Diamond_Machine_Parts.LICENSE). New measurements and annotations © 2026 Nick Titterton, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code under [MIT](../LICENSE). Keep the [source terms](../NOTICE.md) with any copy.

@@ -284,6 +284,9 @@
     const title=$("drawing").selectedOptions[0].textContent;
     $("scene").setAttribute("aria-label",title+" from position "+position+". Drag to turn the drawing.");
     intervalPanels();
+    const hasContact=m==="middle" || m==="unloaded";
+    $("bend").hidden=!hasContact;
+    if(hasContact) $("hold").href="deflection.html#"+key(draw,position,side,m)+"/"+draw;
 
     const closest=frames.reduce((j,row,i)=>Math.abs(previous-row[0])<Math.abs(previous-frames[j][0]) ? i : j,0);
     project=null;
@@ -295,7 +298,9 @@
     }
   }
   function restore() {
-    const found=book.get(location.hash.slice(1));
+    const path=location.hash.slice(1);
+    const visit=path.endsWith("/first-peak");
+    const found=book.get(visit ? path.slice(0,-"/first-peak".length) : path);
     if(!found)return false;
     const parts=found.setting.split("-");
     draw=found.drawing;
@@ -304,6 +309,7 @@
     phase=parts[0];
     error=parts[1]||"exact";
     change(false);
+    if(visit) go(frames.find(f=>f[0]===value(trial,fine)[0].peak_ps));
     return true;
   }
   function download() {

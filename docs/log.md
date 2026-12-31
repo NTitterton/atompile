@@ -5565,3 +5565,7 @@ Published [Peak Contacts](https://huggingface.co/datasets/nicktitterton/atompile
 ## 2026-12-31 · Prepared contacts before allowing the atoms to yield
 
 Verified 238 independent force calculations and 211 complete triples. The initial shape comparison already accounts for 98.1% of the mean drop on 28 Middle poses of Move 42 and 95.7% on 27 Unloaded poses. The 18 excluded preparations include 13 below the reactive cutoff. The alternate minimization starts from eligible cases only.
+
+## 2026-12-31 · Follow a carbon at the same shaft angles
+
+The [new contact view](gallery-deflection.md) compares 227 usable holds, flags 29 missing ones and marks the 18 isolated placements too close for a force reading. The Spark checked all 3,377,412 displacement vectors in WebGL and the software renderer and verified two complete atom exports. All 19 pages loaded offline. Replaying a contact takes the reader to the first peak in the original launch. The 46 focused checks passed.
