@@ -5849,3 +5849,7 @@ Before opening the new measurements we exercised the grade computation, calibrat
 ## 2026-12-31 · Recover motor commands from 3,081 histories
 
 The 25-file Startup Readings candidate includes 45,801 atoms, 3,072 measured launches and nine calibration runs. The data reader reconstructed all 519,168 practice intervals and checked every motor decision. The transferred copy has the same digest as the Spark build. The 78 related tests passed.
+
+## 2026-12-31 · Compare work per unit mass on four gear pairs
+
+Pinned [Common Drive](common-drive.md) before its placement search. Matched both intact atom and bond signatures to the original S8 and H16 drawings on the Spark. Give all four designs 39 placements and the same motor. Reserve odd positions from that search. Require all 16 of those launches at both time steps and higher work per kDa for a primary win. The 96-start spacing check and the fixed motor control are separate comparisons. The earlier motor results were available when choosing this test.

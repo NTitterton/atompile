@@ -1,0 +1,182 @@
+{
+  "version": "common-drive-1",
+  "sources": {
+    "configs/five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "configs/startup-feedback.json": "5f3f84284aeeed64d3cf488e95f8e9ce6c62f9550d2d43ecab97e547ac7749a5",
+    "configs/sparse-feedback.json": "9dcf0a057a541f96d14f2cbfac6e6fee5293ab535f31bb213752aa5fef32e00e",
+    "configs/prepared-feedback.json": "d774ea66226ad8899a687208d2e76f40e50950c8a890ebb892e2eeb3fcfe0555",
+    "configs/shaft-spacing.json": "1a0e8c059718da40c46c8fd908bc63a6dcb76a435dbb4e3b751908e7cb3a9fb6",
+    "configs/start-angle.json": "c5276dcc4ba8caf063ea8cd769801909044978b6c5b5126297d064dac9be80e4",
+    "reports/start-angle-plan.json": "8e67b1bedbf3d0ba6fd9b83025e73efbd27b404b5a771fa33370e61a90f868ae",
+    "reports/sparse-feedback.json": "73588365292e23057aeef3f3da74527632ede892698c0da6465da75cc8a1bc65",
+    "reports/startup-feedback.json": "c55d9a509fa79bee392febde41a82cb88d681a5059ea2b6a2f84ffce88e4f153",
+    "reports/trim-exchange.json": "e38387a55dc30857dc37c1edd7a01cd469f2289c80e181134f2c0b1f9e1a9f91",
+    "reports/service-motion.json": "edf65014034caa798536b23b84a943f59b6cbceae1afba664718326c6054fd57",
+    "src/nanollm/gears/parts.py": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750",
+    "src/atompile/brake.py": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+    "src/nanollm/transmission/governor.c": "8800ac439f06b9e160378618e0ec1e5304083c58126fe3ea05b9a76bc66a202f",
+    "src/nanollm/transmission/governor.py": "90c09480922d579e37dac21a4669519a8012be498f150cea55d8e904f78cf3fa",
+    "src/nanollm/workshop/prepared_feedback.py": "e03d8bf670b8d3115af682abd56ec8febaa2a5fd33d7b1a6de1c09d21a18f3e7",
+    "src/nanollm/workshop/sparse_feedback.py": "f004bc8869f7574ecc01717cbd6e3ae8950935c9dc5ba9eb5d952e0afab9bbd1",
+    "src/atompile/prepared_feedback.py": "30e6e71eb7b24840f0ad22651e48c3342e3f3d2222018e68362e552d1159855a",
+    "src/atompile/sparse_feedback.py": "e51cb3d95b233c7d464825775be93e8b8bea59849608d20e892e8374f022bd7b",
+    "reports/sparse-feedback.json.gz": "868703f9e4f553c4e6ca6c657f8db8d5492341e311ede832885827fecaaedcbf",
+    "scripts/workshop/sparse_feedback.py": "062e53913984bd2f295fb112e01849fc3a6d6728df50bed7137dcc8781c91324",
+    "scripts/workshop/startup_feedback.py": "07c9a1a04b3d5ce67409e109c83ded2b3179c71a9d13d498678539be2482529e",
+    "src/nanollm/gears/dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+    "src/nanollm/gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+    "src/nanollm/workshop/five_loads.py": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8",
+    "src/nanollm/workshop/prepared_launch.py": "1c6b0cb4c3a46e1d7500ef39e46572f172962600d0c44857c543e0cb6822ebdb",
+    "src/nanollm/workshop/start_angle.py": "1a46d5108730530bc0bf9535f97d3932500ce9049573a815ad0a7e22f663b261",
+    "src/nanollm/workshop/angle_tolerance.py": "990058dbe0dfcb138459ec023f4e37f42dde1e4a475768d315b6282424a1d7e1",
+    "src/atompile/angle_tolerance.py": "5c591bab6552788b62d055d12fe9040de8814f37aa90df19881a22e236ffe07b",
+    "src/atompile/start_angle.py": "df121ee3c8e284d1b232bf3a41b451ea8fe6fadba672170f8a8b123bf701f7b1",
+    "src/atompile/startup_feedback.py": "f1223a6e5fd502393becd16adf5623dd538e5adb3192129086a5423fb4202339",
+    "src/nanollm/workshop/startup_feedback.py": "3c1d9dcfa2033fae5fb3d86a67f7a1fae59787f5a3c2b6ec06d8c89b4d228821",
+    "src/nanollm/workshop/torque_rise.py": "33560a66d2a2505c0638617c1d0e80c54befde77def2df2f5808c64b384dc51d",
+    "src/nanollm/transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+    "reports/five-loads-plan.json": "e0e188b217c456f534359af284c4f7939e6f73307d3a6f669fb3ba3eb56ade42"
+  },
+  "driver": {
+    "signature": "8dda0809d3ba7930da08205a4c0b26ef0898ab212f22cf4f033f421a90fe8954",
+    "atoms": 4518
+  },
+  "drawings": [
+    "intact",
+    "shims",
+    "ring-94",
+    "both-34-042"
+  ],
+  "followers": {
+    "intact": {
+      "signature": "77809178b14bb9579765533a94529e09a2e508d1d0582a2674f52418671badb5",
+      "atoms": 11882,
+      "pair_mDa": 141525280
+    },
+    "shims": {
+      "signature": "211b30f74c990ecaeb6a47c961b22bbf40f8d80e40a893c986c9d84e7bb3d910",
+      "atoms": 11274,
+      "pair_mDa": 136335168
+    },
+    "ring-94": {
+      "signature": "7687dd7b78c6fa41c4a03bdb5f7856c2513ef8d8dbac0eb974884ed2fd2731ab",
+      "atoms": 10596,
+      "pair_mDa": 127773596
+    },
+    "both-34-042": {
+      "signature": "7a77ce8337bc6de38407b4ac342471da7bbc52b9d02190d4df4b3677feb149b0",
+      "atoms": 10127,
+      "pair_mDa": 122294479
+    }
+  },
+  "spans_A": [
+    78,
+    79,
+    80,
+    80.5,
+    81,
+    81.5,
+    82,
+    82.5,
+    83,
+    83.5,
+    84,
+    85,
+    86
+  ],
+  "axial_A": [
+    -5.75,
+    0,
+    5.75
+  ],
+  "reference_A": [
+    81.5,
+    -5.75
+  ],
+  "calibration": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "test": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15
+  ],
+  "start": [
+    "cold_forward",
+    "cold_reverse"
+  ],
+  "seat": "unloaded",
+  "motor_pN_nm": 535,
+  "brake_rating_pN_nm": 1070,
+  "window_ps": 672,
+  "supply_eV_per_window": 80,
+  "update_ps": 2,
+  "handoff_ps": 84,
+  "step_fs": [
+    5,
+    1.25
+  ],
+  "windows": [
+    1,
+    3
+  ],
+  "calibration_step_fs": 5,
+  "order": [
+    "most_passes",
+    "most_two_way",
+    "most_work_zero_failures",
+    "least_squared_displacement",
+    "smallest_span",
+    "least_axial"
+  ],
+  "profiles": {
+    "chosen": [
+      0,
+      "every2"
+    ],
+    "minus": [
+      -0.25,
+      "every2"
+    ],
+    "plus": [
+      0.25,
+      "every2"
+    ],
+    "step": [
+      0,
+      "step"
+    ]
+  },
+  "primary": [
+    "both-34-042",
+    "intact"
+  ],
+  "measure": "mean_floor_eV_per_window_per_kDa_zero_failures",
+  "require_full_primary": 16,
+  "require_full_robust": 96,
+  "traversals": 2,
+  "attempts_per_traversal": [
+    2496,
+    1024
+  ],
+  "max_trajectory_steps": [
+    335462400,
+    1032192000
+  ],
+  "max_controller_steps": [
+    41932800,
+    32256000
+  ]
+}
