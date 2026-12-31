@@ -108,3 +108,18 @@ TRAINING=$(single_hash reports/inspection-training.json)
 ```
 
 Use `record` for a fresh receipt. No fine-tuning targets or estimates depend on the new drawing list. The resulting weights are ineligible for held-out evaluation on Preserve.
+
+## What the model reads
+
+Each example contains the complete 16-digit drawing and 128 launch readings in one GPT-OSS context. No training prompt includes another gear's results, an alternative's outcome or a proposed answer. A query such as `Q03 2 00212222=` repeats the current cut at tooth 3 and the eight start readings at opening 3. Both are available before the digit prediction. The designer interprets its digit as a replacement, the tester as a launch condition.
+
+Each of 16 queries accepts a single digit from 0 to 7. Only three digits per tooth are legal for design. For inspection, the original must pass at that opening and condition. [The encoder](../src/nanollm/workshop/inspection_prompts.py) checked all eight continuations at every query on all 2,560 training drafts in forward and reverse group order. The [token record](../reports/inspection-tokens.json) covers 965,120 non-padding tokens and 327,680 continuation checks per pass. Each context uses 377 of 384 positions.
+
+Point `CHECKPOINTS` at the [local model directory](training.md). Only the tokenizer is needed for this check.
+
+```sh
+python scripts/workshop/inspection_prompts.py verify --training "$TRAINING" --checkpoints "$CHECKPOINTS"
+TOKENS=$(single_hash reports/inspection-tokens.json)
+```
+
+To reproduce the original token record from the training input receipt, run `record` before `verify`.

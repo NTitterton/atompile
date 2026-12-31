@@ -5745,3 +5745,7 @@ Grouped 122,880 proposals by draft across eight folds. Two separate construction
 ## 2026-12-31 · Release Centered Players for independent use
 
 Published [Centered Players](https://huggingface.co/nicktitterton/nanollm/tree/centered-players) as a research edition. The Spark fetched the public archive without credentials, matched the 56 manifest entries and reconstructed the optimizer traces, the aggregate results and the archived predictions. The guide checks passed for all 978 splits at desktop and phone widths. We keep this edition for comparison because the centered correction trailed the earlier method.
+
+## 2026-12-31 · Fix the GPT-OSS inputs for every historical gear
+
+Validated 40,960 query locations and 327,680 possible continuations in both group orders. All 2,560 training cases fit in 377 tokens before padding. An earlier separator merged across markers, so we replaced it before training.
