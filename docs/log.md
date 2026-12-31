@@ -5365,3 +5365,7 @@ Revising the geometric ranking changed 39 of the 128 decisions relative to keepi
 ## 2026-12-31 · The nearby pair advantage survived both smaller timesteps
 
 The two shorter timesteps disagreed on 3,992 starts across 1,430 drawings despite just four passes separating their totals. [Requiring success on both](neighbor-repairs.md#which-repairs-worked-at-both-shorter-steps) put the nearby-pair estimate 340 starts ahead of the table. Self-play trailed the estimate by 18. Both traversals agreed, 366,080 launches each. Thirteen checks passed on the Spark.
+
+## 2026-12-31 · The second turn brought the search to 982 drawings
+
+Both traversals agreed on all 59,008 starts for the 461 [second repairs](../reports/three-repairs-starts-2.json). Each player will see only the installed drawing and its observed outcomes when choosing a third edit. Forty-four checks passed with the last turn pending.
