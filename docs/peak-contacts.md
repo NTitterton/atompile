@@ -38,6 +38,44 @@ All cutoffs appear in the protocol. The [scorer](../src/atompile/peak_contacts.p
 
 For the [fixed-hub control](../reports/peak-control.json) we took the unthinned assembly with tooth mask 963 at 0.125 driver pitch from the [earlier rigid seat](loaded-mesh.md#does-the-calibration-agree). The pair has 15,792 atoms. It first had a rigid reaction of 0.217817 nN and reached 0.145919 nN after relaxation. The final mobile force norm was 0.0000009506 eV/Å. The force from energy differences agreed within 0.0000015 nN and the two holding moments within 0.00065 pN nm. The second run returned identical coordinates and force digests. We exclude this calibration from the peak comparison.
 
+## Did the alignment advantage survive relaxation?
+
+**The mean reversed sign on the subset we could match.** On Move 42 the middle alignment had the smaller rigid peak on average. After relaxation the mean force at those peak angles was slightly larger for Middle. The result covers 26 of the 32 position and direction pairs. We cannot give the planned 32-pair comparison for either gear.
+
+All forces below are in nN. Take Unloaded minus Middle. A positive difference favors Middle. The rigid rows marked “matched” restrict the original rigid results to the pairs used in the very next row. The count in the last column shows how often Middle gave the smaller force.
+
+| Gear and measurement | Pairs | Unloaded mean | Middle mean | Mean difference | Middle smaller |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Move 42, rigid | 32 | 6.707 | 5.252 | +1.455 | 17 |
+| Move 42, rigid matched | 26 | 5.935 | 5.204 | +0.731 | 11 |
+| Move 42, held | 26 | 0.130 | 0.175 | −0.045 | 7 |
+| Ring 94, rigid | 32 | 6.851 | 5.592 | +1.258 | 16 |
+| Ring 94, rigid matched | 24 | 6.164 | 5.449 | +0.715 | 10 |
+| Ring 94, held | 24 | 0.156 | 0.185 | −0.030 | 9 |
+
+The six missing pairs on Move 42 all had rigid Unloaded peaks between **9.38 and 10.79 nN**. Five failed the initial spacing check and one Middle optimization stopped. These omissions remove several large benefits of Middle from the paired rigid mean. The remaining rigid comparison is sensitive to the large peaks too. Middle had the lower mean even though it won just 11 of 26 comparisons. For the held cases the median difference was −0.074 nN, with individual values from −0.170 to +0.138.
+
+Relaxation reduced the force at **every one of the 114 valid poses** where the original drawing supplied its own peak. The largest change of any site from the drawing reached 3.017 Å. A cut surface can settle by itself. The [isolated rotor comparison](contact-bending.md) measures which shifts remain after accounting for that effect.
+
+## Did the lighter interior reduce the reaction at the same angles?
+
+**It depended on the pose.** Each row compares the two interiors with exactly the same hub angles. Differences are now Move 42 minus Ring 94. A negative value favors the lighter repair. Even the largest mean advantage, 0.0129 nN, came in a group where the lighter gear had a smaller force only 13 times in 31 pairs.
+
+| Source of the angles | Pairs | Mean difference, nN | Median, nN | Range, nN | Move 42 smaller |
+| --- | ---: | ---: | ---: | --- | ---: |
+| Move 42, Unloaded | 25 | −0.0017 | −0.0014 | −0.1694 to +0.0684 | 14 |
+| Move 42, Middle | 31 | −0.0129 | +0.0017 | −0.1480 to +0.1198 | 13 |
+| Ring 94, Unloaded | 26 | +0.0024 | +0.0029 | −0.1497 to +0.0970 | 11 |
+| Ring 94, Middle | 29 | −0.0023 | +0.0089 | −0.1482 to +0.1367 | 8 |
+
+None of the four groups had all 32 pairs. See the [matched IDs and individual differences](../reports/peak-contacts.json) and [solver records](../reports/peak-contacts.json.gz).
+
+## Which holds passed the checks?
+
+The Spark repeated the **256 attempts** in reverse order. The 251 completed poses reproduced the same coordinates and force components byte for byte. The optimizer stopped on five cases with an excessive displacement or invalid coordinates. Another 24 started with a separation below 0.68 pair diameters. That left **227 usable holds**. All 24 spacing flags came from 12 rigid peaks applied to two interiors.
+
+At the 251 endpoints the largest discrepancy in support force against the independent pair sum was below 4.6 × 10⁻¹³ nN. The largest discrepancy in the energy derivative was below 0.0000072 nN in force and 0.00212 pN nm in moment. No original bond was missing under the neighbor test, and no extra neighbor lay inside the inner cutoff. The static energy decrease on the accepted poses ranged from 342.47 to 377.38 eV for the two rotors together. That includes the strain already present in the initial coordinates.
+
 ## Inspect a held contact
 
 The AtomPile edition is in preparation. These examples need the completed archive. Read just `contacts / practice` for the 256 holds. A row identifies the drawing that provided the **peak angles** (`source`) and the drawing that **flexed** (`drawing`). Consecutive rows with the same `peak_id` share both angles and the rigid reaction. Compare them to isolate the effect of the interior. To compare starting methods on the original drawing, restrict the rows to `source == drawing` and match both position and direction.

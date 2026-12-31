@@ -5509,3 +5509,7 @@ Registered the [separated-gear comparison](contact-bending.md) before looking at
 ## 2026-12-31 · Check carbon shifts and the energy balance
 
 Added the [reference solver and checks](contact-bending.md#repeat-the-comparison). Six focused tests covered the axes, signed differences, the effect of a missing pair and energy and force checks. Two full-record tests await the measurements. The protocol and inputs stay fixed. The new calculations use the Peak Contacts tables after their independent force audit.
+
+## 2026-12-31 · Recheck every peak with flexible teeth
+
+For [Move 42](peak-contacts.md#did-the-alignment-advantage-survive-relaxation) the mean rigid advantage of the middle alignment became a small disadvantage after relaxation at the measured angles. Only 26 of 32 comparisons survived. The six missing pairs all had large rigid peaks. Across both interiors and all attempts, the Spark repeated 251 endpoints byte for byte. Five optimizations stopped and 24 other poses failed the initial spacing check. All 25 focused tests passed. We left the moving launch scores unchanged.
