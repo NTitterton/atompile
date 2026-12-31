@@ -3,6 +3,7 @@
 import argparse
 
 from atompile import repair_centering as diagnostic
+from atompile import repair_diagnostic as scoring
 from atompile.fetch import digest
 
 
@@ -19,7 +20,7 @@ def main():
         p.error("Provide both published digests for grading only")
     if out.is_symlink() or out.exists() == fresh:
         p.error("Use a fresh output path or verify an existing file")
-    data = diagnostic.score(a.proposals, a.reference) if report else diagnostic.submission()[0]
+    data = scoring.score(a.proposals, a.reference) if report else diagnostic.submission()[0]
     raw = diagnostic.grade.encode(data)
     if fresh:
         with out.open("xb") as f:

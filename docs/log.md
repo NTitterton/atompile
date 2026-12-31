@@ -5337,3 +5337,7 @@ Two passes through [24,576 proposed edits](neighbor-repairs.md#did-nearby-teeth-
 ## 2026-12-31 · Add an answer-free supplement for the new gear panel
 
 The [512-question supplement](neighbor-repairs.md#play-the-512-follow-up-questions) uses the original Launch rules. The 429,568-byte export matched when graded from source, the archived 1.0.0 wheel and the standalone zipapp. All three reproduced 86 score rows and counted 511 missing answers in the partial submission check. Ten focused tests passed and one needs a separate original training table. The frozen 1.0.0 assets remain unchanged.
+
+## 2026-12-31 · A wider range of corrections did not improve the score
+
+The first audit stopped because the diagnostic picked the first fallback maximum, while the main grader broke ties on signed gain, worst condition and reserve. [The corrected diagnostic](neighbor-repairs.md#did-removing-the-common-offset-help) records both. Different hindsight endpoints on 120 drawings left the ceiling at 3,087, with every submitted score unchanged. Centering only at inference shifted 69 self-play choices and reduced retained gains by 22. The paired interval included zero. Seventeen checks passed on the Spark.

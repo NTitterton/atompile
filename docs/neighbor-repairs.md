@@ -131,6 +131,24 @@ The combined self-play policy kept 423 repairs. Of those, **397 also broke a pre
 
 In hindsight, 509 drafts had some improvement available and 212 had multiple best edits. The best of 48 choices would have gained 3,087 starts in total. Nearby pairs found 62.2% of that gain. Uniform random choices have an expected gain of 713.15 starts with fallback, averaged over the complete set of 24,576 alternatives. The hindsight rule can see those measurements. A prospective designer sees only the unedited gear’s report.
 
+## Did removing the common offset help?
+
+Changing only the final readout made more choices differ. It did not improve the observed count of passing starts for any ensemble. The [diagnostic](../reports/repair-centering.json) uses the original 20 fs grid only. These are additional starts retained after rejecting unhelpful submissions.
+
+| Correction after training | Original readout | Subtract mean | Subtract mean with shifted reports |
+| --- | ---: | ---: | ---: |
+| Supervised | 1,880 | 1,874 | 1,868 |
+| Uniform tester | 1,919 | 1,892 | 1,889 |
+| Self-play | 1,922 | 1,900 | 1,897 |
+
+The self-play ensemble changed 69 choices. Compared with its original readout, it gained on 22 drafts, tied on 457 and lost on 33. Its mean difference was −0.043 starts with a paired 95% interval of −0.113 to 0.027. Combining the right report with the centered scores gained three more starts than using the shifted report. We saw no clear advantage from either change.
+
+The one-start restriction still left room for improvement. Perfect hindsight among the 2,517 eligible edits would have given **2,668 starts**, 749 more than the geometric rule and 419 below the unrestricted ceiling. This is an optimistic bound on the allowed set. It assumes a player can identify the best of the remaining edits.
+
+[Three Repairs](three-repairs.md) asks a separate question. It subtracts the offset during training, evaluates on new drafts and lets each player try three times. Its protocol was already fixed before we read the grades above.
+
+**Audit of ties.** The first diagnostic used the earliest maximum after fallback for its hindsight row. The main study [breaks ties](../src/atompile/launch_repair.py) on signed gain, worst condition, reserve and index, in that order. On 120 drafts these rules selected different endpoints. On three of them even the signed result differed. Both gave 3,087 starts with fallback. The [diagnostic grader](../src/atompile/repair_diagnostic.py) keeps the first-maximum totals for comparison and reconstructs the main hindsight row. All submitted actions, reported gains and training inputs stayed fixed. Use the command above for scoring. The original diagnostic source remains frozen because it also defines the exact readout for the next experiment.
+
 ## Reproduce the experiment
 
 Use a source checkout for this study. The [training-only program](../scripts/workshop/tooth_neighbors.py) fits on the compressed [original training records](../reports/launch-training.json.gz). Optionally, pass `--train-parquet` and the path to the [single public training table](https://huggingface.co/datasets/nicktitterton/atompile/resolve/start-repairs/data/trials/train/trials-train.parquet) to check every action and signed target a second way. The [fit report](../reports/tooth-neighbors.json) includes all four sets of coefficients. Read the weights as integers scaled by 10⁸.

@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from atompile import repair_centering as c
+from atompile import repair_diagnostic as d
 
 
 def test_relative_logits():
@@ -98,7 +99,25 @@ def test_saved_diagnostic():
 def test_saved_result():
     if not c.OUT.exists():
         pytest.skip("Awaiting the paired results")
-    result = c.score(c.digest(c.PLAN), c.digest(c.grade.OUT))
+    result = d.score(c.digest(c.PLAN), c.digest(c.grade.OUT))
     assert c.grade.encode(result) == c.OUT.read_bytes()
     values = result["methods"]
     assert values["neighbors"]["gain"] <= values["available"]["gain"] <= values["best"]["gain"]
+
+
+def test_tied_edits_and_signed_ceiling():
+    # Equal zero gain after fallback hides a worse signed edit. A positive
+    # tie can recover the same count with different conditions or reserves.
+    def row(mask, reserve=0):
+        return c.game.screen.Outcome(mask, reserve, "0" * 64)
+
+    starts = [[row(3)], [row(1)]]
+    options = [[row(0), row(3), *([row(1)] * 46)], [row(3), row(5, 5), *([row(0)] * 46)]]
+    totals, ties = d.hindsight(starts, options)
+    assert ties["different_actions"] == 2
+    assert ties["different_signed_gains"] == 1
+    assert ties["first_maximum"]["gain"] == totals["gain"] == 1
+    assert ties["first_maximum"]["raw"] == -1 and totals["raw"] == 1
+    assert totals["accepted_by_type"] != ties["first_maximum"]["accepted_by_type"]
+    with pytest.raises(ValueError):
+        d.hindsight(starts, [options[0][:-1], options[1]])
