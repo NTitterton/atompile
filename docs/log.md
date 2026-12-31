@@ -5821,3 +5821,7 @@ The new AtomBench transfer questions cover 2,048 drafts and 98,304 possible edit
 ## 2026-12-31 · Separate predicting a load from ranking a wheel
 
 Eight Signs will use 704 archived signs at 88 combinations of wheel and torque, train a GPT-OSS-120B forecaster and inspector, and predict 1,568 tests on 196 new wheels. The primary comparison is probability error against fitted logistic regression. No outcomes from these 196 wheels have been collected yet.
+
+## 2026-12-31 · Identify the force measurements available for training
+
+The sign archive has 491 passes and 213 failures on the historical tests. Every one of the 196 test rows has estimates only. The Spark verified all original nominations and compared the logistic coefficients under a reversed training order. No new force files enter this stage.

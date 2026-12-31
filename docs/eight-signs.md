@@ -35,3 +35,16 @@ The 88 training examples include repeated levels on one gear. The 196 new drawin
 4. **Keep the controls.** Train an equal-length branch against the frozen supervised opponents. Compare with the initial curve, the hard twist limit, the historical frequency, a fitted logistic model, the unchanged GPT-OSS model and both supervised players. Three seeds and four cyclic presentations per case give one mean probability per physical sign.
 
 The experiment predicts static test outcomes. It cannot establish that a gear will start, run efficiently, survive heating or be possible to fabricate.
+
+## Recreate the examples
+
+The [inputs](../reports/sign-examples.json) contain 491 passes and 213 failures in training. The other rows contain estimates only. There are **5, 35, 77 and 79** new drawings with one through four cuts respectively. The [reader](../src/atompile/eight_signs.py) checks that every earlier study outside Four Cuts has different masses. For the 11 Four Cuts training wheels it compares the exact set of removed carbon indices by digest, checks the original spring forecasts and excludes the wheels from evaluation. Each of the 207 deletion sets is distinct.
+
+Use the [project environment](../AGENTS.md#checks). From the project root run
+
+```sh
+python scripts/workshop/eight_signs.py check
+python -m pytest -q tests/test_eight_signs.py tests/test_sign_models.py
+```
+
+Use `record` in place of `check` to extract a missing file. The [statistical control](../src/atompile/sign_models.py) fits one logistic model to all 704 signs. It uses the distance to the nearer twist limit, the mean and worst distances on the same wheel, total mass, applied torque, eight indicators for the sign and eight interactions between the sign and the distance. A unit squared-norm penalty applies to slopes only. We checked that reversing the training rows changes no coefficient by more than 10⁻⁸. All controls read the same angles rounded to millionths of a degree.
