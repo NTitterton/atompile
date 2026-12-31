@@ -1,0 +1,21 @@
+{
+  "model": "6ec4c3a61d940fced31a461b7d5ecf714d7f2682cfd3b75a0b9a7dfc1b583d81",
+  "choices": "f207e32b6c7ae3a99fd6149b6a332974e6e63c1fa86d8ddc3eb612f4e3765e37",
+  "cases": {
+    "observed": {
+      "prefix": "6ae5758971dfc592b8c2ef68fdd116d8d6998ba92b8109e418ffe56d183d1a35",
+      "inputs": "dfb856c9c6c205030a7188bb716e3a7ce4facefe436e16edadf40cab72ae967c",
+      "questions": 512
+    },
+    "swapped": {
+      "prefix": "3aa9c87ec1b8ddc12c75bf13b846b6a850adb0a215791a99adf926b16e62c3e6",
+      "inputs": "75aaf685e53bf1415f1585a23c185f47c01cbcc6e784414123e8eeee851ad489",
+      "questions": 512
+    }
+  },
+  "predictions": 13312,
+  "logits": 688128,
+  "example": "05d9b8943feb81aed896ee7d8d98ffaa18eb4b17ca28c2af718195b9ec212910",
+  "package": "28135f2c3d9a45ae459e54373262baa9644f739d94248458cd9426f63acfb2dc",
+  "script": "034e08614afdfca494382ad858cafd432f23535aeaa33ed72407b024d980a9a7"
+}

@@ -5709,3 +5709,7 @@ Published [Prepared Contacts](https://huggingface.co/datasets/nicktitterton/atom
 ## 2026-12-31 · Match the original driver moment after registration
 
 A control at position 2 changed in the last bits when the new code computed inertia before rotating the driver. The historical code used the indexed coordinates. Restoring that order for every moment including both numerical controls reproduced all 32 reference histories on the Spark. The 54 focused tests passed. Two report checks await the measurements.
+
+## 2026-12-31 · Replay every saved Neighbor Players decision
+
+The Spark loaded the 12 released GPT-OSS-120B adapters and original model for both the observed and shifted reports. Two complete passes agreed with the saved 13,312 predictions and 688,128 raw scores. The model archive contains 50 files and 34,946,758 bytes. All 58 focused tests passed.
