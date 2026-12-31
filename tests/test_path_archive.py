@@ -42,10 +42,11 @@ def test_without_refinement(tmp_path):
         ("requests", "test", inputs, p.prior.REQUEST),
         ("attempts", "test", n.attempt_rows(drafts, routes, seen), p.ATTEMPT),
         ("outcomes", "screen", p.screens(), p.OBSERVATION),
-        ("predictions", "observed", p.predictions(d), p.PREDICTION),
     ]
     for name, split, items, schema in sheets:
         p.package.store(store, name, split, split, p.g.table(items, schema))
+    for name, split, table in p.decisions(d, drafts, routes, seen):
+        p.package.store(store, name, split, split, table)
     card = tmp_path / "card"
     card.write_text("{{COUNTS}}")
     store.finish(card, "test", "requests", {})
@@ -76,7 +77,24 @@ def test_without_refinement(tmp_path):
     assert example.before(2)["prompt"] == example.before(1)["prompt"]
     assert not int(example.before(2)["eligible"], 16) & (1 << 31)
     assert set(n.subset(cases)[1]) == set(n.x.REPLAY)
-    rows = list(n.joined.rows(db, "predictions", "observed"))
+    for j in n.x.ROUNDS:
+        start = n.before(db, 6, j)
+        assert all(start[k] == v for k, v in example.before(j).items())
+        assert start["source"] == [1, 1, 3][j - 1]
+        assert len(n.readout(db, start)) == 16
+        assert set(start) == {
+            "id",
+            "draft",
+            "policy",
+            "turn",
+            "current",
+            "eligible",
+            "prompt",
+            "passed",
+            "source",
+            "offset",
+        }
+    rows = list(n.joined.rows(db, "predictions", "first"))
     words = d["moves1"]["words"]
     data = n.recover(iter(rows), 1, words)
     data["base"][0][0] += 0.5

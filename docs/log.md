@@ -5453,3 +5453,7 @@ Recorded the original 2,048 gears twice in opposite orders on the Spark. All 262
 ## 2026-12-31 · Replay the rejected proposals too
 
 An offline reader reconstructs 3,456 proposals, including rejected edits, on 128 drafts. A Parquet round trip on the Spark recovered every choice, launch mask and installation decision using 391 model inputs and 337,824 scores. The original 16-bit row index overflowed at rotation 32,768 in the new 69,239-class exclusion set. Storing it in 32 bits fixed the export and the test now checks its width. The publication archive still needs the finer steps and direct contact panels.
+
+## 2026-12-31 · Ask for an edit before seeing a proposal
+
+A new set of 1,920 observations separates the input to each of five model policies on three turns for 128 drafts from the proposed edit. A drawing seen twice keeps one model evaluation, even if earlier rejected moves have changed the available actions. The Spark replay recovered all paths and all three proposals in the worked example, including the first reused score. The comparison still uses the original submissions.

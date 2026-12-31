@@ -75,6 +75,20 @@ ATTEMPT = pa.schema(
     )
 )
 OBSERVATION = pa.schema(dict(turn=INT, word=TEXT, **prior.MASK, starts=INT))
+OPENING = pa.schema(
+    dict(
+        id=INT,
+        draft=TEXT,
+        turn=INT,
+        policy=TEXT,
+        current=TEXT,
+        eligible=TEXT,
+        prompt=TEXT,
+        passed=TEXT,
+        source=INT,
+        offset=INT,
+    )
+)
 PREDICTION = pa.schema(dict(turn=INT, word=TEXT, player=TEXT, logits=pa.list_(pa.float32())))
 REFINEMENT = pa.schema(dict(word=TEXT, panel=TEXT, **prior.MASK, starts=INT))
 
@@ -126,10 +140,16 @@ def screens():
             yield m.outcome(turn, w, raw)
 
 
-def predictions(d):
+def decisions(d, drafts, paths, seen):
+    coefficients = m.previous.coefficients(d["development"]["weights"]["neighbors"])
+    yield "interactions", "fit", g.table(coefficients, older.INTERACTION)
+    locations = m.positions(d)
     for turn in m.x.ROUNDS:
         data = s.raw(m.x.nominal(turn, True, True), io.SCORES)
-        yield from m.prediction_rows(turn, d[f"moves{turn}"]["words"], data)
+        inputs = m.opening_rows(turn, drafts, paths, seen, locations)
+        raw = m.prediction_rows(turn, d[f"moves{turn}"]["words"], data)
+        yield "openings", m.ROUND[turn], g.table(inputs, OPENING)
+        yield "predictions", m.ROUND[turn], g.table(raw, PREDICTION)
 
 
 def excluded(blocked):
@@ -156,7 +176,7 @@ def make():
     out.append(("requests", "test", g.table(inputs, prior.REQUEST)))
     out.append(("attempts", "test", g.table(m.attempt_rows(drafts, paths, seen), ATTEMPT)))
     out.append(("outcomes", "screen", g.table(screens(), OBSERVATION)))
-    out.append(("predictions", "observed", g.table(predictions(d), PREDICTION)))
+    out.extend(decisions(d, drafts, paths, seen))
     _, exact = direct.archive_fields("check", None, h["result"], None)
     direct.archive_forces("check", None, h["result"], None, h["fine"])
     out.append(("refinements", "proposed", g.table(m.refinement_rows(exact), REFINEMENT)))

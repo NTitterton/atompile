@@ -33,7 +33,9 @@ PLANS = dict(
     direct="three-repairs-direct",
 )
 TRIALS = 1534
-INPUTS = 391
+ROUND = {1: "first", 2: "second", 3: "third"}
+NEW = {1: 128, 2: 132, 3: 131}
+INPUTS = sum(NEW.values())
 
 
 def sizes(n):
@@ -44,7 +46,9 @@ def sizes(n):
         attempts=dict(test=N * len(x.POLICIES) * len(x.ROUNDS)),
         outcomes=dict(screen=TRIALS),
         refinements=dict(proposed=2 * TRIALS),
-        predictions=dict(observed=INPUTS * len(order.SCORES)),
+        predictions={ROUND[j]: NEW[j] * len(order.SCORES) for j in x.ROUNDS},
+        openings={ROUND[j]: N * len(x.MODEL) for j in x.ROUNDS},
+        interactions=dict(fit=336),
         excluded=dict(rotations=69239, balance=17619),
         starts=dict(settings=s.N),
         rotors=dict(geometry=n + 1),
@@ -138,6 +142,87 @@ def action_row(i, policy, turn, draft, move, seen):
         target_passed=after.pack()[0],
         **move,
     )
+
+
+def positions(d):
+    result = {}
+    for turn in x.ROUNDS:
+        words = d[f"moves{turn}"]["words"]
+        if (
+            words != sorted(set(words))
+            or len(words) != NEW[turn]
+            or any(w in result for w in words)
+        ):
+            raise ValueError("Wrong set or order of model inputs")
+        for j, word in enumerate(words):
+            result[word] = (turn, j)
+    return result
+
+
+def opening_rows(turn, drafts, paths, seen, locations):
+    for i, draft in enumerate(drafts):
+        for k in x.MODEL:
+            proposal = paths[k][i][turn - 1]
+            current = proposal["parent"]
+            source, offset = locations[current]
+            if source > turn:
+                raise ValueError("No prediction yet for this turn")
+            yield dict(
+                id=number(i),
+                draft=draft,
+                turn=turn,
+                policy=k,
+                current=current,
+                eligible=proposal["eligible"],
+                prompt=g.prompt(current, seen[current]),
+                passed=seen[current].pack()[0],
+                source=source,
+                offset=offset,
+            )
+
+
+def before(db, index=0, turn=1, policy="league"):
+    """Read only the observations at the start of this turn, before the next proposal."""
+    if type(turn) is not int or turn not in x.ROUNDS or policy not in x.MODEL:
+        raise ValueError("Choose a learned path and turn 1 to 3")
+    key = number(index)
+    offset = index * len(x.MODEL) + x.MODEL.index(policy)
+    it = joined.rows(db, "openings", ROUND[turn])
+    row = next(islice(it, offset, offset + 1), None)
+    if row is None:
+        raise ValueError("Missing path input")
+    s.number(row["draft"])
+    ref = row["source"]
+    mask = row["eligible"]
+    data = s.Outcome.unpack([row["passed"], "0" * 32, "a" * 64])
+    if (
+        (row["id"], row["turn"], row["policy"]) != (key, turn, policy)
+        or turn == 1
+        and row["draft"] != row["current"]
+        or type(ref) is not int
+        or not 1 <= ref <= turn
+        or type(row["offset"]) is not int
+        or not 0 <= row["offset"] < NEW[ref]
+        or type(mask) is not str
+        or len(mask) != 12
+        or set(mask) - set("0123456789abcdef")
+        or not int(mask, 16)
+        or row["prompt"] != g.prompt(row["current"], data)
+    ):
+        raise ValueError("Mismatched decision input")
+    return row
+
+
+def readout(db, observation):
+    """Only read the batch in which the model first saw this drawing."""
+    source, offset = observation["source"], observation["offset"]
+    start = offset * len(order.SCORES)
+    stream = iter(
+        islice(joined.rows(db, "predictions", ROUND[source]), start, start + len(order.SCORES))
+    )
+    data = recover(stream, source, [observation["current"]])
+    order.extract(data, 1)
+    return {k: v[0] for k, v in data.items()}
 
 
 def attempt_rows(drafts, paths, seen):
@@ -353,13 +438,18 @@ def register(db, d, h, blocked):
     paths = x.new_paths(drafts)
     table = d["training"]["table"]
     rule = x.model.Prior(x.model.LOCAL, tuple(d["development"]["weights"]["neighbors"]))
-    predictions = iter(joined.rows(db, "predictions", "observed"))
+    if previous.local_rule(db) != d["development"]["weights"]["neighbors"]:
+        raise ValueError("Different prior coefficients")
+    locations = positions(d)
     measurements = iter(joined.rows(db, "outcomes", "screen"))
     ranked, seen, reports = {}, {}, []
     for turn in x.STAGES:
         if turn:
             prompt_words = x.queries(paths, ranked)
+            predictions = iter(joined.rows(db, "predictions", ROUND[turn]))
             scores = recover(predictions, turn, prompt_words)
+            if next(predictions, None) is not None:
+                raise ValueError("Unused model predictions")
             ranked.update(scored(turn, d, h, prompt_words, seen, scores, rule))
             decisions = x.propose(paths, blocked, ranked, turn, rule, table)
             names = x.needed(decisions, seen)
@@ -397,12 +487,7 @@ def register(db, d, h, blocked):
             or info["decisions"] != (g.stamp(reports[-1]) if turn else None)
         ):
             raise ValueError("Wrong observation or installation record")
-    if (
-        next(predictions, None) is not None
-        or next(measurements, None) is not None
-        or len(ranked) != INPUTS
-        or len(seen) != TRIALS
-    ):
+    if next(measurements, None) is not None or len(ranked) != INPUTS or len(seen) != TRIALS:
         raise ValueError("Excess or missing public evidence")
     routes = {k: [[stage[k][i] for stage in reports] for i in range(N)] for k in x.POLICIES}
     if (
@@ -412,6 +497,11 @@ def register(db, d, h, blocked):
         or d["result"]["payload"] != g.stamp(dict(drafts=drafts, paths=routes))
     ):
         raise ValueError("Inconsistent public trajectories")
+    for turn in x.ROUNDS:
+        if list(joined.rows(db, "openings", ROUND[turn])) != list(
+            opening_rows(turn, drafts, routes, seen, locations)
+        ):
+            raise ValueError("Inconsistent observation before a proposal")
     masks = {w: seen[w].passed for w in sorted(seen)}
     result, _ = score.panel(drafts, routes, masks, masks)
     if any(g.stamp(d["result"][k]) != g.stamp(v) for k, v in result.items()):

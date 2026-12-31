@@ -225,6 +225,17 @@ Action 31 changes tooth ten on `3103102322300201`. It moves ten failures to othe
 
 Use `requests/test` for prompts only. A path also needs `attempts/test` and `outcomes/screen`. Paths are recorded examples, with no labels for untried alternatives. Calling `paths.replay(db)` on the complete archive checks all 3,456 moves. It rebuilds the sampled drafts from the exclusion sets, reconstructs the model rankings from 337,824 scores on 391 distinct inputs, and regrades the coarse, finer and direct launch panels. No model checkpoint or GPU is needed.
 
+To give another player **one observation before a decision**, read only `openings` for the turn in question. Choose `first`, `second` or `third`. This table covers the five model paths. Each row contains the current drawing, pass mask, text prompt and available actions. It gives the round and position at which this drawing first needed a model prediction. It excludes the proposal, its result and the decision to install it.
+
+```python
+current = paths.before(db, index=6, turn=2, policy="league")
+assert current["source"] == 1
+assert not int(current["eligible"], 16) & (1 << 31)
+print(current["prompt"])
+```
+
+Here the second decision reuses a score from the first batch. Read `predictions/first` and use `paths.readout(db, current)` to recover the raw scores. In a fair comparison expose only the observation to a competing policy. Later observations depend on earlier actions, so comparing proposals on a recorded path answers a different question from running an independent policy for three turns.
+
 ### Rebuild the tables
 
 After recording all measurements, use fresh output paths for the [builder](../scripts/workshop/pack_paths.py). Use the printed SHA-256 as `MANIFEST`. In a checkout with the published receipts and a matching local archive, run only the last command.

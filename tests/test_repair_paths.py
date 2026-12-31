@@ -73,7 +73,13 @@ def test_limits():
             a.sizes(invalid)
     counts = a.sizes(9)
     assert counts["attempts"] == dict(test=3456)
-    assert counts["predictions"] == dict(observed=6256)
+    assert counts["predictions"] == dict(first=2048, second=2112, third=2096)
+    assert counts["openings"] == dict(first=640, second=640, third=640)
+    for bad in (0, True, 4):
+        with pytest.raises(ValueError):
+            a.before(None, 2, bad)
+    with pytest.raises(ValueError):
+        a.before(None, 0, 1, "neighbors")
     assert counts["refinements"] == dict(proposed=3068)
     assert counts["launches"] == dict(direct=2304)
     assert counts["rotors"] == dict(geometry=10)
