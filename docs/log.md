@@ -5385,3 +5385,7 @@ The [protection scorer](protected-starts.md#make-one-promise) compares all 128 s
 ## 2026-12-31 · Protecting more drawings recovered fewer starts per success
 
 The [combined rule](protected-starts.md#what-could-we-recover-in-training) won on 59 training groups in eight folds, up from 36 for nearby pairs alone. Those successes recovered 154 starts compared with 198. Only 267 of the 512 groups offered a strict win. All 37 checks passed on the Spark.
+
+## 2026-12-31 · Two passes agreed on the final 113,184 scores
+
+Teams started the final turn with 131 distinct unscored inputs. All 1,152 [attempts](../reports/three-repairs-choices-3.json) are committed before simulating the 552 new drawings. The centered and original self-play players chose different targets on 69 of 128 drafts. The Spark recorded 52 passes and one pending check.
