@@ -5721,3 +5721,7 @@ The first index build mistakenly treated the model card as a dataset source beca
 ## 2026-12-31 · Use the proposed change to choose a revealing start
 
 In a retrospective comparison of 98,304 edits, expected random detection was 4.41%. A substitution table identified 47,876 losses and a tuned margin-aware correction found 51,178. We used the 512 earlier training cases to fit and the public Preserve outcomes for development. Both calculations reproduced the same report. The Spark passed all 33 focused checks.
+
+## 2026-12-31 · Plan a single inspection after each proposed repair
+
+The 512 Launch training drafts and 2,048 public Preserve drawings will train the next players. Their evaluation excludes the earlier panels under rotation. The main comparison on 2,048 fresh drafts asks whether a self-play tester can find a broken launch in one check more often than the margin-aware ridge rule. The original 1.0.0 release stays fixed.

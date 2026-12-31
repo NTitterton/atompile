@@ -1,0 +1,148 @@
+{
+  "version": "one-inspection-1",
+  "sources": {
+    "reports/inspection-pilot.json": "04cbdaa521fd2ccb15ac30d5a11cbb674df868924cc061ae55c492fa2ed6a5d2",
+    "src/atompile/inspection_rules.py": "647c9525202ee657123861ce82510fb4ff0b9f5bf30cc4f92c906e1d546dd403",
+    "src/atompile/inspection_history.py": "7bb899f59a4627d2e50382ec8445a35b574160fe39d61cc095b975bb35aa7098",
+    "configs/protected-starts.json": "5b9267791954416b9b767df39e80db915818b0d2316f287ad5f5a0223723cbe1",
+    "reports/protected-drawings.json": "a4159284a87ba67a44cdd43139b7eb685e453849c75bee8bbd9539be48dd68a0",
+    "reports/protected-initial.json": "2e4af3a578bde8332004fe4bde3c1ca1fdce10327700e246206ba825439c567e",
+    "reports/protected-initial.json.gz": "52f2a045a80e4b2bad68790e76c946aabce9368357c1f1179c331ac49d0fe6dd",
+    "reports/protected-alternatives.json": "546179ce1e37ca81cdbeafa70f143c699359c488c0475fbe6851b77279711c19",
+    "reports/protected-alternatives.json.gz": "10f8a14fbd73e7629d1b00b3686885782639e7f6e7f38e825b963691e3fbf672",
+    "reports/protected-starts.json": "8f50dc4e51c5f44beb73582e0844a2e48e427eca41b2f566a7a1e126786890d5",
+    "src/atompile/protected_starts.py": "3a8d0af6df2e4739698805ea6bd56401e53231852e6a14757946b68b979677e2",
+    "src/atompile/protected_panels.py": "41611a30cfff9f473a4b92ad7765e68d066974fa440c7f0c7662eb649c2e2da4",
+    "src/nanollm/workshop/protected_trials.py": "99a8980200d108218665a0656cfe9e5af23062a6cdee41a93bb824914c444195",
+    "src/atompile/launch_repair.py": "33b6c2062a5dce33587305cb5db21753f0f103d983f664b336b5e7c001d11d9d",
+    "src/atompile/tooth_neighbors.py": "8d8886e88038e9e7944f017881380e90e13757d4ad0c954619791a3f8a6edc2f",
+    "src/atompile/motion_search.py": "ff80087a127a5fe3847a914aa5814aaa8ae15875e8f5741256f771e80dbfbc45",
+    "src/nanollm/workshop/launch_screen.py": "406dd3a8c5a7fd1c89af903897e429db0a94071e58528d92f724780f5ea97af5",
+    "configs/shims.json": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15"
+  },
+  "timing": "Register before drawing any new gears. All exposed answers used for development or training are forbidden in the new evaluation. The current model is ineligible for fresh scoring on the earlier Preserve panel.",
+  "training": [
+    512,
+    2048
+  ],
+  "folds": 8,
+  "drawings": 2048,
+  "seed": 261231193,
+  "group": 16,
+  "changes": 48,
+  "openings": 16,
+  "conditions": 8,
+  "question": "The tester learns which previously working start to check after seeing a proposed equal-mass edit. For each draft consider all 48 edits separately. For each edit the tester may nominate one exact start, which must be passing on the unmodified gear. The score is 1 if it now fails and 0 otherwise. The tester receives no outcomes on any alternative before submitting every check.",
+  "primary": [
+    "league",
+    "ridge"
+  ],
+  "unit": "For each draft subtract the margin-aware ridge tester's fraction of detections from the self-play ensemble's fraction across all 48 possible edits. Average over all drafts. Include edits with no possible loss. A uniform draw among currently passing starts is an expectation, not an additional player fit.",
+  "sampler": {
+    "draws": 10000,
+    "seed": 261231194,
+    "block": 250,
+    "interval": [
+      2.5,
+      97.5
+    ],
+    "method": "inverted_cdf"
+  },
+  "sample": "Accept random 32-bit drafts using the Protected Starts exclusions and the original center-of-mass test on all 49 drawings. In addition exclude all rotations of each of the 100,352 Protected Starts drawings. Keep a full edit distance of at least three between new parents under any rotation. Verify disjoint edit sets independently. Do not filter on pass counts. If no working start exists, the task has no legal check. Stop that evaluation and report the problem without substituting another drawing.",
+  "observation": "Use the same S8 and H16 pair and 925 pN nm brake as in Launch. Keep the 20 fs pass and reserve flags, with 0 for a failure, 1 for a pass without reserve, 2 for a pass with reserve. Give the same flags and tooth digits to all new players. No other measurements are allowed. Use positions in the original order, conditions moving +, moving -, rest +, rest - under prescribed speed then torque. Mask tester outputs on existing failures at all times. No designer may reselect the present digit.",
+  "rules": {
+    "smoothing": 3,
+    "pooled": 20,
+    "ratio_offset": 0.025,
+    "ridge": 25,
+    "clip": 4,
+    "hazard_floor": 0.000001,
+    "protection_floor": 0.001,
+    "geometry": 0.15,
+    "precision": 100000000,
+    "geometry_penalty": 900
+  },
+  "baseline": "Use the development comparison's margin-aware risk and ridge log ratio correction, penalty 25 and multiplier 1. Clip ridge adjustments to plus or minus four before multiplying risks. Also report transition risks and ridge with pass flags alone. For the designer combine the probability of recovering a failure without losing any pass with the nearby-pair regression as in Protected Starts, now estimating loss separately by margin. Include the same rule without margin and the nearby-pair score alone. Fit all empirical rules to 2,560 drafts and exclude each draft's fold when generating the inputs for gradient training. Folds group all 49 drawings and use index modulo eight, with Launch first.",
+  "adapter": {
+    "layer": 35,
+    "targets": [
+      "q",
+      "k",
+      "v",
+      "o"
+    ],
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0
+  },
+  "optimizer": {
+    "seeds": [
+      2731503,
+      2731504,
+      2731505
+    ],
+    "batch": 16,
+    "clip": 1,
+    "supervised_epochs": 4,
+    "game_epochs": 6,
+    "supervised_lr": 0.00015,
+    "game_lr": 0.00005,
+    "tester_lr": 0.00005,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-8,
+    "weight_decay": 0.01,
+    "designer_kl": 0.025,
+    "tester_kl": 0.05
+  },
+  "prior": "Floor each candidate's loss probabilities for individual starts at 1e-6 before taking logs for the neural tester. Round those log risks and the designer prior to multiples of 1e-8. Start the neural policies at twice the rounded values. For the bare baseline use only the largest legal digit logit across markers. Separately measure the uncorrected margin-table prediction.",
+  "players": "Use two separate GPT-OSS-120B last-block attention adapters. Query markers 0 to 15 are teeth for the designer and openings for the tester. Use digit scores 0 to 3 for a tooth edit and 0 to 7 for a launch condition. Subtract the unmodified output on the same batch first. Center the differences across 48 legal edits or across all eligible starts in each draft. For each player add the hyperbolic tangent of these centered differences to the corresponding logits. The tester uses one learned correction per start across all 48 substitutions. The fitted risk term depends on the specific substitution. Only that term knows the proposed edit.",
+  "teach": "For four epochs use cross entropy. The designer's target is uniform on strict wins, or if none, on positive net gains with exactly one lost start. Use zero designer loss for drafts with neither. A strict win recovers at least one start and loses none. For the tester, on each proposal with any lost starts use a uniform target over those lost starts. Other proposals contribute zero. Average over all 48 edits, then the batch.",
+  "game": "Continue from the supervised pair for six epochs with fresh optimizers. The designer earns 1 for a strict win minus 0.5 if the single chosen test exposes damage. The tester maximizes the probability of catching a broken start against a 50/50 mixture of the designer and a uniform draw over edits. Use exact mixed-strategy expectations and block each optimizer's gradients through the other player. Penalize KL divergence from each supervised policy with the indicated coefficients. Weight tester divergence by the same mixture of edits. In the fixed control both agents train independently against frozen supervised opponents. In the league both adapt to one another with simultaneous updates. Use identical batches in both branches.",
+  "traversal": "Use a separate shuffle per epoch with Python random.Random seeded by the string inspection-SEED-STAGE-EPOCH. Substitute the decimal initialization seed, stage teach or game, then the zero-based epoch. Batch size 16. Record ordered batches, raw scores, optimization losses and gradients. Reconstruct the losses on CPU. Verify the saved adapter tensors by reloading and rescoring. Keep the full transformer prefix in process memory, without persistent activation files.",
+  "tester": [
+    "binary",
+    "margin",
+    "binary-ridge",
+    "ridge",
+    "base",
+    "supervised",
+    "fixed",
+    "league"
+  ],
+  "designer": [
+    "neighbors",
+    "binary",
+    "margin",
+    "base",
+    "supervised",
+    "fixed",
+    "league"
+  ],
+  "variants": [
+    "observed",
+    "shifted"
+  ],
+  "repeat": "Run predictions twice in opposite group and adapter orders, with identical microbatches within groups of 512. Require identical saved scores. For the shifted diagnostic, give only the neural correction the next draft's 128 readings in cyclic order. Compute masks and priors from the correct draft. Average log probabilities over three seeds before choosing the maximal action. Use the lowest legal index on ties. Lock all nominations and edits before measuring alternatives. Reproduce initial and edited launch measurements in reverse block order.",
+  "secondary": "Report supervised, frozen-opponent and self-play designer strict wins and losses. Compare testers with fixed opponents, bare GPT-OSS and the prior. Report damage caught on each actual designer's chosen edits separately. Include every seed and counts of changed decisions. Use no secondary comparison as new primary evidence.",
+  "recheck": {
+    "field_drafts": 32,
+    "direct_drafts": 2,
+    "steps_fs": [
+      5,
+      1.25
+    ],
+    "grid": [
+      1,
+      1
+    ],
+    "selectors": [
+      "margin",
+      "ridge",
+      "league"
+    ]
+  },
+  "scope": "For the first 32 unfiltered drafts rerun the original and all edits on the finer contact grid at 5 and 1.25 fs. Require the inspected launch to pass originally and fail on the edit at both time steps. Keep a no-longer-working original in the denominator and mark it unavailable. For the first two drafts use direct rigid contact at both steps for the same selected launches on the original and the edited gear for each indicated tester. All simulations use the original rigid drawings. They do not test thermal motion, gear preparation or fabricability."
+}

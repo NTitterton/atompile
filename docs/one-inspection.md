@@ -46,3 +46,22 @@ python scripts/workshop/inspection_history.py verify
 ```
 
 Use `record` in a clean output directory before verifying a new calculation. These data will be training examples for the next players. Those players cannot be judged on the old Preserve questions as an unseen benchmark. The original scores and public 1.0.0 release stay fixed.
+
+## Test the new players on fresh gears
+
+The [registered comparison](../configs/one-inspection.json) asks if the GPT-OSS-120B tester after self-play can **find a broken start more often than the margin-aware ridge correction**. We will use 2,048 new drafts and consider each of their 48 possible single-tooth changes separately. This time the pilot gears join the training set. The 2,560 training drafts provide 122,880 measured changes.
+
+Exclude the earlier drawings under rotation, including every edit of the Preserve gears. Keep the new neighborhoods disjoint. In each case record every player's proposed edit and checks before looking up the alternatives. For the primary comparison compute the fraction caught per draft, then the mean difference over drafts. Use 10,000 paired bootstrap resamples of whole drafts for a 95% interval. This keeps the effects of the 48 edits and all the checkers on one gear together.
+
+### What the two adapters can do
+
+- **The designer** chooses one tooth and a different cut. It wins by recovering a failure without losing any previously working start.
+- **The tester** sees the edit through the statistical risk table. Its language model uses the drawing and original observations to adjust the vulnerability of each start. An inspection identifies both the opening and the drive condition. It has to have worked before the edit.
+- **Supervision** teaches the designer to imitate strict successes when possible and the tester to look for recorded losses. The empirical inputs to gradient training exclude the current draft's fold.
+- **Self-play** gives the designer a half-point penalty if the tester catches a regression. The tester learns against an equal mixture of that designer and random edits, so it gets practice on changes the designer rarely proposes. One control trains each against a frozen supervised opponent for the same number of steps.
+
+Both networks change the final attention block of GPT-OSS-120B through rank-16 adapters. Each has three seeds. An extra comparison shifts the observations for the neural corrections by one drawing. The table and eligibility checks keep the true readings. Only the comparisons with accurate inputs count toward the primary result.
+
+### Does a detected failure survive finer measurements?
+
+For the first 32 gears, check the unmodified and edited drawings again on a finer contact grid at 5 and 1.25 fs. A detection must start from a pass at both steps and turn into a failure at both. Keep an originally unavailable start in the denominator. On the first two gears, also use direct rigid contact for the inspections chosen by the margin table, ridge correction and self-play. The benchmark keeps its original 20 fs scores.
