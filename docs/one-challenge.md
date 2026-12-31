@@ -29,6 +29,12 @@ Keep the same numerical settings and the [same paired resampling by initial draw
 
 The numbers are **training drafts repaired without a loss**, out of 512. All three methods stayed close. The [fixed opponent](../reports/one-challenge-fit.json) changed between 221 and 230 of the prior's proposals, so it could choose very different repairs while matching the total. See also the [two earlier branches](../reports/protected-fit.json).
 
+## How often did the designer change its mind?
+
+On **132 of 2,048 new drafts** the fixed challenger and the learned tester led to different first repairs. They agreed on the remaining 1,916. Training against one challenge also changed 208 decisions relative to a uniform tester and 860 relative to the conditional estimate without the language model.
+
+These are [proposals](../reports/one-challenge-choices.json) made before evaluating any of the replacements. Two Spark passes visited the four groups in opposite orders. All three fixed-opponent adapters produced identical [scores](../reports/one-challenge-choices.json.gz) across the two passes. Every frozen observation and base score matched [Protected Starts](protected-starts.md). The number of different repairs limits how many drafts could separate two designers, but says nothing about which choices will hold up.
+
 ## Fit and replay the fixed opponent
 
 Follow the [Protected Starts training setup](protected-starts.md#reproduce-the-protected-training-run). Keep the original activations and training directory. Set `FIXED` to a new output directory. To reproduce the control use the same checkpoint, CUDA stack, model code and batch order.

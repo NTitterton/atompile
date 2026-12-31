@@ -5585,3 +5585,7 @@ The prepared launch runner builds both rigid rotors from isolated positions, che
 ## 2026-12-31 · The new seats move in both directions
 
 All 238 eligible rigid controls reproduced the frozen support loads within 2.30 × 10⁻¹³ nN. Two opposite traversals on the Spark agreed on all 256 mounting paths. Every seat was available. Middle shifted by more than 0.5° on 8 of the 16 Move 42 positions and 10 of the 16 Ring 94 positions. The maximum support load on a sampled path was 0.374 nN. Motion remains unmeasured.
+
+## 2026-12-31 · A fixed tester changed 132 of the proposed repairs
+
+Two Spark traversals recovered identical scores for the three fixed-opponent branches, including the same base scores and observations as Protected Starts. The ensemble changed 132 choices relative to the learned tester, 208 relative to the uniform tester and 860 relative to the prior on the 2,048 reserved drawings. The published choices precede the replacement runs. 51 tests passed and one awaits the primary grades.
