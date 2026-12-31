@@ -157,7 +157,21 @@ Give a competitor only `preserve-questions/questions.jsonl`. The file has 1,789,
 
 Ask for a single JSON object with an integer `move` from 0 through 47. Append its ID outside the model. For example, `{"id":"preserve.0000","move":2}` changes tooth zero to the last available digit. A missing, malformed or duplicated answer gives zero credit and remains in the denominator. Only legal answers contribute to totals of starts gained or lost. The [instruction comparison](keep-every-pass.md) uses the same 128 readings but asks for scores at the query markers.
 
-The questions are available in advance of the answers. Record submissions before seeing the simulator labels. Grading against these new measurements will be available when all 98,304 replacement drawings have been evaluated.
+Save the submission as one JSON object per line in `answers.jsonl` before looking at the measured alternatives. Grade it from the repository root, then compare with recorded players.
+
+```sh
+preserve score answers.jsonl
+preserve replay league
+preserve replay league --mode explicit
+preserve replay fixed --mode fixed
+preserve verify
+```
+
+`score.wins` counts drawings with a strict repair. `score.rate` divides by all 2,048 drawings. Inspect `issues` before interpreting a low score. For example, submitting a single valid move leaves 2,047 missing answers in the denominator. The breakdown shows gains and broken starts even for unsuccessful edits.
+
+`verify` checks all 50 saved combinations of player and input condition, then compares the best legal edit on each drawing with the exhaustive results. Only **1,078 drawings** admit any winning edit. The original and explicit league players each score 152. The fixed challenge scores 150. See the [comparison with the statistical estimate](#did-self-play-protect-more-starts).
+
+The same current example and checkout reports reproduced these grades and the same question file on the Spark with three library sources, the source checkout, the [1.0.0 wheel and zipapp](https://github.com/NTitterton/atompile/releases/tag/v1.0.0). The example itself was added after that release.
 
 ## Keep the good starts
 

@@ -105,6 +105,8 @@ The [Neighbor Repairs supplement](neighbor-repairs.md#play-the-512-follow-up-que
 
 One improved launch cannot compensate for a broken one on this task. The [2,048 Preserve questions](protected-starts.md#try-the-preserve-questions) use fresh drawings and the Launch action numbering. Every answer gets one edit and one point at most. An unchanged total gets zero. This is a separate follow-up and leaves the 1.0.0 scores intact.
 
+To [grade a submission](protected-starts.md#try-the-preserve-questions), run `PYTHONPATH=src python examples/benchmark/preserve_play.py score answers.jsonl` from a current checkout. Use `verify` to reproduce 50 reference scores and the maximum of 1,078 wins. The [historical screen](protected-starts.md#did-self-play-protect-more-starts) measured all 48 replacements per gear at 20 fs. This score refers to that screen even if a finer test changes an individual grade.
+
 ## Evidence and reuse
 
 Both studies freeze decisions before reading the measurements used for grading. In Interiors, the independent force calculations can run while the designers train. In Launch, only draft measurements are available on the withheld split before the choices are published. Use [the exact experimental rules for Interiors](../configs/bounded-chains-3.json) and [Launch](../configs/launch-repair.json) when reconstructing the original comparisons.

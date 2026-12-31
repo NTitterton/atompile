@@ -97,3 +97,19 @@ def test_original_reports():
         assert "no 1 becomes a 0" in lines[-1]
         assert lines[1:-1] == launch.instruction(word, mask, training=True).splitlines()[1:-1]
         assert "maximize total" not in question["prompt"]
+
+
+def test_replay_every_decision():
+    original = play.observations()
+    assert (
+        f.digest(play.transfer.lines(play.prepare(original)))
+        == "f5c7954240cdf5dd22352cfd670a074c53717761d79d308387a661ff1ab0d051"
+    )
+    answers = play.answer_key(original)
+    detail = play.verify(original, answers)
+    assert sum(len(v) for v in detail["wins"].values()) == 50
+    assert detail["possible"] >= max(detail["wins"]["observed"].values())
+    assert detail["protected"] >= detail["possible"]
+    answers[-1] = answers[-1][1:]
+    with pytest.raises(ValueError):
+        play.score(original, answers, b"")

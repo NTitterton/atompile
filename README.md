@@ -25,6 +25,8 @@ python atombench.pyz verify
 
 Try the [browser questions](examples/benchmark/README.md#try-it-yourself) or [run your own model](docs/atombench.md#run-your-model). Open the HTML examples from a local copy. The public practice track has **384 questions across seven events**, including torque under a mass limit, the lightest compliant pair, sizing, startup and repair. The two [transfer studies](docs/atombench-transfer.md) add 96 changes to the interior and 128 launch repairs. All **608 problems** have [question files without answers](docs/atombench-data.md). Each event keeps its own units and baselines.
 
+Two follow-ups run from the current checkout. Try [512 new launch repairs](docs/neighbor-repairs.md#play-the-512-follow-up-questions) or [2,048 Preserve questions](docs/protected-starts.md#try-the-preserve-questions). In Preserve, improving one start only earns a point if every previous success still works. Both offer a local grader and answer-free prompts.
+
 | Product | What you get | Start here |
 | --- | --- | --- |
 | **AtomPile** | 36,028,913 atomistic frames, forces, training questions, design programs and measured trials | [Read one table](GUIDE.md#explore-atompile-offline) · [Data guide](docs/data.md) |
