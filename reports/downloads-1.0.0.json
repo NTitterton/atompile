@@ -1,0 +1,78 @@
+{
+  "version": "downloads-1",
+  "tag": "v1.0.0",
+  "source": "ac46e9a78f80c92058af3eb4b41279c9f3621cbe",
+  "repository": "https://github.com/NTitterton/atompile",
+  "release_id": 504795864,
+  "published_utc_date": "2026-12-31",
+  "assets": {
+    "atombench.pyz": {
+      "sha256": "bddb243624b13073bdf0f7a389aec6a2b832a8808780fd9bace83b00d378c42d",
+      "size": 3754231
+    },
+    "gallery.zip": {
+      "sha256": "bb9838530edc95ff5d055ee554246829ab233a78b58660722df9b08a3c373d1c",
+      "size": 10553159
+    },
+    "nanollm-1.0.0-py3-none-any.whl": {
+      "sha256": "c3726de799c4caff6c1ebe15d15fff1a943068c76fb83c809d42ad6a0e0df96b",
+      "size": 85355197
+    },
+    "SHA256SUMS": {
+      "sha256": "ceb42ae2d77d77973e7d35a3eb87ee613d2f83c4acab481bbc759575264007bb",
+      "size": 255
+    }
+  },
+  "verified_anonymously": true,
+  "host": "DGX Spark",
+  "tests": {
+    "clean": {
+      "passed": 4812,
+      "skipped": 169,
+      "warnings": 10
+    },
+    "optional_inputs": {
+      "passed": 4981,
+      "skipped": 0,
+      "warnings": 10
+    }
+  },
+  "benchmark": {
+    "practice": 19488,
+    "interiors": 5952,
+    "launch": 1536
+  },
+  "wheel": {
+    "placement_sha256": "479f664265dd8f8ade5ae666df39b06f21cb15796ab661563409001cd8a912a7",
+    "forward": {
+      "seconds": 56.93,
+      "peak_torch_bytes": 10280629248,
+      "design_sha256": "b01741a782dd9a2201620c8e67e5c79a5015e47e19f466e62775710afbb58592",
+      "xyz_sha256": "ad53fa407b7d653d75e8ed8ce28361883e62308dec72aa2f571445c27ef5f3e2",
+      "atoms": 15824,
+      "selected": "301",
+      "passed_out_of_36": {
+        "201": 9,
+        "202": 10,
+        "220": 3,
+        "301": 16,
+        "302": 15
+      }
+    },
+    "reverse": {
+      "seconds": 55.83,
+      "peak_torch_bytes": 10280910848,
+      "design_sha256": "36d9696cc3fad7618b2a6785402caf879b80bad09b61428f08ad3b69c05776ef",
+      "xyz_sha256": "a6a2362ffc6e4f00c2edae607870a0246955245501e3e1637917f7c18644d501",
+      "atoms": 15824,
+      "selected": "302",
+      "passed_out_of_36": {
+        "200": 14,
+        "202": 14,
+        "212": 9,
+        "220": 7,
+        "302": 19
+      }
+    }
+  }
+}

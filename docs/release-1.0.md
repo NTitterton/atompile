@@ -15,6 +15,8 @@
 
 Check downloaded files against [SHA256SUMS](https://github.com/NTitterton/atompile/releases/download/v1.0.0/SHA256SUMS). The [Hub registry](../reports/hub-1.0.0.json) records exact commit IDs and manifest hashes. Use [these steps](../site/README.md#build-a-portable-copy) to build the gallery, adding `--revision v1.0.0` for the release links. Follow [the benchmark instructions](atombench.md#start-offline) to build the single-file program.
 
+The [download record](../reports/downloads-1.0.0.json) gives the file sizes, SHA-256 digests and [exact source commit](https://github.com/NTitterton/atompile/commit/ac46e9a78f80c92058af3eb4b41279c9f3621cbe). With all four downloads in one directory, run `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux. Each of the three archives should report `OK`.
+
 ## Try the benchmark
 
 ```sh
