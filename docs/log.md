@@ -5277,3 +5277,7 @@ The earlier energy stopping rule left a mobile residual of 0.000698 eV/Å on an 
 ## 2026-12-31 · Freeze the submitted repairs and the shifted feedback control
 
 Collected [all choices](../reports/neighbor-choices.json) twice on the Spark, reversing the order of the prompt sets. Both passes reproduced the saved logits. The nearest-pair rule differed from the table on 388 of 512 drawings. With observed starts the new self-play ensemble changed 20 of the rule’s edits. Shifting the reports changed 18 of the ensemble’s proposals. Publish both sets before measuring any alternative or refining the three shortlisted policies.
+
+## 2026-12-31 · Run a custom repair through the released players
+
+The [source example](launch-repair.md#choose-one-tooth-with-a-trained-player) failed before inference because the JSON field `draft` did not match the Python parameter name `word`. Reproduced the failure in a test, then passed the two fields explicitly. Kept the exact input schema and checked hexadecimal and Boolean inputs, missing fields and excess fields. Ten tests passed. Ran the synthetic request on the Spark with GPT-OSS-120B and the anonymously downloaded Start Players. All 48 scores were finite and the unique maximum was action 31. The [release guide](release-1.0.md#sending-a-new-gear-to-start-players) includes the one-line correction for the tagged source.

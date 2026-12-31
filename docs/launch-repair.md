@@ -321,6 +321,8 @@ python scripts/workshop/try_start.py --live --policy ensemble --request request.
   --model-sha256 "$MODEL" --checkpoints "$CHECKPOINTS"
 ```
 
+Use [the corrected script](release-1.0.md#sending-a-new-gear-to-start-players) for this example. On the Spark the public ensemble chose action 31, cut 2 on tooth 10 (numbered from zero), giving `0000000000200000`. This checks that the example runs. Its starting observations were invented for the example.
+
 Here the model sees a single prompt. The original run grouped several prompts for each forward pass, which can affect numerical rounding near ties. Verify the proposed cut in the geometry and force models before accepting it. The inference command has no information about the consequences of an unseen edit. The 48 scores are relative preferences and give no forecast of the pass count.
 
 The export contains a separate rank-16 adapter for each of the four roles and three seeds. Compare each adapted designer with the base model in the same context and subtract the logits in float32. Keep only the three legal replacements at each marker. For the ensemble, average log probabilities over the three self-play designers. For the tester, use the eight digits after the final marker. See [the decoder](../src/atompile/start_actions.py) and [the scorer](../src/nanollm/workshop/start_player.py).

@@ -118,6 +118,10 @@ The release reuses the verified training weights and data tables of [the origina
 
 For older studies that explicitly require the original archive checksum, use `scripts/download_v1.py` or `scripts/download_experiments.py`. Original manifest hashes differ from the public versions that carry licenses and updated cards. Keep these installations in their separate default directories. To check tag names, tree sizes, unchanged payload identities, cards and license files without transferring every shard, run `python scripts/release_1_0.py --check-hub` in the checkout. The [audit](../reports/hub-1.0.0-audit.json) records that check. Verifying downloaded copies with `atompile release --verify` hashes the actual files.
 
+## Sending a new gear to Start Players
+
+In the tagged source, `scripts/workshop/try_start.py --live --request` passes the documented `draft` field as an unexpected keyword. Use the [corrected script](../scripts/workshop/try_start.py) from the current branch for a [new 16-tooth gear](launch-repair.md#choose-one-tooth-with-a-trained-player). In a checkout of the original tag, the one-line correction is `request = api.question(obj["draft"], obj["passed"])`. The error occurs before inference. It does not affect saved predictions, benchmark grades or the downloadable packages.
+
 ## Scope
 
 The models rank constrained actions. [Placement](training.md#held-out-placement-results) improves the short moving-gear screen while losing to the base model for stationary gears. [Full cycles](motion.md#what-survived-a-full-cycle) narrow the gain. Use the [model guide](training.md) for the base revision, adapter paths and evaluation conditions. The [data guide](data.md) covers source-specific units and label quality. Use the corrected force alignment for new work.

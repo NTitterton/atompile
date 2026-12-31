@@ -46,7 +46,7 @@ def main():
             obj = json.loads(path.read_bytes())
             if not isinstance(obj, dict) or set(obj) != {"draft", "passed"}:
                 p.error("Supply exactly draft and passed")
-            request = api.question(**obj)
+            request = api.question(obj["draft"], obj["passed"])
             i = None
         else:
             db = api.games.evidence(args.archive, sha256=args.manifest)
