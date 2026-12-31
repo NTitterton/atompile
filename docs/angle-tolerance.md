@@ -22,6 +22,23 @@ Grade each of three consecutive 672 ps intervals using the [original launch chec
 
 For each center and each of 32 starts, require success at all three settings in all three intervals and at both step sizes. Compare that count with exact alignment and list the starts lost after the first interval. Report positions where **both** directions work. A minimum delivered torque requires complete coverage and uses the lowest interval mean. The primary test is Middle on the repaired drawing. Compare Nominal with Middle and repeat the analysis on Ring 94. The earlier 128-start score includes other drive modes and stays separate.
 
+## Did one nominal alignment work?
+
+**Yes for the six-carbon repair at the exact setting.** A single nominal phase worked from all 16 positions in both directions for all 2,016 ps. The lowest interval mean torque was 948.08 pN nm. Finding the midpoint separately for each pair of teeth raised that floor to 960.33 pN nm. Its largest support load fell from 7.15 to 6.81 nN. Releasing the teeth from unloaded equilibrium gave just 16 of 32 starts and a peak of 10.78 nN.
+
+| Drawing and target | Exact, through intervals 1 → 2 → 3 | −0.5° | +0.5° | Pass at all three settings | Positions working both ways at all three |
+| --- | --- | --- | --- | --- | --- |
+| Repair, Middle | 32 → 32 → 32 | 31 | 31 | **30/32** | 14/16 |
+| Repair, Nominal | 32 → 32 → 32 | 28 | 30 | 26/32 | 10/16 |
+| Ring 94, Middle | 31 → 30 → 30 | 27 | 26 | 19/32 | 5/16 |
+| Ring 94, Nominal | 31 → 31 → 31 | 29 | 28 | 24/32 | 8/16 |
+
+The error columns require all three intervals. **Neither target kept all starts working with the sampled errors.** For the repaired gear the two Middle misses differed. Position 4 forward failed at −0.5° and position 6 reverse at +0.5°. Both failed in the first interval. At Nominal −0.5° the position 6 reverse launch passed the first interval at both steps but failed the settling check in the second at 1.25 fs. No torque floor applies to an incomplete set.
+
+The advantage of Middle reversed on the control. Ring 94 lost position 3 forward in the second interval at exact Middle. At Middle +0.5° it lost position 9 forward only in the third. Matching exterior teeth leave room for different motion as inertia changes.
+
+[All grades](../reports/angle-tolerance.json) and [launch summaries](../reports/angle-tolerance.json.gz) come from two traversals on one Spark. Each made 896 integrations and took 903,168,000 steps. Every trace digest and grade matched across traversals. Agreement on a repeat still allows differences between step sizes. These fixed-axis, rigid simulations cover three short intervals without noise or wear.
+
 ## Reproduce the comparison
 
 Use the [native build](../AGENTS.md#checks) and the [same original drawings](start-angle.md#reproduce-the-setup-and-the-launches). First verify the previous launch records and preparation paths. Set `RUNS` to a new working directory for these two traversals. An interrupted traversal can resume.

@@ -5369,3 +5369,7 @@ The two shorter timesteps disagreed on 3,992 starts across 1,430 drawings despit
 ## 2026-12-31 · The second turn brought the search to 982 drawings
 
 Both traversals agreed on all 59,008 starts for the 461 [second repairs](../reports/three-repairs-starts-2.json). Each player will see only the installed drawing and its observed outcomes when choosing a third edit. Forty-four checks passed with the last turn pending.
+
+## 2026-12-31 · One shared alignment worked on the lighter gear
+
+One nominal phase gave 32 of 32 starts on [move 42](angle-tolerance.md#did-one-nominal-alignment-work) through three intervals. A half-degree error on either side left 26 common starts. Individual midpoints kept 30. The two traversals agreed for 896 integrations each on the Spark. All 47 checks passed.
