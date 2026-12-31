@@ -5817,3 +5817,7 @@ The [cutting gallery](https://github.com/NTitterton/atompile/releases/download/g
 ## 2026-12-31 · Ask one question about each proposed repair
 
 The new AtomBench transfer questions cover 2,048 drafts and 98,304 possible edits. The project checkout and the two downloadable 1.0.0 Python archives reproduced both exports with the same digests in isolated runs on the Spark. The questions contain only the original readings.
+
+## 2026-12-31 · Separate predicting a load from ranking a wheel
+
+Eight Signs will use 704 archived signs at 88 combinations of wheel and torque, train a GPT-OSS-120B forecaster and inspector, and predict 1,568 tests on 196 new wheels. The primary comparison is probability error against fitted logistic regression. No outcomes from these 196 wheels have been collected yet.

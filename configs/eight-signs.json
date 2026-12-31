@@ -1,0 +1,102 @@
+{
+  "version": "eight-signs-1",
+  "sources": {
+    "reports/service-loads.json": "3dbf5a7fbbdee93cea0ba767eb64ab6ae5b222ab664fd4c574808a44400f9272",
+    "reports/return-exchange.json": "1bf70c591816107c6cf436248b263f3bdd6a587a50dd5d4aa6a187706be34c77",
+    "reports/trim-loads.json": "e38090cc2be5c85d38654dd159711a61c9dc5c3d1d1aa473af2ca2715661a4c1",
+    "reports/trim-exchange.json": "e38387a55dc30857dc37c1edd7a01cd469f2289c80e181134f2c0b1f9e1a9f91",
+    "reports/four-cuts.json": "467247d0fab2779095a635b64e25e5b7790c8af34e4163d93c2cd47a2e5cb918",
+    "reports/four-cuts-list.json": "868fd94e286ace94004283196531c07b7baaca5e5d4b70a340da84c4cda3595f",
+    "reports/all-cuts-ranks.json": "7fcbc2d3bfda79000a6e20131112d291591b395b5712df09d58a0cc12f5f27b4",
+    "configs/all-cuts.json": "0758b2cfe4a2089c50137323eeda98af48c2ffae0aa3bf3356256d4a7d75bb70",
+    "src/atompile/cut_load_test.py": "1a5ede1b9fdde68f6c3562a87a37b283ff2d927eee29707b5d357e6a2cd21629",
+    "src/atompile/rim_thresholds.py": "3cd4cc3db7180a98484c3544a684668c81e9a7d4b443a44be5adbb804272253c",
+    "src/atompile/service_loads.py": "e21f6c8a0a18455e146842a287e09aacb890d2e8324c6aa2bd0c60a74833c5bb",
+    "configs/shims.json": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15"
+  },
+  "registration": "Before starting force measurements on the 196 new wheels. Lock the scores on these wheels before opening any of their outcomes. Do not change the All Cuts order, claims or selection. No second fit on this test.",
+  "studies": [
+    "service-loads",
+    "return-exchange",
+    "trim-loads",
+    "trim-exchange",
+    "four-cuts"
+  ],
+  "training": [
+    36,
+    21,
+    13,
+    7,
+    11
+  ],
+  "n": 88,
+  "test": 196,
+  "labels": 8,
+  "signs": [
+    "04+",
+    "04-",
+    "15+",
+    "15-",
+    "26+",
+    "26-",
+    "37+",
+    "37-"
+  ],
+  "primary": "Mean Brier score of the three-seed league forecaster minus the fitted logistic baseline across 196 x 8 previously unmeasured signs. Lower wins. One model selection only. No estimate of an unseen population.",
+  "outcome": "Use the archived boolean passed without censoring. Resolution, twist in [20,40] millidegrees and qualifying release are jointly required. A missing, stopped, unresolved, damaged or otherwise invalid solve earns zero. A missing record invalidates the study.",
+  "task": "Simulated static service under the specified signed torque. Each prompt shows total mass in mDa, nominal torque in pN nm and eight prior estimates of elastic response in millionths of a degree to the nearest unit, ties to even. No identifiers, selection tags, ranks, measured directions or pretraining labels in the prompt. New cases use the parent's observed response times the stiffness ratio, as in Four Cuts.",
+  "order": "For each row use four orders of the eight labeled queries by cyclically advancing both displayed estimates and queries by 0, 2, 4 or 6 places. Recover physical order before averaging. Fit and evaluate on disjoint wheels. No augmentation is a new physical sample.",
+  "baselines": [
+    "majority-frequency",
+    "in-band",
+    "soft-band",
+    "logistic",
+    "base"
+  ],
+  "offset": "Let m be the smaller of forecast angle minus 20 and 40 minus forecast angle in millidegrees, clipped to [-6,6]. soft-band is sigmoid(m). in-band uses m >= 0. For all trainable forecasters, add the adapter's change in 1 minus 0 logits to m. A second model's change gives the eight inspector logits. The separate raw GPT-OSS-120B control uses 1 minus 0 logits without the margin or correction.",
+  "logistic": "Logistic regression on every one of the 704 training signs. Unit L2 penalty on slopes (add half the sum of their squares to summed negative log likelihood). Free intercept. Predictors are m, mean and minimum m in the same drawing, mass (Da minus 122000 divided by 10000), nominal torque (minus 1070 divided by 195), eight physical sign indicators, and eight sign by m interactions. No fit on new drawings.",
+  "adapter": {
+    "layer": 35,
+    "targets": [
+      "q",
+      "k",
+      "v",
+      "o"
+    ],
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0
+  },
+  "optimizer": {
+    "seeds": [
+      2731506,
+      2731507,
+      2731508
+    ],
+    "batch": 16,
+    "clip": 1,
+    "supervised_epochs": 6,
+    "game_epochs": 4,
+    "supervised_lr": 0.00015,
+    "game_lr": 0.00005,
+    "tester_lr": 0.00005,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-8,
+    "weight_decay": 0.01,
+    "designer_kl": 0.05,
+    "tester_kl": 0.025
+  },
+  "phases": [
+    "supervised",
+    "fixed",
+    "league"
+  ],
+  "teach": "Mean sign cross entropy for forecaster. The inspector imitates softmax of 4 times each sign's squared error under soft-band. Optimize separately on each of 352 presentations. The targets stay outside the prompt.",
+  "game": "Each sign pays its squared probability error to the inspector. The forecaster minimizes and the inspector maximizes expectation under a half-uniform half-inspector sign distribution. Each pays forward KL from its own supervised policy, averaged across signs for the Bernoulli forecaster. Stop opponent gradients. Fixed uses the two supervised opponents and league uses both current opponents. Paired minibatches, separate optimizers, no test fitting. Use all steps, then average probabilities over views and seeds.",
+  "secondary": "Report sign results by mass group and named sign, calibration, majority-frequency, hard and soft physical judgments, raw GPT-OSS, supervised and fixed controls, each learned seed and full ensembles. Include inspector payoff versus uniform and its supervised or fixed alternative on league errors. For a shortlist of one and four per mass choose the largest expected count (sum of probabilities) with lexical wheel name breaking exact ties. Compare with ordering by smallest predicted peak and the class oracle. Report query presentation sensitivity using only the four registered orders. Never fold new predictions into All Cuts.",
+  "repeat": "Two readout traversals in opposite block and adapter order with matching logits. No tally, selection or outcome from outside the frozen inputs until prediction publication. Use only the registered 196 for scoring and show all rows. Leave prior nominations in training only.",
+  "limits": "Conditional transfer within a single machine family. Repeated load levels, shared carbon paths and nearby shapes are correlated. No thermal or dynamic response, invalid force outcomes included, no claim of a universal predictor."
+}

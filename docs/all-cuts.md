@@ -66,3 +66,5 @@ python "$cuts" check --ranks "$ranks" --original "$original"
 Use `record` before `verify` when creating new results. The [runner](../scripts/workshop/all_cuts.py) rebuilds the 11 initial drawings and recovers their scores from the archived force records. Both new passes use the same LAMMPS calculation as the original study. Before each temporary state folder closes, the runner checks digests for the force and coordinate files. Repeating a wheel must give the same complete record in both orders. A wheel already saved in a partial pass is rechecked when the pass resumes.
 
 As a calibration check, we measured the original self-play choice of chains 9, 10, 15 and 19 again before testing the rest. The unloaded drawing, eight loaded states and eight releases reproduced **all 17 records** exactly. It remains one of the 11 original nominations.
+
+[Eight Signs](eight-signs.md) will use the remaining 196 drawings to test predictions for individual loads. It trains on the 11 old nominations and earlier studies. It has no influence on the rankings or search budgets here.
