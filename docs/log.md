@@ -5657,3 +5657,7 @@ The Spark finished both passes over Move 42 and reproduced the available fixed-a
 ## 2026-12-31 · Ten changed tokens moved 364 self-play choices
 
 Replayed the four groups of 512 on the Spark in reverse order and recovered all 1,769,472 raw scores. Compared with their original choices the base changed 1,362, earlier league 257, supervised 111, uniform 387 and protected self-play 364. The simulation ran concurrently and finished during the pause. These actions were fixed before reviewing any alternative grades. Fifteen checks passed and two await grades.
+
+## 2026-12-31 · Every trained designer retained the prior choices
+
+On the Spark, both input and adapter orders reproduced the hidden state digest and all 400 logits. Each of the nine trained designers picked the same chain sets as the fixed prior at all four masses. All seven policies included path 15 in every choice. The 28 nominations map to 11 distinct wheels. The 21 selection and geometry tests passed. The nominations are fixed for all 88 signed tests.

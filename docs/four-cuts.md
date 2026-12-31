@@ -49,6 +49,19 @@ Only **83 of the 222** four-cut wheels passed the geometry checks. The other 139
 
 The [candidate list](../reports/four-cuts-list.json) contains the 20 markers, 453 sets of paths and the four elastic constants of each eligible wheel. Reversing the order reproduced the list exactly. The calibrated spring search predicts that **none** of the 207 wheels will stay within the limit of 40 millidegrees. The prediction leaves all 207 eligible for nomination. The measured force test decides whether a wheel passes.
 
+## Which cuts did the models make?
+
+**All nine trained designers made the same four choices as the prior.** They preserved that order at the top even though each adapter changed some marker scores. The raw estimate without rounding and binning made a different choice in the lightest group. A success for that group’s self-play nominee would also be a success for the prior.
+
+| Paths | Self-play, supervision, uniform and prior | Base | Unrounded loss | Spring search |
+| ---: | --- | --- | --- | --- |
+| 1 | 15 | 15 | 15 | 15 |
+| 2 | 15, 16 | 13, 15 | 15, 16 | 0, 15 |
+| 3 | 8, 15, 16 | 8, 13, 15 | 8, 15, 16 | 0, 3, 15 |
+| 4 | 9, 10, 15, 19 | 4, 7, 14, 15 | 4, 10, 15, 16 | 4, 10, 13, 15 |
+
+Every nomination includes path 15, the eight carbons numbered 1858, 1859, 1865, 1869, 1877, 1878, 1882 and 1887 in the original drawing. The [full record](../reports/four-cuts-choices.json) contains the votes of each seed and the two letter logits behind each score. The 28 selections leave **11 distinct wheels** for the signed load tests. Both GPU traversals produced the same hidden states by digest and the same 400 logits.
+
 ## Rebuild the list
 
 Use a checkout with the [published six-carbon repair](../reports/trim-exchange.json) and the [CPU environment](../AGENTS.md#checks). Start with the same unmodified parts. The full spring comparison needs NumPy and SciPy. It needs neither a GPU nor new force measurements.
