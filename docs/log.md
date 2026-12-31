@@ -5873,3 +5873,7 @@ The Spark built the [tooth recipe](tooth-recipe.md) twice. A 28,401 byte index p
 ## 2026-12-31 · Separate the effects of coordinates and inertia
 
 At 81.5 Å changing the moments preserved all 16 starts. Preparing just the follower lost every start. No prepared combination passed three intervals in the [spacing search](shaft-spacing.md#what-changed-when-the-parts-settled). The rule selected 79.5 Å and the nominal angle with five first-interval successes. The Spark repeated all 560 attempts, including controls. The 55 available tests passed and one awaits confirmation.
+
+## 2026-12-31 · Recover the questions before the inspections
+
+[Gear Inspections](one-inspection.md#inspect-a-gear-from-tables) reproduced both files of 2,048 prompts and all 2,560 training examples using just the inputs. The Spark checked that 125,440 historical drawings and 100,352 evaluation drawings shared no rotational class. The two stock parts and the cut table also reproduced the 32 historical probe outcomes. Thirty-four tests passed and six await new evidence.

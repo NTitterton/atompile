@@ -252,3 +252,28 @@ inspect_step direct verify --refinement "$REFINED"
 ```
 
 Use `record` before each `verify` for new receipts. To use only the saved trials, use `replay` in place of `controls`, skip the measurement loop and use `check` for each verification. Direct comparisons use the margin table, ridge correction and self-play ensemble. There are only two gears in this last test.
+
+## Inspect a gear from tables
+
+The [table builder](../src/nanollm/workshop/inspection_archive.py) and [reader](../src/atompile/gear_inspections.py) are available. A complete archive needs the model submissions and both follow-up measurements. The prompt tables can be built and tested now using only original starts.
+
+The two question splits contain only the question ID and text. The suffix is the zero-based draft index in `requests` and `trials`. The `training` split keeps the 512 earlier launch drafts and 2,048 Preserve drafts separate from these 2,048 evaluation drafts. No rotation of any evaluation draft or its 48 edits occurs in those training neighborhoods. An entry in `teacher` can be a fallback with one loss and at least two gains when there are no strict wins. Use `strict` if losses are unacceptable.
+
+Once a complete archive is available, set `folder` to its local directory and `manifest` to the verified digest. The default question in the example is the inspector's. A designer sees the same drawing and observations but receives a different instruction.
+
+```python
+from atompile import gear_inspections as game
+
+db = game.evidence(folder, sha256=manifest)
+print(next(game.questions(db, "tester"))["prompt"])
+original = game.ask(db, 0)
+check = next(i for i, v in enumerate(original["initial"]) if v != "0")
+reply = game.play(db, 0, move=0, check=check)
+print(reply["caught"], reply["wins"], reply["broken"])
+gear = game.geometry(db).follower(reply["edited"])
+print(gear.mass_mDa, gear.xyz.shape)
+```
+
+`caught` means the nominated start failed after the edit. `wins` means the edit gained a start without losing any. Both can be zero, for example when the inspector misses a different broken start. The [geometry recipe](tooth-recipe.md) rebuilds the proposed follower with its carbon and hydrogen coordinates and bonds. The driver is common to every case.
+
+The [full replay](../src/atompile/inspection_replay.py) refits the historical controls, decodes model scores and reconstructs both assignments before scoring. It calculates the moment of inertia from the selected follower's atoms for each direct-contact comparison. `game.replay(db)` reads the full archive and needs no GPU. It checks saved measurements. To integrate the motions again, use the simulator commands above.
