@@ -1,0 +1,62 @@
+# Can a rule for one repair choose the whole gear?
+
+The [previous motion search](indexed-motion.md#did-the-irregular-teeth-help) found the pattern `2121011122020131`. It passed 118 of 128 starts. The follower has 16 teeth, each with four possible cuts. Can we do better by looking at **all 4,294,967,296 patterns** through a fitted estimate, then simulating a small number of promising designs?
+
+The [protocol](../configs/cut-order.json) gives the same screen budget to three methods. Only the finalist from the nearest-pair rule can win the primary comparison. A win needs at least **119 direct passes** on this installation. Check torque on the starts that both machines pass. Getting more starts and delivering more torque are separate outcomes.
+
+## Fit once on single edits
+
+Use the [original 512 training drawings](neighbor-repairs.md#what-the-training-data-suggested). Each has 48 one-tooth changes. The target was the signed change in the number of passing starts with a 20 fs step. The [frozen coefficients](../reports/tooth-neighbors.json) give a score for a whole drawing. Subtracting the two scores gives the estimated effect of an edit. There is no intercept. Only score differences have a meaning in units of estimated launches.
+
+1. **Local pairs** use 336 coefficients. Each tooth has its own terms and interactions with the next two teeth clockwise.
+2. **Single teeth** use 48 coefficients from the same training examples and penalty, with no interactions.
+3. **Random** draws 32 independent bits at a time from the Python random generator seeded with 260104281. Read the two-bit cuts from the most significant end.
+
+The rules use none of the new alternative measurements from [Neighbor Repairs](neighbor-repairs.md). No language model proposes or grades a shape here. These methods test the part of the repair policy we can evaluate over a complete gear. Ranking a whole drawing extrapolates beyond the one-edit task used for fitting.
+
+## Close the ring
+
+Assign a contribution to each consecutive triple `a b c`. Count the main effect at `a` and its two outgoing pairs `a b` and `a c`. The 16 contributions give the exact integer score, including the final two triples crossing the seam.
+
+When a partial drawing starts with `x y` and ends in `a b`, appending `c` completes one triple. The best possible score still to come depends only on the prefix length, `x y` and `a b`. Try all four values of `c`, add the value of the new triple to the best continuation with `b c` at the end, and keep the maximum. At length 16 the remaining terms are `a b x` and `b x y`. This is a small dynamic program with exact integer arithmetic.
+
+The [iterator](../src/atompile/cut_order.py) keeps disjoint prefixes ordered by the best score any completion can achieve. Extend the leading prefix, or emit it if complete. Break ties by the smaller base-four word. For disjoint prefixes every extension of the earlier prefix precedes every extension of the later one in lexical order. This lets us stop once we have enough eligible candidates. It proves the ordering for the fitted rule. A higher score still needs to survive simulation.
+
+The [tests](../tests/test_cut_order.py) compare every position in the ordered list against exhaustive search on four-, five- and six-tooth rings. They cover ties, terms that cross the seam, and agreement with the original feature matrix and all 48 changes on sample drawings.
+
+## Use equal simulation budgets
+
+Reject the 17,619 unbalanced patterns from the earlier center-shift screen. Exclude rotations of the 6,656 previous motion-search drawings and every trial associated with the original 656 and new 512 repair questions, including all their one-tooth variants. The original 16 examples came from the first search and overlap that list. Accept one orientation per remaining rotation class within each method. Keep the orientation actually proposed. The three methods are allowed to select the same word. In that case require identical measurements.
+
+- Take the first 2,048 eligible patterns from each method. Test all 128 starts with the [20 fs estimate](indexed-motion.md#check-the-estimator-on-real-starts) on the half-resolution contact grid.
+- For each method, take the best 64 to the full grid. Rebuild their complete atomic moments of inertia. Test the same starts at 5 fs and 1.25 fs. Require each start to pass **both**.
+- Rank by the number passing. When tied, use the sum of the two counts, passes with extra margin, passes at every step tried, passes under steady torque, reverse starts from rest under torque and finally the smaller word. At 20 fs there is just one set of masks. The [ordering](../src/atompile/motion_search.py) is the same as in the earlier search.
+- Publish all three finalists. Also take the first eligible local proposal before any motion screening. If it did not reach the top 64, record that its fine estimates are absent. If two proposals coincide, simulate that word once in the final comparison.
+
+The [direct experiment](../src/nanollm/workshop/cut_finals.py) uses a fixed 115,570.736 Da pair at 81.5 Å shaft spacing and −5.75 Å axial offset. The nominal output brake torque is 925 pN nm. Use 16 starts around the circumference, speed and torque control, forward and reverse, moving and from rest. Match earlier results by opening, drive, initial speed and direction at both step sizes. Report the mean torque at each resolution on shared passes. Also average the lower of each start’s two torque values. List the starts gained and lost against the irregular reference and the repeated cut.
+
+Repeat all 835,584 screening launches in reverse group order within each stage. Rebuild contacts at each step of the direct integrations and repeat those groups in reverse. All runs use the same DGX Spark. The short tests use rigid rotors. They cannot establish lifetime, performance under bending, or robustness across installations.
+
+## Reproduce the search
+
+Start with [the native libraries](../AGENTS.md#checks) and [indexed fields](indexed-motion.md#rebuild-the-fields). Keep a fresh directory in `RUNS` separate from `FIELD`. In a checkout containing the saved lists and results use the following commands. Verify the Git revision before computing local digests.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+rank=scripts/workshop/cut_order.py
+test_gears=scripts/workshop/cut_finals.py
+rank_digest() { python -c 'from pathlib import Path; import sys; from atompile.fetch import digest; print(digest(Path(sys.argv[1])))' "$1"; }
+python "$rank" validate
+plan=$(rank_digest reports/cut-candidates.json)
+for phase in measure repeat verify check
+do
+    python "$rank" "$phase" --plan "$plan" --root "$RUNS/screen" --fields "$FIELD" --workers 4
+done
+selection=$(rank_digest reports/cut-order.json)
+for phase in measure repeat verify check
+do
+    python "$test_gears" "$phase" --selection "$selection" --root "$RUNS/direct" --workers 4
+done
+```
+
+For fresh results in a checkout without the corresponding outputs, use `draw` before `validate` and `record` before each `verify`. Save and publish the two lists before the next measurement starts. A replay from saved reports can use just `validate` and the two `check` commands with their digests. Each row of the candidate list contains the drawing, the integer estimate at scale 10⁸ (null for random proposals) and its one-based position before filtering.

@@ -1,0 +1,67 @@
+{
+  "version": "cut-order-1",
+  "description": "Rank complete 16-tooth patterns by the frozen signed potential for local repairs, then compare equal simulation budgets.",
+  "sites": 16,
+  "choices": 4,
+  "arms": [
+    "neighbors",
+    "singles",
+    "random"
+  ],
+  "budget": [
+    2048,
+    64,
+    1
+  ],
+  "random_seed": 260104281,
+  "initial": 20,
+  "refine": [
+    5,
+    1.25
+  ],
+  "groups": [
+    128,
+    16
+  ],
+  "starts": 128,
+  "direct": "matched opening, motor, cold state and sign at both 5 fs and 1.25 fs",
+  "proposals": [
+    "neighbors",
+    "singles",
+    "random",
+    "neighbors_unfiltered"
+  ],
+  "primary": "neighbors",
+  "previous": "2121011122020131",
+  "threshold": 118,
+  "brake_pN_nm": 925,
+  "weight_scale": 100000000,
+  "neighbors": [
+    1,
+    2
+  ],
+  "controls": "One winner per arm plus the first eligible local guess before screening. Keep one copy if two proposals match.",
+  "exclusions": "Reject unbalanced words and rotations of the prior motion search, either repair panel including all edits and earlier acceptances within the same arm. Do not pool candidates across arms when qualifying them.",
+  "selection": "Use joint passes at the finest two estimates available, then the indexed motion priorities and then lexical order. Always refine the top 64 screened drawings per arm.",
+  "stopping": "Complete every scheduled trial. Report stops and all new and lost passes. Only the local winner can improve on the previous 118.",
+  "sources": {
+    "reports/motion-proposals.json": "fb5e0cef3be0d3ede007e29ff1361df6227b628f98ebacd5c3c6a4b0bf9a19be",
+    "reports/motion-search.json.gz": "dc961ec07b651ce034030f22d4d1565d1e54fdca1a87f739309d0c2057f9c1ab",
+    "reports/tooth-neighbors.json": "fcf2e3c05d59298dff871c1336f61feb0a50b0d93896a2c3b7ffcdcd4ef7a213",
+    "reports/neighbor-drawings.json": "4d09f6110d97dbd431134154352aec8a544c3b31ddc0f7203faf2e59bc37ee66",
+    "reports/launch-repair-plan.json": "1431bf8f44e3cd6158a7782db53b1a26d694f75f56ef6172764fc9d7adce1421",
+    "reports/launch-training.json": "7296c87b2a8ef0e8e28c98c6336a71740839980a667ea3e6046a3c857677a973",
+    "reports/launch-training.json.gz": "5bb39f552f96e8cef8d884e9ab01f29abed77ee9b1fbf6db970d61735277687f",
+    "configs/motion-search.json": "3165e17182a8b73082483b1c1deecd4f5b518fe950c82c0eed22b7f5cf5b63cf",
+    "configs/launch-repair.json": "99f4de3589c384bfd2510bef5e114bcb81ce4371305fd76c2c349af4a5c227ed",
+    "configs/neighbor-repairs.json": "882c6f32d56a55fac619014d5048fd0eed85453f2790a080650dbbca50ab9812",
+    "reports/motion-trials.json": "5b1bb339b6f2e11aa3f458129328814f7bb9d31dee066c8664e421475ccf8a9c",
+    "reports/motion-trials.json.gz": "dbe7b343ad5dfbb3fc9c25fef814c71bdb0a7b668ef4c921823e29780acaa376",
+    "src/atompile/tooth_neighbors.py": "8d8886e88038e9e7944f017881380e90e13757d4ad0c954619791a3f8a6edc2f",
+    "src/atompile/motion_search.py": "ff80087a127a5fe3847a914aa5814aaa8ae15875e8f5741256f771e80dbfbc45",
+    "src/nanollm/workshop/motion_search.py": "ba06218d53e27c16d9b6d1b5f5da6e1a628d14a48457101690809908c19d1bb8",
+    "src/nanollm/workshop/launch_refinement.py": "7a54425d60ea4f5e225a50bc0b2f73864e862464060479a4ff9ab9bd6b92c97b",
+    "src/atompile/neighbor_panels.py": "c9b7b1bc6eb739d025c644b1eba85f7e5c4e2fc3022bd95d39afed3f88e9cf39",
+    "src/nanollm/workshop/neighbor_trials.py": "fc2fa060803d7eedba2364130359516d264bd81a0381479348051445293d173d"
+  }
+}

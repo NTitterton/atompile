@@ -5285,3 +5285,7 @@ The [source example](launch-repair.md#choose-one-tooth-with-a-trained-player) fa
 ## 2026-12-31 · Prepare a CPU reader and an independent model check
 
 Append new question IDs after the 656 original drawings. Keep their unedited starts separate from answers. Save the tooth indices and contrast coordinates of all 336 local terms and test that they sum to the fitted estimate. Use separate splits for observed and shifted feedback. On synthetic data the table reader recovered all 25,088 original and alternative rows and 49,152 designer and tester decisions. The model reader matched the batched decoder and every tested single edit. The real tables and adapters still need a complete replay.
+
+## 2026-12-31 · Extend a one-tooth estimate to complete rings
+
+[Register the three searches](cut-order.md) before drawing any candidates. Verified exact ordering, including all ties, against exhaustive search for four to six positions. Checked the cyclic terms against the 16-tooth fit. Exercised both levels of launch screening with synthetic inputs. Recovered 118 of 128 passes and 111 of 128 for the two earlier controls from their raw direct starts. Only the local rule’s finalist can improve the primary result. Give each method 2,048 full screens, 64 finer tests and a direct nomination. Take the first eligible local guess to direct simulation as a separate control.
