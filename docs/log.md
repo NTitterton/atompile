@@ -5413,3 +5413,7 @@ The [two prediction passes](protected-starts.md#give-self-play-a-different-incen
 ## 2026-12-31 · Recomputing local scores gained 124 additional starts
 
 On the [three-turn panel](three-repairs.md#did-recomputing-the-repair-help) the corrected model gained 867 starts and the earlier self-play model gained 881. Their paired difference of −0.109 starts per gear had a 95% interval from −0.336 to 0.117. Recomputing the local scores after each installation gained 0.969 over the fixed order. All 59 checks passed.
+
+## 2026-12-31 · The tester favored one starting condition on every training gear
+
+Across three seeds, [self-play](protected-starts.md#what-happened-during-training) won on 65–66 of 512 training drafts. Uniform testing gave 63–66 wins. Every learned tester favored the reverse moving start under torque. The Spark fit took 386.73 seconds with the original cached prompts. All 23 checks passed.

@@ -45,6 +45,20 @@ The designers see exactly the same cached GPT-OSS-120B prompts about failed star
 
 Use the actual starting report, then shift the reports cyclically by one drawing while leaving each gear itself in place. Change the input to the learned player, to the conditional estimate, or to both. Two prediction passes must agree before we commit proposals. Only then measure the alternatives. No group can share an evaluated drawing with another group, even under rotation.
 
+### What happened during training?
+
+The combined rule won on 59 of the 512 training gears. Supervision reduced the average loss against the soft labels but also reduced the number of strict wins. Both game continuations improved this count. The **uniform tester** came within three wins of self-play in every seed. These are in-sample policy scores, even though the transition rates and pair estimates come from other folds.
+
+| Seed | Supervised wins | Uniform tester wins | Self-play wins | Self-play choices different from the combined rule |
+| --- | --- | --- | --- | --- |
+| 2731503 | 54 | 63 | 66 | 218 |
+| 2731504 | 54 | 66 | 65 | 216 |
+| 2731505 | 55 | 66 | 65 | 220 |
+
+All three learned testers put the most probability on the **reverse moving start under torque** on every training gear. On average they gave that condition 75–76% of their probability. The tester can pick a different challenge for every drawing, but here its first choice never changed. A one-condition challenger is a useful control for future work.
+
+The [training record](../reports/protected-fit.json) covers 1,536 updates and 24,576 presentations including 18,432 game examples. The Spark’s GPU used the original cached observations. Training and saving the 12 adapters took 386.73 seconds with peak device allocation of 7.92 GB. A CPU pass reproduced the average losses to within 8.89 × 10⁻¹⁶. The frozen predictions and order of examples matched Three Repairs exactly.
+
 ### Reproduce the protected training run
 
 Use a checkout with the [earlier training receipts and cached prefix](three-repairs.md#fit-the-centered-adapters). Set `TOKENS` to the SHA-256 of `reports/launch-tokens.json`, `CK` to the checkpoint root and `CACHE` to the original Launch training prefix directory. Use a separate empty directory `TRAINED` for the new run.
