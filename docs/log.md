@@ -5441,3 +5441,7 @@ The [paired check](one-challenge.md#compare-the-same-proposals) holds the design
 ## 2026-12-31 · Distinguished common new starts from successes on an intersection
 
 A [synthetic example](protected-starts.md#repeat-both-finer-checks) passed a repair on the intersection even though it broke a start at one timestep. The replay checks each loss at both steps and asks for at least one shared gain. Twenty checks passed with seven waiting on simulations.
+
+## 2026-12-31 · Every uniform replay matched the original weights
+
+We reran 576 uniform-opponent updates and checked every score batch. Training against [only reverse moving torque](one-challenge.md#did-we-reproduce-the-original-training) for the same budget repaired 67, 64 and 63 of the 512 training drafts. Forty-five checks passed with only the protected submissions pending.

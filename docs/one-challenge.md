@@ -17,6 +17,18 @@ A strict success is still worth one point and requires preserving every previous
 
 Keep the same numerical settings and the [same paired resampling by initial drawing](protected-starts.md#make-one-promise). This comparison is specific to the S8 and H16 simulations. It cannot tell us how a challenger would transfer to other gears.
 
+## Did we reproduce the original training?
+
+**Yes for all three seeds.** The Spark repeated the 576 updates of the uniform-opponent branches. Each intermediate batch of scores, final weight tensor and final set of policy logits matched the corresponding protected run. We then ran 576 other updates from the same supervised weights, challenging only reverse motion under torque. The two sets of continuations took 235.97 seconds together. A separate CPU pass reproduced the fixed tester's average losses to within 5.56 × 10⁻¹⁷.
+
+| Seed | Uniform tester | Fixed challenge | Learned tester |
+| --- | --- | --- | --- |
+| 2731503 | 63 | 67 | 66 |
+| 2731504 | 66 | 64 | 65 |
+| 2731505 | 66 | 63 | 65 |
+
+The numbers are **training drafts repaired without a loss**, out of 512. All three methods stayed close. The [fixed opponent](../reports/one-challenge-fit.json) changed between 221 and 230 of the prior's proposals, so it could choose very different repairs while matching the total. See also the [two earlier branches](../reports/protected-fit.json).
+
 ## Fit and replay the fixed opponent
 
 Follow the [Protected Starts training setup](protected-starts.md#reproduce-the-protected-training-run). Keep the original activations and training directory. Set `FIXED` to a new output directory. To reproduce the control use the same checkpoint, CUDA stack, model code and batch order.
