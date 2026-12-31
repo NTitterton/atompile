@@ -5773,3 +5773,7 @@ The prepared-wheel trial keeps the spacing selected under a constant motor. To p
 ## 2026-12-31 · Check the controller across three intervals
 
 The [prepared-drive controls](prepared-feedback.md#how-do-we-check-the-motor-handoff) on the Spark matched six constant-motor histories and four startup histories exactly. The first comparison includes three separate slips, one in each interval. The second includes Cut 33 with a 12 ps control period at 5 and 1.25 fs. The ten checks have digest `1f316539fc25a4d4be22b1579bfcfcbaff8c4decdff7150a6b5e5572be718169`. The focused checks passed 89 tests with four report-dependent skips. The choice of spacing and the two controller studies are still in progress. No test result on the selected assembly entered this implementation.
+
+## 2026-12-31 · Rebuild the launch from its starting conditions
+
+The [startup reader](sparse-feedback.md#follow-a-command-from-speed-to-work) separates real-time inputs, the applied command and later travel. On the Spark, converting models of the five rotors to tables recovered all 192 practice starts. The reader recovered all 960 prior command histories and reproduced their grades. The simulator recovered each complete trace for nine Cut 33 controls and three further starts, one per practice wheel. The reader and controller suite passed 76 tests with two pending results. Publication waits for both traversals of the sparse controllers.

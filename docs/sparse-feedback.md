@@ -47,3 +47,61 @@ Use `record` before `verify` when creating both output files in a fresh checkout
 The [driver](../src/nanollm/workshop/sparse_feedback.py) requests a new motor gain from the native solver only at the stated interval. For delayed or single-shaft feedback it simulates just enough of the startup to obtain the next reading. It checks each resulting prefix against the complete motion. Reintegrating those prefixes costs extra computation. A step count in the report counts the steps in each complete recorded trajectory once.
 
 The [audit](../src/atompile/sparse_feedback.py) checks every change of command against the allowed readings and verifies that the command stays exactly constant between updates. The [original scoring code](../src/atompile/startup_feedback.py) then checks the work, impulse, motion and final decision with those commands.
+
+## Follow a command from speed to work
+
+The AtomPile tables are in preparation. The examples below need the completed archive. The [reader](../src/atompile/startup_readings.py) keeps starting conditions, speed readings and results in separate tables. Start with the six updates to the motor on Move 42. For each update, print the time in ps, each shaft's speed as a fraction of target and the next command as a fraction of full torque.
+
+```python
+import os
+from atompile import startup_readings as motor
+
+db = motor.evidence("artifacts/experiments/startup-readings",
+                    sha256=os.environ["MANIFEST"])
+result, readings = next((r, t) for r, t in motor.paired(db)
+                        if r["profile"] == "every12"
+                        and r["drawing"] == "both-34-042")
+for instruction in motor.decisions(readings):
+    print(instruction)
+print(result["ok"], result["failures"])
+```
+
+The driver and follower have opposite rotation targets. A ratio of +1 means motion at the intended speed **and** in the right direction. The read time is earlier than the command time in the delayed condition. A decision at 12 ps with that delay uses the known zero speeds at release. With the single sensor the follower field is empty. Fixed schedules yield no speed decisions.
+
+```python
+from math import fsum, isclose
+
+windows = list(motor.intervals(readings))
+spent = fsum(w["positive_eV"] for w in windows)
+assert isclose(spent, result["input_eV"])
+print(windows[24]["time_ps"], windows[24]["motor_pN_nm"])
+print(result["brake_eV"], result["supply_eV"])
+```
+
+We record half-picosecond blocks even during a 12 ps hold so the work audit can detect an extra change of command. The final block starts at 84 ps and covers the rest of the drive. Count forward motion when computing positive motor work. Subtract backward motion for net work. If internal mechanical energy falls, the supply calculation also charges that contribution. Keep measured brake work separate. Travel after a command and the speed samples between updates would leak information to a controller.
+
+To see the actual starting pose, recover the driver and follower from their local coordinates, rotate by the indexed start and the seated angle, then translate the follower to its shaft. The assembly lists the driver sites first.
+
+```python
+shapes = motor.library(db)
+start = list(motor.starts(db))[result["start"]]
+pair = motor.assembly(shapes, start)
+print(pair.z.shape, pair.initial.shape, pair.bonds.shape)
+print(motor.replay(db))
+```
+
+`replay` recomputes the grades of the 3,072 practice runs, including failures, and checks nine controls on Cut 33. Compare each protocol on the same physical starts at both steps. The 768 reference grades describe the original bank of 128 starts per drawing at each step. Of those 128, each motor experiment changes only the 32 starts from rest under torque.
+
+### Run the same start from the atoms
+
+Build the [native kernels](../AGENTS.md#checks). The following continuation needs the starting conditions and the command rule. The only recording the controller can use is the fixed Cut 33 calibration, which the speed-based policies ignore.
+
+```python
+from nanollm.workshop import reading_archive
+
+signal = motor.recording(db)
+fresh = reading_archive.simulate(shapes, start, result["profile"], signal)
+print(fresh["trace"] == result["trace_sha256"])
+```
+
+The equality checks all 18 columns of every step. Differences in floating point arithmetic can change a digest. Compare the measured work, limits and final decision as well. The checks on the Spark cover the same host and build. Working with only a few related shapes limits what can be learned about new gears. Keep whole drawings together when making a split.
