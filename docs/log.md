@@ -5757,3 +5757,7 @@ The CPU preflight rebuilt the five prompt groups from the historical trials. In 
 ## 2026-12-31 · Test the full submission format on historical drawings
 
 Used synthetic readouts and 2,048 historical drafts to rehearse the submission format and legality checks. All 3,342,336 nominations and 65,536 edits round-tripped. The Spark passed 74 tests with four deferred. The evaluation panel's alternative outcomes remain unmeasured.
+
+## 2026-12-31 · Check the grader against published outcomes before the new repairs
+
+With synthetic predictions the entire submission process recovered 95,775 damaging edits and 455,293 lost starts on the old Preserve panel. The separate recount reproduced the paired contrast, whole-gear bootstrap and cross-play matrix. The Spark passed 77 tests. Five require upcoming results.

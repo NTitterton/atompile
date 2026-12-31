@@ -174,3 +174,26 @@ python scripts/workshop/inspection_players.py check --plan "$PANEL" --picks "$PI
 ```
 
 For a fresh run, record the nominations with `inspect_players record` before `verify`. The final CPU check reproduces the decisions from the scores without opening any repaired launch results.
+
+## Grade all proposals
+
+The primary measurement is **the fraction of all 48 edits on which the inspector catches a loss**. Each draft supplies one paired difference between the self-play ensemble and the margin-aware ridge rule. A draft with no possible losses contributes zero. The [grader](../src/atompile/inspection_results.py) resamples all 2,048 draft differences as whole units 10,000 times. The interval covers the middle 95% of those means using the registered empirical quantiles.
+
+A separate question is how well each tester does when inspecting the *actual edit* each designer proposed. These cross-play counts have 2,048 opportunities each. We also report how many of a designer's repairs gain starts without sacrificing any and how many starts were gained and lost overall. These are secondary results.
+
+Use the sealed nominations from the preceding step. The original launch outcomes are part of the question. Only here do we simulate the alternatives.
+
+```sh
+for step in measure repeat verify check
+do
+    inspect_trials "$step" --plan "$PANEL" --picks "$PICKS" --split alternatives
+done
+ALTS=$(single_hash reports/inspection-alternatives.json)
+inspect_grade() {
+    python scripts/workshop/inspection_results.py "$@" --plan "$PANEL" --picks "$PICKS" --alternatives "$ALTS"
+}
+inspect_grade verify
+inspect_grade recount
+```
+
+A new run needs `record` after its two measurement passes and `inspect_grade grade` before the last two commands. The recount uses six packed bytes per tester and draft. Bit 0 in the first byte corresponds to the first of the 48 edits. Reading those bits recovers the primary contrast, the interval and the cross-play counts.
