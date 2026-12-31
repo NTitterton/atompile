@@ -5373,3 +5373,7 @@ Both traversals agreed on all 59,008 starts for the 461 [second repairs](../repo
 ## 2026-12-31 · One shared alignment worked on the lighter gear
 
 One nominal phase gave 32 of 32 starts on [move 42](angle-tolerance.md#did-one-nominal-alignment-work) through three intervals. A half-degree error on either side left 26 common starts. Individual midpoints kept 30. The two traversals agreed for 896 integrations each on the Spark. All 47 checks passed.
+
+## 2026-12-31 · All 128 rigid peaks matched at fixed angles
+
+Two independent reconstructions gave the same [angles of peak support load](../reports/peak-contact-plan.json). A separate contact search agreed with the original rigid forces at all poses for both drawings. Of 25 checks, 24 passed and the last awaits the two sets of stationary relaxations.
