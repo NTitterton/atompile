@@ -5197,3 +5197,7 @@ The [new example](../examples/benchmark/learn_launch.py) uses only PyArrow and P
 ## 2026-12-31 · Repeat each push from an identical heated state
 
 [Stock’s 7.215 millidegree change](same-temperature.md#how-much-came-from-the-drive) splits into 3.282 from the drive and 3.933 from the preparation on the first seed. A further halving with preparation fixed shifted it back by 0.851. None of seven observers changed a sign on any of the three gears. Even at 0.0625 fs, four of six loaded branches triggered the energy warning. These are selected states. The Spark completed 18 new drives and repeated their 324,000 steps in reverse order per gear. Samples and endpoints agreed exactly. Recomputed endpoint forces and energies, rescored the published samples and passed 101 checks.
+
+## 2026-12-31 · Repeat Reply Designers from the exported adapters
+
+The Spark [replayed](../reports/reply-designers-replay.json) the [export](../reports/reply-designers-export.json) with GPT-OSS-120B. Two full runs with the exported weights reproduced 11,520 choices and 8,309,760 logits on 960 requests. Both prompts used their original controls, weights, encodings and prior. Rechecked the two training branches on 1,024 training requests. Passed 126 targeted tests. The 61 files total 331,218,739 bytes before the Hub manifest.

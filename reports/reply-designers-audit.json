@@ -1,0 +1,483 @@
+{
+  "model": {
+    "kind": "adapter",
+    "sha256": "7914069010b02396683bb373278bd69b80c17040ffbb19c7a194726d19a968c2",
+    "files": 61,
+    "bytes": 331218739,
+    "experiment": "gpt-oss-reply-designers-v1"
+  },
+  "recovery": {
+    "dataset": "dfbf3ee803d5877a99fb80ab169506805acd38afb6fe905f25eac7dac89faac5",
+    "training": 1024,
+    "questions": 960,
+    "predictions": 11520,
+    "logits": 8309760,
+    "choices": "1aff09ccf5d5a5a38d16b4cf61c08b1281f6b77b865ddea92950bb28c4690f58",
+    "scores": "851f20384bb7e22df5ea85edf21106fcae943efcfa02aa21fe53e1a35b9b95dc",
+    "checks": {
+      "plain": {
+        "2731503": {
+          "updates": 768,
+          "examples": 12288,
+          "max_mean_error": 1.1102230246251565e-16
+        },
+        "2731504": {
+          "updates": 768,
+          "examples": 12288,
+          "max_mean_error": 1.1102230246251565e-16
+        },
+        "2731505": {
+          "updates": 768,
+          "examples": 12288,
+          "max_mean_error": 1.1102230246251565e-16
+        }
+      },
+      "informed": {
+        "2731503": {
+          "updates": 768,
+          "examples": 12288,
+          "max_mean_error": 1.1102230246251565e-16
+        },
+        "2731504": {
+          "updates": 768,
+          "examples": 12288,
+          "max_mean_error": 1.1102230246251565e-16
+        },
+        "2731505": {
+          "updates": 768,
+          "examples": 12288,
+          "max_mean_error": 1.1102230246251565e-16
+        }
+      }
+    }
+  },
+  "operators": {
+    "peft": "0.22.0",
+    "transformers": "5.27.1",
+    "tokenizer": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+    "operators": {
+      "plain/reply-2731503": {
+        "model.layers.35.self_attn.q_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 4096,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.k_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.v_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.o_proj": {
+          "rows": 6,
+          "inputs": 4096,
+          "outputs": 2880,
+          "max_error": 0.0
+        }
+      },
+      "plain/floor-2731503": {
+        "model.layers.35.self_attn.q_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 4096,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.k_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.v_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.o_proj": {
+          "rows": 6,
+          "inputs": 4096,
+          "outputs": 2880,
+          "max_error": 0.0
+        }
+      },
+      "plain/reply-2731504": {
+        "model.layers.35.self_attn.q_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 4096,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.k_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.v_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.o_proj": {
+          "rows": 6,
+          "inputs": 4096,
+          "outputs": 2880,
+          "max_error": 0.0
+        }
+      },
+      "plain/floor-2731504": {
+        "model.layers.35.self_attn.q_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 4096,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.k_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.v_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.o_proj": {
+          "rows": 6,
+          "inputs": 4096,
+          "outputs": 2880,
+          "max_error": 0.0
+        }
+      },
+      "plain/reply-2731505": {
+        "model.layers.35.self_attn.q_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 4096,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.k_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.v_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.o_proj": {
+          "rows": 6,
+          "inputs": 4096,
+          "outputs": 2880,
+          "max_error": 0.0
+        }
+      },
+      "plain/floor-2731505": {
+        "model.layers.35.self_attn.q_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 4096,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.k_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.v_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.o_proj": {
+          "rows": 6,
+          "inputs": 4096,
+          "outputs": 2880,
+          "max_error": 0.0
+        }
+      },
+      "informed/reply-2731503": {
+        "model.layers.35.self_attn.q_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 4096,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.k_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.v_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.o_proj": {
+          "rows": 6,
+          "inputs": 4096,
+          "outputs": 2880,
+          "max_error": 0.0
+        }
+      },
+      "informed/floor-2731503": {
+        "model.layers.35.self_attn.q_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 4096,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.k_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.v_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.o_proj": {
+          "rows": 6,
+          "inputs": 4096,
+          "outputs": 2880,
+          "max_error": 0.0
+        }
+      },
+      "informed/reply-2731504": {
+        "model.layers.35.self_attn.q_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 4096,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.k_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.v_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.o_proj": {
+          "rows": 6,
+          "inputs": 4096,
+          "outputs": 2880,
+          "max_error": 0.0
+        }
+      },
+      "informed/floor-2731504": {
+        "model.layers.35.self_attn.q_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 4096,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.k_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.v_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.o_proj": {
+          "rows": 6,
+          "inputs": 4096,
+          "outputs": 2880,
+          "max_error": 0.0
+        }
+      },
+      "informed/reply-2731505": {
+        "model.layers.35.self_attn.q_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 4096,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.k_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.v_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.o_proj": {
+          "rows": 6,
+          "inputs": 4096,
+          "outputs": 2880,
+          "max_error": 0.0
+        }
+      },
+      "informed/floor-2731505": {
+        "model.layers.35.self_attn.q_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 4096,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.k_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.v_proj": {
+          "rows": 6,
+          "inputs": 2880,
+          "outputs": 512,
+          "max_error": 0.0
+        },
+        "model.layers.35.self_attn.o_proj": {
+          "rows": 6,
+          "inputs": 4096,
+          "outputs": 2880,
+          "max_error": 0.0
+        }
+      }
+    },
+    "markers": {
+      "prompts": "f3c5a79802a59d233a3e1a414127969374900fcc4b248a37d205b7cca16413cd",
+      "inputs": "49818866761b5c0a3c7d748acb8c084bf0bbffd0dd56bfa48bcf1314939daa2e",
+      "positions": "71f405af94b13c45605109eddb4bfb4f2ce1b49e4d87639923725c8b2a334955",
+      "suffix": [
+        220,
+        504,
+        28,
+        220,
+        2290,
+        28,
+        220,
+        3286,
+        28,
+        220,
+        3659,
+        28,
+        220,
+        3000,
+        28,
+        220,
+        2922,
+        28,
+        220,
+        3218,
+        28,
+        220,
+        3173,
+        28,
+        220,
+        3062,
+        28,
+        220,
+        3114,
+        28,
+        220,
+        702,
+        28,
+        220,
+        994,
+        28,
+        220,
+        899,
+        28,
+        220,
+        1311,
+        28,
+        220,
+        1265,
+        28,
+        220,
+        1055,
+        28,
+        353,
+        28
+      ],
+      "offsets": [
+        2,
+        5,
+        8,
+        11,
+        14,
+        17,
+        20,
+        23,
+        26,
+        29,
+        32,
+        35,
+        38,
+        41,
+        44,
+        47,
+        49
+      ],
+      "tokens": 383,
+      "shortest": 383,
+      "longest": 383,
+      "width": 400,
+      "rows": 1,
+      "unique": 1,
+      "bytes": 2304000
+    },
+    "loader": "bf8d702f2a63c7591a972b0d332332b6f3b3d656e1390836630c6eb75ececd31"
+  },
+  "package": "6bc3e935f74da9726ae8cea6a8003486e7fee2f0ea7b5d29711d9289cb1facf5",
+  "reader": "4ac7a9964d8af9dd1ca55fa02d1776f44cd98a8a22496d4403c3e7c9a2ad6756",
+  "scripts": {
+    "atompile.reply_release": "db402158a83ed76d66edd9650657402484d65134db4401cedcb26ee53a8a1b19",
+    "atompile.best_reply": "b491013c14e7b62a81c0fad82dacddb9cd8f5bf23399fca5fa0d977661547c56",
+    "atompile.reply_actions": "8db3e8eed7690bf5deff1cd137f396e4cc1ed6b906fb56bd8584283e3686b2b9",
+    "atompile.reply_results": "cc5e166cc288fd1c693bea38155435b0b9a0fa42d20ad28c90e0e0814c1b89b4",
+    "atompile.feedback_tables": "ae149fc12e5b726da7db42cf75a0d4b6e8a037a4a07c2e58f41867e824f4b7da",
+    "nanollm.workshop.reply_fit": "1ecc48a78ead77ebd600a99b449d18ec73c4a60238e91ca2a27a59a0c0afad08",
+    "nanollm.workshop.reply_audit": "b97c9adface96202a54acda8e3f5ad89b104c0bb410aa83b7b9465b84ec9f5a5",
+    "nanollm.workshop.reply_players": "da79e34d2c10e318f25bd36b85a9b3f08a3471a098a1b4357f23bca7b491193b",
+    "nanollm.workshop.reply_results": "e26e35811bdc8490a661c95cca438b13096f5384288aa7fd4529a49eed12962b",
+    "nanollm.workshop.reply_designer": "4ac7a9964d8af9dd1ca55fa02d1776f44cd98a8a22496d4403c3e7c9a2ad6756",
+    "nanollm.workshop.feedback_designer": "fc6b96c6031d6e893eef949a4baf39de3bd93a739e922ffe7df1aa1a247dcbae",
+    "nanollm.workshop.feedback_package": "5b333ff4c15f82db5b87cd0441fa06e3a029a5d8fa5797c5552ca32a9b2b6e75",
+    "nanollm.workshop.pair_package": "d98ef5d9cdac4c3e64e96e991dd39eccea8117d8271fc2d07f24d70637ae68a6",
+    "nanollm.workshop.combination_package": "6afa6534e90768355884a64f6ed88eca07e9c5fcff148ae7ac582a426435fff9",
+    "nanollm.workshop.role_io": "2d6a6e57a3980b887ddd3afd4d68e0845515afa5807b66c404eccee5dd95c639",
+    "nanollm.workshop.drive_package": "bf8d702f2a63c7591a972b0d332332b6f3b3d656e1390836630c6eb75ececd31"
+  },
+  "parents": {
+    "plain": "9651621fea3d7441da5cac2e91826c1926c96ca1c6e81e6e03f3cae5230ff0ac",
+    "informed": "3d207a9c8b6896eeb1c2ddd9b03ffe4b993bb844a0f6662e53cba489f050a6ea"
+  },
+  "script": "c53326c4e85bb86e1e8354037f5c8670b743bff54d62fa8ace673709d80dd18c",
+  "probe": "0e2900256e3e312dd8e329631050faff5591b59d2f4473430aeba677b62a7c52"
+}

@@ -1,0 +1,70 @@
+{
+  "model": {
+    "kind": "adapter",
+    "sha256": "7914069010b02396683bb373278bd69b80c17040ffbb19c7a194726d19a968c2",
+    "files": 61,
+    "bytes": 331218739,
+    "experiment": "gpt-oss-reply-designers-v1"
+  },
+  "dataset": "dfbf3ee803d5877a99fb80ab169506805acd38afb6fe905f25eac7dac89faac5",
+  "sources": {
+    "hardware.json": "028ec11aec7de70ff3a1675f816836808b6b4918cf31b9bce3aa9f8247cbfe8a",
+    "placements.json": "114868e35cc410041babdfbf67130e52c4adf838972b212d4d83a490d403c5f9",
+    "markers.json": "e5fd639537b8212b13ed91a7a8396c415e393ac73b5f462393e20f52d4ffd080",
+    "evaluation.json": "968a7680da45a1895e7db5d686accde53e98891e4f72b0d9db4ca7012ed29a4d",
+    "observations.json": "4dc87623042b25f000c2a7aa36b531c3f169036329d8f62f498834712c5921e5",
+    "pair.json": "dd8b6f996def99b64cf51b44b6b34edba868869a0291a46ccafa3f3c687383a3",
+    "README.md": "2bbe22b28003c09a75a29fc3fb8831e10e3800ec9e9ca197388d62f9d646c4da",
+    "settings.json": "85693db2a7a25aa77a9cda637a3a08ffb29f78d07e15ae2910a6d394700130ff",
+    "training.json": "a5714f1148650cc09fbb9748ea070173c2082bbd42875fa329a5fbe34544f8c3",
+    "choices.json": "1aff09ccf5d5a5a38d16b4cf61c08b1281f6b77b865ddea92950bb28c4690f58",
+    "results.json": "851f20384bb7e22df5ea85edf21106fcae943efcfa02aa21fe53e1a35b9b95dc",
+    "baseline.json": "804dc7fd63b5fb7907e07611ea16589b71350b54ccef23fc2cff6a61c77eff0b",
+    "comparison.json": "5ef7300235f010c43edfcdee4d0bc06fdfcb8b00eada7c03926a4f6cb07bb4cb",
+    "plain-training.json": "cd197f286a4ae7902d56f71e156a33d756ed40484f917d1f0507f8283877b30c",
+    "informed-training.json": "b277f8eef89572844a9d56746f2288a28a81161e2020df129a79c11a5ef1f69d",
+    "inputs.json": "fbf949b91ffb6488f00cdf532b7c782ccc3f8419430e9dabcf530aac26ce528e",
+    "feedback.json": "765bf18954d149bba5015589ed1a0931ebf7bf6699a3694a09e18808db913090",
+    "controls.json": "b35fedf2720c0022c5ada7db4532de9ca08454e14e7e6579ce2b87b7ec402ff4",
+    "origins.json": "7d95f2892f28384b0ae3873a9e41f44930d3116e6cc969610fc0db942053b861",
+    "measurements.json": "b7a03e3f46d915579ff8aefa4f9b962c494a6f89a7ae535fc403057ed043536c"
+  },
+  "adapters": {
+    "plain/reply-2731503": "75e4fad4171524ff6329f4a47eb4ca479a66f40ac3c9c4131f854283f6b9a9fd",
+    "plain/floor-2731503": "d48115e6446f55198dad79322a6dd91a2e2f27e8d831dbe7c4d5b3400e5cb3f2",
+    "plain/reply-2731504": "fba52fa0c7f023368ee15096e9f4730a5d039ff3551b7e37eac1992dbaec88f3",
+    "plain/floor-2731504": "18fcbb890f86e3688c3af34b7aada7eb79d9276df6c8dfadb644376170105aaa",
+    "plain/reply-2731505": "09eb15f3655368a9a96bd316120d1c24f0df12991ebe9c196703fbf4265e5b97",
+    "plain/floor-2731505": "901b009054c230a18c2c1a845b592a140e04ecdc278cdc0ac54726de22a2f99e",
+    "informed/reply-2731503": "80735a67454f2d4d4beda3612784b3f5ca0ebf0f8c9d494dc0a58094d56a7f9a",
+    "informed/floor-2731503": "e26cd75b67b8f2ac93dc194ca7f3f56ac1d5f74488694abcd93ad9d870dce927",
+    "informed/reply-2731504": "66fdc45f9149e396b78fd1783e28ce143e3e3694a4e5e60b03a643a7446f79d7",
+    "informed/floor-2731504": "ab2bbe011ff33cda0d338adcc25798f27590cfdb66f893de5624b298248c1ce2",
+    "informed/reply-2731505": "8cfe45e4f0ea9c49562617da313711c7bbc8eab854c2108a300f1bef836c4254",
+    "informed/floor-2731505": "a090dd150ad9754d7085037fbdd5dda115d56d2ee2b939fa53df1c32b4ea5c49"
+  },
+  "package": "6bc3e935f74da9726ae8cea6a8003486e7fee2f0ea7b5d29711d9289cb1facf5",
+  "reader": "4ac7a9964d8af9dd1ca55fa02d1776f44cd98a8a22496d4403c3e7c9a2ad6756",
+  "scripts": {
+    "atompile.reply_release": "db402158a83ed76d66edd9650657402484d65134db4401cedcb26ee53a8a1b19",
+    "atompile.best_reply": "b491013c14e7b62a81c0fad82dacddb9cd8f5bf23399fca5fa0d977661547c56",
+    "atompile.reply_actions": "8db3e8eed7690bf5deff1cd137f396e4cc1ed6b906fb56bd8584283e3686b2b9",
+    "atompile.reply_results": "cc5e166cc288fd1c693bea38155435b0b9a0fa42d20ad28c90e0e0814c1b89b4",
+    "atompile.feedback_tables": "ae149fc12e5b726da7db42cf75a0d4b6e8a037a4a07c2e58f41867e824f4b7da",
+    "nanollm.workshop.reply_fit": "1ecc48a78ead77ebd600a99b449d18ec73c4a60238e91ca2a27a59a0c0afad08",
+    "nanollm.workshop.reply_audit": "b97c9adface96202a54acda8e3f5ad89b104c0bb410aa83b7b9465b84ec9f5a5",
+    "nanollm.workshop.reply_players": "da79e34d2c10e318f25bd36b85a9b3f08a3471a098a1b4357f23bca7b491193b",
+    "nanollm.workshop.reply_results": "e26e35811bdc8490a661c95cca438b13096f5384288aa7fd4529a49eed12962b",
+    "nanollm.workshop.reply_designer": "4ac7a9964d8af9dd1ca55fa02d1776f44cd98a8a22496d4403c3e7c9a2ad6756",
+    "nanollm.workshop.feedback_designer": "fc6b96c6031d6e893eef949a4baf39de3bd93a739e922ffe7df1aa1a247dcbae",
+    "nanollm.workshop.feedback_package": "5b333ff4c15f82db5b87cd0441fa06e3a029a5d8fa5797c5552ca32a9b2b6e75",
+    "nanollm.workshop.pair_package": "d98ef5d9cdac4c3e64e96e991dd39eccea8117d8271fc2d07f24d70637ae68a6",
+    "nanollm.workshop.combination_package": "6afa6534e90768355884a64f6ed88eca07e9c5fcff148ae7ac582a426435fff9",
+    "nanollm.workshop.role_io": "2d6a6e57a3980b887ddd3afd4d68e0845515afa5807b66c404eccee5dd95c639",
+    "nanollm.workshop.drive_package": "bf8d702f2a63c7591a972b0d332332b6f3b3d656e1390836630c6eb75ececd31"
+  },
+  "parents": {
+    "plain": "9651621fea3d7441da5cac2e91826c1926c96ca1c6e81e6e03f3cae5230ff0ac",
+    "informed": "3d207a9c8b6896eeb1c2ddd9b03ffe4b993bb844a0f6662e53cba489f050a6ea"
+  }
+}
