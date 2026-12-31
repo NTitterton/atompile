@@ -193,3 +193,44 @@ recheck direct verify --refinement "$steps"
 ```
 
 Run `record` before each `verify` if starting without the reports. Use just `recheck fields check` and `recheck direct check --refinement "$steps"` with the published files to regrade without launching any gear.
+
+## Follow a repair path
+
+The [reader](../src/atompile/repair_paths.py) and [archive builder](../scripts/workshop/pack_paths.py) use a source checkout. The complete Repair Paths archive is in preparation. Use the published reports above for the initial grades.
+
+There are 128 drafts with IDs 1,168 through 1,295. The reader uses zero-based positions. The requests table contains **only the original reports**. For example, here is how to show the prompt for draft 1,174, then replay the three proposals by the centered self-play ensemble.
+
+```python
+import os
+from atompile import repair_paths as paths
+
+db = paths.evidence(sha256=os.environ["MANIFEST"])
+print(paths.ask(db, 6)["prompt"])
+job = paths.follow(db, 6, "league")
+for turn in (1, 2, 3):
+    observation = job.before(turn)
+    move = job.step(turn)
+    print(observation["current"], move["action"], move["gain"],
+          move["loss"], move["accepted"], move["starts"])
+print("Change from the original", job.gain)
+```
+
+| Attempt | Action | New passes | New failures | Keep change? | Passing after decision |
+| --- | ---: | ---: | ---: | --- | ---: |
+| 1 | 31 | 10 | 10 | No | 103 |
+| 2 | 32 | 11 | 5 | Yes | 109 |
+| 3 | 18 | 4 | 1 | Yes | 112 |
+
+Action 31 changes tooth ten on `3103102322300201`. It moves ten failures to other starts, leaving the total unchanged, so attempt two begins on the original gear. The prompt stays the same. Its `eligible` mask has changed. Bit 31 is now clear. Action 32 tries another cut on the same tooth. The third action changes tooth six on the drawing installed after attempt two. The nearby-pair estimate and original self-play player made exactly the same three choices on this draft.
+
+Use `requests/test` for prompts only. A path also needs `attempts/test` and `outcomes/screen`. Paths are recorded examples, with no labels for untried alternatives. Calling `paths.replay(db)` on the complete archive checks all 3,456 moves. It rebuilds the sampled drafts from the exclusion sets, reconstructs the model rankings from 337,824 scores on 391 distinct inputs, and regrades the coarse, finer and direct launch panels. No model checkpoint or GPU is needed.
+
+### Rebuild the tables
+
+After recording all measurements, use fresh output paths for the [builder](../scripts/workshop/pack_paths.py). Use the printed SHA-256 as `MANIFEST`. In a checkout with the published receipts and a matching local archive, run only the last command.
+
+```sh
+python scripts/workshop/pack_paths.py build
+python scripts/workshop/pack_paths.py audit --sha256 "$MANIFEST"
+python scripts/workshop/pack_paths.py audit --sha256 "$MANIFEST" --verify
+```
