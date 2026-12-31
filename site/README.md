@@ -1,13 +1,13 @@
 # nanoLLM offline gallery
 
-Open [index.html](index.html) in a browser **from a local copy**. GitHub’s code viewer displays HTML source. You can also build the portable site below. It runs without an account, model download or local server.
+Open [index.html](index.html) in a browser **from a local copy**. GitHub’s code viewer displays HTML source. [Get the 1.0.0 ZIP](https://github.com/NTitterton/atompile/releases/download/v1.0.0/gallery.zip) and extract the full archive, or build the portable site below. It runs without an account, model download or local server.
 
 - Choose **Inspect the gears**. Drag the assembly or focus it and use the arrow keys. Use + and − for zoom, then Home to reset.
 - Switch among Pair, Face, Slice and Teeth. A slice shows atom centers within 3.5 Å of the follower’s midplane. By element uses charcoal for carbon and white for hydrogen. The shaded spheres are drawing symbols. The scale bar measures distances in the plane of the screen.
 - Select **Get coordinates** for the complete pair, even from a close-up. The ZIP contains the atoms in XYZ format, a tab-separated bond list, settings and measurements in JSON, and credits. The export always uses the reference pose.
 - Change the load to see the eight twist and recovery tests. **Lightest pass of the original ten** compares only the original ten candidates with tooth profile 963. It excludes the two calibration controls and later designs. The comparison can be empty.
 - In **Equal mass**, compare three trades on Cut 34. The red ring marks the removed chain. The blue disk marks the restored chain. The two enlarged views show individual atoms and their bonds. Expand **Which carbon sites?** to see their original indices.
-- Continue to **AtomBench** for offline practice, **AtomPile** for the table browser and **Model** to compare saved performance on different kinds of requests. External study and download links need a connection.
+- Continue to **AtomBench** for offline practice, **AtomPile** for the table browser and **Model** to compare saved performance on different kinds of requests. The placement adapter, questions and AtomPile links open the pinned 1.0.0 editions. External study and download links need a connection.
 
 ## Read a launch
 

@@ -5181,3 +5181,7 @@ Built the [game tables](start-repairs.md) for 512 training drafts, 128 new draft
 ## 2026-12-31 · Release Trim Repairs for independent use
 
 Published [Trim Repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/trim-repairs) as a research edition. Restored the published tables and checked all 3,441,752 atom records on the Spark. The small download of selected decisions recovered all ten nominations. Replayed the [examples](trim-repairs.md) and confirmed 96 checks. The guide has 71 dataset editions, 323 table descriptions and 925 splits. Its 2,021 tested selections agreed with the download plans and the offline browser at both widths.
+
+## 2026-12-31 · Give each gallery section a stable download
+
+Linked the placement adapter, AtomPile and 896 question prompts to their 1.0.0 tags. Listed the grader separately because it includes the public answers. The gallery builder now pins repository tree links as well as file links. Repeated all coordinate checks, 392 static grades and 50 launches offline in the browser, tested both renderers and passed all 29 gallery checks.

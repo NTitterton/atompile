@@ -135,7 +135,8 @@ def page(path, ref):
                     # Preserve all authored example data and scripts.
                     base = attr + quote
                     body = body.replace(base + link + quote, base + updated + tail + quote)
-    body = body.replace(f"{GITHUB}/blob/main/", f"{GITHUB}/blob/{ref}/")
+    for kind in ("blob", "tree"):
+        body = body.replace(f"{GITHUB}/{kind}/main/", f"{GITHUB}/{kind}/{ref}/")
     local = {destination(k) for k in linked}
     for _, link in links(body):
         url = urlsplit(link)

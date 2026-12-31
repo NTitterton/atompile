@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Explore hydrocarbon gears atom by atom, compare simulated performance and test models with AtomBench.">
   <meta name="color-scheme" content="light">
-  <title>nanoLLM · Atomic machines</title>
+  <title>nanoLLM 1.0 · Atomic machines</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="machines.js"></script>
   <script defer src="motion.js"></script>
@@ -49,7 +49,7 @@
     <noscript>Open this page with JavaScript enabled to rotate and export the drawings. The <a href="https://github.com/NTitterton/atompile/tree/main/examples/assembly">illustrated machine catalog</a> is also available.</noscript>
     <section id="machines" class="page stage" aria-labelledby="title">
       <div class="narrative" id="intro">
-        <p class="eyebrow"><i></i> Atomic design lab</p>
+        <p class="eyebrow"><i></i> Atomic design lab · 1.0</p>
         <h1 id="title">Machines,<br><em>atom by atom.</em></h1>
         <p class="lede">How light can a gear get before it stops working? We train GPT-OSS-120B to edit carbon structures and test its choices in simulation.</p>
         <div class="actions">
@@ -246,7 +246,7 @@
           <p>The designer proposes a machine. An opponent looks for a starting position or a load that breaks it. Both learn from the outcomes.</p>
           <p>We taught GPT-OSS-120B to choose placements from worked examples, then ran <strong>1,248,768 duels</strong>. Self-play helped the most on moving gears. On bearings, the supervised model kept the lead.</p>
           <div class="actions">
-            <a class="button primary" href="https://huggingface.co/nicktitterton/nanollm">Get the adapters <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+            <a class="button primary" href="https://huggingface.co/nicktitterton/nanollm/tree/v1.0.0">Placement adapter <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
             <a class="textlink" href="../examples/assembly/learned.html">Replay a choice <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
@@ -267,11 +267,12 @@
           <div>
             <h2>Take the <em>test.</em></h2>
             <p>Maximize torque under a mass limit. Find the smallest compliant gear. Predict a failed start. Try 384 public questions across seven events, then compare the recorded players.</p>
-            <p>The practice results include familiar questions. The two transfer studies separately ask for one change to a new wheel or a new pattern of teeth.</p>
+            <p>The practice results include familiar questions. Two transfer tests add 96 wheels and 128 tooth patterns. Choose one edit per drawing.</p>
             <div class="actions">
               <a class="button primary" href="../examples/benchmark/practice.html">Answer a question <svg aria-hidden="true"><use href="#arrow"/></svg></a>
               <a class="textlink" href="https://github.com/NTitterton/atompile/blob/main/docs/atombench.md">Run your model <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
             </div>
+            <p class="small">For your own evaluation, give the model <a href="https://huggingface.co/datasets/nicktitterton/atompile/tree/v1.0.0-atombench">only the prompts</a>. The <a href="https://github.com/NTitterton/atompile/releases/download/v1.0.0/atombench.pyz">offline grader</a> includes answers for all 608 problems.</p>
           </div>
           <div>
             <h3>Moving carbon at the same mass</h3>
@@ -301,7 +302,7 @@
           <p>The source collection spans 2.268 TB of verified inputs. Editions overlap. Training used selected examples. Check each source’s reuse terms before redistributing a table.</p>
           <div class="actions">
             <a class="button primary" href="../examples/data/tables.html">Browse the tables <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="textlink" href="https://huggingface.co/datasets/nicktitterton/atompile">Hugging Face <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+            <a class="textlink" href="https://huggingface.co/datasets/nicktitterton/atompile/tree/v1.0.0">AtomPile 1.0 <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
           </div>
         </div>
         <div class="directory">
@@ -310,14 +311,14 @@
           <a href="../examples/data/elements.html">Find an element <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <a href="../examples/data/self-play.html">Follow a training example <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <a href="../examples/drive/lab.html">Try the drive environment <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="https://github.com/NTitterton/atompile/blob/main/RELEASE.md">Read the release guide <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+          <a href="https://github.com/NTitterton/atompile/blob/main/docs/release-1.0.md">Get all seven adapters <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
         </div>
       </div>
     </section>
   </main>
   <footer class="page">
     <p>Simulations only. These drawings have no experimental validation. Based on Tom Moore’s <a href="https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3">Diamond Machine Parts</a>.</p>
-    <div>© 2026 Nick Titterton · <a href="https://github.com/NTitterton/atompile/blob/main/NOTICE.md">Credits and licenses</a></div>
+    <div><a href="https://github.com/NTitterton/atompile/releases/tag/v1.0.0">v1.0.0</a> · © 2026 Nick Titterton · <a href="https://github.com/NTitterton/atompile/blob/main/NOTICE.md">Credits and licenses</a></div>
   </footer>
 </body>
 </html>

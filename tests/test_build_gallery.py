@@ -42,7 +42,18 @@ def test_release(tmp_path, monkeypatch):
             *site.TERMS,
             *(site.destination(f) for f in (*site.ASSETS, *site.PAGES)),
         }
-        assert b"examples/assembly/paths.html" in z.read("index.html")
+        landing = z.read("index.html")
+        assert b"examples/assembly/paths.html" in landing
+        assert b"/tree/v1.0.0/examples/assembly" in landing
+        assert b"/tree/main/" not in landing and b"/blob/main/" not in landing
+        assert b"/blob/v1.0.0/docs/release-1.0.md" in landing
+        for href in (
+            "https://huggingface.co/datasets/nicktitterton/atompile/tree/v1.0.0-atombench",
+            "https://huggingface.co/datasets/nicktitterton/atompile/tree/v1.0.0",
+            "https://huggingface.co/nicktitterton/nanollm/tree/v1.0.0",
+            "https://github.com/NTitterton/atompile/releases/download/v1.0.0/atombench.pyz",
+        ):
+            assert f'href="{href}"'.encode() in landing
         assert b"blob/v1.0.0/docs/" in z.read("workshop.js")
         assert z.read("repairs.js") == site.source("site/repairs.js")
         assert b'src="repairs.js"' in z.read("index.html")
