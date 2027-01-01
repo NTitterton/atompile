@@ -6127,3 +6127,7 @@ The new runner checks fixture identity and assigns shared drawings to all nomina
 ## 2027-01-01 · Package geometry separately from spring outcomes
 
 The Support Repairs reader reconstructs eligible wheels from the two reference parts and records rejection reasons for other proposals. One rehearsal checked all 34,319 slots with synthetic verdicts and model scores through Parquet. A separate test matched the 97 registered edit paths to the base gear. The actual test labels remain sealed until the paired repair proposals are public.
+
+## 2027-01-01 · Fix the matched repair questions
+
+Two scans in opposite order on the Spark produced the sealed inventory. The question builder retained 380 training wheels and 160 test wheels. Independent checks found no repeated layouts, unequal menus or test labels in the training file. All 1,520 training options missed the spring target. Seventy-five pairs need different sites to maximize both margins. Keep the threshold and the registered ranking metric. No held-out outcomes were read.

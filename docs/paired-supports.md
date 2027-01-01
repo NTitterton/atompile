@@ -37,6 +37,19 @@ Swap the two choices within each matched pair and measure how much the mean chan
 
 Hold back the first two test pairs for [the original single-step load test](trim-service.md#two-different-tests). Four drafts with four choices each give **16 drawings and 128 signed loads**. Score those results separately. Publish the choices before releasing any test margins or running the new force tests.
 
+## What the builder retained
+
+The [questions](../reports/support-questions.json) include 540 different layouts. Each pair shares a menu in exactly the same order. Only [the training file](../reports/support-training.json) gives margins. The SHA-256 of the sealed Restored Paths summary is `e024185faa112c43e61d6af23de5f88391e6f2a480a3032bff50a13fa278b5a0`. Its compressed records have SHA-256 `1793987d01907fc83ff87e7b6b99e86f977468b1aba73789447362c805b7f887`.
+
+| Split | Initial layouts | At least four choices | Left without a partner | Complete pairs | Pairs used | Drawings |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Train | 710 | 386 | 4 | 191 | 190 | 380 |
+| Test | 192 | 164 | 2 | 81 | 80 | 160 |
+
+One pair per split was left out to complete batches. In 157 training pairs the two wheels share no cuts. In 73 test pairs the only shared cut is 15. Each split uses 29 distinct restoration sites and 28 occur on both sides.
+
+**Every one of the 1,520 training options missed the spring target.** The closest came within 1.4422 millidegrees of the band. The median gap between the best and worst option on a menu was 0.2552 millidegrees. In 75 of 190 pairs there was no joint best restoration. A good ranking can therefore help choose a repair even when the estimated response still falls short. Direction 26 had the smallest margin on 1,251 options and 37 on the remaining 269, so a constant prediction is a strong challenger baseline.
+
 ## Rebuild the questions
 
 Use the [Restored Paths inventory](restored-paths.md#reproduce-the-scan) from the same checkout. Set `INVENTORY` to the SHA-256 of the inventory summary. The [packet command](../scripts/workshop/paired_supports.py) checks both the summary and the compressed records. Use `record` in a copy without the two outputs, then `verify` to compare against existing files.
