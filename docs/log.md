@@ -5983,3 +5983,7 @@ The Spark passed 25 tests. The optional experiment download test needs all editi
 ## 2027-01-01 · Closer shafts recovered alignment on seven starts
 
 At 79.5 Å seven of the 16 held-out Move 42 starts satisfied the phase limit at both resolutions. None passed the entire 2.016 ns run at either resolution. Each missed late speed and exceeded 8 nN at least once over the pair of runs. Two Spark traversals agreed on 384 launches apiece. The standard-library example reproduces the four motion fault counts from all 1,152 intervals, including faults after an earlier failure. The full comparison and example passed 60 tests.
+
+## 2027-01-01 · Slide one gear along its shaft
+
+The earlier 79.5 Å choice restored no complete start. The new test keeps the motor, brake, alignment and limit checks fixed. Search 153 combinations of separation and axial shift on the even positions of prepared Move 42. Publish the choice before testing the odd positions and Ring 94. The Spark repeated both directions at the old setting exactly in a control. The suite passed 72 checks with two waiting for new results. A small reference fixture also checks the sign of the shift at its own contact distance.

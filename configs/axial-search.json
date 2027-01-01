@@ -1,0 +1,120 @@
+{
+  "version": "axial-search-1",
+  "question": "Can sliding the prepared follower along the shaft restore sustained reverse and forward motion at the original load?",
+  "inputs": {
+    "configs/shaft-spacing.json": "1a0e8c059718da40c46c8fd908bc63a6dcb76a435dbb4e3b751908e7cb3a9fb6",
+    "scripts/workshop/shaft_spacing.py": "12a3384bd661b87a9bae8930cfc5797e3dd0d200fea3fef84d36e99932909930",
+    "src/atompile/shaft_spacing.py": "954658aed6dfb0ed2f621b1cc398b36cb2abb8f0d67f497bd773a9a45bef3dd3",
+    "src/nanollm/workshop/shaft_spacing.py": "308bfaee8949b39423a4b3d55a8ce7b11f03d75fcd4f2c27683a963bd9a89234",
+    "src/nanollm/workshop/angle_tolerance.py": "990058dbe0dfcb138459ec023f4e37f42dde1e4a475768d315b6282424a1d7e1",
+    "src/atompile/angle_tolerance.py": "5c591bab6552788b62d055d12fe9040de8814f37aa90df19881a22e236ffe07b",
+    "src/nanollm/workshop/torque_rise.py": "33560a66d2a2505c0638617c1d0e80c54befde77def2df2f5808c64b384dc51d",
+    "src/nanollm/transmission/torque.py": "6d7a67a361d8ace9f6d0282ed22d04624e2111c4cc084a9e57fbc050c2c6d99d",
+    "src/nanollm/gears/dynamics.py": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+    "src/nanollm/transmission/torque.c": "2c0408c9706dccfc85810d6c094ce2b916dbee1db9504c8bd93a7adc403bb33d",
+    "src/nanollm/gears/contact.c": "124e4be6ab5cf603129446544f11a832ac42b1abfdfad67d8174712dc9fbd8b7",
+    "src/nanollm/gears/contact_checked.c": "6b02ea2ae4c91bd8714bf1fa8f8d5365ef817e3d118195f4f424bdfaf606a866",
+    "reports/shaft-spacing-choice.json": "4d6b48ca11b538ef418586ed69d8a29fa7eec62f92a089e1fd59011a41a0bd3e",
+    "reports/shaft-spacing-choice.json.gz": "64825be777ac5b1ea0fc1afed807f71652188b65d5515897dc3f5462b5271092",
+    "reports/shaft-spacing.json": "cbd08b8e801980118a49ad8974c5743329ef5be6f070e8ce3b17026815dccf01",
+    "reports/shaft-spacing.json.gz": "8a095474e8a5b5d58d6cf5093f795cc6bc5a7b6469eaf9e84cb53e238ac437d4"
+  },
+  "gears": [
+    "both-34-042",
+    "ring-94"
+  ],
+  "baseline_A": [
+    79.5,
+    -5.75
+  ],
+  "spans_A": [
+    78.5,
+    78.75,
+    79,
+    79.25,
+    79.5,
+    79.75,
+    80,
+    80.25,
+    80.5
+  ],
+  "axial_A": [
+    -8,
+    -7,
+    -5.75,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    5.75,
+    7,
+    8
+  ],
+  "drive": "Fixed torque from rest with the separately prepared rotors held rigid. No feedback.",
+  "motor_pN_nm": 535,
+  "brake_pN_nm": 1070,
+  "positions": 16,
+  "windows_ps": [
+    672,
+    672,
+    672
+  ],
+  "cap_eV": 80,
+  "alignment": "nominal",
+  "calibration": {
+    "gear": "both-34-042",
+    "positions": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+    ],
+    "starts": [
+      "cold_forward",
+      "cold_reverse"
+    ],
+    "step_fs": 5,
+    "settings": 153,
+    "launches": 2448,
+    "maximum_steps": 987033600,
+    "decision": "Rank by launches passing every window, positions passing both ways, passing initial windows, then total brake work on complete passes. Break further ties by squared distance from [79.5, -5.75], then smaller span, then smaller signed axial shift."
+  },
+  "confirmation": {
+    "positions": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15
+    ],
+    "steps_fs": [
+      5,
+      1.25
+    ],
+    "alignment_errors_deg": [
+      0,
+      -0.5,
+      0.5
+    ],
+    "launches": 384,
+    "maximum_steps": 387072000,
+    "decision": "Count the odd-position nominal starts of Move 42 passing all three intervals at both timesteps. Success requires all 16. Report gains and losses from the same starts of the 79.5 A spacing study. Keep the 16 calibration starts, alignment errors and all of Ring 94 separate."
+  },
+  "controls": "Match the measured nominal seating arcs, interval records and trace hashes for all 144 calibration launches at -5.75 A. Match every selected calibration start again during confirmation. Two traversals in opposite orders on the same machine must agree exactly.",
+  "traversals": 2,
+  "scope": "The old spacing results are known. No unmeasured launch appears in the ranking. This prospective comparison uses previously studied parts. It leaves transfer to a new geometry open."
+}

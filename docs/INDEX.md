@@ -51,6 +51,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | [Shape before contact](contact-preparation.md) | Measure force on already settled teeth. Check whether two preparation methods reach the same final shape. |
 | [Do the launches survive a change of shape?](prepared-launch.md) | Turn the gears after they settle separately. Use the original alignment, transfer an earlier correction or recalibrate each tooth pair. |
 | [Can closer shafts restore engagement?](shaft-spacing.md) | Separate changes in tooth shape from changes in inertia. Choose one shaft separation on the even positions and test the odd positions. |
+| [Slide one gear along its shaft](axial-search.md) | Try 153 combinations of center distance and axial shift on the prepared parts. Carry one choice to the other positions and a second gear. |
 | [Speed feedback on prepared teeth](prepared-feedback.md) | Try the six-reading motor after a separate spacing calibration. Keep the same start for three intervals and both steps. |
 | [What happens on the next push?](repeated-loads.md) | Compare two starting states of the same wheel. Apply [two paths of 24 cycles](repair-sequences.md) to four new repairs with the same mass and [recover each atomic state](repair-cycles.md). |
 | [Do the models choose the same sites?](site-preference.md) | Check how often a trained policy repeats a location across different wheels. [Limited updates](bounded-chains.md) helped against previous self-play on 96 new wheels. The engineering prior retained the better mean reward. |

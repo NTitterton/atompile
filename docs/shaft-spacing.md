@@ -94,3 +94,5 @@ No run of either gear, including the ±0.5° cases, passed all three intervals e
 [Check these counts with Python](../examples/assembly/README.md#did-the-launch-last) · [Scores](../reports/shaft-spacing.json) · [All 1,152 intervals](../reports/shaft-spacing.json.gz) · [Try speed feedback](prepared-feedback.md)
 
 These are rigid trajectories of the prepared shapes. They do not establish what a gear that continues to flex would do.
+
+[Slide the gears along their shafts](axial-search.md) to test changes in axial overlap and center distance together, holding the motor constant.
