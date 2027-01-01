@@ -80,6 +80,27 @@ The [trainer](../src/nanollm/workshop/brake_fit.py) stores 331,776 trainable par
 
 The [CPU audit](../src/nanollm/workshop/brake_audit.py) checks the two branches started at the same scores, verifies model and raw-output digests and reconstructs all 80,640 training decisions per role. It compares objective values and digit derivatives with automatic differentiation. It checks parameter gradient norms for validity. Recreating the parameter gradients themselves requires the language model.
 
+## What training changed
+
+The [record of the fit](../reports/brake-fit.json) covers 5,040 updates for each role, using 80,640 presentations of 1,920 practice questions. We trained a designer and an inspector together on one DGX Spark. It took about **50.5 minutes** including the shared prefix calculation, with no paid cloud jobs. Each of 18 saved adapters has eight arrays containing 331,776 trainable parameters altogether. This is a small update on the last attention block of GPT-OSS-120B.
+
+The two continuation runs started from the same supervised weights for each seed and used the same example order. After saving, each model reproduced all its final practice logits on reload. We reconstructed the losses and derivatives on the CPU for every training example and step. The maximum discrepancies were 8.0 × 10⁻¹⁵ for the recorded quantities and 1.8 × 10⁻¹⁵ for derivatives with respect to digit scores.
+
+### What would each designer actually choose on its practice drawings?
+
+| Policy | Mean under its distribution | Mean for first choice | Optimal choices out of 1,920 | Different pairs used |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen GPT-OSS-120B | 0.333834 | 0.335135 | 142 | 16 |
+| Supervised | 0.335330 | 0.340790 | 278 | 15 |
+| Fixed opponents | 0.339101 | 0.342577 | 282 | 12 |
+| Self-play | 0.339059 | 0.342446 | 278 | 12 |
+
+The first numerical column weights all 16 scores by the final probabilities. The second uses the single most probable answer. The last two count how often that answer was optimal on the drawing and how many of the 16 answer codes appeared. For the fitted methods, average the probabilities across the three seeds before choosing. The score if we could always take the best action is 0.368659.
+
+Self-play changed 937 of the supervised choices. It matched the fixed-opponent method on 1,688 of 1,920 questions. Both continuations improved on supervision in practice score, and the fixed-opponent method finished 0.000130 ahead of self-play. These are decisions from the saved checkpoints on familiar questions. The training log instead averages probabilities during the updates. Only the unseen cases test transfer.
+
+We reconstructed these practice choices directly from saved binary32 scores, using the training matrix for credit. The sum of the self-play credits was 84,159,616,565, with a divisor of 245,760,000,000. The adapter weight files together contain 23,906,880 bytes.
+
 ## Commit the proposed machines before testing
 
 The [inference runner](../src/nanollm/workshop/brake_players.py) first replays the original five training groups, checking the frozen activations, unmodified scores and each adapter's final logits. It then scores both evaluation panels. The second evaluation visits the repeating wheels first, reverses the test groups and reverses the player order. Both traversals preserve membership within groups. These checks compare 1,167,360 digit scores with the saved training tensors and 364,800 between the two evaluations.

@@ -6983,3 +6983,7 @@ Published the [direct procedure](eight-moves.md#reproduce-the-search-after-the-b
 ## 2027-01-01 · Eight Moves public questions
 
 Added a [single-wheel and batch example](../examples/benchmark/README.md#eight-moves) for external policies. The Spark passed 33 tests and completed eight rounds for 120 drawings with site packages disabled. Only the starting report is required.
+
+## 2027-01-01 · Two Cuts training complete
+
+Trained both roles for 5,040 updates on the Spark. All 18 adapters reloaded and matched their practice logits. CPU checks covered 80,640 presentations with maximum derivative discrepancy below 1.8 × 10⁻¹⁵. All 74 focused tests passed. The [practice scores](brake-players.md#what-training-changed) differ by 0.000130 between the two continuation methods. No evaluation motion was used.
