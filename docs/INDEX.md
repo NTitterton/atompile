@@ -43,6 +43,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | [Cut Walk](cut-walk.md) | Change one cut at a time at the same mass. Does feedback help a designer improve the best wheel in three exchanges? |
 | [Five Brake Design](five-brake-design.md) | Fill two missing teeth. Which starts survive five brake settings and how much useful work reaches the follower? |
 | [Does the answer fit this wheel?](matched-cuts.md) | Hold the two missing positions fixed and swap the designer’s choices between four different rims. |
+| [Which choices survive smaller steps?](fine-cuts.md) | Take the same four designers’ answers on all 480 random drawings into two finer fields. |
 | [First Miss](first-miss.md) | Which direction should you test first if a single failed load rules out the gear? Compare 35 schedules against complete scans. |
 | [Ranking all the cuts](all-cuts.md) | Test all 207 balanced wheels, including 196 that the first nominations missed. How much does a budget of four tests buy? |
 | [Taking four chains off the wheel](four-cuts.md) · [Try a cut](gallery-cuts.md) | Can the GPT-OSS designer keep all eight loads and releases below 122,000 Da? Compare four mass budgets and a spring solve of each proposed shape. |

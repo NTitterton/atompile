@@ -1,0 +1,55 @@
+{
+  "version": "fine-cuts-1",
+  "question": "Do the same Two Cuts decisions keep their advantage under a finer simulation?",
+  "scope": "Secondary sensitivity analysis. Do not change training, the initial 20 fs comparison, the repeating-rim nominations or their direct contact criteria.",
+  "sources": {
+    "configs/five-brake-design.json": "88e38c32909588462cb477232395b84e634227105076731ef29aa8575a393a27",
+    "configs/brake-players.json": "6ecd36b4a764da495a3e9661b96f4df727051590e43d3d14d4b6e9eb058886c1",
+    "reports/brake-drawings.json": "61abe7ecb644efef9c8f6e20e9394f69a83baaeb1a47bfbc1ad191f671ee479d",
+    "reports/brake-controls.json": "c4edb795d9f3fe1cae18224a96552e5f0e81873b2189280c541db7658cae0936",
+    "src/atompile/brake_design.py": "c451446024d4fd4c6acb532fc01e72f29cb040e6cd8c8f3b83d85c2ed2998976",
+    "src/atompile/brake_choices.py": "122d4b9c01001fcf73f7f05d899f884dea05ed61543a7c7333dede07e9e69649",
+    "src/atompile/brake_tasks.py": "fcca08b77aed477217cf32c95ca80f20e28c58827b47af64a576dc3227dbeeae",
+    "src/atompile/brake_scores.py": "0a1a0ce6aa9d4abb413fd6e4c02f3f05917a352cdaf90c8e28a19e3b5a2f5ab2",
+    "src/atompile/brake_transfer.py": "f04eb701be241daede725300a3fea78212e4389f5734b0ab939e950d251c23fc",
+    "src/nanollm/workshop/brake_fields.py": "a76591feaf10d35aacb91d67b2b4267650a438d83b037e00b9cf58c485fb2fb0",
+    "src/nanollm/workshop/brake_transfer.py": "a04f5ddec0aadf8791ba1e0e75750c5420b9d1ea525c49fbe8351305b3e23fd2",
+    "src/atompile/brake_results.py": "9ed9980eabf06407b3e0c612806668990183aff11e02c5e24f8affddcd1ccfdc"
+  },
+  "panel": "test",
+  "drawings": 480,
+  "players": [
+    "league",
+    "supervised",
+    "fixed",
+    "local"
+  ],
+  "choices": "Keep the four previously specified methods and all four held-out questions per pair of tooth sites. Use their exact assigned actions from the first published ballot. Never make new proposals using the finer measurements.",
+  "control": "Run the old repeating-rim control first and verify its full data against Brake Controls. Keep it separate. Count each other distinct completed wheel once, in order of earliest drawing then player.",
+  "observations": {
+    "grid": [
+      1,
+      1
+    ],
+    "step_fs": [
+      5,
+      1.25
+    ],
+    "openings": 16,
+    "starts": 128,
+    "brakes_pN_nm": [
+      650,
+      787.5,
+      925,
+      1062.5,
+      1200
+    ],
+    "traversals": 2
+  },
+  "replay": "Reuse the indexed field and inertia procedure from the 24-wheel refinement. Reverse drawing order, step order, brake order and start order for the second traversal. Require identical masks, energy sums and digests of all raw binary64 traces.",
+  "score": "For the finer pair require success at all five brakes on both step sizes for a given start. Award the mean of that start's two integer credits on the surviving intersection. Assign zero otherwise and average across all 128 starts. Use the original ratio of uniform-speed work to charged supply and the original rounding.",
+  "primary": "Report the self-play mean minus the supervised mean across the same 480 drawings at the finer pair, with its change from the coarser field. Compare the sign of the mean and the full per-drawing win, tie and loss transitions. This does not change the pre-existing primary comparison at 20 fs.",
+  "diagnostics": "Also report each step independently, the fixed opponent and local rule, score and robust starts by method, shared starts, losses and recoveries relative to 20 fs. For each contrast, separate identical choices from different choices with tied scores.",
+  "resampling": "For the primary difference, preserve the 20,000 within-pair draws, seed 27010174 and linear 2.5% and 97.5% quantile procedure from brake_results.py. Use the same indices at each setting. Report the sensitivity range for the change as well.",
+  "limits": "Both the field resolution and the step change from the original screen. This comparison of the policies' chosen actions covers the actions the designers chose. We do not rescore the inspectors. Neither field is a direct contact measurement."
+}

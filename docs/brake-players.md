@@ -37,6 +37,8 @@ Additional controls choose 00, the best training answer overall, the best answer
 
 A [separate comparison](matched-cuts.md) keeps the positions of both missing teeth fixed and switches the answers between the four test drawings for that pair. This checks whether the other 14 cuts affected the choice in a useful way.
 
+The [finer field check](fine-cuts.md) holds the answers fixed and remeasures all four designers’ selections at 5 and 1.25 fs. It covers both trained controls, self-play and the fitted local rule.
+
 ## Reproducibility
 
 The prefix sees groups of four. Five groups of 384 training contexts, two of 240 test contexts and one of 120 repeating contexts fix the outer order. The final layer sees batches of 16. The final repeating batch has eight. Reverse group order and player order for the second evaluation, keeping the examples together inside every group. Require identical unrounded logits. [First Miss](first-miss.md#why-preserve-the-groups) illustrates why changing group membership would test something different.

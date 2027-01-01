@@ -6895,3 +6895,7 @@ The [standard Python exercise](matched-cuts.md#check-your-own-submission) and Nu
 ## 2027-01-01 · Keep camera geometry separate from measured scores
 
 Moved the geometry preview and exports into a shared module with no score input. The blind page still loads only the drawing and geometry files. Six build and editor tests passed on the Spark. In isolated WebGL and 2D browsers we checked 1,200 answers per renderer and reviewed the exports for three assemblies.
+
+## 2027-01-01 · Freeze a second way to score the chosen cuts
+
+Before fitting the Five Brake players we registered [Fine Cuts](fine-cuts.md) on all 480 test questions. Keep the original actions and require all five brakes at both 5 and 1.25 fs. A timing check recovered every stored result for the six existing control wheels, 7,680 launch records. The coarse screen and the repeating-wheel search keep their original roles.
