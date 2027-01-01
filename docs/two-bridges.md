@@ -171,3 +171,20 @@ python "$tool" check --sha256 "$SCREEN"
 ```
 
 Run `record` before `verify` if creating new receipts. The final check recomputes margins, selections, challenger scores and force nominations directly from the archived elastic results.
+
+## Which proposals pass the force test?
+
+There are ten nominations per mass. Eight come from a single proposal each and two from the additional eight-solve searches. The [runner](../scripts/workshop/bridge_forces.py) rechecks the cap positions, body, original driver, outside surface, mass, spring response and common torque fixture. It tests each distinct drawing once in each traversal. If several methods request the same wheel, they receive the same result.
+
+Use the [Four Cuts force environment](four-cuts.md) with the recorded LAMMPS library, potential and fields. Each wheel starts from an unloaded minimum. Each of the eight signed loads starts from that common reference and has its own release. A failed relaxation cannot earn credit. Failed and unresolved directions stay in the denominator.
+
+```sh
+tool=scripts/workshop/bridge_forces.py
+for step in inputs measure repeat verify
+do
+    python "$tool" "$step" --root runs/bridge-forces --screen "$SCREEN" --workers 2
+done
+python "$tool" check --screen "$SCREEN"
+```
+
+Use `record` before `verify` for a fresh run. Both passes must give the same saved coordinates, forces and decisions. The last command uses the archived measurements without starting LAMMPS. First-try and additional-search scores stay separate, including for the same mass.

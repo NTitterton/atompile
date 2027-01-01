@@ -6119,3 +6119,7 @@ A full-size rehearsal on the Spark used synthetic interactions, model scores and
 ## 2027-01-01 · Separate first proposals from eight-solve refinement
 
 Registered the bridge spring screen, replay checks, independent set of 768 four-way questions and handoff to the signed force tests. Missing results and failed proposals retain a place. All measurement code was tested on synthetic scores and simulated files. Eight-path responses stay sealed pending public shortlists.
+
+## 2027-01-01 · Keep first proposals separate from refined ones
+
+The new runner checks fixture identity and assigns shared drawings to all nominating methods. A rehearsal compared both vacancy orders and fixture compatibility on six capped geometries spanning the three mass budgets, substituting the known parent stiffness for every eight-path response. Neither a new stiffness nor an AIREBO response was requested.
