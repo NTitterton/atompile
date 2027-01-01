@@ -6131,3 +6131,7 @@ The Support Repairs reader reconstructs eligible wheels from the two reference p
 ## 2027-01-01 · Fix the matched repair questions
 
 Two scans in opposite order on the Spark produced the sealed inventory. The question builder retained 380 training wheels and 160 test wheels. Independent checks found no repeated layouts, unequal menus or test labels in the training file. All 1,520 training options missed the spring target. Seventy-five pairs need different sites to maximize both margins. Keep the threshold and the registered ranking metric. No held-out outcomes were read.
+
+## 2027-01-01 · Make the repair and challenge tasks portable
+
+The checkout, the 1.0 wheel and the single-file AtomBench build produced identical question packets and mock scores on the Spark after locking 160 drawings. Each track offers 640 presentations. The public example needs no model runtime or spring labels. The focused tests passed 57 cases with three grades pending.

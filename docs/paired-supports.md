@@ -191,3 +191,22 @@ print("Pair mass in Da", (driver.mass_mDa + follower.mass_mDa) / 1000)
 ```
 
 Each part has `numbers`, `xyz` in ångströms and indexed `bonds`. They are separate parts in local coordinates. To reproduce results from a full copy, run `python scripts/download_experiments.py support-repairs` and then `support_repairs.replay(support_repairs.evidence("artifacts/experiments/support-repairs"))` in Python. This decodes the model scores, repeats both rankings, rebuilds the force-tested wheels and checks the recorded signed-load decisions.
+
+## Bring another model
+
+Use the [portable exercise](../examples/benchmark/restore_support.py) with Python and the AtomBench libraries. It needs no numerical libraries or GPU. For example, from a checkout with the release dependencies installed, export the two tracks to fresh directories.
+
+```sh
+task=examples/benchmark/restore_support.py
+python "$task" show repair 0
+python "$task" show challenge 0 --shift 1
+python "$task" export repair runs/repair-questions
+python "$task" export challenge runs/load-questions
+```
+
+Give the competitor just one `questions.jsonl`, and present each line independently. Match the ID exactly. Each drawing appears four times with the menu rotated. Supply all four presentations. We return them to physical order and average votes.
+
+* For a repair, return one line like `{"id":"repair-000-0","choice":"C"}`. A list of four probabilities in A through D order also works.
+* For a challenge, return one line like `{"id":"challenge-000-0","axes":[2,1,3,0]}`. Each integer selects a diameter for the corresponding option. You can instead give four probability vectors, one per option with diameters 0 through 3 in order.
+
+A missing, invalid or duplicate answer invalidates all four views of that drawing. It receives −10 millidegrees for a repair with no credit for a tie. A missing challenge receives no hits and the maximum additional margin of 20 millidegrees. Each submission can use up to 4 MiB, with at most 4,096 lines of up to 4,096 bytes each.
