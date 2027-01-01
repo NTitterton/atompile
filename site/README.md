@@ -75,7 +75,7 @@ Every numbered position has a circle for a pass or a diamond for a failure. Sele
 
 [Download the cutting gallery](https://github.com/NTitterton/atompile/releases/download/gallery-cuts-20261231/gallery.zip) (27.95 MB), extract the whole folder and open [cuts.html](cuts.html). It starts with four carbon chains removed from Move 42 by the GPT-OSS self-play choice. Try **Restore all**, then select **15** on the wheel. One path removes eight carbons and a net two hydrogens. Use **Show original** and **Rotate in 3D** to see the cuts. Switch back to **Choose cuts** and add **16**.
 
-The [cutting experiment](../docs/gallery-cuts.md) covers 453 combinations. You can export any of the 207 balanced drawings. The original panel of 11 nominated shapes has signed load and release measurements. The page shows which numbers are estimates. No new measurements run in the browser.
+The [cutting experiment](../docs/gallery-cuts.md) covers 453 combinations. You can export any of the 207 balanced drawings. The December 31 download includes signed load and release measurements for the 11 nominated shapes. In a checkout or a fresh build, **Browse all 207 wheels** to inspect the [complete measurements](../docs/gallery-cuts.md#find-the-wheel-that-passed). Try [chain 2](cuts.html#cuts-2) and compare it to [chains 3, 13 and 15](cuts.html#cuts-3-13-15). **Save all tests** gives 1,656 CSV rows. No new simulations run in the browser.
 
 ## Compare four gears on the same shafts
 

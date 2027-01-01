@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import csv
 import hashlib
 import io
 import json
@@ -119,7 +120,7 @@ def every_cut(page):
     """Use the public controls, capturing JSON before it reaches the download manager."""
     counts = page.evaluate("""async()=>{
       const $=id=>document.getElementById(id), data=window.nanoCuts;
-      const counts={measured:0,forecast:0,rejected:0};
+      const counts={nominated:0,fresh:0,rejected:0};
       let pending=null, driver=null;
       async function sha(body){
         const atoms=Uint8Array.from(body.atomic_numbers),
@@ -167,17 +168,19 @@ def every_cut(page):
           expect(file.follower_sha256===trial.change.digest&&file.paths.join("-")===key,"identity "+key);
           expect(file.shift_A===trial.shift&&file.mass_mDa===trial.mass,"physical data "+key);
           expect(JSON.stringify(trial.forecast)===JSON.stringify(file.forecast_mdeg),"estimate "+key);
-          const selected=Object.keys(data.players).find(n=>data.players[n].paths.join("-")===key);
-          if(selected){
-            const test=data.tests[selected];
-            expect(JSON.stringify(test)===JSON.stringify(file.static),"test "+key);
-            expect($("passed").textContent===test.successes+" / 8","verdict "+key);
-            expect(file.nominated_by.join("-")===data.players[selected].players.join("-"),"owners "+key);
-            counts.measured++;
-          } else{
-            expect(file.static===null&&$("passed").textContent==="Untested","invented data "+key);
-            counts.forecast++;
+          const selected=trial.group+"-"+trial.paths.map(i=>String(i).padStart(2,"0")).join("-");
+          const extra=window.nanoCutLoads.fresh[selected], panel=extra?"fresh":"nominated";
+          const test=extra?.test||data.tests[selected];
+          expect(test&&JSON.stringify(test)===JSON.stringify(file.static),"test "+key);
+          expect($("passed").textContent===test.successes+" / 8","verdict "+key);
+          expect(file.nominated_by.join("-")===(data.players[selected]?.players||[]).join("-"),"owners "+key);
+          expect(file.measurement.drawing===selected && file.measurement.panel===panel,"panel "+key);
+          expect($("alternatives").value===selected,"selected "+key);
+          const orders=window.nanoCutLoads.groups[trial.group].orders;
+          for(const [who,order] of Object.entries(orders)) {
+            expect(order[file.measurement.ranks[who]-1]===selected,"rank "+who+" "+key);
           }
+          counts[panel]++;
           for(const tr of $("rows").rows){
             const id=tr.cells[0].textContent.replace("–","").replace(" ","").replace("−","-");
             const read=file.static?.cases[id];
@@ -193,7 +196,92 @@ def every_cut(page):
         HTMLAnchorElement.prototype.click=click;
       }
     }""")
-    assert counts == dict(measured=11, forecast=196, rejected=246), counts
+    assert counts == dict(nominated=11, fresh=196, rejected=246), counts
+
+
+def catalog(page, loads):
+    with page.expect_download() as event:
+        page.click("#save-results")
+    item = event.value
+    assert item.suggested_filename == "move42-all-cuts.csv"
+    records = list(csv.DictReader(io.StringIO(item.path().read_text())))
+    assert len(records) == 1656 and len({(r["drawing"], r["sign"]) for r in records}) == 1656
+
+    def read(path):
+        raw = Path(path).read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == loads["sources"][path]
+        return json.loads(raw)
+
+    report = read("reports/all-cuts.json")
+    ranks = read("reports/all-cuts-ranks.json")
+    for row in records:
+        name = row["drawing"]
+        job = ranks["jobs"][name]
+        label = report["results"][name]
+        s = label["directions"][row["sign"]]
+        assert row["panel"] == ("nominated" if job["nominated"] else "fresh")
+        assert row["carbon_sha256"] == job["carbon_sha256"]
+        assert int(row["mass_mDa"]) == label["mass_mDa"]
+        assert float(row["spring_mdeg"]) == s["estimate_mdeg"]
+        assert row["status_zero"] == label["zero"] and row["status_load"] == s["status"]
+        assert int(row["valid"]) == s["valid"] and int(row["passed"]) == s["passed"]
+        assert (
+            int(row["returned"]) == s["returns"] and int(row["wheel_passes"]) == label["successes"]
+        )
+        if s["valid"]:
+            assert float(row["twist_mdeg"]) == s["along_mdeg"]
+            assert float(row["actual_pN_nm"]) == s["actual_pN_nm"]
+        else:
+            assert row["twist_mdeg"] == row["actual_pN_nm"] == ""
+        for player in ("league", "springs", "prior", "base"):
+            expected = ranks["ranks"][job["group"]][player]["order"]
+            assert expected.index(name) + 1 == int(row["rank_" + player])
+
+    def available():
+        return page.locator("#alternatives").evaluate("(el)=>Array.from(el.options,o=>o.value)")
+
+    for k, row in loads["groups"].items():
+        page.select_option("#mass-group", k)
+        for player, order in row["orders"].items():
+            page.select_option("#ordering", player)
+            assert order == available()
+            assert page.input_value("#alternatives") == order[0]
+        for level, num in enumerate(row["counts"]):
+            action = page.locator(f'[data-score="{level}"]')
+            if not num:
+                assert not action.count()
+                continue
+            action.click()
+            items = available()
+            assert len(items) == num and all(
+                report["results"][i]["successes"] == level for i in items
+            )
+            assert action.get_attribute("aria-pressed") == "true"
+            page.click("#reset-score")
+            assert len(available()) == sum(row["counts"])
+        page.select_option("#ordering", "score")
+        scores = [report["results"][n]["successes"] for n in available()]
+        assert scores == sorted(scores, reverse=True)
+    page.select_option("#mass-group", "three")
+    page.select_option("#alternatives", "three-03-13-15")
+    page.click("#try")
+    assert "did not settle" in page.inner_text("#meaning")
+    assert page.inner_text("#rows").count("No rest") == 8
+    assert page.url.endswith("#cuts-3-13-15")
+    page.click("#only")
+    assert page.url.endswith("#cuts-2")
+    assert page.inner_text("#passed") == "8 / 8" and page.inner_text("#weight") == "122,196.375"
+    assert page.input_value("#source") == "custom" and page.input_value("#mass-group") == "one"
+    assert page.input_value("#alternatives") == "one-02"
+    assert "ranked it #4" in page.inner_text("#places")
+    expected = download(page)
+    assert expected["nominated_by"] == [] and expected["static"]["successes"] == 8
+    page.reload()
+    assert download(page) == expected
+    print(
+        "Checked all 207 wheels, score filters, four orders, 1,656 CSV rows and the unique 8/8 drawing",
+        flush=True,
+    )
 
 
 def measured(page, data):
@@ -216,6 +304,7 @@ def measured(page, data):
             assert page.inner_text("#weight") == mass
             assert page.inner_text("#passed") == str(data["tests"][k]["successes"]) + " / 8"
     for name, trial in data["players"].items():
+        page.select_option("#mass-group", trial["group"])
         page.select_option("#alternatives", name)
         page.click("#try")
         assert page.locator("#tokens button").all_inner_texts() == [str(x) for x in trial["paths"]]
@@ -229,6 +318,7 @@ def measured(page, data):
 
 
 def exercise(browser, root, software=False, exhaustive=True):
+    loads = json.loads((root / "cut-loads.js").read_text().split(" = ", 1)[1][:-2])
     raw = (root / "chains.js").read_text()
     assert raw.startswith("window.nanoCuts = ") and raw.endswith(";\n")
     data = json.loads(raw.split(" = ", 1)[1][:-2])
@@ -263,7 +353,7 @@ def exercise(browser, root, software=False, exhaustive=True):
         widths(page)
         chosen = download(page)
         assert chosen["paths"] == [9, 10, 15, 19]
-        assert chosen["sources"] == data["sources"]
+        assert chosen["sources"] == {**data["sources"], **loads["sources"]}
         assert chosen["cad_notice"].startswith("MIT License")
         assert "Tom Moore" in chosen["cad_notice"]
         assert chosen["static"] == data["tests"][page.input_value("#alternatives")]
@@ -318,6 +408,7 @@ def exercise(browser, root, software=False, exhaustive=True):
         page.click("#tokens button")
         assert page.inner_text("#weight") == "122,294.479"
         measured(page, data)
+        catalog(page, loads)
         if exhaustive:
             every_cut(page)
         assert not errors, errors[:4]

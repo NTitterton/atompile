@@ -13,6 +13,7 @@
   <script defer src="repairs.js"></script>
   <script defer src="renderer.js"></script>
   <script defer src="chains.js"></script>
+  <script defer src="cut-loads.js"></script>
   <script defer src="cuts.js"></script>
 </head>
 <body>
@@ -114,6 +115,7 @@
               <div><dt>Load tests <small>atomistic</small></dt><dd id="passed"></dd></div>
             </dl>
             <p id="meaning"></p>
+            <a href="#find" class="textlink" id="browse">Browse all 207 wheels <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
           <div class="end">
             <a href="#loads" class="textlink">Compare loads <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -143,8 +145,9 @@
           <p class="eyebrow"><i></i>Static test &nbsp;/&nbsp; 1,070 pN nm</p>
           <h2>Will it <em>spring back?</em></h2>
           <p id="who"></p>
+          <p id="places"></p>
           <p>Hold the hub still and twist the rim in either direction across four diameters. The twist must be between <strong>20 and 40 millidegrees</strong>. Each load must also meet the force checks, and the gear has to return after release.</p>
-          <p class="small">All designs keep the input gear. We measure the center shift from the unmodified 16-tooth follower. The spring estimate uses the original wheel’s measured twist. Only the nominated shapes received these eight atomistic load tests. A passing wheel still has to work in motion.</p>
+          <p class="small">All designs keep the input gear. We measure the center shift from the unmodified 16-tooth follower. The spring estimate uses the original wheel’s measured twist. Each balanced drawing received eight atomistic tests. A passing wheel still has to work in motion.</p>
         </div>
         <div id="tests">
           <table>
@@ -157,22 +160,53 @@
       </div>
       <div class="rule" id="find">
         <div>
-          <h2>Try the <em>other picks.</em></h2>
-          <p>Seven methods chose one wheel at each mass. The models trained against each other and a uniform opponent picked the same chains as the supervised models and the original scoring rule. We measured 11 distinct wheels.</p>
-          <p class="small">Every four-cut entry removes 24 carbons and a net eight hydrogens. Three cuts can remove the same number of carbons but save two fewer hydrogens, leaving the pair 0.167 Da over budget.</p>
+          <p class="eyebrow"><i></i>207 balanced drawings</p>
+          <h2>Which cuts <em>worked?</em></h2>
+          <p>One wheel passed all eight tests. It missed the mass budget by 196.375 Da. All 83 wheels under budget twisted too far or failed to settle on the 2–6 axis.</p>
+          <div class="catalog-actions">
+            <button class="button primary" id="only">Load the 8/8 wheel<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button class="textlink" id="save-results">Save all tests <svg aria-hidden="true"><use href="#save"/></svg></button>
+          </div>
+          <p class="small">The first 11 wheels came from the original nominations. We tested 196 more to cover every balanced option. The CSV includes all 1,656 signed tests and four rankings fixed before the second round.</p>
         </div>
-        <div>
-          <label for="alternatives">Measured wheels</label>
+        <div id="catalog">
+          <div class="catalog-pair">
+            <div>
+              <label for="mass-group">Cuts</label>
+              <select id="mass-group">
+                <option value="one">1 cut</option><option value="two">2 cuts</option><option value="three">3 cuts</option><option value="four" selected>4 cuts</option>
+              </select>
+            </div>
+            <div>
+              <label for="ordering">Order by</label>
+              <select id="ordering">
+                <option value="score">Most passes</option>
+                <option value="league">GPT-OSS · self-play</option>
+                <option value="base">GPT-OSS · base</option>
+                <option value="springs">Spring search</option>
+                <option value="prior">Geometry prior</option>
+              </select>
+            </div>
+          </div>
+          <div class="catalog-line">
+            <p id="sample"></p>
+            <button id="reset-score" type="button">All scores</button>
+          </div>
+          <div id="distribution" role="group" aria-label="Filter by signed passes out of eight"></div>
+          <p id="catalog-count" class="small" role="status"></p>
+          <label for="alternatives">Choose a wheel</label>
           <select id="alternatives"></select>
-          <button class="button primary" id="try">Load wheel <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-          <p id="catalog-count" class="small"></p>
+          <div class="catalog-actions">
+            <button class="button primary" id="try">Load wheel <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <a class="textlink" href="../docs/all-cuts.md#which-cuts-worked">Study and results</a>
+          </div>
         </div>
       </div>
     </div>
   </main>
   <footer class="page">
     <p>nanoLLM · Simulated machines based on Tom Moore’s Diamond Machine Parts.</p>
-    <a href="../docs/four-cuts.md">Four cuts</a>
+    <a href="../docs/all-cuts.md">All cuts</a>
     <a href="../docs/gallery-cuts.md">Display method</a>
     <a href="index.html#repair">Compare repairs</a>
     <a href="alignment.html">Test an alignment</a>

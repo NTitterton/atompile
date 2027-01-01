@@ -17,6 +17,9 @@
     unrounded:"unrounded loss"
   };
   const byPath = new Map(), nominated = new Map(), controls = [], leaders = [];
+  const loads=window.nanoCutLoads, measured=new Map(), book=new Map();
+  const orderNames=["league","base","springs","prior"];
+  let scoreFilter=null;
   const ink = getComputedStyle(document.documentElement);
   const color = name => ink.getPropertyValue("--"+name).trim();
   let viewer, original, current, preview, selected = [], active = 15;
@@ -326,20 +329,139 @@
     el.classList.toggle("no",pass===false);
   }
 
+  function readings() {
+    return selected.length ? measured.get(token(selected))?.test : data.original;
+  }
+
+  function indexResults() {
+    if(loads?.version!==1 || Object.keys(loads.fresh).length!==196 ||
+       Object.keys(loads.groups).length!==4) throw Error("Missing loads");
+    for(const row of data.candidates) {
+      if(!row.change) continue;
+      const key=token(row.paths), name=row.group+"-"+row.paths.map(i=>String(i).padStart(2,"0")).join("-");
+      const early=nominated.get(key), extra=loads.fresh[name];
+      if(early ? early!==name||extra : extra?.key!==row.key) throw Error("Wrong drawing");
+      const test=early?data.tests[name]:extra.test, group=loads.groups[row.group];
+      if(!test || row.mass!==group.mass || test.nominal_pN_nm!==1070 ||
+         !signs.every(s=>{
+            const v=test.cases[s];
+            return v && v.passed===(v.valid && v.returns && v.along_mdeg>=20 && v.along_mdeg<=40);
+         }) || test.successes!==signs.filter(s=>test.cases[s].passed).length) {
+        throw Error("Changed signed tests");
+      }
+      const ranks={};
+      for(const player of orderNames) {
+        const rank=group.orders[player].indexOf(name)+1;
+        if(!rank) throw Error("Incomplete ranking");
+        ranks[player]=rank;
+      }
+      const entry={name,test,row,ranks};
+      measured.set(key,entry);
+      book.set(name,entry);
+    }
+    if(book.size!==207 || measured.size!==207) throw Error("Missing balanced gear");
+    for(const g of groups) {
+      const section=loads.groups[g], n=[6,38,80,83][groups.indexOf(g)];
+      const counts=Array(9).fill(0);
+      for(const e of book.values()) if(e.row.group===g) counts[e.test.successes]++;
+      if(orderNames.some(p=>section.orders[p].length!==n) ||
+          counts.reduce((a,b)=>a+b,0)!==n || counts.join()!==section.counts.join()) {
+        throw Error("Incorrect load totals");
+      }
+    }
+  }
+
+  function catalog(keep="") {
+    const group=$("mass-group").value, method=$("ordering").value;
+    const {counts,orders,mass}=loads.groups[group], total=orders.league.length;
+    const all=method==="score" ? orders.league.slice().sort((a,b)=>
+      book.get(b).test.successes-book.get(a).test.successes || (a<b?-1:a>b?1:0)) : orders[method];
+    const names=all.filter(k=>scoreFilter===null || book.get(k).test.successes===scoreFilter);
+    const select=$("alternatives"), previous=keep||select.value;
+    select.replaceChildren();
+    for(const name of names) {
+      const e=book.get(name), rank=method==="score"?"":"#"+e.ranks[method]+" · ";
+      select.add(new Option(rank+words(e.row.paths)+" · "+e.test.successes+"/8",name));
+    }
+    if(names.includes(previous)) select.value=previous;
+    $("reset-score").disabled=scoreFilter===null;
+    set("sample",number(mass/1000)+" Da · "+total+" wheels");
+    const region=$("distribution");
+    region.replaceChildren();
+    for(let i=8;i>=0;i--) {
+      const qty=counts[i];
+      if(!qty) continue;
+      const bar=document.createElement("button"), val=document.createElement("span");
+      const rail=document.createElement("span"), fill=document.createElement("i"), count=document.createElement("span");
+      bar.dataset.score=i;
+      bar.setAttribute("aria-pressed",String(scoreFilter===i));
+      bar.setAttribute("aria-label","Show "+qty+(qty===1?" wheel":" wheels")+" passing "+i+" of 8 loads");
+      val.textContent=i+"/8";
+      rail.className="rail";fill.style.width=(100*qty/total)+"%";rail.append(fill);
+      count.textContent=qty+(qty===1?" wheel":" wheels");
+      bar.append(val,rail,count);
+      bar.onclick=()=>{
+        scoreFilter=scoreFilter===i?null:i;
+        catalog();
+        region.querySelector('[data-score="'+i+'"]').focus({preventScroll:true});
+      };
+      region.append(bar);
+    }
+    const line=scoreFilter===null?"Pick a bar to filter the list.":"Showing "+names.length+" of "+total+" wheels.";
+    set("catalog-count",line+(method==="score"?" Ties follow chain number.":" Ranks refer to all wheels at this mass."));
+  }
+
+  function showDrawing(id) {
+    const e=book.get(id), owners=data.players[id]?.players || [];
+    const origin=["league","base","springs","unrounded"].find(k=>owners.includes(k));
+    active=e.row.paths[0];
+    selectPaths(e.row.paths,origin || "custom");
+    $("board").scrollIntoView({block:"start"});
+    $("source").focus({preventScroll:true});
+  }
+
+  function saveTests() {
+    // Use the frozen self-play order within each mass. Save every score, including unresolved tests.
+    const header=["drawing","panel","mass_mDa","sign","spring_mdeg","status_zero","status_load",
+      "valid","twist_mdeg","actual_pN_nm","returned","passed","wheel_passes",
+      ...orderNames.map(k=>"rank_"+k),"carbon_sha256"];
+    const rows=[header.join(",")];
+    for(const g of groups) for(const id of loads.groups[g].orders.league){
+      const {row,test,ranks}=book.get(id);
+      for(const s of signs){
+        const v=test.cases[s];
+        rows.push([id,data.players[id]?"nominated":"fresh",row.mass,s,row.forecast[s],test.zero,
+          v.status,Number(v.valid),v.valid?v.along_mdeg:"",v.valid?v.actual_pN_nm:"",
+          Number(v.returns),Number(v.passed),test.successes,...orderNames.map(k=>ranks[k]),row.key].join(","));
+      }
+    }
+    if(rows.length!==1657) throw Error("Incomplete CSV");
+    download("move42-all-cuts.csv",rows.join("\r\n")+"\r\n","text/csv;charset=utf-8");
+  }
+
+  function download(name,body,type) {
+    const link=document.createElement("a");
+    link.href=URL.createObjectURL(new Blob([body],{type}));
+    link.download=name;
+    document.body.append(link); link.click(); link.remove();
+    setTimeout(()=>URL.revokeObjectURL(link.href),15000);
+  }
+
   function facts(test,trial) {
     const missing=!selected.length;
     let phrase;
     if(missing) phrase="Move 42 is the reference wheel. The input rotor stays unchanged.";
     else if(!current) phrase="The proposed chains form part of a larger cut. The 3D view marks their original sites.";
     else if(!current.change) phrase="The center of mass moved more than 0.05 Å from the uncut gear’s center. The screen stopped before testing stiffness.";
-    else if(!test) phrase="This wheel cleared the geometry checks. It has a spring estimate only.";
-    else if(test.successes===8) phrase="This wheel passed every signed load and release. Its motion still needs testing.";
+    else if(!test) throw Error("Missing load panel");
+    else if(test.zero!=="resolved") phrase="The unloaded wheel did not settle. All eight results remain unresolved.";
+    else if(test.successes===8) phrase="The only cut wheel to pass all eight tests. Its highest twist is just 0.021 mdeg below the limit.";
     else {
       const axes=Object.values(test.cases), unmeasured=axes.filter(x=>!x.valid);
       const misses=8-test.successes-unmeasured.length;
       if(unmeasured.length) phrase=test.successes+" of "+(8-unmeasured.length)+" valid loads passed. "+
         (unmeasured[0].status==="stopped"?"One load stopped before release.":"One more load did not converge.");
-      else if(axes.every(x=>x.returns)) phrase="All eight returned. "+misses+" twists fell outside the allowed range.";
+      else if(axes.every(x=>x.returns)) phrase="All eight returned. "+misses+(misses===1?" twist":" twists")+" fell outside the allowed range.";
       else phrase="This wheel missed "+misses+" of the eight load and release tests.";
     }
     set("meaning",phrase);
@@ -350,8 +472,11 @@
       Object.values(current.forecast).every(x=>x>=data.band[0]&&x<=data.band[1]));
     feedback("passed",test?test.successes+" / 8":"Untested",test ? test.successes===8 : null);
     const reason=trial ? "Chosen by "+new Intl.ListFormat("en",{type:"conjunction"}).format(data.players[trial].players.map(p=>players[p]))+"."
-      : missing?"These are the original results for Move 42.":"No player nominated this combination.";
+      : missing?"These are the original results for Move 42.":test?"Measured in the second round of 196 designs.":"No player nominated this combination.";
     set("who",reason);
+    const entry=measured.get(token(selected));
+    const rank=entry?.ranks;
+    set("places",rank?"Among "+loads.groups[current.group].orders.league.length+" wheels at this mass, self-play ranked it #"+rank.league+", base GPT-OSS #"+rank.base+", spring search #"+rank.springs+" and the geometry prior #"+rank.prior+".":"");
     $("rows").replaceChildren();
     for(const id of signs) {
       const row=document.createElement("tr"), observation=test?.cases[id], estimate=current?.forecast?.[id];
@@ -360,7 +485,7 @@
       row.append(key);
       const measured=observation?.valid?observation.along_mdeg:null;
       const label=!observation?"—":observation.passed?"Pass":!observation.valid?
-        (observation.status==="stopped"?"Stopped":"Unsolved"):
+        (test.zero!=="resolved"?"No rest":observation.status==="stopped"?"Stopped":"Unsolved"):
         measured<data.band[0]||measured>data.band[1]?(observation.returns?"Twist":"Both"):
         !observation.returns?"Return":"Fail";
       for(const value of [estimate==null?"—":number(estimate),measured==null?"—":number(measured),label]) {
@@ -373,7 +498,11 @@
       $("rows").append(row);
     }
     if(!test) {
-      set("explain",current?.change?"Only spring estimates are available for this cut.":"Choose a balanced wheel to see calculated twist.");
+      set("explain","Choose a balanced wheel to see calculated twist.");
+      return;
+    }
+    if(test.zero!=="resolved"){
+      set("explain","No rest means the initial reference did not converge. The solver cannot establish twist or recovery from this state.");
       return;
     }
     const cases=Object.values(test.cases);
@@ -386,7 +515,7 @@
 
   function update() {
     const matched=nominated.get(token(selected));
-    const test=!selected.length?data.original:matched?data.tests[matched]:null;
+    const test=readings();
     const offers=data.candidates.filter(r=>selected.every(i=>r.paths.includes(i)));
     const viable=offers.filter(x=>x.change);
     $("clear").disabled=!selected.length;
@@ -438,7 +567,12 @@
       b.setAttribute("aria-pressed",String(!manual && current?.group===b.dataset.count));
       b.setAttribute("aria-label","Load "+players[guest]+" with "+b.textContent+" "+(b.textContent==="1"?"cut":"cuts"));
     });
-    if(matched) $("alternatives").value=matched;
+    const entry=measured.get(token(selected));
+    if(entry){
+      if($("mass-group").value!==current.group || scoreFilter!==entry.test.successes) scoreFilter=null;
+      $("mass-group").value=current.group;
+    }
+    catalog(entry?.name);
     $("save-drawing").disabled=selected.length>0&&!current?.change;
     if(!rotating) layout(lastScale);
     magnify(active);
@@ -461,12 +595,19 @@
       name,version:data.version,paths:selected,
       removed_h16:selected.map(i=>data.chains[i].original),mass_mDa:current?.mass??data.base_mass,
       shift_A:current?.shift??data.base_drift,forecast_mdeg:current?.forecast??null,
-      static:!selected.length?data.original:id?data.tests[id]:null,
+      static:readings(),
       nominated_by:id?data.players[id].players:[],
       reference:"Gallery pose. Coordinates in angstrom. Each rotor has its own zero-based bond indices.",
       driver:bytes(atomTable(window.nanoGallery.driver)),follower:bytes(preview),
       follower_sha256:current?.change?.digest??data.geometry,
-      sources:data.sources,
+      sources:selected.length?{...data.sources,...loads.sources}:data.sources,
+      measurement:selected.length?{
+        drawing:measured.get(token(selected)).name,
+        panel:id?"nominated":"fresh",
+        ranks:measured.get(token(selected)).ranks,
+        eligible:loads.groups[current.group].orders.league.length,
+        study:"https://github.com/NTitterton/atompile/blob/main/docs/all-cuts.md"
+      }:null,
       attribution:"Edited from Tom Moore, Diamond Machine Parts. Carbon removals, hydrogen caps and measurements by Nick Titterton, CC BY 4.0.",
       data_license:"https://creativecommons.org/licenses/by/4.0/",
       cad_notice:data.cad_notice,
@@ -474,11 +615,7 @@
       license:"https://github.com/NTitterton/atompile/blob/main/third_party/Diamond_Machine_Parts.LICENSE",
       study:"https://github.com/NTitterton/atompile/blob/main/docs/four-cuts.md"
     };
-    const link=document.createElement("a");
-    link.href=URL.createObjectURL(new Blob([JSON.stringify(file)+"\n"],{type:"application/json"}));
-    link.download=name+".json";
-    document.body.append(link); link.click(); link.remove();
-    setTimeout(()=>URL.revokeObjectURL(link.href),15000);
+    download(name+".json",JSON.stringify(file)+"\n","application/json");
   }
 
   function start() {
@@ -501,10 +638,13 @@
         throw Error("Missing measurements");
       }
       nominated.set(key,name);
-      const summary=words(task.paths)+" · "+test.successes+"/8 passes";
-      $("alternatives").add(new Option(summary,name));
     }
-    set("catalog-count","Of 453 combinations, 246 missed the balance limit. Of the 207 that cleared it, 11 went on to the load test.");
+    indexResults();
+    $("mass-group").onchange=()=>{scoreFilter=null;catalog();};
+    $("ordering").onchange=()=>{catalog();$("alternatives").selectedIndex=0;};
+    $("reset-score").onclick=()=>{scoreFilter=null;catalog();$("alternatives").focus({preventScroll:true});};
+    $("only").onclick=()=>showDrawing("one-02");
+    $("save-results").onclick=saveTests;
     $("workspace").hidden=false;
     viewer=new scene.Viewer($("gear"),layout);
     controlsForChains();
@@ -519,13 +659,7 @@
     $("wider").onclick=()=>viewer.magnify(-1);
     $("home").onclick=()=>viewer.reset();
     $("save-drawing").onclick=save;
-    $("try").onclick=()=>{
-      const which=data.players[$("alternatives").value];
-      const owner=["league","base","springs","unrounded"].find(k=>which.players.includes(k));
-      choose(owner,which.group);
-      $("board").scrollIntoView({block:"start"});
-      $("source").focus({preventScroll:true});
-    };
+    $("try").onclick=()=>showDrawing($("alternatives").value);
     camera(false);
     const hash=location.hash.match(/^#cuts-(original|\d{1,2}(?:-\d{1,2}){0,3})$/);
     if(hash){

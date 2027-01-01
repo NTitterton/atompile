@@ -23,6 +23,7 @@ ASSETS = (
     "site/shifts.js",
     "site/prepared.js",
     "site/chains.js",
+    "site/cut-loads.js",
     "site/cuts.js",
     "site/cuts.css",
     "site/deflection.js",
@@ -123,7 +124,8 @@ Follow one tooth after release opens returns.html. Switch between Loaded and Rel
 Choose Patch to see the same 169 atoms on five paths, or select Site to follow bonds.
 The CSV records the whole wheel in the state you see, including bare forces.
 Cut the weight opens cuts.html. Choose a number to restore or remove a chain.
-Compare loads shows the spring estimate and any measured twists for that wheel.
+Compare loads shows the spring estimates and force results for all 207 balanced
+wheels. Browse by mass and signed passes or save all 1,656 tests in a CSV.
 Save drawing exports the selected pair. Show original only changes the view.
 
 From AtomBench, open two-cuts.html. Keep one carbon pair on each of two

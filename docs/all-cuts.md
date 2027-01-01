@@ -1,5 +1,7 @@
 # Do any of the other cuts work?
 
+[Explore all 207 drawings and download the measurements](gallery-cuts.md#find-the-wheel-that-passed) in the current offline gallery. The page also shows the 246 rejected shapes as unavailable for testing.
+
 [Four Cuts](four-cuts.md) asked seven methods to nominate one drawing at each of four masses. The methods chose **11 different wheels**. That comparison tests the first choice. It cannot tell us whether a better cut exists elsewhere in the same set.
 
 This [follow-up](../configs/all-cuts.json) covers all **207 balanced combinations** of the 20 original paths on Move 42. The first question is how many of the **83 four-cut wheels** pass all eight signed loads and releases under **122,000 Da**. The other 124 balanced combinations cost more. Those help us measure how much the budget matters.

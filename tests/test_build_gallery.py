@@ -156,6 +156,10 @@ def test_release(tmp_path, monkeypatch):
         assert b"blob/v1.0.0/third_party/" in z.read("cuts.js")
         assert b"/blob/main/" not in z.read("cuts.js")
         assert z.read("chains.js") == site.source("site/chains.js")
+        assert b'src="cut-loads.js"' in cuts and b"cut-loads.js" not in landing
+        assert z.read("cut-loads.js") == site.source("site/cut-loads.js")
+        assert b"blob/v1.0.0/docs/all-cuts.md" in z.read("cuts.js")
+        assert b"1,656 tests" in z.read("START.txt")
         assert b"cuts.html" in z.read("START.txt")
         assert b'href="deflection.html"' in landing and b"shifts.js" not in landing
         bending = z.read("deflection.html")
