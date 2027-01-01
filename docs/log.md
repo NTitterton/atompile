@@ -6335,3 +6335,7 @@ The 768 equal-mass design questions and 3,072 single-wheel challenge questions u
 ## 2027-01-01 · Light Drive specifies when a wheel can qualify
 
 Five searches can supply one 121,998.151 Da design each. Freeze each choice after its static comparison but before running it on the brake. A qualifying drawing must pass all eight signed loads and all 32 matching starts at both steps. We rebuilt four earlier drawings, replayed four historical start traces, regraded all 1,248 calibration groups and checked 64 physical inputs on one known wheel. The Spark passed 181 tests with seven outcome checks pending. The new static panels were still running when we registered this rule.
+
+## 2027-01-01 · One Inspection compares the full launch masks
+
+On 2,048 new drafts, all 98,304 one-tooth edits agreed across two traversals of 12,582,912 launches per pass on the Spark. The independent mask count found 2,333 strict improvements, 2,298 pure losses, 93,407 edits with gains and losses and 266 unchanged sets of working starts. All 67 available tests passed and five await later results. The players and neighbor controls were already public before measurement.

@@ -246,6 +246,26 @@ inspect_grade recount
 
 A new run needs `record` after its two measurement passes and `inspect_grade grade` before the last two commands. The recount uses six packed bytes per tester and draft. Bit 0 in the first byte corresponds to the first of the 48 edits. Reading those bits recovers the primary contrast, the interval and the cross-play counts.
 
+### What changed across all edits?
+
+The [98,304 edited drawings](../reports/inspection-alternatives.json) and their [launch masks](../reports/inspection-alternatives.json.gz) now have two complete measurements. Both traversals on the same Spark agreed on every recorded pass and reserve flag. The second traversal checks numerical repeatability. We count each launch once.
+
+| Drawings | Starts | Failed | Passed with little margin | Passed with reserve |
+| --- | ---: | ---: | ---: | ---: |
+| [2,048 originals](../reports/inspection-initial.json) | 262,144 | 46,326 | 10,995 | 204,823 |
+| 48 edits per original | 12,582,912 | 2,223,051 | 533,061 | 9,826,800 |
+
+Compared with using each original 48 times, the edits gained just **597 net passing starts**. An independent recount with the AtomBench launch masks found 456,208 gains and 455,611 losses. The edits break down as follows.
+
+| Effect on the starts that worked | Edits |
+| --- | ---: |
+| Gained at least one, lost none | 2,333 |
+| Both gained and lost starts | 93,407 |
+| Lost at least one, gained none | 2,298 |
+| Identical set of working starts | 266 |
+
+Only **2.37%** of edits strictly improved coverage. A tester could detect a failure on at most 95,705 of the 98,304 edits. These are results for the new gears, separate from the Preserve development comparison above. The [registered grades](../src/atompile/inspection_results.py) compare the two masks on each edit and each proposal from the [frozen players](../reports/inspection-choices.json).
+
 ## Repeat just the registered inspections
 
 On the first 32 drafts, repeat all 49 drawings and 128 launches on the full contact grid at each of the two shorter steps. This gives 401,408 measurements per traversal. Keep the same decisions as at 20 fs. A tester must identify **the very same start** as a pass before and a failure after the edit at both 5 and 1.25 fs. An original failure at either resolution counts as unavailable and earns no credit.
