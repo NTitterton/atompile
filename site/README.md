@@ -21,6 +21,10 @@ Open the **AtomBench** section in the checkout or in a [fresh build](#build-a-po
 
 The exercises include the data needed for local scoring. Use the [question files](../docs/atombench-data.md) to evaluate a new player without revealing the answers.
 
+## Choose original files
+
+From **AtomPile** open [Choose original files](../examples/data/inputs.html) in the checkout. Set free space to 2000 GB. All of v1's original files would exceed that budget, even though the 42.85 GB main edition fits easily. Choose **Small sample** to keep the four inputs of the [first local build](../docs/data.md#build-and-verify). Open any source to see individual files and its citation. Save the selection for the command line or download the credits and hashes separately. The guide works offline. [Fetching the originals](../docs/data.md#choose-original-files-by-size) needs access to the relevant upstream hosts.
+
 ## Read a launch
 
 Choose **Ring 94** with uniform teeth and select **In motion**. Press **Play** or move the time slider. Focus the slider and press End for the final state at 672 ps. The large gear turns, but its mean speed over the second half misses the allowed range. Expand **This start fails** to compare the two integration steps. Switch to **From rest** to see what changes with the same motor and brake.
@@ -132,7 +136,7 @@ For the contact gallery, compare the ZIP to its [published checksum](https://git
 
 To verify the original alignment preview, use the [published checksum](https://github.com/NTitterton/atompile/releases/download/gallery-20261231/SHA256SUMS). To reproduce it from source, use the [exact checkout](https://github.com/NTitterton/atompile/tree/3e62e47c40ef517032b363c55b2df6c59d341eb4) and pass `--revision 3e62e47c40ef517032b363c55b2df6c59d341eb4` to both commands.
 
-The [packager](../scripts/build_gallery.py) includes the main gallery, the alignment, displacement, chain, release, shaft and repair comparisons, 19 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py`, `python scripts/check_deflection.py`, `python scripts/check_cut_gallery.py`, `python scripts/check_returns.py` and `python scripts/check_mounts.py`. Run `python scripts/check_repair_pairs.py` to check the eight-carbon menus. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
+The [packager](../scripts/build_gallery.py) includes the main gallery, the alignment, displacement, chain, release, shaft and repair comparisons, 20 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py`, `python scripts/check_deflection.py`, `python scripts/check_cut_gallery.py`, `python scripts/check_returns.py` and `python scripts/check_mounts.py`. Run `python scripts/check_repair_pairs.py` to check the eight-carbon menus. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
 
 ## Rebuild the drawings
 

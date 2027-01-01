@@ -439,6 +439,25 @@ def exercises(page, root):
             page.locator("#next").click()
             assert page.locator("#questionTitle").text_content() == "forecast.006"
     print("All three exercise links worked offline", flush=True)
+    page.goto((root / "index.html").as_uri() + "#data")
+    page.locator('#data a[href="examples/data/inputs.html"]').click()
+    page.wait_for_url(re.compile(r"/inputs[.]html$"))
+    assert page.locator("#kept").text_content() == "36,028,913"
+    page.click('[data-pick="demo"]')
+    with page.expect_download() as export:
+        page.click("#save")
+    saved = export.value
+    assert saved.suggested_filename == "inputs.json"
+    example = json.loads(saved.path().read_bytes())
+    assert example["mode"] == "include" and example["objects"] == 4
+    assert example["bytes"] == 62_323_454
+    assert [s.split("/")[0] for s in example["keys"]] == [
+        "carbon-gap",
+        "graphene-adatoms",
+        "graphene-qmc",
+        "jarvis-layers",
+    ]
+    print("Exported the four original input names offline", flush=True)
 
 
 def test_offline(browser, root, data, film, software):

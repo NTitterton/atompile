@@ -58,7 +58,7 @@ def test_release(tmp_path, monkeypatch):
         assert z.read("repairs.js") == site.source("site/repairs.js")
         assert b'src="repairs.js"' in z.read("index.html")
         assert b"blob/v1.0.0/docs/trim-exchange.md" in z.read("index.html")
-        assert len(site.PAGES) == 26
+        assert len(site.PAGES) == 27
         assert b'href="returns.html"' in landing and b"released.js" not in landing
         assert b'href="mounts.html"' in landing and b"fixtures.js" not in landing
         assert b"mounts.html" in z.read("START.txt")
@@ -100,6 +100,16 @@ def test_release(tmp_path, monkeypatch):
                     )[0]
 
                 assert payload(z.read(file)) == payload(site.source(file))
+        entry = "examples/data/inputs.html"
+        assert f'href="{entry}"'.encode() in landing
+        assert entry.encode() in z.read("START.txt")
+        saved = z.read(entry)
+        marker = b'<script type="application/json" id="inventory">'
+        assert saved.count(marker) == 1 and b"default-src 'none'" in saved
+        assert saved.split(marker)[1] == site.source(entry).split(marker)[1]
+        assert f"{site.GITHUB}/blob/main/".encode() not in saved
+        assert b"github.com/facebookresearch/fairchem/blob/main/" in saved
+        assert b"blob/v1.0.0/docs/data.md" in saved
         assert b'href="cuts.html"' in landing and b"chains.js" not in landing
         cuts = z.read("cuts.html")
         assert b'src="chains.js"' in cuts and b'src="cuts.js"' in cuts

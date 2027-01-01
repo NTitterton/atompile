@@ -65,6 +65,7 @@ PAGES = (
     "examples/data/breakdown.html",
     "examples/data/elements.html",
     "examples/data/formulas.html",
+    "examples/data/inputs.html",
     "examples/data/matched.html",
     "examples/data/pairs.html",
     "examples/data/self-play.html",
@@ -110,6 +111,10 @@ From AtomBench, open three more exercises under examples/benchmark/.
 cut-walk.html lets you exchange carbon paths and save a route using spring estimates.
 guess-torque.html compares a push with the same heated gear moving freely.
 six-orders.html shows the choices of 28 players, before and after moving the answers.
+
+From AtomPile, Choose original files opens examples/data/inputs.html.
+Pick an archive or a whole source. Save a list for AtomPile and check
+the storage estimate. Downloading the originals is a separate step.
 
 Links to GitHub and Hugging Face need a connection. Links within the gallery
 open the included viewers. HTML examples intended for practice contain public answers.

@@ -6319,3 +6319,7 @@ An offline file picker now links the 2,404 originals to their retained frame cou
 ## 2027-01-01 · Nineteen players agree with their own replay
 
 The native GPT-OSS-120B scores and the 18 adapter readouts matched exactly on 1,696 contexts, including padding. The reverse run used the same Spark and rebuilt the frozen activations. The independent check and 69 focused tests passed. No complete eight-path response entered the ranking.
+
+## 2027-01-01 · Plan a local dataset from the gallery
+
+The offline gallery now reaches the original-file guide from the AtomPile section. The Spark checked 27 local pages and saved the four input names from the installed ZIP without fetching any raw data. All 12 relevant tests passed. The link check pins project URLs and preserves upstream attribution URLs. The existing tagged archives remain unchanged.
