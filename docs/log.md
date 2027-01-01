@@ -5921,3 +5921,7 @@ Queried the downloaded Centered Players on the Spark with actions 9 and 11 avail
 ## 2027-01-01 · Test all 23 pages without a network
 
 The [AtomBench section](../site/README.md#try-an-atombench-exercise) now links to Cut Walk, Guess the Torque and Six Orders. All 23 pages loaded from a fresh ZIP in the Spark browser. We followed each new link and made a choice. Both renderers replayed all 50 launch recordings. The default also checked the 28 coordinate downloads and 392 static grades. Sixty tests passed, including an exact check on the embedded observations and model scores after packaging. Earlier release downloads are unchanged.
+
+## 2027-01-01 · Lock a comparison of the teeth beside a repair
+
+The [development sweep](tooth-context.md#choose-a-setting-on-published-gears) improved the count from 51,178 to 53,291 detected regressions on 98,304 old proposals. Two independent counts on the Spark matched through all 30 combinations of offsets, smoothing and corrections. We chose adjacent teeth with a weight of eight. Freeze the rule, controls and paired analysis now. They will use the One Inspection panel. Twenty-four tests passed. Four await nominations and measurements.

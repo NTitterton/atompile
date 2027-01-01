@@ -36,6 +36,8 @@ The Preserve drawings contained **11,094** working starts that missed the tighte
 
 We tried several degrees of pooling, both differences and log ratios, three ridge penalties and five multipliers. The [development report](../reports/inspection-pilot.json) includes the entire comparison, including the settings that reduced accuracy. Its `oracle_log_ratio` diagnostic uses measured outcomes to explain how errors in the correction matter. It is excluded from prediction. All fits and scores above refer to rigid 20 fs launch estimates at a brake rating of 925 pN nm.
 
+The [flanking teeth experiment](tooth-context.md) asks whether the teeth on either side of the edit help identify a regression. It uses these historical checks for development and keeps the main One Inspection comparison unchanged.
+
 ## Replay the development comparison
 
 Use the [CPU environment](../AGENTS.md#checks). The [reader](../src/atompile/inspection_history.py) checks the original compressed measurement files and the 2,330 recorded strict wins, then fits the [risk tables and corrections](../src/atompile/inspection_rules.py). Set each BLAS library to a single thread for the published comparison.

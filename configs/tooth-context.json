@@ -1,0 +1,78 @@
+{
+  "version": "tooth-context-1",
+  "pilot": {
+    "training": "launch",
+    "development": "preserve",
+    "neighbors": {
+      "left": [
+        -1
+      ],
+      "right": [
+        1
+      ],
+      "adjacent": [
+        -1,
+        1
+      ],
+      "second": [
+        -2,
+        2
+      ],
+      "third": [
+        -3,
+        3
+      ]
+    },
+    "shrink": [
+      8,
+      32,
+      128
+    ],
+    "correction": [
+      "none",
+      "ridge"
+    ]
+  },
+  "evaluation": {
+    "panel": "ea0950cf3e2323e11849db7fe4331753e911226643671c0b8b43df5f62e303cd",
+    "initial": "0a257e76963fe5d72cc63e591e7ad91b556423b59c427dfd8f2a1fb39e8b1083",
+    "training": "9857fd6e9a46f3dcc150b2cd6c02a3de637098e68c757133c916b4a0e34c396f",
+    "players": "observed",
+    "changes": 48,
+    "drafts": 2048,
+    "shrink": 8,
+    "terms": [
+      "margin",
+      "ridge",
+      "league",
+      "adjacent",
+      "adjacent-ridge",
+      "adjacent-league",
+      "second-ridge",
+      "third-ridge"
+    ],
+    "primary": [
+      "adjacent-ridge",
+      "ridge"
+    ],
+    "unit": "whole draft",
+    "bootstrap": {
+      "seed": 261231194,
+      "draws": 10000,
+      "block": 250,
+      "interval": [
+        2.5,
+        97.5
+      ],
+      "method": "inverted_cdf"
+    },
+    "shorter_steps": {
+      "drafts": 32,
+      "fs": [
+        5,
+        1.25
+      ],
+      "eligibility": "require original passes and edited failures at both steps, all changes in denominator"
+    }
+  }
+}
