@@ -1,0 +1,91 @@
+{
+  "version": "evolving-paths-1",
+  "question": "Can an eight-direction forecast trained through self-play pick an evolved support layout below 122,000 Da that passes the complete service test?",
+  "root": "both-34-042",
+  "starts": [
+    "four-04-07-14-15",
+    "four-04-10-13-15",
+    "four-04-10-15-16",
+    "four-09-10-15-19"
+  ],
+  "sources": {
+    "reports/trim-exchange.json": "e38387a55dc30857dc37c1edd7a01cd469f2289c80e181134f2c0b1f9e1a9f91",
+    "reports/four-cuts-list.json": "868fd94e286ace94004283196531c07b7baaca5e5d4b70a340da84c4cda3595f",
+    "reports/four-cuts.json": "467247d0fab2779095a635b64e25e5b7790c8af34e4163d93c2cd47a2e5cb918",
+    "reports/restored-paths-list.json": "e024185faa112c43e61d6af23de5f88391e6f2a480a3032bff50a13fa278b5a0",
+    "configs/two-bridges.json": "52487a5e0acfa4296f8029affe2bd96bcd06d1b725c10914d207cd0867f8d410",
+    "reports/sign-examples.json": "705a140eecdd44e1d5dad58e95ebebbbfa6808b1f6e25165f0d86865f2a8fa33",
+    "reports/sign-fit.json": "a0257e5d1542c9238f28079f2cd4071783e90d79377935f55405cb4e438fcdb4",
+    "reports/sign-tokens.json": "045a37e43b1e129114b967bf5818f32331ae7c78bdabb07357d18980a3677c51",
+    "reports/sign-predictions.json": "c926c6e1cfcf9a0754d6760310472eb1bcee1f7c38a9077e706b009d42f50c92",
+    "reports/sign-readouts.json.gz": "c3dcbf59208964ea5014e6c65493ef32b5a07cfefca4406e79f96697ce2c7358"
+  },
+  "constraints": {
+    "mass_mDa": 121998151,
+    "driver": "same S8",
+    "follower": "H16, tooth profile 963",
+    "same_counts": [
+      "carbon",
+      "hydrogen",
+      "carbon bonds"
+    ],
+    "max_drift_A": 0.05,
+    "length": [
+      2,
+      10
+    ],
+    "exchange": "one removable chain for one fill of equal size on the current surface, reversible by the same rule",
+    "witness": "a carbon occupation different from Move 42 and outside all original 20 removal and 77 fill paths on every descendant"
+  },
+  "search": {
+    "methods": [
+      "field",
+      "shuffle"
+    ],
+    "rounds": 12,
+    "width": 4,
+    "trials": 32,
+    "seed": 730814,
+    "global": "four best resolved children per round, rank by decreasing worst signed spring margin then carbon hash",
+    "parents": "cycle in rank order until 32 distinct valid geometries are solved or all menus are exhausted",
+    "visits": "exclude repeats within a root and method even if the spring solve failed",
+    "field": "relax the added sites and the surviving mobile sites at most ten carbon bonds from either edit on the original full lattice, with hub and loaded rim fixed at their parent displacements. Rank by descending estimated worst margin then lexicographic exchange",
+    "shuffle": "order by SHA-256 of seed, root, depth, parent and exchange then lexicographic exchange",
+    "scoring": "simultaneous solve on the new body, four diameters, calibrate from Move 42, rank margin in 1e-8 millidegrees",
+    "repeats": 2,
+    "reverse": "reverse root and method order and reverse spring evaluations inside each generation",
+    "finalists": 7,
+    "selection": "best seven resolved drawings in each root and method across all generations with all eight estimates in the Eight Signs prompt range",
+    "calibration": "exploratory reuse of 36 directed exchanges in Four Cuts, selected the mobile ten-bond estimate after observing these controls",
+    "radius": 10
+  },
+  "nomination": {
+    "policies": [
+      "field",
+      "shuffle",
+      "margin",
+      "base",
+      "supervised",
+      "fixed",
+      "league"
+    ],
+    "model": "unchanged Eight Signs players, ensemble three seeds, average the four presentations as before",
+    "model_rank": "maximize minimum pass probability, then sum of pass probabilities, then worst spring margin, then lowest carbon hash",
+    "probability_decimals": 11,
+    "controls": "all held-over batch slots checked against the original forecasts",
+    "duplicates": "share one load measurement for each distinct carbon set, retain every ticket"
+  },
+  "test": {
+    "torque_pN_nm": 1070,
+    "band_mdeg": [
+      20,
+      40
+    ],
+    "protocol": "Four Cuts single-step AIREBO, start each sign from unloaded reference, require recovery at zero",
+    "repeats": 2,
+    "primary": "at least one complete pass among four league tickets",
+    "comparison": "league total signed successes over four starts minus margin on the same finalist pools",
+    "secondary": "compare field and shuffle best achieved elastic margins, signed successes by method, all full passes and parent comparisons",
+    "closed": "nominate before force results, record every failure including unresolved attempts"
+  }
+}

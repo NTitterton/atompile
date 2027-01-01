@@ -294,6 +294,8 @@ In [Paired Supports](docs/paired-supports.md) we give two wheels the same four p
 
 In [Two Bridges](docs/two-bridges.md), let GPT-OSS score pairs of edits once, then compose its corrections into proposals for more than two million possible wheels. Train on one restoration per wheel and test on two. Compare against direct elastic estimates and a fitted coefficient for every pair. Report the costs of obtaining the interactions, rejecting invalid drawings, solving shortlisted candidates and evaluating the selected designs separately.
 
+In [Evolving Paths](docs/evolving-paths.md), recompute the editable surface after each chain exchange and insist on changing at least one carbon beyond every original edit. Test whether this freedom improves the worst load at fixed composition. Separate the search that creates the candidates from the GPT-OSS forecasts that choose a finalist. Give every ticket a full load test.
+
 In [First Miss](docs/first-miss.md), give a designer a different way to reduce cost. Can it tell us which direction to test first on each candidate? Freeze the orders, then replay them on the complete set of signed loads. Compare against the weakest spring margin, record every invalid attempt and keep all eight tests mandatory for a pass.
 
 ### How to compare current LLMs

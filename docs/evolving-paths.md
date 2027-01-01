@@ -1,0 +1,80 @@
+# Can an opening find a better shape?
+
+On the four [lightest nominated drawings](four-cuts.md), we chose the cuts from one list made on [Move 42](trim-exchange.md). Every cut changes the surface. Two neighboring carbons that were impossible to remove before may now form an exposed chain. Removing that chain can reveal another one. **Can a wheel improve over several generations if its menu of edits evolves with it?**
+
+We start at **121,998.151 Da** including the driver. The amount of material stays fixed. These are changes to candidate drawings. A procedure for manufacturing a working device would need separate evidence.
+
+## What counts as a new shape?
+
+Each round starts from the actual carbon occupancy of the current wheel. Find an exposed chain of two to ten carbons and fill a gap of equal size somewhere else. The [exchange rules](../src/nanollm/workshop/patches.py) preserve carbon count, hydrogen count and number of carbon bonds. The gear builder reconstructs the caps, checks clearance, coordination, connectivity and balance, and verifies that reversing the exchange recovers the parent. Keep the hub, outer teeth and driver fixed. The change in center of mass in the plane of rotation must stay within 0.05 Å of the uncut reference.
+
+On Move 42 the original 20 cuts and 77 possible restorations touch **525 carbon sites**. At least one occupied or empty site beyond those 525 must differ from Move 42 after **every** exchange. We record every such site. This proves the whole drawing cannot come from selecting any combination of the old 97 paths, including the proposals in [Two Bridges](two-bridges.md). A wheel may still reuse many of the old cuts.
+
+## Give both searches the same number of full solves
+
+The [rules](../configs/evolving-paths.json) fix four starting wheels. These are all earlier nominations at this mass. Run two separate searches from each.
+
+| Method | Next child to try |
+| --- | --- |
+| Field | Use the four current displacement fields and relax the vicinity of the proposed exchange. Try the highest estimated worst signed margin first. |
+| Shuffle | Use a deterministic pseudorandom order based on the seed, initial wheel, round, parent and exchange. |
+
+Each generation gets up to **32 new full spring calculations**. In the first generation there is just one parent. Keep the four children with the highest resolved worst margins for the next round. Give one turn to each parent in order and repeat until the budget or menus run out. Keep the best seven model-readable candidates across the entire history of each search. Each search can reach 12 generations, giving a maximum of **3,072 trials** across both methods and all four starts.
+
+Discard no failed solves from the counts. Skip invalid geometries before spending a full solve. Skip repeated carbon drawings within the same search. Different searches can rediscover the same wheel. On equal margins prefer the smaller carbon SHA-256 in ascending text order. A repeat runs the populations and the full solves in each generation in reverse order. The record of every generation must agree.
+
+Both methods rank survivors with the same full spring calculation. The field method spends more on proposing candidates. We report what that buys per complete drawing tested. The comparison does not hold total runtime fixed.
+
+## Why relax the neighboring atoms?
+
+Apply a unit torque to opposite rim sectors and hold the hub fixed. For linear springs let `f` be the force vector, `u` a displacement and `D` the matrix that maps displacements to stiffness-weighted changes in spring length. The equilibrium work is the maximum of
+
+`2 fᵀu − ‖Du‖²`.
+
+The best work available in a smaller set of displacements is therefore a lower bound on the full response. The [local calculation](../src/nanollm/workshop/response_field.py) starts from the current solution. Keep the forces unchanged. Remove the springs that depend on deleted sites and include the ones that now exist. A second-neighbor spring can depend on a third, intervening atom. We check those dependencies too.
+
+Allow the added atoms and surviving carbons within ten bonds of either edited chain on the full stock lattice to move. Keep the hub and loaded rim at their parent displacements for this estimate. The trial calculation takes place in a region with no externally applied forces, so minimizing the new local strain energy maximizes that work expression. Carry out the calculation for all four diameters. Scale the two measured twists on each diameter of Move 42 by the estimated change in compliance. The worst distance to the 20–40 millidegree band ranks the exchanges. A lower bound on work does **not** establish success on a two-sided angle test.
+
+For the final spring score, rebuild the child with all new hydrogen caps. Let the entire free carbon network respond. Check the work bound for every resolved field proposal. The AIREBO force test remains separate.
+
+### Calibrating on familiar exchanges
+
+We used the already published four-cut springs to choose the local calculation. From the four starting wheels, 8, 9, 12 and 7 legal exchanges lead to previously solved drawings. They are outside the new search. We compared predictions with those 36 directed moves and checked all 151 within-start pairs.
+
+| Relaxed region | Mean absolute error in worst margin, millidegrees | Correct pair order | Best exchange selected |
+| --- | ---: | ---: | ---: |
+| Added sites only | 3.067 | 103 / 151 | 1 / 4 |
+| Two bonds, editable sites | 1.837 | 106 / 151 | 1 / 4 |
+| Six bonds, editable sites | 1.127 | 105 / 151 | 2 / 4 |
+| Six bonds, including mobile sites outside the edit window | 0.957 | 108 / 151 | 1 / 4 |
+| Eight bonds, including mobile sites outside the edit window | 0.794 | 115 / 151 | 2 / 4 |
+| Ten bonds, including mobile sites outside the edit window | **0.656** | **123 / 151** | **3 / 4** |
+
+The larger neighborhood still overestimated the available margin on all 36 moves. The changes are useful for deciding which shape to test. The measurements on new children will tell us how well this choice travels. The initial report includes all ten versions examined, including the less accurate ones.
+
+## What does the model do?
+
+The spring search makes the candidate pool. Each of four starting wheels contributes seven candidates per search, up to 56 distinct candidates overall. The [Eight Signs](eight-signs.md) forecasters see only mass, torque and the eight signed spring estimates, in the same four presentation orders as before. A drawing needs a resolved estimate in the original prompt range for all eight signs. Compare only candidates in the same starting wheel's pool. Duplicate geometries keep their memberships.
+
+Each of the base model, supervised ensemble, fixed-opponent ensemble and self-play ensemble nominates one candidate per start. Maximize the **smallest pass probability**. Break ties by the sum of the eight probabilities, then the worst spring margin, then the smallest carbon hash. Use the published precision of eleven decimal places. Each search also nominates its best spring finalist. The best spring margin across both pools selects one of these two.
+
+Freeze all seven tickets per start before opening the new force outcomes. Each distinct drawing gets the same eight independent loads at **1,070 pN nm**, each followed by release, as in Four Cuts. Repeat the measurements in reverse order. A complete pass needs a valid result in the angle band and a successful return on every sign. Retain incomplete, damaged and unresolved attempts as failures.
+
+The primary question is whether **any of the four self-play choices passes all eight tests**. Compare the sum of signed successes on those four tickets with the best-margin policy on the same pools. Also report the other nominators, all cases of agreement, improvements over the original wheels and all complete successes. Four related starting wheels give little information about unrelated machines.
+
+## Reproduce the search
+
+Use the [workshop environment](../AGENTS.md#checks) with one BLAS thread. Keep the working directory on the same machine for the two traversals. `STARTS` and `SEARCH` are the SHA-256 digests of `reports/evolving-roots.json` and `reports/evolving-search.json`.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+run=scripts/workshop/evolving_paths.py
+python "$run" confirm --starts "$STARTS"
+for phase in measure repeat verify
+do
+    python "$run" "$phase" --starts "$STARTS" --root "$WORK"
+done
+python "$run" check --starts "$STARTS" --search "$SEARCH"
+```
+
+The [runner](../scripts/workshop/evolving_paths.py) can resume from the last whole generation. Use `roots` to write a new initial report, omitting `--starts`. Use `record` before `verify` to write new search files. `check` only needs the published files. It follows the parent of each child, replays the exchange, reconstructs the carbon set and recomputes the population rankings from the recorded stiffness values. `measure` and `repeat` rebuild the geometry and redo the sparse solves.

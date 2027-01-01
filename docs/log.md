@@ -6271,3 +6271,7 @@ The CPU extension reproduces the 45,472 original prediction and inspector values
 ## 2027-01-01 · Open the First Miss challenge
 
 The [portable example](first-miss.md#try-your-own-test-order) exports the 196 competition prompts and 88 historical examples separately. The source reader, the published 1.0 wheel and the ZIP application agreed on digests for both files and all 35 submissions. All 83 available checks passed, including both stopping rules on synthetic data. Four checks await the signed measurements.
+
+## 2027-01-01 · Look for improvements outside the original paths
+
+[Evolving Paths](evolving-paths.md) starts from the four original 121,998.151 Da nominations. A candidate must change a carbon outside all 525 sites in the original menu. Freeze two search methods, give them up to 32 full spring trials in each of 12 rounds, then let the forecasters pick from both histories. We chose the ten-bond mobile neighborhood after comparing ten local approximations on 36 historical exchanges. Its spring margin error averaged 0.656 millidegrees. All 59 available tests passed on the Spark. Three await additional records.

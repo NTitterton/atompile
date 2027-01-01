@@ -12,6 +12,8 @@ Take the same 16-tooth gear and driver as [Restored Paths](restored-paths.md). R
 
 These counts cover the [programs](../src/atompile/two_bridges.py) allowed by the carbon graph. Each specifies six increasing removal numbers from 0 to 19 and two increasing restoration numbers from 0 to 76. Internally we add 20 to restoration numbers to index a single list of 97 paths. Reject paths that overlap or share a carbon bond. A full drawing must also pass the geometry checks, including hydrogen clearance, coordination, connectivity and balance. Each cut removes more than one carbon. The same pair of repairs can be available on many wheels.
 
+[Evolving Paths](evolving-paths.md) makes a different comparison at 121,998.151 Da. It changes the surface repeatedly and allows each new opening to reveal another move.
+
 ## How much does an interaction matter?
 
 The [elasticity calculation](../src/nanollm/workshop/two_bridges.py) holds the hub and applies torque on each of four rim diameters. To estimate the change in twist, divide the original stiffness by the changed stiffness and subtract one. A result of 0.02 means two percent more twist. Keep opposite signs separate when using the original signed twists.
