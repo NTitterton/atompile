@@ -7228,6 +7228,96 @@ def gear_inspections(folder, reports, record, receipt):
         raise ValueError("Different inspection replay")
 
 
+def shaft_trials(folder, reports, record, receipt):
+    files = ["common-drive-mounts.json", "common-drive.json", "rules-common-drive.json"]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {k: digest(reports / k) for k in ["common-drive-mounts.json.gz", "common-drive.json.gz"]}
+    scripts = rebuild_digests("""
+        atompile.angle_tolerance
+        atompile.brake
+        atompile.common_drive
+        atompile.drive_balance
+        atompile.load_tables
+        atompile.loaded_gears
+        atompile.prepared_feedback
+        atompile.shaft_spacing
+        atompile.shaft_trials
+        atompile.start_angle
+        atompile.startup_readings
+        atompile.tooth_launches
+        nanollm.gears.beam
+        nanollm.gears.dynamics
+        nanollm.gears.parts
+        nanollm.workshop.common_drive
+        nanollm.workshop.elastic_archive
+        nanollm.workshop.indexed_archive
+        nanollm.workshop.prepared_feedback
+        nanollm.workshop.reading_archive
+    """)
+    proof = read(reports / "shaft-trials-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/shaft_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/shaft-trials.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong shaft-trials sources or run identity")
+
+    from atompile import shaft_trials as study
+
+    d = {k: read(paths[v + ".json"]) for k, v in study.PLANS.items()}
+    pins = {k: sources[v + ".json"] for k, v in study.PLANS.items()}
+    study.require(d, pins)
+    for split in study.SPLIT:
+        doc = d[split]
+        if raw[study.PLANS[split] + ".json.gz"] != doc["archive"]:
+            raise ValueError("Changed shaft trial archive")
+        grade = proof["replay"][split]
+        if (
+            grade["steps"] != doc["steps"]
+            or grade["attempts"] != doc["attempts"]
+            or grade["matched"] != doc.get("matched", 0)
+            or not 0 <= grade["measured_intervals"] <= study.SIZES["intervals"][split]
+        ):
+            raise ValueError("Different shaft trial replay counts")
+    short = sum(r["passing"] for rows in d["calibration"]["rankings"].values() for r in rows)
+    long = sum(
+        sum(v["counts_by_step"].values())
+        for group in ("robust", "step")
+        for v in d["confirmation"]["scores"][group].values()
+    )
+    if (
+        proof["replay"]["calibration"]["passed"] != short
+        or proof["replay"]["confirmation"]["passed"] != long
+        or proof["selection"] != d["calibration"]["selection"]
+        or proof["atoms"] != 48397
+        or proof["decision"] != d["confirmation"]["decision"]
+        or proof["counts"] != study.SIZES
+    ):
+        raise ValueError("Shaft Trials decisions changed")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -7250,6 +7340,7 @@ def index(root, reports):
         "carbon-lineages": read(reports / "carbon-lineages-dataset.json"),
         "balanced-cuts": read(reports / "balanced-cuts-dataset.json"),
         "gear-inspections": read(reports / "gear-inspections-dataset.json"),
+        "shaft-trials": read(reports / "shaft-trials-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -7432,6 +7523,7 @@ def index(root, reports):
     gear_inspections(
         root / "gear-inspections", reports, records["gear-inspections"], out["gear-inspections"]
     )
+    shaft_trials(root / "shaft-trials", reports, records["shaft-trials"], out["shaft-trials"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

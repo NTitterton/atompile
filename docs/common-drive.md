@@ -142,7 +142,7 @@ The **Shaft Trials** [reader](../src/atompile/shaft_trials.py) keeps each physic
 * For a model that learns from the short trials, keep the even and odd positions separate. Do not treat all longer drives as fresh cases. The first interval of 64 runs repeats the selected calibration motion at 5 fs.
 * For a speed controller, only reveal the readings available at the command boundary. `signals` includes travel measured **after** the command. A model that can see that travel has seen the future.
 
-Run both stages above before building this research edition. The [builder](../src/nanollm/workshop/shaft_archive.py) checks the original controls, both reports, all of the geometry hashes and each interval. Choose a clean destination and retain the manifest digest printed by `build`.
+Download the public [Shaft Trials archive](https://huggingface.co/datasets/nicktitterton/atompile/tree/shaft-trials) with `python scripts/download_experiments.py shaft-trials`. For the reader, set `folder` to `artifacts/experiments/shaft-trials` and `digest` to [`7fd75a3d8a97bde170f4eb13a2c8d38e1b9dc71668a357dfab644f26ec9b7cdd`](https://huggingface.co/datasets/nicktitterton/atompile/blob/adbef74a3107a32b1dc2fe2137e1a00ae101a098/manifest.json). To rebuild locally, run both simulation stages above first. The [builder](../src/nanollm/workshop/shaft_archive.py) checks the original controls, both reports, all of the geometry hashes and each interval. Choose a clean destination and retain the manifest digest printed by `build`.
 
 ```sh
 python scripts/workshop/pack_shafts.py build

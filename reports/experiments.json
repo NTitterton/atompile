@@ -98,6 +98,12 @@
       "files": 33,
       "bytes": 46237752
     },
+    "shaft-trials": {
+      "kind": "dataset",
+      "sha256": "7fd75a3d8a97bde170f4eb13a2c8d38e1b9dc71668a357dfab644f26ec9b7cdd",
+      "files": 20,
+      "bytes": 22041497
+    },
     "startup-readings": {
       "kind": "dataset",
       "sha256": "f9890b63b827dce25eaee15d93a295456d71735aba4a92fd48cf67a4ebcc5d39",
@@ -680,6 +686,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 6372,
-  "bytes": 21269886020
+  "files": 6392,
+  "bytes": 21291927517
 }

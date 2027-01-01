@@ -34,6 +34,7 @@ SUPPLEMENTS = (
     "carbon-lineages",
     "balanced-cuts",
     "gear-inspections",
+    "shaft-trials",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",

@@ -6743,3 +6743,7 @@ Published [Gear Inspections](https://huggingface.co/datasets/nicktitterton/atomp
 ## 2027-01-01 · The shaft tables reproduce both a passing and a failed drive
 
 Verified 48,397 atoms and 3,520 trajectories. On the Spark, two fresh integrations from just the exported parts and settings reproduced a successful Ring 94 trial and a reverse Move 42 trial that missed the speed limit. The latter used 1,612,800 integration steps.
+
+## 2027-01-01 · Shaft Trials is available for replay
+
+Published [Shaft Trials](https://huggingface.co/datasets/nicktitterton/atompile/tree/shaft-trials) and checked the public copy anonymously. The first upload attempt timed out and the guarded retry succeeded. Regrading all trajectories from the public tables recovered the four placement choices and both conclusions.
