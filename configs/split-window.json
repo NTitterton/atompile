@@ -1,0 +1,38 @@
+{
+  "version": "split-window-1",
+  "sources": {
+    "scripts/workshop/service_loads.py": "5bc4191c7f2da42c8c2752cfa9fd6e7ab11b9ed61340cfacc3f91ef2508d1513",
+    "src/atompile/service_loads.py": "e21f6c8a0a18455e146842a287e09aacb890d2e8324c6aa2bd0c60a74833c5bb",
+    "scripts/workshop/cut_load_test.py": "cac6d8e5f435f92420f5a0763906f071dbbfa0ea8afa798c83253864e12af38b",
+    "scripts/workshop/evolved_loads.py": "687b8833f4e4c128385460d2078f481a35780100e6e02c03089f5344ec8a53a6",
+    "scripts/workshop/all_cuts.py": "c1e1c58a68cf5c48e0aaec331e888cfe079fb66033a5ce3388c4ec5e50c03c04",
+    "scripts/workshop/split_loads.py": "98257f2d906718725d41be5bb7ee1e78612417c6628435178e7be001f11e481d",
+    "scripts/workshop/split_drive.py": "da27dcf685128601ed4334ca7c105037d147f7c1cf04159563a4f4357fe2c2db",
+    "configs/split-paths.json": "ffe74ec0954bbde4fcd1ad1d5fc702d44f4aa6995e5d22e4df6a620791faeb2a",
+    "reports/split-search.json": "8e0fd46b5975ade2ae225203af2272d10a0da50d127f38f468160ce004ea15f8",
+    "reports/evolving-paths.json": "9169b8f34a7b3244c897b08571503b8e39e6d2318a1b4f49c5f8647b3e92287c",
+    "reports/all-cuts.json": "59e88c6360b86823d1dd6e85469ad1f6e3185f42576174484c4f19f9cdb12a41"
+  },
+  "sha256": {
+    "one-02": "43766d28f5e503c2a25e1b140f5f641fa4f6fd20946bb7bec17e9eb1c70e94fa",
+    "grown-032": "cc683b6c1f284066ef51d0aad3395c27ac0fe497c16bd756f18ee942f183477d",
+    "split-2a89b829f5c1": "2a89b829f5c12bdc14dbc1f33f4dce111c537d2c08397296a14a27485fa0f2df",
+    "split-e5fe5d9e31f1": "e5fe5d9e31f1404074d1e6fd6ed840b2b0c1722d2f31f57ab5af90d3f73769a1",
+    "split-362d5adb0920": "362d5adb092051813dc42a8cce2a85a32c81f9bfe9e10c54930eb366e9ccba73"
+  },
+  "choose": "Keep all three Parent winners from grown-032, the sole lineage for which both rules predict a positive margin in every final mass class. Include their common parent and the sole successful balanced wheel from All Cuts. Freeze these choices while signed tests on the Split Paths nominees are running, before inspecting the new outcomes.",
+  "levels_pN_nm": [
+    1065,
+    1070,
+    1075
+  ],
+  "known": "Reuse the direct 1070 pN nm force records from All Cuts, Evolving Paths and Split Paths after replaying them. Compare the full unloaded record across every magnitude on each drawing.",
+  "protocol": "For each neighbor run the original direct static test from the same unloaded state on each of eight signed axes, then release. Repeat on the Spark in reverse job and sign order. No preparatory half-load or carryover between levels.",
+  "mass_limit_mDa": 122000000,
+  "band_mdeg": [
+    20,
+    40
+  ],
+  "primary": "Does any of the three Split Paths wheels meet the mass limit and pass all 24 signed loads and releases? Report the lightest full pass. A missing solution counts as a failed attempt. Keep all outcomes at every level. Do not assume monotonicity or interpolate.",
+  "secondary": "Which levels does each control pass? Compare the full three-level verdict against the original 1070 pN nm result and report all gains and losses by axis at the neighboring loads."
+}

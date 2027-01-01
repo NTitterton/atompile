@@ -6663,3 +6663,7 @@ Replayed 4,760 spring solves on the Spark in both orders. Reconstructed 3,864 un
 ## 2027-01-01 · Every balanced wheel now has eight tests in the gallery
 
 Added the 196 fresh wheels as a separate measurement file. Check any of 1,656 signed loads, compare four orders at each mass, and take the full table home as CSV. Spark browser checks covered the 453 combinations, all exports, every rank and both renderers. All 30 pages opened offline. The December 31 ZIP retains the original eleven nominations.
+
+## 2027-01-01 · A five unit change above and below the nominal torque
+
+Selected the three Split Paths winners descended from 032 using the registered spring results while force trials were running, before reading their measurements. Included the shared parent and the single-cut pass. Recovered 16 signed tests from the controls and verified all five geometries. The two new magnitudes add 80 attempts in each order on the Spark.

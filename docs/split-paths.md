@@ -136,3 +136,37 @@ python "$drive" check --source "$FORCES" --reference "$REFERENCE" --sha256 "$DRI
 ```
 
 For an independent run, keep the two new output paths empty and set `DRIVE` to the digest printed by `record` before the final command. For a published result, run just `check` with the digest of `reports/split-drive.json`.
+
+## What if the load changes by five?
+
+Chain 2 alone [comes within 0.021065 millidegrees of the upper limit](all-cuts.md#which-cuts-worked). That small margin makes a useful test. Raise or lower the torque by **5 pN nm**, less than half a percent of the original load. How many of those eight passes survive?
+
+The [neighboring load plan](../configs/split-window.json) also takes all three final choices from 032. This was the only start where both spring calibrations predicted a positive margin for the winning design at each mass. We fixed the experiment with the other studies and the spring estimates visible, during the new force simulations and before reading their outcomes.
+
+| Drawing | Mass in Da | Why include it? |
+| --- | ---: | --- |
+| `one-02` | 122,196.375 | Only balanced cut passing the original eight tests |
+| `grown-032` | 121,998.151 | Common parent, six passes |
+| `split-2a89b829f5c1` | 121,996.135 | Kept the carbon count |
+| `split-e5fe5d9e31f1` | 121,984.124 | Removed one more carbon |
+| `split-362d5adb0920` | 121,972.113 | Removed two more carbons |
+
+Our question is whether any of the three split wheels meets the mass limit of 122,000 Da and **passes all 24 attempts**. Report the lightest if several qualify. Also show changes for the controls. Give no credit for an invalid load or failed release. Keep each level separate even if a wheel qualifies at a higher load and misses a lower one.
+
+At **1,065 and 1,075 pN nm**, twist the rim on each diameter in both directions and release after each test. Recompute the unloaded state at each level. Require the same state, forces and measurements at zero as in the original direct test. This adds 80 signed attempts, repeated in reverse order. Regrade the 40 center attempts from their saved state digests and measurements at **1,070 pN nm**. Use a single load step each time. [Torque Bids](tested-torque.md) uses an intermediate load on a different set of wheels. This comparison asks about static loads and gives no credit for motion.
+
+Use the [force setup above](#recheck-the-signed-loads), a fresh directory `WINDOW` and the [same solver](../scripts/workshop/service_loads.py). You can run both neighbors with only the spring choices available. Set `FORCES` to the SHA-256 of the completed Split Paths force report for the last three commands.
+
+```sh
+study=scripts/workshop/split_window.py
+for phase in inputs measure repeat
+do
+    python "$study" "$phase" --workers 2 --root "$WINDOW" --library "$LIBRARY" || exit 1
+done
+for phase in record verify check
+do
+    python "$study" "$phase" --root "$WINDOW" --nominal "$FORCES" || exit 1
+done
+```
+
+Use `check` alone with the published reports. [The runner](../scripts/workshop/split_window.py) rebuilds all five structures and verifies each historical record before [comparing the levels](../src/atompile/split_window.py).

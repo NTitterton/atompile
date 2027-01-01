@@ -39,7 +39,7 @@ The last four columns count new inclusions compared with the prior. A swap of tw
 
 ## Which cuts worked?
 
-**One wheel passed all eight loads. It was 196.375 Da over budget.** Cut chain 2 alone. The [new measurements](../reports/all-cuts.json) put the largest twist of `one-02` at 39.978935 millidegrees in the positive direction across sectors 2 and 6. That leaves 0.021065 millidegrees before the upper limit. All eight loads settled and recovered. The spring estimate for this load was 40.447508 millidegrees. It would have ruled out the only solution in this mass class. The measured margin is small enough to warrant a check at neighboring loads.
+**One wheel passed all eight loads. It was 196.375 Da over budget.** Cut chain 2 alone. The [new measurements](../reports/all-cuts.json) put the largest twist of `one-02` at 39.978935 millidegrees in the positive direction across sectors 2 and 6. That leaves 0.021065 millidegrees before the upper limit. All eight loads settled and recovered. The spring estimate for this load was 40.447508 millidegrees. It would have ruled out the only solution in this mass class. The measured margin is small enough to warrant a [check at neighboring loads](split-paths.md#what-if-the-load-changes-by-five).
 
 | Cuts | Mass in Da | Eligible | Best score | Wheels at best | Closest fully resolved wheel | Worst twist margin in millidegrees |
 | ---: | ---: | ---: | ---: | ---: | --- | ---: |
