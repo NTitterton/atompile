@@ -6755,3 +6755,7 @@ Audited 126 candidates, 1,008 signed load outcomes and 224 starts shared across 
 ## 2027-01-01 · Shared clears a higher static torque at fixed mass
 
 Two traversals of [Tested Torque](tested-torque.md#which-wheel-carried-the-largest-tested-load) agreed. Shared cleared eight signs at 1,060 pN nm. Spring and Loss reached 1,050. Original missed at every tested torque, but its second resting state passed at 1,045. The independent count recovered 267 passes, 52 completed misses and one stopped path.
+
+## 2027-01-01 · Light Machines is available for download
+
+The [public tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/light-machines) passed an anonymous download and replay on the Spark. Our first readback script looked in the geometry module for the scorer. Using the separate light_replay module reproduced all ten audited results without changes to the data. The public research index now covers 81 datasets and 29 model supplements.

@@ -7318,6 +7318,155 @@ def shaft_trials(folder, reports, record, receipt):
         raise ValueError("Shaft Trials decisions changed")
 
 
+def light_machines(folder, reports, record, receipt):
+    files = [
+        "all-cuts.json",
+        "common-drive-mounts.json",
+        "common-drive.json",
+        "cut-recipe.json",
+        "evolving-paths.json",
+        "light-drive-bridges-choice.json",
+        "light-drive-bridges.json",
+        "light-drive-cuts-choice.json",
+        "light-drive-cuts.json",
+        "light-drive-evolved-choice.json",
+        "light-drive-evolved.json",
+        "light-drive-paired-choice.json",
+        "light-drive-paired.json",
+        "light-drive-panels.json",
+        "light-drive-restored-choice.json",
+        "light-drive-restored.json",
+        "light-drive.json",
+        "restored-paths.json",
+        "rules-common-drive.json",
+        "rules-light-drive.json",
+        "support-forces.json",
+        "two-bridges.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k: digest(reports / k)
+        for k in [
+            "all-cuts.json.gz",
+            "common-drive-mounts.json.gz",
+            "common-drive.json.gz",
+            "evolving-paths.json.gz",
+            "light-drive-bridges.json.gz",
+            "light-drive-cuts.json.gz",
+            "light-drive-evolved.json.gz",
+            "light-drive-paired.json.gz",
+            "light-drive-restored.json.gz",
+            "restored-paths.json.gz",
+            "support-forces.json.gz",
+            "two-bridges.json.gz",
+        ]
+    }
+    scripts = rebuild_digests("""
+        atompile.angle_tolerance
+        atompile.brake
+        atompile.common_drive
+        atompile.cut_recipe
+        atompile.drive_balance
+        atompile.edge_trimming
+        atompile.eight_signs
+        atompile.four_cuts
+        atompile.light_drive
+        atompile.light_machines
+        atompile.light_replay
+        atompile.load_tables
+        atompile.loaded_gears
+        atompile.miss_results
+        atompile.prepared_feedback
+        atompile.shaft_spacing
+        atompile.shaft_trials
+        atompile.start_angle
+        atompile.startup_readings
+        atompile.tooth_launches
+        atompile.tooth_recipe
+        nanollm.gears.beam
+        nanollm.gears.dynamics
+        nanollm.gears.parts
+        nanollm.workshop.common_drive
+        nanollm.workshop.cut_archive
+        nanollm.workshop.elastic_archive
+        nanollm.workshop.four_cuts
+        nanollm.workshop.indexed_archive
+        nanollm.workshop.light_drive
+        nanollm.workshop.prepared_feedback
+        nanollm.workshop.reading_archive
+        nanollm.workshop.shaft_archive
+    """)
+    proof = read(reports / "light-machines-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/light_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/light-machines.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong light-machines sources or run identity")
+
+    from atompile import light_machines as study
+
+    d = {k: read(paths[v + ".json"]) for k, v in study.PLANS.items()}
+    pins = {k: sources[v + ".json"] for k, v in study.PLANS.items()}
+    study.require(d, pins)
+    for k in ("calibration", "confirmation"):
+        if raw[study.PLANS[k] + ".json.gz"] != d[k]["archive"]:
+            raise ValueError("Different nominal controls")
+    for k in study.PANELS:
+        for tag, field in (("_run", "archive"), ("_loads", "raw")):
+            if raw[study.PLANS[k + tag] + ".json.gz"] != d[k + tag][field]:
+                raise ValueError("Different mechanical source measurements")
+    final = d["result"]["decision"]
+    signed = sum(v["passed"] for k in study.PANELS for v in d[k + "_pick"]["order"])
+    if (
+        proof["counts"] != study.SIZES
+        or proof["candidates"] != study.N
+        or proof["static_passes"] != signed
+        or not 83 <= proof["distinct"] <= study.N
+        or proof["attempts"] != 448
+        or proof["matched"] != 224
+        or set(proof["starts"]) != set(study.NAMES)
+        or sum(g["measured"] for g in proof["starts"].values()) != proof["measured"]
+        or any(proof[k] != final[k] for k in ("qualified", "winners", "best_floor_pN_nm"))
+    ):
+        raise ValueError("Changed light machine comparison")
+    for k, row in proof["starts"].items():
+        if k in study.PANELS:
+            score = final["results"][k]["motion"]
+            if row["payload"] != d[k + "_run"]["payload"]:
+                raise ValueError("Different motion signals")
+        else:
+            score = d["result"]["controls"][k]["score"]
+        if (
+            row["passing"] != score["passing"]
+            or row["disagreed"] != len(score["disagreements"])
+            or not 0 <= row["measured"] <= 192
+        ):
+            raise ValueError("Changed trial counts")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -7341,6 +7490,7 @@ def index(root, reports):
         "balanced-cuts": read(reports / "balanced-cuts-dataset.json"),
         "gear-inspections": read(reports / "gear-inspections-dataset.json"),
         "shaft-trials": read(reports / "shaft-trials-dataset.json"),
+        "light-machines": read(reports / "light-machines-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -7524,6 +7674,9 @@ def index(root, reports):
         root / "gear-inspections", reports, records["gear-inspections"], out["gear-inspections"]
     )
     shaft_trials(root / "shaft-trials", reports, records["shaft-trials"], out["shaft-trials"])
+    light_machines(
+        root / "light-machines", reports, records["light-machines"], out["light-machines"]
+    )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

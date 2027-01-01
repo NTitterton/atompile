@@ -35,6 +35,7 @@ SUPPLEMENTS = (
     "balanced-cuts",
     "gear-inspections",
     "shaft-trials",
+    "light-machines",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",

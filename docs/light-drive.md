@@ -113,7 +113,7 @@ The four wheels that kept all 32 starts delivered slightly less brake work than 
 
 **Light Machines** combines the equal-mass static comparisons with the drives. The [reader](../src/atompile/light_machines.py) can reproduce each carbon selection and its hydrogen caps from three stored parts. The [replay](../src/atompile/light_replay.py) recalculates load classifications, joins each 5 fs trial to its 1.25 fs partner and recovers the final comparison with both controls.
 
-The complete tables require the five verified drive panels and both Common Drive reports.
+Download [Light Machines on Hugging Face](https://huggingface.co/datasets/nicktitterton/atompile/tree/light-machines) with `python scripts/download_experiments.py light-machines`. The manifest SHA-256 is [`f61b9bedf8ba002f38a09d540589648a846b3974e548b8656873dd31c62cbbd3`](https://huggingface.co/datasets/nicktitterton/atompile/blob/315d21a357964f85e4cc2b50e2ce0ff6b193ad04/manifest.json). To rebuild, first complete all five panels and both Common Drive comparisons.
 
 | Table | Rows | What a row means |
 | --- | ---: | --- |
