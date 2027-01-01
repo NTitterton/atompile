@@ -156,13 +156,10 @@ def test_live_move_reads_native_outputs(monkeypatch):
     assert raw["base"].shape == (1, 176)
 
 
-def test_published_model():
-    folder = Path("artifacts/experiments/inspection-players")
-    if (
-        not (folder / "manifest.json").is_file()
-        or not (Path("reports") / "inspection-players-replay.json").is_file()
-    ):
+def test_published_model(release_snapshot):
+    if not (Path("reports") / "inspection-players-replay.json").is_file():
         pytest.skip("Needs the model export and GPU replay")
+    folder = release_snapshot(layout.NAME)
     stamp = layout.adapter(folder, Path("reports"))
     example = layout.read(folder / "example.json")
     assert layout.recorded(folder, sha256=stamp["sha256"]) == dict(model=stamp["sha256"], **example)

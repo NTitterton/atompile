@@ -6567,3 +6567,7 @@ The Spark loaded the [Support Players](paired-supports.md#try-the-support-player
 ## 2027-01-01 · Keep the 120th start under direct contact
 
 [Cold Ring](cold-ring.md#does-the-120th-start-survive-direct-contacts) passed 120 at both time steps and gained 1.94 pN nm over 118 common passes with the earlier winner. The second finalist passed 118. The Spark repeated all 512 new trajectories and an independent check recovered every paired gain and loss.
+
+## 2027-01-01 · Exercise the model archive even on split storage
+
+Three adapter tests used only the default experiment directory. They now use the same secondary storage lookup as the bridge and brake players. The Spark replayed the saved Support Players example with the snapshot on a separate volume. The sign and inspection GPU receipts are still pending.

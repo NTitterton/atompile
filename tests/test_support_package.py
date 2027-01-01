@@ -144,13 +144,10 @@ def test_live_pair(monkeypatch, n, pos):
         live.single(Model(), files, states, pos + 1, row, "league", seed, lambda force: None)
 
 
-def test_published_model():
-    folder = Path("artifacts/experiments/support-players")
-    if (
-        not (folder / "manifest.json").is_file()
-        or not (Path("reports") / "support-players-replay.json").is_file()
-    ):
+def test_published_model(release_snapshot):
+    if not (Path("reports") / "support-players-replay.json").is_file():
         pytest.skip("Needs the model export and GPU replay")
+    folder = release_snapshot(layout.NAME)
     stamp = layout.adapter(folder, Path("reports"))
     example = layout.read(folder / "example.json")
     assert layout.recorded(folder, sha256=stamp["sha256"]) == dict(model=stamp["sha256"], **example)
