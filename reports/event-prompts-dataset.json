@@ -1,0 +1,39 @@
+{
+  "kind": "dataset",
+  "sha256": "6a83db33361cd6a832b8a03913442feeacf554d617316aef96ca29597583ccbc",
+  "files": 15,
+  "bytes": 1457891,
+  "counts": {
+    "questions": {
+      "inspect_design": 2048,
+      "inspect_test": 2048,
+      "preserve": 2048,
+      "sign_forecast": 784,
+      "sign_inspect": 784,
+      "support_load": 640,
+      "support_repair": 640,
+      "torque_bid": 4,
+      "torque_forecast": 28
+    }
+  },
+  "card": "a6486c9f09d004398cf5668bb538fcc42afd13a84fd40e4cc3277b66a068a8eb",
+  "package": "68a1f188b7ad4e09072e0aba2931677e870c7693cb84825ba0f377bdee8f1d63",
+  "sources": {
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "extension-questions.json": "dcaebea4f6718693ca6d6e9d8ae41ee6f7a3f94f77ba311d0a9dfc8a18304577"
+  },
+  "scripts": {
+    "atompile.event_prompts": "a7676f855660de868009d84095f48536d135163e80d7e280790187addc6edc0d",
+    "atombench.files": "6807fa80c3e5b30115082fa904b442e8f8d16a3fd8fd479ad510ab8e93d69307",
+    "atombench.launch": "b38c2e69b9cc02446688642dcc62af838a4505afa13648f1f91a87915b4cbaa7",
+    "atombench.transfer": "4d4f39c289ec834f7b102dfe3a37b31628ea045009863ffc146640f5479e57c9",
+    "atompile.practice": "909b6f02353315ee1e1fb46e26107edf67b0896f0bcf7d10a7c4e1e10d5939a4",
+    "atompile.practice_tables": "ea9d8ee01a72a2f2f000594f27c8f555f88aab3d3fe79887ec3e5d32f01c4739",
+    "atompile.guide": "d30d378350e8c8400634037ad753f8caba623e1fa1e1f56a12b87f58f62b21cf",
+    "atompile.snapshot": "c91f04f91b9d04f4b620919d85dd33e271a7ba83588d8927601721de740c955b",
+    "atompile.tables": "625383ab2920c901f98778b4e5228d6b24c35b8e0a7b4d59478f5eefd89d88be"
+  },
+  "raw": {}
+}

@@ -6155,3 +6155,7 @@ On the 16 reserved Move 42 starts neither six speed readings nor constant torque
 ## 2027-01-01 · Read both speed histories with standard Python
 
 The independent reader matches the initial states and recovers the five observed motion limits across 1,536 intervals. It reproduces the four summary rows and keeps the missed second interval visible after speed recovers. Eleven focused tests passed. The isolated CPU export matched the 1,536 expected records.
+
+## 2027-01-01 · Rebuild the nine event packets from Parquet
+
+An allowlist test rebuilt and audited the prompt tables on the Spark using ten input reports. All nine split hashes match the runner. The 15-file archive occupies 1,457,891 bytes and recreates 8,810,988 bytes of JSON Lines. All 34 targeted checks passed. The release contains no player selections, test labels or training targets.

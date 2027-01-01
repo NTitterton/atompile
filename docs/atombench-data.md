@@ -62,3 +62,40 @@ python scripts/workshop/pack_atombench.py audit --folder "$NEW" --sha256 "$MANIF
 ```
 
 The [original machine designs](../third_party/Diamond_Machine_Parts.LICENSE) are by Tom Moore. New prompts and annotations © 2026 Nick Titterton, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain all source credits when reusing them.
+
+## Nine more tasks
+
+The prompt tables are staged for publication. You can already create the identical question files with the event runner.
+
+The [event runner](../examples/benchmark/README.md#run-the-nine-additional-tasks) takes one submission at a time. **Give the model one prompt and its reply format.** Keep the IDs, grouping columns and timing in the evaluation host. These questions include estimated twists and initial observations that competitors are allowed to use. There are no test answers, player predictions or training targets in these tables.
+
+| Question split | Presentations | What to preserve |
+| --- | ---: | --- |
+| `torque_bid` | 4 | All seven possible levels for a wheel in the same prompt |
+| `torque_forecast` | 28 | One row per load on each of those four wheels |
+| `support_repair` · `support_load` | 640 each | All eight views of each matched pair |
+| `sign_forecast` · `sign_inspect` | 784 each | Four presentations per wheel |
+| `preserve` | 2,048 | One draft per decision |
+| `inspect_design` · `inspect_test` | 2,048 each | Keep a draft, its original launches and all proposed edits together |
+
+In each split `position` gives the row order. `case_index` joins rotations of one question. `unit` identifies the group for a paired analysis within the split. `view` is the presentation number starting at zero. Keep the original IDs with the answers. Use the split name with underscores when downloading and replace them with hyphens for the event command.
+
+After downloading, compare one split with the published JSON Lines packet. Run this in a checkout with the data reader installed.
+
+```sh
+export PYTHONPATH=src
+python scripts/download_tables.py event-prompts --table questions torque_bid --limit-mb 5
+python examples/benchmark/events.py export torque-bid runs/torque-original
+```
+
+```python
+from pathlib import Path
+from atompile import event_prompts as reader
+
+db = reader.evidence("artifacts/tables/event-prompts")
+packet = reader.packet(db, "torque_bid")
+assert packet == Path("runs/torque-original/questions.jsonl").read_bytes()
+print(reader.questions(db, "torque_bid")[0]["prompt"])
+```
+
+The [builder](../src/nanollm/workshop/event_archive.py) reproduces nine splits from the original task generators. The [reader](../src/atompile/event_prompts.py) checks every index, grouping field and text hash before returning a packet. The nine files total **9,024 calls and 8,810,988 uncompressed JSON Lines bytes**. The compressed download is smaller. The [test](../tests/test_event_archive.py) limits the report files opened during assembly and replay to a list of ten inputs. No model or simulator is needed.

@@ -106,7 +106,7 @@ python "$task" export torque-bid runs/torque-packet
 | [inspect-design](../../docs/one-inspection.md#try-one-inspection) | 2,048 | The repairer sees three original launch grades | `move` |
 | [inspect-test](../../docs/one-inspection.md) | 2,048 | Inspect one old pass for each of 48 proposed edits | `checks` |
 
-The [question list](../../reports/extension-questions.json) pins **9,024 calls** by count and SHA-256. It includes all four menu rotations for the support and signed tasks. Multiple calls can concern the same machine. The freely chosen bid and the bid derived from probabilities are separate events. The practice suite above, [Cut Walk](#cut-walk) and [Two Bridges](../../docs/two-bridges.md) have different action spaces. Their scores stay separate.
+The [prompt-only tables](../../docs/atombench-data.md#nine-more-tasks) preserve the exact files and grouping. The [question list](../../reports/extension-questions.json) pins **9,024 calls** by count and SHA-256. It includes all four menu rotations for the support and signed tasks. Multiple calls can concern the same machine. The freely chosen bid and the bid derived from probabilities are separate events. The practice suite above, [Cut Walk](#cut-walk) and [Two Bridges](../../docs/two-bridges.md) have different action spaces. Their scores stay separate.
 
 ### Collect a run
 
