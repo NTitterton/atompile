@@ -35,6 +35,29 @@ The [sealed lists](../reports/all-cuts-ranks.json) give 16 orderings per mass. T
 
 The last four columns count new inclusions compared with the prior. A swap of two entries already on the shortlist does not count. A change to the tail of a long ranking need not produce a different decision for someone with a small test budget.
 
+## Which cuts worked?
+
+**One wheel passed all eight loads. It was 196.375 Da over budget.** Cut chain 2 alone. The [new measurements](../reports/all-cuts.json) put the largest twist of `one-02` at 39.978935 millidegrees in the positive direction across sectors 2 and 6. That leaves 0.021065 millidegrees before the upper limit. All eight loads settled and recovered. The spring estimate for this load was 40.447508 millidegrees. It would have ruled out the only solution in this mass class. The measured margin is small enough to warrant a check at neighboring loads.
+
+| Cuts | Mass in Da | Eligible | Best score | Wheels at best | Closest fully resolved wheel | Worst twist margin in millidegrees |
+| ---: | ---: | ---: | ---: | ---: | --- | ---: |
+| 1 | 122,196.375 | 6 | 8/8 | 1 | `one-02` | +0.021065 |
+| 2 | 122,098.271 | 38 | 6/8 | 33 | `two-01-15` | −0.047223 |
+| 3 | 122,000.167 | 80 | 6/8 | 68 | `three-01-02-15` | −0.361210 |
+| 4 | 121,998.151 | 83 | 6/8 | 37 | `four-09-10-15-19` | −0.306389 |
+
+All 201 wheels with two or more chains removed missed **both directions on diameter 2–6**. Of those 402 tests, 399 settled outside the band on the high side and three were invalid. Two invalid tests came from `three-03-13-15`, whose unloaded reference failed to converge. The solver stopped the third before release on `four-04-07-14-15`. No reordering of this set could meet the mass and twist limits together. The [Split Paths](split-paths.md) search changes how the load travels through the wheel.
+
+### Would another try have helped?
+
+Every first choice in the heaviest group was `one-15`. It passed seven tests and had one unresolved load. Spring search found the solution on attempt three. Each of the 15 other rankings found it on attempt four, including the base model, all three trained ensembles and the prior. A uniform draw of four distinct wheels from this group succeeds two times in three.
+
+In the lightest group, self-play and the prior both scored **6/8 after four tries**, an exact tie on identical shortlists. Both already picked the closest fully resolved wheel first. Base GPT-OSS went from 4/8 to 6/8 on the second try. Four draws without replacement average 5.891591 passes for the best drawing across all 1,837,620 possible sets. Every complete list tops out at six.
+
+### What did we count?
+
+We combined the 11 original wheels with 196 fresh wheels, preserving all 11 earlier results. Of 1,656 signed tests, 1,644 were valid, 1,590 recovered and 1,129 earned full credit. Across the new wheels the two traversals agreed on all 3,332 state records. The [compressed records](../reports/all-cuts.json.gz) preserve state digests and summaries. A separate calculation recovered the counts and all 400 ranking and budget combinations from the measurements, including the uniform expectations by counting which rank is best in each sample.
+
 ## Rebuild a balanced drawing
 
 The [cut recipe](../reports/cut-recipe.json) is **24,178 bytes**. With the stock rotor table from [Gear Bodies](gear-bodies.md), it recovers Move 42 and all 207 balanced candidates. No model or force labels are required. Use a checkout with the [reader](../src/atompile/cut_recipe.py) and the project environment.
@@ -100,7 +123,7 @@ Use `record` before `verify` when creating new results. The [runner](../scripts/
 
 As a calibration check, we measured the original self-play choice of chains 9, 10, 15 and 19 again before testing the rest. The unloaded drawing, eight loaded states and eight releases reproduced **all 17 records** exactly. It remains one of the 11 original nominations.
 
-[Eight Signs](eight-signs.md) will use the remaining 196 drawings to test predictions for individual loads. It trains on the 11 old nominations and earlier studies. It has no influence on the rankings or search budgets here.
+[Eight Signs](eight-signs.md) uses the remaining 196 drawings to test predictions for individual loads. It trains on the 11 old nominations and earlier studies. It has no influence on the rankings or search budgets here.
 
 ## Play a search budget
 

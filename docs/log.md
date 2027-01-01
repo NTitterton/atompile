@@ -6607,3 +6607,7 @@ The Spark rebuilt the five shared prefixes for [Two Bridges](two-bridges.md) twi
 ## 2027-01-01 · Share all eighteen Two Bridges adapters
 
 The Spark downloaded all 53 files of [Bridge Players](https://huggingface.co/nicktitterton/nanollm/tree/bridge-players) without credentials and verified the package digest. The 25,940,285 bytes include the decision example and raw scores. All 136 archive and release checks passed.
+
+## 2027-01-01 · Find the only complete pass among 207 balanced cuts
+
+Self-play and the prior both chose the closest four-cut gear first. It passed six signed loads. All 201 wheels with at least two cuts missed both loads across sectors 2 and 6. The [only full pass](all-cuts.md#which-cuts-worked) weighed 196.375 Da too much. The two Spark traversals matched all 3,332 fresh state records.

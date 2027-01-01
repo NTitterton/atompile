@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**One of 207 balanced wheels passed all eight load tests.** [Cut chain 2 alone](docs/all-cuts.md#which-cuts-worked) and the pair weighs 122,196.375 Da. Spring search found it third and self-play fourth. None of the 83 wheels under 122,000 Da passed either twist on diameter 2–6. The best under budget passed six of eight.
+
 **One signed load rejected all 41 repairs.** In [First Miss](docs/first-miss.md#did-the-test-order-transfer-to-the-41-repairs), the historical order and logistic control needed just 41 tests. Self-play and the spring rule each needed 42. Their decisions cost the same on every drawing. These selected repairs all shared a weak direction, which made this a poor test of adapting the order to each gear.
 
 **Ten evolved wheels failed in the same place.** All ten [missed both loads across rim points 2 and 6](docs/evolving-paths.md#did-the-evolving-wheels-pass-the-force-test). The closest wheel peaked at 40.452 millidegrees, above the ceiling of 40. Across four starts, self-play picked wheels that passed 21 of 32 signed tests. Ranking by the spring estimate achieved 24. The same two drawings account for all three losses.
