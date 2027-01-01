@@ -344,3 +344,27 @@ We ranked all 2,424,022 programs with each of the 17 policies before testing any
 Of 15,179 distinct geometry checks, 11,646 exceeded the imbalance limit and 369 had converging caps. We selected 3,164 different wheels. The independent sample accounts for 3,072. Four of the 96 distinct shortlisted designs also appear in that sample. The checks are selective, so these counts cannot estimate eligibility across the complete search space.
 
 At **121,998.151 Da**, the league, fixed opponent and supervised ensembles all chose removals `4 10 13 14 15 18` and restorations `13 38`. Removal and restoration indices refer to separate lists. The pair estimate put program 48,021 first. At this mass the estimate and those ensembles put the same eight eligible designs on their shortlists. They disagree on which comes first. Even a successful first choice here would leave the question of a specific self-play benefit open. The primary test still uses the league's first choice. The independent sample provides a separate comparison on many more decisions.
+
+## Choose between equal-mass wheels
+
+Try the [AtomBench exercise](../examples/benchmark/two_bridges.py) with Python 3.11 or later. There are 768 four-way design questions and 3,072 questions about the weakest diameter. Every group of four has the same mass. The questions use the independent sample from the search. The two roles reuse the same drawings.
+
+```sh
+export PYTHONPATH=src
+example=examples/benchmark/two_bridges.py
+python "$example" show design 0
+python "$example" show challenge 0
+python "$example" export design runs/bridge-design
+python "$example" export challenge runs/bridge-challenge
+```
+
+Give a model one line of `questions.jsonl` at a time. Each prompt includes the eight path markers for each drawing and the mechanical estimates from singles and pairs. It omits whole-wheel measurements, published selections, player predictions and site numbers. The trained policies use a separate interaction representation. Their saved choices are references for the same physical questions. They do not generate these JSON replies.
+
+For either track, reply with the supplied ID and one integer `move` from 0 to 3. In design this identifies a wheel. In challenge it identifies a diameter. Here are examples of the two formats with arbitrary answers. Submit one file per track.
+
+```jsonl
+{"id":"bridges-design-0000","move":2}
+{"id":"bridges-challenge-0000","move":0}
+```
+
+Any duplicated or invalid choice for an ID scores as missing. In design it earns −10 millidegrees with no credit for an optimum. In challenge it receives no hit and a 20 millidegree penalty. Each file can contain up to 4 MiB and 4,096 lines with at most 4,096 bytes per answer. The grader reports unknown IDs and malformed lines separately.

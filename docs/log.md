@@ -6327,3 +6327,7 @@ The offline gallery now reaches the original-file guide from the AtomPile sectio
 ## 2027-01-01 · Two Bridges freezes its 3,164 drawings
 
 All 17 rankings replayed across the 2,424,022 candidate programs. An independent enumeration checked the three catalog hashes, paths and choices on the selected wheels. Geometry checks rejected 11,646 imbalanced proposals and 369 with converging caps. At the lightest mass the three trained ensembles agree on their first valid choice. The pair estimate chose a different wheel from the same shortlist. All 75 tests passed before the first simultaneous spring measurement.
+
+## 2027-01-01 · Two Bridges opens its independent sample
+
+The 768 equal-mass design questions and 3,072 single-wheel challenge questions use the same set of geometries. Neither prompt file includes the simultaneous response. The exports, saved player choices and tests on synthetic responses matched under the checkout, the released wheel and the AtomBench archive. The focused suite passed 60 cases with four outcome checks pending.
