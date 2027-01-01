@@ -95,6 +95,14 @@ The frozen prefix reads four prompts at a time, one wheel. The last layer reads 
 
 This replaces the failed check across different groupings with a check within each grouping. It cannot show that these predictions are invariant to batching. The [GPU runner](../src/nanollm/workshop/sign_controls.py) takes both sets of scores from the model. The [CPU reader](../src/atompile/sign_controls.py) checks the two records, including where the scores came from, against the registered questions and the original archive.
 
+### Which tests did the players choose?
+
+The [replay record](../reports/sign-controls-miss.json) covers both player orders. Both reproduced all 116,736 historical scores with the original groups, and all 77,824 mixed scores from the pilot. The [35 schedules](../reports/miss-transfer.json) use the 49,856 mixed scores on the 41 repair drawings. Each schedule specifies a full order for each drawing. We checked all 1,435 permutations before examining any repair force outcomes.
+
+The self-play ensemble starts with 2–6 + on 27 drawings and 3–7 + on 14. On **b24-0048021** and **b16-0056619** it starts with 3–7 + while the spring margin rule chooses 2–6 +. Those are the only two disagreements on the first test. The complete orders differ on 26 drawings. The supervised ensemble chooses a different first test from the margin rule on 20 and the fixed-opponent ensemble does so on one.
+
+### Reproduce the control check
+
 ```sh
 replay=scripts/workshop/sign_controls.py
 for phase in predict repeat

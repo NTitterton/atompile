@@ -6387,3 +6387,7 @@ Recreated every fitted score and rank-order tie in the first 2,048 candidates pe
 ## 2027-01-01 · An independent check on the Cold Ring finalists
 
 Rebuilt the 119 and 111 control runs and passed older measured trajectories through the new scorer. A shared winner keeps both tickets and must have the same forecasts on every start. The Spark passed 33 tests in the first check and 19 in a focused rerun. Only the forthcoming finalists and their new measurements remain to be checked.
+
+## 2027-01-01 · First Miss · 41 repair drawings
+
+Both GPT-OSS-120B player orders reproduced 116,736 historical scores in their original group and all 49,856 scores on new wheels from the pilot. Every full order passed independent permutation and probability checks. The self-play ensemble and the margin rule differ on the first test on two Two Bridges wheels and on the full order on 26 drawings. These predictions precede inspection of the signed repair trials. The [control report](../reports/sign-controls-miss.json) retains the mixed pilot discrepancies.
