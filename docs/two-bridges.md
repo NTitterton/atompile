@@ -73,3 +73,16 @@ The [loss](../src/nanollm/workshop/bridge_loss.py) uses a complete table of scor
 At each mass compare the first admissible drawing against the original model, the supervised and fixed-opponent designers, two mechanical estimates, the energy rule and ridge regression. Ridge fits a residual using the same pair indicators and all the training outcomes. It tests whether learning a separate coefficient for each pair is enough. Rankings include every compatible program. Check complete geometry in rank order and retain the first eight valid drawings. Report how many attempts this took.
 
 Give the self-play and pair estimate methods a second, separate budget of eight spring solves each. Measure the best on each list under the force field. Also reserve 1,024 valid programs at each mass, chosen by a fixed shuffle independently of rankings. Score the policies on groups of four from this sample. These are new combinations of familiar sites on the same parent.
+
+## Prepare the shared prompts
+
+Each [model input](../src/nanollm/workshop/bridge_prompts.py) occupies 301 tokens before padding to 384. The two edits carry signed carbon counts and energy changes, their own four twist changes, and the four changes that can be attributed to their interaction. Changes in twist are in parts per million, rounded to integers and limited to 999,999 in magnitude in the prompt alone. The model gets the parent’s measured twists. It receives no completed eight-path response.
+
+With `INTERACTIONS` set to the digest of the interaction table and `TRAINING` set to the digest of the [single-restoration inventory](restored-paths.md), verify the training groups and prompt receipt separately.
+
+```sh
+python scripts/workshop/bridge_game.py verify --interactions "$INTERACTIONS" --training "$TRAINING"
+python scripts/workshop/bridge_tokens.py verify --interactions "$INTERACTIONS" --checkpoints "$CHECKPOINTS"
+```
+
+Use `record` before `verify` for a fresh build. The input verification checks that every permitted response appends exactly one token at the intended position, then reconstructs the context groups in reverse order.
