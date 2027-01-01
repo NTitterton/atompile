@@ -6295,3 +6295,7 @@ The Spark independently reconstructed all 256 published first-round visits. Ever
 ## 2027-01-01 · One stock wheel for successive exchanges
 
 The shared reader accepts exact absent carbon indices and a last move while preserving the complete four-cut mass and termination checks in the builder. The Spark verified every browser geometry digest on 520 visits in a private practice gallery. The procedure disabled the spring solver and used synthetic scores. Regression checks covered 640 previous pairs of exports, the two-restoration controls in both rendering modes and 69 tests. The new lineage page awaits the real force tests.
+
+## 2027-01-01 · Training on complete single-restoration drawings
+
+The Spark finished the 18 adapters in 105 minutes. Across 180 paired updates on 488,520 groups, the CPU checked every reported objective and gradient. The largest gradient difference was `5.889e-11`. No eight-path response entered training or the audit.

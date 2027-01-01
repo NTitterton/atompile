@@ -318,3 +318,9 @@ The audit opens each adapter with PEFT, checks the learned linear maps and recon
 The [training receipt](../reports/bridge-game.json) fixes 10,859 complete six-path drawings, all with a solved margin on each of the four diameters. Each grouping has 2,714 sets of four with three drawings left over. The record includes the exact batch digests for each seed and branch. Of the 1,686 prompted interactions, 172 never occur in an eligible training program. The model gets no direct feedback on those combinations.
 
 These labels come from the [single-restoration scan](restored-paths.md#what-did-the-spring-search-find). Even though all 10,859 drawings miss the estimated band, their margins differ. Training can use those differences. Only a separate check on complete eight-path proposals can tell us whether any of them passes.
+
+## What the training run covered
+
+The [Spark run](../reports/bridge-fit.json) took 6319.2 seconds. It saved 18 GPT-OSS-120B adapters across two roles, three seeds and three settings. Each role took 180 optimization steps across the nine runs. The two players shared 488,520 groups of four programs, or 1,954,080 presentations including repeats. Those presentations reuse the same 10,859 six-path drawings.
+
+The independent CPU replay checked the objective and its derivatives on all 180 steps. The largest absolute discrepancies were `1.865e-14` for the reported quantities and `5.889e-11` for the gradients. This checks the training calculation. The transfer question requires new eight-path drawings.
