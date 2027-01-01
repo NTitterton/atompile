@@ -6107,3 +6107,7 @@ All 10,176 allowed continuations matched their token boundaries with synthetic r
 ## 2027-01-01 · Rehearse both branches of the bridge game
 
 A synthetic rehearsal used all 34,319 candidate slots with a small projection, 20 supervised steps, 20 fixed and 20 league. Reloaded checkpoints reproduced the final scores. The largest absolute discrepancy in an output derivative was below 4.3 × 10⁻¹¹. These are checks of the implementation, with no GPT-OSS run or completed eight-edit drawing measured in this test.
+
+## 2027-01-01 · Check both orders before ranking the new drawings
+
+The archive retains 193,344 scores for the checkpoint and the 18 adapters, including unused outputs. The verifier checks the live passes against each other and the joined scores against the fit. A synthetic traversal exercised the complete file protocol and restart checks on the Spark. It produces no eight-path responses.

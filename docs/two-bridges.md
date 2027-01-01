@@ -106,3 +106,20 @@ python scripts/workshop/bridge_audit.py verify "$@"
 ```
 
 Use the CUDA environment from [the training notes](../AGENTS.md#checks). Keep the two output directories separate and retain both for replay. For a fresh receipt, run `record` before `verify`. Restarting an interrupted fit checks completed stages and loads them again.
+
+## What a prediction contains
+
+For each of the 1,696 contexts we save six model scores, the two letters and four digits, from each of 19 players. These 193,344 values include padding and the extra outputs that do not affect a player’s role. The compact archive encodes little-endian float32 matrices as base64. Its five groups contain 384, 384, 384, 384 and 160 rows. The [portable reader](../src/atompile/bridge_choices.py) reconstructs the native table and nine pairs of trained players. It checks the SHA-256 of each assembled table against the score digest recorded at the end of training.
+
+Each fresh GPU pass rebuilds the frozen activations. The second pass reverses both the order of the five groups and the order of the players, retaining the same batches inside a group. Both passes must match exactly and use the same prefixes as training. The held-out test is the ranking of new combinations of paths. The model has already seen the interaction prompts.
+
+```sh
+export FIT=$(sha256sum reports/bridge-fit.json | cut -d' ' -f1)
+for phase in predict repeat verify
+do
+    python scripts/workshop/bridge_choices.py "$phase" --study "$STUDY" --fit "$FIT" \
+        --models runs/bridge-players --output runs/bridge-readouts --checkpoints "$CHECKPOINTS"
+done
+```
+
+Use `record` before `verify` to create a fresh prediction receipt. With the recorded files alone run `check --study "$STUDY" --players "$PLAYERS"`, where `PLAYERS` is the digest of `reports/bridge-players.json`.
