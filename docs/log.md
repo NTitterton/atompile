@@ -6075,3 +6075,7 @@ The CPU calculation agreed with Torch for supervision, fixed opponents and self-
 ## 2027-01-01 · Test both training branches before opening the menus
 
 A synthetic run on the Spark verified saving, reloading, restarting and rejecting damaged phase files. The optimizer and audit suite passed 53 tests with four pending data checks. The GPT-OSS tokenizer verified 56,320 legal continuations at the full design size with synthetic missing labels. The actual menus still depend on the geometry checks.
+
+## 2027-01-01 · Reverse the order and restore the physical options
+
+For a full-size synthetic test the Spark wrote and reread 291,840 simulated scores. Independent scalar arithmetic matched all 12,480 repair and load decisions made from the mock scores. The regression baseline also matched a dual calculation on a small example. The suite passed 64 checks with five skips pending the actual trials.

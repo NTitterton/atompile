@@ -83,3 +83,22 @@ python "$audit" verify "$@"
 ```
 
 Create the fit receipt with `record` before `verify` when training from scratch. Each phase reloads its weights and checks all final training scores. The [audit](../src/nanollm/workshop/support_audit.py) replays every training loss and derivative with respect to the 20 output scores, checks the update order and compares both game branches’ starting scores. It does not recompute the full gradient through the transformer.
+
+## Record a choice before seeing the answers
+
+The [inference runner](../src/nanollm/workshop/support_choices.py) captures 20 raw scores per presentation for the unmodified model and each of the 18 adapters. It reads the test groups and the models again in reverse order. Each group must reproduce the same activations and every raw score. The [CPU reader](../src/atompile/support_decisions.py) undoes the rotation of the four options, keeping each diameter attached to the correct repair. It averages probabilities over rotations and then over seeds. It rounds only for the final decision. Ties go to the lowest physical restoration number and earliest diameter.
+
+The ridge baseline fits each of the four margins using indicators for each cut, each restoration and each cut paired with that restoration. All weights including the intercept get a penalty of 4. Each proposed repair is scored by the smallest predicted margin. Another selector averages a site’s advantage over the mean repair value on its training menus. An unseen site gets zero advantage.
+
+```sh
+vote=scripts/workshop/support_choices.py
+for mode in predict repeat verify
+do
+    python "$vote" "$mode" --plan "$QUESTIONS" --fit "$FIT" \
+        --models runs/support-players --output runs/support-readouts \
+        --checkpoints "$CHECKPOINTS"
+done
+python "$vote" check --plan "$QUESTIONS" --picks "$PICKS"
+```
+
+Set `FIT` and `PICKS` to the SHA-256 of the training receipt and submitted decisions. As with training, use `record` before `verify` to create the submission. The last command replays the choices without running a checkpoint.
