@@ -6655,3 +6655,7 @@ An anonymous read of [Balanced Cuts](https://huggingface.co/datasets/nicktittert
 ## 2027-01-01 · Compare the two screening rules on every wheel
 
 The [measured First Miss exercise](first-miss.md#check-a-test-order-against-the-actual-runs) now includes every signed result. The Spark browser reproduced exports for all 35 schedules, checked both stopping rules across all 196 drawings for four policies and covered 23 widths. The focused suite passed 96 tests.
+
+## 2027-01-01 · Two calibrations choose the same eight finalists
+
+Replayed 4,760 spring solves on the Spark in both orders. Reconstructed 3,864 unique layouts and all 36 nominations separately. Parent and Reference agreed on the winner of every menu while assigning different safety margins. Locked the 17 distinct wheels including Initial before measuring signed forces. No cloud spend.

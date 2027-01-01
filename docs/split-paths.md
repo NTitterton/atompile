@@ -72,6 +72,31 @@ python "$run" check --menus "$MENUS" --search "$SEARCH"
 
 To read the released files, skip the writing steps and use `check` with the two published digests. To make an independent record, use a separate copy with empty output paths. Keep the Evolving Paths source reports in place.
 
+## What the spring search chose
+
+Both rules picked the **same drawing in every one of the twelve menus**. Their signed test scores must therefore tie. We can still compare their angle errors on the same loads and ask whether the ten rounds of refinement helped over Initial.
+
+The two Spark traversals agreed on [all 4,760 visits](../reports/split-search.json.gz). All solved, representing **3,864 distinct carbon layouts**. An independent reconstruction applied every edit to its predecessor, hashed the deleted sites, recomputed both sets of angles, and recovered all 36 tickets. The [search report](../reports/split-search.json) resolves those tickets to 17 different wheels. Eight appear in the final choices, ten in Initial and one in both. Five keep the carbon count, six lose one and six lose two.
+
+Each cell shows the estimated worst margin in **millidegrees**. Positive values mean all eight estimates fit inside the band. Compare the first two columns of numbers to see the effect of refinement. Compare the last two to see the effect of calibration on the same geometry.
+
+| Start | Extra carbons removed | Initial with Parent | Final with Parent | Final with Reference |
+| --- | ---: | ---: | ---: | ---: |
+| 019 | 0 | −0.971 | −0.882 | −0.053 |
+| 019 | 1 | −0.626 | −0.626 | +0.198 |
+| 019 | 2 | −0.975 | −0.974 | −0.142 |
+| 032 | 0 | −0.265 | +0.660 | +0.253 |
+| 032 | 1 | −0.329 | +0.850 | +0.445 |
+| 032 | 2 | −0.177 | +0.807 | +0.401 |
+| 033 | 0 | +0.019 | +0.197 | −0.053 |
+| 033 | 1 | −0.361 | −0.042 | −0.293 |
+| 033 | 2 | −0.576 | −0.030 | −0.281 |
+| 040 | 0 | −0.000068 | +0.178 | −0.053 |
+| 040 | 1 | −0.151 | −0.061 | −0.293 |
+| 040 | 2 | −0.595 | −0.050 | −0.281 |
+
+All three descendants of 032 crossed into the predicted band under **both** calibrations. By contrast, 019, 033 and 040 all converged on `split-150f3f478412` at the original carbon count. Depending on which parent we used for calibration, its predicted peak ranged from 39.803 to 40.882 millidegrees. The same drawing can therefore receive opposite forecasts. The force trial measures that wheel once per traversal and preserves each forecast for comparison.
+
 ## Recheck the signed loads
 
 The [force runner](../scripts/workshop/split_loads.py) rebuilds the nominated wheels from the source drawings. It checks mass, all exterior sites, the original torque fixture, geometry hashes, center shifts, spring stiffnesses and composition. On an earlier control it reproduced the 80 reference estimates for ten Evolving Paths wheels exactly.
