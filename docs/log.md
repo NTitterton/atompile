@@ -6087,3 +6087,7 @@ One synthetic case needed a different repair on each drawing. Another had no sol
 ## 2027-01-01 · Specify the small force comparison before training
 
 The nominal force panel shares the Restored Paths implementation. Every method sees the same two complete pairs, four restorations and eight signs. Synthetic tests caught changed masses, jobs, force status, option order and returns. The combined Spark suite passed 167 checks with nine pending data tests.
+
+## 2027-01-01 · Check the ceiling on adapting to each drawing
+
+Added the best common repair comparison from the research design before opening the held-out responses. The fast calculation matched an exhaustive search over the 16 possible pairs on synthetic examples. The Spark passed 78 checks with six pending results. The primary comparison remains unchanged.

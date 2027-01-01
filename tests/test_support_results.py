@@ -42,6 +42,13 @@ def test_compare_drawings():
     assert scored["primary"]["tied"] == 3
     assert scored["primary"]["worse"] == 0
     whole = scored["by_pair"]["all"]
+    assert whole["hindsight"] == dict(
+        best_common_mdeg=-2.0,
+        independent_gain_mdeg=0.75,
+        independent_gain_pairs=1,
+        both_possible=1,
+        both_possible_with_same_repair=0,
+    )
     assert whole["tied_best"] == 2
     assert whole["solvable"] == 3
     assert whole["repairs_in_band"] == 5
@@ -75,6 +82,21 @@ def test_no_switch_needed():
     assert result["shared_best"] == [True] * 2
     assert result["by_pair"]["different_best"] is None
     assert result["by_pair"]["shared_best"] == result["by_pair"]["all"]
+
+
+def test_hindsight():
+    rng = np.random.default_rng(8129)
+    for n in (2, 4, 96, 192):
+        x = rng.integers(p.FLOOR, 1 - p.FLOOR, size=(n, 4), dtype=np.int64)
+        result = s.ceilings(x)
+        pairs = list(zip(x[::2].tolist(), x[1::2].tolist(), strict=True))
+        common = sum(max(a[j] + b[j] for j in range(4)) for a, b in pairs)
+        separate = sum(max(u + v for u in a for v in b) for a, b in pairs)
+        assert result["best_common_mdeg"] == common / (n * p.SCALE)
+        assert result["independent_gain_mdeg"] == (separate - common) / (n * p.SCALE)
+        assert result["both_possible_with_same_repair"] <= result["both_possible"]
+    with pytest.raises(ValueError):
+        s.ceilings(x[1:])
 
 
 def test_coupling():

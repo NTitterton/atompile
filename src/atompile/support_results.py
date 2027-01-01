@@ -108,6 +108,31 @@ def challenger(m, sel):
     )
 
 
+def ceilings(worst):
+    """Two hindsight limits. First constrain both repairs to use one common site."""
+    if (
+        worst.ndim != 2
+        or len(worst) % 2
+        or worst.shape[1] != 4
+        or len(worst) == 0
+        or worst.dtype != np.int64
+    ):
+        raise ValueError("Expected two aligned menus per pair")
+    common = (worst[::2] + worst[1::2]).max(axis=1)
+    free = worst.max(axis=1).reshape(-1, 2).sum(axis=1)
+    gap = free - common
+    if (gap < 0).any():
+        raise ValueError("A common repair exceeded independent optima")
+    passes = worst >= 0
+    return dict(
+        best_common_mdeg=int(common.sum()) / (p.SCALE * len(worst)),
+        independent_gain_mdeg=int(gap.sum()) / (p.SCALE * len(worst)),
+        independent_gain_pairs=int((gap > 0).sum()),
+        both_possible=int(passes.any(axis=1).reshape(-1, 2).all(axis=1).sum()),
+        both_possible_with_same_repair=int((passes[::2] & passes[1::2]).any(axis=1).sum()),
+    )
+
+
 def analyze(m, decisions, signs):
     worst = m.min(-1)
     best = worst.max(-1)
@@ -117,6 +142,7 @@ def analyze(m, decisions, signs):
         pairs=len(m) // 2,
         repairs=worst.size,
         best_mdeg=average(best),
+        hindsight=ceilings(worst),
         solvable=int((best >= 0).sum()),
         repairs_outside_band=int((worst < 0).sum()),
         repairs_in_band=int((worst >= 0).sum()),

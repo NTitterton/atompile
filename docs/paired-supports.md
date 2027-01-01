@@ -132,3 +132,9 @@ done
 ```
 
 Use `record` before `verify` when creating the reports. Use `check` with the published archives to repeat the checks without LAMMPS. These four drawings can show a disagreement between the spring estimator and the force field. They are too few to estimate a general success rate.
+
+### How much can adapting to the wheel help?
+
+The [research design](../project-design.md#does-the-machine-change-the-models-choice) asks for a comparison with the best common repair. For a pair of wheels, sum their two margins at each of the four common sites and keep the highest sum. Compare this with the sum if each drawing could choose its own best site. Divide by two to express the difference per wheel. This gives the most that matching could buy if we knew all the answers. It is a hindsight comparison, separate from the submitted policies.
+
+Also count how often we could have brought both wheels within the twist limits and how often we could have done it at one common site. A tiny improvement in margin may make no difference to either pass.
