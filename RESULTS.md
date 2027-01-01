@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**An early failure can save enough tests for another repair.** With [128 new launches per draft](docs/repair-budget.md#how-much-did-another-attempt-buy), self-play verified 488 repairs on 2,048 drafts, up from 193 with one edit. Switching just its tester to ridge reached 518. The margin designer and ridge tester led with 526. This retrospective comparison reused the One Inspection simulations.
+
 **Equal detection totals hid 96 changed decisions.** In [One Inspection](docs/one-inspection.md#which-detections-survived-both-shorter-steps), self-play found 664 regressions at each shorter timestep on 1,536 proposals. Only 616 qualified at both. Margin-aware ridge found 654 and binary ridge found 658.
 
 **A lighter wheel cleared all eight static tests.** [Split Paths](docs/split-paths.md#which-wheel-bent-and-recovered-in-every-direction) found a 121,984.124 Da pair that bent 36.422–39.748 millidegrees and returned after each load. Just one of 17 wheels qualified. A wheel 12.011 Da lighter missed one limit by 0.0144 millidegrees.

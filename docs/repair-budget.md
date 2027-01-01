@@ -61,3 +61,49 @@ python "$tool" grade --verify --orders "$orders"
 Omit `--verify` to create a new file in an empty destination. The second run reverses the order of the blocks. The [scorer](../src/atompile/repair_budget.py) compares a one-call-at-a-time implementation with a separate calculation of the stopping costs. A third reader checks that every observed bit matches the saved masks and that no candidate was accepted early, abandoned while viable or tested again after rejection.
 
 For the first 32 drafts, check the same coarse repairs at 5 and 1.25 fs. At each step every original pass on that grid must survive, and the **first observed gain** must still turn a failure into a pass. A different gain can count as a strict improvement without confirming the original finding. These are two more numerical checks of the same contact-field model.
+
+## How much did another attempt buy?
+
+**With the same 128 launches, self-play increased its verified repairs from 193 to 488.** Of the extra 295 repairs, 112 came on the second proposal and 85 on the third. The best team at 128 calls used the margin designer and ridge tester. It verified 526 repairs, covering exactly half of the 1,052 drafts with a possible strict improvement.
+
+The [comparison](../reports/repair-budget.json) counts every draft once at each budget. Single gives the first edit all 128 calls. The other columns allow early rejection and another attempt. The last two columns are averages per draft under the 128-call limit, including drafts left unchanged.
+
+| Team | Single | 128 | 256 | 512 | Attempts | Calls |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Base | 53 | 60 | 147 | 369 | 3.73 | 127.47 |
+| Neighbors | 124 | 396 | 1,008 | 1,052 | 26.06 | 120.23 |
+| Margin | 203 | 491 | 992 | 1,051 | 20.07 | 121.80 |
+| Ridge | 203 | **526** | 1,008 | 1,052 | 22.25 | 119.31 |
+| Adjacent | 203 | 498 | 1,006 | 1,051 | 22.07 | 119.40 |
+| Supervised | 190 | 485 | 1,000 | 1,051 | 19.83 | 122.28 |
+| Fixed | 190 | 491 | 993 | 1,050 | 19.70 | 121.97 |
+| League | 193 | 488 | 987 | 1,051 | 19.66 | 122.05 |
+| League–Ridge | 193 | 518 | **1,013** | 1,052 | 22.32 | 119.36 |
+| League–Adjacent | 193 | 509 | 1,009 | 1,051 | 22.11 | 119.41 |
+| Margin–League | 203 | 485 | 985 | 1,051 | 19.57 | 121.97 |
+
+At 128 calls, League and Ridge succeeded together on 438 drafts. League alone succeeded on 50 and Ridge alone on 88. Across all 2,048 drafts, League trailed by **1.86 percentage points** with a paired 95% bootstrap interval of −3.03 to −0.73 points. Keeping the League designer and changing just its tester to ridge closed 30 of the 38 repairs in this gap. These crossings are exploratory. Strong early rejection lets the same designer try more alternatives.
+
+At this budget, checking for a gain last tied the historical schedule in the number of repairs for every team. Seeking a gain first reduced League to 417 repairs and Ridge to 444. With 256 calls the timing mattered even when comparing the first two schedules. League reached 987 with historical timing and 965 with gains last.
+
+### A repair on the final call
+
+Start at zero-based draft 421, `3122111001112221`. It passed 112 of 128 launches. Here is what the League team saw.
+
+1. Edit 27 failed at start 116 on call 14. Discard it.
+2. Edit 21 failed at start 21 on the very next call. Discard it.
+3. Edit 30 changed tooth 10 from 1 to 0, giving `3122111001012221`. Start 21 passed on call 16. Start 125 changed from failure to success on call 47. That left more working starts to check.
+4. The final outstanding pass was start 64. Its success on **call 128** completed the proof. One fewer call would have left the gear unchanged.
+
+The complete screen shows a second gain at start 14. The player never queried it. That extra success was unnecessary for credit.
+
+### Recount the calls
+
+Both processing orders agreed. A separate bit-by-bit reader checked all **2,734,624** billed calls across the eleven teams against the original 12,582,912 outcomes for the alternative drawings. Reproduce this check with the variables above.
+
+```sh
+grade=3b259eeef7894ccc26decec842bfd25ff5a010e92ddad9d2af95ef366b0fa17b
+python "$tool" recount --orders "$orders" --grade "$grade"
+```
+
+In the [compressed transcripts](../reports/repair-budget.json.gz), decode each team's `queries` from base64 as 2,048 rows of 128 unsigned little-endian 16-bit integers. Skip padding 65,535. Each observed call is `2 * (128 * edit + start) + passed`. The separate `full` array stores four signed little-endian 16-bit integers per draft for the unrestricted run. They give the cost, edit, recovered start and number of attempts.

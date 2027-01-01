@@ -6695,3 +6695,7 @@ Both Spark traversals agreed on 289 states for 17 wheels. A separate calculation
 ## 2027-01-01 · The same number of detections hid different starts
 
 For the first 32 drafts of One Inspection, both traversals of 401,408 launches agreed. A separate bit count over the fine masks recovered every score. Self-play caught 664 regressions at each fine step and 616 in common. Margin-aware ridge caught 654 at both steps. Of 733 original detections for self-play, 568 survived both finer checks.
+
+## 2027-01-01 · A second chance improved repairs at the same simulation cost
+
+A retrospective replay of 2,048 drafts gave self-play 488 verified repairs, up from 193 with one proposal. Ridge verified 526, and the self-play designer paired with ridge reached 518. All 2,734,624 requests across eleven teams agreed with the original masks. Draft 421 shows how an edit can qualify on the last call.
