@@ -6579,3 +6579,7 @@ The [support-players branch](https://huggingface.co/nicktitterton/nanollm/tree/s
 ## 2027-01-01 · Follow the 120 starts across five brakes
 
 Compare Cold to the earlier 119-start wheel on all five settings. The middle brake and the controls are known. The reader reproduced the 71 and 81 complete starts of the control wheels before we ran the four additional settings. Report both gained and lost launches, then compare work on the same starts.
+
+## 2027-01-01 · Run the Paired Supports nominee under feedback
+
+The [selected Paired Supports wheel](../reports/light-drive-paired.json) passed 4 of eight static tests. Of 32 signed cold starts, 32 passed the first interval and 32 passed all three on both integration grids. The grids disagreed on 0 starts. All loads returned on release. Both signs on diameters 2–6 and 3–7 exceeded 40 millidegrees, with a maximum of 41.16608. The two orders agreed on all 64 trajectories. The archive reader also reproduced all 192 intervals and the native solver matched a saved forward start from opening 0.

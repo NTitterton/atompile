@@ -84,6 +84,7 @@ A successful start must pass at both integration steps. The first column of moti
 | Panel | Static | First interval | Three intervals | Grid disagreements | eV per kDa | Qualifies |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Restored Paths](../reports/light-drive-restored.json) | 6/8 | 32/32 | 32/32 | 0 | 0.312839 | No |
+| [Paired Supports](../reports/light-drive-paired.json) | 4/8 | 32/32 | 32/32 | 0 | 0.312920 | No |
 
 ## Rebuild all 126 gears
 
