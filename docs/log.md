@@ -6359,3 +6359,7 @@ Across all 98,304 edits self-play caught 48,935 regressions against 52,781 for t
 ## 2027-01-01 · Immediate neighbors help on a fresh panel
 
 Neighbor counts plus ridge found 55,308 regressions against 52,781 without the neighbor counts. The paired 95% interval for the gain spans 2.32 to 2.82 percentage points. The frozen self-play readout also improved with the new table. The original 66 submissions and all eight neighbor checks matched on source, wheel and zipapp. The two focused suites passed 5 and 28 tests with two short-step checks pending.
+
+## 2027-01-01 · When the neighboring prompts change
+
+The First Miss transfer pilot agreed across passes, then failed its historical comparison on 4,015 of 27,968 binary32 scores. All 575 first decisions agreed. Eight full orders changed. We kept the blind pilot and registered a second pass over the original 96-wheel block before opening any repair results. Both First Miss and Evolving Paths must preserve all new scores and reproduce the historical group exactly. The controls never vote. The Spark verified the pilot and all 23 shared prompt sets. The focused suite passed 149 checks with 14 awaiting later records.

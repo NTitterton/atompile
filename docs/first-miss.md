@@ -79,7 +79,34 @@ The [frozen transfer inputs](../reports/miss-questions.json) contain 41 distinct
 
 Use one batch of 64 inputs. Merge identical prompts for inference, then expand their answers back to the original drawings. Fill empty positions with the earliest distinct inputs from Eight Signs. This leaves at least six original examples to check the frozen weights. Require every reused binary32 score to match the original byte for byte. The controls do not count as additional test cases. Each of the 19 players sees four presentations with eight markers and two digit scores each. Run the players in both orders and require identical prefix hashes and logits.
 
-The [runner](../scripts/workshop/miss_transfer.py) uses `questions` and `confirm` with the pinned Two Bridges screen before `predict` and `repeat`. Register the outputs with `record` and compare against both local traversals with `verify`. Once the orders and measurements are public, the following verification commands need only the CPU and a checkout.
+The [input runner](../scripts/workshop/miss_transfer.py) uses `questions` and `confirm` with the pinned Two Bridges screen. Its original `predict` and `repeat` produced the mixed pilot below.
+
+### Why preserve the groups?
+
+The [two blind pilot passes](../reports/miss-batch-pilot.json) agreed exactly with one another. They failed the historical check. When the 23 controls followed the 41 new wheels, **4,015 of 27,968** repeated binary32 scores differed from their old values. The largest absolute change was 0.028743 in logit units. The unadapted model also changed, on 26 of 1,472 scores.
+
+An order can survive a small score change. Recompute the eight positions on each control with each of the 25 neural policies, counting individual seeds and their means separately. Of 575 orders, eight changed. All 575 first tests stayed the same. The largest shift in a self-play ensemble pass probability was 0.0274 percentage points. These are repeated decisions on 23 wheels.
+
+The frozen prefix reads four prompts at a time, one wheel. The last layer reads sixteen, four wheels. The first control in the mixed pilot therefore has different neighbors and a different position in the final group. We registered the following amendment **after** seeing the pilot discrepancy and **before** scoring any repair forces.
+
+1. Repeat the 64-wheel input unchanged. Require the original prefix digest and all 77,824 scores from the mixed pilot. Keep all 49,856 scores on new wheels from this run.
+2. Also run the original first group of 96 wheels. Check the full prefix against the earlier hash. For all 23 shared inputs compare token IDs, positions and every frozen activation byte against the mixed run. Require all 116,736 historical scores to match the earlier archive exactly.
+3. Pass the new scores and the freshly recomputed historical controls to the original decision code. Preserve the mixed outputs too. Reverse the model order and repeat both calculations. No control enters a test order for a new drawing.
+
+This replaces the failed check across different groupings with a check within each grouping. It cannot show that these predictions are invariant to batching. The [GPU runner](../src/nanollm/workshop/sign_controls.py) takes both sets of scores from the model. The [CPU reader](../src/atompile/sign_controls.py) checks the two records, including where the scores came from, against the registered questions and the original archive.
+
+```sh
+replay=scripts/workshop/sign_controls.py
+for phase in predict repeat
+do
+    python "$replay" miss "$phase" --plan "$QUESTIONS" --models "$ADAPTERS" \
+        --checkpoints "$CK" --output "$PREDICTIONS"
+done
+python "$replay" miss verify --plan "$QUESTIONS" --output "$PREDICTIONS"
+python "$replay" miss check --plan "$QUESTIONS" --picks "$ORDERS" --proof "$PROOF"
+```
+
+Use an empty prediction directory for a new pair. For fresh receipts, run `miss record` before `miss verify` with the same options. Set `PROOF` to the SHA-256 of `reports/sign-controls-miss.json`. The last command and the following checks need only the CPU and a checkout.
 
 ```sh
 transfer=scripts/workshop/miss_transfer.py

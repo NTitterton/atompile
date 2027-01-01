@@ -94,21 +94,23 @@ Balance ruled out 111 of the 391 exchanges that reached a new site. Of the 128 f
 
 ## Reproduce the nominations
 
-Use the [Eight Signs](eight-signs.md) tokenizer and eighteen trained adapters. The [runner](../scripts/workshop/evolved_players.py) first registers the distinct inputs and their membership in every finalist pool. For the two GPU traversals, fill unused positions in a batch of 64 with historical queries from the original evaluation. Each supplies 1,216 binary32 scores. Check every one against the previous archive and compare both traversals, including the prefix activations.
+Use the [Eight Signs](eight-signs.md) tokenizer and eighteen trained adapters. The [runner](../scripts/workshop/evolved_players.py) first registers the distinct inputs and their membership in every finalist pool. For the two GPU traversals, fill unused positions in a batch of 64 with historical queries from the original evaluation. Each supplies 1,216 binary32 scores. The [First Miss control experiment](first-miss.md#why-preserve-the-groups) found differences when old queries acquired new neighbors in the final batch. We registered the following procedure before the Evolving Paths model runs. Keep all finalist scores from the registered 64. Also run the first 96 historical wheels in their original order. Check the repeated inputs and activations byte for byte and require exact agreement on all 116,736 historical scores. Archive both sets of scores. Use only the controls from the second pass when checking against the old archive. The controls never enter the nominations.
 
 ```sh
 model=scripts/workshop/evolved_players.py
 python "$model" confirm --search "$SEARCH" --plan "$QUESTIONS" --checkpoints "$CK"
+replay=scripts/workshop/sign_controls.py
 for phase in predict repeat
 do
-    python "$model" "$phase" --plan "$QUESTIONS" --models "$ADAPTERS" \
+    python "$replay" evolved "$phase" --plan "$QUESTIONS" --models "$ADAPTERS" \
         --checkpoints "$CK" --output "$PREDICTIONS"
 done
-python "$model" verify --plan "$QUESTIONS" --output "$PREDICTIONS"
+python "$replay" evolved verify --plan "$QUESTIONS" --output "$PREDICTIONS"
+python "$replay" evolved check --plan "$QUESTIONS" --picks "$CHOICES" --proof "$PROOF"
 python "$model" check --plan "$QUESTIONS" --picks "$CHOICES"
 ```
 
-Use the digests of `evolving-questions.json` and `evolving-choices.json` for `QUESTIONS` and `CHOICES`. To create those artifacts, use `questions` before `confirm` without `--plan`, and `record` before `verify`. Use a separate output folder from the model files. The [CPU check](../src/atompile/evolved_players.py) needs neither the checkpoint nor GPU state. It recovers the four presentations and all proposals from the recorded logits. Model ties use exact integer comparisons of the rounded probabilities.
+Use the digests of `evolving-questions.json` and `evolving-choices.json` for `QUESTIONS` and `CHOICES`. Set `PROOF` to the SHA-256 of `sign-controls-evolved.json` in `reports/`. For fresh artifacts, run `questions` before `confirm` without `--plan`. Run `evolved record` before `evolved verify` with the same options. Use a separate output folder from the model files. The [CPU check](../src/atompile/evolved_players.py) needs neither the checkpoint nor GPU state. It recovers the four presentations and all proposals from the recorded logits. Model ties use exact integer comparisons of the rounded probabilities.
 
 ## Repeat the service test
 
