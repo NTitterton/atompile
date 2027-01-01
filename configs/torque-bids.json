@@ -1,0 +1,54 @@
+{
+  "version": "torque-bids-1",
+  "target": "For each of the four familiar drawings, choose one tested torque at which all eight signs will pass, or abstain. A passing bid earns its full nominal torque. All other bids score zero. A larger mean across the four drawings wins.",
+  "cases": "Use the four original equilibria only. The 1070 load is historical. The seven lower loads in Tested Torque are the only evaluation points. Keep Shifted out. Do not reuse any new force output as a feature.",
+  "order": [
+    "loss",
+    "original",
+    "shared",
+    "spring"
+  ],
+  "grid_pN_nm": [
+    1000,
+    1040,
+    1045,
+    1050,
+    1055,
+    1060,
+    1065
+  ],
+  "signs": [
+    "04+",
+    "04-",
+    "15+",
+    "15-",
+    "26+",
+    "26-",
+    "37+",
+    "37-"
+  ],
+  "mass_mDa": 121998151,
+  "inputs": "Scale the unrounded Four Cuts spring estimates at 1070 by the exact ratio of the integer target load to 1070. Round to integer millionths of a degree, nearest with ties to even. Preserve the same four-digit torque field and shifted sign positions. Include neither the answer nor another level of the same wheel in a prompt.",
+  "controls": "Use the original training labels for the fitted logistic model. Also include the training frequency, uncorrected spring rule and frozen GPT-OSS-120B. A separate information advantage control rescales the measured one-jump twists from Four Cuts by the ratio of torques, scoring a predicted failure on any sign without a resolved load and successful return there. Include constant bids for each level and abstention.",
+  "transfer": "No further training. Reuse all 18 Eight Signs adapters in their published roles. Use all four query shifts and average probabilities over presentations, then seeds. Preserve float32 inputs to the CPU replay. Keep each seed, stage and inspector separately. Require matching prefix and raw score bytes across two runs in opposite group and adapter order. Verify the original encoding and logistic features at the unscaled torque before issuing any forecasts.",
+  "decision": "Round sign probabilities to 11 decimal places with the Eight Signs rule. Bid the highest listed torque with all eight probabilities at least 0.5. Abstain if none. No monotonicity assumption. Do not use the inspector to change the bid.",
+  "primary": "Mean credited torque of the three-seed self-play ensemble minus that of the original logistic regression. Include all four drawings, all failures and all abstentions. A tie is a tie. Report exact best bids, failed bids, total regret against the best feasible per drawing and Brier error over 224 signs. Include inspector expected self-play error, compared with a uniform choice, as a secondary diagnostic.",
+  "scope": "Familiar geometries and their measured 1070 signs are in training. These new torque settings also change to a two-step force schedule. Four selected drawings cannot support an inference about new designs. Freeze every forecast and bid before running any new torque path.",
+  "sources": {
+    "configs/tested-torque.json": "49fc9ec3d8615a930b2908398fffcbbf381d4fc90e248d68aecd0542348160a8",
+    "configs/eight-signs.json": "c4ac78e2e6f4171b8dcc1005a708bdc19f505bee29eadb7e368ffb3ed526781d",
+    "reports/four-cuts.json": "467247d0fab2779095a635b64e25e5b7790c8af34e4163d93c2cd47a2e5cb918",
+    "reports/sign-examples.json": "705a140eecdd44e1d5dad58e95ebebbbfa6808b1f6e25165f0d86865f2a8fa33",
+    "reports/sign-fit.json": "a0257e5d1542c9238f28079f2cd4071783e90d79377935f55405cb4e438fcdb4",
+    "reports/sign-tokens.json": "045a37e43b1e129114b967bf5818f32331ae7c78bdabb07357d18980a3677c51",
+    "src/atompile/eight_signs.py": "f887c3b32b0ce0253e2924d99606fe05359aa7ead3455d1b80255e8e2dc92e1d",
+    "src/atompile/tested_torque.py": "596b4fbdb35811f67d8825645332daa6a82036b1bb2865f2765667cd2cb16660",
+    "scripts/workshop/tested_torque.py": "8d6fea925f9fd63dd72ac379f4054df0c103df8c4cc8bc0668e5913429733903",
+    "src/nanollm/workshop/sign_prompts.py": "b4db3daf7d93c40a9980fe3b634a997c54e9445ab0eca4954e3c598c110bdf37",
+    "src/atompile/sign_models.py": "bbec3a33cae26e92150d5dc6fe790bce71c49392ed37e9789405a86854bc787b",
+    "src/atompile/sign_choices.py": "bb789f2ce6f36a5ca2931da44d4f38c84949759375bbf69c24caacf5734c5a62",
+    "src/nanollm/workshop/sign_fit.py": "1218df1f837d46b09693eb59cd92daa8ccbc9f6a6e4f162f3cbe64c89fe9d6e0",
+    "src/nanollm/workshop/sign_players.py": "f0bde576f3a8c4318eeb0860a0ed097d7758d541c0b895cfabb56556c6151bf9",
+    "src/atompile/sign_review.py": "a7f4f66d27bc62717ad3a9841f965e29ad31cc943f5df0aa6d9a8af757c675b0"
+  }
+}

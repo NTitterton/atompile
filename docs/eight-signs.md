@@ -238,3 +238,5 @@ python "$try" --folder "$MODEL" --model-sha256 "$MODEL_SHA" \
 The signed order is always `04+ 04- 15+ 15- 26+ 26- 37+ 37-` in the response, including the four individual presentations. `forecaster.values` gives the estimated probability of passing each load. Their sum is an expected count of passes. The outcomes share the same wheel, so multiplying the eight probabilities does not give a reliable chance of a complete pass. `inspector.first` names the load assigned the most weight for a forecast error. It can differ from the least likely pass.
 
 The input format accepts 875, 1,070 or 1,265 pN nm, pair masses from 100,000,000 to 149,999,999 mDa and estimates from 1,000 to 99,999 microdegrees. The held-out test covers only the middle torque and the four balanced mass groups. A model can accept inputs far outside the tested conditions.
+
+[Torque Bids](torque-bids.md) uses the same players with a separate encoder check for seven new loads. The four familiar drawings each get one bid. The original Eight Signs interface keeps its three registered torque values.

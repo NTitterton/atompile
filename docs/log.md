@@ -6043,3 +6043,7 @@ Published six probability tables and three rankings before reading the new force
 ## 2027-01-01 · How much attention varies across gears?
 
 The self-play inspector puts an average 35.19% of its weight on the positive 3–7 load. A [secondary check](eight-signs.md#does-each-wheel-need-a-different-inspector) will compare with always picking that sign, averaging weights within mass and pairing every wheel with every inspector of that mass. Only earlier predictions enter the plan. The Spark passed 14 checks with two awaiting later outcomes.
+
+## 2027-01-01 · How much torque would the forecaster promise?
+
+[Torque Bids](torque-bids.md) holds back seven loads on four drawings seen at 1,070 pN nm. We fixed 224 signed forecasts to make, the bid rule and the comparison to logistic regression. The Spark reproduced all 16 historical contexts and checked all 112 new contexts with both next digits at each marker. Both question packets agreed across the source, wheel and AtomBench archive. The focused suite passed 128 tests with five awaiting results. Neither the training nor the new question record includes outcomes at these settings. Publish all bids before running new force paths. No chargeable compute.

@@ -44,4 +44,4 @@ Use a fresh run directory and a working copy without either new result file to r
 
 ## Check against the earlier paths
 
-The new reader reproduced all 24 signed grades on the historical two-step paths. For a separate test we reran the positive 2–6 path at 1,070 on Shared and Shifted on the Spark. All recorded values matched the earlier simulations. These controls do not tell us how either shape behaves at the seven lower loads. We will record the players’ torque choices before starting any of those trials.
+The new reader reproduced all 24 signed grades on the historical two-step paths. For a separate test we reran the positive 2–6 path at 1,070 on Shared and Shifted on the Spark. All recorded values matched the earlier simulations. These controls do not tell us how either shape behaves at the seven lower loads. We will record the [players’ torque choices](torque-bids.md) before starting any of those trials.
