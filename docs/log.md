@@ -6611,3 +6611,7 @@ The Spark downloaded all 53 files of [Bridge Players](https://huggingface.co/nic
 ## 2027-01-01 · Find the only complete pass among 207 balanced cuts
 
 Self-play and the prior both chose the closest four-cut gear first. It passed six signed loads. All 201 wheels with at least two cuts missed both loads across sectors 2 and 6. The [only full pass](all-cuts.md#which-cuts-worked) weighed 196.375 Da too much. The two Spark traversals matched all 3,332 fresh state records.
+
+## 2027-01-01 · Register the All Cuts entry before the drive test
+
+Among 83 candidates at 121,998.151 Da, `four-09-10-15-19` led the signed test ranking with 6 of eight directions passing. It returned after all eight loads. The two twists outside the band were 40.30639 and 40.29562 millidegrees on diameter 2–6. With no static qualifiers across the five panels, the motion tests can still tell us whether a static miss predicts a difficult start.
