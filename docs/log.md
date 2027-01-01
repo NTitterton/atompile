@@ -6543,3 +6543,7 @@ Among 10 candidates at 121,998.151 Da, `grown-032` led the signed test ranking w
 ## 2027-01-01 · Follow a carbon chain through the search
 
 [A wheel evolves](../site/README.md#a-wheel-evolves) links every proposal to the drawing it came from. Inspect the last exchange, follow a different branch and compare the signed tests with the spring forecasts. The browser recovered all 3,072 visits on both renderers, checked all 28 nominations and opened the 30 pages of the portable gallery offline.
+
+## 2027-01-01 · Replay a wheel from the public edition
+
+The anonymous [Carbon Lineages](https://huggingface.co/datasets/nicktitterton/atompile/tree/carbon-lineages) download reconstructed a descendant from each of the eight searches. We replayed the full public table set, checked the exact archive and updated the index to 77 datasets and 27 model editions, 6,197 files in total.

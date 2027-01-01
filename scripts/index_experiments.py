@@ -6738,6 +6738,147 @@ def bridge_search(folder, reports, record, receipt):
         raise ValueError("Different bridge search counts")
 
 
+def carbon_lineages(folder, reports, record, receipt):
+    files = [
+        "cut-recipe.json",
+        "evolving-choices.json",
+        "evolving-paths.json",
+        "evolving-questions.json",
+        "evolving-roots.json",
+        "evolving-search.json",
+        "four-cuts-list.json",
+        "four-cuts.json",
+        "miss-orders.json",
+        "restored-paths-list.json",
+        "rules-evolving-paths.json",
+        "rules-two-bridges.json",
+        "sign-examples.json",
+        "sign-fit.json",
+        "sign-predictions.json",
+        "sign-tokens.json",
+        "trim-exchange.json",
+        "trim-service-plan.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k: digest(reports / k)
+        for k in ["evolving-paths.json.gz", "evolving-search.json.gz", "sign-readouts.json.gz"]
+    }
+    scripts = rebuild_digests("""
+        atompile.all_cuts
+        atompile.balanced_cuts
+        atompile.brake
+        atompile.carbon_lineages
+        atompile.cut_deletions
+        atompile.cut_load_test
+        atompile.cut_recipe
+        atompile.cut_replay
+        atompile.eight_signs
+        atompile.evolved_loads
+        atompile.evolved_players
+        atompile.evolving_paths
+        atompile.first_miss
+        atompile.five_loads
+        atompile.four_cuts
+        atompile.gear_states
+        atompile.indexed_motion
+        atompile.limit_states
+        atompile.lineage_replay
+        atompile.load_tables
+        atompile.miss_inputs
+        atompile.miss_results
+        atompile.miss_transfer
+        atompile.motion_search
+        atompile.motion_trials
+        atompile.restored_paths
+        atompile.service_loads
+        atompile.sign_choices
+        atompile.sign_models
+        atompile.sign_results
+        atompile.sign_review
+        atompile.support_repairs
+        atompile.tooth_launches
+        atompile.tooth_motion
+        atompile.tooth_patterns
+        atompile.tooth_recipe
+        atompile.two_bridges
+        atompile.whole_pattern
+        nanollm.workshop.body_archive
+        nanollm.workshop.body_cuts
+        nanollm.workshop.cut_archive
+        nanollm.workshop.elastic_archive
+        nanollm.workshop.five_loads
+        nanollm.workshop.four_cuts
+        nanollm.workshop.indexed_archive
+        nanollm.workshop.indexed_candidates
+        nanollm.workshop.indexed_fields
+        nanollm.workshop.indexed_motion
+        nanollm.workshop.indexed_refinement
+        nanollm.workshop.limit_rows
+        nanollm.workshop.mixed_teeth
+        nanollm.workshop.motion_search
+        nanollm.workshop.motion_trials
+        nanollm.workshop.pattern_teacher
+        nanollm.workshop.signal_rows
+        nanollm.workshop.small_rim_drive
+        nanollm.workshop.support_archive
+        nanollm.workshop.tooth_motion
+        nanollm.workshop.tooth_patterns
+    """)
+    proof = read(reports / "carbon-lineages-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/lineage_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/carbon-lineages.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong carbon-lineages sources or run identity")
+
+    from atompile import lineage_replay as study
+
+    d = {k: read(paths[v + ".json"]) for k, v in study.m.PLANS.items()}
+    pins = {k: sources[v + ".json"] for k, v in study.m.PLANS.items()}
+    study.require(d, pins)
+    if (
+        raw["sign-readouts.json.gz"] != d["predictions"]["archive"]
+        or raw["evolving-search.json.gz"] != d["search"]["archive"]
+        or raw["evolving-paths.json.gz"] != d["forces"]["raw"]
+    ):
+        raise ValueError("Different Carbon Lineages sources")
+    counts = study.dimensions(d)
+    summary = study.overview(d)
+    if (
+        proof != dict(**base, dataset=receipt["sha256"], counts=counts, **summary)
+        or counts["edits"]["geometry"] != summary["visits"]
+        or not 199 <= summary["unique"] <= summary["visits"] <= 3072
+        or summary["scores"] != counts["readouts"]["finalists"] * 16
+        or summary["tickets"] != 28
+        or summary["signed"] != counts["loads"]["test"]
+    ):
+        raise ValueError("Different Carbon Lineages counts")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -6757,6 +6898,7 @@ def index(root, reports):
         "event-prompts": read(reports / "event-prompts-dataset.json"),
         "support-repairs": read(reports / "support-repairs-dataset.json"),
         "bridge-search": read(reports / "bridge-search-dataset.json"),
+        "carbon-lineages": read(reports / "carbon-lineages-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -6932,6 +7074,9 @@ def index(root, reports):
         root / "support-repairs", reports, records["support-repairs"], out["support-repairs"]
     )
     bridge_search(root / "bridge-search", reports, records["bridge-search"], out["bridge-search"])
+    carbon_lineages(
+        root / "carbon-lineages", reports, records["carbon-lineages"], out["carbon-lineages"]
+    )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

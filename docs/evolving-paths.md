@@ -176,11 +176,11 @@ A test counts even if it stops before producing a valid loaded state. On the ear
 
 ## Retrace an exchange
 
-The archive reader is ready. It needs the complete recorded search, ballots and load trials before release.
+[Carbon Lineages on Hugging Face](https://huggingface.co/datasets/nicktitterton/atompile/tree/carbon-lineages) includes every visit, the original parent links, finalist prompts, readouts and signed test records. The checked manifest SHA-256 is [`1d3d0c9d75d18b29f4e79863472f30654eaf8d60286117b6010232fb34a64526`](https://huggingface.co/datasets/nicktitterton/atompile/blob/70f1559d99f236bd520c7cd345c72f691fb6593e/manifest.json). The full dataset contains outcomes. Download just the four geometry tables to rebuild a visit.
 
 A **visit** is a proposed wheel that reached the simultaneous spring calculation. A **drawing** is a unique set of occupied carbon sites. Two searches can arrive at the same drawing. Keep both visits so that you can retrace the routes. Count that wheel once when counting distinct designs or physical trials.
 
-The [reader](../src/atompile/carbon_lineages.py) uses AtomPile with NumPy and PyArrow. After publication, download just the geometry tables from a source checkout with the project environment active.
+The [reader](../src/atompile/carbon_lineages.py) uses AtomPile with NumPy and PyArrow. Download just the geometry tables from a source checkout with the project environment active.
 
 ```sh
 export PYTHONPATH=src

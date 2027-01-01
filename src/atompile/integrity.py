@@ -31,6 +31,7 @@ SUPPLEMENTS = (
     "event-prompts",
     "support-repairs",
     "bridge-search",
+    "carbon-lineages",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",
