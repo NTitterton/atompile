@@ -23,6 +23,8 @@ PINS = {
     "bridge-interactions.json": "5d6a65f2fbe215bd47f76ba10779014df6d5ae86cb07f7422eea826276a3518a",
     "bridge-choices.json": "3c2ccc051acf8475b3af12e373f889be4c85c92d7d208aecde13e003c4d284e2",
     "bridge-rankings.json.gz": "ae9625cfbfcd0028b55352c6a3ac0c53e1480f8b58b5950aa9a684a888ef9eee",
+    "bridge-screen.json": "99c9c8771f7ae69d8c6fd4d6f14d62b1f1dab13fd61fc1febe7c684a985ee630",
+    "bridge-sample.json.gz": "8abfb2bbd09b3ab695eb39ad5e8b21024f167236cb6af9a11c70892cd3188c81",
 }
 MAX = 24_000_000
 MASSES = {16: 122094239, 20: 122046195, 24: 121998151}

@@ -6343,3 +6343,7 @@ On 2,048 new drafts, all 98,304 one-tooth edits agreed across two traversals of 
 ## 2027-01-01 · Two Bridges compares 768 equal-mass decisions
 
 All 3,164 complete wheels resolved twice. On the independent sample self-play and the fixed-opponent control made the same choices and picked 728 winners. Ridge picked 736. Native scores consistently selected diameter 04, which was never the weakest on the sample. An independent check reproduced all 99 method and mass comparisons. The Spark passed 82 tests. The force study has 13 distinct drawings, including five at the lightest mass.
+
+## 2027-01-01 · AtomBench replays the Two Bridges answers
+
+Pin the spring answers for both roles and verify all 99 comparisons. The same exports and replays passed against source, wheel and zipapp in isolated Python sessions on the Spark. The focused suite passed 62 tests with two unrelated tasks still awaiting measurements.

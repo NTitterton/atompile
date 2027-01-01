@@ -391,3 +391,15 @@ For either track, reply with the supplied ID and one integer `move` from 0 to 3.
 ```
 
 Any duplicated or invalid choice for an ID scores as missing. In design it earns −10 millidegrees with no credit for an optimum. In challenge it receives no hit and a 20 millidegree penalty. Each file can contain up to 4 MiB and 4,096 lines with at most 4,096 bytes per answer. The grader reports unknown IDs and malformed lines separately.
+
+### Replay the measured answers
+
+```sh
+python "$example" score design design.jsonl
+python "$example" score challenge challenge.jsonl
+python "$example" replay design league
+python "$example" replay challenge pair
+python "$example" verify
+```
+
+The last command checks all 17 design methods and 16 challenge methods across three masses, for 99 comparisons with the study. The sample has public answers now. Use it for practice or regression tests. Use new drawings under a frozen protocol for a blind evaluation.
