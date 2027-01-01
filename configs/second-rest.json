@@ -1,0 +1,41 @@
+{
+  "version": "second-rest-1",
+  "question": "Does the four-cut wheel keep its shifted shape through a second load, and does starting there change its performance?",
+  "selection": "Historical follower with three matching positive releases. Use the endpoint of the first named path without averaging, refitting or changing any atom.",
+  "wheel": "four-04-07-14-15",
+  "source": "627b9cdac58955e61f95ddea16fe2594ed5171138b132e5c3f4f3b4f2ed1e399",
+  "archive": "f8f986ad132d6eb11d37e2a5238ab1bf7e95d69a9f8777d70e7fa8d9f06bfc6d",
+  "plan": "f596d41e2f7030e88cd86a2913bebc7a1acac3174d49bcb294b8aec2dcdbad27",
+  "from": {
+    "A": "zero",
+    "B": "half.26+"
+  },
+  "signs": [
+    "04+",
+    "04-",
+    "15+",
+    "15-",
+    "26+",
+    "26-",
+    "37+",
+    "37-"
+  ],
+  "steps_pN_nm": [
+    535,
+    1070
+  ],
+  "pace": "half",
+  "same_A": 0.00001,
+  "same_eV": 0.00001,
+  "fixture": "Fix hub and force directions at their original drawing values. Keep all eight signed paths separate. Reset to the exact listed coordinate array for every trial.",
+  "control": "Repeat all eight historical two-step paths from A and check every saved record. Minimize A and B at zero torque separately. Require both to stay resolved and undamaged, with maximum motion at most same_A and absolute energy change at most same_eV.",
+  "stops": "A stopped, damaged or unresolved point cannot qualify. After a failed increment do not continue or unload. Store every attempted point. Classify the end only after a resolved release.",
+  "primary": "Require both controls at zero to qualify and every trial from B to resolve all increments, then match B on release within same_A at every atom and same_eV in energy. The eight A path records must match the historical archive.",
+  "secondary": "Report the regular pass count from A and from B at 20 to 40 millidegrees, including the ordinary return tests at 0.01 Å and 0.00001 eV. Use each path's own start as the reference for displacement, twist and energy. Report movements to the opposite shape as well as matches and misses.",
+  "precision": "Save released positions and bare forces in local order for every new B path and both idle controls where available. Compare all force hashes, grades and responses on an independent reverse-order traversal of the same host.",
+  "limit": "Quasistatic local minimization on one selected drawing. This comparison cannot establish thermal lifetime, an energy barrier, a working switch or an improved design in service.",
+  "states": {
+    "A": "49a39adc858e63f3600593cd2fee09f20b1f64f6e25398287a3a6f7226659332",
+    "B": "fdec99cba1b932fc1998c9d21b57cb485dc1db70799627d70009f5859dd6bcc6"
+  }
+}

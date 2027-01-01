@@ -83,6 +83,8 @@ The [measurements](../reports/released-shape.json) and [11 sets of positions and
 
 Use **Site** to follow the bonds from hydrogen 6046 to carbon 3465 and on to 3463. The CSV keeps the entire follower at its original precision. Each row has the source state digest. To check it, pack `x, y, z, fx, fy, fz` consecutively for every site in index order as little-endian 64-bit floats, then take the SHA-256 of the resulting bytes. The forces exclude the applied load. They can be large at the fixed hub.
 
+[Reload the shifted wheel](second-rest.md) to test whether a change persists when the next push starts from the lower-energy shape.
+
 ### Recover the coordinates
 
 Use the same environment and paths as in the commands below. The [runner](../scripts/workshop/released_shape.py) needs only one CPU worker. Set `WORK` to an existing working directory. Keep the recovered files in their own folder.

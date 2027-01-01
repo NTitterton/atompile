@@ -5967,3 +5967,9 @@ All five trajectories matched the stored state digests. The [three missed return
 The [offline gallery](../site/README.md#follow-one-tooth-after-release) loads eleven recorded states of the four-cut wheel. The ring marks the region with 86 shifts of at least 0.05 Å after all three positive loads. A fixed patch of 169 sites makes the opposite pushes comparable. Select an atom to find its neighbors and read bond lengths. Hydrogen 6046, the site with the largest displacement, attaches to carbon 3465 on the bond that lengthened most. This observation does not identify a cause.
 
 Both browser renderers reproduced the original state bytes from CSV on the Spark. Tests covered 45 combinations of path, view and state, 21 widths, the wheel editor link and both controls. All 24 pages opened offline. The ZIP test initially lacked one study document in the isolated checkout and passed after adding that source file. Existing release downloads stay fixed.
+
+## 2027-01-01 · Replay the second load from two known shapes
+
+We registered [two starting arrays](second-rest.md) for the wheel missing chains 4, 7, 14 and 15. Recheck both without load and repeat every signed two-step trial from each. The first eight paths must match the earlier static study throughout. The main question is whether the shifted wheel returns to its own shape after every load. We will also compare the two ordinary pass counts.
+
+Before any new solve, the scorer matched the four earlier two-step releases against their starting and shifted shapes on the Spark. The initial tests passed 29 checks. The test requiring the new result remains pending.
