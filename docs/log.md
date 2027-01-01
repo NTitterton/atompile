@@ -6211,3 +6211,7 @@ The direct model reader stores float64 vote probabilities alongside all their or
 ## 2027-01-01 · Eighteen players for the repair game
 
 Fitted the two roles with supervision and both game branches for each of three GPT-OSS-120B seeds on the Spark. The readout audit covered 54,720 training presentations. All 57 targeted checks passed. The test answers remain sealed until we post the decisions.
+
+## 2027-01-01 · All three ensembles chose the local repair
+
+Self-play, supervision and fixed opponents made the same selections as the local gain rule on 160 wheels. The challengers disagreed on 35 of 640 directions. Checked all 243,200 GPU scores twice, recovered 10,400 votes independently, ran 69 tests and reproduced all 31 submissions in the source, wheel and portable benchmark. Test margins and independent force outcomes remain closed.

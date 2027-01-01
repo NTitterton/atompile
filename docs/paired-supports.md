@@ -248,3 +248,11 @@ The model archive keeps each of the 18 weight sets in a separate `role/phase/see
 The [training record](../reports/support-fit.json) covers three random seeds. Each produced a designer and a challenger after supervision and a fresh pair of each after the two game branches. That gives **18 adapters**. Each fits 331,776 parameters in the last attention layer of GPT-OSS-120B. The frozen model supplied representations for 1,520 presentations of 380 training wheels.
 
 The training process took 2,294 seconds on the DGX Spark. The independent CPU replay checked all 3,420 batches, or 54,720 presentations counting repeats. The largest absolute discrepancy was 3.56 × 10⁻¹⁵ or less for the losses and 1.87 × 10⁻⁹ or less for derivatives with respect to the output scores. These checks establish that the updates used the registered objective. They leave generalization to the held-out pairs open.
+
+## Selections made before scoring
+
+The [submitted choices](../reports/support-choices.json) contain 16 design rules and 15 challengers. Each designer chose one site on each of the 160 held-out wheels. Each challenger chose one diameter for **all 640 options**. The [raw readouts](../reports/support-logits.json.gz) cover 640 presentations of those wheels, including four rotations per wheel. In a second process on the same Spark, all 243,200 numerical scores repeated exactly when we reversed both the groups and the model order.
+
+**The three learned design ensembles chose exactly the same repairs as the local gain rule on all 160 wheels.** The primary difference must be zero, regardless of the sealed scores. All 80 pairs got the same site on both wheels. The unmodified checkpoint changed sites on 50 pairs and ridge regression on 33. Whether either change helped remains open.
+
+The self-play and fixed-opponent challengers also agreed on every repair. Both differed from the supervised challenger on 35 of the 640 repairs. These challengers choose a direction for every option, so we can assess them independently of the designer.
