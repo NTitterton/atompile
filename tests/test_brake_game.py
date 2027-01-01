@@ -2,9 +2,10 @@
 
 import numpy as np
 import pytest
-import torch
 
-from nanollm.workshop import brake_game as g
+torch = pytest.importorskip("torch")
+
+from nanollm.workshop import brake_game as g  # noqa: E402
 
 c = g.cpu
 p = g.p

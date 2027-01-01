@@ -6407,3 +6407,7 @@ The [training design](brake-players.md) fixes three seeds, two branches from eac
 ## 2027-01-01 · Evolving Paths · nominations before force tests
 
 Seven methods on four starting wheels select [ten distinct drawings](evolving-paths.md#which-shapes-did-each-player-nominate). The fixed-opponent ensemble follows the spring margin while the self-play ensemble chooses alternatives on all four starts. All 72 rankings were independently recovered from the recorded probabilities and margins. The two runs agreed exactly, including the aligned historical controls. There were 156 passing checks and seven awaiting downstream results.
+
+## 2027-01-01 · Five Brake Design · training and audit software
+
+A CPU run on synthetic rewards exercised the [two-player training loop](brake-players.md#train-the-two-roles), saved all three phases, resumed them and verified the losses and gradients. Altering a digit score or a recorded derivative failed verification. The Spark passed 70 checks with four awaiting data. The registered model run will follow the new training measurements.

@@ -4,7 +4,10 @@ import re
 
 import pytest
 
-from nanollm.workshop import brake_tokens as e
+pytest.importorskip("torch")
+pytest.importorskip("tokenizers")
+
+from nanollm.workshop import brake_tokens as e  # noqa: E402
 
 
 class Stub:

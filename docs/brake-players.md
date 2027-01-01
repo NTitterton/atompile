@@ -48,3 +48,22 @@ python "$prepare" rebuild --design "$DESIGN" --training "$TRAINING"
 ```
 
 On fresh output paths use `tokens` and `tasks` before the two verification steps. All three panels use the same grammar. The [data contract](../src/atompile/brake_players.py) identifies each source, the step counts and the deterministic schedule.
+
+## Train the two roles
+
+Use the pinned [GPU environment](../AGENTS.md#checks). Set `CHECKPOINTS` to the parent of the local GPT-OSS checkout. Use the SHA-256 values for `reports/brake-tasks.json` and `reports/brake-tokens.json` for `TASKS` and `TOKENS`. Use fresh, separate directories for the model and readout records. The CPU preflight first reconstructs the training table and prompt positions.
+
+```sh
+for phase in preflight train verify
+do
+    python scripts/workshop/brake_fit.py "$phase" \
+        --tasks "$TASKS" --tokens "$TOKENS" --checkpoints "$CHECKPOINTS" \
+        --output runs/brake-players --scores runs/brake-training-scores
+done
+```
+
+The `verify` step checks an existing receipt against its own files and timings. For a new run without the published fit report in place, use `record` before `verify`. A new run need not use the same time. Training reloads the adapter pair saved for each finished phase and requires it to reproduce all its original final scores before advancing.
+
+The [trainer](../src/nanollm/workshop/brake_fit.py) stores 331,776 trainable parameters per player. Each seed has three pairs of adapters, giving 18 adapters in total. At 120 paired updates per epoch there are 5,040 paired updates over all seeds and stages. Each update changes both players once. The supervised stage sees 1,920 distinct prompts regardless of how many epochs it runs.
+
+The [CPU audit](../src/nanollm/workshop/brake_audit.py) checks the two branches started at the same scores, verifies model and raw-output digests and reconstructs all 80,640 training decisions per role. It compares objective values and digit derivatives with automatic differentiation. It checks parameter gradient norms for validity. Recreating the parameter gradients themselves requires the language model.
