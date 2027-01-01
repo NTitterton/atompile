@@ -27,6 +27,9 @@ ASSETS = (
     "site/cuts.css",
     "site/deflection.js",
     "site/deflection.css",
+    "site/released.js",
+    "site/returns.css",
+    "site/returns.js",
     "site/alignment.js",
     "site/alignment.css",
     "site/renderer.js",
@@ -38,6 +41,7 @@ PAGES = (
     "site/alignment.html",
     "site/cuts.html",
     "site/deflection.html",
+    "site/returns.html",
     "examples/assembly/carbon-map.html",
     "examples/assembly/drives.html",
     "examples/assembly/learned.html",
@@ -81,6 +85,9 @@ choose Go to peak to see the gears at the largest force on the supports.
 See where the gears bend opens deflection.html. Select Slice to inspect the follower
 carbon with the largest shift. Switch between Isolated and Held without moving the camera.
 Replay opens the original rigid trajectory at the first interval's support peak.
+Follow one tooth after release opens returns.html. Switch between Loaded and Released.
+Choose Patch to see the same 169 atoms on five paths, or select Site to follow bonds.
+The CSV records the whole wheel in the state you see, including bare forces.
 Cut the weight opens cuts.html. Choose a number to restore or remove a chain.
 Compare loads shows the spring estimate and any measured twists for that wheel.
 Save drawing exports the selected pair. Show original only changes the view.

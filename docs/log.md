@@ -5961,3 +5961,9 @@ The estimate and self-play designer made 229 distinct winning edits on 219 draft
 ## 2027-01-01 · Eighty-two shifted sites form one bonded group
 
 All five trajectories matched the stored state digests. The [three missed returns](load-steps.md#what-did-the-atom-positions-show) finished within 0.000000296 Å at each atom. Both controls returned to the initial state within 0.000000399 Å. A separate scalar and graph calculation found the same 86 displaced sites at 0.05 Å, 82 in one group. The public archive holds all 11 endpoint arrays and 14,931 drawing bonds. The Spark passed all 19 tests and ran the reader example.
+
+## 2027-01-01 · What moved after the push?
+
+The [offline gallery](../site/README.md#follow-one-tooth-after-release) loads eleven recorded states of the four-cut wheel. The ring marks the region with 86 shifts of at least 0.05 Å after all three positive loads. A fixed patch of 169 sites makes the opposite pushes comparable. Select an atom to find its neighbors and read bond lengths. Hydrogen 6046, the site with the largest displacement, attaches to carbon 3465 on the bond that lengthened most. This observation does not identify a cause.
+
+Both browser renderers reproduced the original state bytes from CSV on the Spark. Tests covered 45 combinations of path, view and state, 21 widths, the wheel editor link and both controls. All 24 pages opened offline. The ZIP test initially lacked one study document in the isolated checkout and passed after adding that source file. Existing release downloads stay fixed.

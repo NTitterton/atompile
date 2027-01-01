@@ -1,0 +1,86 @@
+/* Reuse the contact bench and keep physical coordinates independent of zoom. */
+.intro h1 { font-size: clamp(3.35rem,6.4vw,6.4rem); }
+#scene { touch-action: none; }
+#marker {
+  z-index: 1;
+  position: absolute;
+  transform: translate(-50%,-50%);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 0 0 2px var(--paper);
+  border-radius: 50%;
+  pointer-events: none;
+}
+#beneath, #key, .jump-atom, #pick, .jump-atom button, #pick button { display: flex; align-items: center; }
+#beneath { justify-content: space-between; gap: .7rem; margin: .9rem 0 .55rem; }
+#beneath .segments { flex: 1; max-width: 348px; }
+#beneath button { padding-inline: .5rem; }
+#largest { margin: 0; font-variant-numeric: tabular-nums; color: var(--ink); }
+#key { flex-wrap: wrap; gap: .18rem 1.05rem; margin-top: 1rem; font-size: .8rem; }
+#key span { display: inline-flex; align-items: center; gap: .44em; }
+#key i { width: .89em; height: .89em; border-radius: 50%; display: inline-block; }
+#key span:nth-child(1) i { background: #7f97ac; }
+#key span:nth-child(2) i { background: var(--blue); }
+#key span:nth-child(3) i { background: #f79725; }
+#key span:nth-child(4) i { background: #d63a1c; }
+#torque { margin: .6rem 0 .8rem; font-variant-numeric: tabular-nums; min-height: 1.6em; }
+#verdict { margin: 0; padding-top: .9rem; font-weight: 550; color: var(--miss); }
+#verdict[data-return="yes"] { color: var(--good); }
+#metrics dd { font-variant-numeric: tabular-nums; color: var(--ink); }
+#pick { gap: .65rem; }
+#pick input { min-width: 0; flex: 1; padding: .4rem .7rem; border: 1px solid #a5adae;
+  border-radius: 5px; font: 1rem var(--mono); min-height: 44px; background: var(--paper); }
+#pick button { justify-content: center; gap: .5rem; padding: 0 .85rem; min-height: 44px;
+  background: var(--ink); color: var(--paper); border-radius: 5px; }
+#pick button:hover { background: var(--blue-deep); }
+.jump-atom { font-size: .83rem; flex-wrap: wrap; gap: .2rem 1.14rem; }
+.jump-atom button, #cases button { min-height: 44px; text-decoration: underline; text-underline-offset: .23em; color: var(--blue-deep); }
+.jump-atom button:hover, #cases button:hover { text-decoration-thickness: 2px; }
+#ruler { white-space: nowrap; }
+#bonds { font-size: .84rem; }
+#bonds summary { line-height: 44px; color: var(--blue-deep); cursor: pointer; font-weight: 550; }
+#bonds summary:hover { text-decoration: underline; text-underline-offset: .23em; }
+#bonds table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+#bonds caption { text-align: left; color: var(--soft); margin-bottom: .48rem; }
+#bonds :is(td,th) { text-align: right; border-bottom: 1px solid var(--rule); }
+#bonds th { font-weight: 500; }
+#bonds th:first-child { text-align: left; }
+#bonds td { font: .84rem var(--mono); }
+#bonds button { color: var(--blue-deep); min-height: 44px; min-width: 44px;
+  text-align: left; text-decoration: underline; text-underline-offset: .23em; }
+#bonds .annotation { margin: .53rem 0; }
+#identity { margin: 0; font-variant-numeric: tabular-nums; min-height: 1.6em; }
+#cases button { font: inherit; }
+#cases tr.active { background: var(--tint); }
+#cases tr.active button { font-weight: 650; }
+#cases tr.active button::before { content: "› "; }
+#compare #cases :is(td,th) { padding-block: .18em; }
+#compare #cases th { padding-left: .45rem; }
+#compare #cases td:last-child { padding-right: .55rem; }
+#compare td { font-variant-numeric: tabular-nums; }
+#compare h2 { line-height: .98; }
+#experiment #details { margin-top: .6rem; }
+@media(max-width:1100px) {
+  #beneath { align-items: start; flex-direction: column; gap: .45rem; }
+  #beneath .segments { max-width: 100%; width: 100%; }
+}
+@media(max-width:540px) {
+  .intro h1 { font-size: clamp(2.6rem,11.5vw,3.6rem); }
+  .bench .look button { min-width: 44px; padding-inline: .42em; }
+  #key { display: grid; grid-template-columns: repeat(2,1fr); gap: .24rem .55rem; }
+  #metrics dd { font-size: .79rem; }
+  .settings .choice select { font-size: 1rem; flex: 1; min-width: 0; }
+  #compare :is(th,td) { padding-inline: .25rem; font-size: .77rem; }
+  #compare #cases td:last-child { padding-right: .24rem; }
+  .jump-atom { gap: 0 .82rem; font-size: .79rem; }
+}
+@media(max-width:398px) {
+  .bench .lens { top: auto; bottom: 7px; right: 7px; }
+  .bench #atoms { top: 21px; bottom: auto; }
+  .bench #stage { height: 333px; }
+  .bench #scene { inset: 16% 0; }
+  .bench #ruler { bottom: 18px; }
+}
+@media(pointer:coarse) {
+  #cases button { min-width: 44px; }
+  .bench .look button { min-height: 44px; }
+}

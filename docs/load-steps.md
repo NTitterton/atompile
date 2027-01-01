@@ -77,6 +77,12 @@ The distance between bonded atoms 3463 and 3465 increased by 0.03274 Å from 1.5
 
 The [measurements](../reports/released-shape.json) and [11 sets of positions and forces](../reports/released-shape.json.gz) match the original state digests. A separate calculation using scalar distances and a second method for grouping sites reproduced the displacements, largest bond changes and component counts.
 
+### See the change in the gallery
+
+[Follow one tooth after release](../site/README.md#follow-one-tooth-after-release) in the offline gallery. The wheel view shows where the shifts concentrate. Select **Patch** to compare the same 169 atoms across all five trials. In the starting shape each is within 4 Å of at least one of the 86 selected atoms. The group depends on these known outcomes. It cannot be used as an input to a blind prediction.
+
+Use **Site** to follow the bonds from hydrogen 6046 to carbon 3465 and on to 3463. The CSV keeps the entire follower at its original precision. Each row has the source state digest. To check it, pack `x, y, z, fx, fy, fz` consecutively for every site in index order as little-endian 64-bit floats, then take the SHA-256 of the resulting bytes. The forces exclude the applied load. They can be large at the fixed hub.
+
 ### Recover the coordinates
 
 Use the same environment and paths as in the commands below. The [runner](../scripts/workshop/released_shape.py) needs only one CPU worker. Set `WORK` to an existing working directory. Keep the recovered files in their own folder.

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>After release · nanoLLM</title>
+  <meta name="description" content="Find the atoms that keep a different position when a static torque is removed.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="alignment.css">
+  <link rel="stylesheet" href="deflection.css">
+  <link rel="stylesheet" href="returns.css">
+  <script defer src="machines.js"></script>
+  <script defer src="repairs.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="released.js"></script>
+  <script defer src="returns.js"></script>
+</head>
+<body>
+  <a class="skip" href="#experiment">Skip to the experiment</a>
+  <div hidden>
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="m8 10-5 0V5m.3 5A9 9 0 1 1 4 16"/></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 16c-4-.7-6-2-6-4 0-2.6 4.5-5 10-5s10 2.4 10 5-4.5 5-10 5m3-3-3 3 3 3"/><circle cx="12" cy="7" r="2.4" fill="currentColor"/></symbol>
+      <symbol id="mark" viewBox="0 0 36 36">
+        <g fill="currentColor" stroke="none">
+          <circle cx="18" cy="18" r="5.6"/>
+          <circle cx="18" cy="4.8" r="4.1"/><circle cx="18" cy="31.2" r="4.1"/>
+          <circle cx="6.57" cy="11.4" r="4.1"/><circle cx="29.43" cy="11.4" r="4.1"/>
+          <circle cx="6.57" cy="24.6" r="4.1"/><circle cx="29.43" cy="24.6" r="4.1"/>
+        </g>
+        <path d="M18 5v26M6.57 11.4l22.86 13.2M6.57 24.6l22.86-13.2" stroke-width="2.6"/>
+      </symbol>
+    </svg>
+  </div>
+  <header class="page cap">
+    <a href="index.html" class="brand" aria-label="nanoLLM home"><svg aria-hidden="true"><use href="#mark"/></svg>nanoLLM</a>
+    <a href="index.html#repair" class="return"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg>Gallery</a>
+  </header>
+  <main class="page" id="experiment">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><i></i>Static loads · four cuts</p>
+        <h1>After <em>release.</em></h1>
+      </div>
+      <p>Three pushes left one tooth out of place. Find the atoms that shifted, then compare a push in the opposite direction.</p>
+    </div>
+    <noscript>Use JavaScript to compare positions or <a href="../docs/load-steps.md">read the study</a>.</noscript>
+    <p id="problem" role="alert" hidden></p>
+    <div id="experiment-body" hidden>
+      <div class="bench">
+        <figure aria-label="Compare the settled, loaded and released shapes">
+          <div id="stage">
+            <div id="scene" class="frame" tabindex="0" role="group" aria-describedby="help" aria-label="Four-cut wheel">
+              <span id="marker" hidden></span>
+            </div>
+            <div class="look" role="group" aria-label="Region">
+              <button type="button" data-view="wheel">Wheel</button>
+              <button type="button" data-view="patch">Patch</button>
+              <button type="button" data-view="site">Site</button>
+            </div>
+            <div class="lens">
+              <button type="button" id="closer" aria-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              <button type="button" id="wider" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+              <button type="button" id="recenter" aria-label="Reset camera"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+            </div>
+            <div id="ruler"></div>
+            <span id="atoms"></span>
+          </div>
+          <div id="beneath">
+            <div class="segments" role="group" aria-label="Displayed positions">
+              <button type="button" data-state="zero">Before</button>
+              <button type="button" data-state="on">Loaded</button>
+              <button type="button" data-state="off">Released</button>
+            </div>
+            <p id="largest" class="annotation"></p>
+          </div>
+          <div id="key" aria-label="Distance from the starting shape">
+            <span><i></i>Under 0.01 Å</span>
+            <span><i></i>0.01 to &lt;0.05</span>
+            <span><i></i>0.05 to &lt;0.1</span>
+            <span><i></i>0.1 Å or more</span>
+          </div>
+          <figcaption id="caption">Distance from each atom’s starting position. All shifts are shown at actual scale.</figcaption>
+        </figure>
+        <div class="settings">
+          <div class="choose">
+            <h2>Choose a load</h2>
+            <a id="movie" href="cuts.html#cuts-4-7-14-15">See the cuts <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <div class="choice">
+            <label for="path">Path</label>
+            <select id="path"></select>
+          </div>
+          <p class="annotation" id="torque"></p>
+          <div id="changes" aria-live="polite" aria-atomic="true">
+            <p id="verdict"></p>
+            <dl id="metrics">
+              <div><dt id="count-title">Shifted ≥0.05 Å</dt><dd id="total"></dd></div>
+              <div><dt>Twist at full load</dt><dd id="twist"></dd></div>
+              <div><dt>Energy after release<small>Relative to the starting shape</small></dt><dd id="energy"></dd></div>
+            </dl>
+          </div>
+          <h2>Follow one atom</h2>
+          <form id="pick">
+            <label for="index">Site</label>
+            <input id="index" type="number" value="6046" min="0" max="10094" step="1" required inputmode="numeric">
+            <button type="submit">Find <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </form>
+          <div class="jump-atom">
+            <button type="button" data-atom="6046">Hydrogen 6046</button>
+            <button type="button" data-atom="3498">Carbon 3498</button>
+          </div>
+          <div class="annotation" id="identity" aria-live="polite"></div>
+          <details id="bonds">
+            <summary>Follow the bonds</summary>
+            <table>
+              <caption id="bond-context"></caption>
+              <thead><tr><th scope="col">Neighbor</th><th scope="col">Length (Å)</th><th scope="col">Change (Å)</th></tr></thead>
+              <tbody id="nearby"></tbody>
+            </table>
+            <p class="annotation">Select a neighbor to center it. Changes are relative to the unloaded starting shape.</p>
+          </details>
+          <button type="button" id="download"><svg aria-hidden="true"><use href="#save"/></svg>Get positions and forces <span>CSV</span></button>
+        </div>
+      </div>
+      <section id="compare">
+        <div>
+          <p class="eyebrow"><i></i>Direction matters</p>
+          <h2>One patch.<br><em>Two shapes.</em></h2>
+          <p>The same 86 atoms moved at least 0.05 Å after each positive load. Following the bonds links 82 into a single group. Both negative loads brought every site back to within 0.0000004 Å of its starting position.</p>
+          <p class="annotation">All five completed paths exceeded the 40 millidegree twist limit at full load. The wheel returned on two paths but failed the twist test on both.</p>
+        </div>
+        <div>
+          <table>
+            <caption>After unloading · same wheel, five paths</caption>
+            <thead><tr><th scope="col">Load</th><th scope="col">Steps</th><th scope="col">Shifted¹</th><th scope="col">Peak (Å)</th></tr></thead>
+            <tbody id="cases"></tbody>
+          </table>
+          <p class="annotation">¹ At least 0.05 Å from the starting position. Pick a row to view its release. One additional attempt, the positive 3–7 load in five steps, stopped at 430 pN nm. It has no released state.</p>
+        </div>
+      </section>
+      <section id="details">
+        <div>
+          <h3>Which wheel?</h3>
+          <p>Start from Move 42 and remove carbon chains 4, 7, 14 and 15. The wheel contains 10,095 atoms. Its hub stays fixed. Each path starts from the same shape, loads two opposite sectors up to a torque of 1,070 pN nm, then releases the wheel.</p>
+        </div>
+        <div>
+          <h3>What does the ring mark?</h3>
+          <p id="help">On the wheel it locates the affected patch. The patch includes all sites within 4 Å of the 86 atoms in the starting shape. Pick an atom or enter its index to center it among its bonded neighbors. Drag or use arrow keys to rotate, + and − to zoom, Home to reset.</p>
+        </div>
+        <div>
+          <h3>What can we infer?</h3>
+          <p>These are static calculations. Matching coordinates after release suggest a second resting shape in this simulation. They do not show how the wheel would switch shapes while turning. Atom indices start at zero. The CSV covers the whole wheel. Forces come from the bare potential.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="page">
+    <p>nanoLLM · Simulated machines based on Tom Moore’s Diamond Machine Parts.</p>
+    <a href="../docs/load-steps.md">Study</a>
+    <a href="../reports/released-shape.json">Measurements</a>
+    <a href="../docs/all-cuts.md">Balanced cuts</a>
+    <a href="https://huggingface.co/datasets/nicktitterton/atompile">AtomPile</a>
+  </footer>
+</body>
+</html>

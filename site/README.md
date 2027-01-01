@@ -49,6 +49,16 @@ Every numbered position has a circle for a pass or a diamond for a failure. Sele
 
 The [cutting experiment](../docs/gallery-cuts.md) covers 453 combinations. You can export any of the 207 balanced drawings. The original panel of 11 nominated shapes has signed load and release measurements. The page shows which numbers are estimates. No new measurements run in the browser.
 
+## Follow one tooth after release
+
+Open [returns.html](returns.html) from the checkout or a [new build](#build-a-portable-copy). Choose **Patch** and switch from **Before** to **Loaded** to **Released**. The same 169 atoms stay in view. The colors measure distance from each atom’s own starting point. The viewer draws the displacement at its measured scale.
+
+1. Try **2–6 +** in two steps, then in five steps. In each case 86 atoms remain at least 0.05 Å from their starting positions. Switch to **3–7 +** in two steps to find the same patch.
+2. Select **Hydrogen 6046** and expand **Follow the bonds**. Select its only neighbor, **C3465**. Read the distance to **C3463**. That bond grew by 0.03274 Å. Rotate the view to see atoms behind the selected one. Use the **Site** field to find any atom by index.
+3. Keep the camera and choose **2–6 −**. After release even the largest shift is below 0.000001 Å. Each path starts with the same wheel. All five tests exceed the twist limit at full load, including the two that return.
+
+**Get positions and forces** downloads the displayed state of the entire follower. The CSV includes local zero-based indices, elements, coordinates, bare AIREBO forces, changes from the starting state, bond neighbors and the source state digest. A control’s starting array is identical to the other starting arrays. The 11 different states are the shared reference, five loaded shapes and five releases. [Read the test and its limits](../docs/load-steps.md#did-three-releases-reach-one-shape) or [decode the arrays in Python](../docs/load-steps.md#read-one-displacement).
+
 ## Which drawings are included?
 
 | Study | Pairs | What to compare |
@@ -86,7 +96,7 @@ For the contact gallery, compare the ZIP to its [published checksum](https://git
 
 To verify the original alignment preview, use the [published checksum](https://github.com/NTitterton/atompile/releases/download/gallery-20261231/SHA256SUMS). To reproduce it from source, use the [exact checkout](https://github.com/NTitterton/atompile/tree/3e62e47c40ef517032b363c55b2df6c59d341eb4) and pass `--revision 3e62e47c40ef517032b363c55b2df6c59d341eb4` to both commands.
 
-The [packager](../scripts/build_gallery.py) includes the main gallery, the alignment, displacement and chain comparisons, 19 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py`, `python scripts/check_deflection.py` and `python scripts/check_cut_gallery.py`. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
+The [packager](../scripts/build_gallery.py) includes the main gallery, the alignment, displacement, chain and release comparisons, 19 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py`, `python scripts/check_deflection.py`, `python scripts/check_cut_gallery.py` and `python scripts/check_returns.py`. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
 
 ## Rebuild the drawings
 
@@ -95,8 +105,10 @@ Use the [reference CAD and build environment](../AGENTS.md#checks), including th
 ```sh
 python scripts/workshop/gallery.py --check
 python scripts/workshop/gallery_repairs.py validate
+python scripts/gallery_returns.py verify
 python -m pytest -q tests/test_gallery.py tests/test_build_gallery.py \
-    tests/test_gallery_motion.py tests/test_gallery_repairs.py tests/test_gallery_alignment.py tests/test_gallery_deflection.py tests/test_gallery_cuts.py
+    tests/test_gallery_motion.py tests/test_gallery_repairs.py tests/test_gallery_alignment.py tests/test_gallery_deflection.py tests/test_gallery_cuts.py \
+    tests/test_gallery_returns.py
 ```
 
 The drawings derive from [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3) by Tom Moore. Retain the [MIT notice](../third_party/Diamond_Machine_Parts.LICENSE). New measurements and annotations © 2026 Nick Titterton, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code under [MIT](../LICENSE). Keep the [source terms](../NOTICE.md) with any copy.
