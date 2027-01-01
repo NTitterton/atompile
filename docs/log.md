@@ -5945,3 +5945,7 @@ The first two drafts and seven edits gave 2,304 launches, each repeated on the S
 ## 2027-01-01 · Specify what counts as the same released wheel
 
 Three positive loads on the same four-cut wheel left similar peak displacements and energies. Compare all 10,095 positions across the three released states, checking two opposite loads against the original zero. Keep the initial, full-load and released coordinates and forces for replay. The original state digests, drawing and library matched during preflight. Eighteen tests passed and one awaits recovery.
+
+## 2027-01-01 · Rebuild the Preserve comparisons from the tables
+
+The 37,446,753-byte research archive covers the 512 training gears, 2,048 new drafts, all 98,304 edits, 5,849,088 output scores and two finer checks. CPU replay on the Spark recovered the original wins, the instruction and challenger comparisons, the common gains and the 2,304 direct launches. The local copy matched all 50 files. Sixty-eight tests passed.

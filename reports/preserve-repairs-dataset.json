@@ -1,0 +1,179 @@
+{
+  "kind": "dataset",
+  "sha256": "7e6f13b6cee0fd974b69f786539ef4738702009a28101642aaef187e994067af",
+  "files": 50,
+  "bytes": 37446753,
+  "counts": {
+    "questions": {
+      "test": 2048
+    },
+    "requests": {
+      "test": 2048
+    },
+    "trials": {
+      "test": 100352
+    },
+    "decisions": {
+      "observed": 22528,
+      "swap_model": 22528,
+      "swap_rule": 22528,
+      "swap_both": 22528,
+      "explicit": 10240,
+      "fixed": 2048
+    },
+    "predictions": {
+      "observed": 32768,
+      "shifted": 32768,
+      "explicit": 32768,
+      "fixed": 8192
+    },
+    "starts": {
+      "settings": 128
+    },
+    "training": {
+      "train": 512
+    },
+    "transitions": {
+      "fit": 256
+    },
+    "interactions": {
+      "fit": 336
+    },
+    "excluded": {
+      "rotations": 69239,
+      "balance": 17619
+    },
+    "refinements": {
+      "proposed": 14792
+    },
+    "rotors": {
+      "geometry": 10
+    },
+    "launches": {
+      "direct": 2304
+    },
+    "plans": {
+      "settings": 22
+    }
+  },
+  "card": "31e0d25db1b1553ac9938113a744bf3725329b82beae0fb76e83d6b003007440",
+  "package": "9c0e22601ac0b3539bcea9fcb59b4bb30de1df585a6dcf70b50d0c52c5fa9e7a",
+  "sources": {
+    "rules-five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "rules-protected-starts.json": "5b9267791954416b9b767df39e80db915818b0d2316f287ad5f5a0223723cbe1",
+    "rules-one-challenge.json": "6b46683516cca63767a85b7092e8241e9ffea3059ec222b1f7363069dcb26b27",
+    "rules-keep-every-pass.json": "45d44506f7865a7c4de0f45fd36dfdf8766e9861af7cd04a9145ee2fb61a0e35",
+    "launch-training.json": "7296c87b2a8ef0e8e28c98c6336a71740839980a667ea3e6046a3c857677a973",
+    "tooth-neighbors.json": "fcf2e3c05d59298dff871c1336f61feb0a50b0d93896a2c3b7ffcdcd4ef7a213",
+    "centered-fit.json": "3db04c0f6c27531dd1f324d95c7c9292b208c98b5ae89ed2e0af41d2949be53d",
+    "three-repairs-plan.json": "7d6c4af12750e3c8efe0723d990a89dbf7c9079fb5b73d39b5869926888d345c",
+    "protected-training.json": "a39ba9c3b0f1177dec097354dcb0cacaa860dab8acd0d61edb1d1aa24336e714",
+    "protected-fit.json": "d9c3b8af1c2e7b5e8471900b0a0c4ca882a7ef75b1f2b937604ddfa086917cad",
+    "protected-drawings.json": "a4159284a87ba67a44cdd43139b7eb685e453849c75bee8bbd9539be48dd68a0",
+    "protected-initial.json": "2e4af3a578bde8332004fe4bde3c1ca1fdce10327700e246206ba825439c567e",
+    "protected-choices.json": "53ca0929b561c2a8fcc3875c3c587824b5598958ec04db29b24d9736fc3c2adc",
+    "protected-alternatives.json": "546179ce1e37ca81cdbeafa70f143c699359c488c0475fbe6851b77279711c19",
+    "protected-starts.json": "8f50dc4e51c5f44beb73582e0844a2e48e427eca41b2f566a7a1e126786890d5",
+    "protected-steps.json": "799b3de109c9cfc90e19ce2973196e152128061213bebedfac28accf962da64c",
+    "protected-direct.json": "f3764300cabcabc3aecb19dfeb7eebb2d730ea0af45619e0a515d064aac40e81",
+    "one-challenge-fit.json": "aaab6c68cb15ab2459c92944fbbbee5e40c46670eac37f4386490b6b23e84e2c",
+    "one-challenge-choices.json": "c79a2063ccf550d71e39e9cf06add4532bbc54eadf7775edaeb5ef2ab6368f8a",
+    "one-challenge.json": "35b918018e7a2f645ff3d3574817b4f15fa6f3678044a98047348c804d533f97",
+    "keep-every-pass.json": "4f115667c3072e0a86c62f3dd14e79a307915be72095807444d0f643141f8edc",
+    "keep-every-pass-result.json": "81c77dca7ca0f36cf4261cfe62a03086a6a56025d6e3d30307add28f165c50f0",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.preserve_repairs": "574cfd948460424415be267da67d9f63f467c91c6bd14eeca07e848b923f8ef9",
+    "atompile.preserve_replay": "0a46460f489b5bb993448b49edd2914936a7d4d2124341775a3a86f7c1e99e1c",
+    "atompile.protected_choices": "f2bef92295828b88facf2a76e6f9983df8572b1e984c3ec1c3838501829dfe6c",
+    "atompile.protected_panels": "41611a30cfff9f473a4b92ad7765e68d066974fa440c7f0c7662eb649c2e2da4",
+    "atompile.protected_starts": "3a8d0af6df2e4739698805ea6bd56401e53231852e6a14757946b68b979677e2",
+    "atompile.protected_checks": "e09250aa0ef927b53fe9049ef32b5b3d5477795da1315ad7687168162c145719",
+    "atompile.protected_results": "4e9c2d0ba4162ff82ca07445a0676fc24b63045889db6c423f96e92221010f01",
+    "atompile.one_challenge": "69c17fdc06706972f020a413838eb0792480ecb99ac718bd269f5c45fc4370ac",
+    "atompile.repair_instruction": "c23f31a8eac3dd3690c693b60c09e87992185f5bc762a558697549b1ed461f3b",
+    "atombench.launch": "b38c2e69b9cc02446688642dcc62af838a4505afa13648f1f91a87915b4cbaa7",
+    "nanollm.workshop.protected_checks": "865fa41a0383513758dea05fddb1c482fb44170482abf80266f17990996a2d40",
+    "nanollm.workshop.protected_trials": "99a8980200d108218665a0656cfe9e5af23062a6cdee41a93bb824914c444195",
+    "nanollm.workshop.path_archive": "c0a997894472b1e5d15968427911d7de596f6dfbdf3662e45c07cf834e4b64d7",
+    "atompile.repair_paths": "8c8a0b3ab077e2ec59f71521aa2b19df58fb33868026b0686e3174b418f12805",
+    "atompile.repair_order": "1012086181f24152b42b1e4053d9ef6e5355e596a3b26f7fdc8f0de57fcdf024",
+    "atompile.repair_centering": "c9240ab9bd5bce6fd67ca54882bb0ff31258c1cbf1bae819889ee5f958474e4d",
+    "atompile.repair_checks": "f063b84b4d14f4f193119ff300479758680075f2f17c2de517ec6585b2363d05",
+    "atompile.repair_rounds": "ac5333453900149d8f38cd43e3d3b400a9165a09fc68ab00633ec5f8ed29b401",
+    "atompile.repair_series": "d19da3090794cf448dbdf0e8da65ef5f9c61e3e0c577783732b7173466b986ed",
+    "atompile.cut_candidates": "0939290b779ef5fd833efb0f8303fc5dc796c1193c91f3bd6417c5392e01c27b",
+    "nanollm.workshop.repair_checks": "dee22aac8a113299a9e08810e942ce6b9edfda6c6c76b784ec04ccbaefddf1dc",
+    "nanollm.workshop.repair_rounds": "011d94c552eec13575548a2138db6e4227db50b8af4be766ad244f384ab444fa",
+    "nanollm.workshop.repair_series": "d37af2b6d21a13e988a85875ae9d254eb1c677c33189acfe4a034682362ce25e",
+    "nanollm.workshop.neighbor_archive": "660710949e7bdb42b20873724ed2c6284f26c4bcf421a11b3e9fe13dae751597",
+    "atompile.neighbor_games": "47e3042be388b50433aa32085c8b3da32584ae79bfd283a79cd8c23a1bd5c68d",
+    "atompile.neighbor_contacts": "7b2966a5cc5fe15d109d6663c555ccc6e1fa8635eadca488add744db302a2793",
+    "atompile.neighbor_steps": "427b4b375b6d2aea2683c8fe4560dc289d7fbc3fcfb771a88523efa48d3df12a",
+    "atompile.neighbor_results": "c8d949863d22d9bef593554c1e48c44619959bc5b58eb542697daeccb2296344",
+    "atompile.neighbor_actions": "3e301bfb1efe402429b0a5288a560827dd6814fd8219fc3899b9b617877506ce",
+    "atompile.neighbor_panels": "c9b7b1bc6eb739d025c644b1eba85f7e5c4e2fc3022bd95d39afed3f88e9cf39",
+    "atompile.tooth_neighbors": "8d8886e88038e9e7944f017881380e90e13757d4ad0c954619791a3f8a6edc2f",
+    "nanollm.workshop.neighbor_contacts": "3bf064ac5927c61f445bc14acd4ecf69916ab82c893b89dcdcb6807b65d7969d",
+    "nanollm.workshop.neighbor_steps": "f80e6e7a58e356c1ef99e655dfcf2c84cdda0a36ee832304b234fc765254418a",
+    "nanollm.workshop.neighbor_players": "029889182513d44bf964247499edfa3fde563b04b9cd5ce6d685838c2731371e",
+    "nanollm.workshop.neighbor_loss": "86952c69453f564ee2915d651e5b56efbb765a5e1516a99d1e88bc2ad691afe8",
+    "nanollm.workshop.neighbor_fit": "b3103890a88ed1fc57922248a6b42b9c17e6810c0e2c80fd362685c9f252a2cf",
+    "nanollm.workshop.neighbor_trials": "fc2fa060803d7eedba2364130359516d264bd81a0381479348051445293d173d",
+    "nanollm.workshop.start_archive": "89b06ff9fd6746825678fabcfa208f3dfd46ba076a9ecd2d0e8fd9e1a6083dd7",
+    "atompile.start_repairs": "00b0042590afba9c5fe631e3cab5b3eb3e5828236454e23e6668e938cdb26494",
+    "atompile.launch_contact": "b9456d7a5ed12fc150b8125840d1cdde214c5e2b6d933a7a7c4fdc1c5f517506",
+    "atompile.launch_refinement": "e9d24f76810b3c82252b400b261810dccdefb39a5c435b19644ecd1f0645afeb",
+    "atompile.launch_results": "0f80a447bb5d0ba99ddb26cfbc633ae376e3da59d52907589142c1b9c2f601f6",
+    "atompile.launch_choices": "a9754acac503e018978c385727afde0e82393eb1603a8c3d480b8532d282fb73",
+    "atompile.pattern_choices": "043fe2e9e8e94792e22472eca5f6d6ef80719403d8b253c9e36ac5a915de2bfb",
+    "atompile.pattern_strategy": "bd97273b2ecb2e46e0cf0ca68629631229573742f8b609197444d7fe1e6f8cb1",
+    "atompile.launch_repair": "33b6c2062a5dce33587305cb5db21753f0f103d983f664b336b5e7c001d11d9d",
+    "atompile.motion_search": "ff80087a127a5fe3847a914aa5814aaa8ae15875e8f5741256f771e80dbfbc45",
+    "atompile.tooth_launches": "f8ffcfeec105758e86388046a745f016ea31d28f0a11904a149df42408fe9276",
+    "atompile.motion_trials": "4fbaa39ba3e124e47b3e564e2b10fd17732e88a592046f190f29c6baf13bea09",
+    "atompile.tooth_motion": "81696ec712a61eb201ffeffbad591c3d3c74f1eba27915556f2a3a85783fbd44",
+    "atompile.five_loads": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "atompile.brake": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+    "atompile.load_tables": "04fa083cc8ce41459402b1adc192628011d5d82b99b06e040a8301f0ea6f4028",
+    "atompile.limit_states": "9e8bc24861a0e317025a5d38f892820386702b3c63ebe1640f10d9b149536582",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "nanollm.workshop.launch_contact": "b3057e7f0cf6390e7420fc2c17814de8153fce520c489d03c1594e6e8e9002a7",
+    "nanollm.workshop.launch_refinement": "7a54425d60ea4f5e225a50bc0b2f73864e862464060479a4ff9ab9bd6b92c97b",
+    "nanollm.workshop.launch_players": "b79257d57e4834758831018c226522d8142a79aef91c437e3267c50d4e622f75",
+    "nanollm.workshop.launch_audit": "4dfa13d0c4a8a445bf4ea96cf4cd6320317be21acb7d987a6f974974ee9e11b7",
+    "nanollm.workshop.launch_fit": "b18e02d9d5362e2751df1224fe5ce8aa48945ec260d364a4cbe653d0a595963b",
+    "nanollm.workshop.launch_prefix": "d5466dbbca5ddcc49b789bcb89fbc385a204603b2e52f89fdb2a4b26c5efc029",
+    "nanollm.workshop.launch_screen": "406dd3a8c5a7fd1c89af903897e429db0a94071e58528d92f724780f5ea97af5",
+    "nanollm.workshop.motion_search": "ba06218d53e27c16d9b6d1b5f5da6e1a628d14a48457101690809908c19d1bb8",
+    "nanollm.workshop.indexed_candidates": "df118e444d865ab124af378e17ca00b42b1132bc378a06539b2de4b699afc3f1",
+    "nanollm.workshop.indexed_fields": "5379c9bd9670b71878d9c3dbe8e94cf4194750108b56b23ff942745f8fd5dac9",
+    "nanollm.workshop.motion_trials": "3a5239abb45aec2448ec727aa3e580a5fc4d2c4790ce6792d3024d360220a935",
+    "nanollm.workshop.tooth_motion": "38b44d8b1e27c682ff876fad204cc744e94157e3ef2b7753e43d9594e1de2cc2",
+    "nanollm.workshop.tooth_patterns": "c42f353c0e5d2d3381f613b9dcaa9fc5ea1e1f90be998edc3ccceb6229aa1b2f",
+    "nanollm.workshop.five_loads": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8",
+    "nanollm.workshop.small_rim_drive": "7b2e28ad5e109e03e71c8b43e1fa6941d4dc7ec5bd01a3fa33bc8f9ef2b5d02e",
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "nanollm.workshop.indexed_archive": "dc9b320c22ab87d009a2fee27e99fbf20fa4258015dbf9c1ccb85ad0149e1103",
+    "nanollm.workshop.limit_rows": "9c381999ec5398c18ae0224949def2afa19f7e3dcfe39a1ad473a60f2d4ba831",
+    "nanollm.workshop.signal_rows": "0676a1dc338ff9b93d2ff41ff1c80e562e1331bc918f8ef6d71767f68f4b76d6",
+    "nanollm.workshop.elastic_archive": "b2ad895ad4be0c0f8d4c1398f98d5bf8dfce4542e7cd13bc6e6c66fca4dd6c6b",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9"
+  },
+  "raw": {
+    "protected-training.json.gz": "5d7e275334a7b4ca6bccedf89fa8a2dcd72771a34e3c7c87f060ec2e1c39a540",
+    "protected-initial.json.gz": "52f2a045a80e4b2bad68790e76c946aabce9368357c1f1179c331ac49d0fe6dd",
+    "protected-choices.json.gz": "84967a231fcaac75d2d00760644a30dc23d24d1b1b84b9319376788c613ef2ee",
+    "protected-alternatives.json.gz": "10f8a14fbd73e7629d1b00b3686885782639e7f6e7f38e825b963691e3fbf672",
+    "protected-starts.json.gz": "42e383bfafea1592090947135affe8fea98cd83aabb7f1fd5aa4aeacddd1a631",
+    "protected-steps.json.gz": "ef74f87bd12c7675ab97212e277d71ff7aeb0f3a26ed95d9431a78e2bcc0af80",
+    "protected-direct.json.gz": "f4877fdb89646a18c975d9afd361d3a99323c5879a289b908ce08093b1aaad42",
+    "one-challenge-choices.json.gz": "715bf6bade2fbdd2ff7d4fd09203a843e61694d401f2a74bef98e5c40f6daf91",
+    "keep-every-pass.json.gz": "6925b0565a3557940063a0ed71f8256f493121e3bc46d6e06a2fb58f1e18ec5a",
+    "motion-search.json.gz": "dc961ec07b651ce034030f22d4d1565d1e54fdca1a87f739309d0c2057f9c1ab",
+    "launch-training.json.gz": "5bb39f552f96e8cef8d884e9ab01f29abed77ee9b1fbf6db970d61735277687f"
+  }
+}
