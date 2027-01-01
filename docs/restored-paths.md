@@ -1,0 +1,47 @@
+# Can we make a lighter gear by putting carbon back?
+
+[Move 42](trim-exchange.md) weighs 122,294.479 Da with its driver. Its worst measured twist at 1,070 pN nm was 39.704 millidegrees, close to the limit of 40. [Four Cuts](four-cuts.md) brought the mass under 122,000 Da, but none of its four nominations at that mass stayed within the twist limits in every direction.
+
+Try a different interior at **exactly 121,998.151 Da**. Take out five chains and use some of the saved material to fill a different opening. A short path across an opening might help more than the material we lost. The original tooth surfaces, hub and driver must stay the same.
+
+## Which drawings count?
+
+Use only the parent’s 20 removable chains and 77 paths that can fill openings. Every path has two to ten carbons. A pair of paths may neither overlap nor share a bond. Choose all six on Move 42 before changing anything. Delete exactly 24 more carbon atoms than we restore.
+
+Removing a chain of length `n` removes `2n − 1` carbon bonds. Each removal costs two hydrogens after capping, and each restoration returns two. The six edits together leave **24 fewer carbons, 8 fewer hydrogens and 44 fewer carbon bonds** than Move 42. This is the same formula as removing 24 carbons in four pieces.
+
+| Restored carbons | 2 | 4 | 5 | 6 | 7 | 8 | 10 | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Distinct carbon placements | 3,348 | 155 | 385 | 2,827 | 957 | 25,492 | 1,155 | 34,319 |
+
+The [geometry builder](../src/nanollm/workshop/restored_paths.py) rebuilds each body with all its hydrogen caps. It checks clearance, protected sites, carbon coordination, connectivity, and the shift of the center of mass in the plane of rotation. A shift above 0.05 Å fails. We retain the reason for excluding a placement. For each eligible body solve four spring problems and use the eight measured twists on Move 42 to calibrate the estimates.
+
+## What does a designer get to see?
+
+Use the [released GPT-OSS-120B players](bounded-chains.md). Each marker describes one addition or removal. For additions, estimate the gain by letting the new chain settle while holding the old carbon sites fixed. For removals, count the strain energy lost with that chain. We checked all 43 restoration estimates that have a counterpart in the original exchange calculation. The 20 removals retain their Four Cuts markers.
+
+The prior uses the visible estimate bin with a positive sign for restoration. The trained policies can add a bounded correction. Sum all six scores and maximize, breaking ties by the five ordered cut numbers followed by the restoration number. Score supervision, a fixed distribution of challenges, self-play and all nine individual seeds. Also test the original GPT-OSS model, the signed unrounded estimates and the prior alone. The full spring search can see how all six edits work together. It maximizes the worst estimated twist margin across eight loads. Missing spring solutions come last.
+
+## What would count as a win?
+
+The [primary test](../configs/restored-paths.json) gives the self-play ensemble **one proposal**. That drawing must pass all eight independent signed loads and releases at 1,070 pN nm. Use the [same single-step AIREBO tests](trim-service.md#two-different-tests) as Four Cuts. A pass requires a resolved equilibrium, no damage, 20–40 millidegrees of twist in the load direction, and recovery on unloading. Keep unresolved trials in the denominator. A success shared with the prior would leave the contribution of learning unclear.
+
+Freeze all nominations before new force tests. Compare the first four proposals from self-play, the prior and the full spring search. Separately give self-play, the prior and unrounded estimates 32 proposals each and let the spring model choose one from each set. Reuse a measurement when several methods submit the same drawing. Report each budget separately.
+
+These are changes inside one wheel. We test local deflection and return. Launching a machine, surviving a long run and building it would need separate evidence.
+
+## Reproduce the scan
+
+Use the [checkout environment](../AGENTS.md#checks) with the original machine inputs and a fresh work directory. The [scan](../scripts/workshop/restored_paths.py) checks the 97 distinct markers and verifies the complete action order. It builds a second copy of the inventory in reverse, including independent spring solutions. Each block has a digest so an interrupted scan can resume.
+
+```sh
+export PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+scan=scripts/workshop/restored_paths.py
+python "$scan" inputs
+for phase in measure repeat verify
+do
+    python "$scan" "$phase" --root runs/restored-paths
+done
+```
+
+To make the initial reports in a checkout without them, run `record` after `repeat` and before `verify`. The [reader](../src/atompile/restored_paths.py) validates the candidate order and checks every margin from the four stored stiffnesses. The two traversals on one Spark check repeatability. They share a solver and the same model of elasticity.

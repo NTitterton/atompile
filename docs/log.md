@@ -6047,3 +6047,7 @@ The self-play inspector puts an average 35.19% of its weight on the positive 3�
 ## 2027-01-01 · How much torque would the forecaster promise?
 
 [Torque Bids](torque-bids.md) holds back seven loads on four drawings seen at 1,070 pN nm. We fixed 224 signed forecasts to make, the bid rule and the comparison to logistic regression. The Spark reproduced all 16 historical contexts and checked all 112 new contexts with both next digits at each marker. Both question packets agreed across the source, wheel and AtomBench archive. The focused suite passed 128 tests with five awaiting results. Neither the training nor the new question record includes outcomes at these settings. Publish all bids before running new force paths. No chargeable compute.
+
+## 2027-01-01 · Can we use the saved carbon more effectively?
+
+[Restored Paths](restored-paths.md) keeps the Four Cuts mass and tests a new way to distribute material. We found 34,319 distinct proposals and recovered the 43 overlapping estimates for restoring carbon chains. Two Spark traversals of a 20-drawing preflight matched, with 11 rejected for imbalance and nine eligible. The tests passed 36 checks with one awaiting the complete inventory. We fixed the nomination budgets, signed load rules and baseline comparisons before the full geometry scan. No new load results informed this plan.

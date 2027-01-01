@@ -90,6 +90,8 @@ At exactly the same mass the spring search also passed six tests and returned ei
 
 In total **62 of 88** tests passed, 81 earned a return and 86 supplied a valid loaded twist. Reversing the order on the same Spark reproduced the complete [records](../reports/four-cuts.json.gz), including all 185 saved states. The [aggregated scores](../reports/four-cuts.json) preserve the code and input digests. These 11 nominations leave 196 eligible choices open. The [full comparison](all-cuts.md) keeps the original nominations fixed.
 
+[Can we do better by putting carbon back?](restored-paths.md) Remove five chains and restore a sixth at the same mass. Try 34,319 placements before balance and geometry checks.
+
 [How much torque can each of the four lightest drawings take?](tested-torque.md) Keep the mass constant and change the load. The follow-up checks eight torque levels with the same hub, signs and twist limits.
 
 ## Rebuild the list

@@ -1,0 +1,85 @@
+{
+  "version": "restored-paths-1",
+  "parent": "both-34-042",
+  "parent_mass_mDa": 122294479,
+  "mass_mDa": 121998151,
+  "net_loss": {
+    "carbon": 24,
+    "hydrogen": 8,
+    "carbon_bonds": 44
+  },
+  "nominal_pN_nm": 1070,
+  "remove": 5,
+  "restore": 1,
+  "available": [
+    20,
+    77
+  ],
+  "non_touching": 34319,
+  "composition": "Use the Move 42 inventory. Choose five distinct removable chains and one complete path from the available openings, all on the parent. Exclude shared sites and any carbon bond between two chosen paths, including the fill. In the same rebuild remove all five and restore the selected path, then replace hydrogen caps. The net carbon decrease must be exactly 24. Exclude any design rejected by the body checks. Other missing or failed computations earn zero.",
+  "test": "The lightest Four Cuts drawings meet the same formula. Ask whether reassigning material can yield a full eight-sign pass at that mass. Require a valid unloaded state, eight independent compliant loads and recovery after each. Use the original single-step service test. Do not substitute lower torque, a prepared equilibrium or a two-step path.",
+  "primary": "One proposal by the three-seed self-play policy must pass all eight tests at 1070 pN nm under 122000 Da. Count a shared win once for discovery. A tie with the prior does not establish a learned improvement.",
+  "players": [
+    "league",
+    "supervised",
+    "direct",
+    "base",
+    "prior",
+    "unrounded",
+    "springs"
+  ],
+  "weights": "33c331d38c7204455dfdb9337eadd09e14124f0774b694b4deb19ef708a20c88",
+  "seeds": [
+    2731503,
+    2731504,
+    2731505
+  ],
+  "policy": "Follow Four Cuts with the released Bounded Players anchors. Run one context per unique marker at batch one with both orders. Compare every repeated removal contrast exactly with the original logit pair. Keep the value of a restored chain positive in the spring prior. For each of six endpoint methods add six scores, then round the total times 1e8 to nearest integer with ties to even. For the spring search maximize the predicted worst margin across all eight signs on the rebuilt body, ranking missing results last. Resolve all ties by lexicographic order of the five removal indices, then the restoration index.",
+  "secondary": "Take the first nomination of every method, including individual seeds, then include ranks two through four for league, prior and springs. Record the best signed pass count and first complete solution at budgets one and four for those three. Separately take the best complete spring estimate among each of the first 32 placements of league, prior and unrounded. Report overlaps. Evaluate every unique proposal. Publish the choices before force testing.",
+  "shortlist": [
+    "league",
+    "prior",
+    "springs"
+  ],
+  "refine": [
+    "league",
+    "prior",
+    "unrounded"
+  ],
+  "budgets": [
+    1,
+    4
+  ],
+  "refinement": 32,
+  "scope": "The chains all belong to a shared parent, with a fixed driver, tooth surfaces and mass. This screens local deformation on a finite set. Successful loads would be separate from transmission, wear and fabrication. Historical Four Cuts data are development controls. No new All Cuts measurements may enter the scores.",
+  "engine": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+  "sources": {
+    "configs/four-cuts.json": "c36b3c9dabfce339ebb2cbfa8ddba1ae129d7ef34b2821ace8f42029cf59653e",
+    "reports/four-cuts-list.json": "868fd94e286ace94004283196531c07b7baaca5e5d4b70a340da84c4cda3595f",
+    "reports/four-cuts-choices.json": "5c45346b65e3a1922705857edaac30f1853a40e99244ef3811fbccaabf07da07",
+    "reports/four-cuts.json": "467247d0fab2779095a635b64e25e5b7790c8af34e4163d93c2cd47a2e5cb918",
+    "reports/four-cuts.json.gz": "6855a4155a721126bf7815a0c45dbfd5547c06a956def842b02e6d00da1f10b5",
+    "src/atompile/cut_load_test.py": "1a5ede1b9fdde68f6c3562a87a37b283ff2d927eee29707b5d357e6a2cd21629",
+    "src/atompile/all_cuts.py": "aeb3c7c6384e85c55cbf3bfa73c1d39563669d3a5d65a9bce714eeaa40080787",
+    "configs/all-cuts.json": "0758b2cfe4a2089c50137323eeda98af48c2ffae0aa3bf3356256d4a7d75bb70",
+    "src/atompile/trim_transfer.py": "33893efeed15ac94eaf6919a4da9f92f5ac8a18649d27262fca81f4355b4ad71",
+    "scripts/workshop/trim_transfer.py": "049a7af415124e59b5e140fa27fb4c5507eb38d950250d3d0c0ff398afc32fae",
+    "src/atompile/edge_trimming.py": "c620367c1204932dc1268ddf34cb5c45dd247a33d0e83ddeb7a3a70ca416c020",
+    "src/nanollm/workshop/body_response.py": "a25a67e85c122068962a6fbbc21cba2e51413cd1fc2ebd79d28461718398d64e",
+    "src/nanollm/workshop/sector_inputs.py": "536792abd94521f1b4c4dcbda77c54317cf43436a503c89156769a732b92fc14",
+    "src/nanollm/workshop/limited_package.py": "46afb5210cec590558b9d544236310c8bc6feb6faef18210dd88bb64c54f9915",
+    "src/nanollm/workshop/limited_player.py": "2e7d0bb3d84ee46ab5fb0d3d3f5b7a7a16cb6ff5cad47db8c94a595cd52a889b",
+    "src/nanollm/workshop/single_players.py": "4db7a92ecf02c008bdfccdb7a2d71176041d819b45a9ac1d4071046b3a002222",
+    "reports/bounded-players-export.json": "ff0de9c73891ee11dc5a4061144f9653f9456a70384b8283ac6c4f937ae20ff2",
+    "src/atompile/four_cuts.py": "2334ecd35d4d2d0364c765444e54d0c8ab0eae566d899279314986606f09d114",
+    "src/nanollm/workshop/four_cuts.py": "86fd13f9845b3de18e6d4684c094e3fc8aad384140fde7dd0153f6f377355d9f",
+    "src/nanollm/workshop/patches.py": "ea3978f18f921b1e66dc0d93903e603a415716753cf8e503f00201751d2c44a6",
+    "src/atompile/single_chains.py": "b79d9368fb1db3dfe80711a8ba4b99327bc1eec09d85134f1771bc9571d09e9a",
+    "src/atompile/bounded_chains.py": "dbc02358f54372ac45199fa7ac57fdf14fd149cffcecab3ac3a78c348c3f7f25",
+    "src/nanollm/workshop/cut_deletions.py": "2cedb118042ee231be438c44a813a39515fb25fd018648d7ebe04aa91127d8b9",
+    "src/atompile/cut_deletions.py": "3e8fce87f253a1aa53cbe54453c14b53acf321419c4522fc764d0fa024959cbe",
+    "src/nanollm/workshop/body_cuts.py": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "scripts/workshop/cut_load_test.py": "cac6d8e5f435f92420f5a0763906f071dbbfa0ea8afa798c83253864e12af38b",
+    "src/nanollm/workshop/load_paths.py": "f2f680b770bb60f5938657029b0255f8c9454e9915360e813296b8b8766a792d"
+  }
+}
