@@ -1,6 +1,10 @@
 # nanoLLM offline gallery
 
-Open [index.html](index.html) in a browser **from a local copy**. GitHub’s code viewer displays HTML source. [Get the 1.0.0 ZIP](https://github.com/NTitterton/atompile/releases/download/v1.0.0/gallery.zip) and extract the full archive, or build the portable site below. It runs without an account, model download or local server.
+[**Download the 37-page gallery**](https://github.com/NTitterton/atompile/releases/download/gallery-machines-20270101/gallery.zip) (43.29 MB). Extract the whole folder and open `index.html`. Compare the edited gears, replay measured starts and see how the trained models performed. [Verify the download](https://github.com/NTitterton/atompile/releases/download/gallery-machines-20270101/SHA256SUMS).
+
+For exact reproducibility, the preview uses [this source revision](https://github.com/NTitterton/atompile/tree/b681cc0e7393511316bb44123f050bcb664b9875). The [1.0.0 archive](https://github.com/NTitterton/atompile/releases/download/v1.0.0/gallery.zip) contains the original smaller collection.
+
+Open [index.html](index.html) in a browser **from a local copy**. GitHub’s code viewer displays HTML source. Use the latest preview above or build the portable site below. It runs without an account, model download or local server.
 
 - Choose **Inspect the gears**. Drag the assembly or focus it and use the arrow keys. Use + and − for zoom, then Home to reset.
 - Switch among Pair, Face, Slice and Teeth. A slice shows atom centers within 3.5 Å of the follower’s midplane. By element uses charcoal for carbon and white for hydrogen. The shaded spheres are drawing symbols. The scale bar measures distances in the plane of the screen.

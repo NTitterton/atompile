@@ -6859,3 +6859,7 @@ The public [event-results tables](https://huggingface.co/datasets/nicktitterton/
 ## 2027-01-01 · Ship the complete offline practice set
 
 The [gallery builder](../scripts/build_gallery.py) now includes all 37 pages. It adds the model comparison, both First Miss versions and the measured Cut Walk to the previous package. The Spark passed 49 targeted tests. Its offline browser loaded every page, followed the benchmark links, reconstructed 28 molecular downloads, checked 392 static grades and replayed the 50 stored launches in both renderers. The new menu fit at six widths from 320 to 1,360 pixels.
+
+## 2027-01-01 · A single download opens 37 local pages
+
+[Machines under load](https://github.com/NTitterton/atompile/releases/download/gallery-machines-20270101/gallery.zip) bundles the galleries, measured replays and model comparisons. The two builds of [the public source](https://github.com/NTitterton/atompile/tree/b681cc0e7393511316bb44123f050bcb664b9875) matched. The anonymous ZIP and checksum downloads matched locally. ZIP SHA-256 `d7dbf7b3834527a9763ce5938ed16fb7d8ff2cdf2b38d2a776a011e520c05907`. The stable release remains 1.0.0.
