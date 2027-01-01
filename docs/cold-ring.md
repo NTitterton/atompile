@@ -18,6 +18,22 @@ The [predictor](../src/atompile/ring_fit.py) gives each consecutive triple of te
 
 For development, fit on the first two panels and rank the third. Then fit the final tables on all three. These rankings estimate promising regions, with no guarantee of accuracy at the extremes. A [dynamic program](cut-order.md#close-the-ring) lists patterns in exact order of their integer scores over all 4,294,967,296 possibilities.
 
+## Do heavier cold weights help on past drawings?
+
+Among the One Inspection patterns, each row shows the best 1,024 as ranked by a fit on the earlier 2,560 families. These are 20 fs estimates. A higher cold weight found more starts from rest, at the expense of the other tests. All five lists included a wheel with 118 total successes.
+
+| Weight on cold | Mean cold of 32 | Mean other of 96 | Mean total of 128 | At least 116 |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 18.967 | 94.032 | **112.999** | 64 |
+| 1.25 | 19.045 | 93.902 | 112.947 | 63 |
+| 1.5 | 19.104 | 93.808 | 112.911 | 64 |
+| 2 | 19.279 | 93.604 | 112.883 | 66 |
+| 4 | **19.517** | 92.938 | 112.454 | 64 |
+
+The [final tables](../reports/ring-fit.json) use all 4,608 families. Across that bank **no pattern** passed both directions from rest under torque at opening 3, 6 or 9. This observation about the examples does not establish a physical limit.
+
+The best cold donor, `1212010132331220`, passed 24 cold and 94 other tests. It differs from the earlier direct winner, `3322010133222233`, at nine teeth. The donor and the winner both stay out of the new candidate lists. A new combination has to earn its own score.
+
 ## Spend the same motion budget twice
 
 | Step for each method | Drawings | Settings | Starts per drawing and setting |
