@@ -37,6 +37,9 @@ ASSETS = (
     "site/span.js",
     "site/span.css",
     "site/bridges.js",
+    "site/lineage.js",
+    "site/lineage.css",
+    "site/lineages.js",
     "site/restore.js",
     "site/restore.css",
     "site/supports.js",
@@ -60,6 +63,7 @@ PAGES = (
     "site/two-cuts.html",
     "site/repairs.html",
     "site/bridges.html",
+    "site/lineages.html",
     "examples/assembly/carbon-map.html",
     "examples/assembly/drives.html",
     "examples/assembly/learned.html",
@@ -112,6 +116,9 @@ Save the full assembly with XYZ or add individual bonds with JSON.
 Six cuts, two bridges opens bridges.html. Choose a mass, a method and one
 of eight directions to compare estimates with a force test. Save an image,
 XYZ coordinates or the JSON with bonds and measurements.
+A wheel evolves opens lineages.html. Trace an exchange history from the
+starting wheel. Pick a carbon layout to download its bonds and coordinates,
+or compare the spring estimates to the available force measurements.
 Follow one tooth after release opens returns.html. Switch between Loaded and Released.
 Choose Patch to see the same 169 atoms on five paths, or select Site to follow bonds.
 The CSV records the whole wheel in the state you see, including bare forces.

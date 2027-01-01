@@ -25,6 +25,8 @@ python atombench.pyz replay base
 python atombench.pyz verify
 ```
 
+[A wheel evolves](site/README.md#a-wheel-evolves) traces 3,072 carbon exchanges. Select a route to see how the supports changed through successive generations. Each visit has an image and coordinate export in `site/lineages.html`.
+
 [Six cuts, two bridges](site/README.md#six-cuts-two-bridges) shows the 30 gear proposals across three mass budgets. Compare elastic estimates with force tests and download the drawings or images in `site/bridges.html`.
 
 [Where should the carbon go?](site/README.md#where-should-the-carbon-go) Try 80 pairs of equal-mass repairs in `site/repairs.html`. Compare your picks with GPT-OSS, light up the carbons carrying the load and save any of the 640 assemblies.

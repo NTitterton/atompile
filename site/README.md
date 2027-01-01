@@ -113,6 +113,22 @@ python scripts/workshop/gallery_pairs.py verify \
 python scripts/check_repair_pairs.py
 ```
 
+## A wheel evolves
+
+[Open a lineage](lineages.html). The wheel starts from a Four Cuts design. See where the carbon moved, how the predicted twist changed and whether any of the selected designs passed every force test.
+
+* **Start** gives the four cut numbers. **Search** selects either a local elastic estimate or shuffled proposals. **Follow** selects a visit by generation, position in that generation and spring margin. The star marks the best eligible finalist by margin on that branch. Two visits can have the same geometry.
+* The slider traces the actual parents of this visit. It may pass through weaker intermediate wheels. The gray points are other evaluated wheels with a resolved margin. Use the endpoint list for any omitted failures. Click a dot to inspect that visit.
+* Choose **Since start** to see all changed sites, **Last move** for the current exchange, or **No marks** to inspect the wheel without the overlay. A ring marks a removed carbon and a blue dot marks a restored one. **Cut** and **Fill** locate the last exchange. Each frame represents a different design at the same pose.
+* The seven proposals from a start link to the tickets fixed before the signed simulation. A wheel without a force measurement is labeled as such. Use **Image** for your current camera view, **XYZ** for both parts at the reference pose, or **JSON** for the bonds, source hashes, route, spring record and any signed results.
+
+The [study](../docs/evolving-paths.md) describes the search and grading. The [build record](../reports/gallery-lineages.json) counts 3,072 visits and 2,447 distinct descendants. Use the following commands from the project root to reproduce the gallery and verify every visit’s atom, position and bond digest in an offline browser.
+
+```sh
+python scripts/workshop/gallery_lineages.py --result 9169b8f34a7b3244c897b08571503b8e39e6d2318a1b4f49c5f8647b3e92287c --verify
+python scripts/check_gallery_lineages.py
+```
+
 ## Six cuts, two bridges
 
 [Open the nominated drawings](bridges.html) and choose a pair mass. All three options are lighter than the starting pair at 122,294.479 Da. Compare how much of the mass saving survives the signed load tests.
@@ -178,7 +194,7 @@ For the contact gallery, compare the ZIP to its [published checksum](https://git
 
 To verify the original alignment preview, use the [published checksum](https://github.com/NTitterton/atompile/releases/download/gallery-20261231/SHA256SUMS). To reproduce it from source, use the [exact checkout](https://github.com/NTitterton/atompile/tree/3e62e47c40ef517032b363c55b2df6c59d341eb4) and pass `--revision 3e62e47c40ef517032b363c55b2df6c59d341eb4` to both commands.
 
-The [packager](../scripts/build_gallery.py) includes the main gallery, Two Cuts, the alignment, displacement, chain, release, shaft, repair and two-bridge comparisons, 20 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py`, `python scripts/check_deflection.py`, `python scripts/check_cut_gallery.py`, `python scripts/check_returns.py` and `python scripts/check_mounts.py`. Run `python scripts/check_repair_pairs.py` to check the eight-carbon menus. For the Two Bridges nominees run `python scripts/check_gallery_bridges.py`. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
+The [packager](../scripts/build_gallery.py) includes the main gallery, Two Cuts, the alignment, displacement, chain, release, shaft, repair, two-bridge and carbon lineage comparisons, 20 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py`, `python scripts/check_deflection.py`, `python scripts/check_cut_gallery.py`, `python scripts/check_returns.py` and `python scripts/check_mounts.py`. Run `python scripts/check_repair_pairs.py` to check the eight-carbon menus. For the Two Bridges nominees run `python scripts/check_gallery_bridges.py`. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
 
 ## Rebuild the drawings
 
@@ -191,7 +207,7 @@ python scripts/gallery_returns.py verify
 python scripts/gallery_mounts.py verify
 python -m pytest -q tests/test_gallery.py tests/test_build_gallery.py \
     tests/test_gallery_two_cuts.py tests/test_gallery_motion.py tests/test_gallery_repairs.py tests/test_gallery_alignment.py tests/test_gallery_deflection.py tests/test_gallery_cuts.py \
-    tests/test_gallery_returns.py tests/test_gallery_mounts.py tests/test_gallery_pairs.py tests/test_gallery_bridges.py
+    tests/test_gallery_returns.py tests/test_gallery_mounts.py tests/test_gallery_pairs.py tests/test_gallery_bridges.py tests/test_gallery_lineages.py
 ```
 
 The drawings derive from [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3) by Tom Moore. Retain the [MIT notice](../third_party/Diamond_Machine_Parts.LICENSE). New measurements and annotations © 2026 Nick Titterton, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code under [MIT](../LICENSE). Keep the [source terms](../NOTICE.md) with any copy.

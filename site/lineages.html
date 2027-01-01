@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Carbon lineages · nanoLLM</title>
+  <meta name="description" content="Follow carbon exchanges through the interior of a diamond gear, compare alternative shapes and inspect the simulated response.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="alignment.css">
+  <link rel="stylesheet" href="span.css">
+  <link rel="stylesheet" href="lineage.css">
+  <script defer src="machines.js"></script>
+  <script defer src="repairs.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="supports.js"></script>
+  <script defer src="carbon.js"></script>
+  <script defer src="lineages.js"></script>
+  <script defer src="lineage.js"></script>
+</head>
+<body>
+  <a class="skip" href="#experiment">Skip to the experiment</a>
+  <div hidden>
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="m8 10-5 0V5m.3 5A9 9 0 1 1 4 16"/></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 16c-4-.7-6-2-6-4 0-2.6 4.5-5 10-5s10 2.4 10 5-4.5 5-10 5m3-3-3 3 3 3"/><circle cx="12" cy="7" r="2.4" fill="currentColor"/></symbol>
+      <symbol id="mark" viewBox="0 0 36 36">
+        <g fill="currentColor" stroke="none">
+          <circle cx="18" cy="18" r="5.6"/>
+          <circle cx="18" cy="4.8" r="4.1"/><circle cx="18" cy="31.2" r="4.1"/>
+          <circle cx="6.57" cy="11.4" r="4.1"/><circle cx="29.43" cy="11.4" r="4.1"/>
+          <circle cx="6.57" cy="24.6" r="4.1"/><circle cx="29.43" cy="24.6" r="4.1"/>
+        </g>
+        <path d="M18 5v26M6.57 11.4l22.86 13.2M6.57 24.6l22.86-13.2" stroke-width="2.6"/>
+      </symbol>
+    </svg>
+  </div>
+  <header class="page cap">
+    <a href="index.html" class="brand" aria-label="nanoLLM home"><svg aria-hidden="true"><use href="#mark"/></svg>nanoLLM</a>
+    <a href="index.html#lineages" class="return"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg>Gallery</a>
+  </header>
+  <main class="page" id="experiment">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><i></i>Machine studies · Evolving Paths</p>
+        <h1>A wheel <em>evolves.</em></h1>
+      </div>
+      <p>Change the inside, one chain of carbon at a time. Keep the same teeth and mass. How much closer can the wheel get to the target twist?</p>
+    </div>
+    <noscript>Enable JavaScript to explore the gears or <a href="../docs/evolving-paths.md">read the study</a>.</noscript>
+    <p role="alert" id="problem" hidden></p>
+    <div id="lab" hidden>
+      <div class="choose">
+        <label>Start <select id="root"></select></label>
+        <label>Search <select id="arm"><option value="field">Elastic field</option><option value="shuffle">Shuffled</option></select></label>
+        <label>Follow <select id="target" aria-label="Choose an endpoint"></select></label>
+      </div>
+      <div class="assembly">
+        <figure>
+          <div class="scene">
+            <div class="frame" tabindex="0" role="group" aria-label="Rotate the carbon wheel" aria-describedby="help" id="wheel"></div>
+            <canvas id="projection" aria-hidden="true"></canvas>
+            <span id="wheelName"></span>
+            <div class="optics">
+              <button id="out" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+              <button id="in" aria-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              <button id="home" aria-label="Reset camera"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+            </div>
+            <span class="meter" id="scale"></span>
+            <select id="marks" aria-label="Carbon markers"><option value="since">Since start</option><option value="one">Last move</option><option value="none">No marks</option></select>
+          </div>
+          <figcaption>
+            <div class="key">
+              <span class="cuts">Removed</span><span class="adds">Restored</span>
+            </div>
+            <div class="aim" role="group" aria-label="View">
+              <button id="whole" aria-pressed="true">Wheel</button>
+              <button id="first" aria-pressed="false">Cut</button>
+              <button id="last" aria-pressed="false">Fill</button>
+            </div>
+          </figcaption>
+          <p id="help">Drag or use arrow keys to rotate. Press + or − to zoom, Home to reset. Markers show changes through the wheel. Zoom in on the cut or fill from the last move.</p>
+        </figure>
+
+
+        <section class="trail" aria-labelledby="step">
+          <div class="reads">
+            <h2 id="step">The route</h2>
+            <p id="where"></p>
+          </div>
+          <div class="walk">
+            <button id="back" aria-label="Previous step"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <input id="seek" type="range" min="0" value="0" step="1" aria-label="Exchange number">
+            <button id="next" aria-label="Next step"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <p id="edit" role="status"></p>
+          <div class="chartTitle"><strong>Spring margin</strong><span>millidegrees</span></div>
+          <canvas id="graph" role="img" aria-describedby="reading"></canvas>
+          <p id="reading" class="context"></p>
+          <p class="context">Follow the blue line or select another dot. The list above gives generation, visit within that generation and margin in mdeg. ★ marks the search winner.</p>
+          <div class="feedback"><span id="delta"></span><a href="#service" id="pass"></a></div>
+        </section>
+      </div>
+      <section class="insight" id="service" aria-labelledby="loads">
+        <div>
+          <p class="smallcap">Simulation · 1,070 pN nm</p>
+          <h2 id="loads">How far did it <em>twist?</em></h2>
+          <p id="observation"></p>
+          <p>Each load starts from rest. The wheel must twist 20–40 millidegrees along the applied torque, stay intact and recover after release. It needs all eight passes.</p>
+          <p class="context" id="controls"></p>
+        </div>
+        <div>
+          <table class="signed">
+            <caption>Twist in millidegrees</caption>
+            <thead><tr><th scope="col">Load</th><th scope="col">Spring</th><th scope="col">Force test</th><th scope="col">Result</th></tr></thead>
+            <tbody id="directions"></tbody>
+          </table>
+          <p class="context" id="limits"></p>
+        </div>
+      </section>
+      <section class="ballot" aria-labelledby="chosen">
+        <h2 id="chosen">Who chose which wheel?</h2>
+        <p id="tally"></p>
+        <p>Select a method to see how it reached its proposal. Methods can choose the same wheel.</p>
+        <table>
+          <thead><tr><th scope="col">Method</th><th scope="col">Wheel</th><th scope="col">Search</th><th scope="col">Step</th><th scope="col">Passed</th></tr></thead>
+          <tbody id="players"></tbody>
+        </table>
+      </section>
+
+      <section class="recreate" aria-labelledby="file">
+        <div>
+          <h2 id="file">Take the drawing</h2>
+          <p id="recipe"></p>
+          <p id="body"></p>
+        </div>
+        <div>
+          <div class="save">
+            <button id="png"><svg aria-hidden="true"><use href="#save"/></svg>Image</button>
+            <button id="xyz">XYZ</button><button id="json">JSON</button>
+          </div>
+          <p id="exported" role="status"></p>
+          <p>The image uses your current view. XYZ includes both gears at the reference pose. JSON adds the complete edit history, bonds, spring results and any force tests.</p>
+        </div>
+      </section>
+
+
+      <details>
+        <summary>How the wheels evolved</summary>
+        <p>The four start numbers identify paths cut from Move 42. Each exchange takes out a carbon chain and fills an opening with an equal number of carbons. An accepted edit keeps the mass, atom counts and number of carbon bonds fixed. The center of mass may shift at most 0.05 Å. Each descendant differs from Move 42 somewhere outside all 97 original paths.</p>
+        <p>The field search orders possible edits by estimating the twist after a local relaxation. The other search shuffles the proposals. Both then evaluate up to 32 distinct legal exchanges per round with a model of the full spring network. Up to four designs with the best worst-direction margins get to propose the next round.</p>
+        <p>The margin is the smallest distance to either edge of the 20–40 millidegree band across all eight spring estimates. Negative values mean at least one estimate falls outside the band. Only the selected wheels went on to the separate AIREBO force tests. Those simulations cannot establish sustained motion or ease of fabrication.</p>
+        <p>The field and shuffled choices each take the leading eligible wheel from their own search. The remaining selectors compare the leading seven wheels from each, including earlier generations. The GPT-OSS players see mass, torque and spring estimates. Read the <a href="../docs/evolving-paths.md">study</a>, <a href="../reports/evolving-search.json">search record</a> and <a href="../reports/evolving-paths.json">force results</a>.</p>
+      </details>
+    </div>
+  </main>
+  <footer class="page">
+    <a href="index.html">nanoLLM</a>
+    <a href="bridges.html">Six cuts, two bridges <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <p>Adapted from Tom Moore’s <a href="../NOTICE.md">Diamond Machine Parts</a>. Edits and results © Nick Titterton, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </footer>
+</body>
+</html>

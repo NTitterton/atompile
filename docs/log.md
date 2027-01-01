@@ -6539,3 +6539,7 @@ Among 10 candidates at 121,998.151 Da, `grown-032` led the signed test ranking w
 ## 2027-01-01 · Replay the 63 adapters and frozen model on public questions
 
 [Both traversals](direct-events.md#which-gpt-oss-decisions-changed) matched 380 full score digests, including all 128 launch logits for each proposed inspection. The response files retain the three relevant scores per inspection. All 13 submissions made identical direct torque bids. Their simulated grades follow separately.
+
+## 2027-01-01 · Follow a carbon chain through the search
+
+[A wheel evolves](../site/README.md#a-wheel-evolves) links every proposal to the drawing it came from. Inspect the last exchange, follow a different branch and compare the signed tests with the spring forecasts. The browser recovered all 3,072 visits on both renderers, checked all 28 nominations and opened the 30 pages of the portable gallery offline.

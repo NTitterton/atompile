@@ -172,6 +172,8 @@ Use `record` before `verify` for a new report. The [force runner](../scripts/wor
 
 A test counts even if it stops before producing a valid loaded state. On the earlier four starting wheels the grader reproduced 32 signed decisions from 66 saved states. The positive 2–6 load on `04, 07, 14, 15` stopped. It supplied neither a loaded state nor a release. The denominator includes this failure.
 
+[Follow the wheel in the gallery](../site/README.md#a-wheel-evolves) to inspect every visited drawing and the proposals selected for the load tests. Step back along the actual parents of a visit or choose a different one.
+
 ## Retrace an exchange
 
 The archive reader is ready. It needs the complete recorded search, ballots and load trials before release.

@@ -493,6 +493,7 @@ def test_offline(browser, root, data, film, software):
         assert page.locator('a[href="two-cuts.html"]').count() == 1
         assert page.locator('a[href="repairs.html"]').count() == 1
         assert page.locator('a[href="bridges.html"]').count() == 1
+        assert page.locator('a[href="lineages.html"]').count() == 1
         if not software:
             geometry(page, data, film)
             grading(page, data)
