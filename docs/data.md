@@ -510,7 +510,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 81 additional datasets and 29 experimental model releases. The Spark verified all 6,429 files, 21,298,679,253 bytes. These folders live under `artifacts/experiments`. The datasets occupy 18,968,049,927 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 82 additional datasets and 29 experimental model releases. The Spark verified all 6,472 files, 21,302,940,328 bytes. These folders live under `artifacts/experiments`. The datasets occupy 18,972,311,002 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -588,6 +588,7 @@ The [research index](../reports/experiments.json) covers 81 additional datasets 
 | [gear-inspections](one-inspection.md#inspect-a-gear-from-tables) | Review 98,304 single-tooth changes across 2,048 new drafts with launch checks and follow-up trials | [Try to catch a lost start](one-inspection.md#inspect-a-gear-from-tables) |
 | [shaft-trials](common-drive.md#reuse-the-matched-starts) | Compare four transmissions with matched speeds, motor, brake and start conditions | [Reconstruct launches and drive intervals](common-drive.md#reuse-the-matched-starts) |
 | [light-machines](light-drive.md#rebuild-all-126-gears) | Join 1,008 signed static loads to 224 matched starts on five light gears and two controls | [Rebuild all 126 gears](light-drive.md#rebuild-all-126-gears) |
+| [torque-levels](tested-torque.md#compare-the-torque-levels) | Compare 320 two-step load paths, including two starting shapes of one gear, and replay 26 bids per drawing | [Compare the two atomic states](tested-torque.md#compare-the-torque-levels) |
 | [startup-readings](sparse-feedback.md#follow-a-command-from-speed-to-work) | Read the speeds and replay the startup motor | [Follow one command](sparse-feedback.md#follow-a-command-from-speed-to-work) from shaft speeds to work |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |

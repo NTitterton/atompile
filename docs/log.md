@@ -6767,3 +6767,7 @@ The [four-gear bidding test](torque-bids.md#who-earned-the-most-torque) earned 7
 ## 2027-01-01 · The nine AtomBench events now have measured answer keys
 
 The current exercises grade all 9,024 prompts using the checkout, 1.0 wheel or released standalone archive. The same controlled answers produced the same scores through all three paths, with 94 tests passing. The [Torque Levels export](tested-torque.md#compare-the-torque-levels) separately reproduced 958 measured states, 34,048 readouts and the tie across four gears. Its 101 tests passed.
+
+## 2027-01-01 · Torque Levels is available for replay
+
+The anonymous [Torque Levels download](https://huggingface.co/datasets/nicktitterton/atompile/tree/torque-levels) reproduced all eleven audit fields on the Spark. It also reconstructed the two starting shapes and the original exercise prompts through selective table downloads. The archive suite passed 130 tests.

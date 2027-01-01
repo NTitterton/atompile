@@ -66,11 +66,11 @@ The new reader reproduced all 24 signed grades on the historical two-step paths.
 
 ## Compare the torque levels
 
-The reader is ready. The full tables will follow the two independent simulation passes on the Spark and the grading of the bids.
+[Torque Levels on Hugging Face](https://huggingface.co/datasets/nicktitterton/atompile/tree/torque-levels) contains 320 scored paths for four gear drawings, all 24 historical controls, two sets of atomic coordinates and forces, and the full record of the bids. Manifest SHA-256 [`5f1d1921633189927f8e74e7def92b1a739c89e6b52199556c5c58f20ae5da9a`](https://huggingface.co/datasets/nicktitterton/atompile/blob/265ac54ba3041e041c61182caede8e36d90f7c58/manifest.json).
 
 One gear, two shapes and one load show why the initial coordinates matter. The historical 1,070 pN nm trials on Original passed four of eight signs. Shifted passed six. It has identical bonds and mass. For **1,228 of 10,095 atoms**, the starting positions differ by more than 0.01 Å. Sixteen moved over 0.1 Å. The largest displacement, 0.168613 Å, belongs to a hydrogen atom at index 6,046 in zero-based follower order. These counts compare local positions directly with the hub fixed.
 
-After publication the following commands use a source checkout and the project environment. They request just the two atomic states and the 40 level summaries. The states store three positions in Å followed by three bare force components in eV/Å per atom. Only the Original and Shifted starting states have full arrays here.
+From a source checkout in the project environment, request just the two atomic states and the 40 level summaries. The states store three positions in Å followed by three bare force components in eV/Å per atom. Only the Original and Shifted starting states have full arrays here.
 
 ```sh
 export PYTHONPATH=src

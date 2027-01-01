@@ -235,6 +235,7 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [gear-inspections](https://huggingface.co/datasets/nicktitterton/atompile/tree/gear-inspections) | [Challenge one gear edit at a specific launch](docs/one-inspection.md#inspect-a-gear-from-tables) |
 | [shaft-trials](https://huggingface.co/datasets/nicktitterton/atompile/tree/shaft-trials) | [Compare four atomistic drawings under one brake](docs/common-drive.md#reuse-the-matched-starts) |
 | [light-machines](https://huggingface.co/datasets/nicktitterton/atompile/tree/light-machines) | [Compare signed static tests on 126 light gears with 224 matched starts on seven assemblies](docs/light-drive.md#rebuild-all-126-gears) |
+| [torque-levels](https://huggingface.co/datasets/nicktitterton/atompile/tree/torque-levels) | [Check 320 signed torque paths at a fixed mass, including a shifted initial condition](docs/tested-torque.md#compare-the-torque-levels) |
 | [startup-readings](https://huggingface.co/datasets/nicktitterton/atompile/tree/startup-readings) | [Try six speed readings](docs/sparse-feedback.md#follow-a-command-from-speed-to-work) and check the next torque |
 | [screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) | Inspect contact fields and approximate motions for ten gear pairs, 7.56 MB |
 | [cold-starts](https://huggingface.co/datasets/nicktitterton/atompile/tree/cold-starts) | Compare [4:1 drives](docs/bidirectional.md#could-the-same-drive-start-in-either-direction) on paired launches from rest, 4.84 MB |

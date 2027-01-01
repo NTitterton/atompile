@@ -7467,6 +7467,157 @@ def light_machines(folder, reports, record, receipt):
             raise ValueError("Changed trial counts")
 
 
+def torque_levels(folder, reports, record, receipt):
+    files = [
+        "cut-recipe.json",
+        "four-cuts-choices.json",
+        "four-cuts-list.json",
+        "four-cuts.json",
+        "load-steps.json",
+        "released-shape.json",
+        "rules-eight-signs.json",
+        "rules-released-shape.json",
+        "rules-second-rest.json",
+        "rules-tested-torque.json",
+        "rules-torque-bids.json",
+        "second-rest.json",
+        "sign-examples.json",
+        "sign-fit.json",
+        "sign-tokens.json",
+        "tested-torque.json",
+        "torque-bids-choices.json",
+        "torque-bids-questions.json",
+        "torque-bids.json",
+        "trim-service-plan.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k: digest(reports / k)
+        for k in [
+            "four-cuts.json.gz",
+            "load-steps.json.gz",
+            "released-shape.json.gz",
+            "second-rest.json.gz",
+            "tested-torque.json.gz",
+        ]
+    }
+    scripts = rebuild_digests("""
+        atompile.all_cuts
+        atompile.balanced_cuts
+        atompile.brake
+        atompile.cut_deletions
+        atompile.cut_load_test
+        atompile.cut_recipe
+        atompile.cut_replay
+        atompile.eight_signs
+        atompile.event_prompts
+        atompile.five_loads
+        atompile.four_cuts
+        atompile.gear_states
+        atompile.indexed_motion
+        atompile.limit_states
+        atompile.load_steps
+        atompile.load_tables
+        atompile.motion_search
+        atompile.motion_trials
+        atompile.released_shape
+        atompile.second_rest
+        atompile.service_loads
+        atompile.sign_choices
+        atompile.sign_models
+        atompile.sign_results
+        atompile.sign_review
+        atompile.tested_torque
+        atompile.tooth_launches
+        atompile.tooth_motion
+        atompile.tooth_patterns
+        atompile.tooth_recipe
+        atompile.torque_bids
+        atompile.torque_levels
+        atompile.torque_replay
+        atompile.whole_pattern
+        nanollm.workshop.body_archive
+        nanollm.workshop.body_cuts
+        nanollm.workshop.cut_archive
+        nanollm.workshop.elastic_archive
+        nanollm.workshop.five_loads
+        nanollm.workshop.four_cuts
+        nanollm.workshop.indexed_archive
+        nanollm.workshop.indexed_candidates
+        nanollm.workshop.indexed_fields
+        nanollm.workshop.indexed_motion
+        nanollm.workshop.indexed_refinement
+        nanollm.workshop.limit_rows
+        nanollm.workshop.mixed_teeth
+        nanollm.workshop.motion_search
+        nanollm.workshop.motion_trials
+        nanollm.workshop.pattern_teacher
+        nanollm.workshop.signal_rows
+        nanollm.workshop.small_rim_drive
+        nanollm.workshop.tooth_motion
+        nanollm.workshop.tooth_patterns
+    """)
+    proof = read(reports / "torque-levels-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/torque_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/torque-levels.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong torque-levels sources or run identity")
+
+    from atompile import torque_replay as study
+
+    d = {k: read(paths[v + ".json"]) for k, v in study.m.PLANS.items()}
+    pins = {k: sources[v + ".json"] for k, v in study.m.PLANS.items()}
+    study.require(d, pins)
+    if any(
+        raw[name + ".json.gz"] != d[key]["raw"]
+        for key, name in (
+            ("four", "four-cuts"),
+            ("steps", "load-steps"),
+            ("released", "released-shape"),
+            ("second", "second-rest"),
+            ("forces", "tested-torque"),
+        )
+    ):
+        raise ValueError("Different Torque Levels trajectories")
+    summary = study.overview(d)
+    counts = study.m.SIZES
+    if (
+        proof != dict(**base, dataset=receipt["sha256"], counts=counts, **summary)
+        or summary["drawings"] != 4
+        or summary["origins"] != 5
+        or summary["scores"] != counts["readouts"]["test"] * 16
+        or summary["offers"] != counts["bids"]["test"]
+        or summary["signed"] != counts["loads"]["test"]
+        or summary["checked"] != counts["paths"]["history"]
+        or summary["advantage_pN_nm"] != 0
+    ):
+        raise ValueError("Different Torque Levels counts or payments")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -7491,6 +7642,7 @@ def index(root, reports):
         "gear-inspections": read(reports / "gear-inspections-dataset.json"),
         "shaft-trials": read(reports / "shaft-trials-dataset.json"),
         "light-machines": read(reports / "light-machines-dataset.json"),
+        "torque-levels": read(reports / "torque-levels-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -7677,6 +7829,7 @@ def index(root, reports):
     light_machines(
         root / "light-machines", reports, records["light-machines"], out["light-machines"]
     )
+    torque_levels(root / "torque-levels", reports, records["torque-levels"], out["torque-levels"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

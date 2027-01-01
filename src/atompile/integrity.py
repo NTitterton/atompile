@@ -36,6 +36,7 @@ SUPPLEMENTS = (
     "gear-inspections",
     "shaft-trials",
     "light-machines",
+    "torque-levels",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",
