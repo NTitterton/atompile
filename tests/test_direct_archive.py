@@ -80,3 +80,21 @@ def test_shortlist_ties():
         a.recover(bytes([1, 2, 6]) + data[3:], okay)
     with pytest.raises(ValueError):
         a.shortened(scores, np.zeros_like(okay))
+
+
+def test_portable_probabilities(monkeypatch):
+    """A different last bit of exp must not propagate into a submitted answer."""
+    k = "support_repair"
+    x = np.arange(16, dtype=np.float32).reshape(4, 1, 4)
+    rows = [{}] * 4
+    packet = a.compress(k, rows, ["base"], {"base": x})
+    expected = a.d.decode(k, rows, x)
+    assert expected.shape == (4, 4)
+    monkeypatch.setattr(a.d, "decode", lambda *args: np.nextafter(expected, 1.0))
+    portable, _ = a.unpack(k, rows, ["base"], packet)
+    assert expected.tobytes() == portable["base"].tobytes()
+    packet["base"]["votes"] = base64.b64encode((expected + 0.001).astype("<f8").tobytes()).decode(
+        "ascii"
+    )
+    with pytest.raises(ValueError, match="probability"):
+        a.unpack(k, rows, ["base"], packet)

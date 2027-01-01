@@ -92,3 +92,19 @@ Use `--count 1` with `first` or `repeat` to finish one more block before stoppin
 The [archive reader](../src/atompile/direct_players.py) recovers individual responses, votes and legal start masks. Inspect Test has 98,304 choices, with 128 possible scores each. It retains the winner and runner-up among the original passes and the unrestricted winner for every move, along with those three scores. You can audit how often the legality check changed an action. Recomputing the full distribution over starts requires the checkpoint. The other eight events keep all their decision logits, including the losing options.
 
 A complete synthetic trial on the Spark checked both traversal orders with the released prompts. It reconstructed all 117,312 GPT-OSS response rows, including votes, and 9,024 Inkling responses. These counts test the archive format. They provide no evidence of model quality.
+
+## Compare your model on the same drafts
+
+Use the [event runner](../examples/benchmark/README.md#collect-a-run) to record your model’s answers. When the direct model reports and the task’s answer key are available, the [comparison script](../examples/benchmark/grade_direct.py) reads your local run and calls the task’s original scorer. It sends no data to an inference service.
+
+```sh
+grader=examples/benchmark/grade_direct.py
+python "$grader" compare runs/my-entry
+python "$grader" compare runs/my-entry --player base
+python "$grader" compare runs/my-entry --model inkling
+python "$grader" answers inspect-design --player supervised > supervised.jsonl
+```
+
+The default comparison is the self-play ensemble. In the two launch design tasks, `gained` counts drafts **your model alone wins** and `lost` counts drafts only the reference wins. A missed or invalid move earns no win. The net gain equals your total wins minus the reference wins. The paired test uses only the drafts with different win indicators. Set `--player` to one seed such as `league-2731504` for Inspect Design. On Inkling only `base` is available.
+
+The reader keeps the original submitted float64 probabilities alongside the float32 logits. The two Spark passes must match on both. This lets another computer export the exact same JSON even when its exponential function differs in the last bit. The reader checks probabilities against the softmax within eight times float64 machine epsilon in relative error and verifies the SHA-256 of each reconstructed answer file. The integer votes require exact agreement.

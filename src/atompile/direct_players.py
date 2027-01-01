@@ -184,6 +184,11 @@ def compress(split, rows, players, scores):
         data = shortened(x, mask) if split == "inspect_test" else raw(x)
         decoded = base64.b64encode(data).decode("ascii")
         packed[k] = dict(sha256=sha, values=decoded)
+        # libm implementations can differ in the last bit of exp(). Keep the
+        # submitted float64 values too, so portable readers emit identical JSON.
+        if d.e.definition(split).field in d.PROB:
+            probabilities = d.decode(split, rows, x).astype("<f8", copy=False)
+            packed[k]["votes"] = base64.b64encode(probabilities.tobytes()).decode("ascii")
     return packed
 
 
@@ -194,7 +199,10 @@ def unpack(split, rows, players, packed):
     shifts = {}
     for key in players:
         src = packed[key]
-        if set(src) != {"sha256", "values"} or type(src["values"]) is not str:
+        fields = {"sha256", "values"}
+        if d.e.definition(split).field in d.PROB:
+            fields.add("votes")
+        if set(src) != fields or not all(type(v) is str for v in src.values()):
             raise ValueError("Changed score record")
         sha = pin(src["sha256"])
         data = base64.b64decode(src["values"], validate=True)
@@ -206,7 +214,18 @@ def unpack(split, rows, players, packed):
             if hashlib.sha256(data).hexdigest() != sha:
                 raise ValueError("Wrong direct score hash")
             v = np.frombuffer(data, dtype="<f4").reshape(d.shape(split, len(rows)))
-            out[key] = d.decode(split, rows, v)
+            choice = d.decode(split, rows, v)
+            if "votes" in src:
+                buf = base64.b64decode(src["votes"], validate=True)
+                issued = np.frombuffer(buf, dtype="<f8").reshape(choice.shape)
+                if (
+                    not np.allclose(issued, choice, rtol=8 * np.finfo(float).eps, atol=0.0)
+                    or (issued < 0).any()
+                    or (issued > 1).any()
+                ):
+                    raise ValueError("Submitted probability disagrees with its logits")
+                choice = issued
+            out[key] = choice
     return out, shifts
 
 

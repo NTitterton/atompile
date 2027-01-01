@@ -6203,3 +6203,7 @@ Both pinned tokenizers reproduced 9,024 complete input strings and 6,308 represe
 ## 2027-01-01 · Archive each decision on the common prompts
 
 The Spark reconstructed all 126,336 synthetic response rows in both block orders, including the three-seed votes. It validated all 24 layer layouts for the optional Inkling comparison and identified 28 earlier questions for its numerical check. The test suite gave 131 passes with nine checks deferred until the weights, predictions and outcomes are available. No new model score is claimed. Clarified that the earlier format test used response normalization.
+
+## 2027-01-01 · Preserve exact submissions across math libraries
+
+The direct model reader stores float64 vote probabilities alongside all their original logits. A test changed the local exponential result by one representable step and recovered identical submission bytes. A larger change failed. The comparison tool uses the original graders and independently checks strict wins as set inclusions on 128 launch states. Both synthetic traversals recovered 126,336 answers. The Spark gave 146 passes and ten skips pending training, predictions and locked results.
