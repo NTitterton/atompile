@@ -1,0 +1,95 @@
+{
+  "model": "d3170fd6b5e3022415bd64d47302bf90ca53404f389c67d57205081f18933284",
+  "choices": [
+    "53ca0929b561c2a8fcc3875c3c587824b5598958ec04db29b24d9736fc3c2adc",
+    "c79a2063ccf550d71e39e9cf06add4532bbc54eadf7775edaeb5ef2ab6368f8a",
+    "4f115667c3072e0a86c62f3dd14e79a307915be72095807444d0f643141f8edc"
+  ],
+  "cases": {
+    "observed-0": {
+      "prefix": "1256c87f59dda9da7e3b49fe56638c42e5de14a16cb2ccbfefdb51a84f4229d9",
+      "inputs": "f6ab478d5e5f69a191ee1bc60a56fcc184eb60923d961fceb9e7dfb9a91875b9",
+      "questions": 512
+    },
+    "fixed-0": {
+      "prefix": "1256c87f59dda9da7e3b49fe56638c42e5de14a16cb2ccbfefdb51a84f4229d9",
+      "inputs": "f6ab478d5e5f69a191ee1bc60a56fcc184eb60923d961fceb9e7dfb9a91875b9",
+      "questions": 512
+    },
+    "observed-1": {
+      "prefix": "765487da667da335b8bfb2bb7441e548948f46826171bb8385d80c143aa0c6df",
+      "inputs": "9e547c72fbe226885ac74efd040b78399fad1637fa1d9c6460267030da0182da",
+      "questions": 512
+    },
+    "fixed-1": {
+      "prefix": "765487da667da335b8bfb2bb7441e548948f46826171bb8385d80c143aa0c6df",
+      "inputs": "9e547c72fbe226885ac74efd040b78399fad1637fa1d9c6460267030da0182da",
+      "questions": 512
+    },
+    "observed-2": {
+      "prefix": "60825acbee824b64cc67d8498225a6019e268baa409e6151ed685bbd5b57b292",
+      "inputs": "31dc1bcbba86e9f51fed468f1884dccf4c7e9f6efad39496640a0d126c9c0347",
+      "questions": 512
+    },
+    "fixed-2": {
+      "prefix": "60825acbee824b64cc67d8498225a6019e268baa409e6151ed685bbd5b57b292",
+      "inputs": "31dc1bcbba86e9f51fed468f1884dccf4c7e9f6efad39496640a0d126c9c0347",
+      "questions": 512
+    },
+    "observed-3": {
+      "prefix": "0fe8fa6561e03dcb0c837c69824371c52e76689595f812139ad31e6e160af874",
+      "inputs": "b863d6dae2e4d8e07b725952894349ea71797d043b4e816faed47a66fa11d533",
+      "questions": 512
+    },
+    "fixed-3": {
+      "prefix": "0fe8fa6561e03dcb0c837c69824371c52e76689595f812139ad31e6e160af874",
+      "inputs": "b863d6dae2e4d8e07b725952894349ea71797d043b4e816faed47a66fa11d533",
+      "questions": 512
+    },
+    "shifted-0": {
+      "prefix": "fbaaf36c9ea3ba02631aee4c1d50e9742f6eace1ff0af9ebfb7c3496320e522d",
+      "inputs": "a5d76b03f2c024f093307779842489653ede3e01f3007969e2533adf1fda265f",
+      "questions": 512
+    },
+    "shifted-1": {
+      "prefix": "8e90d34f8f5c7184d3fb8eef631559f825898e0790599e606b9dc5eb0510ff50",
+      "inputs": "5ae269726262d42492d1006bd27d275334c6f35e8d498ab27cc3486c96196521",
+      "questions": 512
+    },
+    "shifted-2": {
+      "prefix": "0def8dc7aa0500ea9c36544dde7fab4fe025c9ff7453dc0567bd0c3e4bad20c1",
+      "inputs": "cf7da9f1cbad2d1864976ecd577987cdf54efb2c936cad82528974c4381e774d",
+      "questions": 512
+    },
+    "shifted-3": {
+      "prefix": "cc07f61e45dbf658a09963026cc4b3f5381702a15bd8dae7fe0c95c68748e840",
+      "inputs": "9bfd582514aeb7f12040f2c4d6cae3b5f2e41f2af05e004a2d162c4cd1045ebd",
+      "questions": 512
+    },
+    "explicit-0": {
+      "prefix": "dcfbc3a4ed30b08a8893df9c0605712d21e152272bdea08db73c5dca50a69d36",
+      "inputs": "fb741c3bd511d84f3f987ead7fca6fc8e3657dc222a702a0616e6e3bd60446af",
+      "questions": 512
+    },
+    "explicit-1": {
+      "prefix": "d2db2fd7516f0309e8f2086d50a6cf4fabaa18a2ecbda0904cdb222cb813c70c",
+      "inputs": "f856f0657c34e7fce7ad074cbc549122bf55b251a2dbdb20d64aba8adfdc70a7",
+      "questions": 512
+    },
+    "explicit-2": {
+      "prefix": "4f91eff21e7c7585d46c324bd6e8ccce85956a7defe18ce0d9f8bea2f1f069b1",
+      "inputs": "77f78411cc7b72e419b51f8f09a2b4eb0face6448f46bff1d4b96c7cda53ca09",
+      "questions": 512
+    },
+    "explicit-3": {
+      "prefix": "015145fff0e66e0c202fe71781a0015dc52e7f23c653695e2e6e17c27974e596",
+      "inputs": "965fb4659d3ff4b513bc912bf2ef5eb089d8f7f8af523c8b3257dbaa2067b100",
+      "questions": 512
+    }
+  },
+  "predictions": 88064,
+  "logits": 4669440,
+  "example": "adf28f300249af91591fc4bba1e6dc09b5254b38e50543210530033e91e7f370",
+  "package": "df5f6f17146d7739f1fd55d595f238b8163a51fc9a5bd5fa835ac7be2b126bbb",
+  "script": "7cdd6ea829cd4032f7bbd75a5d72a9b586fad0ab538c62c6929afc4086122a60"
+}

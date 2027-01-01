@@ -6179,3 +6179,7 @@ The Spark verified all 1,696 encoded rows, including ten repeats at zero trainin
 ## 2027-01-01 · Keep the full program inventory next to measured examples
 
 The three lists of path indices took 1,064,425 compressed Parquet bytes in a Spark memory test. All 2,424,022 programs survived the round trip in order. An index supplies a possible drawing, and a separate table records geometry verdicts. The public study still needs its choices and measurements. The tests passed 69 checks with two deferred, then four archive checks with one deferred after adding the shared schema dependency.
+
+## 2027-01-01 · Replay Preserve Players from the packaged weights
+
+Both GPU traversals recovered 4,669,440 scores for 88,064 predictions using the frozen GPT-OSS-120B model and fifteen adapters on the Spark. The table audit covered 106,496 predictions when including the older centered comparisons. The model archive has 83 files and 66,367,788 bytes. The Spark passed 81 tests. One snapshot test awaits the public download.
