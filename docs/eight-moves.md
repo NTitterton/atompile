@@ -117,3 +117,7 @@ There are 1,280 integrations per distinct selection per traversal. Each of 16 op
 ## Try a new policy
 
 [Play one drawing or submit all 120](../examples/benchmark/README.md#eight-moves). The example takes earlier answers and prints the next prompt. It can also ask all eight questions against the unchanged starting wheel. Neither route opens a score file.
+
+## Trace one player’s decisions
+
+The [Rim Replays reader](rim-replays.md#replay-a-wheel) separates the blind schedules from the prompts, raw model scores, paths and motor measurements. Use the 16-digit wheel strings to join repeated appearances of a drawing.

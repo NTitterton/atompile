@@ -6991,3 +6991,7 @@ Trained both roles for 5,040 updates on the Spark. All 18 adapters reloaded and 
 ## 2027-01-01 · Shared wheel snapshots
 
 The offline camera accepts the exercise name when exporting PNG files. Both renderers reproduced the blind editor checks on the Spark, including 1,200 answers and three exports. A separate synthetic test walked 8,640 frames in each renderer for the planned Eight Moves replay. The synthetic data stay out of the distribution.
+
+## 2027-01-01 · A reader for whole-rim trajectories
+
+[Rim Replays](rim-replays.md) keeps prompts, edits, measurements and the blind problems in separate tables. On the Spark a synthetic exercise went through all 7,680 decisions and round-tripped the tables through Parquet. The reader recovered the original 1,280 reference launches exactly. Of 83 focused checks, 82 passed and one awaits the separate Two Cuts finalists. Eight Moves has no measured test scores yet.
