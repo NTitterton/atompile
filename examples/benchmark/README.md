@@ -91,6 +91,18 @@ Pick which signed load to test first on each gear. [Export 196 prompts and 88 hi
 
 [Take three turns](../../docs/cut-walk.md#give-another-model-a-turn) with the [host script](cut_walk.py). Exchange one carbon path at a time while keeping the same mass. Each observation includes the results so far and the legal next drawings. Test the interface with synthetic pass bits or export the 196-drawing catalog without answers.
 
+## Compare two players offline
+
+Save [models.html](models.html) and open it in a browser. The page contains results from all nine tasks, including the 2,048 Inspect Design and 2,048 Preserve drawings. It needs no server or model weights. It reveals test answers, so finish a blind attempt first.
+
+Select any two players, then choose **Only A**, **Only B**, **Both** or **Neither**. Use the arrows to move between drawings. Pick a start to compare how each edit affected it. You can export the 2,048 decisions for an event or the scores for all nine. The [study](../../docs/direct-events.md#what-did-the-public-questions-measure) explains how to read the scores and their units.
+
+To verify the [recorded build](../../reports/model-board.json), run this from the repository root in the CPU environment. It checks all submissions and rebuilds the page in memory.
+
+```sh
+PYTHONPATH=.:src python scripts/workshop/model_board.py --report fd7353e74ace3efc559c9b82033997decd2748744bbad0752401fcae6bb0d08c
+```
+
 ## Run the nine additional tasks
 
 Start with four bids. Use the [event runner](events.py) in the current checkout alongside the AtomBench 1.0 library. It calls a user-supplied adapter once per prompt. The host keeps the ordering, checks the files and applies the original graders. No hosted service or account is required.

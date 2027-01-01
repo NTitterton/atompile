@@ -12,6 +12,8 @@ The other eight events address different questions. Report each in its original 
 
 ## What did the public questions measure?
 
+[Open the model comparison](../examples/benchmark/models.html) locally to see which individual starts each repair gained and lost. Try **Only A** and **Only B** to step through the 12 cases that decided the main comparison. Change the players to compare any of the 14 submissions for that event. The [rebuild instructions](../examples/benchmark/README.md#compare-two-players-offline) reproduce the [page digest](../reports/model-board.json).
+
 **The self-play vote repaired 67 drafts. Frozen GPT-OSS repaired 71.** On 63 drafts both earned a strict win. Self-play gained four wins and lost eight, a net change of −4 in 2,048 attempts. The exact two-sided sign test on the 12 disagreements gives *p* = 0.3877. The edits differed on 201 drafts. There is little evidence of an advantage for either player here.
 
 The [full results](../reports/direct-events.json) cover 126 submissions and 126,336 replies. All were valid under the constrained choice rules. The first two columns of scores use the frozen models. Each remaining column combines three GPT-OSS training seeds using the rule for that event. Higher is better except on Sign Forecast.

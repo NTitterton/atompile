@@ -6839,3 +6839,7 @@ The [frozen Inkling run](direct-events.md#inkling-on-the-same-questions) matched
 ## 2027-01-01 · Two frozen models and three kinds of training on the same questions
 
 After both archives were fixed, both scoring passes reproduced the same [nine-event report](../reports/direct-events.json). On 2,048 public Inspect Design drafts, the self-play vote gained four wins and lost eight against frozen GPT-OSS, with 63 in common. Inkling earned 50. Across 98,304 proposed edits, supervision caught 7,083 failures compared with 1,015 for self-play. The [comparison](direct-events.md#what-did-the-public-questions-measure) uses each event’s own units. The Spark checks passed 157 tests with one optional interpreter check skipped. All seven compact model checks passed separately with the interpreter enabled.
+
+## 2027-01-01 · Compare any two model submissions offline
+
+The [offline comparison](../examples/benchmark/README.md#compare-two-players-offline) contains 126 measured scores and all 4,096 design decisions per player. Two independent renders produced the same 1,090,758 bytes. With networking disabled, the Spark browser checked 392 ordered comparisons across two design tasks, both draft exports, score downloads and 12 layout widths. The public files passed 72 targeted tests.
