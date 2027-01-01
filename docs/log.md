@@ -6307,3 +6307,7 @@ The Torque Levels reader checked all 24 prior paths on the Spark. The same wheel
 ## 2027-01-01 · Which test would you run first?
 
 The offline First Miss exercise includes all 196 verified drawings and 6,860 frozen orders without the new outcomes. Only three first choices differ between spring margin and the self-play ensemble. Chromium reproduced the 35 canonical submissions, saved and reloaded an edited order and checked all eight views, 23 viewport widths and 12 touch sizes. A separate in-memory fixture checked the stopping rule. The Spark passed 91 tests and skipped five pending results.
+
+## 2027-01-01 · A second check on the Ring 94 launch
+
+The drive comparison paused at position 0. We reproduced all 64 short starts twice on the Spark and evaluated both work calculations on each trajectory. Seventeen signed work values differed by at most 7.11 × 10⁻¹⁵ eV. All trajectories, acceptance decisions and credits agreed. The confirmation now checks the exact per-command record against a pinned short run. The 354 saved groups keep their original simulation identity and must pass both traversals. Calibration and scoring are unchanged.

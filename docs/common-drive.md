@@ -72,13 +72,13 @@ done
 
 This repeats all 2,496 starts in reverse group and direction order on the same host. Each traversal can use up to 335,462,400 integration steps plus 41,932,800 steps to generate the startup commands. The command generator and the final integration must agree on every step through handoff or an earlier stop. The solver preserves the full and abbreviated trace hashes, sampled speeds, motion under each motor command and the interval accounts. The scorer reconstructs the commands, impulse, work, changes in stored energy, interval joins and grades.
 
-Publish the SHA-256 of `reports/common-drive-mounts.json` before starting confirmation. Pass that value as `--choice` to the [confirmation runner](../scripts/workshop/drive_confirmation.py) for the same five stages.
+Publish the SHA-256 of `reports/common-drive-mounts.json` before starting confirmation. Pass that value as `--choice` to the [confirmation runner](../scripts/workshop/drive_verified.py) for the same five stages. The checkout includes the [paired startup controls](#why-we-replayed-64-additional-controls) required by the runner.
 
 ```sh
 CHOICE=ae0df81acdfdbf331b2f38bbdae7c53dd8479af8dd4500d9a53385a7ca3a1197
 for stage in measure repeat record verify check
 do
-    python scripts/workshop/drive_confirmation.py "$stage" --root runs/common-drive --choice "$CHOICE" --workers 5
+    python scripts/workshop/drive_verified.py "$stage" --root runs/common-drive --choice "$CHOICE" --workers 5
 done
 ```
 
@@ -93,6 +93,18 @@ Two intact wheels at positions 6 and 7 under the 5 fs step exposed a rounding is
 The [recorder](../src/nanollm/transmission/torque.py) computes `(kinetic change + final contact) − initial contact`. The [original grader](../src/atompile/angle_tolerance.py) uses `kinetic change + (final contact − initial contact)`. The [new check](../src/atompile/drive_balance.py) requires an exact match to the saved arithmetic, bounds the rounding difference and recomputes the two ratios using the grader's order on a separate copy. It stops if this changes the energy decision. The grader still checks the work, endpoints, balance and every other acceptance condition. Stored readings stay in recorder order.
 
 We kept the calibration, placements and cutoffs fixed. The first 15 completed confirmation groups from the interrupted run stay outside the published sample. Both traversals of every group start fresh in `confirm-balance`. [Regression tests](../tests/test_drive_balance.py) exercise the two original discrepancies, altered readings and a synthetic threshold crossing.
+
+### Why we replayed 64 additional controls
+
+A later check stopped at Ring 94, position 0 at 5 fs. At this mounting the three-interval run must reproduce a previous one-interval run. The original [constant-torque reader](../src/nanollm/transmission/torque.py) multiplies torque by net angle. The [command reader](../src/nanollm/transmission/governor.py) sums torque times each increment, even under constant torque. The two readers also group the kinetic and contact terms differently. On the forward start they reported 38.52145314318506 and 38.52145314318507 eV of net work from the same motion.
+
+We reran all 16 positions, two directions and both grids under constant torque. The [paired calculation](../scripts/workshop/drive_prefixes.py) applies both readers to each short trajectory. It requires exact reproduction of each historical record, including the motion hash. All 64 controls repeated in reverse order on the same Spark. Of these, 17 differed in signed work and 37 in the residual. The largest absolute differences were 7.11 × 10⁻¹⁵ eV in work and 7.22 × 10⁻¹⁵ eV in the residual. No launch changed its decision, positive work, load work or credit.
+
+The [control report](../reports/drive-prefixes.json) gives the paired hashes and each changed number. The [verifier](../scripts/workshop/drive_verified.py) pins this report, checks both energy balances, then requires each long start to match its exact short command record. It only substitutes these expectations for the 64 Ring 94 constant-torque comparisons. All original checks on the 64 selected calibration starts still run separately. The two groups use different commands.
+
+The interruption left 354 completed groups in `confirm-balance`. We keep them under the original simulation identifier and recheck each record during recovery and on the reverse traversal. The solver, inputs, choices, thresholds and scoring stay fixed. The final report records the simulation identifier and the additional validation code separately.
+
+To rebuild the control report in a fresh checkout, set the published copy aside, then run `python scripts/workshop/drive_prefixes.py record --workers 5` and `python scripts/workshop/drive_prefixes.py repeat --workers 5`. Both must give SHA-256 `8e260ff1f3e53f97b1b74c38f83b549ad839e06c6dfa5bf2b845e6f1e8bfd6b6` before measuring the long drives. Use the original Spark environment for exact numerical replay.
 
 ## Reuse the matched starts
 

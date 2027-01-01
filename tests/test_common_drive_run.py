@@ -85,7 +85,12 @@ def test_archive(stage):
     order = a.layout(stage, None if stage == "calibrate" else doc["selection"])
     if stage == "confirm":
         from scripts.workshop import drive_confirmation as followup
+        from scripts.workshop import drive_verified as verified
 
+        assert doc["raw_run"] == verified.CACHE
+        assert doc["prefix_proof"] == digest(verified.short.OUT) == verified.PREFIX_SHA256
+        assert doc["prefix_verifier"] == digest(run.Path(verified.__file__))
+        assert doc["prefix_replay"] == digest(run.Path(verified.short.__file__))
         assert doc["confirmation"] == digest(run.Path(followup.__file__))
         assert doc["balance"] == digest(run.Path(followup.balance.__file__))
         first = run.OUTPUTS["calibrate"]
