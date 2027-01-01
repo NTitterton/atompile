@@ -28,13 +28,30 @@ window.nanoCarbon = function(data, scene, extraCaps=[]) {
       throw Error("Unexpected edit count");
     const restored=fill.flatMap(k=>data.fill[k]), removed=cut.flatMap(k=>data.cut[k]);
     const count=data.atoms+24-level;
-    const gone = new Set(data.old), remap = new Int32Array(stock.z.length).fill(-1);
+    const gone = new Set(data.old);
     for (const id of restored) if (!gone.delete(id)) throw Error("Missing opening");
     for (const id of removed) {
       if (gone.has(id) || stock.z[id]!==6) throw Error("Repeated cut");
       gone.add(id);
     }
     if (gone.size!==data.old.length+level || (fill.length===1 && restored.length!==8)) throw Error("Different edit");
+    return assemble(gone, removed, restored, count);
+  }
+
+  // Arbitrary equal-length exchanges retain the four-cut inventory.
+  // Sites refer to the intact mask 963 wheel, before any renumbering.
+  function lineage(absent, removed, restored) {
+    const gone=new Set(absent);
+    if (gone.size!==absent.length || gone.size!==data.old.length+24 ||
+        absent.some(k=>stock.z[k]!==6) || removed.length!==restored.length ||
+        removed.length>10 || removed.length===1 ||
+        new Set(removed).size!==removed.length || new Set(restored).size!==restored.length ||
+        removed.some(k=>!gone.has(k)) || restored.some(k=>gone.has(k)||stock.z[k]!==6))
+      throw Error("Unexpected exchange");
+    return assemble(gone, removed, restored, data.atoms);
+  }
+  function assemble(gone, removed, restored, count) {
+    const remap = new Int32Array(stock.z.length).fill(-1);
     const e = stock.bonds, open=[], edges=[];
     for (let a=0;a<e.length;a+=2) {
       const u=e[a], v=e[a+1];
@@ -65,7 +82,7 @@ window.nanoCarbon = function(data, scene, extraCaps=[]) {
     const groups=data.rim.map(ids=>ids.map(k=>remap[k]));
     if(groups.some(g=>g.length<1 || g.includes(-1))) throw Error("Missing loaded carbon");
     return {z,xyz,bonds:Uint16Array.from(edges),restored,removed,groups,
-      highlight:new Set(restored.map(k=>remap[k])), focus:centre(restored)};
+      highlight:new Set(restored.map(k=>remap[k])), focus:restored.length ? centre(restored) : null};
   }
   function save(key,kind,p,details) {
     const link=document.createElement("a");
@@ -103,5 +120,5 @@ window.nanoCarbon = function(data, scene, extraCaps=[]) {
   const stock={z:unpack(data.stock.z,Uint8Array), xyz:unpack(data.stock.xyz,Float64Array), bonds:unpack(data.stock.bonds,Uint16Array)};
   const caps=new Map([...data.caps,...extraCaps].map(([a,b,x])=>[a*65536+b,x]));
   const driver=original();
-  return {position, centre, reconstruct, save, driver};
+  return {position, centre, reconstruct, lineage, save, driver};
 };

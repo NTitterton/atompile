@@ -6291,3 +6291,7 @@ The [force grader](evolving-paths.md#repeat-the-service-test) reconstructed all 
 ## 2027-01-01 · Carbon Lineages reader
 
 The Spark independently reconstructed all 256 published first-round visits. Every element, position, bond, cap count and center shift agreed with the search builder across 199 distinct structures. Practice tables used invented stiffness values to test empty menus, failed solves and shared contexts. A first fixture used unquantized inputs and was rejected. After applying the registered precision to that fixture, 109 tests passed and 14 awaited outstanding runs. The signed replay used earlier Four Cuts records only. The new archive awaits the actual search and force studies.
+
+## 2027-01-01 · One stock wheel for successive exchanges
+
+The shared reader accepts exact absent carbon indices and a last move while preserving the complete four-cut mass and termination checks in the builder. The Spark verified every browser geometry digest on 520 visits in a private practice gallery. The procedure disabled the spring solver and used synthetic scores. Regression checks covered 640 previous pairs of exports, the two-restoration controls in both rendering modes and 69 tests. The new lineage page awaits the real force tests.
