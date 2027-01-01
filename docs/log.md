@@ -6443,3 +6443,7 @@ The standalone example reads just the drawing receipt to export four question fi
 ## 2027-01-01 · Check all marker positions on the actual 2,520 drawings
 
 The forward and reverse tokenizer passes produced identical groups. At every marker, appending a 0 or a 1 preserved the entire token prefix. Verified all eight group digests against the published drawing order. The Spark passed 58 tests with the training matrix still pending.
+
+## 2027-01-01 · Reconstruct the reference gear and the two-cut payoff tables
+
+The CPU reader rebuilt the reference driver and follower with the same atom and bond digests as Cut Loads. Recovered all 1,280 original contact records through Parquet. The 1,082 passing launches leave 81 starts that passed at all five loads on both grids. The Spark passed 141 checks. Ten depend on further experiments. The data release awaits the new measurements and model submissions.

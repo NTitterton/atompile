@@ -163,3 +163,63 @@ We [fixed all 2,520 questions](../reports/brake-drawings.json) before starting t
 | Repeating wheel | 1 | 1,129 | 73 | 54 |
 
 We checked all 38,400 completions of the random drawings against each other and against 278,078 earlier rotation classes, including the 6,601 from Cold Ring. None overlapped. A second check rebuilt each possible word, the 120 pair counts and the rotation classes from the published drawings. The final row shows why the repeating wheel makes a useful engineering challenge but a poor measure of generalization to new wheels.
+
+## Try a two-cut game
+
+The new tables need both evaluation panels, the submissions and the follow-up contact trials. The reader and reference tests run in the checkout now.
+
+The [portable reader](../src/atompile/five_brakes.py) exposes two different views of the game. Give an external model the questions table alone. Open the training games to build a player or to compare two actions. For example, put cut 2 at X and cut 1 at Y. How much could a different pair improve the score at opening 5?
+
+The following commands request just the relevant tables from a source checkout.
+
+```sh
+export PYTHONPATH=src
+python scripts/download_tables.py five-brakes --limit-mb 12 \
+    --table questions test --table games train
+```
+
+```python
+from atompile import five_brakes as brakes
+
+db = brakes.evidence("artifacts/tables/five-brakes")
+print(next(brakes.questions(db, "test"))["designer"])
+game = next(brakes.games(db, "train"))
+print(game.id, game.drawing)
+print(game.play("21", 5))
+best = min((game.play(code, 5) for code in brakes.ACTIONS), key=lambda r: r["rank"])
+print(best["word"], best["score"])
+```
+
+The returned `score` is mean credit over all starts. `local` is the credit at the chosen opening and `regret` is the improvement the inspector could show by changing both cuts there. For the example above, `best` maximizes the mean score. An opening may favor another wheel.
+
+The same `drawing` value in `trials` can answer more than one question in the repeating panel. Read the five masks in increasing load order. In each mask bit 0 is start 0. For each start that passes every brake, `sums_micro_eV` contains charged input, total work and the part attributed to uniform motion, in millionths of an eV. A failed start has no such energy triple. Its score is zero.
+
+### From a drawing to its atoms
+
+A wheel is identified by a 16-character word that includes leading zeros and preserves its position on the shaft. The driver stays fixed. The follower is the parent structure with the 16 selected cuts and the common interior edit.
+
+```sh
+python scripts/download_tables.py five-brakes --limit-mb 12 \
+    --table rotors geometry --table cuts geometry
+```
+
+```python
+from atompile import five_brakes as brakes
+
+db = brakes.evidence("artifacts/tables/five-brakes")
+library = brakes.geometry(db)
+wheel = library.follower("2121011122020131")
+print(wheel.xyz.shape, wheel.bonds.shape, wheel.signature())
+print((library.driver.mass_mDa + wheel.mass_mDa) / 1000)
+```
+
+`numbers` contains atomic numbers, `xyz` gives local positions in Å and `bonds` contains pairs of zero-based indices. Moving mass excludes motors and fixtures. The worked drawing reproduces a previously known gear.
+
+### Replay the filed results
+
+```sh
+python scripts/download_experiments.py five-brakes
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -c 'from atompile import five_brakes as b; print(b.replay(b.evidence("artifacts/experiments/five-brakes")))'
+```
+
+The [CPU audit](../src/atompile/brake_replay.py) reconstructs the games from the masks and energy sums, refits the controls and replays both roles from the original model scores. It rechecks the selection decisions and the contact outcomes on the new wheels and the repeating reference. That reference joins 256 earlier launches at the middle load to 1,024 at the four others. Replaying these records does not perform new dynamics.
