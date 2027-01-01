@@ -6351,3 +6351,7 @@ Pin the spring answers for both roles and verify all 99 comparisons. The same ex
 ## 2027-01-01 · First Miss fixes the repair questions
 
 The three nomination lists have no overlap by carbon identity and do not duplicate any of the primary 196. Tokenization reproduced 256 contexts including the replay controls. The Spark passed 130 tests with eight pending. All 35 schedules must be recorded before opening any of the transfer force trials.
+
+## 2027-01-01 · The trained tester trails the ridge baseline
+
+Across all 98,304 edits self-play caught 48,935 regressions against 52,781 for the margin-aware ridge rule. Its deficit was 3.91 percentage points with a paired 95% interval of 3.63 to 4.19. The self-play designer made 193 strict repairs. A separate check on the Spark reproduced the counts for 66 submissions, 544 pairings and both bootstrap endpoints. All 68 available tests passed and four await later steps.

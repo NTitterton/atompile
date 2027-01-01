@@ -266,6 +266,44 @@ Compared with using each original 48 times, the edits gained just **597 net pass
 
 Only **2.37%** of edits strictly improved coverage. A tester could detect a failure on at most 95,705 of the 98,304 edits. These are results for the new gears, separate from the Preserve development comparison above. The [registered grades](../src/atompile/inspection_results.py) compare the two masks on each edit and each proposal from the [frozen players](../reports/inspection-choices.json).
 
+## Did self-play catch more failures?
+
+**No.** Given one check per proposal, self-play caught 48,935 regressions and margin-aware ridge caught 52,781. We count **all 98,304 proposals** in the registered score. The difference is **−3.91 percentage points** with a 95% paired bootstrap interval from −4.19 to −3.63 points. Restricting the denominator to the 95,705 proposals that actually broke a working start gives 51.13% and 55.15% respectively.
+
+| Tester | Regressions detected | Per 100 proposals |
+| --- | ---: | ---: |
+| Random eligible start, expectation | — | 4.42 |
+| Base digit readout | 0 | 0.00 |
+| Binary history | 48,608 | 49.45 |
+| History with margin | 49,603 | 50.46 |
+| Binary ridge | 52,076 | 52.97 |
+| Margin-aware ridge | **52,781** | **53.69** |
+| Supervised GPT-OSS | 48,345 | 49.18 |
+| Against a fixed opponent | 49,020 | 49.87 |
+| Self-play GPT-OSS | 48,935 | 49.78 |
+
+The two primary testers found 44,120 of the same failures. Self-play caught 4,815 that ridge missed, while ridge caught 8,661 that self-play missed. Self-play led on 398 original gears, trailed on 1,392 and tied on 258. The [full results](../reports/one-inspection.json) include all seeds. An independent count from the launch masks reproduced all 66 submissions, 544 designer and tester pairings and both bootstrap endpoints.
+
+The base digit rule uses one launch per gear for all 48 edits. It picked a start with reserve in every case and picked condition zero on 97,728 proposals. None of these checks broke after editing. A general prompt that can see the proposed edit is a separate benchmark.
+
+### Did the trained players repair the gear?
+
+A strict improvement was available on 1,052 of the 2,048 drafts. Each designer could choose one edit. The last column counts starts gained minus starts lost across all drafts, including damaging edits.
+
+| Designer | Strict improvements | Broke a start | Net starts |
+| --- | ---: | ---: | ---: |
+| Base digit readout | 53 | 1,989 | −119 |
+| Neighbors | 124 | 1,924 | +7,377 |
+| Binary history | 196 | 1,839 | +1,033 |
+| History with margin | **203** | 1,825 | +1,047 |
+| Supervised GPT-OSS | 190 | 1,842 | +1,758 |
+| Against a fixed opponent | 190 | 1,832 | +1,306 |
+| Self-play GPT-OSS | 193 | 1,833 | +1,147 |
+
+The neighbors rule gains the most starts overall, yet it breaks at least one on 94% of drafts. The self-play designer's own tester caught 381 of its 1,833 damaging edits. Ridge caught 449. A successful single check leaves many failures undetected.
+
+Giving self-play the next gear's readings for the model correction moved detections from 48,935 to 48,752. Strict repairs rose from 193 to 206 in this diagnostic. The changed choices show that the adapters react to the readings, but these numbers provide little evidence for better repairs from using the correct readings.
+
 ## Repeat just the registered inspections
 
 On the first 32 drafts, repeat all 49 drawings and 128 launches on the full contact grid at each of the two shorter steps. This gives 401,408 measurements per traversal. Keep the same decisions as at 20 fs. A tester must identify **the very same start** as a pass before and a failure after the edit at both 5 and 1.25 fs. An original failure at either resolution counts as unavailable and earns no credit.
