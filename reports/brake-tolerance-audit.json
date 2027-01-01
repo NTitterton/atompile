@@ -1,0 +1,237 @@
+{
+  "dataset": "93383cb73851476594d0b3d1d140bdb7841bc73bb939696ae0ecd996a3d9b1fd",
+  "counts": {
+    "rotors": {
+      "geometry": 2
+    },
+    "cuts": {
+      "geometry": 1
+    },
+    "wheels": {
+      "geometry": 8
+    },
+    "starts": {
+      "settings": 128
+    },
+    "launches": {
+      "measured": 10240
+    },
+    "coverage": {
+      "results": 1024
+    },
+    "plans": {
+      "settings": 10
+    }
+  },
+  "package": "2dfc280af9a5bad8c01572ad3913cf021f67adba8a6f53e4101737deb1f36de2",
+  "sources": {
+    "rules-cut-loads.json": "27f7225b2f3b30504bf4b575692a5f533ec477ab06c2159ca595da02d8181f55",
+    "rules-cold-loads.json": "bb075f29e79d341fca742e7d939d7adc408eff80895b3e97243b34f3dfc27206",
+    "rules-five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "tooth-recipe.json": "459ea1f4ce91238e63c66e24e1d3de9f46efc355d7fee7361b5bb1740169f395",
+    "tooth-motion.json": "8743ee007f2768696f2f1f7386367be680f76a664072063df3f435377c75540f",
+    "motion-trials.json": "5b1bb339b6f2e11aa3f458129328814f7bb9d31dee066c8664e421475ccf8a9c",
+    "cut-finals.json": "a3233acda6f99dc9d5ee262e5a043568225ef0b8ce2c06c8c81e685f6f4cc8e6",
+    "cold-ring.json": "e019ed5724b5422143aa63cffdc74da824110cfa5f3f3ab5fbdb66003e29354c",
+    "cut-loads.json": "6b663267c927019f574429c6e4e3c7cce6d680012733a4cf0343688fe97a9094",
+    "cold-loads.json": "27bc2871c81803af0228690db42b66cfee1cdef728b65aa63d735a60494b3286",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.brake_tolerance": "319e0497cef31aa041283e3a5a76feaff9b40e8ac105d4ae1533abdbdfc0fbcd",
+    "atompile.brake_design": "c451446024d4fd4c6acb532fc01e72f29cb040e6cd8c8f3b83d85c2ed2998976",
+    "atompile.five_brakes": "e22fa82e8bb06a09aa994189624ad459feacafd49e2955545c5831054d1ec9f9",
+    "atompile.brake_replay": "0827ef92612efb6a0c1b2a7eec2548c77b9a3da203667f1332e28e0ce5bfc34e",
+    "atompile.load_tables": "04fa083cc8ce41459402b1adc192628011d5d82b99b06e040a8301f0ea6f4028",
+    "atompile.cut_loads": "50e9a7acfc12e2c9c1bc0ea738cd9f6cdd34b59ef4bf955da47c390070c4985c",
+    "atompile.five_loads": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "atompile.cold_loads": "736d06b5ae2f6e68e4bf25cf3e216de3bda45f39d89dd49f05d5a407021bd2aa",
+    "atompile.tooth_recipe": "e5a918bf41cf6d9118b5295f8c65db0f9a95a88ad7b077ea8f930fe863168064",
+    "nanollm.workshop.brake_archive": "04b1831d9466ec71245a5a374360f37f50223a5285fbd22b6c611bef02f87936",
+    "nanollm.workshop.cut_loads": "60a17d4ec7f1af6a3eb0f82f6fb79597de8e68741f2bf4a2cafe91052a98c4c9",
+    "nanollm.workshop.inspection_archive": "6a31ea5148a8e9258bdcba05bfa30a585ff47d4a958238d82ce8bfa5ade560c1",
+    "nanollm.workshop.indexed_archive": "dc9b320c22ab87d009a2fee27e99fbf20fa4258015dbf9c1ccb85ad0149e1103",
+    "nanollm.workshop.limit_rows": "9c381999ec5398c18ae0224949def2afa19f7e3dcfe39a1ad473a60f2d4ba831",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834"
+  },
+  "raw": {
+    "tooth-motion.json.gz": "c5b4a72eb0207a00c360c32ec9d8ab0c6128c84363cd0f5c5247a80f8a54dd93",
+    "motion-trials.json.gz": "dbe7b343ad5dfbb3fc9c25fef814c71bdb0a7b668ef4c921823e29780acaa376",
+    "cut-finals.json.gz": "d0fd7025bd2541524eba5abfd14b79f28d16564622227161884209c6c12daf5f",
+    "cold-ring.json.gz": "ff086efbc0baade78f8b7ac53f44c96a5ff34d2bba682b84630fcfe39a0cca40",
+    "cut-loads.json.gz": "d8cdbfc7c5af6ddcd9023c035d12c16507282c42924508c32f207f1635a11bb0",
+    "cold-loads.json.gz": "52ae332cce034a542fad45cc90c6a21d016d30c0b00aeb4eee467f3b50d7b37e"
+  },
+  "wheels": 8,
+  "launches": 10240,
+  "steps": 3467520000,
+  "status": {
+    "completed": 10240,
+    "passed": 8559,
+    "over_budget": 0
+  },
+  "failures": {
+    "clearance": 688,
+    "support": 797,
+    "settled": 908,
+    "throughput": 6
+  },
+  "split": 195,
+  "results": {
+    "uniform": {
+      "nominal": 111,
+      "robust": 81,
+      "levels": [
+        88,
+        111,
+        111,
+        111,
+        112
+      ],
+      "masks": [
+        "2f5f9f6f9f2f6f0f5f2f2f4fcfbf0f3f",
+        "5f6f1fdfffbf7fffff7fff7fffbf7f1f",
+        "7f7fbf7fffbf7f7f7f7fbf7f7fbf5f77",
+        "7f7fbf7fbfbf7f7f5f7fbf7f7fbf7f7f",
+        "5f7fbf7fbfbf7f7fff7fbf7f7fbf7f7f"
+      ],
+      "shared": "0f4f1f4f9f2f6f0f5f2f2f4f4fbf0f17"
+    },
+    "irregular": {
+      "nominal": 118,
+      "robust": 69,
+      "levels": [
+        77,
+        92,
+        118,
+        111,
+        112
+      ],
+      "masks": [
+        "0f8f3f0f0f0f8f8f4f8f2f1f8faf0f2f",
+        "1f2f7f0faf3fbf6faf5f2faf2fdf2f3f",
+        "bfbfffffffff7f7fff7fbfefbfff7f7f",
+        "bfbfbf7fbfbf7f7f7f7f3fffbfbf7f6f",
+        "bfbfbf7fbfbf7f7f7f7fbf7fbfbf7f7f"
+      ],
+      "shared": "0f0f3f0f0f0f0f0f0f0f2f0f0f8f0f2f"
+    },
+    "previous": {
+      "nominal": 119,
+      "robust": 71,
+      "levels": [
+        81,
+        104,
+        119,
+        111,
+        111
+      ],
+      "masks": [
+        "4f4fefaf8f0f8f8f0f1f9f0f0f4f2f9f",
+        "bf7f6fef7fbf4f7f7f7f0f3f5fcf7fff",
+        "7f7fffffffff7f7f7f7fffff7fff7f7f",
+        "7f7f3f3fbfbf7f7f7f7fbfff7f7f7f7f",
+        "7f7f7f7fbfbf7f7f7f7f9f7f7f7f7f7f"
+      ],
+      "shared": "0f4f2f2f0f0f0f0f0f1f0f0f0f4f2f1f"
+    },
+    "singles": {
+      "nominal": 118,
+      "robust": 70,
+      "levels": [
+        74,
+        103,
+        118,
+        109,
+        110
+      ],
+      "masks": [
+        "8f0f3f0f0f0f8f2f0f4f0f1f2f0f5f0f",
+        "bf7fbfdfffff5f6f6f0f9f5f4faf7fdf",
+        "ff7fbfffffff7f7f7f7fffff7fbf7f7f",
+        "bf7faf7fbfbf3f3f7f7fbfff7f9f7f7f",
+        "bf7fbf7f9fbf7f7f7f7fbf7f7fbf7f5f"
+      ],
+      "shared": "8f0f2f0f0f0f0f2f0f0f0f1f0f0f5f0f"
+    },
+    "random": {
+      "nominal": 116,
+      "robust": 67,
+      "levels": [
+        82,
+        98,
+        116,
+        111,
+        113
+      ],
+      "masks": [
+        "6f0f2f8f0fef4f9f2f4f0f0f1f6f6f4f",
+        "1faf9f9fef6f9f7fdfff3fbfcf5f0f1f",
+        "7fbfffffffff7f7fff6fbf7fbfbf7f7f",
+        "6fafbf7fbfbf7f7f7f7fbfffbfbf7f7f",
+        "7fbfbf7fbfbf7f7fff7fbf7fbfbf7f7f"
+      ],
+      "shared": "0f0f0f0f0f2f0f1f0f4f0f0f0f0f0f0f"
+    },
+    "unfiltered": {
+      "nominal": 116,
+      "robust": 72,
+      "levels": [
+        77,
+        101,
+        116,
+        113,
+        110
+      ],
+      "masks": [
+        "1f4f0f1f6f0f4f8f0f4f0f2f9f8f2f0f",
+        "df4f7fff9fbf6f7f6f7f8f3f5f3f3f3f",
+        "7f7fffffffbf7f7f7f7fffff7fbf7f3f",
+        "7f7f7f7fbfbf7f7f7f7fbfff7fbf7f7f",
+        "7f7f7f7fbfbf7f7f7f7f1f7f7fbf7f7f"
+      ],
+      "shared": "1f4f0f1f0f0f4f0f0f4f0f2f1f0f2f0f"
+    },
+    "cold": {
+      "nominal": 120,
+      "robust": 78,
+      "levels": [
+        82,
+        109,
+        120,
+        113,
+        111
+      ],
+      "masks": [
+        "6f1f5f4f1f4f4f5f7f0f0f2f1f0f4f4f",
+        "ff7f7fffff5fff7f6f7f2fef0fff7f3f",
+        "7f7fffffffff7f7fff7fffffbfff7f7f",
+        "7f7f7f7fbfbf7f7f7f7fbfffbfbf7f7f",
+        "7f7f7f7fbfbf7f5f7f7fbf7fbfbf7f7f"
+      ],
+      "shared": "6f1f5f4f1f0f4f5f6f0f0f2f0f0f4f0f"
+    },
+    "equal": {
+      "nominal": 118,
+      "robust": 77,
+      "levels": [
+        85,
+        100,
+        118,
+        113,
+        111
+      ],
+      "masks": [
+        "ef3f1f9f0f3fcf6fef2f6f0f0f0f2f0f",
+        "ff1f5f7fdfaf4f7f7f7faf7f5f9f4f4f",
+        "7f7fffffffff7f7f7f7fffffbfff6f7f",
+        "7f7f7f7fbfbf7f7f7f7fbfffbf7f7f7f",
+        "7f7f7f7fbfbf7f7f7f7fbf7fbf5f7f7f"
+      ],
+      "shared": "6f1f1f1f0f2f4f6f6f2f2f0f0f0f0f0f"
+    }
+  }
+}

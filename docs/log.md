@@ -6819,3 +6819,7 @@ The [First Check evaluator](../examples/benchmark/README.md#first-check) reads I
 ## 2027-01-01 · Match 10,240 direct launches by wheel, start, brake and time step
 
 [Brake Tolerance](cold-loads.md#replay-all-eight-wheels) joins eight wheels from two studies without duplicating the controls. The Arrow round trip preserved the raw records and both scores. The direct simulations all ran to completion. Only 8,559 passed all checks. The two time steps disagreed for 195 matched trials. The Spark passed 39 tests with two waiting for the separate Two Cuts game.
+
+## 2027-01-01 · Eight wheels now share a matched archive
+
+[Brake Tolerance](cold-loads.md#replay-all-eight-wheels) contains 10,240 direct launch measurements and 1,024 rows summarizing all five settings. The Spark rechecked every reused and new record, all 3,467,520,000 integration steps as counts, and both time-step masks. The archive contains 22 files and 4,687,969 bytes.
