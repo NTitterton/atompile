@@ -84,3 +84,19 @@ The first three rows lead the [ranking](../reports/axial-search.json). The last 
 Across all 153 placements, 341 of 2,448 starts passed the opening interval and 68 passed all three. **118 placements had no sustained passes.** A speed violation in the second half of the first failed interval affected 2,123 starts. A start can fail more than one limit.
 
 Both traversals on the Spark took 905,973,612 integration steps each. The 144 prior launch controls matched. A separate calculation from the [first](../reports/axial-search-1.json.gz), [second](../reports/axial-search-2.json.gz) and [third](../reports/axial-search-3.json.gz) files recovered every rank, credited work total and set of passing starts. The choice is fixed by SHA-256 `00ba9925bd65a7b0114e9ee60ef46e7273b5a529f3992e5e50caaa0ac7f17966`.
+
+### Would a small shift spoil the same start?
+
+At the selected spacing, two of the six passing starts also passed with the shafts 0.25 Å closer and two also passed with them 0.25 Å farther apart. **Only position 0 forward passed all three distances.** The neighboring pair on the closer side kept positions 0 and 14. The farther pair kept 0 and 2.
+
+Across the entire grid, only three placements passed in both directions at even one position. The 68 individual successes comprised 41 reverse and 27 forward starts. The choice with the most passes happened to be entirely forward.
+
+| Placements compared | Complete groups | Groups sharing a passing start | Passing starts shared across a group, summed |
+| --- | ---: | ---: | ---: |
+| Center distances 0.25 Å apart | 136 | 7 | 9 |
+| Axial shifts 1 Å apart | 108 | 5 | 6 |
+| Center distance and both ±0.25 Å changes | 119 | 3 | 3 |
+| Axial shift and both ±1 Å changes | 81 | 0 | 0 |
+| Four corners of a 0.25 Å by 1 Å rectangle | 96 | 0 | 0 |
+
+[Check the map or export the 2,448 starts](../examples/assembly/README.md#do-the-same-starts-work-nearby). These comparisons use the existing calibration measurements. A group counts only where all the required settings were sampled. Neighboring groups overlap. The result describes the sampled placements, with no interpolation or inference about an actual manufacturing tolerance. It does not change the choice for confirmation.

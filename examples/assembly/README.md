@@ -105,6 +105,20 @@ python examples/assembly/spacing.py --all > spacing.csv
 
 The summary covers 16 held-out starts on Move 42. In the `either` row a fault counts if either step saw it, while `first_clear` and `all_clear` require success at both steps. The full CSV includes both drawings, all positions and three setup angles. Filter for `both-34-042`, `3`, `cold_forward` and `nominal`. The first miss in `late_speed_ratio` moves from interval three to two when the step decreases from 5 to 1.25 fs.
 
+## Do the same starts work nearby?
+
+[Sliding the follower along its shaft](../../docs/axial-search.md#which-placement-did-the-even-positions-select) restored some starts on the separately settled shapes. Does the same tooth still work when the distance between the shafts changes by a quarter of an angstrom?
+
+```sh
+python examples/assembly/axial.py
+python examples/assembly/axial.py --at 80.25 -5
+python examples/assembly/axial.py --csv > axial.csv
+```
+
+The [standard library reader](axial.py) uses the [59 kB calibration table](../../reports/axial-search.json). Each map entry counts starts passing all three intervals at 5 fs. Read `0F` as forward at position 0 and `10R` as reverse at position 10. Each comparison keeps the same position and direction across **every** indicated placement. At 80.25 and −5 Å, six starts passed. Only `0F` also passed at both 80.00 and 80.50 Å.
+
+The CSV has one row per start and placement. A one means the start passed at the origin and at all the indicated offsets. A zero means at least one failed. Blank means an offset was never measured. For example, `axial +/-1` at −5 Å needs both −4 and −6 Å. The grid has −5.75 Å in place of −6 Å. A four-corner group extends 0.25 Å toward greater spacing and 1 Å toward greater signed offset. The reader leaves gaps in the grid and never uses the reserved odd positions.
+
 ## Which teeth matter?
 
 ![The locations of five changed teeth on a gear with a close view of each tip profile.](five-teeth.png)

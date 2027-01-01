@@ -6475,3 +6475,7 @@ Complete the tips of two teeth or challenge an unknown design at one opening. Th
 ## 2027-01-01 · Slide the prepared follower along its shaft
 
 At 80.25 Å with a −5 Å axial offset, six of the 16 even starts passed every interval. All six went forward. Only 35 of 153 placements had any sustained passes. The [calibration](axial-search.md#which-placement-did-the-even-positions-select) reproduced 144 earlier controls. Both Spark traversals matched across 905,973,612 integration steps each. Regrading the three archives gave the same 153 ranks. The focused tests passed 75 checks with one awaiting confirmation.
+
+## 2027-01-01 · Check placement sensitivity without a solver
+
+The [reader](../examples/assembly/README.md#do-the-same-starts-work-nearby) checks 153 placements from the calibration report. Of 119 groups with center distance varied by ±0.25 Å, only three shared even one passing start. None of 96 complete rectangles shared one. The Spark reproduced the map, a single placement and all 2,448 rows with site packages disabled. The focused tests passed 86 checks with one awaiting the confirmation data.
