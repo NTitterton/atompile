@@ -1,0 +1,52 @@
+{
+  "model": {
+    "kind": "adapter",
+    "sha256": "3bebf6651bfd5e0293d17d21ad707f135e0f7a2e0c6c071622daab06271d11d6",
+    "files": 49,
+    "bytes": 25276445,
+    "experiment": "gpt-oss-support-players-v1"
+  },
+  "dataset": "e5b462406809b4c6fa32050fd4b6460d567adc84c97dc56cb1a1a41e81e90817",
+  "sources": {
+    "README.md": "41962894607f9e6d2f4c0449f0c88227fde937c0ec68dc38f132aad0dd75d718",
+    "rules-paired-supports.json": "2333f92f12b1dd532c0b087cd5a8b53dd08d0712b7d3cbf977541c5a4fe98a54",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "support-questions.json": "24a4f7c50bcf60217502b6d297789fd617f60edabf608f4c4ca8b6053c9ef1d2",
+    "support-training.json": "42d6de6f77c35468aae932d112f4dc02c636a6bc265f032cc03d4b4ae7bcd70a",
+    "support-tokens.json": "01b5164ffe10a3b0fe97b73ee2bdd9f783bf63d366c60debe950209ef43d8eb8",
+    "support-fit.json": "0886917706c901d3dc89449d44e3afb39bd5f44d2a4305f8d077673f12939b12",
+    "support-choices.json": "eacb2974fbcc29f771734aecd6cd7a69e418060f22c4db00b8ade0ea2fd24c29"
+  },
+  "adapters": {
+    "design-supervised-2731503": "8379b69b3449314c8bb8512f8e7b325ee02cbf4c714cfeaa61048c78a853df7f",
+    "design-supervised-2731504": "cfaa9804073874c8f82e7f5f13849bbbd914433f2b8de0fc5c734a32b151013d",
+    "design-supervised-2731505": "40abc0b4525324e47dad1676d52b5ea7c4b0ea71fcf7924d605c28ee3c39bf5a",
+    "design-fixed-2731503": "220ccf621a5a798cc22ba472b19ba7118992f910cec59aead339663691b4d6b0",
+    "design-fixed-2731504": "ba7c4899842e291f15b4a30147ae28733345a36dcf515585a45ae929ed639876",
+    "design-fixed-2731505": "908503cd45829b3efa005fc972ddab4c6b6b460b313a7292ddb1f6f15a548d38",
+    "design-league-2731503": "1e2fb99a19eab388616d105a416d33445f58a7e69d3fe2d5be532e8f636d747c",
+    "design-league-2731504": "8f5246bcdc745936f2ea3e9e12bea6b06a5f05ccf6b99670ffe15bcdbf216087",
+    "design-league-2731505": "ef297320e9152302a0713c9cec8f99764244213f6e906569eb1d89c1e185c25c",
+    "challenge-supervised-2731503": "8b09f9a6cd890ba42f737c10ca1ec80b61ad04280ef3fd349419376338846de2",
+    "challenge-supervised-2731504": "0f3c692691716ec1d17d5ebaa9a2d93393171f06677cab7de832cffd4ba48665",
+    "challenge-supervised-2731505": "7714f25e1fe684a1352dfc97b770026a4124e039767f557247dfffb1997f0731",
+    "challenge-fixed-2731503": "a68a77eb2a27e573d47e7a39b7f590e2ccca26a4b783217a2dec6be0e97bed8f",
+    "challenge-fixed-2731504": "cadcc7fdb027530ec252836a98e7abcee2cd1b335def2f28d03d49b7cf3d2793",
+    "challenge-fixed-2731505": "c055066d27df3a2f273ce0175fb345c492009cb8ec8016e3325156c9c879f2e3",
+    "challenge-league-2731503": "537cdfa4629cde24bcbc689be031ed26a6425fc40e8f19b5823f7a81eb806dd3",
+    "challenge-league-2731504": "f58e30c8f249b8ba2677d4e6f300f340a4bd78fa8b41f1ec66e48231bc7f3621",
+    "challenge-league-2731505": "eb75f2b18b607d3ecf275ef97d1a3c451d6855f4257abd335148995729a559e7"
+  },
+  "package": "c50a0eeaadff2823f5887103bc3a6dd0a31ab6a7fb887d29d38bf2d607dd662f",
+  "reader": "0895879f0e6bde5a81ced2b4abc8edd1242541ae6fb4bec0a14a09b9c143b7fa",
+  "prompts": "7576e85e0158b413b37cfa4d912b0fafd74348db9befbdc36d91d3213ad0cac0",
+  "forecasts": "393bee196f595ba10bb789a32537cbe0974fd7f3b55e8f1c4f7fae3930d8e6ac",
+  "rules": "685bca0bf3176de4815fa4331df51e695538eb4be3be03aa0fbb7a66ba18b316",
+  "review": "05aab608b49355c8e310edcd7e75a42aadf59d212c1416bd1bb38f3e3437e8fd",
+  "actions": "a873a9c7505c95e36d1d49f3f4200a9dcf0da3622899b6fd0f2455ef88e937c8",
+  "release": "be53c64e696cbe897c9fc0b8ff502b5fcdd2094965a5d626265b3787c92f406e",
+  "shared": "2d6a6e57a3980b887ddd3afd4d68e0845515afa5807b66c404eccee5dd95c639",
+  "players": "fc50178468c4b78b6999bd9bba61d10272176500d9899f602a60a419d7b36c47",
+  "fit": "4dcd5f829020a6fde596c7a323e3f04ae2cbc5c7db3e6a4421e0fde398dbdc72",
+  "loader": "bf8d702f2a63c7591a972b0d332332b6f3b3d656e1390836630c6eb75ececd31"
+}

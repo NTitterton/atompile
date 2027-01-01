@@ -1,0 +1,18 @@
+{
+  "inputs": 640,
+  "predictions": 12160,
+  "logits": 243200,
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "tokenizer": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+  "prefixes": {
+    "test-0": "1ee158b07883c186be7be4c1835258c7283ac674d4a607ff48afbf8bddb9368c",
+    "test-1": "cf6f54a4ddbb2cdc98ac79f087976211f69e87fe3ac5daba22f0897be4e4cf82"
+  },
+  "scores": {
+    "test-0": "be52ee0943487b3fbe6459e6534c2d2213acc2a4fac95d90b098eddf2ca84d39",
+    "test-1": "1fe3438e217e5e89baebcba6fc43a2e3931ed534eb17f28378f2c08632b116c2"
+  },
+  "model": "3bebf6651bfd5e0293d17d21ad707f135e0f7a2e0c6c071622daab06271d11d6",
+  "package": "c50a0eeaadff2823f5887103bc3a6dd0a31ab6a7fb887d29d38bf2d607dd662f",
+  "script": "f4d26f90327158768a518cc7cff35b429c464b6f1ec6c6b96b44f10d2554ba42"
+}

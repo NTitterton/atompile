@@ -6559,3 +6559,7 @@ The [1,880 admitted edits](split-paths.md#where-does-the-extra-bond-come-from) r
 ## 2027-01-01 · Check the signed force protocol on known wheels
 
 The [Split Paths grader](split-paths.md#recheck-the-signed-loads) reproduced all 80 historical reference forecasts. The tests cover missing and repeated nominations, solver stops, failed recovery and the tie breaks that choose a single wheel for the motion trial.
+
+## 2027-01-01 · Replay the support decisions from exported weights
+
+The Spark loaded the [Support Players](paired-supports.md#try-the-support-players) from the model package and reproduced all 243,200 archived logits on two GPU runs. The 640 queries use the public held-out wheels with four presentation orders. The model and data have separate manifests.
