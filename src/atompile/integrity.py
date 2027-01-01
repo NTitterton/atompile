@@ -110,6 +110,7 @@ NEIGHBOR_PLAYERS = "gpt-oss-neighbor-players-v1"
 CENTERED_PLAYERS = "gpt-oss-centered-players-v1"
 PRESERVE_PLAYERS = "gpt-oss-preserve-players-v1"
 INSPECTION_PLAYERS = "gpt-oss-inspection-players-v1"
+BRIDGE_PLAYERS = "gpt-oss-bridge-players-v1"
 SUPPORT_PLAYERS = "gpt-oss-support-players-v1"
 SIGN_PLAYERS = "gpt-oss-sign-players-v1"
 CHAIN_PLAYERS = "gpt-oss-chain-players-v1"
@@ -354,6 +355,27 @@ MODEL_LAYOUTS[PRESERVE_PLAYERS] = (MODEL_LAYOUTS[START_PLAYERS] - {"logits/score
         f"fixed/{seed}/{name}"
         for seed in (2731503, 2731504, 2731505)
         for name in ("adapter_config.json", "adapter_model.safetensors")
+    ),
+}
+MODEL_LAYOUTS[BRIDGE_PLAYERS] = {
+    "README.md",
+    "architecture.json",
+    "rules-two-bridges.json",
+    "rules-bridge-game.json",
+    "Diamond_Machine_Parts.LICENSE",
+    "bridge-interactions.json",
+    "bridge-game.json",
+    "bridge-tokens.json",
+    "bridge-fit.json",
+    "bridge-players.json",
+    "example.json",
+    *(f"logits/pairs-{j}.safetensors" for j in range(5)),
+    *(
+        f"{role}/{phase}/{seed}/{name}"
+        for role in ("design", "challenge")
+        for phase in ("supervised", "fixed", "league")
+        for seed in (828031, 828032, 828033)
+        for name in ("adapter_model.safetensors", "adapter_config.json")
     ),
 }
 MODEL_LAYOUTS[SUPPORT_PLAYERS] = {

@@ -6191,3 +6191,7 @@ Two GPT-OSS traversals gave identical raw scores. The self-play ensemble and log
 ## 2027-01-01 · Verify a fresh download of all fifteen Preserve adapters
 
 [Preserve Players](https://huggingface.co/nicktitterton/nanollm/tree/preserve-players) is public as a research branch. An anonymous download on the Spark verified every file of the 66,367,788-byte replay archive. The release and study tests passed 111 checks using a distinct search directory for the supplemental files. The original 1.0 downloads are unchanged.
+
+## 2027-01-01 · A menu for comparing bridge designs
+
+A new reader can compare up to 128 eight-path programs in one mass group using the stored readouts or the GPT-OSS checkpoint. On the Spark, 125 tests passed and nine await further results. A temporary 18-adapter archive recovered all 193,344 synthetic values. All five prompt groups reproduced their tokenizer digests. Mock subset inference agreed with complete tables and refused a changed value. Measured training, eight-edit ranking and physical results are still pending.

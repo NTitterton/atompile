@@ -262,3 +262,51 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -c 'from atompile import bridge_
 ```
 
 The edition reuses every six-path example as potential training material. Treat its players as exposed to the complete earlier [Support Repairs](paired-supports.md) benchmark. The proposed transfer test holds out eight-path combinations on the same parent. The [builder](../src/nanollm/workshop/bridge_archive.py) needs every earlier receipt listed in the reader, including signed force results.
+
+
+## Use the bridge players
+
+The model release is in preparation. Both examples need the completed Bridge Players archive.
+
+Start with the first four programs from the lightest budget. The [command](../scripts/workshop/try_bridges.py) uses 27 learned interaction terms per eight-path program. The physics estimate also includes the restoration pair. A new combination of edits can reuse previously calculated model outputs because the players only see one pair at a time.
+
+```sh
+export PYTHONPATH=src
+tool=scripts/workshop/try_bridges.py
+python "$tool" --print-menu 24 > menu.json
+python "$tool" --request menu.json
+python "$tool" --request menu.json --policy supervised --seed 828031
+python "$tool" --request menu.json --policy native
+```
+
+Edit `menu.json` to compare up to 128 distinct programs. The `level` is the net saving in carbon atoms. Every member of `programs` holds six ascending removal indices, then two ascending restoration indices. Keep the mass fixed within a menu. A compatible program may still have an invalid geometry. Check the caps, connectivity and balance before using any proposal.
+
+The player gives the **zero-based index** of its choice, the full preference order, per-program scores and its prediction of the weakest diameter for each program. Each diameter joins two opposite sectors. For example, `04` joins sectors 0 and 4. Larger scores win. A tie goes to the lexicographically first program, even after reordering the menu. Scores are for ranking within one policy. Divide `pair_margins` by 10⁸ to read the four physical estimates in millidegrees.
+
+The default `league` method averages the self-play corrections from three seeds. Use `fixed` for the fixed-opponent comparison. The [reader](../src/atompile/bridge_duel.py) uses the same preference and axis formulas as the full ranking. The CPU version needs the saved readouts and no copy of GPT-OSS.
+
+To recompute the model outputs on the Spark, set `CHECKPOINTS` to the folder holding the pinned base. The [live reader](../src/nanollm/workshop/bridge_duel.py) preserves the original positions within a batch of 16 prompts. It runs only the batches touched by the request and verifies every freshly calculated score against the stored values. A different inference stack can fail exact agreement.
+
+```sh
+python "$tool" --request menu.json --live --checkpoints "$CHECKPOINTS"
+```
+
+
+### Export your fitted weights
+
+Run these commands after the [dataset build](../scripts/workshop/pack_bridges.py) in a fresh checkout with your training and readout directories. Set `DATA_PIN` to the dataset manifest digest. Save the published reports elsewhere if you need them. The export and replay commands require new destinations for their receipts.
+
+```sh
+exporter=scripts/workshop/export_bridge_players.py
+python "$exporter" build --models runs/bridge-players \
+    --predictions runs/bridge-readouts --manifest "$DATA_PIN"
+model_pin=$(python -c 'import json; print(json.load(open("reports/bridge-players-export.json"))["model"]["sha256"])')
+python "$exporter" audit --checkpoints "$CHECKPOINTS" --model-sha256 "$model_pin"
+for step in record verify
+do
+    python scripts/workshop/replay_bridge_players.py --checkpoints "$CHECKPOINTS" \
+        --model-sha256 "$model_pin" --"$step" runs/bridge-replay.json
+done
+```
+
+The audit opens each adapter with PEFT, checks the learned linear maps and reconstructs the first-ranked choices from short menus at all three masses. The GPU replay recomputes all 193,344 readouts, including the ten padding contexts per player, before checking them against the archive. Neither operation remeasures stiffness.
