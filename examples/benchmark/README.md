@@ -221,6 +221,8 @@ For drafts 0–31, `match.comparison()` after a successful proof reports gains a
 
 ## First Check
 
+On 2,048 drafts, [the self-play designer verified 113 repairs](../../docs/first-check.md#did-the-first-check-help) with the default test order. Using the self-play tester’s first checks reduced that to 108.
+
 Use [two submitted answers](../../docs/first-check.md) to guide the repair game. A single design choice goes first. One nominated start per edit goes first too. Omit either priority to see how much difference the other makes. Use the two **answers.jsonl** files from the [nine-task runner](#run-the-nine-additional-tasks). These are practice data.
 
 ```sh

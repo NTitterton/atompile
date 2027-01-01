@@ -6847,3 +6847,7 @@ The [offline comparison](../examples/benchmark/README.md#compare-two-players-off
 ## 2027-01-01 · Archive the constrained decisions
 
 The public questions are separate from this [answer archive](direct-events.md#compare-single-answers). The Spark produced matching summaries across two audits of 126,336 replies, 27,072 of them ensemble responses. Each of the 126 submissions reproduced its recorded SHA-256. The 29 files total 13,808,443 bytes. The reader and event checks passed 77 tests.
+
+## 2027-01-01 · When a first test uses up the repair budget
+
+The [First Check comparison](first-check.md#did-the-first-check-help) replayed 176,128 matches with 22,423,683 paid calls and verified every result against a second calculation. An independent recount from the compressed games found 9,315 completed proofs. Holding the self-play designer fixed, adding its tester lost five wins in the first order and nine in the second, with no gains. The 73 focused tests passed.
