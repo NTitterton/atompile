@@ -1,0 +1,48 @@
+{
+  "model": {
+    "kind": "adapter",
+    "sha256": "509696bfd01beb9a5e7b009a00631fee902f53ff9f6278b462b06bc075ad36c5",
+    "files": 57,
+    "bytes": 60054283,
+    "experiment": "gpt-oss-inspection-players-v1"
+  },
+  "dataset": "e1f622756b56ae773f9fc425fb6d9c0c1a651d929f9648cdacef317706b88cc1",
+  "sources": {
+    "README.md": "295139e719f936e1e72e36a5278e7863193e2ebad67860dc77c86e9615099ebe",
+    "rules-one-inspection.json": "294eadeeea0704403b5ba0d4a429c58d066b9b65b4af1bb65499db9b77de83a3",
+    "inspection-training.json": "9857fd6e9a46f3dcc150b2cd6c02a3de637098e68c757133c916b4a0e34c396f",
+    "inspection-tokens.json": "31f824b5c97288a56010fe40168aae2a268f753ee67988aadfcf65e2daa2bf56",
+    "inspection-fit.json": "e10dc05b67503cdd9fd746b5285d3ca4592083fb4b568c2f8f970341b45efb7f",
+    "inspection-drawings.json": "ea0950cf3e2323e11849db7fe4331753e911226643671c0b8b43df5f62e303cd",
+    "inspection-initial.json": "0a257e76963fe5d72cc63e591e7ad91b556423b59c427dfd8f2a1fb39e8b1083",
+    "inspection-choices.json": "a687923f13855808480fd729414ccb7e58f67f63a2d2d167b8d32d27ba364edc"
+  },
+  "adapters": {
+    "designer-supervised-2731503": "a300c98edb2927e25c3055080dbc5a5f5da86d3a7530743d6a1deb89385462bd",
+    "designer-supervised-2731504": "02db6140522ae7d0f4b4abf17434b7f48f4c5ef20365ec61028e0c3faa4e74a5",
+    "designer-supervised-2731505": "8e43cbe409f5e1a6c6f42a43cdcd63ed3725af8b93daff8a276401ad30ce05f9",
+    "designer-fixed-2731503": "1bf25a2a9cd5404a49f0da6f301faed54833a383ff6e8efe29263664ad419a27",
+    "designer-fixed-2731504": "c749a15c51cbe2a19a5d35ad3153cc40d581dc84284f7cd6a23a6ea9bb0059e6",
+    "designer-fixed-2731505": "8d8eeb958175b1b1ba0940e7c5e05ecca4f5b184cb205c30ee9b0cf06b90614d",
+    "designer-league-2731503": "5eeb30047ce7d05cb0643d570e5e777695f7fc75fd9f17de0eaf469dc2361491",
+    "designer-league-2731504": "a9fa49e3a67cff05fd7d8c390015484b243a911c61f6a162686b8a690ad1afb2",
+    "designer-league-2731505": "1112cefe94c40515a5b7a61c05b336ccf6e2d501d9dd24aeb72de1fe75bb30e7",
+    "tester-supervised-2731503": "ff5016d4133e0aff410b89afab724f920d25b0102327c68f02e116ee9bbc2a75",
+    "tester-supervised-2731504": "ab861516b4b219bdc6d90874570c930eec6ae6b4aa4e367be49863921356443a",
+    "tester-supervised-2731505": "bfa4bd861d7f6107e9f581629ef4e4066a8519199309cbf8a50d4153d67bb457",
+    "tester-fixed-2731503": "ef8d43b4ff04ae5183edad538afc24348f6d8f13ffd91c0463fc15f8aaa823c4",
+    "tester-fixed-2731504": "4a67955eb4561259e0d9650bfa85ab3914a5f99ccf0c8485a18959c23e49422a",
+    "tester-fixed-2731505": "e504e9fff9dba6e8dd1777fca5af804fadbd8e54823aea780048d6f18f889aef",
+    "tester-league-2731503": "1d2272710168fe81ca277764138f65411e28180c31087be3782a5ccc824b1ab3",
+    "tester-league-2731504": "ce42382a7ecd4c5b104612de8261aef1dc5218b6ac14127156fc750a94b36e17",
+    "tester-league-2731505": "975594f968ae78d5f419013750bbceb4b2d78ccc267a9c330bba5f505f49270a"
+  },
+  "package": "a672f864f6fd6d536619ab9a6dad18974fe3ea8ab5bb3f685d584bd087ccb031",
+  "reader": "7c6b0b280f840648bf5cc828e1eca99f4ca7b7c92db176a82bc53f31ffc0bdce",
+  "actions": "a2a1f4adc8b538f524c0ccde86fb8d308c5d5faab1fdf82fe521802b62e0d925",
+  "release": "f16b6f6780cf8e33f48f0ed5771413650a337f4c3bf9339cb623b1cc0c35f8a8",
+  "shared": "2d6a6e57a3980b887ddd3afd4d68e0845515afa5807b66c404eccee5dd95c639",
+  "players": "3d86c567e552d8f73f4eaf4e137621b92c054dc426e6b2490617a71f819e8391",
+  "fit": "869d1249f2fb8388e3f2802f6bdc00f276880d8ad50249310c9b7ef610570e3f",
+  "loader": "bf8d702f2a63c7591a972b0d332332b6f3b3d656e1390836630c6eb75ececd31"
+}

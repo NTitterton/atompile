@@ -6943,3 +6943,7 @@ The [drive breakdown](drive-modes.md) found 76,516 drawing and start pairs where
 ## 2027-01-01 · Play 983,040 rounds against the complete practice table
 
 The [parallel environment](../examples/benchmark/README.md#play-two-cuts-in-pettingzoo) runs both roles from the training file or the training table in Five Brakes. On the Spark all 491,520 simultaneous moves in each reward mode agreed with the training equations within 2 × 10⁻¹⁶. A bare interpreter exported the practice file. The documented game reproduced the wheel and rewards. All 93 focused tests passed.
+
+## 2027-01-01 · Reproduce 7,208,960 scores from the inspection players
+
+The Spark loaded all 18 [Inspection Players](one-inspection.md#try-the-inspection-players) adapters from the export. It replayed 77,824 predictions on the original drawings and the altered prompts, matching the full scores on two passes. Verification covered 57 files and 60,054,283 bytes. All 90 available checks passed with one waiting for the public copy.
