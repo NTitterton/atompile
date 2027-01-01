@@ -155,3 +155,9 @@ print(results.answers(db).splitlines()[0])  # First self-play vote
 On Preserve and Inspect Design, read the `before` and `after` masks as hexadecimal integers. A set bit at position *i* means start *i* passed. Compare the two integers to find every start a particular edit lost or recovered. The two-sided test counts drafts where only one player earned a strict win. On Inspect Test, one bit of `caught_mask` per edit records whether the selected start failed after the edit.
 
 The builder checks the [public scorer](../examples/benchmark/grade_direct.py) against the two recorded predictions and the original task outcomes. The table reader can independently reconstruct each response file, verify the three-seed votes, count recovered and lost starts, and recompute the paired win totals. A score on these public practice drafts is descriptive. A new generalization test needs new machines.
+
+## Inkling on the same questions
+
+The [Inkling-2-Mini-Base run](../reports/direct-inkling.json) covered the same 9,024 questions. The frozen model read 3,333,748 tokens before padding and supplied 12,811,616 scores. All 35 full score digests repeated in the opposite traversal. The timed blocks took 169.67 and 157.01 minutes on the Spark. Inkling ran one question at a time. GPT-OSS batched the questions and shared computation across its ten sets of responses, so the total times cannot isolate the effect of checkpoint size.
+
+For 4,526 of the 98,304 Inspect Test proposals, Inkling put the highest score on a start the original wheel failed. As for GPT-OSS, the submitted check is the highest-scoring legal option. The [response archive](../reports/direct-inkling.json.gz) preserves the top two legal choices and the unrestricted favorite for each proposal. The direct score uses the first legal choice.

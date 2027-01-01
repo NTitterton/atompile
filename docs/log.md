@@ -6831,3 +6831,7 @@ The [First Check evaluator](../examples/benchmark/README.md#first-check) reads I
 ## 2027-01-01 · Test whether the three-start lead survives a shorter time step
 
 [Brake Steps](brake-steps.md) registers 795 finer trials on the two leading wheels and 390 on the individual disputes. Before the new measurements, the Spark reproduced four historical records exactly. The launch selection and table checks passed 44 tests. Three await data. The control recovered the Cold torque failure at 5 fs and pass at 1.25 fs on start 5 under the lightest brake.
+
+## 2027-01-01 · Inkling repeated every block of the direct comparison
+
+The [frozen Inkling run](direct-events.md#inkling-on-the-same-questions) matched all 35 score hashes for 9,024 prompts. Each pass scored 12,811,616 entries. The original pass mask changed 4,526 first inspection choices. The standalone CPU reader reconstructed all nine files from the stored evidence.
