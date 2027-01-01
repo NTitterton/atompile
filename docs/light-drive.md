@@ -73,3 +73,51 @@ Each row links to the ranked drawings and the selected gear’s carbon sites. A 
 | Source | Candidates | Selected gear | Static passes | Smallest margin in millidegrees |
 | --- | ---: | --- | ---: | ---: |
 | [Restored Paths](../reports/light-drive-restored-choice.json) | 12 | `restore-09-10-15-17-19-44` | 6/8 | −0.45347 |
+
+## Rebuild all 126 gears
+
+**Light Machines** combines the equal-mass static comparisons with the drives. The [reader](../src/atompile/light_machines.py) can reproduce each carbon selection and its hydrogen caps from three stored parts. The [replay](../src/atompile/light_replay.py) recalculates load classifications, joins each 5 fs trial to its 1.25 fs partner and recovers the final comparison with both controls.
+
+The complete tables require the five verified drive panels and both Common Drive reports.
+
+| Table | Rows | What a row means |
+| --- | ---: | --- |
+| `rotors/geometry` | 3 | Local coordinates and bonds of the S8 driver, intact H16 and H16 with tooth mask 963 |
+| `candidates/geometry` | 126 | One entry in a mass-qualified cohort. `removed` lists original carbon indices on mask 963 |
+| `loads/static` | 1,008 | One signed twist and release verdict. The original force summaries are in `plans/settings` |
+| `finalists/geometry` | 7 | One selected assembly, including mass, diameter and installation |
+| `starts/confirmation` | 448 | One requested launch on one integration grid |
+| `trials/confirmation` and `signals/confirmation` | 448 each | A trajectory and its controller observations with the same ID |
+| `intervals/confirmation` | 1,344 | One scheduled interval. Look at `measured` before using a number |
+| `matched/confirmation` | 224 | A paired launch. Only a pass at both time steps earns credit |
+
+Use a project checkout with PyArrow and NumPy. To produce the package from the completed studies, run the following in order. The build writes the digest to standard output. Use it as `LIGHT` before auditing the output.
+
+```sh
+export PYTHONPATH=src
+python scripts/workshop/pack_light_drives.py build
+python scripts/workshop/pack_light_drives.py audit --sha256 "$LIGHT"
+python scripts/workshop/pack_light_drives.py audit --verify --sha256 "$LIGHT"
+```
+
+To read the tables, supply the trusted manifest digest in the `LIGHT` environment variable. After the edition joins the public registry, the reader can also look up that digest automatically. Inspect a single carbon drawing and the release of a driven wheel.
+
+```python
+import os
+from atompile import light_machines as study, light_replay
+
+db = study.evidence(sha256=os.environ.get("LIGHT"))
+library = study.library(db)
+row = next(study.rows(db, "candidates", "geometry"))
+driver, gear = library.pair(row["drawing"])
+print(row["panel"], row["rank"], gear.xyz.shape, gear.signature())
+start, trial, signal, intervals = next(study.shaft.records(db, "confirmation"))
+pose = library.release(start, trial)
+if pose is not None:
+    print(start["drawing"], pose.initial.shape, trial["credit_eV"])
+print(light_replay.replay(db))
+```
+
+A fresh integration also needs the [contact kernels](../AGENTS.md#checks). Use `light_archive.simulate(library, start)` from `nanollm.workshop` to compute the release and drive, then compare with `study.shaft.recover(trial, signal)` on the original numerical stack. Keep both integration grids, both directions and all three intervals together when splitting examples. The two references reuse the chosen arms of [Common Drive](common-drive.md). The comparison adds 160 paired starts on the five nominees.
+
+To try a selection rule, hide ranks, selection flags, verdicts, names, row order and release records. Sort by a stable hash of the physical drawing before revealing the geometry. Keep shared bodies together across panels. The 121 other candidates have no Light Drive trajectory. A different selection would need more simulation.

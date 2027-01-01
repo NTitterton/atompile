@@ -6467,3 +6467,7 @@ The two ungraded panels contain 9,600 answer slots across 8,809 distinct wheels.
 ## 2027-01-01 · Offer the Two Cuts questions in the offline gallery
 
 Complete the tips of two teeth or challenge an unknown design at one opening. The [editor](../site/README.md#two-cuts-five-brakes) keeps four answer sheets separate, supports draft recovery and exports full JSONL submissions. On the Spark both WebGL and the fallback renderer matched the command-line validator on all 1,200 answers and the atom builder for three exported assemblies. The tests checked 11 widths down to 320 pixels, plus 51 focused tests and the full 28-page offline gallery. The gallery has no access to held-out grades.
+
+## 2027-01-01 · Connect static tests to launch settings
+
+[Light Machines](light-drive.md#rebuild-all-126-gears) will retain 126 equal-mass candidates, 1,008 static directions and 224 paired starts including two controls. The Spark dry run checked 12 Restored Paths drawings, 96 signed results and all 192 nominal requests for the selected pair and controls through Parquet. Across those 96 checks, 67 passed, 28 twisted too far and one missed recovery. The focused suite passed 200 tests with seven awaiting later data. A complete archive requires all launch and force panels.
