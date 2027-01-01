@@ -45,3 +45,31 @@ done
 ```
 
 Run `record` before `verify` for a new table. Run `check --sha256` with the SHA-256 of the table to reproduce all terms, all three ordered search spaces and their digests without solving the networks.
+
+## Learn a correction shared by complete drawings
+
+Scoring two million long prompts would be expensive. Instead, we describe each *pair of edits* to GPT-OSS-120B once. It gets positions, carbon counts, energy changes and the estimated twist changes in four directions. Two outputs tell us whether to use both edits and which diameter is most likely to miss its target.
+
+The [game](../configs/bridge-game.json) uses all 1,686 compatible pairs containing at least one cut. The 2,926 possible pairs of restorations have no counterpart in single-restoration training. We include their mechanical contributions only. Some of the other 1,686 pairs may also never occur in training. We count them.
+
+| Contribution to one drawing | Train on five cuts and one restoration | Search six cuts and two restorations |
+| --- | ---: | ---: |
+| Individual mechanical changes | 6 | 8 |
+| Interactions between cuts | 10 | 15 |
+| Interactions between a cut and a restoration | 5 | 12 |
+| Interactions between restorations | 0 | 1 |
+| Interactions the model scores | 15 | 27 |
+
+### What does the model learn?
+
+The first designer starts with the estimated worst margin from the pair calculation, divided by 0.25 millidegrees. Its opponent starts with the four negative estimated directional margins on the same scale. Use an independent rank-16 adapter for each role. A designer reads the logit for A minus the logit for B. Its opponent reads the four digit logits. Subtract the original model’s scores, divide by two, apply the hyperbolic tangent, then average over the pairs in one drawing and multiply by two. This correction can change a score by at most two units.
+
+Each training step pits groups of four drawings against one another using the [Paired Supports payoff](paired-supports.md#verify-the-game). Each player starts with 20 complete updates of supervision. Fixed-opponent training and self-play then each start from that checkpoint and take 20 more updates. Alternate between matching drawings with similar estimated margins and shuffling the entire training set. Give every eligible drawing one place per step, dropping at most three to finish complete groups. Exclude no drawing for a weak or missing response.
+
+The [loss](../src/nanollm/workshop/bridge_loss.py) uses a complete table of scores for all 1,686 interactions. It collects one derivative per score even when hundreds of drawings use that interaction. The [independent calculation](../src/atompile/bridge_game.py) sums the contributions over all those drawings and differentiates the bounded correction. Ten repeated prompts fill the final batch and receive zero gradient.
+
+### What would count as useful transfer?
+
+At each mass compare the first admissible drawing against the original model, the supervised and fixed-opponent designers, two mechanical estimates, the energy rule and ridge regression. Ridge fits a residual using the same pair indicators and all the training outcomes. It tests whether learning a separate coefficient for each pair is enough. Rankings include every compatible program. Check complete geometry in rank order and retain the first eight valid drawings. Report how many attempts this took.
+
+Give the self-play and pair estimate methods a second, separate budget of eight spring solves each. Measure the best on each list under the force field. Also reserve 1,024 valid programs at each mass, chosen by a fixed shuffle independently of rankings. Score the policies on groups of four from this sample. These are new combinations of familiar sites on the same parent.

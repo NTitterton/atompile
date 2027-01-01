@@ -292,6 +292,8 @@ Use separate events for predicting, choosing, generating and repairing. For exam
 
 In [Paired Supports](docs/paired-supports.md) we give two wheels the same four possible repairs. The damage to each wheel differs. A fixed preference for a particular restoration or answer letter cannot improve when we match the model’s decisions to the right wheels. Measure the gain over swapping the two decisions, alongside their absolute value and the best common repair. Retain pairs where both wheels have the same optimum. Report how often the wheels actually require different repairs. Separate comparisons based on spring estimates from the held-out atomic load tests.
 
+In [Two Bridges](docs/two-bridges.md), let GPT-OSS score pairs of edits once, then compose its corrections into proposals for more than two million possible wheels. Train on one restoration per wheel and test on two. Compare against direct elastic estimates and a fitted coefficient for every pair. Report the costs of obtaining the interactions, rejecting invalid drawings, solving shortlisted candidates and evaluating the selected designs separately.
+
 ### How to compare current LLMs
 
 Three results from the [public practice set](docs/machine-practice.md#what-did-the-models-get-right) affect the proposed evaluation.

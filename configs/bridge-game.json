@@ -1,0 +1,103 @@
+{
+  "version": "bridge-game-1",
+  "protocol": "52487a5e0acfa4296f8029affe2bd96bcd06d1b725c10914d207cd0867f8d410",
+  "scope": "Estimate the usefulness of transferring a structured GPT-OSS policy from five removals and one restoration to six removals and two restorations on the same carbon lattice. The finished test programs are disjoint from training. Any single path or any compatible pair containing a removal can be shared. Neither study measures rotation or manufacture.",
+  "training": "Take every geometry-eligible drawing of Restored Paths at 121998151 mDa. Do not train on completed Two Bridges drawings. Per training iteration draw a deterministic permutation, dropping at most the last three designs for exact groups of four. On even-numbered iterations starting at zero, first order by the pair approximation's worst margin, break ties by the inventory order and shuffle separately within consecutive groups of 64. On odd iterations shuffle all drawings together. Use the same permutation in fixed and self-play branches. No stiffness-based acceptance rule.",
+  "encoder": "One query for each compatible pair containing at least one removal. Show both path markers in increasing global order. Include carbon count, angle, radius, height, local change in strain energy, fractional twist changes from the isolated edits and their interaction on the four diameters, original measured responses, load and target band. Use signed ppm for compliance changes, rounding to nearest with ties to even and clamping at 999999 in magnitude. No site number or complete child responses in the prompts. Ask for a binary design preference and a digit identifying the worst of the four diameters.",
+  "pairs": 1686,
+  "contexts": 1696,
+  "padding": "Repeat the first ten prompts to complete a batch. They must have zero gradient. Only the first 1686 readouts affect any prediction. Reversing a traversal reverses groups and model order, preserving every minibatch.",
+  "formula": "Use the pair estimate of the four directional margins in millidegrees, clipped to [-10,10]. Divide the worst by 0.25 for the designer. Negate each directional margin and divide by 0.25 for the challenger. The two players add separate adjustments. For design take the change from base in the A minus B logit. For challenge use the change in each digit logit. For either, divide each change by 2, apply tanh, average across the 15 training or 27 test pairs containing a removal and multiply by 2. The term between restorations at test time uses mechanics alone. For training cast each correction to float32. Add challenge corrections to the negative scaled priors in float32. Keep the design prior separate in float64. Epoch groups compete by softmax. For ranking use unrounded corrections averaged over seeds on the logit scale, adding the same prior. Report individual seeds. Choose the highest corrected margin in each search space, with a separate challenger choosing the most likely weak diameter.",
+  "objective": "Use the Paired Supports objective and analytic audit on groups of four, including supervision, centered tanh rewards, exact expectations on all 16 outcomes, the half-uniform opponent for challenges, supervised anchors, simultaneous updates and no gradient through the opponent. True targets are the four clipped minimum signed margins in units of 1e-8 millidegrees, including -10 for missing estimates. Start both branches at the same supervised checkpoint with fresh optimizers.",
+  "seeds": [
+    828031,
+    828032,
+    828033
+  ],
+  "roles": [
+    "design",
+    "challenge"
+  ],
+  "phases": [
+    "supervised",
+    "fixed",
+    "league"
+  ],
+  "adapter": {
+    "layer": 35,
+    "targets": [
+      "q",
+      "k",
+      "v",
+      "o"
+    ],
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0
+  },
+  "optimizer": {
+    "seeds": [
+      828031,
+      828032,
+      828033
+    ],
+    "batch": 16,
+    "clip": 1,
+    "supervised_epochs": 20,
+    "game_epochs": 20,
+    "supervised_lr": 0.00015,
+    "game_lr": 0.00005,
+    "tester_lr": 0.00005,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-8,
+    "weight_decay": 0.01,
+    "designer_kl": 0.05,
+    "tester_kl": 0.05,
+    "rehearsal": 0.1,
+    "temperature_mdeg": 0.25,
+    "reward_scale_mdeg": 0.5
+  },
+  "steps": "Use one AdamW update for each complete pass over all contexts. Compute the objective on the full score table. Replay the unchanged model in batches of 16 on the identical prefix activations to backpropagate the derivatives of the table. Require exact score equality before clipping each player's accumulated gradient. Audit each step from the saved raw scores by an independent calculation.",
+  "ridge": 32,
+  "baselines": "Separate a scalar estimate, independent directional estimates, the directional pair approximation, ridge regression, unmodified GPT-OSS, the three trained ensembles and all seeds. Maximize summed signed rounded energy changes for the scalar estimate. Use the mean native A minus B logit across pairs for the original model and the mean native digit logit for challenge. Fit ridge to the four residuals of clipped margins on training drawings using indicators for all 1686 encoded pairs, penalty 32 with no intercept. Scale the correction at transfer by 15/27. Use predicted minimum for design and most negative predicted margin for challenge. Use exact published energy units and eight decimal places of a millidegree for physical comparisons. Rank other design scores on rounding the logits times 1e8 with ties to even. Break all ties by the earliest program or diameter.",
+  "search": "For each method and each mass order the whole carbon graph before checking complete drawing geometry. Keep the first eight valid programs after checking caps, formula, protected sites, connectivity and balance. Charge for every rejected drawing separately and hash each ordering. No solved full program is available before shortlist publication. Require results independent of ranking chunk boundaries.",
+  "sample": "Additionally lock a sample of 1024 geometry-valid programs from each mass by an independent deterministic shuffle of program IDs. Use consecutive groups of four for an unseen selection test. Reuse the exact same groups for all policies. Compare worst margin, regret, optimal and in-band counts plus challenge accuracy on all four options. Missing elastic results receive -10 millidegrees on every axis. Count program overlaps with shortlists. This is descriptive and separate from the primary test.",
+  "salt": "bridge-game-1",
+  "sample_count": 1024,
+  "shortlist": 8,
+  "force_methods": [
+    "gain",
+    "single",
+    "pair",
+    "ridge",
+    "native",
+    "supervised",
+    "fixed",
+    "league"
+  ],
+  "refine_methods": [
+    "pair",
+    "league"
+  ],
+  "tests": "Measure the full spring model for all nominated and sampled programs twice. Force-test each listed method's first admissible proposal at each mass regardless of spring success. Separately let the pair baseline and self-play each spend eight full spring solves and select the best worst margin on their own shortlist, breaking ties by earlier submission. Test those two too. Use the signed protocol from Two Bridges, deduplicate exact designs and publish the force ballot before the first full force measurement. Record all failures. The primary endpoint remains all eight signs on self-play's first admissible drawing at 121998151 mDa.",
+  "sources": {
+    "configs/two-bridges.json": "52487a5e0acfa4296f8029affe2bd96bcd06d1b725c10914d207cd0867f8d410",
+    "src/atompile/two_bridges.py": "9ce54cc61729b71ace99c8321096237e03578598a4a106bcff1e00ed4ca24c7f",
+    "src/nanollm/workshop/two_bridges.py": "6590f595b28de7e592c3dc45347b09cdf9dacd324bbf58fea1370a60dfd4da17",
+    "scripts/workshop/two_bridges.py": "9e7b3f3e6a15041ee92c9538d45e9866793529beb65abb00a73347c46555a0cd",
+    "configs/paired-supports.json": "2333f92f12b1dd532c0b087cd5a8b53dd08d0712b7d3cbf977541c5a4fe98a54",
+    "src/atompile/paired_supports.py": "685bca0bf3176de4815fa4331df51e695538eb4be3be03aa0fbb7a66ba18b316",
+    "src/atompile/support_policy.py": "05aab608b49355c8e310edcd7e75a42aadf59d212c1416bd1bb38f3e3437e8fd",
+    "src/nanollm/workshop/support_game.py": "8de41601521d1904fa15ab33f1d312652e9f4ae6b7de7b8d384e4c326ca4e76b",
+    "src/nanollm/workshop/support_fit.py": "4dcd5f829020a6fde596c7a323e3f04ae2cbc5c7db3e6a4421e0fde398dbdc72",
+    "src/nanollm/workshop/support_prompts.py": "7576e85e0158b413b37cfa4d912b0fafd74348db9befbdc36d91d3213ad0cac0",
+    "src/atompile/restore_players.py": "0fe26905081ac4c4e56fc995157d9f65b0b84603592753a51d137f7e4b294249",
+    "src/nanollm/workshop/shim_fit.py": "72490dcf18a7b2803eac03f9edbbe686954a49fc939686cdc4abba2c56bfee83",
+    "src/nanollm/workshop/inspection_fit.py": "869d1249f2fb8388e3f2802f6bdc00f276880d8ad50249310c9b7ef610570e3f",
+    "src/nanollm/workshop/rebuild_fit.py": "ead2fcdc082ac83fda2e6d85450173701cd27fcffbeddaa43368d6c377b967ef",
+    "src/nanollm/workshop/head.py": "09fac57c4246deb91c8e453bb484a55298fa2dc1d343b7cfc2d437ce65e703f4"
+  }
+}

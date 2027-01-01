@@ -6095,3 +6095,7 @@ Added the best common repair comparison from the research design before opening 
 ## 2027-01-01 · Count two-bridge programs from the carbon graph
 
 Two independent enumerations gave 2,424,022 combinations over the three mass budgets, including 1,772,033 at 121,998.151 Da before balance and clearance. In the individual-path pilot, 80 of 97 edits met full geometry checks and all 80 matched the bare carbon calculation. Keep the other 17 isolated responses only as analytical terms. The Spark passed 18 tests with one pending measurement. No eight-path stiffness or force results have been used.
+
+## 2027-01-01 · Freeze the transfer game before reading training responses
+
+The Two Bridges designer will combine contributions from 27 pairs of edits per test drawing. A full rehearsal on 34,319 programs used simulated labels. A direct derivative agreed with the gradient through all combinations to within 5.2e-11. Of the 1,686 prompts, at most 1,649 can appear on the training side. All three training stages and grouping checks passed on the Spark, 48 tests with two pending real inputs.
