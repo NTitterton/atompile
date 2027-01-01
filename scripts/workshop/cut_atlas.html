@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Play Cut Walk. Exchange one carbon path at a time on a hydrocarbon gear. Compare the same eight signed loads at a fixed mass.">
+<title>Cut Walk · AtomBench</title>
+<style>
+:root{
+ --ink:#112635; --muted:#50616a; --paper:#fafaf6; --line:#cfd6d5; --blue:#193cc6; --navy:#152b58;
+ --leaf:#176554; --fire:#b43e19; --pale:#eff2f7; --ice:#e5ecff;
+ --type:"Helvetica Neue",Helvetica,Arial,sans-serif;--serif:"Iowan Old Style",Georgia,"Liberation Serif",serif;
+ --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font:17px/1.5 var(--type);
+ color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+h1,h2,h3,figure,p,dl,dd,body,ol,ul{margin:0}
+p{color:var(--muted);max-width:66ch}
+a{color:inherit;text-underline-offset:.2em}
+a:hover{color:var(--blue)}
+button,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{background:none;border:0;padding:0;font-weight:550;line-height:1.3}
+button:hover:not(:disabled){color:var(--blue)}
+button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:3px solid #2664ed;outline-offset:4px}
+svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+.shell{width:min(92%,1344px);margin:auto}
+.cap,.cap>a,.flex,.inline,.mast,.key,.badge,.action,.controls,.meter,.zoneHead,.tick,.compareHead{display:flex;align-items:center}
+.cap,.mast,.flex,.controls,.zoneHead,.compareHead{justify-content:space-between;gap:1rem}
+.cap{min-height:70px;border-bottom:1px solid var(--line)}
+.cap a{min-height:44px;font-size:.86rem;gap:.5rem;text-decoration:none;font-weight:500}
+.cap .brand{font-size:1.36rem;font-weight:650;letter-spacing:-.06em}
+.brand svg{color:var(--blue);width:34px;height:34px}
+.brand small{font-size:.75rem;font-weight:500;margin-left:.43em;letter-spacing:-.02em;color:var(--muted);border-left:1px solid var(--line);padding-left:1em}
+.mast{padding:clamp(24px,2.2vw,40px) 0 25px;flex-wrap:wrap}
+h1,h2{letter-spacing:-.062em;line-height:1.03;font-weight:500}
+h1{font-size:clamp(3rem,5.5vw,5.2rem)}
+h1 em,h2 em{font:italic 400 1em var(--serif);color:var(--blue);letter-spacing:-.055em}
+h2{font-size:clamp(2.1rem,3.6vw,3.25rem);margin-bottom:.45em}
+h3{font-size:1.25rem;line-height:1.2;letter-spacing:-.03em;font-weight:550}
+.mast p{max-width:39ch;font-size:clamp(.97rem,1.24vw,1.1rem);text-wrap:pretty}
+.mast p strong{color:var(--ink)}
+.tag,.tiny,.col,.meter,.tick,.weight,.key,.axis,.subtitle,.labels{font:.69rem/1.4 var(--mono);font-variant-numeric:tabular-nums}
+.tag,.subtitle{text-transform:uppercase;letter-spacing:.075em}
+.tag,.tiny,.axis,.subtitle,.labels{color:var(--muted)}
+.tag.accent{color:var(--blue)}
+.inline{gap:.55rem;flex-wrap:wrap}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1.25rem;padding:.75rem 0;border-block:1px solid var(--line)}
+.toolbar label{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap}
+select{max-width:100%;border:1px solid #b6c2c7;border-radius:5px;background:var(--paper);padding:.3em .5em;min-height:42px;font-size:.88rem}
+#start{font-family:var(--mono);font-size:.8rem}
+#reset{min-height:42px;font-size:.86rem}
+.weight{font-size:.83rem;font-weight:600;letter-spacing:-.04em}
+.frame{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.scene{position:relative;min-width:0;min-height:512px;background:radial-gradient(ellipse at center,#fff 3%,#f0f1ed 90%);display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.scene canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}
+.scene canvas:active{cursor:grabbing}
+.scene canvas:focus-visible{outline-offset:-4px}
+.stage{position:relative;flex:1;min-height:422px}
+.overlay{position:absolute;inset:.95rem 1.1rem auto;gap:.5rem;pointer-events:none;align-items:start}
+.badge{border-radius:24px;padding:.41em .87em;gap:.46em;font-size:.76rem;color:var(--ink);background:#fff;border:1px solid var(--line);font-weight:500;white-space:nowrap}
+.badge:before{display:block;content:"";border-radius:100%;background:var(--blue);height:.55em;width:.55em}
+#status[data-force=true]:before{background:var(--leaf)}
+.tools{display:flex;pointer-events:auto;align-items:center;gap:.35rem}
+.tools button{background:#ffffffed;border:1px solid var(--line);border-radius:50%;width:39px;height:39px;display:grid;place-content:center}
+.tools button svg{width:18px;height:18px}
+#hold{pointer-events:auto;font-size:.76rem;background:#fffffff2;border:1px solid var(--line);border-radius:40px;padding:.5rem .85rem;min-height:40px}
+#hold[aria-pressed=true]{color:var(--blue);border-color:var(--blue);background:var(--ice)}
+.lower{position:absolute;inset:auto 1.1rem .6rem;pointer-events:none;align-items:end}
+#bar{display:block;font:12px var(--mono);text-align:center;border-bottom:2px solid var(--ink);padding-bottom:4px;white-space:nowrap}
+.scene figcaption{display:flex;justify-content:space-between;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.65rem 1.15rem .85rem;color:var(--muted)}
+.key{display:flex;gap:.45em;font-size:.72rem;font-weight:600}
+.key span{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:currentColor}
+.key.put{color:var(--leaf)}
+.key.take{color:var(--fire)}
+.key.take span{background:none;border:2px solid currentColor}
+.panel{padding:1.35rem 0 1.15rem clamp(20px,2.4vw,43px);display:flex;gap:.94rem;flex-direction:column;min-width:0}
+#progress{font:1rem/1.2 var(--mono);color:var(--blue);letter-spacing:-.03em}
+#last{font-size:1rem;line-height:1.35;font-weight:500;letter-spacing:-.03em}
+#best{font-size:.88rem;white-space:nowrap;color:var(--leaf)}
+#choices{display:flex;flex-wrap:wrap;gap:6px}
+#choices button{flex:auto;min-width:84px;max-width:130px;min-height:36px;border:1px solid #b9c4c8;border-radius:5px;font:.78rem var(--mono);font-weight:500}
+#choices button:hover{border-color:var(--blue)}
+#choices button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.keyline{display:flex;gap:1.05rem;align-items:center;flex-wrap:wrap}
+.keyline .key{font-weight:500;font-family:var(--type);font-size:.8rem}
+.pickTitle{margin-bottom:.54rem}
+#count{color:var(--muted);font-size:.8rem;white-space:nowrap}
+#pickName{font-weight:500;font-size:.86rem;text-align:right}
+.deltas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+.axis{font-size:.67rem;line-height:1.15;margin-bottom:6px;letter-spacing:.03em}
+.measure{display:grid;grid-template-columns:2.05rem minmax(0,1fr) auto;gap:.43rem;align-items:center;min-height:28px}
+.measure .value{font:.74rem var(--mono);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.rail{position:relative;background:#e6e9e6;height:6px;border-radius:4px}
+.rail:before{content:"";background:#a0aaa8;position:absolute;inset:-4px auto -4px 66.666%;width:1px}
+.rail .current{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink);box-shadow:0 0 0 1px white}
+.rail .range{position:absolute;inset:0 auto 0 0;width:66.666%;background:#d4e3db;border-radius:4px 0 0 4px}
+.rail i{height:9px;width:9px;top:50%;border-radius:50%;background:var(--leaf);position:absolute;transform:translate(-50%,-50%)}
+.out .rail i{background:var(--fire);border-radius:1px;transform:translate(-50%,-50%) rotate(45deg)}
+.out .value{color:var(--fire)}
+.hint{font-size:.78rem;line-height:1.45}
+.notes{display:flex;gap:.35rem 1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.caption{margin-top:.65rem;font-size:.77rem;line-height:1.36}.caption strong{color:var(--ink)}
+.turns{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.action{display:inline-flex;gap:.8em;border-radius:6px;background:var(--blue);color:#fff;min-height:48px;padding:.75rem 1.25rem;font-size:.93rem;justify-content:center}
+.action:hover:not(:disabled){color:#fff;background:var(--navy)}
+.turns .tag{text-align:right}
+#names{font:500 .85rem/1.4 var(--mono)}
+#finish{display:flex;flex-direction:column;gap:1rem}
+#finish h3{font-size:clamp(2rem,3.5vw,3rem);font-weight:500;line-height:1.07;letter-spacing:-.05em}
+#finish p{font-size:.92rem}
+#compare{display:flex;flex-direction:column;gap:.55rem}
+.compareHead{font-size:.88rem}
+#journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+#journey article{background:var(--paper);min-height:143px;padding:1rem clamp(8px,1.65vw,26px)}
+#journey article:first-child{padding-left:0}
+#journey article:last-child{padding-right:0}
+#journey .tick{margin-bottom:.4rem;justify-content:space-between;font-size:.72rem;gap:.3rem}
+#journey .tick strong{font-size:.86rem}
+#journey .number{font:500 .78rem var(--mono)}
+.entry .ticks{display:flex;gap:4px;margin-top:12px}
+.entry .ticks span{font:600 .73rem/1.35 var(--mono);flex:1;text-align:center;background:#d9eae2;color:#115343;max-width:2.2rem;border-radius:3px}
+.entry .ticks span small{display:block;font:500 .65rem/1.6 var(--mono);letter-spacing:-.02em}
+.entry .ticks span.fault{color:#9a3012;background:#f8ded3}
+#notice{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.placeholder{color:var(--muted)}
+.missing{color:#788285;font-size:.78rem;padding-top:4px}
+.section{padding:clamp(2.5rem,5vw,5rem) 0;border-bottom:1px solid var(--line)}
+.lab{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,2fr);gap:4vw;align-items:start}
+.lab h2{margin-top:.6rem}
+.lab p+p{margin-top:.75rem}
+.lab .hint{margin-top:1rem}
+#regions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.region{flex:1;min-width:0;align-self:center}
+.region svg{width:100%;height:auto;display:block;overflow:visible;stroke:none;aspect-ratio:1}
+.region:only-child{max-width:380px;margin:auto}
+.zoneHead{margin-top:.8rem;font-size:.8rem;font-weight:500}
+.region.current .zoneHead{color:var(--blue)}
+#reach{font:500 .98rem var(--mono);color:var(--blue);margin-top:1rem}
+.split{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3rem}
+.split h3{font-size:1.1rem;margin-bottom:.5rem}
+.split p,.credits{font-size:.88rem}
+.credits{padding:1.55rem 0 2.3rem;display:flex;flex-wrap:wrap;gap:.75rem 1rem;justify-content:space-between;align-items:baseline}
+.credits p{font-size:.81rem}
+summary{cursor:pointer;color:var(--muted);min-height:36px}
+pre{font: .7rem/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}
+@media(max-width:1050px){
+ .entry .ticks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ .entry .ticks span{max-width:none}
+ .shell{width:94%}.frame{grid-template-columns:1fr 1fr}
+ .panel{gap:.85rem}.mast p{max-width:37ch}.toolbar{gap:.45rem}.toolbar label{gap:.45rem}
+ .stage{min-height:370px}.scene{min-height:452px}.tools button{width:35px;height:35px}
+ .overlay{inset:.7rem .7rem auto}.lower{inset:auto .7rem .5rem}
+ .axis{font-size:.63rem}.deltas{gap:.65rem}.measure{gap:.3rem}
+}
+@media(max-width:980px){
+ .toolbar{display:grid;grid-template-columns:1fr auto}
+ .toolbar label{justify-content:space-between}.toolbar .inline{justify-self:start}#reset{justify-self:end}
+}
+@media(max-width:820px){
+ .mast{gap:1rem}.mast p{font-size:.93rem;max-width:36ch}.cap{min-height:64px}
+ .frame{display:flex;flex-direction:column}.scene{min-height:auto;border-right:0;border-bottom:1px solid var(--line)}
+ .stage{height:clamp(365px,78vw,515px);min-height:0;flex:none}.panel{padding:1.25rem 0}
+ .scene figcaption{font-size:13px;padding:.4rem .7rem .6rem}
+ .mast h1{font-size:3rem}.weight{font-size:.76rem}.panel{gap:1rem}
+ #journey article{padding:.75rem .55rem}#journey article:first-child{padding-left:.55rem}
+ .toolbar .tag{font-size:.65rem}.split{grid-template-columns:1fr;gap:1.65rem}.lab{grid-template-columns:1fr;gap:1.25rem}
+ .measure{gap:.66rem}.deltas{gap:1.75rem}
+}
+@media(max-width:720px){
+ .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .toolbar label{display:flex;flex-direction:column;align-items:start;gap:.25rem;min-width:0}
+ .toolbar label select{width:100%}
+
+}
+@media(max-width:620px){
+ .shell{width:92%}.cap .brand{font-size:1.1rem}.brand small{display:none}
+ .mast{padding:1.2rem 0;gap:.55rem}.mast h1{font-size:2.65rem}.mast p{font-size:.91rem;max-width:40ch}
+ .toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:.38rem .5rem;padding:.6rem 0}
+ .toolbar label select{font-size:.92rem;min-width:0;min-height:44px;width:100%}#start{font-size:.8rem}
+ .toolbar .inline{justify-content:flex-start;gap:.4rem}
+ #reset{justify-self:end}
+ .toolbar .inline .tag{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #mass{font-size:.74rem;white-space:nowrap}
+ #reset{font-size:.78rem;min-height:40px}
+ .stage{height:clamp(354px,100vw,462px)}.scene .tiny{font-size:.68rem}
+ .scene figcaption{gap:.45rem}.tools{gap:.3rem}.tools button{height:42px;width:42px}
+ .keyline{gap:.75rem}.overlay{align-items:center}.badge{padding:.44em .7em;font-size:.69rem}
+ .flex{gap:.5rem}.action{font-size:.87rem;min-height:48px}.deltas{gap:.85rem}
+ .measure{gap:.35rem}.measure .value{font-size:.7rem}.notes{font-size:.77rem}
+ #choices button{min-height:44px;min-width:83px;max-width:none}#count{font-size:.76rem}
+ #journey{grid-template-columns:1fr 1fr}#journey article{min-height:124px;padding:.8rem .65rem}
+ #journey article:nth-child(odd){padding-left:0}#journey article:nth-child(even){padding-right:0}
+ .entry .ticks{gap:3px}.entry .ticks span{font-size:.67rem}#progress{font-size:.85rem}
+ #regions{gap:7px}.zoneHead{font-size:.69rem;gap:.3rem;flex-direction:column}.region svg{min-height:115px}
+ .turns .tag{max-width:none}.turns{gap:.5rem} .turns .action{flex:1;min-width:146px}
+}
+@media(max-width:370px){
+ .measure{grid-template-columns:1.8rem minmax(0,1fr) auto;gap:4px}.deltas{gap:.62rem}
+ .toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+ .tag,.axis{font-size:.62rem}.tiny{font-size:.64rem}#start{font-size:.8rem}
+ #mass{font-size:.7rem}#group{font-size:.79rem}
+ #hold{padding:.35rem .65rem}.overlay{inset:.5rem .4rem auto}
+ .tools button{width:38px;height:38px}.scene .tiny{font-size:.63rem}.keyline .key{font-size:.72rem}
+ #journey .number{font-size:.68rem}#journey .tick{font-size:.64rem}
+}
+@media(pointer:coarse){
+ #choices button,.tools button,#hold,#reset,#download,.toolbar select{min-height:44px}
+ .tools button{min-width:44px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important}}
+</style></head>
+
+<body>
+<div class="shell">
+<header class="cap">
+ <a class="brand" href="https://github.com/NTitterton/atompile" aria-label="nanoLLM on GitHub"><svg viewBox="0 0 36 36" aria-hidden="true">
+ <path d="M18 4.8v26M6.57 11.4l22.86 13.2M6.57 24.6l22.86-13.2" stroke-width="2.6"/>
+ <g fill="currentColor" stroke="none"><circle cx="18" cy="18" r="5.6"/><circle cx="18" cy="4.8" r="4.1"/><circle cx="18" cy="31.2" r="4.1"/><circle cx="6.57" cy="11.4" r="4.1"/><circle cx="29.43" cy="11.4" r="4.1"/><circle cx="6.57" cy="24.6" r="4.1"/><circle cx="29.43" cy="24.6" r="4.1"/></g></svg>nanoLLM <small>AtomBench</small></a>
+ <a href="#rules">How to play <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+</header>
+<main>
+ <div class="mast">
+  <h1>Cut <em>Walk.</em></h1>
+  <p>Give a gear <strong>three chances</strong> to improve. Exchange one carbon path at a time. Keep the mass fixed.</p>
+ </div>
+ <noscript>Enable JavaScript to try the gear changes.</noscript>
+ <div id="problem" role="alert" hidden></div>
+ <section id="game" aria-label="Choose and test a swap" hidden>
+  <div class="toolbar">
+   <label><span class="tag">Mass class</span>
+    <select id="group"><option value="four">4 cuts · 79 gears</option><option value="three">3 cuts · 77 gears</option><option value="two">2 cuts · 35 gears</option><option value="one">1 cut · 5 gears</option></select></label>
+   <label><span class="tag">Starting cuts</span><select id="start"></select></label>
+   <div class="inline"><span class="tag">Pair mass</span><span id="mass" aria-label="Pair mass" class="weight"></span></div>
+   <button type="button" id="reset" class="inline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.4 9a9 9 0 1 1 .4 7"/></svg>Start over</button>
+  </div>
+  <div class="frame">
+   <figure class="scene">
+    <div class="stage">
+     <canvas id="rotor" tabindex="0" aria-label="Atomic gear. Drag or use the arrow keys to rotate. Plus or minus zooms. Home resets the camera."></canvas>
+     <div class="overlay flex"><span class="badge" id="status"></span>
+      <div class="tools">
+       <button type="button" aria-label="Zoom in" id="plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button>
+       <button type="button" aria-label="Zoom out" id="minus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg></button>
+       <button type="button" aria-label="Reset camera" id="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="4"/></svg></button>
+      </div>
+     </div>
+     <div class="lower flex"><span id="bar"></span>
+      <button type="button" id="hold" aria-pressed="false">Show current</button>
+     </div>
+    </div>
+    <figcaption><div class="keyline" id="legend">
+     <span class="key put"><span></span><b id="return"></b></span>
+     <span class="key take"><span></span><b id="remove"></b></span>
+    </div><span class="tiny" id="countAtoms"></span></figcaption>
+   </figure>
+   <div class="panel">
+    <div class="flex">
+     <div><div class="subtitle" id="reading"></div><h3 id="last"></h3></div>
+     <div id="best"></div>
+    </div>
+    <div id="pickers">
+      <div class="flex pickTitle"><h3>Choose a swap</h3><span id="count"></span></div>
+      <div id="choices" role="group" aria-label="Restore one path and cut another"></div>
+    </div>
+    <div id="preview">
+     <div class="flex pickTitle"><span class="tag accent" id="progress"></span><span class="tiny" id="pickName"></span></div>
+     <div class="deltas">
+       <div><div class="axis">Positive · mdeg</div><div id="pos"></div></div>
+       <div><div class="axis">Negative · mdeg</div><div id="neg"></div></div>
+     </div>
+     <div class="notes hint"><span>Spring estimate · target 20–40 mdeg</span><strong id="projected"></strong></div>
+     <p class="caption">Black ticks show the current spring estimate. Circles and diamonds show the proposed swap. Diamonds fall outside the target.</p>
+    </div>
+    <div id="finish" hidden>
+     <h3 id="outcome"></h3>
+     <p id="explain"></p>
+     <div id="compare"></div>
+     <button id="download" type="button" class="inline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Save this path</button>
+    </div>
+    <div class="turns">
+     <button type="button" id="test" class="action"><span>Make swap</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></button>
+     <span class="tag" id="mode"></span>
+    </div>
+   </div>
+  </div>
+  <div id="journey" aria-label="Your tested wheels"></div>
+  <p aria-live="polite" role="status" id="notice" class="hint"></p>
+ </section>
+ <section class="section lab" aria-label="Reachable gear designs">
+  <div>
+   <div class="tag accent">The exchange map</div>
+   <h2 id="mapTitle"></h2>
+   <p id="mapText"></p>
+   <p class="hint">Each dot is one gear. Each line is a legal swap. The large blue dot marks your current gear during play and your best gear at the end. An orange ring marks the preview. Dark lines trace your route.</p>
+   <p id="reach"></p>
+  </div>
+  <div id="regions"></div>
+ </section>
+ <section class="section" id="rules">
+  <h2>How to <em>play.</em></h2>
+  <div class="split">
+   <div><h3>Restore, then cut</h3>
+    <p>Choose a swap such as 01 → 02. This restores path 01 and removes path 02. Green and orange marks locate the carbon sites, including those inside the wheel. Drag to rotate or use the arrow keys. Press Home to return.</p></div>
+   <div><h3>Read all eight loads</h3>
+    <p>Each number gives an estimated twist in millidegrees. Four pairs of opposite sectors are loaded separately at 1,070 pN nm, in each direction. Diamonds fall outside the target. A plus or minus identifies the load direction.</p></div>
+   <div><h3>Keep the best wheel</h3>
+    <p id="goal"></p></div>
+  </div>
+ </section>
+</main>
+<footer class="credits">
+ <div><p>From Tom Moore’s Diamond Machine Parts. The wheel is a modified 16-tooth follower. Positions are rounded to 0.01 Å for display.</p>
+ <details><summary>Source and license</summary><pre id="license"></pre></details></div>
+ <p><a href="https://github.com/NTitterton/atompile/blob/main/docs/cut-walk.md">Read the study</a> · <a href="https://github.com/NTitterton/atompile/blob/main/docs/all-cuts.md#rebuild-a-balanced-drawing">Rebuild a drawing</a></p>
+</footer>
+</div>
+<script type="application/json" id="source">__WHEEL_DATA__</script>
+<script>
+
+(() => {
+ "use strict";
+ const $=id=>document.getElementById(id);
+ const put=(id,t)=>{$(id).textContent=t;};
+ const el=(tag,text,cls="")=>{const x=document.createElement(tag);x.className=cls;x.textContent=text;return x;};
+ const {rotor,board,xy,results,measured}=JSON.parse($("source").textContent);
+ const {gears,components,mass_mDa,labels}=board;
+ const {changes,chains,parent}=rotor;
+ const digits=k=>String(k).padStart(2,"0");
+ const title=k=>gears[k].paths.map(digits).join(" · ");
+ const count=bits=>bits.split("1").length-1;
+ const score=k=>count(results.answers[k]);
+ const legal=path=>path.length===4?[]:gears[path.at(-1)].neighbors.filter(k=>!path.includes(k));
+ const fmt=(x,n=0)=>x.toLocaleString("en-US",{minimumFractionDigits:n,maximumFractionDigits:n});
+ const swap=(a,b)=>{
+   const old=gears[a].paths,next=gears[b].paths;
+   return [old.find(k=>!next.includes(k)),next.find(k=>!old.includes(k))];
+ };
+ let group="four",route=[],pick="",actual="",options=[],compare=false,finished=false;
+ let spin=-.045,tilt=.25,zoom=1,painting=0,drag=null;
+ const canvas=$("rotor"),ctx=canvas.getContext("2d");
+ const sprites=new Map();
+ // Projection uses the exact atom identities from the gallery. Positions here are in hundredths of an ångström.
+ function ball(kind,level){
+   const key=kind+"."+level;
+   if (!sprites.has(key)){
+     const c=document.createElement("canvas");
+     c.width=32;c.height=32;
+     const g=c.getContext("2d"),tint=kind===1?46:27+level*2.8;
+     const hue=kind===1?197:220, sat=kind===1?40:69;
+     const grad=g.createRadialGradient(11,8,1,14,15,18);
+     grad.addColorStop(0,"hsl("+hue+" "+sat+"% "+(tint+39)+"%)");
+     grad.addColorStop(.37,"hsl("+hue+" "+sat+"% "+(tint+20)+"%)");
+     grad.addColorStop(.8,"hsl("+hue+" "+sat+"% "+tint+"%)");
+     grad.addColorStop(1,"hsl("+hue+" 62% "+(tint-11)+"%)");
+     g.beginPath();g.arc(16,16,15.6,0,Math.PI*2);g.fillStyle=grad;g.fill();
+     sprites.set(key,c);
+   }
+   return sprites.get(key);
+ }
+ function show(){
+    painting=0;
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(!w||!h||!actual)return;
+    const px=drag?1:Math.min(2.35,Math.max(1.65,window.devicePixelRatio||1));
+    canvas.width=Math.round(w*px);canvas.height=Math.round(h*px);
+    ctx.setTransform(px,0,0,px,0,0);
+    const s=zoom*Math.min(w-15,h-(w<460?74:34))/11200;
+    const a=Math.cos(spin),b=Math.sin(spin),c=Math.cos(tilt),d=Math.sin(tilt);
+    const project=([x,y,z,t])=>[w/2+s*(x*a-z*b), h/2-s*(c*y-d*(x*b+z*a)),d*y+c*(x*b+z*a),t];
+    const view=finished||compare?actual:pick;
+    const edits=changes[view];
+    const omit=new Set(edits.drop);
+    const points=[];
+    for(let i=0;i<parent.length;i++)if(!omit.has(i))points.push(project(parent[i]));
+    for(const point of edits.caps)points.push(project(point));
+    if(points.length!==edits.atoms)throw Error("Drawing count changed");
+    points.sort((x,y)=>x[2]-y[2]);
+    for(const [x,y,z,t] of points){
+        const r=(t===6?101:73)*s;
+        if(x < -r||y < -r||x>w+r||y>h+r)continue;
+        const depth=Math.min(9,Math.max(0,Math.floor(4+z/480)));
+        ctx.drawImage(ball(t,depth),x-r,y-r,2*r,2*r);
+    }
+    const nm=s*1000>90?0.5:1;
+    $("bar").style.width=(nm*s*1000)+"px";
+    put("bar",nm+" nm");
+    put("countAtoms",fmt(points.length)+" atoms · "+fmt(edits.bonds)+" bonds");
+    if(finished)return;
+    // Both sets of carbon sites are projected on top, even on the buried side.
+    const callouts=swap(actual,pick).map((chain,i)=>{
+       const cluster=chains[chain].map(n=>project(parent[n]));
+       const x=cluster.reduce((n,q)=>n+q[0],0)/cluster.length;
+       const y=cluster.reduce((n,q)=>n+q[1],0)/cluster.length;
+       return {x,y,chain,cluster,i,color:i?"#b83b0a":"#006e51"};
+    });
+    callouts.sort((u,v)=>u.x-v.x);
+    for(let j=0;j<callouts.length;j++){
+       const {x,y,color,chain,i,cluster}=callouts[j];
+       const labelX=Math.max(28,Math.min(w-28,w/2+(j?1:-1)*Math.min(.425*w,.45*h)));
+       const labelY=Math.max(74,Math.min(h-65,y+(y<h/2?-25:25)));
+       const dx=labelX-x,dy=labelY-y;
+       if(x<0||x>w||y<0||y>h)continue;
+       ctx.lineJoin="round";ctx.lineCap="round";
+       ctx.beginPath();ctx.moveTo(labelX,labelY);ctx.lineTo(x+.75*dx,y+.25*dy);ctx.lineTo(x,y);
+       ctx.strokeStyle="#fff";ctx.lineWidth=4;ctx.stroke();
+       ctx.strokeStyle=color;ctx.lineWidth=1.65;ctx.stroke();
+       for(const [cx,cy] of cluster){
+           ctx.beginPath();ctx.arc(cx,cy,Math.max(3,109*s),0,Math.PI*2);
+           ctx.fillStyle="#fff";ctx.fill();
+           ctx.beginPath();ctx.arc(cx,cy,Math.max(2,81*s),0,Math.PI*2);
+           ctx.fillStyle=i?"#ff6525":"#00ba86";ctx.fill();
+       }
+       ctx.beginPath();ctx.roundRect(labelX-21,labelY-13,42,26,13);
+       ctx.fillStyle=color;ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1.4;ctx.stroke();
+       ctx.font="bold 13px monospace";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#fff";
+       ctx.fillText((i?"−":"+")+digits(chain),labelX,labelY+.5);
+    }
+ }
+ function redraw(){if(!painting)painting=requestAnimationFrame(show);}
+ function magnify(mult){zoom=Math.max(.7,Math.min(3.55,zoom*mult));redraw();}
+ function camera(){spin=-.045;tilt=.25;zoom=1;redraw();}
+ $("home").onclick=camera;
+ $("plus").onclick=()=>magnify(1.25);$("minus").onclick=()=>magnify(.8);
+ canvas.addEventListener("pointerdown",e=>{
+   if(drag||e.button)return;
+   drag=e;canvas.setPointerCapture(e.pointerId);
+ });
+ canvas.addEventListener("pointermove",e=>{
+   if(!drag||drag.pointerId!==e.pointerId)return;
+   spin+=(e.clientX-drag.clientX)*.009;tilt+=(e.clientY-drag.clientY)*.009;drag=e;redraw();
+ });
+ canvas.addEventListener("lostpointercapture",e=>{
+    if(drag?.pointerId===e.pointerId){drag=null;redraw();}
+ });
+ canvas.addEventListener("keydown",e=>{
+   if(e.ctrlKey||e.metaKey||e.altKey)return;
+   switch(e.key){
+     case "ArrowLeft":spin-=.14;break;
+     case "ArrowRight":spin+=.14;break;
+     case "ArrowUp":tilt-=.14;break;
+     case "ArrowDown":tilt+=.14;break;
+     case "Home":camera();break;
+     case "+":case "=":magnify(1.25);break;
+     case "-":magnify(.8);break;
+     default:return;
+   }
+   e.preventDefault();redraw();
+ });
+ new ResizeObserver(redraw).observe(canvas);
+
+ function drawReadings(){
+    for(const id of ["pos","neg"])$(id).replaceChildren();
+    let projected=0;
+    gears[pick].estimate_udeg.forEach((val,j)=>{
+        const pass=val>=20000&&val<=40000;
+        const div=el("div","","measure"+(pass?"":" out"));
+        const rail=el("span","","rail");
+        const marker=el("i","");
+        const position=n=>(100*Math.max(0,Math.min(1,(n-20000)/30000)))+"%";
+        const baseline=gears[actual].estimate_udeg[j];
+        const tick=el("span","","current");
+        tick.style.left=position(baseline);
+        marker.style.left=position(val);
+        rail.append(el("span","","range"),tick,marker);
+        div.append(el("span",labels[j],"tiny"),rail,el("span",(val/1000).toFixed(3),"value"));
+        div.setAttribute("aria-label",labels[j]+", current "+(baseline/1000)+", preview "+(val/1000)+" millidegrees, "+(pass?"in":"outside")+" target");
+        $(j%2?"neg":"pos").append(div);
+        if(pass)projected++;
+    });
+    put("projected",projected+"/8 in band");
+ }
+ function drawRoute(){
+    const best=Math.max(...route.map(score));
+    $("journey").replaceChildren();
+    for(let i=0;i<4;i++){
+      const name=route[i];
+      const item=el("article","",name?"entry":"placeholder");
+      const row=el("div","","tick");row.append(el("span",i?"Swap "+i:"Start"));
+      if(name){
+        const num=score(name);
+        row.append(el("strong",num+"/8"));
+        item.append(row,el("div",title(name),"number"));
+        const strip=el("div","","ticks");
+        const bits=results.answers[name];
+        strip.setAttribute("aria-label",labels.map((s,j)=>s+" "+(bits[j]==="1"?"yes":"no")).join(", "));
+        Array.from(bits).forEach((b,j)=>{
+           const box=el("span","",b==="1"?"":"fault");
+           box.append(el("small",labels[j]),b==="1"?"✓":"×");
+           strip.append(box);
+        });
+        item.append(strip);
+      }else{
+        item.append(row,el("div",finished?"No legal swap":"Not tried","missing"));
+      }
+      $("journey").append(item);
+    }
+    put("best","Best "+best+"/8");
+ }
+ function node(type,attrs){
+   const element=document.createElementNS("http://www.w3.org/2000/svg",type);
+   for(const [k,v] of Object.entries(attrs))element.setAttribute(k,v);
+   return element;
+ }
+ function network(){
+    const parts=components[group];
+    const start=route[0],zone=parts.findIndex(p=>p.includes(start)),members=parts[zone];
+    put("reach",members.length+" of "+parts.flat().length+" gears reachable");
+    put("mapTitle",parts.length===1?"One connected group.":"Three separate groups.");
+    put("mapText",parts.length===1?"At this mass you can reach every other gear in three swaps or fewer. The order matters because a swap cannot take you back to a gear you already tried.":"Even if you had more swaps, you could never leave your starting group at this mass. Try another start to see a different part of the search.");
+    const target=$("regions");target.replaceChildren();
+    parts.forEach((part,i)=>{
+      const current=i===zone,area=el("div","","region"+(current?" current":""));
+      const svg=node("svg",{viewBox:"-1160 -1160 2320 2320",role:"img","aria-label":
+        "Group "+(i+1)+", "+part.length+" gears"+(current?", containing your route":"")});
+      const all=node("g",{}),next=node("g",{}),trace=node("g",{});
+      svg.append(all,next,trace);
+      const line=(a,b,color,width)=>node("line",{x1:xy[a][0],y1:xy[a][1],x2:xy[b][0],y2:xy[b][1],stroke:color,"stroke-width":width});
+      const circle=(k,r,color)=>node("circle",{cx:xy[k][0],cy:xy[k][1],r,fill:color});
+      const radius=part.length>50?29:part.length>15?43:56;
+      for(const a of part){
+        for(const b of gears[a].neighbors)if(a<b){
+          all.append(line(a,b,current?"#c4cfd3":"#dae0e0",part.length>50?4:7));
+        }
+      }
+      if(current){
+        for(const k of options)next.append(line(actual,k,"#6076dc",10));
+        if(pick)next.append(line(actual,pick,"#bf4018",16));
+        for(let j=1;j<route.length;j++)trace.append(line(route[j-1],route[j],"#152536",23));
+      }
+      for(const k of part){
+        const color=k===actual?"#183ec6":route.includes(k)?"#152536":options.includes(k)?"#5a76db":current?"#8598a2":"#b8c2c6";
+        svg.append(circle(k,k===actual?radius*1.72:radius,color));
+        if(k===pick){
+           svg.append(circle(k,radius*1.9,"#bf4018"),circle(k,radius*1.25,"#fafaf6"));
+        }
+      }
+      area.append(svg);
+      const cap=el("div","","zoneHead");
+      cap.append(el("span","Group "+(i+1)),el("span",part.length+" gears"));
+      area.append(cap);target.append(area);
+    });
+ }
+ function refreshCamera(){
+   const row=finished?actual:compare?actual:pick;
+   put("status",finished?"Best wheel":compare?"Current wheel":"Swap preview");
+   put("hold",compare?"Show preview":"Show current");
+   $("hold").setAttribute("aria-pressed",String(compare));
+   canvas.setAttribute("aria-label","Follower with cuts "+title(row)+". Drag or use arrows to rotate. Plus and minus zoom. Home resets.");
+   redraw();
+ }
+ function preview(k){
+   pick=k;compare=false;
+   const [restore,cut]=swap(actual,k);
+   put("return","Restore "+digits(restore));
+   put("remove","Cut "+digits(cut));
+   put("pickName",title(k));
+   for(const option of $("choices").children){
+       option.setAttribute("aria-pressed",String(option.dataset.gear===pick));
+   }
+   drawReadings();refreshCamera();network();
+ }
+ function conclude(){
+   const best=score(actual),old=score(route[0]);
+   put("outcome",best>old?"From "+old+" to "+best+" of 8.":"Best of "+best+" out of 8.");
+   const stopped=route.length<4?"The last gear has no untried neighbor. ":"";
+   const winner=route.indexOf(actual);
+   put("explain",stopped+"Your best wheel was "+(winner?"swap "+winner:"the original")+". "+
+      (measured?"These are recorded static simulations.":"Only spring estimates count in practice. Simulated loads can give different results."));
+   $("compare").replaceChildren();
+   if(measured){
+     const ratio=results.averages[route[0]];
+     const row=(label,value)=>{
+        const line=el("div","","compareHead");
+        line.append(el("span",label),el("strong",value+"/8"));$("compare").append(line);
+     };
+     for(const [name,label] of [["league-static","GPT-OSS without feedback"],["league-feedback","GPT-OSS with feedback"],["logistic-feedback","Logistic model with feedback"]]){
+        row(label,Math.max(...[route[0],...results.players[name][route[0]]].map(score)));
+     }
+     row("Uniform next swap · expected",(ratio[0]/ratio[1]).toFixed(2));
+     row("Best reachable",results.ceilings[route[0]]);
+   }
+   put("notice",$("outcome").textContent);refreshCamera();network();
+ }
+ function step(){
+   const last=route.at(-1);
+   options=legal(route);finished=!options.length;
+   actual=finished?route.reduce((a,b)=>score(a)>=score(b)?a:b):last;
+   pick="";compare=false;
+   for(const id of ["hold","pickers","preview","legend"])$(id).hidden=finished;
+   $("finish").hidden=!finished;
+   put("reading",finished?"Best cuts":"Current cuts");
+   put("last",title(actual)+" ("+score(actual)+"/8)");
+   put("count",options.length+" available");
+   put("progress","Swap "+route.length+" of 3");
+   $("test").firstElementChild.textContent=finished?"Next start":measured?"Test swap":"Make swap";
+   put("mode",measured?"Recorded tests":"Spring estimates only");
+   drawRoute();
+   $("choices").replaceChildren();
+   if(finished){conclude();return;}
+   for(const k of options){
+      const [a,b]=swap(actual,k);
+      const choice=el("button",digits(a)+" → "+digits(b));choice.type="button";
+      choice.dataset.gear=k;
+      choice.setAttribute("aria-label","Restore "+a+" and cut "+b);
+      choice.onclick=()=>preview(k);
+      $("choices").append(choice);
+   }
+   preview(options[0]);
+   put("notice",route.length>1?"Swap "+(route.length-1)+" recorded. "+score(last)+" of 8 "+(measured?"passed.":"in the target band."):"");
+ }
+ function begin(start){
+   if(!Object.hasOwn(gears,start))throw Error("Unknown start");
+   group=gears[start].group;
+   $("group").value=group;
+   const starts=Object.keys(gears).filter(k=>gears[k].group===group);
+   $("start").replaceChildren(...starts.map(k=>new Option(title(k).replaceAll(" · ","·"),k)));
+   $("start").value=start;
+   put("mass",fmt(mass_mDa[group]/1000,3)+" Da");
+   try{history.replaceState(null,"","#"+start);}catch{}
+   route=[start];camera();step();
+ }
+ function setup(){
+    if(Object.keys(gears).length!==196||Object.keys(changes).length!==196||
+      Object.keys(gears).some(k=>!(/^[01]{8}$/.test(results.answers[k]))||!xy[k]||!changes[k]))throw Error("Missing drawings");
+    put("goal",(measured?"Each test must also settle without damage and return after unloading.":"In spring practice, only the estimate counts. No force outcomes are included.")+" Score the best single wheel, including the start. A route ends after three swaps or when no untried neighbor remains.");
+    put("license","Derived from Diamond Machine Parts, S8 and H16. Project code under MIT. New data under CC BY 4.0.\n\n"+rotor.notice);
+    $("hold").onclick=()=>{compare=!compare;refreshCamera();};
+    $("start").onchange=()=>begin($("start").value);
+    $("group").onchange=()=>begin(Object.keys(gears).find(k=>gears[k].group===$("group").value));
+    $("reset").onclick=()=>begin(route[0]);
+    $("test").onclick=()=>{
+      if(finished){
+         const select=$("start");
+         begin(select.options[(select.selectedIndex+1)%select.length].value);
+      }else{
+         if(!options.includes(pick))throw Error("No valid choice");
+         route.push(pick);step();
+      }
+    };
+    $("download").onclick=()=>{
+      if(!finished)return;
+      const item={start:route[0],moves:route.slice(1)};
+      const blob=new Blob([JSON.stringify(item)+"\n"],{type:"application/x-ndjson"});
+      const link=document.createElement("a");link.download="cut-walk-"+item.start+".jsonl";link.href=URL.createObjectURL(blob);
+      link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+    };
+    const k=location.hash.slice(1);
+    $("game").hidden=false;
+    begin(Object.hasOwn(gears,k)?k:"four-02-05-10-19");
+ }
+ try{setup();}catch(error){
+    $("problem").hidden=false;
+    put("problem","Could not reconstruct these drawings. Please open a fresh copy of the Cut Walk exercise.");
+    console.error(error);
+ }
+})();
+</script>
+</body></html>

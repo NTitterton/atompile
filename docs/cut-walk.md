@@ -4,6 +4,35 @@
 
 [Exercise](../examples/benchmark/cut_walk.py) · [Registered comparison](../configs/cut-walk.json) · [Physical drawings](all-cuts.md#rebuild-a-balanced-drawing) · [Load predictions](eight-signs.md)
 
+## Play on one wheel
+
+[Save Cut Walk](https://raw.githubusercontent.com/NTitterton/atompile/main/examples/benchmark/cut-walk.html) as `cut-walk.html` and open it in a browser. The [standalone exercise](../examples/benchmark/cut-walk.html) uses the eight spring estimates only. It includes no measured outcomes or learned policy scores. You can play offline.
+
+Can you bring six estimates into the target band while staying under 122,000 Da? Start on `02·05·10·19`. A button such as **05 → 11** restores the carbon path numbered 05 and removes 11. Preview as many choices as you want. Rotate the gear by dragging, or focus it and use the arrow keys. Press Home to reset the view. Compare with **Show current**. Only **Make swap** commits your decision.
+
+<details>
+<summary>See a route and a shortcut</summary>
+
+| Move | Removed paths | Spring estimates in range |
+| --- | --- | ---: |
+| Start | 02, 05, 10, 19 | 0 |
+| Restore 05, cut 11 | 02, 10, 11, 19 | 4 |
+| Restore 02, cut 08 | 08, 10, 11, 19 | 5 |
+| Restore 11, cut 18 | 08, 10, 18, 19 | 6 |
+
+Alternatively restore 05 and cut 18 on the first turn. You get six immediately. Even if you make a worse swap next, you keep the best individual wheel. Each of these pairs weighs 121,998.151 Da. The estimate ignores damage and whether the gear returns when unloaded. The recorded test can give a different answer.
+
+</details>
+
+The diagram below the gear shows all allowed exchanges at that mass. Each group is laid out separately. A shorter line does not mean a smaller physical change. The atomic view uses the [gallery drawings](gallery-cuts.md) rounded to 0.01 Å. Use the [recipe](all-cuts.md#rebuild-a-balanced-drawing) for the original coordinates. **Save this path** exports one JSON line that the host can combine with 195 others. Practicing on this page does not create a blind benchmark submission.
+
+To verify the [build receipt](../reports/cut-atlas.json), run the first command from the root with the project dependencies. The optional second check uses Playwright with Chromium installed. It runs a game from each starting wheel and submits all 196 exports to the Python grader.
+
+```sh
+PYTHONPATH=.:src python scripts/workshop/cut_atlas.py
+PYTHONPATH=.:src python scripts/check_cut_walk.py
+```
+
 ## Why the starting wheel matters
 
 This task uses the same 196 new drawings as Eight Signs. The 11 previously measured nominations stay out, even as possible intermediate steps. A move must reach another balanced drawing in the same mass class. You may swap only one cut at a time and cannot visit a drawing twice in an episode.

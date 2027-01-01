@@ -77,4 +77,6 @@ Run [`predict_signs.py`](predict_signs.py) with the [checkout instructions](../.
 
 ## Cut Walk
 
+[Open the exercise](cut-walk.html) or [save an offline copy](https://raw.githubusercontent.com/NTitterton/atompile/main/examples/benchmark/cut-walk.html). Starting from `02·05·10·19`, try to get six of the eight twists into the target range in three swaps. See [a worked route](../../docs/cut-walk.md#play-on-one-wheel). Practice uses spring estimates only.
+
 [Take three turns](../../docs/cut-walk.md#give-another-model-a-turn) with the [host script](cut_walk.py). Exchange one carbon path at a time while keeping the same mass. Each observation includes the results so far and the legal next drawings. Test the interface with synthetic pass bits or export the 196-drawing catalog without answers.

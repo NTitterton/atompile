@@ -5913,3 +5913,7 @@ Queried the downloaded Centered Players on the Spark with actions 9 and 11 avail
 ## 2026-12-31 · Measure improvement in three exchanges
 
 [Cut Walk](cut-walk.md) starts from each of the 196 new wheels and allows three one-path substitutions at exactly the same mass. The 79 lightest drawings form three connected groups. Only two of 249,466 paths run out of moves before the third swap. All 16 strategies gave identical paths and scores on synthetic labels when repeated in reverse order. The source, 1.0.0 wheel and zipapp matched on the clean export, observation and synthetic grader. The Spark passed 46 checks with one waiting for outcomes. The main test compares feedback with the same fixed self-play forecasts. Publish those inputs before opening any new force records.
+
+## 2027-01-01 · Play Cut Walk from any of the 196 starts
+
+[Practice](cut-walk.md#play-on-one-wheel) on the actual gallery coordinates with spring estimates alone. A player can reach six in-band estimates from zero in one swap, or in three. The Spark checked the 1,979,304 displayed atoms and ran 61 tests with one pending. Its offline browser checked 19 screen widths, 588 previews and 784 states against the host. All 196 exports formed a valid submission, and a separate download reproduced one of the two short walks. No new measured outcomes were used.
