@@ -187,6 +187,14 @@ python scripts/workshop/inspection_players.py check --plan "$PANEL" --picks "$PI
 
 For a fresh run, record the nominations with `inspect_players record` before `verify`. The final CPU check reproduces the decisions from the scores without opening any repaired launch results.
 
+### Do the readings change the recommendations?
+
+**Yes.** Giving the self-play inspector the next drawing’s readings changed **19,414 of 98,304 checks (19.75%)**. The self-play designer changed **452 of 2,048 edits (22.07%)**. We kept the drawing, the historical estimates and the list of eligible starts fixed. All the purely statistical controls gave exactly the same answers both times.
+
+With the correct observations, the self-play inspector used an average of 14.76 distinct starts across the 48 edits on each gear. The original model used just one per gear. The self-play and ridge inspectors disagreed on 37,800 checks. The two trained inspectors facing fixed or changing opponents disagreed on only 6,562. We need the edited launch trials to tell which disagreements helped.
+
+Both traversals on the Spark gave exactly the same [raw scores](../reports/inspection-choices.json.gz). The [nominations](../reports/inspection-choices.json) contain 3,342,336 checks and 65,536 edits across the two presentations and all players. The example reconstructed all 66 submission files identically using the source tree and the two released 1.0 packages. The nomination file has SHA-256 `a687923f13855808480fd729414ccb7e58f67f63a2d2d167b8d32d27ba364edc`.
+
 ## Try One Inspection
 
 [Reconstruct any 16-digit design](tooth-recipe.md) to see its 9,362 atoms, including the hydrogens added at the cut surfaces. The scoring task itself uses the 16 digits and 128 start readings.

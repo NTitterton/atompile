@@ -6007,3 +6007,7 @@ The [axial search](axial-search.md#rechecking-a-nearly-motionless-interval) halt
 ## 2027-01-01 · Build a reader for the shaft comparison
 
 Tested the [Shaft Trials reader](common-drive.md#reuse-the-matched-starts) on five parts and 256 original requests. An initial Arrow conversion rejected 134,400 steps. Both step counts now use 32 bits. The Spark reproduced the original Move 42 and Ring 94 startup records from the geometry and settings columns. All 60 available tests passed. Three checks await the new reports or archive. The reader ships first so the two stages of the comparison can be audited from the resulting tables.
+
+## 2027-01-01 · What changed when we switched the readings?
+
+The two Spark traversals matched all 7,208,960 raw scores. Switching only the neural observations changed 19,414 of 98,304 self-play checks and 452 of 2,048 edits. All 66 complete submissions matched across three ways to run AtomBench. The inspection suite passed 66 tests and skipped six pending later measurements or the archive. [Inspect the choices](one-inspection.md#do-the-readings-change-the-recommendations).
