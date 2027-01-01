@@ -228,7 +228,17 @@ The source checkout and the two [1.0.0 releases](release-1.0.md) of the grader u
 | Forecaster | 406,896 | `6953d19f1d4753781d7c2a5224426f478967333d5bb80d30953c06af46ae1924` |
 | Inspector | 462,560 | `a187b46a8001b6fe9d759e4765ed590a6dd828ee47da309893a41931e0ef29c0` |
 
-The scoring commands require the pinned [force results](all-cuts.md) and both prediction records. Until those are published, `show` and `export` work and scoring stops with an explanation. This practice extension leaves all 1.0.0 events and scores unchanged.
+Use the pinned [force results](all-cuts.md) in this checkout. The following commands compare your answers with the original submissions. Replace `mine.jsonl` with your own file for that role.
+
+```sh
+play=examples/benchmark/predict_signs.py
+python "$play" verify
+python "$play" replay forecaster logistic
+python "$play" replay inspector league
+python "$play" score forecaster mine.jsonl
+```
+
+The Spark recovered the same scores for all 17 forecasters and 12 inspectors with the source checkout, 1.0.0 wheel and 1.0.0 AtomBench archive. This practice extension leaves the original events unchanged.
 
 ## Use the Balanced Cuts tables
 

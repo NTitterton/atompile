@@ -18,6 +18,9 @@ from atompile.practice import parse
 ROOT = Path(__file__).resolve().parents[2] / "reports"
 PINS = {
     "sign-examples": "705a140eecdd44e1d5dad58e95ebebbbfa6808b1f6e25165f0d86865f2a8fa33",
+    "sign-predictions": "c926c6e1cfcf9a0754d6760310472eb1bcee1f7c38a9077e706b009d42f50c92",
+    "all-cuts": "59e88c6360b86823d1dd6e85469ad1f6e3185f42576174484c4f19f9cdb12a41",
+    "eight-signs": "83b23ee69e3cebdd1791635a870d5de5de59176d0aafc6b3fd464bb3310002b2",
 }
 RULE = "c4ac78e2e6f4171b8dcc1005a708bdc19f505bee29eadb7e368ffb3ed526781d"
 N = 196

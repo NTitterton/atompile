@@ -6619,3 +6619,7 @@ Among 83 candidates at 121,998.151 Da, `four-09-10-15-19` led the signed test ra
 ## 2027-01-01 · Find the gap between predicting loads and choosing a wheel
 
 The [signed load results](eight-signs.md#which-predictions-held-up) favor logistic regression on 178 of the 196 wheels. Self-play improved over the original GPT-OSS model but lost to fixed opponents in every seed. A separate calculation recovered the scores, load and mass breakdowns, paired differences and inspector rewards from the earlier published probabilities and force records.
+
+## 2027-01-01 · Score the public Eight Signs submissions
+
+The [practice grader](eight-signs.md#try-eight-signs) now pins the forecasts, signed loads and results. All 29 submissions gave identical scores with the checkout, released wheel and AtomBench archive. All 15 example tests passed.
