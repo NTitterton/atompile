@@ -6571,3 +6571,7 @@ The Spark loaded the [Support Players](paired-supports.md#try-the-support-player
 ## 2027-01-01 · Exercise the model archive even on split storage
 
 Three adapter tests used only the default experiment directory. They now use the same secondary storage lookup as the bridge and brake players. The Spark replayed the saved Support Players example with the snapshot on a separate volume. The sign and inspection GPU receipts are still pending.
+
+## 2027-01-01 · Recover all eighteen support policies without credentials
+
+The [support-players branch](https://huggingface.co/nicktitterton/nanollm/tree/support-players) includes separate GPT-OSS-120B designers and challengers. A fresh anonymous download verified the model manifest. The research index now covers 28 model editions and 77 additional datasets. The archived package is 25,276,445 bytes.

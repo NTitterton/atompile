@@ -217,7 +217,11 @@ A missing, invalid or duplicate answer invalidates all four views of that drawin
 
 ## Try the Support Players
 
-The support model archive is in preparation. The instructions below need the complete archive.
+Get [Support Players on Hugging Face](https://huggingface.co/nicktitterton/nanollm/tree/support-players) with the current checkout. Its verified manifest is [`3bebf6651bfd5e0293d17d21ad707f135e0f7a2e0c6c071622daab06271d11d6`](https://huggingface.co/nicktitterton/nanollm/blob/cd55c11cb03d26aa9725f6c6b1481024d29df6f6/manifest.json).
+
+```sh
+python scripts/download_experiments.py support-players
+```
 
 The [command](../scripts/workshop/try_supports.py) reports the chosen site, its letter on the original menu and the predicted weakest axis of each option. A probability measures how often the policy would choose an action under sampling. It does not tell you whether the resulting wheel will pass a force test.
 

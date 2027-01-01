@@ -1266,6 +1266,10 @@ def adapter(folder, name, reports, machines, robust):
         from atompile import preserve_release
 
         return preserve_release.adapter(folder, reports)
+    if name == "support-players":
+        from atompile import support_release
+
+        return support_release.adapter(folder, reports)
     if name == "centered-players":
         from atompile import centered_release
 
