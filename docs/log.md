@@ -6783,3 +6783,7 @@ Added [One more start](../site/README.md#one-more-start) to fresh builds of the 
 ## 2027-01-01 · Fix the shafts and controls for the split wheel follow-up
 
 Registered [Split Mount](split-mount.md) after seeing the gain on a single nominal start. Both wheels keep their original geometry. Count the same positions and signs across three spacings on both grids. A full-torque start is a separate control. This study has 384 new integrations per traversal. Nominal data and control replays checked before measurement.
+
+## 2027-01-01 · The exported atoms reproduced the recovered start
+
+The [Split Gears tables](split-paths.md#rebuild-a-split-wheel) trace 4,760 visits and 384 motion intervals. On the Spark, we rebuilt the pair from the export and integrated opening 1 forward at both steps. Both records matched exactly, including all 1,612,800 steps in the finer run. The associated 93 tests passed.
