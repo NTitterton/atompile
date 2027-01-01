@@ -58,3 +58,5 @@ do
     python "$script" "$phase" --plan "$plan" --workers 4 --root "$WORK" || exit 1
 done
 ```
+
+The [Contact Checks reader](contact-checks.md) groups measurements for the same wheel, start and brake across time steps. It preserves the selection rules for all three studies.

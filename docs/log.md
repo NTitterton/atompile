@@ -6903,3 +6903,7 @@ Before fitting the Five Brake players we registered [Fine Cuts](fine-cuts.md) on
 ## 2027-01-01 · Check whether the same starts still count
 
 The [paired reader and simulation runner](fine-cuts.md#repeat-the-comparison) reproduce the coarse resampling and keep every score coupled when they resample finer results. Tests checked reversed winners, exact ties, disjoint groups of successful starts, interrupt recovery, the six earlier wheels and a full archive round trip. The Spark returned 55 passes and five skips for entries still awaiting measured inputs.
+
+## 2027-01-01 · Check an atom pair from the saved coordinates
+
+Added the [Contact Checks reader](contact-checks.md) and archive writer for Opposite Teeth, Shared Gains and Brake Steps. On the Spark the reader rebuilt 279 wheel geometries, recovered 1,980 selected references and round-tripped the first 5,200, 2,816 and four motor records from those studies. The independent coordinate check agreed on all 5,200 saved closest-contact records. It uses one frame per seated launch. The original solver still establishes the minimum over time. Focused tests passed 47 with five awaiting the three finished repeats. No results are inferred from the partial checks.

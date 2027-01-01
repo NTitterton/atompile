@@ -29,3 +29,5 @@ python "$file" record --reference "$reference"
 python "$file" verify --reference "$reference"
 python "$file" check --reference "$reference"
 ```
+
+The [Contact Checks reader](contact-checks.md) groups measurements for the same wheel, start and brake across time steps. It preserves the selection rules for all three studies.
