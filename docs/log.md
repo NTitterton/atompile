@@ -6415,3 +6415,7 @@ A CPU run on synthetic rewards exercised the [two-player training loop](brake-pl
 ## 2027-01-01 · Five Brake Design · precommitment
 
 The [response reader](brake-players.md#commit-the-proposed-machines-before-testing) requires a full replay of training-group logits and two opposite traversals of the test questions. Synthetic scores exercised all 2,520 prompts, both policies and the nomination tie breaks. The Spark reproduced the original single-tensor file digests from the raw scores. There were 77 passing checks and five awaiting published records. No new design outcomes or choices entered this check.
+
+## 2027-01-01 · Five Brake Design · test arithmetic
+
+The [evaluation procedure](brake-players.md#read-the-test-result) counts tied best actions, matches the four examples within each site pair in every resample and checks which openings reveal avoidable loss. Synthetic fixtures covered both a known ranking and a complete draw. There were 82 passing checks and six pending measurements or fitted players.

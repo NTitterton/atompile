@@ -88,3 +88,18 @@ python "$vote" check --tasks "$TASKS" --picks "$CHOICES"
 ```
 
 Use the digests of `reports/brake-fit.json` and `reports/brake-players.json` for `FIT` and `CHOICES`. For fresh outputs, run `record` before `verify`. The last command reads the released scores without loading the model. Files ending in `.json.gz` contain gzip-compressed JSON. Each value under a group and player in the predictions archive is a base64 array of little-endian binary32 values in drawing, marker and digit order.
+
+## Read the test result
+
+Compare the policies by question. Rank 1 means no allowed answer earns more credit. If multiple answers share the highest credit, each has rank 1. The result separates unique wins from ties for best. It also reports total robust starts, the gap to the best possible answer and how often two policies give identical answers. The uniform reference uses the mean of all 16 actions, including ties. The hindsight reference chooses the earliest of the highest-scoring actions.
+
+For each of the three designer ensembles, compute avoidable loss at the opening each inspector selected. Report that loss alongside the mean over openings and the highest achievable loss for that design. A large loss means the inspector found an opening where another feasible cut would have worked better. Absolute difficulty can remain high even when avoidable loss is zero.
+
+The [scorer](../src/atompile/brake_results.py) keeps integer totals through resampling. It uses NumPy PCG64 with seed 27010174, in lexicographic pair order and original question order within each pair. Each resample draws four questions per pair independently with replacement. The 2.5th and 97.5th percentiles use linear interpolation. The published digest covers the 20,000 unsorted sums in signed little-endian 64-bit integers. The repeating-rim transfer panel reuses physical designs across questions and has no resampling interval.
+
+```sh
+python scripts/workshop/brake_results.py verify --tasks "$TASKS" --votes "$CHOICES" \
+    --test "$TEST" --rims "$RIMS"
+```
+
+For `TEST` and `RIMS` use the SHA-256 digests of `reports/brake-test.json` and `reports/brake-rims.json`. On fresh outputs use `record` before `verify`. These scores concern the [coarse screen](five-brake-design.md#does-the-screen-get-the-right-starts). The engineering comparison uses separately measured direct motion.
