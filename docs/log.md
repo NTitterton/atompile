@@ -6315,3 +6315,7 @@ The drive comparison paused at position 0. We reproduced all 64 short starts twi
 ## 2027-01-01 · From a raw archive to a smaller rebuild
 
 An offline file picker now links the 2,404 originals to their retained frame counts, credits and byte totals. A user can export a selection for AtomPile and save the associated checksums and citations. The Spark rebuilt the page from the v1 inventory. All ten browser exports agreed with the CLI, including both incomplete sources and the exact 2,268,438,651,571-byte list. We tested 16 widths in light and dark mode with networking disabled and ran 34 focused tests. No upstream payload was mirrored.
+
+## 2027-01-01 · Nineteen players agree with their own replay
+
+The native GPT-OSS-120B scores and the 18 adapter readouts matched exactly on 1,696 contexts, including padding. The reverse run used the same Spark and rebuilt the frozen activations. The independent check and 69 focused tests passed. No complete eight-path response entered the ranking.

@@ -324,3 +324,9 @@ These labels come from the [single-restoration scan](restored-paths.md#what-did-
 The [Spark run](../reports/bridge-fit.json) took 6319.2 seconds. It saved 18 GPT-OSS-120B adapters across two roles, three seeds and three settings. Each role took 180 optimization steps across the nine runs. The two players shared 488,520 groups of four programs, or 1,954,080 presentations including repeats. Those presentations reuse the same 10,859 six-path drawings.
 
 The independent CPU replay checked the objective and its derivatives on all 180 steps. The largest absolute discrepancies were `1.865e-14` for the reported quantities and `5.889e-11` for the gradients. This checks the training calculation. The transfer question requires new eight-path drawings.
+
+## Repeated model scores
+
+The [19 sets of scores](../reports/bridge-players.json) matched on all **193,344 float32 values** in forward and reverse order on one Spark. The five groups took 1,440.43 and 1,453.33 seconds in total on the two passes. These times cover activation and prediction work inside the groups. The [compressed matrices](../reports/bridge-logits.json.gz) include the 10 padding rows for each player. The ranker excludes those rows.
+
+These are predictions about pairs of edits. They contain no observations of a complete eight-path wheel. We froze the scores before ranking the 2,424,022 candidate programs.
