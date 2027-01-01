@@ -21,6 +21,28 @@ All settings use the same −5.75 Å axial offset. Seat the gears at each of 16 
 
 The nominal measurements informed this question. These are samples at three spacings on two related drawings. The rigid model captures the effect of the supports on inertia and contact timing. It omits bending during motion.
 
+## Two additional starts across all three spacings
+
+**The split wheel kept 30 of 32 starts, compared with 28 for its parent.** It meets the [registered primary rule](../configs/split-mount.json). It misses the all-32 target. The two wheels share 26 starts. The split wheel gained opening 1 in both directions and 4 and 15 in reverse. It lost 0 and 3 in reverse. A placement that must work both ways has 14 choices on the split wheel and 13 on its parent.
+
+| Launch condition | Parent | Split | Starts where the grids differ, parent / split |
+| --- | ---: | ---: | ---: |
+| 80.25 Å with feedback | 31 | 32 | 0 / 0 |
+| 80.50 Å with feedback | 31 | 32 | 0 / 0 |
+| 80.75 Å with feedback | 29 | 30 | 2 / 1 |
+| Same start at all three | 28 | 30 | 2 / 1 |
+| 80.50 Å at full torque immediately | 16 | 16 | 0 / 0 |
+
+At 80.75 Å every failed feedback start was in reverse and missed the late speed range. Each of the three disagreements occurs there. At opening 0 in reverse, the split wheel reached 89.9763% of target over the second interval’s final half at 5 fs and 90.9949% at 1.25 fs. The threshold was 90%. At opening 3 the first interval missed on both grids, with 89.1003% and 89.0314%. The original problem at opening 1 forward stayed fixed on the split wheel. Its parent missed at 80.25 and 80.50 Å but passed at 80.75 Å.
+
+**The size of the lead depends on time resolution.** Applied to each step independently, the three-spacing count is 30 to 30 at 5 fs and 31 to 28 at 1.25 fs. The registered rule demands success on both and credits zero if either fails. It gives the split wheel 94 of 96 individual feedback cases versus 91 of 96. Mean credited work per interval rose from 0.296684 to 0.306541 eV per kDa, up 3.32%.
+
+How much of that gain came from improving an already working start? Before dividing by mass, mean credited work increased by 1.19822 eV per case. On the 89 cases that passed on both wheels the split wheel led in 56, with an average change of just +0.01201 eV across the 89. Those cases account for 0.93% of the overall work difference. Almost all of it comes from changes in which launches get credit.
+
+The switch in motor startup mattered more here than the interior edit. With full torque from rest the same 12 forward and four reverse starts worked on both wheels. No opening worked both ways. All 16 rejected starts per wheel crossed the support limit and 11 also crossed the clearance limit.
+
+The [measurement report](../reports/split-mount.json) includes the paired counts, per-step outcomes and comparison with immediate torque. Repeating the 384 new integrations in reverse order reproduced every record. An independent pass over the [motor records](../reports/split-mount.json.gz) and 128 nominal integrations reproduced all accepted starts and the mean credited work. Each of the two new traversals used 387,072,000 integration steps. These related simulations cannot establish a continuous tolerance range.
+
 ## Reproduce the comparison
 
 The [runner](../scripts/workshop/split_mount.py) verifies the earlier signed tests and both sets of nominal drive data. The [scorer](../src/atompile/split_mount.py) retains each launch identity and the failures on each integration grid. The two new traversals reverse the order of wheels, settings, starts and directions on the same Spark. Each has 384 new integrations with at most 387,072,000 time steps.

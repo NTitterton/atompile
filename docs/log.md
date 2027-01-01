@@ -6907,3 +6907,7 @@ The [paired reader and simulation runner](fine-cuts.md#repeat-the-comparison) re
 ## 2027-01-01 · Check an atom pair from the saved coordinates
 
 Added the [Contact Checks reader](contact-checks.md) and archive writer for Opposite Teeth, Shared Gains and Brake Steps. On the Spark the reader rebuilt 279 wheel geometries, recovered 1,980 selected references and round-tripped the first 5,200, 2,816 and four motor records from those studies. The independent coordinate check agreed on all 5,200 saved closest-contact records. It uses one frame per seated launch. The original solver still establishes the minimum over time. Focused tests passed 47 with five awaiting the three finished repeats. No results are inferred from the partial checks.
+
+## 2027-01-01 · The split wheel keeps two more starts with feedback
+
+[Split Mount](split-mount.md#two-additional-starts-across-all-three-spacings) repeated 384 new launches in reverse order and reused 128 nominal records. On all three spacings and both grids the split wheel passed 30 of 32 starts, the parent 28. It passed the primary comparison and missed the stricter one. Mean credited work per kDa rose 3.32%. At 5 fs alone the two wheels tied. With immediate torque both passed the same 16 starts. An independent recount from 1,536 intervals agreed on successes, work and late speeds. All 53 focused tests passed on the Spark.
