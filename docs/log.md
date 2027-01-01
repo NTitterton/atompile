@@ -6867,3 +6867,7 @@ The [gallery builder](../scripts/build_gallery.py) now includes all 37 pages. It
 ## 2027-01-01 · Separate the model correction from the historical estimate
 
 The [edit comparison](edit-readout.md) uses the public scores and the original One Inspection runs. The endpoints of 67 and 193 repairs and the 203 wins for history alone are already known. Fix all five rules, three training stages and 2,047 wrong assignments per case before computing the intermediate results. The Spark passed 50 tests. The archive test awaits the measured file.
+
+## 2027-01-01 · Which part of the model system helps the gear?
+
+[Five ways of choosing edits](edit-readout.md#what-accounts-for-the-extra-wins) reproduced both published endpoints. The historical term raised repairs from 25 to 199 on the public self-play scores and from 48 to 193 on the specialized inputs. It made 203 alone. The Spark reproduced the 33 sets of decisions and six series of 2,048 shifts in reverse order. An independent recount matched all 67,584 actions against the launch masks. All 51 tests passed.

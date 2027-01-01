@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**The estimate from earlier gears made 203 strict repairs on its own.** [Adding GPT-OSS self-play](docs/edit-readout.md#what-accounts-for-the-extra-wins) made 199 with the public question and 193 with the specialized one. Both results sat near the middle of 2,047 comparisons that reassigned corrections to the wrong drawings.
+
 **With 128 launches, the self-play designer verified 113 repairs alone and 108 with its tester.** The [five missed repairs](docs/first-check.md#where-did-the-launches-go) all needed at least 125 calls. Across 98,304 possible edits the tester usually chose a start that already passed with reserve.
 
 **Self-play earned 67 strict repairs against 71 for frozen GPT-OSS on the public prompts.** It [gained four wins and lost eight](docs/direct-events.md#what-did-the-public-questions-measure) on the same 2,048 drafts. Both chose just six of the 48 edit numbers. Inkling chose two and repaired 50 drafts. The original self-play system used a different question format and scoring rule and repaired 193. [Inspect the launches offline](examples/benchmark/README.md#compare-two-players-offline).
