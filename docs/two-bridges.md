@@ -310,3 +310,9 @@ done
 ```
 
 The audit opens each adapter with PEFT, checks the learned linear maps and reconstructs the first-ranked choices from short menus at all three masses. The GPU replay recomputes all 193,344 readouts, including the ten padding contexts per player, before checking them against the archive. Neither operation remeasures stiffness.
+
+## Transfer training set
+
+The [training receipt](../reports/bridge-game.json) fixes 10,859 complete six-path drawings, all with a solved margin on each of the four diameters. Each grouping has 2,714 sets of four with three drawings left over. The record includes the exact batch digests for each seed and branch. Of the 1,686 prompted interactions, 172 never occur in an eligible training program. The model gets no direct feedback on those combinations.
+
+These labels come from the [single-restoration scan](restored-paths.md#what-did-the-spring-search-find). Even though all 10,859 drawings miss the estimated band, their margins differ. Training can use those differences. Only a separate check on complete eight-path proposals can tell us whether any of them passes.

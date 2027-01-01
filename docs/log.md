@@ -6219,3 +6219,7 @@ Self-play, supervision and fixed opponents made the same selections as the local
 ## 2027-01-01 · The spring estimate misses the target on every balanced restoration
 
 The 10,859 balanced wheels all solved. The best predicted margin was −1.00223883 millidegrees. A separate calculation matched each score. The two published file hashes matched the pair recorded before the support game. All 37 focused tests passed. Keep the atomic force test separate.
+
+## 2027-01-01 · A training set for the second bridge
+
+The two builds matched on 10,859 single-restoration drawings, split into groups of four. Of 1,686 candidate interactions, 172 are absent from these drawings. Verified the inputs and the per-seed schedules with 53 checks before fitting or opening any eight-path answers.
