@@ -109,3 +109,9 @@ For `TEST` and `RIMS` use the SHA-256 digests of `reports/brake-test.json` and `
 The [Two Cuts example](../examples/benchmark/README.md#two-cuts) exports both sets of questions and checks responses with standard Python. Give the designer only the incomplete drawing and ask for two digits. Give the inspector the same incomplete drawing, independently, and ask for one opening. Save submissions before reviewing the motion results.
 
 The standalone question files describe the task in ordinary language. The training run uses the marker format above, where each answer and each opening have their own logit pair. The two interfaces share the drawings and scoring rules.
+
+## Did every choice get a clean token boundary?
+
+Yes. [Two passes through the tokenizer](../reports/brake-tokens.json) recovered the same 947,520 unpadded tokens and 40,320 marker positions. Adding a 0 or a 1 at every marker left all preceding tokens unchanged. The next IDs were 15 and 16 respectively. Each drawing used 376 positions plus eight padding tokens.
+
+The training split has five groups of 384 drawings, the test split two of 240, and the repeating-wheel split one of 120. The final decoder block runs on 16 drawings at a time, except that the last repeating batch contains eight. Keep those group boundaries for exact replay. Both players and all adapter states use the same groups as the unmodified model.

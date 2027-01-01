@@ -6439,3 +6439,7 @@ The 1,920 training and 480 random test drawings have no completion in common wit
 ## 2027-01-01 · Try 600 two-cut questions with standard Python
 
 The standalone example reads just the drawing receipt to export four question files. In a bare Python environment the Spark validated all 1,200 example responses. A synthetic panel reproduced 17 designer and 36 head-to-head scores. Of 37 focused checks 33 passed and four await measurements or choices.
+
+## 2027-01-01 · Check all marker positions on the actual 2,520 drawings
+
+The forward and reverse tokenizer passes produced identical groups. At every marker, appending a 0 or a 1 preserved the entire token prefix. Verified all eight group digests against the published drawing order. The Spark passed 58 tests with the training matrix still pending.
