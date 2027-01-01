@@ -6935,3 +6935,7 @@ The [training games](brake-players.md#how-much-room-was-there-to-learn) give a m
 ## 2027-01-01 · Fit a rule for either player offline
 
 The [example](../examples/benchmark/README.md#fit-your-own-rule) wrote all 1,920 labeled practice drawings in a bare Python process on the Spark. The four blind question files kept their original bytes. All 34 available checks passed, with three waiting on future results.
+
+## 2027-01-01 · Where a change of cut can matter
+
+The [drive breakdown](drive-modes.md) found 76,516 drawing and start pairs where two answers disagree on passing all five brakes in training. Torque accounts for 74,315. The Spark reproduced the totals twice and passed all 40 available focused checks. Four wait on held-out decisions and results. The same breakdown will use the original decisions at both resolutions.

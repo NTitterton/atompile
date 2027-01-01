@@ -156,3 +156,7 @@ A custom drawing takes 14 digits from 0 through 3 and two blanks in the order X,
 Read `designer.answer` as a pair of cuts, `designer.completed` as a gear and `inspector.opening` as a proposed challenge. Both roles act from the same incomplete drawing. Divide the 16 probabilities by `scale` to recover the policies. The values quantify action preferences. Only a simulation can establish whether a proposed wheel clears the balance and motion checks.
 
 The [package builder](../scripts/workshop/export_brake_players.py) keeps each of the 18 adapters separate. The [replay](../scripts/workshop/replay_brake_players.py) checks all 1,532,160 raw scores across training and evaluation. Each stored adapter goes with its own `adapter_config.json` and a matching base revision. Model and data release identifiers are independent.
+
+### Where a different answer matters
+
+On the 1,920 practice drawings, changing the cuts could change pass or fail on 76,516 of the 245,760 starts. [Compare the two motors](drive-modes.md) and see how to separate new passes from improvements in work on starts both choices handle.

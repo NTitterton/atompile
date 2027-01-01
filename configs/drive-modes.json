@@ -1,0 +1,54 @@
+{
+  "version": "drive-modes-1",
+  "question": "Does an advantage in Two Cuts come from different starts, better work on shared starts, or both? Does either motor dominate it?",
+  "scope": "Descriptive, after training measurements and before recording held-out decisions. Keep the Five Brake Design score, choices, follow-up rules and denominators. No selection on a subgroup and no significance claims.",
+  "sources": {
+    "configs/five-brake-design.json": "88e38c32909588462cb477232395b84e634227105076731ef29aa8575a393a27",
+    "configs/brake-players.json": "6ecd36b4a764da495a3e9661b96f4df727051590e43d3d14d4b6e9eb058886c1",
+    "reports/brake-drawings.json": "61abe7ecb644efef9c8f6e20e9394f69a83baaeb1a47bfbc1ad191f671ee479d",
+    "reports/brake-training.json": "3b6e8597d2339e006ec1104253ed0cd4243d638f2ba065ba2f5d5100f32b1cfa",
+    "reports/brake-tasks.json": "9bcfc7ed62c7d9a0a2623472c4d3366e166bf4cb1ccb2a4fbf8b1a312a91aaa2",
+    "src/atompile/brake_results.py": "9ed9980eabf06407b3e0c612806668990183aff11e02c5e24f8affddcd1ccfdc",
+    "src/atompile/brake_scores.py": "0a1a0ce6aa9d4abb413fd6e4c02f3f05917a352cdaf90c8e28a19e3b5a2f5ab2",
+    "src/atompile/brake_tasks.py": "fcca08b77aed477217cf32c95ca80f20e28c58827b47af64a576dc3227dbeeae",
+    "src/atompile/brake_choices.py": "122d4b9c01001fcf73f7f05d899f884dea05ed61543a7c7333dede07e9e69649",
+    "configs/fine-cuts.json": "e85e80ef472e7c7f720433264e1ac1cbbbe30ed1c32aab1e8310071784f2456c",
+    "src/atompile/fine_cuts.py": "416248f262920323f05ca8a1d5e7e096b6f69688da3cbbbc28dfaa02f53579b6",
+    "src/atompile/indexed_motion.py": "ab9e908748981d78ad241c1f0f4e0f89722be4fb9498fafe5bf1d23c663f4a70",
+    "src/atompile/tooth_motion.py": "81696ec712a61eb201ffeffbad591c3d3c74f1eba27915556f2a3a85783fbd44"
+  },
+  "training": "Count all 30,720 candidate wheels. Distinguish starts that vary anywhere from starts that vary across the 16 legal answers to one training question.",
+  "panel": "test",
+  "drawings": 480,
+  "players": [
+    "league",
+    "supervised",
+    "fixed",
+    "local"
+  ],
+  "motors": [
+    "speed",
+    "torque"
+  ],
+  "starts": [
+    "moving_forward",
+    "moving_reverse",
+    "cold_forward",
+    "cold_reverse"
+  ],
+  "openings": 16,
+  "settings_pN_nm": [
+    650,
+    787.5,
+    925,
+    1062.5,
+    1200
+  ],
+  "fields": [
+    "20fs",
+    "joint"
+  ],
+  "scale": 1000000,
+  "describe": "Use the original 20 fs pass masks and the Fine Cuts joint result at 5 and 1.25 fs. Joint credit sums the two integer contributions only where both grids pass all five settings. Use twice the scale. Count each launch once per question per method.",
+  "compare": "For each control, split self-play minus control into signed credit changes among common passes, credit on self-play passes alone and minus credit on control passes alone. Keep a fourth count for neither passing. Use pass masks even if credit is zero. Add over openings for each motor and condition, over conditions for each motor, and over all starts. Check the complete totals against the published panels."
+}
