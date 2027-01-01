@@ -6927,3 +6927,7 @@ Published [Split Tolerance](https://huggingface.co/datasets/nicktitterton/atompi
 ## 2027-01-01 · Five load settings rule out a million more starts than the middle alone
 
 The 240 [training batches](five-brake-design.md#what-the-training-wheels-survived) reproduced all 19,660,800 trajectories on the second traversal. An independent integer recount on the Spark recovered all 2,206,168 starts that passed every load, the two best scores and the five load counts. Both endpoints together would accept 286,709 failures in the interior. Expanded the local checker’s byte allowance only for this 43,593,089-byte payload with its compressed and expanded digests pinned. All 46 checks passed. Evaluation outcomes remain unopened.
+
+## 2027-01-01 · All 1,920 training questions have a single best choice
+
+The [training games](brake-players.md#how-much-room-was-there-to-learn) give a mean of 0.333569 for random answers and 0.368659 for the best answer on each question. A second calculation reproduced all 491,520 opening payoffs from the five pass masks and energy columns. The two motors had 97.96% and 14.25% coverage. The rules, fitted training baselines and training matrix were regenerated identically. All 59 focused tests passed.

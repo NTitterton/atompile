@@ -53,6 +53,14 @@ python "$prepare" rebuild --design "$DESIGN" --training "$TRAINING"
 
 On fresh output paths use `tokens` and `tasks` before the two verification steps. All three panels use the same grammar. The [data contract](../src/atompile/brake_players.py) identifies each source, the step counts and the deterministic schedule.
 
+## How much room was there to learn?
+
+The [training games](../reports/brake-tasks.json) contain 1,920 questions, each with 16 possible answers and 16 possible opening challenges. All 1,920 had a unique answer with the highest score across openings. Filling the two blanks at random gives an expected training score of 0.333569. Always filling them with `00` gives 0.339396, the best constant answer. Choosing the highest-scoring answer separately on each training question gives 0.368659. These are summaries of the training table, before learning.
+
+The hard starts differ sharply by motor. Of 1,966,080 starts per motor, 1,925,973 (97.96%) passed every brake at prescribed speed and 280,195 (14.25%) under torque. For reverse starts under torque from rest, only 29,240 of 491,520 (5.95%) passed. Within the 16 answers to one question, between 23 and 61 of the 128 individual starts changed their five-brake pass flag, averaging 39.85. Work and supply can still change when the pass flag stays the same.
+
+A separate calculation decoded each five-mask record and its energy sums, used integer division for the millionth rounding, then reconstructed all 491,520 designer and inspector payoffs. The resulting 1,966,080 bytes matched the [matrix](../src/atompile/brake_tasks.py) exactly. SHA-256 `0e22e4ce74882f758bc3bcfc14d5579fbd28e9284626460594ba0e6ee215fed8`.
+
 ## Train the two roles
 
 Use the pinned [GPU environment](../AGENTS.md#checks). Set `CHECKPOINTS` to the parent of the local GPT-OSS checkout. Use the SHA-256 values for `reports/brake-tasks.json` and `reports/brake-tokens.json` for `TASKS` and `TOKENS`. Use fresh, separate directories for the model and readout records. The CPU preflight first reconstructs the training table and prompt positions.
