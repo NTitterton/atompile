@@ -91,3 +91,21 @@ These are counts and **local estimates** before solving any new child. Read the 
 | 09, 10, 15, 19 | 407 | 80 | 70 | 17 | −1.627 |
 
 Balance ruled out 111 of the 391 exchanges that reached a new site. Of the 128 field proposals, 56 also appear in the shuffled batches on the same starting wheel. One drawing recurs across starts. The 256 first-round tickets describe **199 distinct carbon sets**. Two enumerations and recalculations of these initial menus gave identical files.
+
+## Reproduce the nominations
+
+Use the [Eight Signs](eight-signs.md) tokenizer and eighteen trained adapters. The [runner](../scripts/workshop/evolved_players.py) first registers the distinct inputs and their membership in every finalist pool. For the two GPU traversals, fill unused positions in a batch of 64 with historical queries from the original evaluation. Each supplies 1,216 binary32 scores. Check every one against the previous archive and compare both traversals, including the prefix activations.
+
+```sh
+model=scripts/workshop/evolved_players.py
+python "$model" confirm --search "$SEARCH" --plan "$QUESTIONS" --checkpoints "$CK"
+for phase in predict repeat
+do
+    python "$model" "$phase" --plan "$QUESTIONS" --models "$ADAPTERS" \
+        --checkpoints "$CK" --output "$PREDICTIONS"
+done
+python "$model" verify --plan "$QUESTIONS" --output "$PREDICTIONS"
+python "$model" check --plan "$QUESTIONS" --picks "$CHOICES"
+```
+
+Use the digests of `evolving-questions.json` and `evolving-choices.json` for `QUESTIONS` and `CHOICES`. To create those artifacts, use `questions` before `confirm` without `--plan`, and `record` before `verify`. Use a separate output folder from the model files. The [CPU check](../src/atompile/evolved_players.py) needs neither the checkpoint nor GPU state. It recovers the four presentations and all proposals from the recorded logits. Model ties use exact integer comparisons of the rounded probabilities.

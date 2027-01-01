@@ -6279,3 +6279,7 @@ The [portable example](first-miss.md#try-your-own-test-order) exports the 196 co
 ## 2027-01-01 · Freeze 256 proposals before evaluating their children
 
 The [first round](evolving-paths.md#which-exchanges-can-the-first-round-use) has 280 geometrically valid exchanges on four starting wheels. Balance rejected 111 others. Of 128 field selections, 56 coincide with the shuffled policy from the same start. Two Spark processes reproduced the menus, calibration and proposed edits. The tests passed 61 checks, leaving the full ledger check pending.
+
+## 2027-01-01 · Check model nominations on past queries
+
+[The reader](evolving-paths.md#reproduce-the-nominations) can accept up to 56 distinct finalists. In a dry run with older inputs, the Spark checked the tokenizer over 65,280 active tokens, eighteen weight files and 9,728 control scores. The 42 available checks passed. Eight further checks require future measurements or proposals. The new candidates have yet to enter these tests.
