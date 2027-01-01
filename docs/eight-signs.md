@@ -179,7 +179,22 @@ The true pass rate was **68.05%** (1,067 of 1,568). Training made a substantial 
 
 Only one wheel passed on diameter 2–6 in each direction. Self-play made just two classification mistakes there. Across diameter 3–7 it made **240**. In the positive direction 135 of 196 passed, while the mean predicted probability was 23.13%. In the negative direction 164 passed and the mean prediction was 37.37%.
 
-The inspector learned to direct attention to errors. Drawing a sign from its distribution raised mean squared error from 0.169032 under uniform sampling to **0.232005**. Always choosing its largest weight reached 0.392954. An inspector with all the answers could reach 0.513386. How much of this gain depends on seeing a particular drawing?
+The inspector learned to direct attention to errors. Drawing a sign from its distribution raised mean squared error from 0.169032 under uniform sampling to **0.232005**. Always choosing its largest weight reached 0.392954. An inspector with all the answers could reach 0.513386. The [inspector comparison](../reports/inspector-focus.json) lets us separate a generally hard direction from a test chosen for one wheel.
+
+### Did adapting the inspection help?
+
+| How the inspector chooses | Mean squared error found ↑ |
+| --- | ---: |
+| Sample uniformly | 0.169032 |
+| Use one average distribution for every wheel | 0.234172 |
+| Average within each mass | 0.233481 |
+| Use the distribution for this drawing | 0.232005 |
+| Always take the favorite for this drawing | 0.392954 |
+| Always challenge 3–7 positive | 0.395526 |
+
+The primary difference was **−0.001475** for using the drawing’s own weights compared with the average at its mass. The effect was slightly positive on the 35 two-cut wheels. It was negative in the other three groups. We saw the same overall direction for the supervised and fixed-opponent inspectors. Most of the gain over uniform inspection came from learning where this forecaster usually makes mistakes.
+
+The last two rows ask a different question about picking one sign deterministically. Switching away from 3–7 positive on just one wheel cost the self-play inspector 0.002572 on average. A new family of gears could have a different hard direction.
 
 ### Did the best forecaster find the best wheel?
 

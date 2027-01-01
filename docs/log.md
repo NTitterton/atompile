@@ -6623,3 +6623,7 @@ The [signed load results](eight-signs.md#which-predictions-held-up) favor logist
 ## 2027-01-01 · Score the public Eight Signs submissions
 
 The [practice grader](eight-signs.md#try-eight-signs) now pins the forecasts, signed loads and results. All 29 submissions gave identical scores with the checkout, released wheel and AtomBench archive. All 15 example tests passed.
+
+## 2027-01-01 · Check whether the inspector needs the drawing
+
+[Sharing the inspection weights](eight-signs.md#did-adapting-the-inspection-help) over wheels at the same mass raised the error found from 0.232005 to 0.233481. The fixed positive twist on diameter 3–7 found more error than the self-play favorite. The Spark replayed all pairings at equal mass.
