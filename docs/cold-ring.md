@@ -53,6 +53,12 @@ Both methods then give priority to 48 single edits per batch. Keep the top 24 me
 
 This is an engineering comparison of two complete search procedures. It cannot isolate the contribution of a single feature. Neither procedure uses GPT-OSS. They set a target for a learned search policy working within the same budget.
 
+## What did the fitted scores select?
+
+The methods [agree on 1,524 of 2,048 patterns](../reports/cold-ring-choices.json) before the first estimate. Both start at `3302101133220131`. Cold averages 6.44 changed teeth from the earlier direct winner. Equal averages 6.76. This leaves 524 proposals unique to each method at this stage.
+
+For Equal, 31 historical drawings fall before the final eligible pattern. For Cold, the four rankings yield 67 historical entries and 3,623 repeats within the arm, including patterns returned by another weight. No candidate in these ranges fails the balance filter. Three of the 512 parental combinations are already among the Cold proposals.
+
 ## Reproduce the screen
 
 Use the [workshop environment](../AGENTS.md#checks) and the [indexed fields](indexed-motion.md#rebuild-the-fields). Set `FIELD` to their directory and `RUNS` to another directory for fresh calculations. Use the published SHA-256 digests of `reports/ring-fit.json` and `reports/cold-ring-choices.json` for `FIT` and `PLAN`.

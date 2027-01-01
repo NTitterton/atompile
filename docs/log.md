@@ -6379,3 +6379,7 @@ Reuse 225,792 earlier patterns after their tests are public. Seven recovered 24 
 ## 2027-01-01 · Weighting cold starts helped them at a cost
 
 Fourfold cold weight shifted the best 1,024 development patterns from 18.97 to 19.52 mean cold starts. The other mean fell from 94.03 to 92.94. We locked the two fitted tables and a donor for the adaptive search before the new launch screens. A separate calculation rebuilt each development total and every final coefficient. The focused suite passed 82 tests with two awaiting later files.
+
+## 2027-01-01 · Two independent lists share 1,524 drawings
+
+Recreated every fitted score and rank-order tie in the first 2,048 candidates per arm. The rankings have 524 drawings each that the other list missed. The top pattern is the same. Three of the 512 possible donor hybrids are already present in the Cold list. The Spark passed 83 checks with one waiting for the two launch passes.
