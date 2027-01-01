@@ -6535,3 +6535,7 @@ Among 10 candidates at 121,998.151 Da, `grown-032` led the signed test ranking w
 ## 2027-01-01 · Reconstruct a wheel from its carbon exchanges
 
 [Carbon Lineages](evolving-paths.md#retrace-an-exchange) includes every visit by both searches. The Spark replayed the beam and ticket choices and recovered the force test grades twice. Both checks found 2,447 distinct descendants, 43 finalists and 10 wheels with force tests.
+
+## 2027-01-01 · Replay the 63 adapters and frozen model on public questions
+
+[Both traversals](direct-events.md#which-gpt-oss-decisions-changed) matched 380 full score digests, including all 128 launch logits for each proposed inspection. The response files retain the three relevant scores per inspection. All 13 submissions made identical direct torque bids. Their simulated grades follow separately.

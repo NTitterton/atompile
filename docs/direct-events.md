@@ -49,11 +49,11 @@ python scripts/download_experiments.py event-prompts
 python scripts/workshop/direct_prompts.py verify --checkpoints "$CHECKPOINTS"
 ```
 
-The [encoder](../src/nanollm/workshop/direct_prompts.py) reads the prompt tables and both tokenizers. The [response functions](../src/atompile/direct_events.py) implement the masks and votes. The two encodings reproduced the same receipt when the order of tasks and models was reversed on the Spark. Predictions are pending.
+The [encoder](../src/nanollm/workshop/direct_prompts.py) reads the prompt tables and both tokenizers. The [response functions](../src/atompile/direct_events.py) implement the masks and votes. The two encodings reproduced the same receipt when the order of tasks and models was reversed on the Spark.
 
 ## Running the comparison
 
-The inference code is in place. Checkpoint verification and scored runs are pending. Keep the standard [experiment setup](../AGENTS.md#checks) and the pinned CUDA environment separate. Use one GPU job at a time.
+Keep the standard [experiment setup](../AGENTS.md#checks) and the pinned CUDA environment separate. Use one GPU job at a time.
 
 The [Inkling loader](../src/nanollm/workshop/inkling_compact.py) keeps eight of the recurrent layers’ expert weights expanded. The remaining layers share space for one pair of BF16 matrices. Each layer reconstructs the values it needs from the original NVFP4 or MXFP8 checkpoint. Before measuring the new tasks, require both of these checks.
 
@@ -92,6 +92,14 @@ Use `--count 1` with `first` or `repeat` to finish one more block before stoppin
 The [archive reader](../src/atompile/direct_players.py) recovers individual responses, votes and legal start masks. Inspect Test has 98,304 choices, with 128 possible scores each. It retains the winner and runner-up among the original passes and the unrestricted winner for every move, along with those three scores. You can audit how often the legality check changed an action. Recomputing the full distribution over starts requires the checkpoint. The other eight events keep all their decision logits, including the losing options.
 
 A complete synthetic trial on the Spark checked both traversal orders with the released prompts. It reconstructed all 117,312 GPT-OSS response rows, including votes, and 9,024 Inkling responses. These counts test the archive format. They provide no evidence of model quality.
+
+## Which GPT-OSS decisions changed?
+
+The [GPT-OSS run](../reports/direct-gpt-oss.json) answered all 9,024 prompts, 3,775,288 tokens before padding. Both passes matched on all **380 full score digests**. Each covers one player on one of 38 blocks. Each traversal scored 128,116,160 values across the frozen model and nine adapted players per event. The [protocol](../configs/direct-events.json) reuses the sign forecasters for both torque events. The run used 63 adapters across the nine tasks. The timed blocks took 89.72 and 89.26 minutes on the Spark. The [response archive](../reports/direct-gpt-oss.json.gz) also supports the three ensemble submissions.
+
+On Inspect Test the frozen model’s highest-scoring launch fell outside the legal set on 2,709 of 98,304 proposals. For the three supervised players it happened on 11,966, 12,404 and 12,160. For the three self-play players it happened on 3,050, 5,766 and 5,030. The public action rule limits inspection to starts the original wheel passed. Each submitted choice respects that restriction.
+
+All 13 submissions gave exactly the same direct torque bids, even though their forecast files all differed. On Inspect Design the first supervised seed reproduced its full ensemble’s submission. The [scorer](../examples/benchmark/grade_direct.py) needs the simulation outcomes to tell whether a changed decision helped.
 
 ## Compare your model on the same drafts
 
