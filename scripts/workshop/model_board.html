@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Compare GPT-OSS, its task adapters and Inkling on nine public gear design tasks. Inspect what changed on each launch.">
+<title>Which repairs survived? · AtomBench</title>
+<style>
+:root {
+  --paper:#faf9f4; --ink:#0e243c; --dim:#465c6b; --line:#c8cfcf; --quiet:#e8ece8;
+  --a:#1649be; --b:#a33b06; --both:#137462; --none:#d5dcde; --gain:#14705e;
+  --loss:#a13148; --stripe:#f0f2ee; --dark:#102440; --light:#eaf0ff; --gold:#ffd071;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --serif:"Iowan Old Style",Georgia,"Liberation Serif",serif;
+  font:17px/1.46 "Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-variant-numeric:tabular-nums; color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%;
+}
+*{box-sizing:border-box}
+body{max-width:1480px;margin:auto;padding:0 clamp(14px,4vw,74px)}
+h1,h2,h3,p,dl,dt,dd,figure,pre{margin:0}
+h1,h2,.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.04em;line-height:1.08}
+h1{font-size:clamp(2.7rem,5.6vw,5.2rem)}
+h2{font-size:clamp(1.9rem,3.6vw,3rem)}
+p,small{color:var(--dim)}
+p{max-width:69ch}
+button,input,select{font:inherit;line-height:1.25;color:inherit;background:none;touch-action:manipulation;border:1px solid #899aa5;border-radius:4px;padding:.52rem .68rem;min-height:41px;max-width:100%}
+button,select,summary,a{cursor:pointer}
+select{background:var(--paper);min-width:0}
+button:hover:not(:disabled),summary:hover{background:var(--light);color:var(--a)}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #2261d0;outline-offset:3px}
+strong{font-weight:620}
+a{color:var(--a);text-underline-offset:.2em}
+[hidden]{display:none!important}
+.flex,.nav,.eyeline,.actions,.run,.key,.chooser,.switch,.legend{display:flex;align-items:center;gap:.62rem;flex-wrap:wrap;min-width:0}
+.nav,.eyeline,.run,.key{justify-content:space-between}
+.nav{padding:1rem 0 .91rem;border-bottom:1px solid var(--ink)}
+.brand{display:flex;gap:.54rem;align-items:center;letter-spacing:-.05em;font-size:1.24rem}
+.brand svg{width:1.73rem;height:1.73rem;flex:none}
+.brand em{font-size:.89rem;color:var(--dim);font-style:normal;letter-spacing:0;border-left:1px solid var(--line);padding-left:.7rem;margin-left:.25rem}
+.nav a,.actions a{font-size:.86rem;font-weight:550}
+.nav a:first-of-type{margin-right:.6rem}
+.code,.tag,.domain,.id,code,.num{font-family:var(--mono)}
+.tag,.domain{font-size:.69rem;line-height:1.42;text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.tag{color:var(--a)}
+.domain{color:var(--dim)}
+.intro{display:grid;grid-template-columns:1.42fr 1fr;align-items:end;gap:1.7rem;margin:clamp(1.55rem,3.1vw,3.05rem) 0 1.55rem}
+.intro .tag{margin-bottom:.55rem}
+.intro p{font-size:clamp(.93rem,1.34vw,1.08rem);padding-bottom:.25rem}
+.choicebar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:1rem;align-items:center;background:var(--dark);color:#fff;padding:.95rem 1.14rem;border-radius:6px}
+.choicebar label{display:flex;align-items:center;gap:.65rem}
+.choicebar select{flex:1;color:var(--ink);width:100%;font-weight:560}
+.choicebar button{border-color:#8a99b1;color:white;font-size:.88rem}
+.choicebar :focus-visible{outline-color:var(--gold)}
+.letter{display:inline-grid;place-items:center;font:700 .9rem/1 var(--mono);color:#fff;background:var(--a);border-radius:50%;width:1.64rem;height:1.64rem;flex:none}
+.letter.b,.dot.b{background:var(--b)}
+.choicebar .letter{background:#adcaff;color:var(--dark)}
+.choicebar .letter.b{background:var(--gold)}
+#pairNote{max-width:none}
+.note{font-size:.81rem;line-height:1.45;margin-top:.53rem}
+#previewNote{background:var(--gold);padding:.7rem 1rem;border-bottom:2px solid var(--ink);font-weight:650}
+.experiment{margin:1.6rem 0 2.55rem;border-top:1px solid var(--ink)}
+.eyeline{margin:1.04rem 0 1.3rem;gap:1rem}
+.eyeline h2{font-size:clamp(1.7rem,3vw,2.5rem)}
+.switch{gap:.27rem}
+.switch button{font-size:.88rem;padding:.5rem .82rem;border:1px solid var(--line)}
+.switch [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(1rem,3.8vw,4rem)}
+.workspace>section{min-width:0}
+#verdict{font-size:clamp(1.38rem,2.3vw,2.12rem);font-weight:450;line-height:1.15;letter-spacing:-.032em}
+#verdict strong{font-weight:650}
+#verdict .positive{color:var(--b)}
+#verdict .negative{color:var(--a)}
+.figure-title{margin-top:1.32rem;border-top:1px solid var(--line);padding:.72rem 0 .42rem}
+.figure-title p{font-size:.79rem}
+.legend{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:.42rem;margin:.33rem 0 .61rem}
+.legend button{font-size:.77rem;border:1px solid transparent;padding:.38rem .35rem;line-height:1.42;text-align:left}
+.legend [aria-pressed=true]{background:white;border-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
+.legend strong{display:block;font-size:1.36rem;line-height:1.22}
+.dot{display:inline-block;width:.62rem;height:.62rem;background:var(--a);margin-right:.31rem;border-radius:2px;vertical-align:baseline}
+.dot.c{background:var(--both)}
+.dot.n{background:var(--none);border:1px solid #86929b}
+.map{position:relative;line-height:0;isolation:isolate;margin:.23rem 0}
+#map{display:block;width:100%;height:auto;aspect-ratio:2/1;cursor:crosshair}
+#cursor{position:absolute;width:calc(100% / 64);height:calc(100% / 32);border:1px solid #fff;outline:2px solid var(--ink);box-shadow:0 0 0 4px white;pointer-events:none}
+#tip{margin:.46rem 0;font:.74rem/1.46 var(--mono);min-height:1.1rem;color:var(--dim)}
+.details{padding-top:.75rem;border-top:1px solid var(--line)}
+.chooser{display:grid;grid-template-columns:1fr auto auto;gap:.4rem}
+.chooser button{min-width:2.65rem;font-size:1.14rem;line-height:1}
+.chooser select{font-size:.91rem;width:100%;min-height:43px}
+#draft{font-size:1rem}
+.run{margin-top:.7rem}
+.id{font-size:.8rem;color:var(--dim);overflow-wrap:anywhere}
+.run span{font-size:.89rem}
+#word{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;max-width:580px;margin:.45rem 0}
+#word span{font:.91rem/1 var(--mono);background:var(--quiet);padding:.44rem 0;text-align:center;position:relative}
+#word .origA{box-shadow:inset 0 -3px var(--a)}
+#word .origB{box-shadow:inset 0 -3px var(--b)}
+#word .origA.origB{box-shadow:inset 0 -3px var(--b), inset 0 -6px var(--a)}
+.mark{display:flex;flex-wrap:wrap;gap:.32rem .46rem;align-items:center;margin-top:.71rem;font-size:.87rem}
+.mark b,.key b{font-weight:600}
+.mark strong{margin-left:auto;font-size:.82rem}
+.mark .letter{width:1.35rem;height:1.35rem;font-size:.79rem}
+.win{color:var(--gain)}
+.loss{color:var(--loss)}
+.states{display:grid;grid-template-columns:5.7rem repeat(16,minmax(0,1fr));gap:2px;margin:.38rem 0 .76rem;align-items:stretch}
+.states i,.states span{font:normal .68rem/1.13 var(--mono);color:var(--dim);text-align:center}
+.states span{text-align:left;white-space:nowrap;font-size:.65rem}
+.states i{font-size:.65rem}
+.states button{display:grid;place-items:center;line-height:1;font-family:var(--mono);min-width:0;min-height:0;cursor:pointer;border:0;border-radius:1.4px;padding:0;background:#d3dcd9;color:var(--dim);font-size:.75rem;height:clamp(.87rem,1.18vw,1.13rem)}
+.states button[data-value="0"]{background:#ecede8}
+.states button[data-value="+"]{background:var(--gain);color:#fff}
+.states button[data-value="−"]{background:var(--loss);color:#fff}
+.states button.hot{outline:2px solid var(--ink);outline-offset:0;z-index:1}
+.states button:hover,.states button:focus-visible{background:var(--gold);color:var(--ink);z-index:2}
+#startNote{line-height:1.5;font-size:.83rem;padding:.67rem .7rem;background:var(--stripe);border-left:3px solid var(--dim);min-height:3.6em}
+.actionLink{border:0;background:none;color:var(--a);padding:.15rem;font-size:.85rem;min-height:30px;text-decoration:underline;text-underline-offset:.22em}
+.spanActions{margin:1rem 0;justify-content:space-between}
+.tablewrap{margin:1.4rem 0 .7rem}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{font-weight:400;text-align:left;padding:.75rem .48rem;border-bottom:1px solid var(--line)}
+thead th{border-top:1px solid var(--ink);font-size:.78rem}
+tbody th{font-weight:600}
+th small{font-weight:400;display:block}
+td{text-align:right;font-family:var(--mono)}
+td:nth-child(2),td:nth-child(3){width:17%}
+thead th:not(:first-child){text-align:right}
+tbody tr:hover{background:#f1f3ef}
+tbody tr.active{background:#e7edfc}
+td:last-child{font-family:inherit;font-weight:600;width:16%}
+td[data-won=a]{color:var(--a)}
+td[data-won=b]{color:var(--b)}
+.more{margin-top:1.3rem;border-top:1px solid var(--line);padding:.73rem 0}
+summary{font-weight:600;padding:.43rem .08rem}
+.more p,.more pre{font-size:.88rem;margin:.7rem 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--mono)}
+footer{border-top:1px solid var(--ink);margin-top:2rem;padding:1.22rem 0 2.6rem;font-size:.84rem}
+footer .flex{gap:.7rem 1.5rem}
+footer p{margin:.7rem 0}
+#stamp{overflow-wrap:anywhere;font:.73rem/1.6 var(--mono)}
+#explain{font-size:.84rem;color:var(--dim);padding-left:1.1rem;line-height:1.6;max-width:84ch}
+#explain li{padding:.25rem 0}
+@media(max-width:1020px){
+  .workspace{grid-template-columns:1fr 1.07fr;gap:1.42rem}
+  .states{grid-template-columns:5.24rem repeat(16,minmax(0,1fr))}
+  .legend{gap:.13rem}
+  .legend button{padding:.31rem .15rem}
+  .choicebar label{gap:.36rem}
+}
+@media(max-width:860px){
+  body{max-width:758px}
+  .workspace,.intro{grid-template-columns:1fr}
+  .intro{gap:.6rem}
+  .workspace{gap:1.1rem}
+  .choicebar{gap:.46rem;padding:.72rem}
+  .choicebar select{font-size:.89rem}
+  .legend button{padding:.36rem}
+  .states button{height:1.1rem}
+  .details{padding-top:1.3rem}
+  .eyeline{gap:.75rem}
+  .choicebar button{padding:.5rem}
+}
+@media(max-width:640px){
+  :root{font-size:16px}
+  .nav{padding:.7rem 0}
+  .nav .brand em{display:none}
+  .nav a{font-size:.8rem}
+  .nav a:first-of-type{margin:0}
+  .intro{margin:1.35rem 0 1.12rem}
+  .intro p{font-size:.97rem}
+  .choicebar{grid-template-columns:1fr auto;gap:.5rem}
+  .choicebar label:nth-of-type(2){grid-area:2 / 1}
+  .choicebar button{grid-area:1 / 2 / 3 / 3;line-height:1.4;max-width:4.4rem}
+  .choicebar select{font-size:1rem;padding:.53rem .28rem}
+  #word span{font-size:.8rem}
+  .legend strong{font-size:1.12rem}
+  .states{grid-template-columns:4.75rem repeat(16,minmax(0,1fr));gap:1.4px}
+  .states span{font-size:.61rem}
+  .states button{height:1.12rem;font-size:.68rem}
+  .legend button{font-size:.76rem}
+  .mark{gap:.29rem}
+  table,tbody{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{display:grid;grid-template-columns:1fr 1fr minmax(5.1rem,.76fr);gap:.39rem .33rem;padding:.8rem .24rem;border-top:1px solid var(--line)}
+  tbody th,tbody td{display:block;border:0;padding:0}
+  tbody th{grid-column:1/-1}
+  th small{margin:.15rem 0 .12rem}
+  td:nth-child(2),td:nth-child(3),td:last-child{width:auto;text-align:left}
+  td:last-child{text-align:right}
+  tbody td:before{content:attr(data-label);font-weight:700;font-family:var(--mono);margin-right:.28rem}
+}
+@media(max-width:400px){
+  h1{font-size:2.38rem}
+  .switch{gap:.15rem}
+  .switch button{font-size:.82rem;padding:.43rem .56rem}
+  .choicebar{padding:.63rem;gap:.42rem .32rem}
+  .choicebar button{font-size:.84rem;max-width:3.4rem;padding:.42rem}
+  .choicebar label{gap:.28rem}
+  .choicebar .letter{width:1.42rem;height:1.42rem}
+  .choicebar select{font-size:.85rem;padding:.39rem .2rem}
+  .legend button{padding:.32rem .15rem;font-size:.72rem}
+  .legend strong{font-size:1.06rem}
+  .dot{width:.55rem;height:.55rem;margin-right:.2rem}
+  .states{grid-template-columns:4.25rem repeat(16,minmax(0,1fr))}
+  .states i,.states span{font-size:.57rem}
+  .mark strong{margin-left:0}
+  .mark{font-size:.8rem}
+  .nav a{font-size:.75rem}
+}
+@media print{
+ .nav,button:not(.states button),.map,#tip,.note,.actions,footer{display:none}
+ .workspace,.choicebar{break-inside:avoid}
+ body{padding:0;max-width:none}
+ *{print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="previewNote" hidden></div>
+<header class="nav">
+  <div class="brand"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><g stroke="#1649be" stroke-width="3"><path d="M18 2 32 10v16l-14 8L4 26V10z"/><path d="M4 10l14 8 14-8M18 18v16"/></g><circle cx="18" cy="18" r="5" fill="#1649be"/></svg>
+    <strong>AtomBench</strong><em>Model comparison</em>
+  </div>
+  <nav class="flex" aria-label="On this page"><a href="#events">Nine tasks</a><a href="#method">Method</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <div><div class="tag">Public practice · 9,024 prompts</div><h1>Which repairs survived?</h1></div>
+    <p>Change one tooth on the larger gear. To win, the edited wheel must gain at least one working start and keep every start that worked before. Compare two players on the same drawings.</p>
+  </div>
+  <noscript>This page needs JavaScript to display the saved results. All measurements are included in this file.</noscript>
+  <section aria-label="Players">
+    <div class="choicebar">
+      <label><span class="letter">A</span><select aria-label="Player A" id="left"></select></label>
+      <button id="swap" title="Swap players" aria-label="Swap players A and B">Swap</button>
+      <label><span class="letter b">B</span><select aria-label="Player B" id="right"></select></label>
+    </div>
+    <p class="note" id="pairNote"></p>
+  </section>
+  <section class="experiment" aria-labelledby="launchHeading">
+    <div class="eyeline">
+      <h2 id="launchHeading">Same drawing, two decisions</h2>
+      <div class="switch" role="group" aria-label="Design task">
+        <button data-task="inspect_design" aria-pressed="true">Inspect Design</button>
+        <button data-task="preserve" aria-pressed="false">Preserve</button>
+      </div>
+    </div>
+    <div class="workspace">
+      <section aria-label="Matched drafts">
+        <h3 id="verdict" aria-live="polite"></h3>
+        <p class="note" id="paired"></p>
+        <div class="key figure-title"><span class="domain">2,048 drafts</span><button class="actionLink" id="clear">All drafts</button></div>
+        <div class="legend" role="group" aria-label="Filter drafts by which players won">
+          <button data-filter="a"><span class="dot"></span>Only A<strong></strong></button>
+          <button data-filter="b"><span class="dot b"></span>Only B<strong></strong></button>
+          <button data-filter="c"><span class="dot c"></span>Both<strong></strong></button>
+          <button data-filter="n"><span class="dot n"></span>Neither<strong></strong></button>
+        </div>
+        <figure>
+          <div class="map">
+            <canvas id="map" width="1280" height="640" role="img" aria-label="Draft results in question order"></canvas>
+            <div id="cursor"></div>
+          </div>
+          <figcaption class="note">Each square is one drawing. Read left to right in question order. Select a square, or filter above to step through matching drafts.</figcaption>
+        </figure>
+        <p id="tip"></p>
+        <div class="flex spanActions">
+          <button id="exportPair">Save all 2,048 drafts CSV</button>
+          <a class="actionLink" href="#events">Compare other tasks ↓</a>
+        </div>
+      </section>
+      <section class="details" aria-label="Inspect a drawing">
+        <div class="chooser">
+          <select id="draft" aria-label="Select a draft"></select>
+          <button id="prev" aria-label="Previous matching draft">←</button>
+          <button id="next" aria-label="Next matching draft">→</button>
+        </div>
+        <div class="run"><span id="draftName" class="id"></span><span id="original"></span></div>
+        <div id="word"></div>
+        <p class="note">Underlines mark the chosen teeth, numbered 0 to 15. Digits identify the cut on each tooth. 0 lower + · 1 lower − · 2 upper + · 3 upper −.</p>
+        <div id="cardA">
+          <div class="mark"></div>
+          <div id="gridA" class="states" role="group" aria-label="Player A launches"></div>
+        </div>
+        <div id="cardB">
+          <div class="mark"></div>
+          <div id="gridB" class="states" role="group" aria-label="Player B launches"></div>
+        </div>
+        <p id="startNote" aria-live="polite"></p>
+        <p class="note">Columns are openings, 0 to 15. Rows vary the drive, starting speed and direction. <strong class="win">+ gained</strong> · <strong class="loss">− lost</strong> · • kept · blank failed both times. Select a start to inspect both edits.</p>
+        <button class="actionLink" id="exportDraft">Save this draft as JSON</button>
+      </section>
+    </div>
+  </section>
+  <section id="events" aria-labelledby="eventTitle">
+    <div class="eyeline"><h2 id="eventTitle">Nine tasks, nine scores</h2><button id="exportScores">Save all scores CSV</button></div>
+    <p>Each row uses the original scoring rule. A small forecast error is good. For an inspector, finding the largest error is good. Compare players within each row. There is no combined ranking.</p>
+    <p class="note" id="roster"></p>
+    <div class="tablewrap">
+      <table aria-label="Results by task">
+        <thead><tr><th scope="col">Task and scoring rule</th><th scope="col">Player A</th><th scope="col">Player B</th><th scope="col">Better score</th></tr></thead>
+        <tbody id="scores"></tbody>
+      </table>
+    </div>
+    <p class="note">Exact values determine ties. The download contains all 126 scores, including the individual training runs, question counts, units and file hashes.</p>
+  </section>
+  <section id="method" class="more" aria-labelledby="how">
+    <h2 id="how">How to read this comparison</h2>
+    <p>Each task uses the same public wording for all players. A fixed set of legal answers follows each prompt. The results measure choices among those answers. No model runs in your browser.</p>
+    <p>GPT-OSS-120B can use a task adapter trained by supervision, against a fixed opponent or through self-play. Each method has three runs. A vote combines their answers. For a single choice, the majority wins and the first run breaks a three-way tie. Probabilities are averaged. For Preserve the fixed opponent uses one test condition. The sign forecaster also supplies both torque entries without additional training. Run numbers 1 to 3 are local to each task. The CSV includes each seed.</p>
+    <p>The two frozen checkpoints are GPT-OSS-120B and Inkling-2-Mini-Base. These practice questions and their results are public. Reuse for practice or reproduction. Use fresh machines to measure generalization. Rigid simulations here cannot establish lifetime or manufacturability.</p>
+    <details>
+      <summary>What does each task ask?</summary>
+      <ol id="explain"></ol>
+    </details>
+    <details>
+      <summary>Where did the results come from?</summary>
+      <p>The comparison uses the constrained submissions from the Direct Events study. Inspect Design with the original GPT-OSS and the self-play vote was chosen before evaluation. Other pairs and subsets are exploratory. Inspect Design and Preserve have separate drawings. Neither treats the 128 launches within a drawing as independent trials.</p>
+      <p id="primary"></p>
+      <p id="stamp"></p>
+      <p>Original study data © 2027 Nick Titterton, CC BY 4.0. Derived from Tom Moore’s Diamond Machine Parts, with new carbon cuts and hydrogen caps. Viewer code under MIT.</p>
+      <pre id="credit"></pre>
+    </details>
+  </section>
+</main>
+<footer>
+  <div class="flex">
+    <strong>nanoLLM · AtomBench</strong>
+    <a href="https://github.com/NTitterton/atompile/blob/main/docs/direct-events.md">Study and protocol</a>
+    <a href="https://github.com/NTitterton/atompile/blob/main/examples/benchmark/README.md#run-the-nine-additional-tasks">Run a model</a>
+    <a href="https://huggingface.co/datasets/nicktitterton/atompile/tree/event-prompts">Public questions</a>
+    <a href="#top">Back to top ↑</a>
+  </div>
+  <p>All scores and launch maps work offline. External study links require a connection.</p>
+</footer>
+<script type="application/json" id="source">__MODEL_RECORDS__</script>
+<script>
+"use strict"
+
+const el = id => document.getElementById(id)
+const make = (tag, text, css) => {
+  const node=document.createElement(tag)
+  if(text!==undefined)node.textContent=text
+  if(css)node.className=css
+  return node
+}
+const data=JSON.parse(el("source").textContent)
+const events=data.panels
+const definitions={
+  inspect_design:["Inspect Design","Wins out of 2,048 drafts","The drawing includes a grade for each start. Gain at least one passing start while keeping all original passes. This is the primary design event."],
+  preserve:["Preserve","Wins out of 2,048 drafts","Make the same kind of tooth edit using only binary launch results on a separate set of drafts. Keep every original success."],
+  inspect_test:["Inspect Test","Failures found out of 98,304 edits","Choose one previously working start for each of 48 proposed edits per wheel. Earn a point if that start now fails."],
+  sign_forecast:["Sign Forecast","Mean squared error · lower is better","Estimate the probability of passing each of eight signed loads on 196 wheels. The scorer pools four presentations per wheel."],
+  sign_inspect:["Sign Inspect","Weighted error exposed · higher is better","Put more weight on directions where the original self-play forecaster makes larger squared errors. That forecaster stays fixed for both inspectors."],
+  support_repair:["Support Repair","Mean worst margin · millidegrees","Choose one of four repairs on 160 wheels in 80 pairs. The margin is the signed distance from the worst estimated twist to its limit. Higher is better."],
+  support_load:["Support Load","Weakest directions found out of 640","Pick the weakest diameter for each of four repairs per drawing using four menu rotations. There are 80 matched pairs."],
+  torque_bid:["Torque Bid","Mean credited bid · pN nm","Name a load for each of four wheels or abstain. Earn the bid only if all eight directions pass at that level. A failed bid pays zero."],
+  torque_forecast:["Torque Forecast","Mean credited bid · pN nm","Forecast all eight signs at seven loads. The benchmark turns the forecasts into bids for the same four wheels and applies the same credit rule."]
+}
+const aliases={supervised:"Supervised",fixed:"Fixed opponent",league:"Self-play"}
+function label(full){
+  if(full==="inkling/base")return "Inkling · base"
+  if(full==="gpt-oss/base")return "GPT-OSS · base"
+  const [phase,seed]=full.split("/")[1].split("-")
+  return aliases[phase]+(seed?" · run "+(1+(Number(seed)-2731503)%3):" · vote")
+}
+const fmt=n=>n.toLocaleString("en-US")
+const state={task:"inspect_design",filter:"*",index:0,start:0}
+const colors={a:"#1649be",b:"#a33b06",c:"#137462",n:"#d5dcde"}
+const buckets={a:"Only A",b:"Only B",c:"Both",n:"Neither"}
+const statusText={"+":"gained","−":"lost","1":"kept","0":"failed before and after"}
+const cast=code=>BigInt("0x"+code)
+const has=(mask,i)=>(mask>>BigInt(i)&1n)!==0n
+function total(n){
+  let c=0
+  while(n){c++; n&=n-1n}
+  return c
+}
+function result(row,who){
+  const move=row.choices[who], tooth=Math.floor(move/3)
+  const current=row.word[tooth], digit="0123".replace(current,"")[move%3]
+  const next=row.word.slice(0,tooth)+digit+row.word.slice(tooth+1)
+  const before=cast(row.initial), after=cast(row.final[move])
+  const plus=total(after&~before),minus=total(before&~after)
+  return {move,tooth,current,digit,next,after,plus,minus,win:plus>0&&!minus}
+}
+function won(row,p) {
+  const a=cast(row.initial),b=cast(row.final[row.choices[p]])
+  return a!==b&&(a|b)===b
+}
+function category(row,i,j){
+  return won(row,i)?(won(row,j)?"c":"a"):(won(row,j)?"b":"n")
+}
+function sweep(rows,i,j) {
+  const counts={a:0,b:0,c:0,n:0}
+  let moved=0
+  const labels=rows.map(r=>{
+    const k=category(r,i,j)
+    counts[k]++
+    if(r.choices[i]!==r.choices[j])moved++
+    return k
+  })
+  return {counts,moved,labels}
+}
+function ids(){return [Number(el("left").value),Number(el("right").value)]}
+function shown(){
+  const [i,j]=ids()
+  const rows=events[state.task].rows
+  return [label(rows[i][0]),label(rows[j][0])]
+}
+function showScores(){
+  const [i,j]=ids(), [a,b]=shown()
+  el("roster").textContent="A is "+a+". B is "+b+". Change the players at the top to update every row."
+  const table=el("scores")
+  table.replaceChildren()
+  for(const [key,[name,metric]] of Object.entries(definitions)){
+    const {rows,higher,prompts,groups}=events[key]
+    const x=rows[i][1], y=rows[j][1], winner=x===y?"tie":((x>y)===higher?"a":"b")
+    const tr=make("tr"), header=make("th",name)
+    tr.dataset.event=key
+    tr.classList.toggle("active",key===state.task)
+    header.scope="row"
+    header.append(make("small",metric))
+    tr.append(header)
+    for(const [n,mark] of [[x,"A"],[y,"B"]]){
+      const val=Number.isInteger(n)?fmt(n):n.toLocaleString("en-US",{maximumFractionDigits:6,minimumFractionDigits:3})
+      const c=make("td",val)
+      c.title=String(n)+" · "+fmt(prompts)+" prompts in "+fmt(groups)+" groups"
+      c.dataset.label=mark
+      tr.append(c)
+    }
+    const last=make("td",winner==="tie"?"Tie":"Player "+winner.toUpperCase())
+    last.dataset.won=winner
+    tr.append(last)
+    table.append(tr)
+  }
+}
+function choosePlayers(){
+  const order=[0,10,11,12,13,1,2,3,4,5,6,7,8,9]
+  const rows=events.inspect_design.rows
+  for(const [input,v] of [["left",0],["right",12]]){
+    const sel=el(input)
+    for(const i of order)sel.add(new Option(label(rows[i][0]),String(i)))
+    sel.value=String(v)
+    sel.onchange=()=>refresh()
+  }
+  el("swap").onclick=()=>{
+    const [i,j]=ids()
+    el("left").value=String(j)
+    el("right").value=String(i)
+    if(state.filter==="a"||state.filter==="b")state.filter=state.filter==="a"?"b":"a"
+    refresh()
+  }
+}
+let stats, active=[]
+const selected=()=>events[state.task].drafts[state.index]
+function refresh(){
+  const [i,j]=ids(), task=events[state.task]
+  const {counts:p,moved}=stats=sweep(task.drafts,i,j)
+  const net=p.b-p.a
+  if(p.a+p.c!==task.rows[i][1]||p.b+p.c!==task.rows[j][1])throw Error("Inconsistent result")
+  for(const t of document.querySelectorAll("[data-task]")){
+    t.setAttribute("aria-pressed",t.dataset.task===state.task)
+  }
+  el("pairNote").textContent="Trained players use GPT-OSS-120B. Each vote combines three runs. "+
+    (state.task==="inspect_design"?"Inspect Design gives grades for all 128 starts.":"Preserve gives binary results on separate drafts.")
+  const who=net>0?"B":"A"
+  const line=make("strong",net?who+" wins "+fmt(Math.abs(net))+" more "+(Math.abs(net)===1?"draft":"drafts"):"Equal win counts",net>0?"positive":net<0?"negative":"")
+  el("verdict").replaceChildren(line," on "+definitions[state.task][0]+".")
+  el("paired").textContent="A wins "+fmt(p.a+p.c)+" and B wins "+fmt(p.b+p.c)+". "+
+    (moved?"They choose different edits on "+fmt(moved)+" drawings.":"They choose the same edit on every drawing.")
+  if(state.filter!=="*"&&!p[state.filter])state.filter="*"
+  showScores()
+  selectFilter(state.filter,false)
+}
+function selectFilter(k,reset){
+  state.filter=k
+  const all=k==="*"
+  for(const b of document.querySelectorAll("[data-filter]")){
+    const key=b.dataset.filter, n=stats.counts[key]
+    b.querySelector("strong").textContent=fmt(n)
+    b.disabled=!n
+    b.setAttribute("aria-pressed",key===k)
+  }
+  el("clear").setAttribute("aria-pressed",all)
+  active=[]
+  const frag=document.createDocumentFragment()
+  for(const [i,v] of stats.labels.entries()){
+    if(!all&&v!==k)continue
+    active.push(i)
+    frag.append(new Option("Draft "+String(i).padStart(4,"0")+" · "+buckets[v],String(i)))
+  }
+  el("draft").replaceChildren(frag)
+  el("prev").disabled=el("next").disabled=active.length<=1
+  paint()
+  setDraft(!reset&&active.includes(state.index)?state.index:active[0],true)
+}
+function paint(){
+  const cvs=el("map"),ctx=cvs.getContext("2d")
+  ctx.clearRect(0,0,cvs.width,cvs.height)
+  stats.labels.forEach((v,i)=>{
+    ctx.fillStyle=colors[v]
+    ctx.globalAlpha=state.filter==="*"||state.filter===v?1:.13
+    ctx.fillRect(i%64*20+1,Math.floor(i/64)*20+1,18,18)
+  })
+  ctx.globalAlpha=1
+  cvs.setAttribute("aria-label",fmt(active.length)+" selectable drafts. Use the draft selector or arrow buttons to read the same data.")
+}
+function pointer(e){
+  const r=el("map").getBoundingClientRect()
+  const x=Math.min(63,Math.max(0,Math.floor(64*(e.clientX-r.left)/r.width)))
+  const y=Math.min(31,Math.max(0,Math.floor(32*(e.clientY-r.top)/r.height)))
+  return x+64*y
+}
+function describe(i){
+  el("tip").textContent="Draft "+String(i).padStart(4,"0")+" · "+buckets[stats.labels[i]]+" · "+fmt(active.length)+" selected"
+}
+function setDraft(i,reveal){
+  const row=events[state.task].drafts[i], who=ids()
+  state.index=i
+  state.start=0
+  if(!active.includes(i)){selectFilter("*",false);return}
+  el("draft").value=String(i)
+  el("draftName").textContent=row.id
+  el("cursor").style.left=(i%64)*100/64+"%"
+  el("cursor").style.top=Math.floor(i/64)*100/32+"%"
+  describe(i)
+  const n=total(cast(row.initial)), picks=who.map(v=>result(row,v))
+  el("original").textContent=n+" of 128 starts worked before"
+  const word=el("word")
+  word.replaceChildren()
+  for(const [j,d] of Array.from(row.word).entries()){
+    const s=make("span",d)
+    if(picks[0].tooth===j)s.classList.add("origA")
+    if(picks[1].tooth===j)s.classList.add("origB")
+    s.title="Tooth "+j+" · "+["lower +","lower −","upper +","upper −"][Number(d)]
+    word.append(s)
+  }
+  const changes=cast(row.initial)^picks[0].after|cast(row.initial)^picks[1].after
+  const differ=picks[0].after^picks[1].after
+  if(reveal&&(changes||differ)){
+    const visible=differ||changes
+    for(let j=0;j<128;j++)if(has(visible,j)){state.start=j;break}
+  }
+  paintGrid("A",row,picks[0])
+  paintGrid("B",row,picks[1])
+  showStart(state.start)
+}
+
+function stepValue(before,after,pos) {
+  return has(before,pos)?(has(after,pos)?"1":"−"):(has(after,pos)?"+":"0")
+}
+function paintGrid(key,row,pick){
+  const mark=el("card"+key).querySelector(".mark")
+  const title="Tooth "+pick.tooth+" · "+pick.current+" → "+pick.digit
+  mark.replaceChildren(
+    make("span",key,"letter "+key.toLowerCase()),make("b",title),
+    make("span","+"+pick.plus+" / −"+pick.minus),
+    make("strong",pick.win?"Win":pick.minus?"Lost starts":"No gain",pick.win?"win":pick.minus?"loss":"")
+  )
+  const grid=el("grid"+key)
+  const before=cast(row.initial)
+  const frag=document.createDocumentFragment()
+  frag.append(make("span","Opening"))
+  for(let j=0;j<16;j++)frag.append(make("i",j))
+  for(const [k,name] of data.conditions.entries()){
+    frag.append(make("span",name.replace("moving","run").replace("torque","torq.").replace("-","−")))
+    for(let j=0;j<16;j++){
+      const pos=8*j+k
+      const v=stepValue(before,pick.after,pos)
+      const btn=make("button",v==="0"?"":v==="1"?"•":v)
+      btn.dataset.pos=String(pos)
+      btn.dataset.value=v
+      btn.tabIndex=pos===state.start?0:-1
+      btn.title=key+" · Opening "+j+" · "+name+" · "+statusText[v]
+      btn.setAttribute("aria-label",btn.title)
+      frag.append(btn)
+    }
+  }
+  grid.replaceChildren(frag)
+}
+function cell(grid,pos){return grid.querySelector('[data-pos="'+pos+'"]')}
+function showStart(pos){
+  state.start=pos
+  const values=["A","B"].map(k=>{
+    const grid=el("grid"+k)
+    const old=grid.querySelector(".hot")
+    if(old){old.classList.remove("hot");old.tabIndex=-1}
+    const next=cell(grid,pos)
+    next.classList.add("hot")
+    next.tabIndex=0
+    return k+" "+statusText[next.dataset.value]
+  })
+  const group=Math.floor(pos/8)
+  el("startNote").textContent="Start "+pos+" · Opening "+group+" · "+data.conditions[pos%8]+". "+values.join(". ")+"."
+}
+function bindGrid(grid){
+  const target=e=>e.target.closest("button[data-pos]")
+  grid.onclick=e=>{if(target(e))showStart(Number(target(e).dataset.pos))}
+  grid.addEventListener("focusin",e=>{if(target(e))showStart(Number(target(e).dataset.pos))})
+  grid.onkeydown=e=>{
+    if(!target(e)||!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return
+    e.preventDefault()
+    const n=Number(target(e).dataset.pos)
+    const x=Math.floor(n/8),y=n%8
+    const step={ArrowLeft:x>0?-8:0,ArrowRight:x<15?8:0,ArrowUp:y>0?-1:0,ArrowDown:y<7?1:0}
+    cell(grid,n+step[e.key]).focus()
+  }
+}
+function download(name,text,type){
+  const link=make("a")
+  const url=URL.createObjectURL(new Blob([text],{type}))
+  link.href=url
+  link.download=name
+  document.body.append(link)
+  link.click()
+  link.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+function csv(name,rows){
+  const field=v=>'"'+String(v).replaceAll('"','""')+'"'
+  download(name,rows.map(r=>r.map(field).join(",")).join("\r\n")+"\r\n","text/csv;charset=utf-8")
+}
+function saveScores(){
+  const rows=[["event","player","score","metric","scale","higher_is_better","questions","groups","questions_sha256","answers_sha256","report_sha256"]]
+  for(const [key,e] of Object.entries(events)){
+    for(const [p,value,digest] of e.rows)rows.push([key,p,value,e.metric,e.scale,e.higher,e.prompts,e.groups,e.source,digest,data.report])
+  }
+  csv("atombench-scores.csv",rows)
+}
+function savePair(){
+  const table=events[state.task], players=ids()
+  const head=["task","draft","word","working_before"]
+  for(const name of ["A","B"])for(const k of ["player","proposal","drawing","gained","lost","win"])head.push(name+"_"+k)
+  head.push("report_sha256")
+  const rows=[head]
+  for(const row of table.drafts){
+    const cells=[state.task,row.id,row.word,total(cast(row.initial))]
+    for(const i of players){
+      const x=result(row,i)
+      cells.push(table.rows[i][0],x.move,x.next,x.plus,x.minus,Number(x.win))
+    }
+    cells.push(data.report)
+    rows.push(cells)
+  }
+  csv("atombench-"+state.task+"-all.csv",rows)
+}
+function saveDrawing(){
+  const row=selected(), table=events[state.task]
+  const what=ids().map(i=>{
+    const x=result(row,i)
+    return {player:table.rows[i][0],answers_sha256:table.rows[i][2],move:x.move,word:x.next,
+      after:row.final[x.move],gained:x.plus,lost:x.minus,win:x.win}
+  })
+  const detail={event:state.task,id:row.id,original:row.word,before:row.initial,players:what,
+    conditions:data.conditions,order:"Hexadecimal. Bit 8 * opening + condition index is 1 for a pass. Bit 0 is least significant.",
+    report_sha256:data.report,questions_sha256:table.source,
+    source:"AtomPile, Nick Titterton, CC BY 4.0. Derived from Diamond Machine Parts by Tom Moore.",
+    notice:data.notice}
+  download("atombench-"+row.id+".json",JSON.stringify(detail,null,2)+"\n","application/json")
+}
+function shift(step){
+  setDraft(active[(active.indexOf(state.index)+step+active.length)%active.length],true)
+}
+function begin(){
+  if(data.fixture){el("previewNote").textContent=data.fixture; el("previewNote").hidden=false}
+  choosePlayers()
+  for(const [_,[title,unit,help]] of Object.entries(definitions)){
+    const item=make("li")
+    item.append(make("strong",title+". "),help)
+    el("explain").append(item)
+  }
+  for(const t of document.querySelectorAll("[data-task]")){
+    t.onclick=()=>{
+      if(t.dataset.task!==state.task){
+        state.task=t.dataset.task
+        state.filter="*"
+        state.index=0
+        refresh()
+      }
+    }
+  }
+  for(const button of document.querySelectorAll("[data-filter]")){
+    const v=button.dataset.filter
+    button.onclick=()=>selectFilter(state.filter===v?"*":v,true)
+  }
+  el("map").onclick=e=>setDraft(pointer(e),true)
+  el("map").onpointermove=e=>describe(pointer(e))
+  el("map").onpointerleave=()=>describe(state.index)
+  el("draft").onchange=e=>setDraft(Number(e.target.value),true)
+  el("prev").onclick=()=>shift(-1)
+  el("next").onclick=()=>shift(1)
+  el("clear").onclick=()=>selectFilter("*",false)
+  el("exportScores").onclick=saveScores
+  el("exportPair").onclick=savePair
+  el("exportDraft").onclick=saveDrawing
+  bindGrid(el("gridA"));bindGrid(el("gridB"))
+  const x=data.primary
+  el("primary").textContent="On Inspect Design the self-play vote won "+fmt(x.gained)+" drafts where the original GPT-OSS did not. It missed "+fmt(x.lost)+" wins that the original achieved. The two-sided exact sign test gives p = "+Number(x.two_sided.toPrecision(5))+"."
+  el("stamp").textContent="Direct Events · SHA-256 "+data.report
+  el("credit").textContent=data.notice
+  refresh()
+}
+begin()
+</script>
+</body>
+</html>

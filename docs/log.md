@@ -6515,3 +6515,7 @@ Both Spark audits reconstructed 2,424,022 programs, 4,709 individual and paired 
 ## 2027-01-01 · Inspect the two paths that act together
 
 The [gallery](../site/README.md#six-cuts-two-bridges) compares all 30 nominations, 13 distinct drawings and eight directions per nomination. The browser reproduced all 240 views, checked the downloadable coordinates and bonds for every drawing, and opened all 29 pages offline. At 121,998.151 Da the league's choice cleared five tests. Another wheel cleared four, twisted less under its worst load and returned every time. Neither qualified.
+
+## 2027-01-01 · Check the paired comparisons before scoring the players
+
+The [reader](../scripts/workshop/model_board.py) replays the nine event scores for each submission and matches choices by the same starting drawing. On the two design tasks it records how often each player alone found a passing launch. A browser rehearsal used test values, checked 392 paired comparisons at 12 widths, and read the exports back. No experimental scores appear in this rehearsal.
