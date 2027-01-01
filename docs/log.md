@@ -6551,3 +6551,7 @@ The anonymous [Carbon Lineages](https://huggingface.co/datasets/nicktitterton/at
 ## 2027-01-01 · Measure the value of a nearby calibration
 
 The [Split Paths plan](split-paths.md) starts with all four evolved wheels that passed six loads. We found 1,880 geometrically admissible moves across three lower mass levels. Give the nearest measurement and the original calibration access to the same solved wheels. Compare both final choices with an early stop. No new spring or load outcome entered the design.
+
+## 2027-01-01 · Count repeated shapes across the split menus
+
+The [1,880 admitted edits](split-paths.md#where-does-the-extra-bond-come-from) represent 1,700 distinct drawings. Both menu orders agreed. An independent reconstruction verified all deleted-site hashes. One rejected edit violated both the balance and new-site rules and counts only once.

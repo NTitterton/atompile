@@ -21,6 +21,18 @@ Try three versions. The last two remove one or two additional carbons. The [buil
 
 Our geometry check found 3,220 combinations across the twelve menus. It rejected 1,339 for imbalance and one for a carbon with too few neighbors. The 1,880 remaining proposals all recovered their origin under reversal. No predicted or measured child torque entered this count.
 
+The [registered menus](../reports/split-menus.json) match in both enumeration orders. The reader checks for a change outside the original 97 paths first. One of the imbalanced proposals from 032 also failed that requirement, so the ledger assigns one rejection to that check, 1,338 to imbalance and one to carbon coordination. Both orders accepted exactly the same 1,880 proposals.
+
+| Start | Keep all carbons | Remove one more | Remove two more |
+| --- | ---: | ---: | ---: |
+| 019 | 55 | 116 | 151 |
+| 032 | 122 | 330 | 237 |
+| 033 | 110 | 114 | 211 |
+| 040 | 109 | 114 | 211 |
+| Total | 396 | 674 | 810 |
+
+A separate reconstruction hashed every deleted-site list from its starting geometry and edits. These 1,880 proposals represent **1,700 distinct carbon layouts**. Keep a proposal in each menu where it belongs, and measure any shared finalist once per traversal. The menu SHA-256 is `7042ec4d6f3fa5732a0ce3f5b4ec59d4769e4968d70c57b99f12629bd87eafeb`.
+
 ## Does a nearby measurement help?
 
 Suppose a parent twists by 38 millidegrees and the new wheel has 95% of its spring stiffness on that diameter. Estimate the new twist as `38 / 0.95 = 40` millidegrees. Use the same ratio on the opposite sign, starting with the measured angle for that sign.
