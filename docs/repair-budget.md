@@ -88,6 +88,8 @@ At this budget, checking for a gain last tied the historical schedule in the num
 
 ### A repair on the final call
 
+[Play this draft in the offline gallery](../site/README.md#one-more-start). Pause after any call to check the edit, change the view or save the evidence so far. You can also try your own test order.
+
 Start at zero-based draft 421, `3122111001112221`. It passed 112 of 128 launches. Here is what the League team saw.
 
 1. Edit 27 failed at start 116 on call 14. Discard it.

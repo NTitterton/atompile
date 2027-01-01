@@ -50,6 +50,9 @@ ASSETS = (
     "site/teeth.css",
     "site/teeth.js",
     "site/carve.js",
+    "site/sweep.js",
+    "site/sweeps.js",
+    "site/sweep.css",
     "site/blanks.js",
     "site/workshop.js",
     "site/style.css",
@@ -62,6 +65,7 @@ PAGES = (
     "site/returns.html",
     "site/mounts.html",
     "site/two-cuts.html",
+    "site/one-sweep.html",
     "site/repairs.html",
     "site/bridges.html",
     "site/lineages.html",
@@ -128,6 +132,8 @@ Compare loads shows the spring estimates and force results for all 207 balanced
 wheels. Browse by mass and signed passes or save all 1,656 tests in a CSV.
 Save drawing exports the selected pair. Show original only changes the view.
 
+From AtomBench, open one-sweep.html to repair a gear within 128 tests.
+Compare your play log with eleven saved teams. Save an image or all atoms.
 From AtomBench, open two-cuts.html. Keep one carbon pair on each of two
 teeth or choose an opening to inspect. Save answers before closing. The
 command-line scorer takes full JSONL submissions for one role at a time.
@@ -243,7 +249,13 @@ def build(ref="main"):
             todo.update(linked)
         else:
             data = source(key)
-            if key in ("site/workshop.js", "site/alignment.js", "site/cuts.js", "site/carbon.js"):
+            if key in (
+                "site/workshop.js",
+                "site/alignment.js",
+                "site/cuts.js",
+                "site/carbon.js",
+                "site/sweep.js",
+            ):
                 data = data.replace(b"/blob/main/", f"/blob/{ref}/".encode())
         entries[destination(key)] = data
     if set(entries) != {destination(k) for k in (*PAGES, *ASSETS)}:

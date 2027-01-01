@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>One more start · nanoLLM</title>
+  <meta name="description" content="Can you verify a one-tooth repair with 128 launch tests? Try 2,048 gears or replay the decisions of eleven teams on AtomPile.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="alignment.css">
+  <link rel="stylesheet" href="sweep.css">
+  <script defer src="machines.js"></script>
+  <script defer src="repairs.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="blanks.js"></script>
+  <script defer src="carve.js"></script>
+  <script defer src="sweeps.js"></script>
+  <script defer src="sweep.js"></script>
+</head>
+<body>
+  <a class="skip" href="#experiment">Skip to the experiment</a>
+  <div hidden>
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="resetIcon" viewBox="0 0 24 24"><path d="m8 10-5 0V5m.3 5A9 9 0 1 1 4 16"/></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 16c-4-.7-6-2-6-4 0-2.6 4.5-5 10-5s10 2.4 10 5-4.5 5-10 5m3-3-3 3 3 3"/><circle cx="12" cy="7" r="2.4" fill="currentColor"/></symbol>
+      <symbol id="mark" viewBox="0 0 36 36">
+        <g fill="currentColor" stroke="none">
+          <circle cx="18" cy="18" r="5.6"/>
+          <circle cx="18" cy="4.8" r="4.1"/><circle cx="18" cy="31.2" r="4.1"/>
+          <circle cx="6.57" cy="11.4" r="4.1"/><circle cx="29.43" cy="11.4" r="4.1"/>
+          <circle cx="6.57" cy="24.6" r="4.1"/><circle cx="29.43" cy="24.6" r="4.1"/>
+        </g>
+        <path d="M18 5v26M6.57 11.4l22.86 13.2M6.57 24.6l22.86-13.2" stroke-width="2.6"/>
+      </symbol>
+    </svg>
+  </div>
+  <header class="page cap">
+    <a href="index.html" class="brand" aria-label="nanoLLM home"><svg aria-hidden="true"><use href="#mark"/></svg>nanoLLM</a>
+    <a href="index.html#one-sweep" class="return"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg>Gallery</a>
+  </header>
+  <main class="page" id="experiment">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><i></i>Repair Budget · AtomPile</p>
+        <h1>One more <em>start.</em></h1>
+      </div>
+      <p>You have 128 tests. Change one tooth, keep every working start, and recover one that failed. How soon can you prove it?</p>
+    </div>
+    <noscript>Read the <a href="../docs/repair-budget.md">study</a> or enable JavaScript to play.</noscript>
+    <p id="problem" hidden role="alert"></p>
+    <div id="lab" hidden>
+      <div class="bar">
+        <div class="draft">
+          <button id="back" aria-label="Previous draft"><svg aria-hidden="true" class="prev"><use href="#arrow"/></svg></button>
+          <label>Draft <input id="draft" type="number" min="0" max="2047" step="1" inputmode="numeric" value="421"></label>
+          <button id="next" aria-label="Next draft"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <button id="example">Draft 421 example</button>
+        <div id="modes" role="group" aria-label="Choose who plays">
+          <button id="replay" aria-pressed="true">Replay</button>
+          <button id="solo" aria-pressed="false">Your turn</button>
+        </div>
+        <label id="teamLabel">Team <select id="team"></select></label>
+        <div id="practice" hidden>
+          <button id="another">New draft</button>
+          <button id="restart">Start over</button>
+        </div>
+      </div>
+      <div id="bench">
+        <section id="ledger" aria-labelledby="summary">
+          <div class="lead">
+            <div class="row">
+              <h2 id="summary"></h2>
+              <span id="cost"></span>
+            </div>
+            <p id="verdict" role="status"></p>
+          </div>
+          <div id="playback">
+            <button id="less" aria-label="Back one call"><svg aria-hidden="true" class="prev"><use href="#arrow"/></svg></button>
+            <input id="time" type="range" min="0" max="128" step="1" value="128" aria-label="Calls revealed">
+            <button id="more" aria-label="Forward one call"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button id="begin">Start</button><button id="end">Last</button>
+          </div>
+          <div class="row" id="playing" hidden>
+            <label>Tooth <select id="tooth"></select></label>
+            <label>New cut <select id="cut"></select></label>
+            <button id="spend" class="strong">Test start</button>
+          </div>
+          <div class="mapHead"><span>Launch conditions</span><span>Opening 0–15</span></div>
+          <div id="grid" role="group" aria-label="Select a launch to inspect. Use arrow keys to move."></div>
+          <div class="key" aria-label="Map key">
+            <span><b class="old">·</b> Working</span>
+            <span><b class="miss">×</b> Failed</span>
+            <span><b class="held">✓</b> Kept</span>
+            <span><b class="lost">−</b> Lost</span>
+            <span><b class="new">+</b> Gained</span>
+            <span><b class="same">×</b> Still fails</span>
+          </div>
+          <div id="point">
+            <p id="selection"></p>
+            <span id="seen"></span>
+          </div>
+          <div id="manual" hidden>
+            <button id="saveOld">Check working starts</button>
+            <button id="findGain">Look for a gain</button>
+            <p id="manualNote"></p>
+          </div>
+        </section>
+        <figure>
+          <div class="plate">
+            <div class="frame" id="wheel" tabindex="0" role="group" aria-label="Inspect the edited wheel" aria-describedby="help"></div>
+            <div class="tabs" id="sides" role="group" aria-label="Compare gears">
+              <button aria-pressed="false" id="before">Original</button>
+              <button aria-pressed="true" id="after">Edited</button>
+            </div>
+            <div class="tabs" id="zoom">
+              <button id="out" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+              <button id="in" aria-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              <button id="home" aria-label="Reset camera"><svg aria-hidden="true"><use href="#resetIcon"/></svg></button>
+            </div>
+            <div class="tabs" id="views" role="group" aria-label="Camera view">
+              <button aria-pressed="true" id="pair">Pair</button>
+              <button aria-pressed="false" id="face">Wheel</button>
+              <button aria-pressed="false" id="tip">Tip</button>
+            </div>
+          </div>
+          <figcaption><span id="caption"></span><span id="help"><svg aria-hidden="true"><use href="#orbit"/></svg>Drag or use arrows</span></figcaption>
+          <div class="spec">
+            <div class="row"><h3 id="editName"></h3><span id="toothName"></span></div>
+            <div id="word"></div>
+            <p id="delta"></p>
+          </div>
+        </figure>
+      </div>
+      <section class="ticket" aria-labelledby="attempts">
+        <div>
+          <h2 id="attempts">The attempts</h2>
+          <p id="explain"></p>
+          <div class="save">
+            <button id="log"><svg aria-hidden="true"><use href="#save"/></svg>Play log</button>
+            <button id="png"><svg aria-hidden="true"><use href="#save"/></svg>Image</button>
+            <button id="xyz"><svg aria-hidden="true"><use href="#save"/></svg>Atom positions</button>
+          </div>
+          <p id="notice" role="status"></p>
+        </div>
+        <div>
+          <div id="history"></div>
+          <p id="checkpoint"></p>
+        </div>
+      </section>
+      <section id="comparison" aria-labelledby="compareTitle">
+        <div>
+          <h2 id="compareTitle">Same budget, different tactics.</h2>
+          <p>Each team saw 2,048 drafts and got up to 128 calls per gear. A single edit could improve 1,052 drafts. Every proof here is specific to the 20 fs simulation.</p>
+          <p>Choose a team to replay its decisions on the same draft. Compare the first 32 drafts at two shorter steps after a proof.</p>
+          <a class="textlink" href="../docs/repair-budget.md">How the teams work <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </div>
+        <div id="scores">
+          <div class="scoreHead"><span>Team</span><span>One edit</span><span>128 calls</span></div>
+        </div>
+      </section>
+      <details>
+        <summary>What do the tests measure?</summary>
+        <p>The same 115,570.736 Da assembly starts at 16 openings with two motor modes, two initial speeds and two directions. The sign is the driver's direction. Each call reads a saved pass or fail at a brake rating of 925 pN nm. The original sweep is free. A new edit must earn every pass again.</p>
+        <p>In Your turn, choose a tooth and a new cut. Select a square to inspect the original outcome, then spend a test. One lost start rules out the edit. Group tests run in launch number order, stopping at a loss, the first gain, a proof or the budget limit. You can switch edits after a rejection. Restart or change the draft to reset your personal run. Switching to Replay keeps your run on that draft.</p>
+        <p>Opening positions show the nominal geometry before seating. Green marks the carbon pair selected by that tooth's cut. The viewer rotates the actual atomic coordinates. The replay concerns query order, without simulating a moving gear in the browser.</p>
+        <p>All draft numbers, openings, teeth, moves and starts are zero-based. The game runs offline and includes all outcomes. It is for practice on published data. The <a href="../docs/one-inspection.md">launch study</a> and <a href="../docs/shared-gains.md">resolution check</a> describe the measurements and their limits. <a href="../reports/gallery-sweep.json">Check the file hashes</a>.</p>
+      </details>
+    </div>
+  </main>
+  <footer class="page">
+    <a href="index.html">nanoLLM</a>
+    <a href="two-cuts.html">Try two cuts <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <p>Adapted from Tom Moore’s <a href="../NOTICE.md">Diamond Machine Parts</a>. Edits © Nick Titterton, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </footer>
+</body>
+</html>

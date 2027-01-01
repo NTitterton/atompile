@@ -6775,3 +6775,7 @@ The anonymous [Torque Levels download](https://huggingface.co/datasets/nicktitte
 ## 2027-01-01 · The lighter split wheel started in both directions at all 16 positions
 
 The [split wheel](split-paths.md#the-repaired-start) passed all 32 starts. At position 1 forward on the finer step, its third interval cleared the late speed threshold at 92.62% of target. Parent 032 had reached 89.92%. The weight-normalized score rose 3.28%. Crediting the recovered start accounts for 99.07% of the added work. Both Spark runs and a separate count from 384 recorded intervals agreed.
+
+## 2027-01-01 · A repair game and 2,734,624 replayed calls
+
+Added [One more start](../site/README.md#one-more-start) to fresh builds of the offline gallery. Both Chromium rendering paths on the Spark recovered every saved tape by digest. They checked manual play, losses, a gain confirmed on call 113, shorter steps on three other drafts and exported images and atoms. The portable build opened all 31 pages offline. The first link check needed copies of three study pages in the isolated test checkout.

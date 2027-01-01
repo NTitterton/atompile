@@ -21,6 +21,26 @@ Open the **AtomBench** section in the checkout or in a [fresh build](#build-a-po
 
 The exercises include the data needed for local scoring. Use the [question files](../docs/atombench-data.md) to evaluate a new player without revealing the answers.
 
+## One more start
+
+Open [one-sweep.html](one-sweep.html) from a checkout or a newly built gallery. Can you fix one failed launch without losing any of the 112 that worked? The original wheel is free to inspect. Each test of a change costs one call. You have 128.
+
+1. Start with **Replay**, draft 421, Self-play. Click **Start** and move the slider to call 14. The first edit loses start 116. Advance once. The next edit loses start 21.
+2. Go to call 47. The third edit has recovered start 125. It still owes proof of the other working starts. The last one, start 64, passes on call 128.
+3. Choose **Your turn**, tooth 10, new cut **1 → 0**. Select the square in column 15 on the negative torque row marked Moving. It should read **Start 125**. Use **Test start**, then **Check working starts**. With the benefit of the replay you can finish in 113 calls.
+
+Choose **Tip** to inspect the green carbon pair. Switch between **Original** and **Edited** without moving the camera. **Image** saves the current view. **Atom positions** saves all 13,880 atoms in Å at the nominal opening, before seating. The JSON **Play log** contains the original outcomes and only the calls spent so far. Switching back to Replay preserves a manual attempt while you stay on that draft.
+
+[Repair Budget](../docs/repair-budget.md) compares eleven teams on 2,048 drafts. The [offline file](../reports/gallery-sweep.json) includes the full screen of 12,845,056 launches and the 2,734,624 calls made by these teams. Use this for practice. All answers are available to anyone who opens the data. Each call reads a saved 20 fs contact-field result. Drafts 0–31 also show the 5 fs and 1.25 fs checks after a successful repair. Try draft 1, tooth 12, edit 36 and start 93. A coarse success need not survive those checks.
+
+To reproduce the saved calls and browser tests, run these commands in the project environment with Chromium available to Playwright.
+
+```sh
+export PYTHONPATH=src
+python scripts/workshop/gallery_sweep.py --verify
+python scripts/check_gallery_sweep.py
+```
+
 ## Two cuts, five brakes
 
 Choose **Play Two Cuts** in the AtomBench section of the gallery or open [two-cuts.html](two-cuts.html) in a local checkout. Both players see the same 16-tooth pattern with two blanks. Try the first random drawing, `331122120X103Y13`.
@@ -206,7 +226,7 @@ python scripts/workshop/gallery_repairs.py validate
 python scripts/gallery_returns.py verify
 python scripts/gallery_mounts.py verify
 python -m pytest -q tests/test_gallery.py tests/test_build_gallery.py \
-    tests/test_gallery_two_cuts.py tests/test_gallery_motion.py tests/test_gallery_repairs.py tests/test_gallery_alignment.py tests/test_gallery_deflection.py tests/test_gallery_cuts.py \
+    tests/test_gallery_sweep.py tests/test_gallery_two_cuts.py tests/test_gallery_motion.py tests/test_gallery_repairs.py tests/test_gallery_alignment.py tests/test_gallery_deflection.py tests/test_gallery_cuts.py \
     tests/test_gallery_returns.py tests/test_gallery_mounts.py tests/test_gallery_pairs.py tests/test_gallery_bridges.py tests/test_gallery_lineages.py
 ```
 
