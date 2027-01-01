@@ -93,6 +93,8 @@ Give the self-play and pair estimate methods a second, separate budget of eight 
 
 Each [model input](../src/nanollm/workshop/bridge_prompts.py) occupies 301 tokens before padding to 384. The two edits carry signed carbon counts and energy changes, their own four twist changes, and the four changes that can be attributed to their interaction. Changes in twist are in parts per million, rounded to integers and limited to 999,999 in magnitude in the prompt alone. The model gets the parent’s measured twists. It receives no completed eight-path response.
 
+The [prompt verification](../reports/bridge-tokens.json) found 1,686 distinct prompts. The last group contains 150 interactions and ten repeats. Both traversals gave identical encodings for 1,696 rows and 510,496 tokens before right padding. Appending each allowed letter or digit preserved the prefix and added exactly one token at the corresponding readout.
+
 With `INTERACTIONS` set to the digest of the interaction table and `TRAINING` set to the digest of the [single-restoration inventory](restored-paths.md), verify the training groups and prompt receipt separately.
 
 ```sh

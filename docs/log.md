@@ -6171,3 +6171,7 @@ On the Spark, two traversals agreed for all 97 singles and 4,612 compatible edit
 ## 2027-01-01 · Catch a rounding discrepancy on nearly stalled wheels
 
 The first confirmation run stopped on the intact follower. The two evaluation orders differed by less than one floating-point spacing of the contact energy. A separate check now verifies the saved residual and both ratios exactly before auditing the equivalent expression used by the independent grader. A changed pass decision still stops the run. The 15 finished groups will be rerun from scratch under the new runner. Calibration, motion, limits and the measurement script used for the original archive stay fixed. Both affected 5 fs starts passed the new consistency checks. The Spark passed 78 tests and skipped two that require later publications.
+
+## 2027-01-01 · Separate the tokenizer check from the search
+
+The Spark verified all 1,696 encoded rows, including ten repeats at zero training weight. Both traversals tested every letter and digit continuation on its own prefix. All 1,686 distinct prompts describe pairs and avoid the full eight-edit responses. The test run passed 52 checks and skipped one that needs the earlier inventory.
