@@ -124,6 +124,8 @@ On the [first four repair questions](docs/neighbor-repairs.md#did-direct-forces-
 
 ## Weight, size and springback
 
+**Splitting a support path repaired one weak diameter and one launch.** The new pair weighs 121,984.124 Da. It passed [24 static tests at three torques](docs/split-paths.md#which-wheels-kept-their-margin) and [all 32 rigid starts](docs/split-paths.md#the-repaired-start) on two time steps. A single forward start explains 99.07% of the increase in credited work over parent 032. The average change on their 31 shared successes was only 0.01161 eV per interval.
+
 **What torque will the same mass carry?** At 121,998.151 Da, Shared passed all eight static directions at [1,060 pN nm](docs/tested-torque.md#which-wheel-carried-the-largest-tested-load), 10 more than Spring. Original never passed all eight, even at 1,000. Taking the same atoms through an extra loading cycle first gave a second resting state that passed through 1,045.
 
 **One weak direction ruled out all 12 restored wheels.** At 121,998.151 Da, [every wheel bent too far](docs/restored-paths.md#where-did-every-restored-gear-bend-too-far) when tested across sectors 2 and 6 in either direction. The supervised model came closest at 40.45347 millidegrees against a limit of 40. Self-play and the two local rules also managed six passes out of eight.

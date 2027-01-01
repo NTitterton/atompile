@@ -162,6 +162,24 @@ python "$drive" check --source "$FORCES" --reference "$REFERENCE" --sha256 "$DRI
 
 For an independent run, keep the two new output paths empty and set `DRIVE` to the digest printed by `record` before the final command. For a published result, run just `check` with the digest of `reports/split-drive.json`.
 
+### The repaired start
+
+**All 32 starts passed on both grids.** The [selected split wheel](../reports/split-drive.json) also passed all eight static tests at 1,070 pN nm. Its only parent, 032, passed six static directions and 31 starts. The split pair is 14.027 Da lighter. The two tests observe different things. A flexible wheel was loaded and released at rest. A rigid wheel with the new moment of inertia then drove the brake.
+
+| Measurement | Parent 032 | Split wheel |
+| --- | ---: | ---: |
+| Positions passing in both directions | 15 of 16 | **16 of 16** |
+| Brake work in eV per interval, misses worth zero | 36.9916 | 38.2010 |
+| Brake work in eV per kDa per interval | 0.30321 | **0.31316** |
+| Mean delivered torque in pN nm, misses worth zero | 952.86 | 984.05 |
+| Mean delivered torque on successful starts in pN nm | 983.60 | 984.05 |
+
+Try **position 1, forward**. At the end of interval three the test asks for a mean speed over its second half of at least 90% of target. The parent reached 89.9185% at 5 fs and 89.9190% at 1.25 fs. The split wheel reached 92.6186% and 92.6179%. Its narrowest pass occurred in the reverse direction at position 2 during interval two, at 90.3682% on the finer grid.
+
+**How much changed on starts that already worked?** The score per unit mass rose 3.28%. The newly credited start contributed 38.3403 eV per interval, **99.07%** of the increase in summed work after assigning zero to misses. Taking the lower work value across the two grids for each common pass, the split wheel delivered more on 19 and less on 12. Its mean gain there was just 0.01161 eV. The average difference even changed sign between grids, from −0.00120 to +0.02492 eV. A large part of this result depends on the speed cutoff and on keeping this mounting.
+
+Each traversal took 64,512,000 integration steps on the Spark. The [raw trajectories](../reports/split-drive.json.gz) agreed in reversed order. We also counted all 384 intervals, including both time steps and the earlier [parent trials](../reports/light-drive-evolved.json.gz), directly from the stored values. This comparison reuses the parent and the geometry search uses an observed weak spot. We have no estimate of the success rate on fresh shapes.
+
 ## What if the load changes by five?
 
 Chain 2 alone [comes within 0.021065 millidegrees of the upper limit](all-cuts.md#which-cuts-worked). That small margin makes a useful test. Raise or lower the torque by **5 pN nm**, less than half a percent of the original load. How many of those eight passes survive?

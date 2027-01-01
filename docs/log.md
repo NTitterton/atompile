@@ -6771,3 +6771,7 @@ The current exercises grade all 9,024 prompts using the checkout, 1.0 wheel or r
 ## 2027-01-01 · Torque Levels is available for replay
 
 The anonymous [Torque Levels download](https://huggingface.co/datasets/nicktitterton/atompile/tree/torque-levels) reproduced all eleven audit fields on the Spark. It also reconstructed the two starting shapes and the original exercise prompts through selective table downloads. The archive suite passed 130 tests.
+
+## 2027-01-01 · The lighter split wheel started in both directions at all 16 positions
+
+The [split wheel](split-paths.md#the-repaired-start) passed all 32 starts. At position 1 forward on the finer step, its third interval cleared the late speed threshold at 92.62% of target. Parent 032 had reached 89.92%. The weight-normalized score rose 3.28%. Crediting the recovered start accounts for 99.07% of the added work. Both Spark runs and a separate count from 384 recorded intervals agreed.
