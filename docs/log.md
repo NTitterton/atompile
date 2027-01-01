@@ -6499,3 +6499,7 @@ The [research branch](https://huggingface.co/datasets/nicktitterton/atompile/tre
 ## 2027-01-01 · Run the Restored Paths nominee under feedback
 
 The [selected Restored Paths wheel](../reports/light-drive-restored.json) passed 6 of eight static tests. Of 32 signed cold starts, 32 passed the first interval and 32 passed all three on both integration grids. The grids disagreed on 0 starts. Mean credited brake work was 38.166 eV per 672 ps interval. The original integrator independently reproduced the 403,200-step forward run from position zero at 5 fs. Excess twist on two static loads still rules this gear out.
+
+## 2027-01-01 · Compare the two-bridge force tests at three masses
+
+[None of the 13 distinct wheels](two-bridges.md#did-any-of-the-two-bridge-wheels-qualify) passed all eight directions. The primary self-play wheel passed five, with two missed returns. The two eight-solve searches chose a wheel that returned every time but passed four. The Spark repeated 219 states and passed 99 tests. Recomputing all 30 nominations gave the same signed scores.

@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**A wheel can pass more tests and fail more severely.** At the [lightest two-bridge setting](docs/two-bridges.md#did-any-of-the-two-bridge-wheels-qualify), self-play’s first proposal passed 5/8 and twisted as far as 56.636 millidegrees. Checking eight shortlisted drawings led to a wheel that passed 4/8, peaked at 40.989 and returned safely every time. Both missed the 40 millidegree ceiling.
+
 **Changing the load model changed 35 individual answers.** On [16 repaired wheels](docs/paired-supports.md#did-any-repaired-wheel-pass-the-eight-force-tests), 25 of 128 signed tests fell inside the estimated twist band. The force-field calculation passed all 25 and another 35. No wheel passed all eight. Every design rule scored 14/32 on its own four choices.
 
 **Knowing where to restore carbon helped on 26 of 80 matched pairs.** The [self-play designers](docs/paired-supports.md#did-the-cuts-change-the-best-repair) and the mechanical rule picked exactly the same repairs. Both picked the best of four on 113 of 160 wheels. Ridge regression got the same number right and lost less margin on its mistakes. None of the 640 options met every estimated twist limit.

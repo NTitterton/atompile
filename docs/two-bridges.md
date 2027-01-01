@@ -403,3 +403,23 @@ python "$example" verify
 ```
 
 The last command checks all 17 design methods and 16 challenge methods across three masses, for 99 comparisons with the study. The sample has public answers now. Use it for practice or regression tests. Use new drawings under a frozen protocol for a blind evaluation.
+
+## Did any of the two-bridge wheels qualify?
+
+**No.** On the lightest pair at 121,998.151 Da, the nominated self-play wheel `b24-1407924` passed five of eight directions. Two loads left the wheel outside the return limits. At 37+ it turned **56.636 millidegrees**, well past the 40 millidegree ceiling. Supervised and fixed-opponent designers chose the same wheel.
+
+Of 30 nominations across three masses, 13 identified distinct wheels. Each entry below gives the number of successful signed tests out of eight. Methods in the same row chose identical wheels at all three masses.
+
+| Selection method | 122,094.239 Da | 122,046.195 Da | 121,998.151 Da |
+| --- | ---: | ---: | ---: |
+| Self-play, fixed opponent or supervised | 5 | 5 | 5 |
+| Pair estimate, ridge or either eight-solve search | 5 | 5 | 4 |
+| Individual edits | **6** | 4 | 3 |
+| Strain energy gain | 2 | 5 | 5 |
+| Native GPT-OSS | 4 | 4 | 2 |
+
+The wheel selected by individual edit estimates at the highest mass, `b16-0062920`, returned safely every time. Its only misses came on diameter 26, with 40.822 and 40.808 millidegrees of twist. The lowest mass tells a different story. The eight-solve search traded away a pass but reduced the largest twist from 56.636 to **40.989** millidegrees and recovered after every load. A count of passes can hide how badly a mechanism failed.
+
+Of 104 signed tests, 102 had valid loads and 89 passed the return test. Of those 89, 35 exceeded 40 millidegrees and **54 passed**. One stopped and one unresolved load stayed in the denominator. The spring model put 40 directions inside the band. Two failed the force test, and 16 other directions passed despite an estimated miss.
+
+Both traversals on the Spark reproduced all 219 recorded states. A separate calculation checked all 30 nominations and 104 signed grades. The [results](../reports/two-bridges.json) and [raw states](../reports/two-bridges.json.gz) cover the nominees. We cannot infer a failure rate for all 2,424,022 programs. [Light Drive](light-drive.md) uses the fixed ranking for the next comparison.
