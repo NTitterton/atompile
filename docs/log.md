@@ -6263,3 +6263,7 @@ The [offline gallery](../site/README.md) now uses the same site indexing, cap pl
 ## 2027-01-01 · Seal the test order on every fresh wheel
 
 The [plans](../reports/miss-orders.json) cover all 35 policies. Self-play and the margin rule choose the same first load on 193 of 196 wheels and the same complete order on 96. Two Spark traversals reproduced the schedule file. The combined tests passed 80 checks with three awaiting the forces.
+
+## 2027-01-01 · Verify the same forecast reader on repaired wheels
+
+The CPU extension reproduces the 45,472 original prediction and inspector values. A tokenizer check on 28 distinct six-path wheels and 36 public controls gave 256 contexts and 65,280 active tokens. The Spark verified all 18 adapter files. The combined tests passed 129 checks, with nine requiring additional reports. Keep the new force results sealed until the repair orders are public.

@@ -68,3 +68,20 @@ The [frozen orders](../reports/miss-orders.json) contain **6,860 complete schedu
 | Historical Four Cuts rank order | 0 | 196 |
 
 The two primary policies agree on the first test on 193 of 196 drawings. Most opportunities to separate them therefore require an initial pass. These are comparisons of proposed actions. No cost has been inferred from the new force measurements.
+
+## Check the transfer calculation
+
+[Build the repair inputs](../src/atompile/miss_inputs.py) from the frozen nominations and full spring records. The first two panels give 28 distinct drawings with no overlap with the primary panel. Each has its own spring result. If a later spring calculation is unavailable, retain the drawing, flag the fallback and use its parent's estimates as in the physical study.
+
+Use one batch of 64 inputs. Merge identical prompts for inference, then expand their answers back to the original drawings. Fill empty positions with the earliest distinct inputs from Eight Signs. This leaves at least six original examples to check the frozen weights. Require every reused binary32 score to match the original byte for byte. The controls do not count as additional test cases. Each of the 19 players sees four presentations with eight markers and two digit scores each. Run the players in both orders and require identical prefix hashes and logits.
+
+The [runner](../scripts/workshop/miss_transfer.py) uses `questions` and `confirm` with the pinned Two Bridges screen before `predict` and `repeat`. Register the outputs with `record` and compare against both local traversals with `verify`. Once the orders and measurements are public, the following verification commands need only the CPU and a checkout.
+
+```sh
+transfer=scripts/workshop/miss_transfer.py
+python "$transfer" check --plan "$QUESTIONS" --picks "$ORDERS"
+python "$transfer" replay --plan "$QUESTIONS" --picks "$ORDERS" \
+  --restored "$RESTORED" --supports "$SUPPORTS" --bridges "$BRIDGES"
+```
+
+Use SHA-256 digests of `miss-questions.json` and `miss-transfer.json` for the first two arguments. The remaining three identify `restored-paths.json`, `support-forces.json` and `two-bridges.json` in `reports/`. The [reader](../src/atompile/miss_transfer.py) verifies membership, sign, mass, carbon identity and angle estimates before charging for any tests. It also reports the Brier score of the rounded probabilities on each repair panel. There is no bootstrap or primary claim on these selected drawings.
