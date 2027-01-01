@@ -6055,3 +6055,7 @@ The self-play inspector puts an average 35.19% of its weight on the positive 3�
 ## 2027-01-01 · What will the restored path players see?
 
 [The GPT-OSS runner](restored-paths.md#score-the-restored-paths) verified 97 prompt encodings of 136 tokens each and reproduced the original 20 token sequences on the Spark CPU. We checked the public Bounded Players files. The scorer requires exact historical logits for each removal before using new restoration scores. All ten control cases rejected changes of one float32 increment. Tests passed 72 checks with two awaiting the scan and nominations. The model predictions remain pending.
+
+## 2027-01-01 · The same repairs on different bodies
+
+[Paired Supports](paired-supports.md) assigns 710 layouts to the training pool and all 192 with removal 15 to a separate pool. Geometry and a hash rule determine which pairs have enough repairs in common. We fixed a three-seed supervised and self-play comparison, controls, a within-pair decision swap and a later 16-wheel force check. Synthetic pairing on the full unfiltered set and 25 tests passed. Two tests await the real inventory. Neither forecasts nor test margins are available yet.

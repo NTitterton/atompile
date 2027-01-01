@@ -288,6 +288,10 @@ In a load event, show the full set of tested loads that pass. A pass at one load
 
 Use separate events for predicting, choosing, generating and repairing. For example, [Shims](docs/shims.md) is a useful practice case for predicting starts and choosing mountings. Its six options use the same two rotors, so it cannot test lightweight design. [Five Loads](docs/five-loads.md) adds a choice of bodies at two mass limits under a common size limit. It requires the same design to drive a load on every specified start and gives a separate result if none qualifies. The rigid simulator can screen geometry and motion. The separate [elastic response exercise](docs/compliance.md) loads and releases a flexible gear in both directions. It does not yet model meshing under deformation. [Small Rim](docs/small-rim.md) crosses the smallest existing tooth profiles with four interiors. It separates the effect of changing diameter from the effect of removing material inside a gear.
 
+### Does the machine change the model’s choice?
+
+In [Paired Supports](docs/paired-supports.md) we give two wheels the same four possible repairs. The damage to each wheel differs. A fixed preference for a particular restoration or answer letter cannot improve when we match the model’s decisions to the right wheels. Measure the gain over swapping the two decisions, alongside their absolute value and the best common repair. Retain pairs where both wheels have the same optimum. Report how often the wheels actually require different repairs. Separate comparisons based on spring estimates from the held-out atomic load tests.
+
 ### How to compare current LLMs
 
 Three results from the [public practice set](docs/machine-practice.md#what-did-the-models-get-right) affect the proposed evaluation.

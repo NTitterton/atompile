@@ -1,0 +1,121 @@
+{
+  "version": "paired-supports-1",
+  "question": "Can a GPT-OSS-120B designer use five cuts on the same parent to choose where eight carbon atoms should be restored? Compare with the strongest local gain. Compare a matched repair and the same designer's choice on the partner layout.",
+  "inventory": "Restored Paths, same driver and original equilibrium, same hub, 121,998.151 Da. All five removals sum to 32 carbons, exactly one eight-carbon path filled. Use only placements that pass the geometry checks. No filtering by stiffness, predicted success or force results. Do not read held-out margins or rankings before publication of the ballot.",
+  "parent": "both-34-042",
+  "nominal_pN_nm": 1070,
+  "mass_mDa": 121998151,
+  "layouts": 902,
+  "proposals": 25492,
+  "holdout": 15,
+  "note": "Test only layouts with removal 15. Exclude it from every training layout. The same restoration can appear on both sides. Test layouts can share other cut paths with training. This is a conditional comparison within one parent family.",
+  "pairing": "Within each split keep layouts with four or more eligible restorations. Take the first remaining layout in salted hash order. Among compatible remaining layouts sharing four or more options prefer the fewest common cuts, then the most common eligible options, then the earliest hash rank. Remove both from consideration. Drop an unpaired layout. Use the first four common options by salted hash. Take complete pairs in that order up to each cap, trimming one last pair if needed to fill batches. Keep every selected pair together, including all rotations.",
+  "salt": "paired-supports-1",
+  "caps": {
+    "train": 256,
+    "test": 96
+  },
+  "actions": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "axes": [
+    "04",
+    "15",
+    "26",
+    "37"
+  ],
+  "orders": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "features": "Position, radius, height, carbon count and whole parts per million of local strain energy loss or gain for each selected path. Show the original and edited pair masses and the four pairs of measured parent twists in thousandths of a millidegree. No solved child input, path index or test labels.",
+  "reward": "Use the original stiffness ratio to estimate both signed responses at each diameter. For each take the smaller signed margin to either edge of the 20 through 40 millidegree band, round in units of 0.00000001 millidegrees with ties to even, then clip to plus or minus 10 millidegrees. An unresolved spring estimate scores minus 10 in all directions. The worst direction is the drawing value. For training use half the chosen direction's transformed margin and half the transformed worst margin. Transform by subtracting the best drawing value on the menu, dividing by 0.5 millidegrees and applying tanh.",
+  "policy": "Add the change from the base model in the four answer scores to asinh of rounded gain over 2000. For a challenger reading one marker per option, use the change in scores on four directions with a uniform prior. Normalize each with softmax. Supervise both against soft targets on the worst drawing margin and negative direction margins respectively. For the game use the exact expected rewards on all actions. Take simultaneous updates with opponent gradients stopped. For the challenger mix the designer equally with a uniform opponent so every candidate gets weight. Penalize KL divergence to the supervised distributions and retain a supervised loss term. Under fixed opponents update both players against the supervised pair. Under self-play update both against one another.",
+  "seeds": [
+    2731503,
+    2731504,
+    2731505
+  ],
+  "stages": [
+    "supervised",
+    "fixed",
+    "league"
+  ],
+  "roles": [
+    "design",
+    "challenge"
+  ],
+  "adapter": {
+    "layer": 35,
+    "targets": [
+      "q",
+      "k",
+      "v",
+      "o"
+    ],
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0
+  },
+  "optimizer": {
+    "seeds": [
+      2731503,
+      2731504,
+      2731505
+    ],
+    "batch": 16,
+    "clip": 1,
+    "supervised_epochs": 4,
+    "game_epochs": 4,
+    "supervised_lr": 0.00015,
+    "game_lr": 0.00005,
+    "tester_lr": 0.00005,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-8,
+    "weight_decay": 0.01,
+    "designer_kl": 0.05,
+    "tester_kl": 0.05,
+    "rehearsal": 0.1,
+    "temperature_mdeg": 0.25,
+    "reward_scale_mdeg": 0.5
+  },
+  "decision": "Encode all four cyclic rotations, then invert each rotation before averaging probabilities. Average across rotations, then seeds, retaining each seed separately. Round to 11 decimal places for argmax and break ties by the smallest physical restoration number or earliest diameter. Use the same four rotations on the native GPT-OSS-120B answer scores. Two traversals must agree exactly. Publish all choices before revealing test margins.",
+  "primary": "Mean clipped worst margin in millidegrees of the self-play ensemble minus that of choosing maximum rounded local gain. Include every test layout and every unresolved estimate. Report a paired interval from resampling complete pairs. Show all methods' regret against the best available restoration, optimal choices, mean margins and in-band counts. Do not combine the primary estimate with the separate force checks.",
+  "diagnostics": "Compare to supervision, fixed opponents, frozen GPT-OSS, uniform expectation, the best average training restoration by relative margin and ridge with removal and restoration interactions. Compute each policy's difference from using its partner's choice. Count pairs with no common best, the share with different selections, and results on those pairs. Compare challenger choices to the actual worst direction for all four repairs, to the most frequent training direction and to a uniform challenger.",
+  "ridge": 4,
+  "bootstrap": {
+    "n": 10000,
+    "seed": 31012027
+  },
+  "load_check": "Keep the first two selected test pairs for a separate AIREBO check after choices are fixed. Measure all four candidate repairs for each of these four drafts in both orders. Compare all eight signed tests at 1070 pN nm, returns and failures with the same Four Cuts protocol. This small sample is descriptive.",
+  "sources": {
+    "configs/restored-paths.json": "709b4997fc610247b0fb1779b2b0433fb26cb2b093146dfbbc783f2d46be1688",
+    "src/atompile/restored_paths.py": "3b59451f580aa072201c8458b229e8a43943e1cb18aee39332a5a34c7dcb45e4",
+    "src/nanollm/workshop/restored_paths.py": "8d6d0b379b898f4860e3674cbf56b1253096dfc3683fb194e7acfe6f6a141375",
+    "scripts/workshop/restored_paths.py": "2ce537e9afce11c12f348cbb69a4c2a85883b82b67d4c926dcd456acf4cc362b",
+    "configs/shims.json": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15",
+    "src/atompile/four_cuts.py": "2334ecd35d4d2d0364c765444e54d0c8ab0eae566d899279314986606f09d114",
+    "reports/four-cuts-list.json": "868fd94e286ace94004283196531c07b7baaca5e5d4b70a340da84c4cda3595f",
+    "src/atompile/service_loads.py": "e21f6c8a0a18455e146842a287e09aacb890d2e8324c6aa2bd0c60a74833c5bb",
+    "src/nanollm/workshop/shim_prefix.py": "75d8ad834fa88aaa4042a96d7393af26e6acecd538643560c22537ba9fee70dd",
+    "src/nanollm/workshop/blocks.py": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+    "src/nanollm/workshop/cache.py": "7690e6085c6ced9921dbc5046588c5aeb670aea4191f40f915e938e3ab83b3a9",
+    "src/nanollm/workshop/shim_fit.py": "72490dcf18a7b2803eac03f9edbbe686954a49fc939686cdc4abba2c56bfee83",
+    "src/nanollm/workshop/inspection_fit.py": "869d1249f2fb8388e3f2802f6bdc00f276880d8ad50249310c9b7ef610570e3f",
+    "src/nanollm/workshop/rebuild_fit.py": "ead2fcdc082ac83fda2e6d85450173701cd27fcffbeddaa43368d6c377b967ef"
+  },
+  "controls": "Relative training margin subtracts a menu's mean worst margin before grouping by restoration ID. Fall back to zero for an unseen ID. For ridge, use an intercept, indicators of removed paths, of the restored path and their pairwise cross terms, with the same penalty on all coefficients. Predict each directional margin then choose the best minimum. For tied top training directions count the earliest worst axis. Break tied design decisions by lowest restoration ID.",
+  "size": {
+    "width": 384,
+    "micro": 4,
+    "per_group": 384
+  }
+}

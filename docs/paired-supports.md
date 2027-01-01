@@ -1,0 +1,47 @@
+# Same four repairs, different wheels
+
+Two 16-tooth gears each have five carbon paths cut from their interiors. On both gears, the same four locations are available for an eight-carbon repair. It costs the same mass to choose any of them. **Would you repair both gears in the same place?**
+
+A designer gets one choice per gear. A challenger sees that repair and chooses one of four diameters to load. The designer wants the wheel to bend just enough under either sign. The challenger looks for the direction where it bends too little or too much.
+
+This is a training task based on **estimated elastic responses**. We reserve a small set of complete menus for a later atomic force test. Neither score measures a spinning machine.
+
+## How the two wheels are matched
+
+[Restored Paths](restored-paths.md) includes 25,492 placements of an eight-carbon restoration after removing 32 carbons. Each new pair weighs **121,998.151 Da** with the driver. There are 902 patterns of five cuts, each with 26 to 31 possible restorations before geometry checks.
+
+1. Reserve every layout that removes path 15. This gives 192 possible test layouts and 710 possible training layouts. The same type of repair can appear on both sides. Every draft descends from Move 42 and the two sides share other cut sites.
+2. Only consider repairs that meet geometry and balance requirements. Keep the unsuccessful spring solves in the game. Pair layouts using only their identities and the list of eligible repairs. We choose another layout with as few cuts in common as possible, then as many eligible restoration sites in common as possible.
+3. Pick four of the common sites by a fixed hash order. Show them in the same order on both layouts. Keep entire pairs, up to 256 training pairs and 96 test pairs. Keep an even number of pairs to fill batches. Retire each layout on its first use.
+4. Present each menu four ways, rotating the answer letters. Average probabilities after restoring the physical order. These are four calls on the same gear. They count as one decision.
+
+The [registration](../configs/paired-supports.json) fixes the rule before viewing the new drawing scores. The [builder](../src/atompile/paired_supports.py) makes a question packet for both splits and a separate file with the training answers alone. The model gets the cut and repair features, the parent’s measured deflections and the mass change. It does not receive solved responses for the options.
+
+## How the game works
+
+On each diameter, scale the two measured parent twists by the ratio of parent stiffness to repaired stiffness at 1,070 pN nm. Keep the smaller margin to the 20–40 millidegree band across both signs. For example, twists of 36 and 41 leave a margin of −1 millidegree on that diameter. Round the margins to 10⁻⁸ millidegrees and limit each to ±10. A missing spring solution earns −10 on all four diameters.
+
+The **value of a repair** is its smallest margin across the four diameters. The best available repair has the highest value. A designer gets credit for its actual choice, even when no repair can clear the target.
+
+- **Supervision** teaches one GPT-OSS-120B adapter to prefer better repairs. Another learns to find the worst direction for each of the four possible changes.
+- **Self-play** updates both players on the same batch using their current action probabilities and the scores of every possible action pair. The designer cares equally about the worst margin and the margin on the challenged diameter. We center each margin on the best available repair value and apply a smooth scale for training alone. The challenger plays against an equal mixture of the current designer and a uniform one so it still trains on rarely selected repairs.
+- **Fixed opponents** use the same updates and training order against the frozen supervised players. All three stages retain both adapters for each of three seeds.
+
+We use the change in logits from the original model to correct an estimate of the local gain. We train only rank-16 adapters on the last attention layer. Inference combines the three seeds by averaging probabilities. Keep each seed and report the original model separately.
+
+## What will we compare?
+
+The primary score is the **self-play ensemble’s mean worst margin minus the mean for picking the largest local gain**, in millidegrees. Resample whole pairs 10,000 times for the interval. Also compare against the supervised adapters, fixed opponents, the unmodified language model, a training average for each repair site, ridge regression and uniform choice.
+
+Swap the two choices within each matched pair and measure how much the mean changes. If a policy always prefers one repair regardless of the damaged wheel, this difference is zero. Count the pairs where no single repair is optimal on both wheels. Score the challenger on every offered repair, including the ones the designer avoided.
+
+Hold back the first two test pairs for [the original single-step load test](trim-service.md#two-different-tests). Four drafts with four choices each give **16 drawings and 128 signed loads**. Score those results separately. Publish the choices before releasing any test margins or running the new force tests.
+
+## Rebuild the questions
+
+Use the [Restored Paths inventory](restored-paths.md#reproduce-the-scan) from the same checkout. Set `INVENTORY` to the SHA-256 of the inventory summary. The [packet command](../scripts/workshop/paired_supports.py) checks both the summary and the compressed records. Use `record` in a copy without the two outputs, then `verify` to compare against existing files.
+
+```sh
+export PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python scripts/workshop/paired_supports.py verify --inventory "$INVENTORY"
+```
