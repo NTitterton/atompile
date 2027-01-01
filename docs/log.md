@@ -6815,3 +6815,7 @@ The [Python judge](../examples/benchmark/README.md#one-more-start) accepts a cal
 ## 2027-01-01 · A public player can enter with just two answer files
 
 The [First Check evaluator](../examples/benchmark/README.md#first-check) reads Inspect Design and Inspect Test submissions. A separate audit counts to the decisive bit using complete masks. Both methods agreed in four controls covering 8,192 matches. The Spark passed 71 tests. Two tests need the combined nine-task results.
+
+## 2027-01-01 · Match 10,240 direct launches by wheel, start, brake and time step
+
+[Brake Tolerance](cold-loads.md#replay-all-eight-wheels) joins eight wheels from two studies without duplicating the controls. The Arrow round trip preserved the raw records and both scores. The direct simulations all ran to completion. Only 8,559 passed all checks. The two time steps disagreed for 195 matched trials. The Spark passed 39 tests with two waiting for the separate Two Cuts game.

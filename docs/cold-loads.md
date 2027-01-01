@@ -60,3 +60,45 @@ do
     python "$script" "$phase" --nominal "$nominal" --workers 4 --root runs/cold-loads || exit 1
 done
 ```
+
+## Replay all eight wheels
+
+The public tables will follow the archive checks. The reader is available in the checkout.
+
+[Brake Tolerance](../src/atompile/brake_tolerance.py) brings the [six original wheels](cut-loads.md) and the two later additions into one comparison. The two shared controls appear once. All 10,240 trajectories reached the end of their scheduled interval. Of those, 8,559 passed the motion and energy checks. Across the 5,120 pairs of step sizes, 195 disagreed. An individual failure can violate several limits.
+
+```sh
+python scripts/download_tables.py brake-tolerance --table coverage results --limit-mb 5
+```
+
+```python
+from atompile import brake_tolerance as bt
+
+db = bt.evidence()
+print(bt.contrast(db, "previous", "cold", [925]))
+print(bt.contrast(db, "previous", "cold"))
+print(bt.contrast(db, "cold", "uniform"))
+```
+
+At 925 pN nm the new starts for Cold are 31 and 63, with 30 lost. Over all settings, 64 starts work on both Previous and Cold, 14 on Cold alone and seven on Previous alone. The two brake endpoints can be selected with `[650, 1200]`. Bits zero through four in `together` give agreement on a pass in order of increasing load. The value 31 means all five bits are set. Use `at_5fs` and `at_1p25fs` to recover their separate decisions.
+
+For individual launch records and drawings, retrieve all the tables.
+
+```sh
+python scripts/download_experiments.py brake-tolerance
+```
+
+```python
+from atompile import brake_tolerance as bt
+
+db = bt.evidence("artifacts/experiments/brake-tolerance")
+lab = bt.geometry(db)
+wheel = lab.follower(bt.NAMES["cold"])
+print(wheel.signature(), lab.driver.mass_mDa + wheel.mass_mDa)
+for row in bt.flights(db, "cold", start=63):
+    print(row["brake_pN_nm"], row["step_fs"], row["passed"], row["failures"])
+proof = bt.replay(db)
+print(proof["status"], proof["split"])
+```
+
+The reader reconstructs the two full scoring reports from the launch summaries and verifies the atom and bond signatures against the reference drawings. It uses saved simulator outputs. The measurements cover five discrete settings of a viscous brake. A pass at both ends of an interval leaves its interior open.
