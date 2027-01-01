@@ -6003,3 +6003,7 @@ Drafts 244 and 1,739 each recovered start 3 without a loss under all nine estima
 ## 2027-01-01 · A nearly stalled wheel exposed a difference in summation order
 
 The [axial search](axial-search.md#rechecking-a-nearly-motionless-interval) halted on a reverse start that missed throughput. After checking the recorded energy calculation and the independently grouped sum, a repeat reproduced all six intervals and both failed starts exactly. Stored grades, thresholds, integration and the grid stay fixed. Restart calibration from the beginning. On the Spark 74 tests passed, including the 384 prior shaft-spacing cases, a one-bit change and a borderline disagreement. Two await the new archives.
+
+## 2027-01-01 · Build a reader for the shaft comparison
+
+Tested the [Shaft Trials reader](common-drive.md#reuse-the-matched-starts) on five parts and 256 original requests. An initial Arrow conversion rejected 134,400 steps. Both step counts now use 32 bits. The Spark reproduced the original Move 42 and Ring 94 startup records from the geometry and settings columns. All 60 available tests passed. Three checks await the new reports or archive. The reader ships first so the two stages of the comparison can be audited from the resulting tables.

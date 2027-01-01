@@ -48,3 +48,41 @@ This repeats all 2,496 starts in reverse group and direction order on the same h
 Publish the SHA-256 of `reports/common-drive-mounts.json` before starting confirmation. Pass that value as `--choice` to `confirm` for the same five stages. The runner regrades the entire placement search before accepting a choice. It compares the first 672 ps of all 64 selected calibration starts to their longer continuations. Confirmation adds 1,024 trajectories per traversal, up to 1,032,192,000 integration steps plus 32,256,000 for control.
 
 Four control starts on the Spark reproduced earlier startup measurements exactly. The controls include both signs and time steps, full torque and two-picosecond feedback. Two of the replays extended through three intervals. The check compares the first interval to the saved short run. The four reference hashes and case names digest to `68421e8dc6b04adc7365f49f751453329459a1e55dd77950e95f94c54836acd4`.
+
+## Reuse the matched starts
+
+The **Shaft Trials** [reader](../src/atompile/shaft_trials.py) keeps each physical trial, including a failure to seat. It has separate tables for the five parts, requested starts, measured signals, interval outcomes and matched scores. Each sign of a launch counts once when the two integration grids are compared.
+
+* For a placement policy, show the five geometries and the calibration rows of `starts`. Save the choices before showing the calibration ranking or any confirmation tables. Each selected setting reappears in confirmation.
+* For a model that learns from the short trials, keep the even and odd positions separate. Do not treat all longer drives as fresh cases. The first interval of 64 runs repeats the selected calibration motion at 5 fs.
+* For a speed controller, only reveal the readings available at the command boundary. `signals` includes travel measured **after** the command. A model that can see that travel has seen the future.
+
+Run both stages above before building this research edition. The [builder](../src/nanollm/workshop/shaft_archive.py) checks the original controls, both reports, all of the geometry hashes and each interval. Choose a clean destination and retain the manifest digest printed by `build`.
+
+```sh
+python scripts/workshop/pack_shafts.py build
+python scripts/workshop/pack_shafts.py audit --sha256 "$DIGEST"
+python scripts/workshop/pack_shafts.py audit --sha256 "$DIGEST" --verify
+```
+
+From a verified folder, reconstruct the measurements and check the rankings with the Python package. This works without a GPU or the original CAD checkout.
+
+```python
+from atompile import shaft_trials as shafts
+
+db = shafts.evidence(folder, sha256=digest)
+print(shafts.replay(db))
+shapes = shafts.library(db)
+for start, trial, signals, slots in shafts.records(db, "calibration"):
+    release, row = shafts.recover(trial, signals)
+    gears = shafts.assembly(shapes, start, release)
+    if gears is not None:
+        print(start["drawing"], start["id"], len(gears.z), trial["faults"])
+        break
+```
+
+`gears.initial` gives the atom positions in Å. `gears.bonds` indexes the combined array with the driver first. `row` contains the saved readings and hashes of the full motion. With the native kernels installed, use `shaft_archive.simulate(shapes, start)` from `nanollm.workshop` to integrate one calibration start. For a confirmation start, supply the frozen mapping `shafts.plans(db)["calibration"]["selection"]` as the third argument.
+
+### Checks before publication
+
+The first export test caught a 16-bit limit on step counts. Both step columns now use 32 bits and have a test covering 1,612,800 steps. On the Spark the table conversion preserved all 48,397 atoms across five distinct parts and all 256 combinations of drawing, position, step and sign at the original placement. Rebuilding the rotor pairs from those columns reproduced the published startup records on Move 42 forward at position 2 with feedback and Ring 94 in reverse at position 7 with full torque. Both controls ran at 5 fs. The second continued through three intervals. These are development checks using earlier measured starts.
