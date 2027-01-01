@@ -88,3 +88,26 @@ done
 ```
 
 Run `check` alone to replay the published measurements. The [grader](../src/atompile/split_loads.py) tracks every ticket and every distinct structure. As a calibration diagnostic it compares absolute angular errors on the same valid loaded states. That calculation counts repeated nominations, includes a valid load even when the gear fails to return, and omits invalid angles. The performance scores continue to count all attempts.
+
+## Does the split wheel still turn under feedback?
+
+The [motion trial](../configs/split-drive.json) takes the single wheel selected by the signed tests above. It follows **every distinct starting wheel** whose search nominated that drawing. Compare it with those parents and with `grown-032`, the [Light Drive nominee](light-drive.md) with the smallest overshoot among the four. Reuse the Light Drive launches for `grown-032` even if it is also a parent. Keep the earlier five-panel comparison unchanged. We specified this extension during the Split Paths search, with the earlier static results and the Light Drive selections visible.
+
+- Start from rest at all sixteen openings in both directions. Use an 80.5 Å shaft spacing and a −5.75 Å axial offset. Keep the chosen 535 pN nm motor, 1,070 pN nm brake and feedback every 2 ps during the first 84 ps. Test three consecutive 672 ps intervals without resetting either gear. Limit supply to 80 eV per interval.
+- Compare 5 fs and 1.25 fs integrations from the same seated position. Repeat the measurements in reverse order. A missed interval on either grid scores zero for the whole start. For each successful start, use the smaller of the two average brake work values. Average over 32 starts and divide by the moving mass of **that drawing**.
+- Require all eight static passes and all 32 starts for a joint success. Report work and torque changes even for a diagnostic wheel. These are separate flexible static and rigid driving tests. They leave fatigue and deformation in motion unmeasured.
+
+The [runner](../scripts/workshop/split_drive.py) reconstructs the search, repeats the force grading and checks every launch in the reused control. The [scorer](../src/atompile/split_drive.py) checks every nomination and the mass change. Use the environment above, the original contact build and a fresh work folder. Set `FORCES` to the digest of `reports/split-paths.json` and `REFERENCE` to the digest of `reports/light-drive-evolved.json`.
+
+```sh
+drive=scripts/workshop/split_drive.py
+python scripts/workshop/light_drive.py control --root runs/split-drive --workers 2
+for phase in inputs measure repeat record verify
+do
+    python "$drive" "$phase" --source "$FORCES" --reference "$REFERENCE" \
+        --root runs/split-drive --workers 2 || exit 1
+done
+python "$drive" check --source "$FORCES" --reference "$REFERENCE" --sha256 "$DRIVE"
+```
+
+For an independent run, keep the two new output paths empty and set `DRIVE` to the digest printed by `record` before the final command. For a published result, run just `check` with the digest of `reports/split-drive.json`.

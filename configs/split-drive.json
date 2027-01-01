@@ -1,0 +1,39 @@
+{
+  "version": "split-drive-1",
+  "sources": {
+    "src/atompile/light_drive.py": "47dc21875c28b5a3bddf9c152db7d2cbbc2c18a96d00c8104657ca8545f77ac0",
+    "src/nanollm/workshop/light_drive.py": "c4ae88f93f4fe1b98f5f820488f206d02c8a155e4d8a2572196b8ecc663aaa59",
+    "scripts/workshop/light_drive.py": "c5cee4c7c70429f6193bb346345be72e79ca1b46bab147ce014a364f55d18556",
+    "configs/light-drive.json": "6f899c257ceb905fbd01bd4be25f854d9f9870e730d374992090c79920290798",
+    "configs/split-paths.json": "ffe74ec0954bbde4fcd1ad1d5fc702d44f4aa6995e5d22e4df6a620791faeb2a",
+    "src/atompile/split_loads.py": "92358096ecfe603188880d9c3f5230b96470ead6f8293aa64ab7c13f163dbfe3",
+    "scripts/workshop/split_loads.py": "98257f2d906718725d41be5bb7ee1e78612417c6628435178e7be001f11e481d",
+    "src/atompile/split_paths.py": "bbea1e8b25abbde5bb842ff685b8335b1aa6182510740b2e3cb5134208ee6819",
+    "reports/split-menus.json": "7042ec4d6f3fa5732a0ce3f5b4ec59d4769e4968d70c57b99f12629bd87eafeb",
+    "reports/evolving-paths.json": "9169b8f34a7b3244c897b08571503b8e39e6d2318a1b4f49c5f8647b3e92287c",
+    "reports/light-drive-evolved-choice.json": "217b11f5ce2a9456c7eb540f279563b7212b806a102b2240b8422e0dc54a1525"
+  },
+  "reference": "grown-032",
+  "control": "If a selected drawing has multiple origins, test every distinct starting wheel among its nominations. Also compare with the Evolving Paths nominee in Light Drive. Reuse its existing trajectories exactly once.",
+  "choice": "Take only the drawing selected by the Split Paths force report. If it missed any static load the motion test is diagnostic. Keep this follow-up separate from the original five Light Drive panels.",
+  "mount_index": 9,
+  "span_A": 80.5,
+  "axial_A": -5.75,
+  "motor_pN_nm": 535,
+  "brake_pN_nm": 1070,
+  "steps_fs": [
+    5,
+    1.25
+  ],
+  "openings": 16,
+  "directions": [
+    "cold_forward",
+    "cold_reverse"
+  ],
+  "windows": 3,
+  "interval_ps": 672,
+  "supply_eV_per_interval": 80,
+  "control_ps": 2,
+  "handoff_ps": 84,
+  "criterion": "All eight signed static tests and all 32 starts on both step sizes through three intervals. Compare delivered work per unit mass using the lower reading on each start, with zero for any miss. Retain failures in the table."
+}

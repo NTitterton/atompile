@@ -6583,3 +6583,7 @@ Compare Cold to the earlier 119-start wheel on all five settings. The middle bra
 ## 2027-01-01 · Run the Paired Supports nominee under feedback
 
 The [selected Paired Supports wheel](../reports/light-drive-paired.json) passed 4 of eight static tests. Of 32 signed cold starts, 32 passed the first interval and 32 passed all three on both integration grids. The grids disagreed on 0 starts. All loads returned on release. Both signs on diameters 2–6 and 3–7 exceeded 40 millidegrees, with a maximum of 41.16608. The two orders agreed on all 64 trajectories. The archive reader also reproduced all 192 intervals and the native solver matched a saved forward start from opening 0.
+
+## 2027-01-01 · Keep the original controls for Split Drive
+
+The [Split Paths follow-up](split-paths.md#does-the-split-wheel-still-turn-under-feedback) uses the published static selection rule. Include each parent that nominated the finalist and reuse the existing Light Drive run for grown-032. The Spark reproduced all four native controls. The four starting structures share the same swept dimensions. The split search was still running when we fixed this test.
