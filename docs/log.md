@@ -6471,3 +6471,7 @@ Complete the tips of two teeth or challenge an unknown design at one opening. Th
 ## 2027-01-01 · Connect static tests to launch settings
 
 [Light Machines](light-drive.md#rebuild-all-126-gears) will retain 126 equal-mass candidates, 1,008 static directions and 224 paired starts including two controls. The Spark dry run checked 12 Restored Paths drawings, 96 signed results and all 192 nominal requests for the selected pair and controls through Parquet. Across those 96 checks, 67 passed, 28 twisted too far and one missed recovery. The focused suite passed 200 tests with seven awaiting later data. A complete archive requires all launch and force panels.
+
+## 2027-01-01 · Slide the prepared follower along its shaft
+
+At 80.25 Å with a −5 Å axial offset, six of the 16 even starts passed every interval. All six went forward. Only 35 of 153 placements had any sustained passes. The [calibration](axial-search.md#which-placement-did-the-even-positions-select) reproduced 144 earlier controls. Both Spark traversals matched across 905,973,612 integration steps each. Regrading the three archives gave the same 153 ranks. The focused tests passed 75 checks with one awaiting confirmation.

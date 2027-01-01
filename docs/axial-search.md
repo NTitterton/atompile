@@ -66,3 +66,21 @@ The denominator reached the 10⁻⁸ eV floor. The two ratios differed by more t
 For intervals that already fail throughput, the [reader](../src/atompile/axial_search.py) now requires exact agreement with the stored calculation using the integrator's order. It separately checks the other order against the interval endpoints. **Both must give the same energy verdict.** A disagreement stops the run. Passing intervals still use the original check. The stored values, solver, search grid and scoring rules are unchanged.
 
 Replaying the two directions in reverse order on the Spark reproduced the entire group byte for byte (SHA-256 `8c3ca337cb61119a44b8e556e9994746bf72338d9cd2fbf6713c005f244305b7`). Both starts failed. The calibration run starts over in a fresh directory. None of the partial counts enter the ranking.
+
+## Which placement did the even positions select?
+
+**Six starts passed all three intervals at 80.25 Å between shafts and −5 Å along them.** Every pass came in the forward direction, at positions 0, 2, 8, 10, 12 and 14. The previous placement passed none. This gives us one candidate to take into the odd positions. It also gives a reason to read both directions separately.
+
+| Distance, Å | Axial offset, Å | First interval | Three intervals | Positions passing both ways | Within phase for all three | Credited brake work, eV |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 80.25 | −5 | 8/16 | 6/16 | 0/8 | 9/16 | 684.881 |
+| 80.50 | −4 | 11/16 | 5/16 | 1/8 | 16/16 | 569.788 |
+| 80.50 | +7 | 7/16 | 4/16 | 0/8 | 15/16 | 455.476 |
+| 80.50 | 0 | 5/16 | 2/16 | 0/8 | 16/16 | 226.730 |
+| 79.50 | −5.75 | 5/16 | 0/16 | 0/8 | 8/16 | 0 |
+
+The first three rows lead the [ranking](../reports/axial-search.json). The last two show the best centered pair and the earlier setting. The second row kept phase on every start. It also had 11 first failures involving late speed. The rule prioritizes the number of three-interval passes, so only the first row advances.
+
+Across all 153 placements, 341 of 2,448 starts passed the opening interval and 68 passed all three. **118 placements had no sustained passes.** A speed violation in the second half of the first failed interval affected 2,123 starts. A start can fail more than one limit.
+
+Both traversals on the Spark took 905,973,612 integration steps each. The 144 prior launch controls matched. A separate calculation from the [first](../reports/axial-search-1.json.gz), [second](../reports/axial-search-2.json.gz) and [third](../reports/axial-search-3.json.gz) files recovered every rank, credited work total and set of passing starts. The choice is fixed by SHA-256 `00ba9925bd65a7b0114e9ee60ef46e7273b5a529f3992e5e50caaa0ac7f17966`.
