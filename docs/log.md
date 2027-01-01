@@ -6899,3 +6899,7 @@ Moved the geometry preview and exports into a shared module with no score input.
 ## 2027-01-01 · Freeze a second way to score the chosen cuts
 
 Before fitting the Five Brake players we registered [Fine Cuts](fine-cuts.md) on all 480 test questions. Keep the original actions and require all five brakes at both 5 and 1.25 fs. A timing check recovered every stored result for the six existing control wheels, 7,680 launch records. The coarse screen and the repeating-wheel search keep their original roles.
+
+## 2027-01-01 · Check whether the same starts still count
+
+The [paired reader and simulation runner](fine-cuts.md#repeat-the-comparison) reproduce the coarse resampling and keep every score coupled when they resample finer results. Tests checked reversed winners, exact ties, disjoint groups of successful starts, interrupt recovery, the six earlier wheels and a full archive round trip. The Spark returned 55 passes and five skips for entries still awaiting measured inputs.

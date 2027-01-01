@@ -28,3 +28,39 @@ A start earns credit only if **all ten trials** pass. For that start take the av
 First compare the mean self-play score with the supervised mean on exactly these 480 questions. Count how often the winner changes within a drawing. Distinguish ties from copying the same action. Repeat the 20,000 paired resamples within tooth positions and report the range of the change in the gap as well as the gap itself. These ranges describe sensitivity to which drawings are included.
 
 The two finer settings differ in time step. Compared with the original screen, the spacing of the field samples changes too. These are rigid-gear estimates using interpolated interactions. They can disagree with [direct atomic contacts](cut-loads.md).
+
+## Repeat the comparison
+
+The [selection step](../src/atompile/fine_cuts.py) verifies the frozen GPT-OSS votes before listing the wheels. The [runner](../src/nanollm/workshop/fine_cuts.py) computes both time steps, compares measurements with the reverse traversal and then joins the original 20 fs observations by the complete wheel. You can interrupt either traversal and repeat that command using the same directory.
+
+Use the [CPU environment](../AGENTS.md#checks) with the Five Brake and Brake Players files, including the training archive. To rerun the motion tests also provide the [indexed fields](indexed-motion.md) at `runs/indexed-motion`. Begin with a working copy without the three new `reports/fine-cuts*` files.
+
+```sh
+export PYTHONPATH=src
+tool=scripts/workshop/fine_cuts.py
+hash_file() { shasum -a 256 "$1" | cut -d ' ' -f 1; }
+tasks=$(hash_file reports/brake-tasks.json)
+votes=$(hash_file reports/brake-players.json)
+for stage in select confirm
+do
+    python "$tool" "$stage" --tasks "$tasks" --votes "$votes" || exit 1
+done
+choices=$(hash_file reports/fine-cuts-choices.json)
+for stage in measure repeat
+do
+    python "$tool" "$stage" --choices "$choices" --workers 7 || exit 1
+done
+test_hash=$(hash_file reports/brake-test.json)
+for stage in record verify
+do
+    python "$tool" "$stage" --choices "$choices" --test "$test_hash" || exit 1
+done
+```
+
+With the published files already in place, supply the three digests for `reports/fine-cuts-choices.json`, `reports/brake-test.json` and `reports/fine-cuts.json` to check the scores without starting new simulations.
+
+```sh
+PYTHONPATH=src python scripts/workshop/fine_cuts.py check --choices "$CHOICES" --test "$TEST_HASH" --sha256 "$RESULT"
+```
+
+The paired difference is an exact integer numerator over 128,000,000 per drawing at a single step. The joint comparison uses 256,000,000 because both scores contribute. In each transition table the rows are the results for self-play at 20 fs and the columns are the results at the indicated resolution. Use the order loss, tie, win on both axes. The diagonal includes cases where both teams submitted exactly the same wheel.
