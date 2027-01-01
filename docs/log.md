@@ -5925,3 +5925,7 @@ The [AtomBench section](../site/README.md#try-an-atombench-exercise) now links t
 ## 2027-01-01 · Lock a comparison of the teeth beside a repair
 
 The [development sweep](tooth-context.md#choose-a-setting-on-published-gears) improved the count from 51,178 to 53,291 detected regressions on 98,304 old proposals. Two independent counts on the Spark matched through all 30 combinations of offsets, smoothing and corrections. We chose adjacent teeth with a weight of eight. Freeze the rule, controls and paired analysis now. They will use the One Inspection panel. Twenty-four tests passed. Four await nominations and measurements.
+
+## 2027-01-01 · Smaller increments left all 64 grades unchanged
+
+Move 42 kept eight passes, chain 15 still lacked a resolved positive 3–7 load and the self-play selection missed the 2–6 limits. Stepping the positive 2–6 load on the base selection reached 48.602 millidegrees. Its release left a 0.1686 Å maximum displacement. The Spark reproduced 290 states in reverse trial order. The original one-jump results stand.

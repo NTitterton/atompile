@@ -26,6 +26,29 @@ We require a resolved, undamaged state after each increment. An unresolved, dama
 
 The primary wheel must pass all eight signs under both schedules. Compare each gear with its single-jump measurements. Keep missing results visible. A repeat reverses the order of gears, schedules, diameters and signs, preserving the increasing load within each attempt. Compare the state digests and grades. These are static calculations. They say nothing about the time a real motor would need to reach that torque.
 
+## Did smaller increments rescue a wheel?
+
+**No signed pass changed in 64 comparisons.** With either schedule Move 42 was the only wheel to pass all eight loads. An unresolved state earns zero. It cannot tell us whether the wheel would have twisted within range.
+
+| Removed paths from Move 42 | One jump | Two steps | Five steps | Returns after two / five |
+| --- | ---: | ---: | ---: | ---: |
+| None | 8 | 8 | 8 | 8 / 8 |
+| 15 | 7 | 7 | 7 | 7 / 7 |
+| 9, 10, 15, 19 | 6 | 6 | 6 | 8 / 8 |
+| 4, 7, 14, 15 | 4 | 4 | 4 | 6 / 6 |
+
+The positive 3–7 load on **chain 15** reached 30.900 millidegrees at 855 pN nm on the five-step path. Both schedules left the full-load result unresolved. The primary wheel still lacks an eighth valid comparison.
+
+The **self-play selection** fully returned in every case. Its largest twist was 40.3064 millidegrees on each schedule, just beyond the upper limit of 40. Across the four wheels, the 59 signed endpoints comparable to a one-jump reading changed by less than 0.000085 millidegrees each.
+
+### What did the stopped test reveal?
+
+On **4, 7, 14 and 15**, the positive 2–6 load previously stopped. Both stepped paths reached full load and gave 48.602 millidegrees. After release the largest residual displacement was 0.1686 Å. Energy was 0.01837 eV below the original unloaded reference. Neither release met the return limits. The pass count alone hides this behavior.
+
+The positive 3–7 load on that same wheel reached 56.979 millidegrees in two steps and also missed the return limits. With five steps it stopped at 430 pN nm. Using more increments cannot guarantee convergence or the same endpoint.
+
+The Spark repeated all **290 states** in reverse trial order. The [scores and intermediate readings](../reports/load-steps.json) and [state records](../reports/load-steps.json.gz) retain the attempts that ended early. The two schedules use familiar wheels and identical initial states. Neither is a new design trial.
+
 ## Repeat the calculation
 
 From the project root use the [same LAMMPS library](bevel-flex.md#reproduce-the-comparison) as the original study. Set `LIBRARY` to the shared library and `WORK` to a fresh working directory. These commands use two CPU workers.
