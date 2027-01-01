@@ -58,7 +58,21 @@ def test_release(tmp_path, monkeypatch):
         assert z.read("repairs.js") == site.source("site/repairs.js")
         assert b'src="repairs.js"' in z.read("index.html")
         assert b"blob/v1.0.0/docs/trim-exchange.md" in z.read("index.html")
-        assert len(site.PAGES) == 20
+        assert len(site.PAGES) == 23
+        for name in ("cut-walk", "guess-torque", "six-orders"):
+            file = f"examples/benchmark/{name}.html"
+            assert f'href="{file}"'.encode() in landing
+            assert f"{name}.html".encode() in z.read("START.txt")
+            assert b"default-src 'none'" in z.read(file)
+            assert b"/blob/main/" not in z.read(file)
+            if name != "guess-torque":
+                # Rewriting online links must leave every observation and logit intact.
+                def payload(html):
+                    return html.split(b'<script type="application/json"', 1)[1].split(
+                        b"</script>", 1
+                    )[0]
+
+                assert payload(z.read(file)) == payload(site.source(file))
         assert b'href="cuts.html"' in landing and b"chains.js" not in landing
         cuts = z.read("cuts.html")
         assert b'src="chains.js"' in cuts and b'src="cuts.js"' in cuts

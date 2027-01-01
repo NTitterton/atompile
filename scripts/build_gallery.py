@@ -44,7 +44,10 @@ PAGES = (
     "examples/assembly/paths.html",
     "examples/assembly/return.html",
     "examples/assembly/settling.html",
+    "examples/benchmark/cut-walk.html",
+    "examples/benchmark/guess-torque.html",
     "examples/benchmark/practice.html",
+    "examples/benchmark/six-orders.html",
     "examples/benchmark/review.html",
     "examples/data/breakdown.html",
     "examples/data/elements.html",
@@ -81,6 +84,11 @@ Replay opens the original rigid trajectory at the first interval's support peak.
 Cut the weight opens cuts.html. Choose a number to restore or remove a chain.
 Compare loads shows the spring estimate and any measured twists for that wheel.
 Save drawing exports the selected pair. Show original only changes the view.
+
+From AtomBench, open three more exercises under examples/benchmark/.
+cut-walk.html lets you exchange carbon paths and save a route using spring estimates.
+guess-torque.html compares a push with the same heated gear moving freely.
+six-orders.html shows the choices of 28 players, before and after moving the answers.
 
 Links to GitHub and Hugging Face need a connection. Links within the gallery
 open the included viewers. HTML examples intended for practice contain public answers.

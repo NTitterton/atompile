@@ -417,6 +417,30 @@ def motion(page, data, film, software):
     print("Replayed", tested, "stored launches", flush=True)
 
 
+def exercises(page, root):
+    """Follow the actual installed links with no network, then make a choice on each."""
+    for key in ("cut-walk", "guess-torque", "six-orders"):
+        page.goto((root / "index.html").as_uri() + "#benchmark")
+        link = page.locator(f'nav.trials a[href="examples/benchmark/{key}.html"]')
+        link.click()
+        page.wait_for_url(re.compile(rf"/{key}[.]html(?:#.*)?$"))
+        if key == "cut-walk":
+            assert page.locator("#start").input_value() == "four-02-05-10-19"
+            page.locator('[data-gear="four-02-10-18-19"]').click()
+            page.locator("#test").click()
+            assert page.locator("#best").inner_text() == "Best 6/8"
+        elif key == "guess-torque":
+            page.locator("#pos").click()
+            assert page.locator("#unloaded").is_visible()
+            page.locator("#next").click()
+            assert page.locator("#guess").is_visible()
+        else:
+            assert page.locator("#player option").count() == 28
+            page.locator("#next").click()
+            assert page.locator("#questionTitle").text_content() == "forecast.006"
+    print("All three exercise links worked offline", flush=True)
+
+
 def test_offline(browser, root, data, film, software):
     page = browser.new_page(
         viewport=dict(width=1366, height=900), offline=True, reduced_motion="reduce"
@@ -462,6 +486,8 @@ def test_offline(browser, root, data, film, software):
                 assert page.title() and page.locator("body").inner_text().strip(), key
                 assert not errors, (key, errors[:4])
             print("Loaded", len(build_gallery.PAGES), "pages offline", flush=True)
+            exercises(page, root)
+            assert not errors, errors[:4]
     finally:
         page.close()
 

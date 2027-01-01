@@ -9,6 +9,18 @@ Open [index.html](index.html) in a browser **from a local copy**. GitHub’s cod
 - In **Equal mass**, compare three trades on Cut 34. The red ring marks the removed chain. The blue disk marks the restored chain. The two enlarged views show individual atoms and their bonds. Expand **Which carbon sites?** to see their original indices.
 - Continue to **AtomBench** for offline practice, **AtomPile** for the table browser and **Model** to compare saved performance on different kinds of requests. The placement adapter, questions and AtomPile links open the pinned 1.0.0 editions. External study and download links need a connection.
 
+## Try an AtomBench exercise
+
+Open the **AtomBench** section in the checkout or in a [fresh build](#build-a-portable-copy). The first question set contains 384 choices. Three shorter experiments show what can change the answer.
+
+| Try | What to look for |
+| --- | --- |
+| [Play Cut Walk](../examples/benchmark/cut-walk.html) | Keep the pair at 121,998.151 Da. Try to reach [six estimates in range](../docs/cut-walk.md#play-on-one-wheel) in three swaps. The drawing changes with each preview. Only a committed move spends a turn. |
+| [Guess the torque](../examples/benchmark/guess-torque.html) | Move the slider to the first hint of a change. Make your prediction, then compare the same initial motion under both signs of torque and [no load](../docs/torque-reading.md). |
+| [Compare six orders](../examples/benchmark/six-orders.html) | Pick a player and follow one option across all six letters. Open the prompt, [download every score](../docs/six-orders.md#test-a-model-with-all-six-orders) or compare the pooled choice with the answer key. |
+
+The exercises include the data needed for local scoring. Use the [question files](../docs/atombench-data.md) to evaluate a new player without revealing the answers.
+
 ## Read a launch
 
 Choose **Ring 94** with uniform teeth and select **In motion**. Press **Play** or move the time slider. Focus the slider and press End for the final state at 672 ps. The large gear turns, but its mean speed over the second half misses the allowed range. Expand **This start fails** to compare the two integration steps. Switch to **From rest** to see what changes with the same motor and brake.
@@ -74,7 +86,7 @@ For the contact gallery, compare the ZIP to its [published checksum](https://git
 
 To verify the original alignment preview, use the [published checksum](https://github.com/NTitterton/atompile/releases/download/gallery-20261231/SHA256SUMS). To reproduce it from source, use the [exact checkout](https://github.com/NTitterton/atompile/tree/3e62e47c40ef517032b363c55b2df6c59d341eb4) and pass `--revision 3e62e47c40ef517032b363c55b2df6c59d341eb4` to both commands.
 
-The [packager](../scripts/build_gallery.py) includes the main gallery, the alignment and displacement comparisons, 16 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py` and `python scripts/check_deflection.py`. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
+The [packager](../scripts/build_gallery.py) includes the main gallery, the alignment, displacement and chain comparisons, 19 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py`, `python scripts/check_deflection.py` and `python scripts/check_cut_gallery.py`. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
 
 ## Rebuild the drawings
 
@@ -84,7 +96,7 @@ Use the [reference CAD and build environment](../AGENTS.md#checks), including th
 python scripts/workshop/gallery.py --check
 python scripts/workshop/gallery_repairs.py validate
 python -m pytest -q tests/test_gallery.py tests/test_build_gallery.py \
-    tests/test_gallery_motion.py tests/test_gallery_repairs.py tests/test_gallery_alignment.py tests/test_gallery_deflection.py
+    tests/test_gallery_motion.py tests/test_gallery_repairs.py tests/test_gallery_alignment.py tests/test_gallery_deflection.py tests/test_gallery_cuts.py
 ```
 
 The drawings derive from [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3) by Tom Moore. Retain the [MIT notice](../third_party/Diamond_Machine_Parts.LICENSE). New measurements and annotations © 2026 Nick Titterton, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code under [MIT](../LICENSE). Keep the [source terms](../NOTICE.md) with any copy.

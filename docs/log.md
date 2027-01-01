@@ -5917,3 +5917,7 @@ Queried the downloaded Centered Players on the Spark with actions 9 and 11 avail
 ## 2027-01-01 · Play Cut Walk from any of the 196 starts
 
 [Practice](cut-walk.md#play-on-one-wheel) on the actual gallery coordinates with spring estimates alone. A player can reach six in-band estimates from zero in one swap, or in three. The Spark checked the 1,979,304 displayed atoms and ran 61 tests with one pending. Its offline browser checked 19 screen widths, 588 previews and 784 states against the host. All 196 exports formed a valid submission, and a separate download reproduced one of the two short walks. No new measured outcomes were used.
+
+## 2027-01-01 · Test all 23 pages without a network
+
+The [AtomBench section](../site/README.md#try-an-atombench-exercise) now links to Cut Walk, Guess the Torque and Six Orders. All 23 pages loaded from a fresh ZIP in the Spark browser. We followed each new link and made a choice. Both renderers replayed all 50 launch recordings. The default also checked the 28 coordinate downloads and 392 static grades. Sixty tests passed, including an exact check on the embedded observations and model scores after packaging. Earlier release downloads are unchanged.
