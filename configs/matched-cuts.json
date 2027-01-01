@@ -1,0 +1,32 @@
+{
+  "version": "matched-cuts-1",
+  "question": "Does the self-play designer use the rest of the wheel to pick two cuts that earn more on that particular draft?",
+  "scope": "Secondary analysis of the already fixed random Five Brake Design test panel. No training, model selection, score changes, repeating questions or additional simulations. Complete this protocol before GPT-OSS training or test measurements. Use the original submissions after their public lock.",
+  "sources": {
+    "configs/five-brake-design.json": "88e38c32909588462cb477232395b84e634227105076731ef29aa8575a393a27",
+    "configs/brake-players.json": "6ecd36b4a764da495a3e9661b96f4df727051590e43d3d14d4b6e9eb058886c1",
+    "reports/brake-drawings.json": "61abe7ecb644efef9c8f6e20e9394f69a83baaeb1a47bfbc1ad191f671ee479d",
+    "src/atompile/cut_prompt.py": "24d1ca902389d0a30df2a344332b10807fefa1ff393c510de4f43efce4566e05",
+    "src/atompile/brake_results.py": "9ed9980eabf06407b3e0c612806668990183aff11e02c5e24f8affddcd1ccfdc",
+    "src/atompile/brake_choices.py": "122d4b9c01001fcf73f7f05d899f884dea05ed61543a7c7333dede07e9e69649",
+    "src/atompile/brake_tasks.py": "fcca08b77aed477217cf32c95ca80f20e28c58827b47af64a576dc3227dbeeae"
+  },
+  "questions": 480,
+  "groups": 120,
+  "size": 4,
+  "answers": 16,
+  "player": "league",
+  "split": "test",
+  "primary": "Mean score of the self-play ensemble's own cut choices minus the mean using its three other answers on drafts with the same missing sites. Positive is better. Include unchanged answers and tied scores. For each group also count whether the sum exceeds, equals or trails the counterfactual sum.",
+  "secondary": "Calculate the same effect on the number of robust starts, all other submitted designers and each inspector. For inspections hold the self-play designer's original answer on each target fixed. Only the inspection opening moves. The metric is regret at that opening with eight starts. Report all seeds and all ties.",
+  "expectation": "For each set of four, enumerate the nine permutations with no label assigned to its original draft. Include equal actions with their original multiplicity. The mean must agree exactly with using all other three rows for each target.",
+  "reference": "For the primary player only, independently choose one of 24 equally weighted permutations within each group, allowing fixed points. Use group order by site pair and draft order by public index. Report the counts below, equal and above the measured sum and the central range of shuffled means. This is a descriptive sensitivity comparison, not a test on new wheels.",
+  "draws": 20000,
+  "seed": 27010175,
+  "random": "CPython Random(seed).getrandbits(5), reject integers greater than or equal to 24. Use lexicographic permutation order and choose 120 values per draw.",
+  "quantiles": [
+    499,
+    19499
+  ],
+  "replay": "Authenticate every submitted action and physical score. Check every single group against separate row and column sums, report exact integer numerators, verify the primary reference against a second computation and reverse traversal, and compare the fixed rules that cannot benefit from assignment."
+}

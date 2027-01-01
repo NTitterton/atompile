@@ -6883,3 +6883,7 @@ Two fresh replays on the Spark restored every adapter on GPT-OSS-120B and reprod
 ## 2027-01-01 · Recover an assembly and rerun its commanded start
 
 The [Split Tolerance reader](split-mount.md#replay-a-drive-at-three-spacings) and archive builder recovered the signed grades of all 128 nominal launches. On the Spark we reassembled both wheels and the S8 driver, then independently integrated six starts from the archived inputs. Both step sizes reproduced the split wheel’s recovered opening and the parent’s two failures exactly. Tests passed 39 checks. Two wait for the new motion data and archive receipt.
+
+## 2027-01-01 · Separate the choice of tooth positions from the choice of cuts
+
+The [matched comparison](matched-cuts.md) will swap a player’s answers among the four drawings with the same two missing teeth. It uses all 480 random test questions, keeping duplicate answers and ties. The main Five Brake Design comparison and measurements are unchanged. The new protocol was fixed while the training simulation was running, before fitting either role.

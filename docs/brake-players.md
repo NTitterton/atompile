@@ -35,6 +35,8 @@ Use each designer's highest-probability answer on 480 new random questions and c
 
 Additional controls choose 00, the best training answer overall, the best answer for the two positions or an answer from a fitted local rule. For that rule count occurrences of each of the 64 three-tooth sequences around the rim. Subtract the within-question means of the counts and the credits, then fit a least-squares model with ridge penalty 16. The last two references average the 16 actions uniformly or pick the best answer with hindsight. Report the 120 questions around the repeating gear separately.
 
+A [separate comparison](matched-cuts.md) keeps the positions of both missing teeth fixed and switches the answers between the four test drawings for that pair. This checks whether the other 14 cuts affected the choice in a useful way.
+
 ## Reproducibility
 
 The prefix sees groups of four. Five groups of 384 training contexts, two of 240 test contexts and one of 120 repeating contexts fix the outer order. The final layer sees batches of 16. The final repeating batch has eight. Reverse group order and player order for the second evaluation, keeping the examples together inside every group. Require identical unrounded logits. [First Miss](first-miss.md#why-preserve-the-groups) illustrates why changing group membership would test something different.
