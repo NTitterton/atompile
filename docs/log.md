@@ -6627,3 +6627,7 @@ The [practice grader](eight-signs.md#try-eight-signs) now pins the forecasts, si
 ## 2027-01-01 · Check whether the inspector needs the drawing
 
 [Sharing the inspection weights](eight-signs.md#did-adapting-the-inspection-help) over wheels at the same mass raised the error found from 0.232005 to 0.233481. The fixed positive twist on diameter 3–7 found more error than the self-play favorite. The Spark replayed all pairings at equal mass.
+
+## 2027-01-01 · Measure the value of feedback during three swaps
+
+The [three-swap results](cut-walk.md#did-feedback-help) give the self-play forecaster a net gain of one signed pass over 79 light starts when it uses the available readings. An independent enumeration from the cut sets recovered the 1,027 exchanges, 249,466 paths and exact random expectations. The geometry prior had the highest submitted total in the lightest group.
