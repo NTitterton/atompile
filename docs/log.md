@@ -6787,3 +6787,7 @@ Registered [Split Mount](split-mount.md) after seeing the gain on a single nomin
 ## 2027-01-01 · The exported atoms reproduced the recovered start
 
 The [Split Gears tables](split-paths.md#rebuild-a-split-wheel) trace 4,760 visits and 384 motion intervals. On the Spark, we rebuilt the pair from the export and integrated opening 1 forward at both steps. Both records matched exactly, including all 1,612,800 steps in the finer run. The associated 93 tests passed.
+
+## 2027-01-01 · Cold cleared the earlier five-load count while Uniform stayed ahead
+
+[Cold Loads](cold-loads.md#which-starts-survived-all-five-loads) found 78 complete starts for Cold, 77 for Equal, 71 for Previous and 81 for Uniform. Cold tied Previous on the finer grid. Neither nominal reverse gain worked throughout. The original SSH connection dropped during the experiment. Both complete traversals were intact on the Spark and matched. We verified all 5,120 launch decisions, including the earlier controls.
