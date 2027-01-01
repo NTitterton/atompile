@@ -6347,3 +6347,7 @@ All 3,164 complete wheels resolved twice. On the independent sample self-play an
 ## 2027-01-01 · AtomBench replays the Two Bridges answers
 
 Pin the spring answers for both roles and verify all 99 comparisons. The same exports and replays passed against source, wheel and zipapp in isolated Python sessions on the Spark. The focused suite passed 62 tests with two unrelated tasks still awaiting measurements.
+
+## 2027-01-01 · First Miss fixes the repair questions
+
+The three nomination lists have no overlap by carbon identity and do not duplicate any of the primary 196. Tokenization reproduced 256 contexts including the replay controls. The Spark passed 130 tests with eight pending. All 35 schedules must be recorded before opening any of the transfer force trials.

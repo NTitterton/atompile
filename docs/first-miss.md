@@ -69,6 +69,10 @@ The [frozen orders](../reports/miss-orders.json) contain **6,860 complete schedu
 
 The two primary policies agree on the first test on 193 of 196 drawings. Most opportunities to separate them therefore require an initial pass. These are comparisons of proposed actions. No cost has been inferred from the new force measurements.
 
+### Which repair drawings enter?
+
+The [frozen transfer inputs](../reports/miss-questions.json) contain 41 distinct carbon drawings. Twelve come from Restored Paths, 16 from Paired Supports and 13 from Two Bridges. None duplicates one of the 196 original test wheels. All 41 input vectors are distinct. Add 23 replay controls and present all 64 in four orders. This gives 256 model inputs with 65,280 non-padding tokens. Only the 41 new drawings count toward the transfer score.
+
 ## Check the transfer calculation
 
 [Build the repair inputs](../src/atompile/miss_inputs.py) from the frozen nominations and full spring records. The first two panels give 28 distinct drawings with no overlap with the primary panel. Each has its own spring result. If a later spring calculation is unavailable, retain the drawing, flag the fallback and use its parent's estimates as in the physical study.
