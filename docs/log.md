@@ -6587,3 +6587,7 @@ The [selected Paired Supports wheel](../reports/light-drive-paired.json) passed 
 ## 2027-01-01 · Keep the original controls for Split Drive
 
 The [Split Paths follow-up](split-paths.md#does-the-split-wheel-still-turn-under-feedback) uses the published static selection rule. Include each parent that nominated the finalist and reuse the existing Light Drive run for grown-032. The Spark reproduced all four native controls. The four starting structures share the same swept dimensions. The split search was still running when we fixed this test.
+
+## 2027-01-01 · Run the Two Bridges nominee under feedback
+
+The [selected Two Bridges wheel](../reports/light-drive-bridges.json) passed 5 of eight static tests. Of 32 signed cold starts, 32 passed the first interval and 32 passed all three on both integration grids. The grids disagreed on 0 starts. Both twists along 2–6 exceeded 41 millidegrees. One 3–7 measurement was unresolved and counted as a miss. Replaying the 192 intervals from the stored trials and integrating the first forward trajectory again gave the original results.

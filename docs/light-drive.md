@@ -85,6 +85,7 @@ A successful start must pass at both integration steps. The first column of moti
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | [Restored Paths](../reports/light-drive-restored.json) | 6/8 | 32/32 | 32/32 | 0 | 0.312839 | No |
 | [Paired Supports](../reports/light-drive-paired.json) | 4/8 | 32/32 | 32/32 | 0 | 0.312920 | No |
+| [Two Bridges](../reports/light-drive-bridges.json) | 5/8 | 32/32 | 32/32 | 0 | 0.312922 | No |
 
 ## Rebuild all 126 gears
 
