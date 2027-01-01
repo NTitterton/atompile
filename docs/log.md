@@ -6027,3 +6027,7 @@ Reversed the 2,496 calibration attempts on the Spark. A separate reader and the 
 ## 2027-01-01 · Four gears and one brake in the gallery
 
 Change the follower on the same shafts or inspect any of 2,496 simulated launches. The new [walkthrough](../site/README.md#compare-four-gears-on-the-same-shafts) gives examples where extra brake work earns zero credit. A separate check matched all 1,248 starting contact fields and all placed atoms to within 4 × 10⁻¹⁴ Å. Both renderers matched the CSV and four XYZ downloads across 20 viewports. All 25 pages loaded offline. The Spark passed 28 tests and skipped one awaiting longer drives. The existing downloadable ZIP is unchanged.
+
+## 2027-01-01 · How much static torque at equal mass?
+
+Four original nominations have the same 121,998.151 Da mass. [Compare](tested-torque.md) their highest tested levels with eight passes. One second resting state stays separate. The new reader matched 24 earlier graded paths. Fresh integrations reproduced both positive 2–6 controls at 1,070 pN nm. The Spark passed 29 tests with one waiting for the longer sweep. The lower torque trials will follow the published forecasts.

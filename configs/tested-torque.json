@@ -1,0 +1,59 @@
+{
+  "version": "tested-torque-1",
+  "question": "Which of the four original nominations under 122,000 Da keeps every signed static twist in range and returns at the largest tested torque?",
+  "limits": "Use the existing fixed hub, atomistic potential and load shares. At both signed steps require a resolved, undamaged state. Check the 20 to 40 mdeg inclusive band only at the last step. Require recovery relative to that trial’s own unloaded origin, including displacement at most 0.01 angstrom and absolute energy change at most 0.00001 eV.",
+  "mass_mDa": 121998151,
+  "arms": {
+    "shared": "four-09-10-15-19",
+    "spring": "four-04-10-13-15",
+    "loss": "four-04-10-15-16",
+    "original": "four-04-07-14-15",
+    "shifted": "four-04-07-14-15"
+  },
+  "origin": "The first four nominations start from the original relaxed wheels. Shifted uses the saved release B following the positive 2–6 load at 1070 pN nm on the original base selection. This is a separate loading history with a known prior recovery failure. Never count it as a fifth drawing or include it in the primary comparison.",
+  "signs": [
+    "04+",
+    "04-",
+    "15+",
+    "15-",
+    "26+",
+    "26-",
+    "37+",
+    "37-"
+  ],
+  "first_pN_nm": 535,
+  "grid_pN_nm": [
+    1000,
+    1040,
+    1045,
+    1050,
+    1055,
+    1060,
+    1065,
+    1070
+  ],
+  "selection": "Use 1000 as an anchor and the existing 5 pN nm grid near 1070. Historical peak angles informed the range. Test all levels, even after a failure. Each trial begins at the same designated state for its arm, applies the signed first step, then the signed final step and releases to zero. Never carry one attempt’s final coordinates into the next.",
+  "primary": "Compare shared against spring on largest tested level with eight passes. A number beats no qualifying level. Equal levels or neither is a tie. The shared selection was also chosen by supervision, uniform and prior rules. This comparison cannot attribute a gain to training.",
+  "secondary": "Publish every signed outcome. Compare shifted against original separately. Distinguish unresolved calculations, return misses and twist limits. The highest passing grid point is no bound on untested loads. Preserve the 1070 reference results and include them once.",
+  "validation": "Reproduce all 24 known two-step paths at 1070 for shared, original and shifted. Compare every saved 535 endpoint across levels. Repeat all pathways reversing trial and sign order on this host. Require identical state digests, force records and grades.",
+  "engine": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+  "sources": {
+    "reports/four-cuts-choices.json": "5c45346b65e3a1922705857edaac30f1853a40e99244ef3811fbccaabf07da07",
+    "reports/four-cuts.json": "467247d0fab2779095a635b64e25e5b7790c8af34e4163d93c2cd47a2e5cb918",
+    "reports/four-cuts.json.gz": "6855a4155a721126bf7815a0c45dbfd5547c06a956def842b02e6d00da1f10b5",
+    "reports/load-steps.json": "f33d5c644b063fd2700110a6fe84adb25003b9e16233905e5f409601645fb30d",
+    "reports/load-steps.json.gz": "c46dc185600fc8d6f7958dfd62dea8d331f9a3ea6e79d58f71a023b49e7831e8",
+    "reports/second-rest.json": "5a2cbec0bb1125510cd5ab0f39c9a1b8d8b4f1f3c50498560899bb84bc33661a",
+    "configs/second-rest.json": "46e8d1a00f24f38c10c9904c73c9de737f967e06693ad9ab89e7c241f8dc2a83",
+    "src/atompile/rim_thresholds.py": "3cd4cc3db7180a98484c3544a684668c81e9a7d4b443a44be5adbb804272253c",
+    "src/atompile/service_loads.py": "e21f6c8a0a18455e146842a287e09aacb890d2e8324c6aa2bd0c60a74833c5bb",
+    "scripts/workshop/second_rest.py": "730562cad3e20a0f06d31ef75d06c89db838e813e0be31a9be2c51174764581d",
+    "src/atompile/second_rest.py": "66b49fba250537cca15250c7fb96080a720ace3bab16867ec149b8fadeacd7b4",
+    "scripts/workshop/load_steps.py": "2322511226e298feda0f4dfa85109c0a30f54d5ba88f0226ab863f34c0a9fd23",
+    "src/atompile/load_steps.py": "1feb7a90850ad77bb54658e9cb671352fba1a97a6761800fc17fd662c4fc21de",
+    "scripts/workshop/cut_load_test.py": "cac6d8e5f435f92420f5a0763906f071dbbfa0ea8afa798c83253864e12af38b",
+    "scripts/workshop/released_shape.py": "1db74bc5ddf4ebf9f2670393573c0199f75e448f2ba2f0d7a484d8165f60535d",
+    "src/atompile/released_shape.py": "391156fe629c6978e986b7ba76164c2e83adf120f01e368e80367df2ba977a36",
+    "reports/second-rest.json.gz": "6925bfb9d2bd54267764866a370a5720a029996741953ecdf84d7b5fc44c329a"
+  }
+}

@@ -90,6 +90,8 @@ At exactly the same mass the spring search also passed six tests and returned ei
 
 In total **62 of 88** tests passed, 81 earned a return and 86 supplied a valid loaded twist. Reversing the order on the same Spark reproduced the complete [records](../reports/four-cuts.json.gz), including all 185 saved states. The [aggregated scores](../reports/four-cuts.json) preserve the code and input digests. These 11 nominations leave 196 eligible choices open. The [full comparison](all-cuts.md) keeps the original nominations fixed.
 
+[How much torque can each of the four lightest drawings take?](tested-torque.md) Keep the mass constant and change the load. The follow-up checks eight torque levels with the same hub, signs and twist limits.
+
 ## Rebuild the list
 
 Use a checkout with the [published six-carbon repair](../reports/trim-exchange.json) and the [CPU environment](../AGENTS.md#checks). Start with the same unmodified parts. The full spring comparison needs NumPy and SciPy. It needs neither a GPU nor new force measurements.
