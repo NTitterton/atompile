@@ -6643,3 +6643,7 @@ The [First Miss study](first-miss.md#how-many-tests-did-we-save) ties at 209 att
 ## 2027-01-01 · Compare the same route under two scoring rules
 
 The [offline exercise](cut-walk.md#replay-the-same-route-with-measured-tests) uses the same geometry as spring practice. We recovered every player and score with both released packages and the checkout. Browser checks covered 196 starts, 588 swap previews, keyboard and camera controls, saved routes and 19 widths. The focused Spark suite passed all 63 checks.
+
+## 2027-01-01 · Open the First Miss score sheet
+
+The [portable grader](first-miss.md#try-your-own-test-order) reproduces the same 35 comparisons with the checkout, wheel and AtomBench archive. Input validation can still run independently of the answers. All 87 focused tests passed.

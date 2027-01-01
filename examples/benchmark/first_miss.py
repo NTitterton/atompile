@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parents[2] / "reports"
 PINS = {
     "sign-examples": "705a140eecdd44e1d5dad58e95ebebbbfa6808b1f6e25165f0d86865f2a8fa33",
     "miss-orders": "986c9edf2277e6564e143c49fddad9ea7d957b3e645237e55952a703ed91b594",
+    "all-cuts": "59e88c6360b86823d1dd6e85469ad1f6e3185f42576174484c4f19f9cdb12a41",
+    "first-miss": "51348ad212aeaec2be88577250c8725d4df6db7ae7c23e654d62bba2f1780b7f",
 }
 SCHEDULE = "26c8012d55879a0c05a834ef4599bd62e7b464191a97874755f6a1d954ea3496"
 RULE = "c4ac78e2e6f4171b8dcc1005a708bdc19f505bee29eadb7e368ffb3ed526781d"

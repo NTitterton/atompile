@@ -191,7 +191,14 @@ Give the competitor only `questions.jsonl` and optionally `practice.jsonl`. Resp
 
 Use all eight indices once per line. Duplicate, missing or extra answers invalidate the submission. The validator checks format without opening the force data. Keep the printed SHA-256 digest with the submission. The example baseline uses only the spring margins.
 
-After publication of the observations, run `score my-orders.jsonl`, `replay league` or `verify` in place of `validate margin.jsonl`. Check `study.all.tests` for the total number of attempts and `study.all.against_margin.saved` for the primary comparison. `saved` directly under `all` means the difference from always using all eight tests. The `valid_only` results require a valid failure to stop.
+The checkout now includes the observations. Run the following after saving a submission. The source, released wheel and 1.0 AtomBench archive gave identical scores for all 35 built-in schedules on the Spark.
+
+```sh
+python "$exercise" verify
+python "$exercise" score margin.jsonl
+python "$exercise" replay league
+```
+ Check `study.all.tests` for the total number of attempts and `study.all.against_margin.saved` for the primary comparison. `saved` directly under `all` means the difference from always using all eight tests. The `valid_only` results require a valid failure to stop.
 
 ## Pick the first test on a wheel
 
