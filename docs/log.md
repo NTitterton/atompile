@@ -6079,3 +6079,7 @@ A synthetic run on the Spark verified saving, reloading, restarting and rejectin
 ## 2027-01-01 · Reverse the order and restore the physical options
 
 For a full-size synthetic test the Spark wrote and reread 291,840 simulated scores. Independent scalar arithmetic matched all 12,480 repair and load decisions made from the mock scores. The regression baseline also matched a dual calculation on a small example. The suite passed 64 checks with five skips pending the actual trials.
+
+## 2027-01-01 · Check the denominator and swap calculation
+
+One synthetic case needed a different repair on each drawing. Another had no solved repairs. In the full-size rehearsal the grader kept all 768 missing estimates and all 192 layouts. The suite passed 77 tests on the Spark with six skips for results still to come.

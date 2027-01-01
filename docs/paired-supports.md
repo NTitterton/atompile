@@ -102,3 +102,17 @@ python "$vote" check --plan "$QUESTIONS" --picks "$PICKS"
 ```
 
 Set `FIT` and `PICKS` to the SHA-256 of the training receipt and submitted decisions. As with training, use `record` before `verify` to create the submission. The last command replays the choices without running a checkpoint.
+
+## Score complete pairs
+
+Open the [registered inventory](restored-paths.md) after submitting the choices. The [grader](../src/atompile/support_results.py) checks that the question and training files can be reconstructed from the inventory. It counts every layout and gives full credit to any tie for best. If every option is unresolved, all tie at −10 millidegrees and none are in band. A uniform player’s counts are expectations and can be fractional.
+
+We resample complete pairs with replacement 10,000 times. The 95% interval uses the 2.5th and 97.5th percentiles of the mean paired change. This describes variation across the selected comparisons. All the wheels share a parent and some cut sites, so the interval says little about other families.
+
+For a repair, **regret** is the difference between the best available margin and the chosen one. Compare the actual margin with the result from swapping each pair’s two answers. For a challenge, record success at identifying a minimum and the extra margin left by picking an easier diameter. Also count how often the challenger chose an in-band diameter on a drawing that failed elsewhere.
+
+```sh
+python scripts/workshop/support_results.py verify --questions "$QUESTIONS" --choices "$PICKS"
+```
+
+Use `record` before `verify` to create the first copy. The spring score and its interval exclude the separate AIREBO check.
