@@ -47,3 +47,7 @@ done
 ```
 
 At most 619,315,200 integration steps and 25,804,800 controller steps are required per traversal. The second traversal reverses the launch order. Exact replay on this hardware checks reproducibility. Even full agreement on all three steps would leave uncertainty about finer steps, other placements and the behavior of a flexible machine.
+
+## Can a different mounting recover the losses?
+
+The [next test](mount-window.md) chooses a new center from the two original grids. Its five spacings include both edges and two new intermediate positions. We fixed the decision before grading the 0.625 fs runs.

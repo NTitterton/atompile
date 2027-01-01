@@ -1,0 +1,31 @@
+# Will a different nominal spacing work for every start?
+
+[Split Mount](split-mount.md#two-additional-starts-across-all-three-spacings) found two failures on the lighter wheel. Both occurred in reverse with the shafts far apart. If we bring the shafts closer together, do we recover those starts without creating new failures at the near edge?
+
+## Move the whole tolerance window
+
+Set the nominal shaft spacing to **80.25 Å**. Compare it to the earlier 80.50 Å setting on the same split wheel. Keep the allowed shift of ±0.25 Å and test every 0.125 Å, including the center and both endpoints.
+
+| Center | −0.25 Å | −0.125 Å | 0 | +0.125 Å | +0.25 Å |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Proposed 80.25 Å | 80.000 | 80.125 | 80.250 | 80.375 | 80.500 |
+| Intermediate 80.375 Å | 80.125 | 80.250 | 80.375 | 80.500 | 80.625 |
+| Original 80.50 Å | 80.250 | 80.375 | 80.500 | 80.625 | 80.750 |
+
+We selected the proposed center using the earlier 5 fs and 1.25 fs results at 80.25, 80.50 and 80.75 Å. We fixed the [protocol](../configs/mount-window.json) before looking at the 0.625 fs outcomes or measuring any of the other four spacings. The intermediate center and the results for parent 032 are secondary comparisons. We report all three centers even if a different one scores best.
+
+A **win** requires three things on the [split wheel](split-paths.md#the-repaired-start).
+
+1. All 32 starts must work at all five spacings and all three time steps for the proposed center.
+2. This count must exceed the count at the original center.
+3. Mean credited brake work per kDa must increase. Compare the same 160 combinations of opening, direction and relative shift in each window.
+
+## How to score a start
+
+Use the same eight-tooth driver and the 16-tooth follower. For every spacing, seat both rotors and launch them from rest at all 16 openings in both directions. Failed seating earns zero. Use the 535 pN nm motor, 1,070 pN nm brake, −5.75 Å axial offset and the [original controller](common-drive.md#same-brake-same-motor). Keep feedback every 2 ps for 84 ps and allow the rotors to move through three consecutive 672 ps intervals with no reset.
+
+Apply the [same limits](finer-mount.md) separately to every interval at 5, 1.25 and 0.625 fs. A failure in any interval at any step counts as a miss. On a pass, take the smallest of the three per-step mean brake works. Divide the sum across all 160 cases, with zero for misses, by 160 and by the moving mass in kDa. To see how a change affects delivery, pair the starts by direction, opening and **relative shift**. Count recovered and lost starts separately from the change in work where both pass.
+
+Reconstruct the 576 signed launches on the earlier three spacings from Split Tolerance and [Finer Mount](finer-mount.md). Reuse each common spacing wherever it appears in the table. The four new spacings require 768 launches across the two wheels, up to 1,341,849,600 integration steps and 55,910,400 additional controller steps. Run the set again in reverse order on the same host. Count each launch once.
+
+A perfect result here would cover only the sampled points. A rigid trajectory measures the effect of the geometry and moments of inertia on the drive. The existing flexible twist tests run separately with the gears stationary. Neither test establishes durability.

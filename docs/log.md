@@ -6951,3 +6951,7 @@ The Spark loaded all 18 [Inspection Players](one-inspection.md#try-the-inspectio
 ## 2027-01-01 · Open the trained inspection players
 
 Published [Inspection Players](https://huggingface.co/nicktitterton/nanollm/tree/inspection-players). Anonymous readback verified all 57 archive files. Before upload the Spark rebuilt the historical statistics byte for byte from the public training data. All 32 scanner matches in that file came from the text encoding of two arrays of counts. Both the binary arrays and the numbers written as decimal text scanned cleanly. All 120 focused checks passed with the public edition available. The Spark verified 6,687 files in 117 supplemental releases.
+
+## 2027-01-01 · Move the shafts inward by 0.25 angstrom
+
+Selected an 80.25 Å center for the [new tolerance test](mount-window.md) from the first two grids. Keep both edges, add the midpoints and compare the same 160 signed offset cases per wheel. The primary decision requires all 32 starts, an increase in the count and higher mean credited work at the proposed setting. Finer Mount is running. No new spacing has been measured for this study.

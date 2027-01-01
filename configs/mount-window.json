@@ -1,0 +1,84 @@
+{
+  "version": "mount-window-1",
+  "question": "Can moving the nominal shaft spacing inward by 0.25 angstrom recover every signed start at five sampled offsets without reducing credited work?",
+  "scope": "Choose the mounting from the first two grids of Split Mount. Keep it fixed before any new spacing is tried. The Finer Mount calculation is running. Its labels remain unused for selection.",
+  "manifest": "2b61a5f8cf3a8ff12860ee2556aa3b61ff53e3669bc1b9dedd2f845c8ccce598",
+  "earlier": "e1e46d7c3ea16dc0936363f9a56cde6eac223a3c04b641587f34f1394c403c69",
+  "protocol": "251b024d18d8bea00e5ca830564baad506af929644d66f747ccfdef54b482151",
+  "wheels": [
+    "split-e5fe5d9e31f1",
+    "grown-032"
+  ],
+  "baseline_A": 80.5,
+  "proposed_A": 80.25,
+  "other_A": 80.375,
+  "offsets_A": [
+    -0.25,
+    -0.125,
+    0,
+    0.125,
+    0.25
+  ],
+  "known_A": [
+    80.25,
+    80.5,
+    80.75
+  ],
+  "new_A": [
+    80,
+    80.125,
+    80.375,
+    80.625
+  ],
+  "grid_fs": [
+    5,
+    1.25,
+    0.625
+  ],
+  "directions": [
+    "cold_forward",
+    "cold_reverse"
+  ],
+  "axial_A": -5.75,
+  "positions": 16,
+  "motor_pN_nm": 535,
+  "brake_pN_nm": 1070,
+  "windows": 3,
+  "window_ps": 672,
+  "profile": "every2",
+  "update_ps": 2,
+  "cutoff_ps": 84,
+  "limits": {
+    "ratio": [
+      0.95,
+      1.05
+    ],
+    "throughput": [
+      0.8,
+      1.2
+    ],
+    "late": [
+      0.9,
+      1.1
+    ],
+    "max_support_nN": 8,
+    "min_clearance": 0.68,
+    "max_phase_teeth": 0.3,
+    "max_energy_error": 0.005,
+    "max_supply_eV": 80
+  },
+  "launches": 768,
+  "passes": 2,
+  "reused": 576,
+  "steps": 1341849600,
+  "controller_steps": 55910400,
+  "control": "Reproduce two previous signed starts at both original step sizes. Require exact seating at each spacing and opening across directions and all three steps. An unseated pose earns zero.",
+  "primary": "On split-e5fe5d9e31f1 at 80.25 angstrom, require all 32 signed starts at every sampled offset and every integration step. Also require strictly more of these starts than at 80.50 angstrom and strictly higher mean credited work per mass. A tie misses.",
+  "work": "For each signed opening and offset, require passage of all three intervals at each grid. Otherwise assign zero. Take the minimum over the three grid means in eV per interval, then average across all 160 slots and divide by total kDa. Pair slots by relative offset, opening and sign to separate gains from changes on common passes.",
+  "secondary": [
+    "All individual spacing scores, coverage per time grid and over both finer grids.",
+    "Compare the same two windows for the parent. At each center compare the split wheel against the parent.",
+    "Include the intervening 80.375 angstrom center as a descriptive sensitivity check. It cannot replace the proposed center.",
+    "Keep step disagreements and report whether any sampled window is perfect. No interpolation between the samples."
+  ]
+}
