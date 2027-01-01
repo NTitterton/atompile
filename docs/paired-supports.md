@@ -66,3 +66,20 @@ We can afford to score all 16 repair and load combinations on each menu. The [tr
 Supervision uses soft targets on the worst margin for design and on the negative directional margins for challenge, with a temperature of 0.25 millidegrees. For play, subtract the best available worst margin, divide by 0.5 millidegrees and apply the hyperbolic tangent. Average the transformed worst and challenged margins. The two players move in opposite directions. Each keeps a penalty of 0.05 times its divergence from its supervised distribution and 0.1 times its original supervised loss.
 
 The [CPU calculation](../src/atompile/support_policy.py) differentiates each expectation by hand. [Tests](../tests/test_support_game.py) compare the values and derivatives against Torch in all three phases. Perturbing the other player’s scores changes the update only during self-play. Neither optimizer receives gradients through the other player.
+
+## Train and audit
+
+The [trainer](../src/nanollm/workshop/support_fit.py) freezes the first 35 decoder blocks of GPT-OSS-120B. It computes their output once per training context, holds it in memory and trains independent query, key, value and output projections on the last block. Each player trains **331,776 parameters**. Each pair takes four epochs of supervision, then four epochs of fixed-opponent play and four of self-play from the same supervised weights. Players within a pair take simultaneous updates. Each phase starts a fresh AdamW optimizer.
+
+Store the weights and the raw training scores in separate fresh folders. Set `TOKENS` to the SHA-256 of the token receipt. Use the CUDA environment from the [project instructions](../AGENTS.md#checks) for training.
+
+```sh
+set -- --tokens "$TOKENS" --checkpoints "$CHECKPOINTS" \
+    --output runs/support-players --scores runs/support-scores
+audit=scripts/workshop/support_audit.py
+python "$audit" preflight "$@"
+python scripts/workshop/support_fit.py "$@"
+python "$audit" verify "$@"
+```
+
+Create the fit receipt with `record` before `verify` when training from scratch. Each phase reloads its weights and checks all final training scores. The [audit](../src/nanollm/workshop/support_audit.py) replays every training loss and derivative with respect to the 20 output scores, checks the update order and compares both game branches’ starting scores. It does not recompute the full gradient through the transformer.

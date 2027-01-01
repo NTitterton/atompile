@@ -6071,3 +6071,7 @@ The restored gear runner recovered all 185 available states in the Four Cuts ref
 ## 2027-01-01 · Differentiate the two decisions independently
 
 The CPU calculation agreed with Torch for supervision, fixed opponents and self-play on synthetic menus. We checked how a change of opponent changes each gradient and included missing solutions. The Spark ran 40 tests with three skips for pending data.
+
+## 2027-01-01 · Test both training branches before opening the menus
+
+A synthetic run on the Spark verified saving, reloading, restarting and rejecting damaged phase files. The optimizer and audit suite passed 53 tests with four pending data checks. The GPT-OSS tokenizer verified 56,320 legal continuations at the full design size with synthetic missing labels. The actual menus still depend on the geometry checks.
