@@ -116,6 +116,25 @@ Use `record` before `verify` to create the prediction files. Each traversal has 
 
 The [probability reader](../src/atompile/sign_choices.py) puts each vector back in physical order before averaging probabilities across views and seeds. The JSON preview rounds probabilities to 11 decimal places. The grader will recover unrounded probabilities from the raw binary32 logits stored in the accompanying archive. It will score only the 196 new wheels.
 
+### What do the players expect?
+
+Both Spark traversals matched all **238,336** [raw scores](../reports/sign-readouts.json.gz). The [forecast file](../reports/sign-predictions.json) covers 1,568 signed tests. We checked that all 17 forecasters and 12 inspectors could submit their choices through the example using the checkout and both published 1.0 packages.
+
+| Method | Mean predicted probability of a pass | Signs at or above 50% | Calls differing from self-play |
+| --- | ---: | ---: | ---: |
+| Spring band | 42.54% | 667 | 60 |
+| Fitted logistic model | 49.12% | 920 | 239 |
+| Base GPT-OSS-120B | 39.33% | 300 | 607 |
+| Supervised | 36.49% | 554 | 137 |
+| Fixed opponents | 43.12% | 705 | 14 |
+| Self-play | 42.54% | 691 | 0 |
+
+The 50% cutoff just illustrates where the methods disagree. The primary score uses probabilities. Self-play and the fitted logistic model nominate different top wheels at every mass. Even on the lightest group, their choices differ. Self-play favors 8, 10, 18 and 19, while the logistic model favors 10, 12, 18 and 19.
+
+The self-play inspector assigns the largest weight to **3–7 positive on 195 of 196 wheels**. On average it puts 35.2% of its probability on its favorite sign. We can check how much the remaining variation contributes by comparing its distribution with one shared across wheels. This follow-up was motivated by the forecasts alone. The measurements remain sealed until the [Cut Walk choices](cut-walk.md) are also recorded.
+
+SHA-256 of the forecast file is `c926c6e1cfcf9a0754d6760310472eb1bcee1f7c38a9077e706b009d42f50c92`.
+
 ## Check the probability scores
 
 Once both the [predictions](../src/atompile/sign_choices.py) and [new measurements](all-cuts.md) are fixed, the [scorer](../src/atompile/sign_results.py) verifies all nominations, digests, torque signs, masses and input estimates. Set `PICKS` and `FORCES` to the SHA-256 digests of `reports/sign-predictions.json` and `reports/all-cuts.json`. Leave `sign_plan` at the earlier digest.

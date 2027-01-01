@@ -6031,3 +6031,7 @@ Change the follower on the same shafts or inspect any of 2,496 simulated launche
 ## 2027-01-01 · How much static torque at equal mass?
 
 Four original nominations have the same 121,998.151 Da mass. [Compare](tested-torque.md) their highest tested levels with eight passes. One second resting state stays separate. The new reader matched 24 earlier graded paths. Fresh integrations reproduced both positive 2–6 controls at 1,070 pN nm. The Spark passed 29 tests with one waiting for the longer sweep. The lower torque trials will follow the published forecasts.
+
+## 2027-01-01 · Forecasts for the 196 remaining balanced gears
+
+The reverse traversal matched 238,336 raw scores. All 29 submissions round-tripped on the checkout, wheel and standalone AtomBench. The self-play and logistic forecasts cross 50% on opposite sides in 239 cases. The learned inspector puts its highest weight on 3–7 positive for 195 gears. These observations predate examination of any new force outcomes. The Spark passed 61 checks with two awaiting outcomes. [See the predictions](eight-signs.md#what-do-the-players-expect).
