@@ -1,5 +1,5 @@
 {
-  "index": "739a6cf70b0bd103de1e9177523d7396eab687ea8286a8886f80f3918db271f3",
+  "index": "edb71e54cc76466a7df7d66111740528f0efaa7d3831a61ee320e3ceefab19e4",
   "snapshots": {
     "robust": {
       "repo_id": "nicktitterton/atompile",
@@ -220,6 +220,16 @@
       "manifest": "aea3395faf602ff6ebfee1cdd430efce3d9712ec78b894a3ab37c1d01ea4fd9c",
       "files": 30,
       "bytes": 13811452
+    },
+    "split-tolerance": {
+      "repo_id": "nicktitterton/atompile",
+      "repo_type": "dataset",
+      "branch": "split-tolerance",
+      "archive": "7fb98618fa763d7c4b247b4aaa24a0740865885e",
+      "revision": "6d99671d4ef7d4477e425f56632706ba7326bd55",
+      "manifest": "dc18535a9677a1d9a1108b939cd6bad4a0ae8ecac531b0f77b5efc92464ecc68",
+      "files": 18,
+      "bytes": 5310787
     },
     "startup-readings": {
       "repo_id": "nicktitterton/atompile",

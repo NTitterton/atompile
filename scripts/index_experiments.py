@@ -7990,6 +7990,102 @@ def event_results(folder, reports, record, receipt):
         raise ValueError("Changed benchmark replies or launch comparison")
 
 
+def split_tolerance(folder, reports, record, receipt):
+    files = [
+        "light-drive-evolved.json",
+        "rules-split-mount.json",
+        "split-drive.json",
+        "split-mount.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k: digest(reports / k)
+        for k in ["light-drive-evolved.json.gz", "split-drive.json.gz", "split-mount.json.gz"]
+    }
+    scripts = rebuild_digests("""
+        atompile.angle_tolerance
+        atompile.brake
+        atompile.common_drive
+        atompile.drive_balance
+        atompile.light_drive
+        atompile.load_tables
+        atompile.loaded_gears
+        atompile.prepared_feedback
+        atompile.shaft_spacing
+        atompile.shaft_trials
+        atompile.split_drive
+        atompile.split_mount
+        atompile.split_tolerance
+        atompile.start_angle
+        atompile.startup_readings
+        atompile.tooth_launches
+        nanollm.gears.beam
+        nanollm.gears.dynamics
+        nanollm.gears.parts
+        nanollm.workshop.common_drive
+        nanollm.workshop.elastic_archive
+        nanollm.workshop.indexed_archive
+        nanollm.workshop.light_archive
+        nanollm.workshop.limit_rows
+        nanollm.workshop.prepared_feedback
+        nanollm.workshop.reading_archive
+        nanollm.workshop.shaft_archive
+    """)
+    proof = read(reports / "split-tolerance-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/mount_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/split-tolerance.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong split-tolerance sources or run identity")
+
+    from atompile import split_tolerance as study
+
+    d = {k: read(paths[v + ".json"]) for k, v in study.PLANS.items()}
+    pins = {k: sources[v + ".json"] for k, v in study.PLANS.items()}
+    panel = study.require(d, pins)
+    for k in study.RAW:
+        if raw[study.PLANS[k] + ".json.gz"] != d[k]["archive"]:
+            raise ValueError("Changed raw startup or continuation record")
+    kept = {k: len(v["complete"]) for k, v in panel["scores"].items()}
+    grades = [v["results"][a] for v in panel["scores"].values() for a in study.mount.PROFILES]
+    if proof != dict(
+        **base,
+        dataset=receipt["sha256"],
+        counts=study.COUNT,
+        launches=512,
+        poses=96,
+        measured_intervals=1536,
+        kept=kept,
+        decision=panel["decision"],
+        passed=sum(v["passing"] for v in grades),
+        disagreed=sum(len(v["disagreements"]) for v in grades),
+    ):
+        raise ValueError("Changed steps, start keys or shaft decision")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -8018,6 +8114,7 @@ def index(root, reports):
         "split-gears": read(reports / "split-gears-dataset.json"),
         "brake-tolerance": read(reports / "brake-tolerance-dataset.json"),
         "event-results": read(reports / "event-results-dataset.json"),
+        "split-tolerance": read(reports / "split-tolerance-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -8210,6 +8307,9 @@ def index(root, reports):
         root / "brake-tolerance", reports, records["brake-tolerance"], out["brake-tolerance"]
     )
     event_results(root / "event-results", reports, records["event-results"], out["event-results"])
+    split_tolerance(
+        root / "split-tolerance", reports, records["split-tolerance"], out["split-tolerance"]
+    )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

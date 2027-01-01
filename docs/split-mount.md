@@ -43,6 +43,8 @@ The switch in motor startup mattered more here than the interior edit. With full
 
 The [measurement report](../reports/split-mount.json) includes the paired counts, per-step outcomes and comparison with immediate torque. Repeating the 384 new integrations in reverse order reproduced every record. An independent pass over the [motor records](../reports/split-mount.json.gz) and 128 nominal integrations reproduced all accepted starts and the mean credited work. Each of the two new traversals used 387,072,000 integration steps. These related simulations cannot establish a continuous tolerance range.
 
+[Finer Mount](finer-mount.md) follows the three changes of grade by adding a 0.625 fs step to every feedback case.
+
 ## Reproduce the comparison
 
 The [runner](../scripts/workshop/split_mount.py) verifies the earlier signed tests and both sets of nominal drive data. The [scorer](../src/atompile/split_mount.py) retains each launch identity and the failures on each integration grid. The two new traversals reverse the order of wheels, settings, starts and directions on the same Spark. Each has 384 new integrations with at most 387,072,000 time steps.
@@ -62,7 +64,7 @@ With the two output files already present, use `python "$job" check --sha256 "$S
 
 ## Replay a drive at three spacings
 
-The motion tables will follow the repeated comparison. The [reader](../src/atompile/split_tolerance.py) and tests are in this checkout.
+[Download Split Tolerance](https://huggingface.co/datasets/nicktitterton/atompile/tree/split-tolerance) to replay the measured drives and inspect the exact rotors with the [reader](../src/atompile/split_tolerance.py). The verified archive manifest SHA-256 is [`2b61a5f8cf3a8ff12860ee2556aa3b61ff53e3669bc1b9dedd2f845c8ccce598`](https://huggingface.co/datasets/nicktitterton/atompile/blob/7fb98618fa763d7c4b247b4aaa24a0740865885e/manifest.json).
 
 Each of the two followers starts at 16 positions in each direction. The first three settings use the same controller with three different shaft spacings. The fourth uses the central spacing with full torque from the beginning. **Each test starts from rest.** A paired start must work at both time steps. The small table keeps full torque separate from the three controlled starts.
 

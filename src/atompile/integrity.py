@@ -40,6 +40,7 @@ SUPPLEMENTS = (
     "split-gears",
     "brake-tolerance",
     "event-results",
+    "split-tolerance",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",

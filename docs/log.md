@@ -6919,3 +6919,7 @@ The Split Tolerance archive passed two full checks from the original records and
 ## 2027-01-01 · Follow the split wheel to 0.625 fs
 
 [Finer Mount](finer-mount.md) keeps every feedback start from Split Tolerance and adds one grid at half the shorter step. The primary measure is the lead in signed starts over all nine step and spacing combinations. The new scorer recovered all 384 earlier grades and credits. On the Spark the runner matched four old motor records exactly, including the reverse opening that changed grade. Focused checks passed 37 with one awaiting the new run. These controls used the earlier 5 and 1.25 fs steps.
+
+## 2027-01-01 · Replay both drawings at all three placements
+
+Published [Split Tolerance](https://huggingface.co/datasets/nicktitterton/atompile/tree/split-tolerance) with 17 verified archive files and 5,307,671 bytes. Anonymous reads recovered the start counts, reconstructed 512 signed starts from the atom tables and reproduced the scores on the complete copy. The Spark verified all 6,630 files in 116 supplemental releases and passed all 70 focused checks.
