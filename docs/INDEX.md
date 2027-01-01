@@ -38,6 +38,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | Study | What the new experiment checks |
 | --- | --- |
 | [Answer the nine public tasks](direct-events.md) | Can the trained attention adapters select better edits from ordinary prompts without their task-specific scoring rules? Compare GPT-OSS, its tuned players and Inkling. |
+| [Why did the same adapters repair 67 gears and 193 gears?](edit-readout.md) | Change the question format, voting, subtraction of the frozen scores and the historical estimate one step at a time. |
 | [Two patterns at a stronger brake](crossed-gears.md) | Hold the mounting at 81.5 Å and compare three interiors with two tooth patterns each. [Gear Service](gear-service.md) joins the signed and rotating tests to twelve earlier drawings. |
 | [Cut Walk](cut-walk.md) | Change one cut at a time at the same mass. Does feedback help a designer improve the best wheel in three exchanges? |
 | [Five Brake Design](five-brake-design.md) | Fill two missing teeth. Which starts survive five brake settings and how much useful work reaches the follower? |

@@ -6863,3 +6863,7 @@ The [gallery builder](../scripts/build_gallery.py) now includes all 37 pages. It
 ## 2027-01-01 · A single download opens 37 local pages
 
 [Machines under load](https://github.com/NTitterton/atompile/releases/download/gallery-machines-20270101/gallery.zip) bundles the galleries, measured replays and model comparisons. The two builds of [the public source](https://github.com/NTitterton/atompile/tree/b681cc0e7393511316bb44123f050bcb664b9875) matched. The anonymous ZIP and checksum downloads matched locally. ZIP SHA-256 `d7dbf7b3834527a9763ce5938ed16fb7d8ff2cdf2b38d2a776a011e520c05907`. The stable release remains 1.0.0.
+
+## 2027-01-01 · Separate the model correction from the historical estimate
+
+The [edit comparison](edit-readout.md) uses the public scores and the original One Inspection runs. The endpoints of 67 and 193 repairs and the 203 wins for history alone are already known. Fix all five rules, three training stages and 2,047 wrong assignments per case before computing the intermediate results. The Spark passed 50 tests. The archive test awaits the measured file.

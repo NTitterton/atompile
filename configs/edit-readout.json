@@ -1,0 +1,43 @@
+{
+  "version": "edit-readout-1",
+  "question": "Which choices in converting GPT-OSS-120B scores into repairs reproduce the gap between the public and specialized Inspect Design systems?",
+  "scope": "Retrospective. Both endpoints and the historical control are known on all 2048 drafts. Use only the archived scores, with no fitting, new queries or selection of a favored aggregation rule. The frozen prompts differ in both wording and output tokens.",
+  "sources": {
+    "reports/direct-events.json": "fd7353e74ace3efc559c9b82033997decd2748744bbad0752401fcae6bb0d08c",
+    "reports/one-inspection.json": "aef34aca1f5cb2b45e338dd69c5ab153b4c41cfe7296b974b1b9b6b8d280c83b",
+    "scripts/workshop/first_check.py": "56490d7d0622cd18eec30fd00ee21059008bb8d94042b129ea3b7854abd3fb54",
+    "src/atompile/direct_players.py": "7c85434992f02661772ac56d228fdcbbc7d3c7f921ae69ae4865d675001fc849",
+    "src/atompile/direct_events.py": "536e8e60b4de38d88d3f8a5f540bc3ea5b9bd31b7dc308404c259b42b2448a68",
+    "src/atompile/direct_grades.py": "4d90b4836f168521279cb065ab62432d7b68f86ee192ab50b2231f4c83974691",
+    "src/atompile/repair_orders.py": "6559bbe2cb4e09df5316b434f65e1113df9b99ac4a584e5c54adf07abe6d2b07",
+    "examples/benchmark/one_sweep.py": "9300d2f9dcb3ceb154a699bfa57261a777e55ca1fd0ae4584caf73a039e0f720",
+    "reports/inspection-choices.json": "a687923f13855808480fd729414ccb7e58f67f63a2d2d167b8d32d27ba364edc"
+  },
+  "drawings": 2048,
+  "moves": 48,
+  "seeds": [
+    2731503,
+    2731504,
+    2731505
+  ],
+  "phases": [
+    "supervised",
+    "fixed",
+    "league"
+  ],
+  "formats": [
+    "public",
+    "inspection"
+  ],
+  "policies": [
+    "vote",
+    "mean",
+    "difference",
+    "bounded",
+    "combined"
+  ],
+  "control": "Choose the highest original margin history score without any model adjustment.",
+  "transform": "Use the existing GPT-OSS rules on identical legal edits. Vote on three raw maxima with ties broken by the first seed. Average raw logits. Average the change from the frozen logits after float32 subtraction. Center each seed's change across 48 options, apply tanh and average log probabilities without and with the original history term. Use float64 after subtraction. All score ties go to the first move.",
+  "diagnostic": "For every nonzero circular shift of the table of bounded corrections, add each row to a different draft's unshifted historical estimate. Report the count of wins for every shift, together with the unshifted count. These are descriptive controls. Consecutive shifts reuse the same data.",
+  "outputs": "Verify public, specialized and control decisions exactly against their published submissions. Count strict wins, drafts with lost starts, net recovered starts, edit distribution and paired outcomes versus history. Preserve every action and all shifted totals."
+}
