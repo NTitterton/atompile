@@ -109,6 +109,43 @@ done
 
 For fresh outputs run `draw` before `validate` and `record` before `verify`. For either evaluation split change `train` to `test` or `repeat` and pass the SHA-256 of the committed model choices with `--vote`. Here `repeat` in the split position means the repeating-rim family. As a phase it means the second traversal.
 
+## What the training wheels survived
+
+The two traversals of all 240 training batches agreed. Each included 19,660,800 interpolated trajectories at 20 fs. Keep the **3,932,160 wheel and start combinations** as the denominator when comparing the five settings. There are 2,206,168 that pass at every setting, or 56.11%. A wheel kept a median of 72 of its 128 starts. Counts ranged from 52 to 88.
+
+| Brake in pN nm | Passes at this load | Misses here that pass all four others |
+| ---: | ---: | ---: |
+| 650 | 2,634,378 | 456,105 |
+| 787.5 | 2,974,270 | 160,257 |
+| 925 | 3,237,787 | 55,956 |
+| 1,062.5 | 3,405,673 | 10,454 |
+| 1,200 | 3,432,365 | 4,524 |
+
+Testing only at 925 pN nm would give credit to **1,031,619** starts that missed somewhere else. Even both endpoints together leave **286,709** starts that fail at least one interior load. The aggregate pass count rises with load, but a particular launch can move in either direction. Between 1,062.5 and 1,200 pN nm, 70,691 starts newly passed and 43,999 newly failed.
+
+The [training report](../reports/brake-training.json) and [compressed records](../reports/brake-training.json.gz) give each drawing’s five masks, energy sums for its surviving starts and a digest of the unrounded trace. The following check reads only the training archive in this checkout.
+
+```python
+from hashlib import sha256
+from pathlib import Path
+import gzip
+import json
+from functools import reduce
+from operator import and_
+
+packed = Path("reports/brake-training.json.gz").read_bytes()
+assert sha256(packed).hexdigest() == "ccc3d661fe29a40f8c051b454963a8ddb6995a024af3e4ff1a3217ece754c722"
+robust = endpoints = center = 0
+for wheel, (flags, energy, trace) in json.loads(gzip.decompress(packed)):
+    bits = [int(x, 16) for x in flags]
+    robust += reduce(and_, bits).bit_count()
+    endpoints += (bits[0] & bits[4]).bit_count()
+    center += bits[2].bit_count()
+assert (robust, center - robust, endpoints - robust) == (2206168, 1031619, 286709)
+```
+
+The highest screening score and the highest start count went to `3111310013111003`, with 88 starts and a score of 0.453124. That drawing belongs to training and has no special place in either evaluation panel. This coarse screen is useful for generating practice problems. It cannot verify direct contact at finer time steps.
+
 ## Separate a learned choice from a search
 
 The [selection rule](../src/atompile/brake_transfer.py) counts a double change when exactly two digits of the repeating rim become nonzero. Each such rim occurs in just one question on the repeating panel. Its orientation matters. The 48 single changes and the original gear also appear on those ballots but cannot enter the 24-place engineering shortlist. The learned proposal may be any one of the 1,129 drawings, including the original gear.

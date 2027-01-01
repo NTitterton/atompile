@@ -178,6 +178,8 @@ On the [first four repair questions](docs/neighbor-repairs.md#did-direct-forces-
 
 ## Motion, mounting and load
 
+**Checking both end loads would miss 286,709 failures in between.** [Five Brakes](docs/five-brake-design.md#what-the-training-wheels-survived) repeated 19,660,800 simulated trajectories across 30,720 training wheels. Of 3,932,160 wheel and start combinations, 56.11% worked at every load in the 20 fs screen.
+
 **The split wheel kept 30 of 32 starts at three spacings.** Its parent kept 28. [Split Mount](docs/split-mount.md#two-additional-starts-across-all-three-spacings) found four gains and two losses. The advantage depends on time resolution. The wheels tied at 5 fs. With full torque applied immediately, each kept the same 16 starts at the chosen spacing.
 
 **Sliding the follower recovered three of 16 reserved launches.** The [axial search](docs/axial-search.md#did-it-work-at-the-odd-positions) improved a prepared pair that passed none. All successes were forward. No start survived both ±0.5° setup changes and the nominal test at both timesteps.

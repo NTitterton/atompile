@@ -6923,3 +6923,7 @@ The Split Tolerance archive passed two full checks from the original records and
 ## 2027-01-01 · Replay both drawings at all three placements
 
 Published [Split Tolerance](https://huggingface.co/datasets/nicktitterton/atompile/tree/split-tolerance) with 17 verified archive files and 5,307,671 bytes. Anonymous reads recovered the start counts, reconstructed 512 signed starts from the atom tables and reproduced the scores on the complete copy. The Spark verified all 6,630 files in 116 supplemental releases and passed all 70 focused checks.
+
+## 2027-01-01 · Five load settings rule out a million more starts than the middle alone
+
+The 240 [training batches](five-brake-design.md#what-the-training-wheels-survived) reproduced all 19,660,800 trajectories on the second traversal. An independent integer recount on the Spark recovered all 2,206,168 starts that passed every load, the two best scores and the five load counts. Both endpoints together would accept 286,709 failures in the interior. Expanded the local checker’s byte allowance only for this 43,593,089-byte payload with its compressed and expanded digests pinned. All 46 checks passed. Evaluation outcomes remain unopened.
