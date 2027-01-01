@@ -43,6 +43,29 @@ Bids are in pN nm. Zero is an abstention. All nine individual trained forecaster
 
 The two GPT-OSS traversals agreed on all 34,048 scores. We replayed all 26 direct and 18 probability submissions in the checkout, the released wheel and the standalone AtomBench archive. A contestant with the earlier measured response has extra information and is listed separately.
 
+## Who earned the most torque?
+
+**Self-play tied logistic regression at 750 pN nm per drawing.** Both bought the same safety margin. Each promised 1,000 on three drawings and abstained on Original. Those three bids cleared all eight tests. Both players left 160 pN nm across the four drawings, or 40 per drawing, below the best available total.
+
+| Bidder | Mean credit in pN nm | Failed bids | Abstentions | Mean squared error ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| Self-play | 750 | 0 | 1 | 0.15077 |
+| Fixed opponent | 750 | 0 | 1 | 0.14751 |
+| Supervised | 750 | 0 | 1 | 0.18914 |
+| Logistic regression | 750 | 0 | 1 | **0.13050** |
+| Original GPT-OSS | 0 | 0 | 4 | 0.35027 |
+| Training pass frequency | 0 | 4 | 0 | 0.14972 |
+| Always bid 1,050 | 787.5 | 1 | 0 | No forecast |
+| Earlier measurements available | 790 | 0 | 1 | 0 |
+
+The best constant in hindsight earned nearly the maximum despite a failed bid on Original. A failed bid costs its credit but incurs no additional penalty. Risk and mean credit tell different stories here.
+
+**The strongest clue was a previous measurement.** Scaling the earlier 1,070 twists in proportion to torque and checking the earlier recovery flags predicted all 224 binary outcomes, including the 33 failures. It earned the maximum possible mean of 790. That player had already seen an actual response on each sign of each wheel. The four drawings are familiar and the range of new loads is narrow. The test says little about forecasting an unseen gear.
+
+Of the learned forecasts, logistic regression had the smallest squared error. The self-play inspector selected signs on which its partner had expected squared error 0.17990, up from 0.15077 for a uniformly selected sign. The inspector tests where the forecasts are weak and cannot change the submitted bids.
+
+The [complete scores](../reports/torque-bids.json) include every seed. We independently reconstructed the 26 bid sets and 18 sets of probabilities from the [saved predictions](../reports/torque-bids-choices.json) and [force grades](../reports/tested-torque.json). The checkout, 1.0 wheel and standalone archive all gave the same result using the current exercise.
+
 ## Try it with AtomBench
 
 The [exercise](../examples/benchmark/torque_bids.py) works in a checkout with Python 3.11 or later. The released wheel and standalone AtomBench archive can also supply the imports. Give each competitor the exported questions alone.
@@ -67,7 +90,7 @@ Keep the two tracks separate. In **direct**, a question shows seven rows of esti
 
 Use one JSON object per line, with the exact fields shown. Missing, repeated or invalid responses earn zero for that drawing, even when abstention would have been correct. The forecast track charges the maximum squared error on each missing or invalid sign panel. Unknown IDs and unreadable lines are counted separately. Keep files within 4 MiB, 4,096 lines and 4,096 bytes per response.
 
-Once the results are posted, use the following commands. The replays of direct bids repackage existing decisions so the two scorers can be compared. They do not represent a second round of model queries.
+Use the following commands to score your file or replay a submitted player. The replays of direct bids repackage existing decisions so the two scorers can be compared. They do not represent a second round of model queries.
 
 ```sh
 python "$game" score direct my-bids.jsonl

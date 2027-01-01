@@ -6759,3 +6759,7 @@ Two traversals of [Tested Torque](tested-torque.md#which-wheel-carried-the-large
 ## 2027-01-01 · Light Machines is available for download
 
 The [public tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/light-machines) passed an anonymous download and replay on the Spark. Our first readback script looked in the geometry module for the scorer. Using the separate light_replay module reproduced all ten audited results without changes to the data. The public research index now covers 81 datasets and 29 model supplements.
+
+## 2027-01-01 · The two primary bidders tied at 750 pN nm
+
+The [four-gear bidding test](torque-bids.md#who-earned-the-most-torque) earned 750 pN nm apiece for self-play and logistic regression. Their squared errors were 0.15077 and 0.13050. Using earlier measurements, the physical control predicted all 191 passes and 33 failures. Three software entry points reproduced the grades. The Spark passed 133 related tests.

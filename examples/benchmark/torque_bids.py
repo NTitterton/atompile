@@ -19,6 +19,9 @@ from atompile.practice import parse
 ROOT = Path(__file__).resolve().parents[2] / "reports"
 PINS = {
     "torque-bids-questions": "243f7c3841a67a26a23a559be0e7aac1e06ac22ce18ffb84d3f9c332ed4158e1",
+    "torque-bids-choices": "e50f1c3d33afae4153f7076b6595f477874aafcf5436df0f859e5aacf91407c4",
+    "tested-torque": "33c4618c1abaad7fce987817dd67cc88917a417db9179cc333b4f631097c2db4",
+    "torque-bids": "a423bcd038366a6f878c7ea8e786acfd508770855c8fb10b2084009bd985d251",
 }
 RULE = "9872a7f96e86b9792df721c9780aee0032a00706e4e1ee9e8462ee43197ca6a1"
 SCHEDULE = "49fc9ec3d8615a930b2908398fffcbbf381d4fc90e248d68aecd0542348160a8"
