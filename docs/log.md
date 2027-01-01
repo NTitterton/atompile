@@ -6887,3 +6887,7 @@ The [Split Tolerance reader](split-mount.md#replay-a-drive-at-three-spacings) an
 ## 2027-01-01 · Separate the choice of tooth positions from the choice of cuts
 
 The [matched comparison](matched-cuts.md) will swap a player’s answers among the four drawings with the same two missing teeth. It uses all 480 random test questions, keeping duplicate answers and ties. The main Five Brake Design comparison and measurements are unchanged. The new protocol was fixed while the training simulation was running, before fitting either role.
+
+## 2027-01-01 · Verify that switching two answers changes the intended draft
+
+The [standard Python exercise](matched-cuts.md#check-your-own-submission) and NumPy check agreed on a fabricated reward table with 480 fixed test drawings and all 20,000 randomized assignments. The assignment checks also cover all 256 ways of choosing among four toy actions. On the Spark, 37 tests passed and four await the original training and evaluation records. We did not evaluate the actual gears.

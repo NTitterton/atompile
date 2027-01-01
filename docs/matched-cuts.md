@@ -30,3 +30,18 @@ The middle 95% of those shuffled scores describes the sensitivity to reassigning
 * For each of the 12 inspectors, **hold the self-play designer’s answer on the target fixed**. Change which opening the inspector challenges. Measure how much better the best possible edit would do there than the actual designer’s choice. Larger differences mean the inspector located more costly mistakes.
 * Check the constant answers and the rule that depends only on the two missing positions. All three must score exactly zero change, even if they score well in absolute terms.
 * Leave out the repeating wheel. It has only one question at each pair of sites.
+
+## Check your own submission
+
+The [comparison script](../examples/benchmark/matched_cuts.py) takes the same 480 designer responses as [Two Cuts](../examples/benchmark/README.md#two-cuts), optionally with one opening from your inspector on each drawing. Use only the random `test` split. The script needs the test outcomes and their published digests to assign scores. Those are pending.
+
+```sh
+PYTHONPATH=src python examples/benchmark/matched_cuts.py designs.jsonl --inspector checks.jsonl
+```
+
+* `design` reports mean credit. `starts` measures robust starts per wheel out of 128. `inspection` measures the regret exposed by the supplied checks against the supplied designs. For the original comparison all inspectors face the same self-play designer.
+* `own` scores each answer on its intended drawing. `other` averages its three alternatives. `difference` gives the signed gap in the same units.
+* `varied_pairs` counts the groups with at least two distinct choices. `higher`, `lower` and `equal` compare the assignment totals on 120 groups. `wins`, `losses` and `ties` count the 1,440 individual comparisons.
+* `shuffled` gives the random reference for the designer, including fixed points. We record the exact expectation and the counts relative to the original score. The interval uses the 500th and 19,500th smallest sums among 20,000 draws.
+
+The script runs with standard Python. A [second implementation](../scripts/workshop/matched_cuts.py) checks the individual scores, links them to the primary result and sums the random assignments by column in both orders. In the synthetic test, a constant player gives exactly zero difference. A player given the correct one of four disjoint good actions earns 105 more robust starts per wheel than its three alternatives. These checks use invented payoffs for testing only.
