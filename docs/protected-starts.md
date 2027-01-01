@@ -158,7 +158,7 @@ Even requiring a win at each timestep separately can mislead. Four self-play edi
 
 Of the 52 self-play repairs with a common gain and no losses, 32 also qualified for the combined estimate on the same drawing. Self-play alone won on 20 and the estimate alone on 25. The gap was **−0.24 percentage points** with a paired 95% interval of −0.88 to +0.39. The initial advantage for the estimate weakened. Neither method has a clear advantage on this check.
 
-The [two simulations](../reports/protected-steps.json) disagreed on 20,325 of 946,688 matched starts (2.15%) across 7,396 distinct drawings. Each repair depends on 128 such starts before and after the edit. Our [saved launch masks](../reports/protected-steps.json.gz) reproduced all four counts in a separate set-based recount. Neither step size establishes the exact trajectory.
+The [two simulations](../reports/protected-steps.json) disagreed on 20,325 of 946,688 matched starts (2.15%) across 7,396 distinct drawings. Each repair depends on 128 such starts before and after the edit. Our [saved launch masks](../reports/protected-steps.json.gz) reproduced all four counts in a separate set-based recount. Neither step size establishes the exact trajectory. The [sensitivity study](repair-sensitivity.md) varies the grid, inertia and integration step independently on the 229 unique wins by the estimate or protected self-play.
 
 ## What changed with direct contact forces?
 

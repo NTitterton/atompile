@@ -5953,3 +5953,7 @@ The 37,446,753-byte research archive covers the 512 training gears, 2,048 new dr
 ## 2027-01-01 · Download Preserve Repairs without a login
 
 The [public research branch](https://huggingface.co/datasets/nicktitterton/atompile/tree/preserve-repairs) now has an immutable copy and a CC BY 4.0 card retaining the CAD notice. The Spark checked both revisions, fetched the questions alone in 779,680 bytes and replayed all 23 splits from a fresh anonymous download without Torch. All three documented CPU commands worked. The combined index verifies 99 research archives, including 73 datasets. The offline guide covers 1,010 configuration and split combinations. All 97 checks passed.
+
+## 2027-01-01 · Test the three solver changes separately
+
+The estimate and self-play designer made 229 distinct winning edits on 219 drafts. Of those, 49 still won at 5 fs and 48 at 1.25 fs. The [comparison](repair-sensitivity.md) fixes eight combinations for all 448 drawings and requires the two historical endpoints to match. Compare losses, reversals and each setting’s average contribution over the six possible orders of changes. Seventeen tests passed and one needs both sweeps.

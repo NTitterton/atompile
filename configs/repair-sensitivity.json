@@ -1,0 +1,54 @@
+{
+  "version": "repair-sensitivity-1",
+  "question": "Which numerical setting most changes a repair verdict when we carry an accepted edit from the 20 fs screen to the 5 fs check?",
+  "status": "Follow-up on known Preserve winners. No selection by differences between the settings.",
+  "sources": {
+    "preserve-repairs-dataset.json": "60f46cb9ce3e3a59baf966beb9b90989ef9339c08804e2f7b2d0325ae8772d85",
+    "protected-starts.json": "8f50dc4e51c5f44beb73582e0844a2e48e427eca41b2f566a7a1e126786890d5",
+    "protected-steps.json": "799b3de109c9cfc90e19ce2973196e152128061213bebedfac28accf962da64c"
+  },
+  "choices": [
+    "prior",
+    "league"
+  ],
+  "selection": "All observed-input strict wins by either of the two primary policies at 20 fs. Pool by the identities of the original and proposed drawing. Count a shared edit once.",
+  "expected": {
+    "drafts": 219,
+    "proposals": 229,
+    "drawings": 448,
+    "prior": 185,
+    "league": 152,
+    "shared": 108,
+    "original_steps": 49
+  },
+  "bits": [
+    "contact_grid",
+    "inertia",
+    "step"
+  ],
+  "settings": {
+    "contact_grid": [
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "inertia": [
+      "moments",
+      "assembled"
+    ],
+    "step": [
+      20,
+      5
+    ]
+  },
+  "definitions": "Read bits left to right. 000 is the original screen. 111 is the finer 5 fs test. All 128 launches are attempted per drawing per combination.",
+  "primary": "Count how many of the 229 accepted proposals stop winning after each individual change, with the other two settings fixed at 000.",
+  "other": "Keep every order of the three changes. For each order count wins lost and regained on each edge, then average the signed losses per factor over all six orders. Report by method and for the pooled sample. Compare startup masks directly and separately check the existing 1.25 fs results.",
+  "sampling": "Exhaustive over the defined accepted proposals. No new generations, no counterfactual performance claims on the population of gears.",
+  "checks": "Reproduce the original 000 and 111 masks, reserve bits and trace digests. Repeat in reverse order across drawings, settings and opening codes. Compare all eight outcomes per gear before grading."
+}
