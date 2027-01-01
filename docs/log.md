@@ -6975,3 +6975,7 @@ Added [sequential design](eight-moves.md#reproduce-decisions) and independent or
 ## 2027-01-01 · Eight Moves simulation and paired scores
 
 Verified all 11,520 historical control launches in each order across the three step sizes. Pinned the [joint score and simulation procedure](eight-moves.md#reproduce-the-blind-simulation-test) before any model paths or new outcomes. The Spark passed 57 tests with one older test awaiting fine-screen nominations.
+
+## 2027-01-01 · Eight Moves engineering comparison
+
+Published the [direct procedure](eight-moves.md#reproduce-the-search-after-the-blind-test) before new trajectories. Verified the scorer on 2,560 archived launches for Uniform and an irregular wheel. The Spark passed 46 focused checks. One older check awaits the Two Cuts direct results.

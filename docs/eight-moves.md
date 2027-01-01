@@ -97,3 +97,19 @@ With archived results present, the `check` phase of `eight_fields.py` uses the c
 The logs distinguish all 7,800 coarse scoring requests and 1,080 fine requests from the number of distinct balanced wheels requiring simulations. The history count uses the same exclusion set as the sampling procedure. Each distinct wheel is simulated again even if it occurs in that history. All references to the same wheel on the same grid share one measurement per traversal.
 
 [Scoring code](../src/atompile/eight_results.py) splits the exact difference into credit on starts both rims served, plus gains and losses on the rest. It reports the number of times a win becomes a loss under refinement and keeps ties separate. Use the integer difference over all 120 cases divided by 30,720,000,000 for the mean score gap on the joint test. The resampling implementation uses NumPy `default_rng(270101852)` and integer draws in `[0, 8)` in sample, partition and slot order.
+
+## Reproduce the search after the blind test
+
+Use the published result SHA-256 as `finalists`. The [direct contact runner](../scripts/workshop/eight_finals.py) verifies the result and reconstructs both selections before starting work.
+
+```sh
+for phase in measure repeat record verify check
+do
+    python scripts/workshop/eight_finals.py "$phase" --root "$contact_work" \
+        --workers 4 --finalists "$finalists" || exit 1
+done
+```
+
+A nomination can be any balanced drawing among that player's 120 final choices. If both players pick the same drawing, measure it once per traversal and give both the same result. If a player picks the repeating reference, measure it again and require the old result. If no terminal drawing is balanced for a player, record a failure for that player.
+
+There are 1,280 integrations per distinct selection per traversal. Each of 16 openings has two drives, four starting conditions, five loads and two time steps. The control is the earlier set of 1,280 measurements on Uniform. To beat it a design has to improve the count of robust starts at **each** step and on the intersection of steps, and improve the useful fraction of supplied work on the shared robust starts on **both** grids. We tested the complete selection reader against the repeating gear and an irregular control using their 2,560 archived integrations.
