@@ -1,0 +1,72 @@
+{
+  "dataset": "a3d3c26a8ab2467fcb92dc1b358cadd0ff0db38176d438c823feef03d99b8362",
+  "counts": {
+    "answers": {
+      "inspect_design": 28672,
+      "inspect_test": 28672,
+      "preserve": 28672,
+      "sign_forecast": 10976,
+      "sign_inspect": 10976,
+      "support_load": 8960,
+      "support_repair": 8960,
+      "torque_bid": 56,
+      "torque_forecast": 392
+    },
+    "scores": {
+      "inspect_design": 14,
+      "inspect_test": 14,
+      "preserve": 14,
+      "sign_forecast": 14,
+      "sign_inspect": 14,
+      "support_load": 14,
+      "support_repair": 14,
+      "torque_bid": 14,
+      "torque_forecast": 14
+    }
+  },
+  "package": "2166069ab7ac9b40df4ee3ded1c05a591da0096bf6923ddbbc3093fe2a0d041d",
+  "sources": {
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af",
+    "extension-questions.json": "dcaebea4f6718693ca6d6e9d8ae41ee6f7a3f94f77ba311d0a9dfc8a18304577",
+    "rules-direct-events.json": "515f532bc592b725bf29ebd7284c1a5116786908b16dda5744ba71a6c0ffecd9",
+    "direct-events.json": "fd7353e74ace3efc559c9b82033997decd2748744bbad0752401fcae6bb0d08c",
+    "direct-prompts.json": "ff3da972f73e64ef73bc8389e3d41b5337cfef5748b5f00cfcb8dcdb514fe17e",
+    "direct-gpt-oss.json": "41129c5a7ed0ce2c17d67db2dbbfe20daa54c163a4b73dfb96f50a9f6ba5c223",
+    "direct-inkling.json": "64bf76b4bc533f42d442a82de16164839c617e1fbbdb1f6b580e2702899cf86d"
+  },
+  "scripts": {
+    "atompile.event_prompts": "a7676f855660de868009d84095f48536d135163e80d7e280790187addc6edc0d",
+    "atombench.files": "6807fa80c3e5b30115082fa904b442e8f8d16a3fd8fd479ad510ab8e93d69307",
+    "atombench.launch": "b38c2e69b9cc02446688642dcc62af838a4505afa13648f1f91a87915b4cbaa7",
+    "atombench.transfer": "4d4f39c289ec834f7b102dfe3a37b31628ea045009863ffc146640f5479e57c9",
+    "atompile.practice": "909b6f02353315ee1e1fb46e26107edf67b0896f0bcf7d10a7c4e1e10d5939a4",
+    "atompile.practice_tables": "ea9d8ee01a72a2f2f000594f27c8f555f88aab3d3fe79887ec3e5d32f01c4739",
+    "atompile.guide": "d30d378350e8c8400634037ad753f8caba623e1fa1e1f56a12b87f58f62b21cf",
+    "atompile.snapshot": "c91f04f91b9d04f4b620919d85dd33e271a7ba83588d8927601721de740c955b",
+    "atompile.tables": "625383ab2920c901f98778b4e5228d6b24c35b8e0a7b4d59478f5eefd89d88be",
+    "nanollm.workshop.event_archive": "68a1f188b7ad4e09072e0aba2931677e870c7693cb84825ba0f377bdee8f1d63",
+    "atompile.event_results": "8424cc0bcc006b931b39a31fc03c15d2e8ebe92532d58ee62a9b60ba72e6c12f",
+    "atompile.direct_events": "536e8e60b4de38d88d3f8a5f540bc3ea5b9bd31b7dc308404c259b42b2448a68",
+    "atompile.direct_grades": "4d90b4836f168521279cb065ab62432d7b68f86ee192ab50b2231f4c83974691",
+    "atompile.direct_players": "7c85434992f02661772ac56d228fdcbbc7d3c7f921ae69ae4865d675001fc849"
+  },
+  "raw": {
+    "direct-gpt-oss.json.gz": "5d6bafe66e792eee84c59bb7ecf72fd199bd065f790bcf797f0a5514ecce4ce8",
+    "direct-inkling.json.gz": "79b2a25e625ec97118bf837c7c84a9574f30b258e235228c014243ac5a79bdbc"
+  },
+  "packets": 126,
+  "replies": 126336,
+  "ensembles": 27072,
+  "primary": {
+    "drafts": 2048,
+    "moved": 201,
+    "common": 63,
+    "neither": 1973,
+    "gained": 4,
+    "lost": 8,
+    "net": -4,
+    "two_sided": 0.3876953125
+  }
+}

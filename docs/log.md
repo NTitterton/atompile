@@ -6843,3 +6843,7 @@ After both archives were fixed, both scoring passes reproduced the same [nine-ev
 ## 2027-01-01 · Compare any two model submissions offline
 
 The [offline comparison](../examples/benchmark/README.md#compare-two-players-offline) contains 126 measured scores and all 4,096 design decisions per player. Two independent renders produced the same 1,090,758 bytes. With networking disabled, the Spark browser checked 392 ordered comparisons across two design tasks, both draft exports, score downloads and 12 layout widths. The public files passed 72 targeted tests.
+
+## 2027-01-01 · Archive the constrained decisions
+
+The public questions are separate from this [answer archive](direct-events.md#compare-single-answers). The Spark produced matching summaries across two audits of 126,336 replies, 27,072 of them ensemble responses. Each of the 126 submissions reproduced its recorded SHA-256. The 29 files total 13,808,443 bytes. The reader and event checks passed 77 tests.
