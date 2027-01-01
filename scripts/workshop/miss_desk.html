@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Pick a sequence of eight loads on an atomic gear and stop on the first miss. A standalone AtomBench exercise.">
+<title>First Miss · AtomBench</title>
+<style>
+:root {
+ --ink:#13253c;--muted:#465b6a;--paper:#faf9f4;--line:#c5ccc9;--blue:#173eb8;--navy:#102440;
+ --soft:#e6edfc;--fine:#eef0ec;--gold:#ffd377;--yes:#166252;--no:#9f3618;
+ --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--serif:"Iowan Old Style",Georgia,"Liberation Serif",serif;
+ --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ font:17px/1.46 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink);
+ background:var(--paper);-webkit-text-size-adjust:100%;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,figure,dl,dd,ol,ul,pre{margin:0}
+p{color:var(--muted);max-width:67ch}
+body{padding:0 clamp(.75rem,4vw,5rem);margin:auto;max-width:1500px}
+strong{font-weight:620}
+button,select,input{font:inherit;color:inherit;touch-action:manipulation}
+button,select,label[for=upload],summary{cursor:pointer}
+button{background:none;border:0;padding:0;line-height:1.28;font-weight:550}
+button:disabled{opacity:.39;cursor:default}
+button:hover:not(:disabled),summary:hover,a:hover{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+select{background:var(--paper);padding:.37rem 1.5rem .37rem .52rem;min-height:42px;border:1px solid #839196;border-radius:5px;max-width:100%}
+h1,h2,h3{font:400 2.1rem/1.07 var(--serif);letter-spacing:-.037em}
+h1{font-size:clamp(3rem,5.3vw,5rem);line-height:.97}
+h2{font-size:clamp(1.68rem,2.2vw,2.05rem)}
+h3{font-size:1.55rem}
+a{color:inherit;text-underline-offset:3px}
+nav,.lead,.switch,.toolbar,.action,.key,.capt,.mast,.split,.figurehead,.stage-info,.row-end,.rule,.boxhead{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+nav,.lead,.toolbar,.action,.key,.capt,.mast,.figurehead,.stage-info,.boxhead,.split,.row-end,.rule{justify-content:space-between}
+nav{padding:.9rem 0 .77rem;border-bottom:1px solid var(--ink)}
+.brand{font-weight:710;letter-spacing:-.04em;font-size:1.12rem;display:flex;align-items:center;gap:.5rem}
+.brand svg{width:27px;height:27px}
+.kicker,.micro,.figurehead,.ticks,dt,.barlabel{font:500 .705rem/1.35 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.kicker{color:var(--blue)}
+.micro{color:var(--muted);font-size:.67rem}
+.lead{align-items:end;margin:1.28rem 0 1.34rem;gap:.7rem}
+.lead p{max-width:58ch;font-size:1.02rem;padding-bottom:.08rem}
+.lead p strong{color:var(--ink)}
+.toolbar{padding:.66rem 0 .72rem;border-block:1px solid var(--line);gap:.7rem 1rem}
+.switch{gap:.38rem;min-width:0}
+.switch label,.preset label{font-size:.84rem;color:var(--muted);margin-right:.15rem}
+.switch select{font:500 .86rem/1.3 var(--mono);width:16.3rem;min-width:0;flex:1}
+.swap,.icon{display:grid;place-items:center;min-width:42px;min-height:42px;color:var(--blue);border-radius:5px}
+.swap{border:1px solid var(--line);font-size:1.15rem}
+.swap:hover,.icon:hover:not(:disabled){background:var(--soft)}
+.button{font-size:.86rem;padding:.54rem .87rem;border:1px solid #87979e;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;gap:.38rem;text-align:center;min-height:42px}
+.primary{color:#fff;background:var(--blue);border-color:var(--blue)}
+.primary:hover:not(:disabled){color:#fff;background:#102e95}
+.icon svg,.button svg{height:1.1rem;width:1.1rem}
+.under{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;font-size:.82rem}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(495px,1.03fr);gap:clamp(1.2rem,3vw,3rem);margin:1.3rem 0 1.5rem}
+.work>*{min-width:0}
+.figurehead{background:var(--navy);color:#dfeaff;padding:1rem 1.1rem .1rem;border-radius:9px 9px 0 0}
+.figurehead strong{color:var(--gold)}
+.figurehead span{text-transform:none;letter-spacing:.02em}
+.frame{background:var(--navy);position:relative}
+canvas{display:block;width:100%;height:auto;aspect-ratio:1.15;max-height:530px}
+.stage-info{padding:.2rem 1rem .8rem;color:#dfeaff;background:var(--navy);border-radius:0 0 9px 9px;font-size:.79rem}
+#scale{display:inline-flex;align-items:center;gap:.45rem;font:500 .74rem var(--mono)}
+#bar{height:6px;border:1px solid currentColor;border-bottom:0;display:inline-block;width:2rem}
+.capt{margin-top:.76rem;align-items:start;font-size:.85rem;gap:.4rem 1.3rem}
+.capt span{display:block}
+#mass{font-weight:620}
+#d1{margin-top:.47rem;font-size:.85rem}
+.boxhead{align-items:center;margin:0 0 .56rem}
+.rule{font-size:.805rem;color:var(--muted);padding:.35rem 0 .55rem}
+#editstate{font-size:.78rem}
+#preset{flex:1;width:0;min-width:0;font-size:.89rem}
+.preset{display:flex;align-items:center;gap:.44rem}
+.competitors{border-top:1px solid var(--line);padding-top:.94rem;display:grid;grid-template-columns:1fr 1fr;gap:.72rem;margin:.86rem 0}
+.competitors dt{color:var(--muted);margin-bottom:.15rem}
+.competitors dd{font-weight:590;font-size:.95rem}
+.competitors dd b{font:600 1.07rem/1.18 var(--mono)}
+.list{display:grid;grid-template-columns:1.28rem minmax(4rem,1.4fr) minmax(3rem,1.1fr) minmax(3rem,1.1fr) minmax(4.3rem,1.15fr) 88px;column-gap:.42rem;align-items:center;padding:0 .35rem 0 .56rem;border-bottom:1px solid var(--line)}
+#rows{padding:0;list-style:none}
+#rows .list{min-height:48px;font-size:.92rem;font-family:var(--mono)}
+.tags{font-size:.735rem;color:var(--muted);line-height:1.15;min-height:40px;border-bottom:1px solid var(--ink)}
+.tags span:last-child{text-align:center}
+.blind .real{display:none}
+.blind .list{grid-template-columns:1.28rem minmax(4rem,1.4fr) minmax(3rem,1.1fr) minmax(3rem,1.2fr) 88px;padding-right:.33rem}
+.blind .chance{padding-right:.75rem}
+.item{cursor:default}
+.num,.reading,.chance,.real{text-align:right}
+.num{color:var(--muted);font-size:.8rem;text-align:left}
+.item.active{background:var(--soft)}
+ @media(max-width:480px){
+  #rows .chance{font-size:.743rem;letter-spacing:-.032em}
+ }
+ @media(pointer:coarse) and (max-width:480px){
+   #game .list{grid-template-columns:.8rem minmax(44px,1.15fr) minmax(48px,1fr) minmax(44px,1fr) minmax(42px,1fr) 88px}
+   #game.blind .list{grid-template-columns:.8rem minmax(46px,1.15fr) minmax(49px,1fr) minmax(54px,1.08fr) 88px}
+ }
+ @media(pointer:coarse) and (max-width:350px){
+   #game .list{grid-template-columns:0 minmax(44px,1.1fr) minmax(48px,1fr) minmax(44px,1fr) minmax(41px,1fr) 88px}
+   #game.blind .list{grid-template-columns:0 minmax(46px,1.1fr) minmax(49px,1fr) minmax(54px,1.08fr) 88px}
+   .pick[aria-pressed=true] span{display:none}
+ }
+.item.first{box-shadow:inset 3px 0 var(--blue)}
+.pick{display:inline-flex;text-align:left;gap:.3rem;align-items:center;justify-content:flex-start;font-weight:600;color:var(--blue);height:44px;white-space:nowrap;font-size:.98rem}
+.pick[aria-pressed=true] span::before{content:"◆";font-size:.65rem;margin-right:.05rem}
+.reading.out{color:var(--no);font-weight:600}
+.reading.out:before{content:"×";font:600 .74rem var(--sans);margin-right:.1rem}
+.real{color:var(--muted);font-size:.76rem}
+.real.fault{color:var(--no);font-weight:600}
+.real.ok{color:var(--yes)}
+.motion{display:flex;justify-content:center}
+.icon{min-width:42px;height:44px;padding:0}
+.action{padding-top:.77rem;gap:.66rem}
+.action #apply{flex:1}
+#feedback,#policy-note,#breakdown,.fine{font-size:.85rem}
+#feedback,#policy-note{margin-top:.7rem}
+#feedback{color:var(--ink);line-height:1.45}
+.section{border-top:1px solid var(--ink);padding:1.35rem 0}
+.compare{display:grid;grid-template-columns: 1fr 1fr;gap:2rem;align-items:start}
+.compare h2{margin-bottom:.6rem}
+.compare p{margin-top:.5rem}
+#totals{font-size:.9rem;width:100%;border-collapse:collapse}
+#totals td,#totals th{font-weight:400;padding:.42rem .28rem;border-bottom:1px solid var(--line);text-align:right}
+#totals th:first-child{text-align:left}
+#totals thead th{font-size:.78rem;color:var(--muted)}
+#totals tbody tr:first-child{font-weight:600;background:var(--soft)}
+#totals tbody tr:first-child th{font-weight:600}
+.toggle{display:flex;align-items:center;gap:.4rem;font-size:.86rem;color:var(--ink);margin-top:.46rem;min-height:44px}
+.toggle input{width:1.15rem;height:1.15rem;accent-color:var(--blue)}
+.dl{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.67rem}
+#io{margin-top:.42rem;font-size:.83rem}
+#io.bad{color:var(--no)}
+#upload{max-width:100%;font-size:.8rem}
+.how{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.6rem;align-items:start}
+.how h3{margin:0 0 .4rem}
+.how p{font-size:.9rem}
+details{font-size:.82rem;color:var(--muted)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.74rem/1.5 var(--mono);margin-top:.6rem}
+footer{padding:1.02rem 0 1.8rem;border-top:1px solid var(--line)}
+footer p{font-size:.78rem}
+footer .split{gap:.6rem}
+@media(max-width:1120px){
+ .work{grid-template-columns:minmax(0,1fr) minmax(450px,1.1fr)}
+ .lead p{max-width:50ch}
+}
+@media(max-width:925px){
+ .lead{display:block}.lead p{max-width:67ch;margin-top:.74rem}
+ .work{grid-template-columns:1fr;margin-top:1rem}
+ .work figure{max-width:680px;width:100%;margin:auto}
+ canvas{aspect-ratio:1.47;max-height:440px}
+ .how{grid-template-columns:1fr 1fr}
+ .toolbar{gap:.55rem}
+}
+@media(max-width:730px){
+ :root{font-size:16px}
+ .how,.compare{grid-template-columns:1fr;gap:1.13rem}
+ .switch{width:100%}
+ .toolbar .button{width:100%}
+ .toolbar{padding:.58rem 0}
+ .lead{margin:.9rem 0 .86rem}
+ .lead p{font-size:.93rem;line-height:1.38}
+ canvas{aspect-ratio:1.14}
+ .work{gap:1.04rem}
+ .tags{font-size:.7rem}
+ .section{padding:1rem 0}
+}
+@media(max-width:480px){
+ .switch label{display:none}
+ nav{padding:.7rem 0}
+ .kicker{font-size:.66rem;letter-spacing:.06em}
+ .figurehead{padding:.86rem .7rem 0;font-size:.67rem}
+ .stage-info{padding:.18rem .74rem .75rem}
+ .stage-info,.capt{font-size:.78rem}
+ .switch select,.preset select{font-size:16px;padding-right:.4rem}
+ .switch select{font-family:var(--sans)}
+ .blind .list{grid-template-columns:1.01rem minmax(46px,1.15fr) minmax(49px,1fr) minmax(54px,1.08fr) 88px;padding-right:.04rem}
+ .blind .chance{padding-right:.24rem}
+ .list{grid-template-columns:1.02rem minmax(46px,1.12fr) minmax(53px,1fr) minmax(47px,1fr) minmax(46px,1fr) 80px;column-gap:.1rem;padding:0 .04rem 0 .4rem}
+ #rows .list{font-size:.79rem}
+ .pick{font-size:.86rem;gap:.09rem}
+ .icon{min-width:40px}
+ .tags{font-size:.665rem}
+ .real{font-size:.7rem}
+ .tags span:nth-child(4){letter-spacing:-.022em}
+ .reading.out:before{display:none}
+ .action{gap:.36rem}
+ .action .button{font-size:.81rem;padding:.45rem .62rem}
+ .lead h1{font-size:2.8rem}
+}
+@media(max-width:350px){
+ .list{grid-template-columns:0 minmax(43px,1.1fr) minmax(49px,1fr) minmax(42px,1fr) minmax(43px,1fr) 80px;column-gap:.08rem;padding-left:.25rem}
+ .num{visibility:hidden}
+ .blind .list{grid-template-columns:0 minmax(46px,1.1fr) minmax(49px,1fr) minmax(53px,1.08fr) 88px}
+ .tags span:nth-child(4){font-size:.66rem}
+ .real{font-size:.68rem}
+ .preset label{font-size:.76rem}
+ .action .button{font-size:.78rem}
+ .micro{letter-spacing:.02em}
+}
+@media(pointer:coarse){.icon,.swap{min-width:44px;min-height:44px}.icon{flex:1}.motion{margin-inline:0}.pick{min-width:44px}}
+</style>
+</head>
+<body>
+<nav aria-label="Exercise">
+ <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="16" cy="16" r="3" fill="currentColor"/><path d="M16 3 27 10v12l-11 7-11-7V10ZM16 16V3m0 13 11 6M16 16 5 22"/></svg>AtomBench</div>
+ <span class="kicker" id="stage">Load ordering</span>
+</nav>
+<main id="game" hidden>
+ <div class="lead">
+  <h1>First Miss</h1>
+  <p>A gear has to pass eight tests. <strong>Which would you run first?</strong> Put likely misses at the top. Stop at the first miss or after eight passes.</p>
+ </div>
+ <div class="toolbar">
+  <div class="switch">
+   <label for="wheel">Wheel</label>
+   <button type="button" class="swap" id="previous" aria-label="Previous wheel">←</button>
+   <select id="wheel" aria-label="Choose a wheel"></select>
+   <button type="button" class="swap" id="next" aria-label="Next wheel">→</button>
+  </div>
+  <button type="button" class="button" id="differ">Next disagreement</button>
+ </div>
+
+ <div class="work">
+  <figure>
+   <div class="figurehead"><strong id="pair">Pair</strong><span>1,070 pN nm</span></div>
+   <div class="frame"><canvas id="rotor" width="840" height="840" role="img">Carbon atoms under load are highlighted in gold. The hub stays fixed.</canvas></div>
+   <div class="stage-info"><span id="site">Force sites</span><span id="scale"><i id="bar"></i>1 nm</span></div>
+   <figcaption class="capt"><span id="mass"></span> <span id="drops"></span></figcaption>
+   <p id="d1">Gold marks the carbon atoms sharing the load on two opposite rim sectors. Arrows show the torque direction. The hub is clamped.</p>
+   <dl class="competitors">
+    <div><dt>Spring first</dt><dd id="springFirst"></dd></div>
+    <div><dt>Self-play first</dt><dd id="modelFirst"></dd></div>
+   </dl>
+   <p id="breakdown"></p>
+  </figure>
+  <section aria-labelledby="label">
+   <div class="boxhead"><h2 id="label">Your test order</h2><span class="micro" id="position"></span></div>
+   <div class="preset"><label for="preset">Start from</label><select id="preset"></select></div>
+   <div class="rule"><span>Choose a load to inspect it.</span><button id="reset" type="button" class="under">Restore order</button></div>
+   <div class="list tags" aria-hidden="true">
+    <span class="num">#</span><span>Load</span><span class="reading">Spring<br>mdeg</span><span class="chance">Self-play<br>pass</span><span class="real">Test</span><span>Move</span>
+   </div>
+   <ol id="rows" aria-label="Eight tests in order"></ol>
+   <div class="action">
+    <button type="button" class="button" id="top">Move to first</button>
+    <button type="button" id="apply" class="button primary">Next wheel →</button>
+   </div>
+   <p id="feedback" role="status"></p>
+   <p id="policy-note"></p>
+  </section>
+ </div>
+
+ <section class="section compare" aria-labelledby="panel-title">
+  <div>
+   <h2 id="panel-title">The full field</h2>
+   <p id="context"></p>
+   <div id="replay" hidden>
+    <label class="toggle"><input id="skip" type="checkbox">Keep testing after an invalid result</label>
+    <table id="totals">
+     <thead><tr><th scope="col">Order</th><th scope="col">Tests here</th><th scope="col">All 196</th></tr></thead>
+     <tbody></tbody>
+    </table>
+    <p class="fine" id="difference"></p>
+   </div>
+   <p class="fine" id="editstate"></p>
+  </div>
+  <div>
+   <h2>Take your order with you</h2>
+   <p class="fine">Save a complete AtomBench submission. Your edits stay with each starting rule until you close the page. Unedited wheels use the selected rule.</p>
+   <div class="dl"><button type="button" id="download" class="button primary">
+   <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5"/></svg>Save all 196 orders</button>
+   <button type="button" id="open" class="button">Load JSONL</button>
+   <input type="file" accept=".jsonl,.ndjson,application/x-ndjson" id="upload" aria-label="Import all test orders" hidden></div>
+   <p class="fine" id="io" role="status"></p>
+  </div>
+ </section>
+
+ <section class="section how" aria-label="How to read the tests">
+  <div><h3>What counts?</h3><p>Every sign starts at rest. A valid load must twist by 20 to 40 millidegrees in the applied direction, including the limits, and recover on release. A miss on the eighth attempt costs as much as a pass.</p></div>
+  <div><h3>What does AI see?</h3><p>The GPT-OSS-120B forecaster sees mass, torque and spring estimates. Its pass chances average the three self-play runs. The spring rule tries the smallest margin to the band first. A negative margin means the estimate lies outside.</p></div>
+  <div><h3>What can fail?</h3><p>An invalid solve cannot certify a gear. By default it stops the test order. That alone cannot prove the drawing is defective. Counts measure tests, without estimating time or energy saved.</p></div>
+ </section>
+</main>
+<p id="problem" role="alert" hidden></p>
+<noscript>Open this file with JavaScript enabled to load the drawings and set your test order.</noscript>
+<footer>
+ <div class="split">
+  <p>Modified H16 gears from Tom Moore’s Diamond Machine Parts. Unloaded follower positions rounded to 0.01 Å.</p>
+  <a href="https://github.com/NTitterton/atompile/blob/main/docs/first-miss.md" class="under">Experiment notes ↗</a>
+ </div>
+ <details><summary>Data and credits</summary><pre id="license"></pre></details>
+</footer>
+<script type="application/json" id="source">__MISS_PANEL__</script>
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const put=(id,t)=>{$(id).textContent=t;};
+const elem=(kind,cls,txt)=>{
+ const n=document.createElement(kind);
+ if(cls)n.className=cls;
+ if(txt!==undefined)n.textContent=txt;
+ return n;
+};
+const {cases,orders,different,signs,rotor,answers,notice}=JSON.parse($("source").textContent);
+const ready=!!answers;
+const labels={
+ "margin":"Spring margin", "league":"GPT-OSS · self-play", "supervised":"GPT-OSS · supervised",
+ "fixed":"GPT-OSS · fixed opponent", "base":"GPT-OSS · base", "canonical":"Numerical order",
+ "logistic":"Logistic regression", "soft-band":"Soft band", "in-band":"Within band",
+ "majority-frequency":"Training frequency", "history-ranks":"Historical ranks",
+ "history-signs":"Historical signs","cuts-signs":"Earlier cuts · signs","cuts-ranks":"Earlier cuts · ranks"
+};
+const fmt=(v,n=0)=>v.toLocaleString("en-US",{minimumFractionDigits:n,maximumFractionDigits:n});
+const title=j=>signs[j][0]+"–"+signs[j][1]+(j%2?" −":" +");
+const spoken=j=>"sectors "+signs[j][0]+" and "+signs[j][1]+(j%2?", clockwise":", counterclockwise");
+const valid=o=>Array.isArray(o)&&o.length===8&&o.every(i=>Number.isInteger(i)&&i>=0&&i<8)&&new Set(o).size===8;
+const code=i=>cases[i].name.split("-").slice(1).join(" · ");
+const identify=i=>cases[i].id.slice(5)+" / "+cases[i].name.split("-").slice(1).join("·");
+const drafts=new Map();
+let index=1,base="margin",selection=0,revealed=false,skip=false,uploads=0;
+const active=()=>drafts.get(base);
+const schedule=i=>active().get(i)||orders[base][i];
+const chance=(i,j)=>fmt(cases[i].prob[j]*100,2)+"%";
+const tilt=j=>j%2?"clockwise":"counterclockwise";
+const outside=u=>u<20000||u>40000;
+const directory=new Map(cases.map((q,i)=>[q.id,i]));
+const canvas=$("rotor"),ctx=canvas.getContext("2d");
+const sprites=new Map();
+function sphere(kind,level){
+ const key=kind+"."+level;
+ if(!sprites.has(key)){
+   const c=elem("canvas");
+   c.width=32;c.height=32;
+   const g=c.getContext("2d");
+   const [hue,sat,lum]=({gold:[37,99,45],hub:[176,41,31],hydrogen:[213,34,60],carbon:[218,45,33]})[kind];
+   const gradient=g.createRadialGradient(11,8,1,14,15,18);
+   const tone=lum+level*2.3;
+   const color=delta=>"hsl("+hue+" "+sat+"% "+Math.min(tone+delta,99)+"%)";
+   gradient.addColorStop(0,color(39));gradient.addColorStop(.35,color(19));
+   gradient.addColorStop(.73,color(1));gradient.addColorStop(1,color(-13));
+   g.beginPath();g.arc(16,16,15.7,0,2*Math.PI);g.fillStyle=gradient;g.fill();
+   sprites.set(key,c);
+ }
+ return sprites.get(key);
+}
+let pending=0,cached=-1,points=[];
+function show(){
+ pending=0;
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ if(!w||!h)return;
+ const dpi=Math.max(1.75,Math.min(devicePixelRatio||1,2.35));
+ canvas.width=Math.round(w*dpi);canvas.height=Math.round(h*dpi);
+ ctx.setTransform(dpi,0,0,dpi,0,0);
+ const dim=Math.min(w,h),cx=w/2,cy=h/2;
+ const radius=dim*.480;
+ const s=radius/6650;
+ if(cached!==index){
+    const d=rotor.parts[index],omit=new Set(d.drop);
+    points=rotor.parent.filter((_,k)=>!omit.has(k)).concat(d.extra);
+    if(points.length!==d.atoms)throw Error("Missing atom");
+    points.sort((a,b)=>a[2]-b[2]);
+    cached=index;
+ }
+ const sector=Math.floor(selection/2);
+ const step=Math.PI/4;
+ const pt=(angle,r)=>[cx+r*Math.cos(angle),cy-r*Math.sin(angle)];
+ const hot=k=>k===sector||k===sector+4;
+ const text=dim<340?12:14;
+ let count=0;
+ for(const [x,y,z,t,k] of points){
+    const size=(t===6?105:77)*s;
+    const depth=Math.min(9,Math.max(0,Math.floor(4+z/480)));
+    const kind=hot(k)?"gold":k===8?"hub":t===1?"hydrogen":"carbon";
+    if(hot(k))count++;
+    ctx.drawImage(sphere(kind,depth),cx+s*x-size,cy-s*y-size,2*size,2*size);
+ }
+ ctx.lineCap="round";ctx.lineJoin="round";
+ for(let k=0;k<8;k++){
+    const a=(k+.5)*step;
+    const reverse=selection%2?1:-1;
+    const r=radius*.891;
+    const end=a-reverse*.30;
+    const col=hot(k)?"#ffce69":"#7493af";
+    ctx.beginPath();
+    ctx.arc(cx,cy,r,-a-reverse*.30,-end,reverse<0);
+    ctx.strokeStyle=col;ctx.lineWidth=hot(k)?2.7:1;
+    ctx.stroke();
+    if(hot(k)){
+       const pos=pt(end,r);
+       const angle=-end+reverse*Math.PI/2;
+       const edge=dim>370?10:8;
+       ctx.beginPath();ctx.moveTo(...pos);
+       for(const side of [1,-1]){
+          ctx.lineTo(pos[0]-edge*Math.cos(angle+side*.51),pos[1]-edge*Math.sin(angle+side*.51));
+       }
+       ctx.fillStyle=col;ctx.closePath();ctx.fill();
+    }
+    ctx.font=(hot(k)?"600 ":"400 ")+text+"px sans-serif";
+    ctx.fillStyle=hot(k)?col:"#cbdbec";
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText(k,...pt(a,radius*.975));
+ }
+ put("site",fmt(count)+" loaded carbons");
+ $("bar").style.width=s*1000+"px";
+ put("pair",title(selection)+" · "+tilt(selection));
+ canvas.setAttribute("aria-label","Face view of follower "+cases[index].id+", "+fmt(points.length)+
+   " atoms. "+fmt(count)+" loaded carbon atoms across "+spoken(selection)+". Teal hub carbon atoms are clamped.");
+}
+function paint(){if(!pending)pending=requestAnimationFrame(show);}
+const reasons={pass:"Pass",low:"Low",high:"High",invalid:"Invalid",return:"Return",unknown:"Open"};
+const trace=(i,order)=>{
+ const row=answers.reasons[i];
+ for(let n=0;n<8;n++){
+    const j=order[n],why=row[j];
+    if(why!=="pass"&&!(skip&&why==="invalid"))return {cost:n+1,at:j,why};
+ }
+ return {cost:8,at:null,why:row.includes("invalid")?"unknown":"pass"};
+};
+const plural=n=>n===1?"test":"tests";
+const moved=()=>active().size+" edited · "+fmt(cases.length-active().size)+" unchanged";
+function summary(){
+ put("editstate",moved()+" for this starting rule.");
+ const reveal=ready&&revealed;
+ $("replay").hidden=!reveal;
+ if(!reveal){
+    put("context",ready?"Replay the full order on this wheel to see test counts here and across all 196 wheels.":"This exercise contains no test results. Choose your order now and score the saved file with the separate results edition.");
+    return;
+ }
+ const items=[["Your order",schedule],["Spring",i=>orders.margin[i]],["Self-play",i=>orders.league[i]]];
+ const body=$("totals").tBodies[0];
+ body.replaceChildren();
+ const cost=items.map(([title,f])=>{
+    const here=trace(index,f(index));
+    const total=cases.reduce((a,_,i)=>a+trace(i,f(i)).cost,0);
+    const tr=elem("tr"),name=elem("th","",title);name.scope="row";
+    tr.append(name,elem("td","",here.cost),elem("td","",fmt(total)));body.append(tr);return total;
+ });
+ const diff=cost[1]-cost[0];
+ put("difference",diff===0?"Your total matches the spring rule.":"Your order takes "+fmt(Math.abs(diff))+
+  (diff>0?" fewer ":" more ")+plural(Math.abs(diff))+" than the spring rule.");
+ put("context",skip?"Only resolved misses stop the schedule. A wheel with an invalid result and no confirmed miss stays open.":"An invalid result counts as a miss. A full scan would take 1,568 tests.");
+}
+function info(){
+ const q=cases[index],order=schedule(index);
+ const pos=order.indexOf(selection),delta=Math.min(q.estimate[selection]-20000,40000-q.estimate[selection]);
+ const place=pos===0?"First":("No. "+(pos+1));
+ const f=title(selection);
+ if(!ready||!revealed){
+    put("feedback",place+" · "+f+" has a spring margin of "+fmt(delta/1000,3)+
+        " mdeg. "+(delta<0?"The estimate is outside the band.":"The estimate is within the band."));
+    return;
+ }
+ const traceHere=trace(index,order),r=answers.readings[index][selection];
+ const end=traceHere.at===null?(traceHere.why==="pass"?"All eight pass":"Decision open"):
+      "Stop at "+title(traceHere.at)+" ("+reasons[traceHere.why].toLowerCase()+")";
+ const detail=r.valid?fmt(r.along_mdeg,4)+" mdeg, "+(r.returns?"recovered":"missed recovery"):r.status+" load, cannot certify";
+ put("feedback",end+" after "+traceHere.cost+" "+plural(traceHere.cost)+". "+f+" · "+detail+
+    (pos>=traceHere.cost?". This test comes after the stop.":"."));
+}
+function focusSign(j){
+ selection=j;
+ for(const item of $("rows").children){
+    const active=Number(item.dataset.sign)===j;
+    item.classList.toggle("active",active);
+    item.querySelector(".pick").setAttribute("aria-pressed",active);
+ }
+ $("top").disabled=schedule(index)[0]===j;
+ info();paint();
+}
+function move(j,to,kind){
+ const next=[...schedule(index)];
+ next.splice(next.indexOf(j),1);
+ next.splice(to,0,j);
+ if(orders[base][index].every((v,i)=>next[i]===v))active().delete(index);
+ else active().set(index,next);
+ selection=j;
+ draw();
+ const row=$("rows").children[to];
+ const target=row.querySelector("."+kind);
+ (target&&!target.disabled?target:row.querySelector(".pick")).focus({preventScroll:true});
+}
+function shift(j,n,sign){
+ const forward=sign>0;
+ const name=forward?"down":"up",to=n+sign;
+ const b=elem("button","icon "+name);
+ b.disabled=to<0||to>=8;
+ b.type="button";
+ b.setAttribute("aria-label","Move "+spoken(j)+" "+name);
+ const icon=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ icon.setAttribute("aria-hidden","true");icon.setAttribute("viewBox","0 0 24 24");
+ const line=document.createElementNS(icon.namespaceURI,"path");
+ line.setAttribute("d",forward?"m5 9 7 7 7-7":"m5 15 7-7 7 7");
+ line.setAttribute("fill","none");line.setAttribute("stroke","currentColor");line.setAttribute("stroke-width","2");
+ icon.append(line);b.append(icon);
+ b.onclick=()=>move(j,to,name);
+ return b;
+}
+function results(j,tag){
+ const r=elem("span","real","—");
+ if(ready&&revealed){
+    const why=answers.reasons[index][j];
+    r.textContent=reasons[why];
+    r.classList.add(why==="pass"?"ok":"fault");
+    r.setAttribute("aria-label",tag+" result "+reasons[why]);
+ }else r.setAttribute("aria-label","Unrevealed");
+ return r;
+}
+function draw(){
+ const q=cases[index],order=schedule(index);
+ $("wheel").value=String(index);
+ put("position",q.id+" · "+(index+1)+" of "+cases.length);
+ put("mass",fmt(q.mass/1000,3)+" Da per pair");
+ put("drops","Cuts "+code(index));
+ const a=orders.margin[index][0],b=orders.league[index][0];
+ put("springFirst",title(a)+" · "+fmt(q.estimate[a]/1000,3)+" mdeg");
+ put("modelFirst",title(b)+" · "+chance(index,b)+" pass");
+ const same=a===b?"Both start with the same load.":"Here they disagree on the first load.";
+ put("breakdown",same+" The two rules start differently on 3 of 196 wheels.");
+ const location=different.indexOf(index);
+ put("differ",location<0?"See the 3 disagreements":"Next disagreement · "+(location+1)+" of 3");
+ $("reset").disabled=!active().has(index);
+ $("rows").replaceChildren();
+ order.forEach((j,n)=>{
+   const u=q.estimate[j];
+   const item=elem("li","list item"+(n===0?" first":""));
+   item.dataset.sign=j;
+   const pick=elem("button","pick",title(j));
+   pick.append(elem("span"));
+   pick.setAttribute("aria-label","Inspect "+spoken(j)+", position "+(n+1));
+   pick.type="button";pick.onclick=()=>focusSign(j);
+   const reading=elem("span","reading"+(outside(u)?" out":""),fmt(u/1000,3));
+   reading.setAttribute("aria-label","Spring "+fmt(u/1000,3)+" millidegrees, "+(outside(u)?"out of band":"in range"));
+   const prob=elem("span","chance",chance(index,j));
+   prob.setAttribute("aria-label",chance(index,j)+" self-play pass chance");
+   const motion=elem("div","motion");motion.append(shift(j,n,-1),shift(j,n,1));
+   item.append(elem("span","num",n+1),pick,reading,prob,results(j,title(j)),motion);
+   $("rows").append(item);
+ });
+ put("apply",ready&&!revealed?"Replay tests":"Next wheel →");
+ put("policy-note",ready&&revealed?"The table includes all eight independent simulations, even after your stopping point.":"Chances always come from the self-play forecaster. Spring estimates outside 20–40 mdeg are marked.");
+ focusSign(selection);summary();
+}
+function begin(i){
+ index=(i+cases.length)%cases.length;
+ selection=schedule(index)[0];revealed=false;draw();
+}
+function switchPolicy(key){
+ base=key;
+ if(!drafts.has(base))drafts.set(base,new Map());
+ $("preset").value=base;
+ begin(index);
+}
+function download(){
+ let text="";
+ cases.forEach((q,i)=>{text+=JSON.stringify({id:q.id,order:schedule(i)})+"\n";});
+ const blob=new Blob([text],{type:"application/x-ndjson"});
+ const link=elem("a");
+ link.href=URL.createObjectURL(blob);
+ link.download="first-miss-"+base+".jsonl";
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1700);
+ $("io").className="fine";
+ put("io","Exported 196 complete orders. "+moved()+".");
+}
+function load(text){
+ if(text.length>4194304)throw Error();
+ const lines=text.replace(/\r\n/g,"\n").replace(/\n$/,"").split("\n");
+ if(lines.length!==cases.length)throw Error();
+ const values=Array(cases.length);
+ for(const line of lines){
+    if(line.length>4096||line.includes("\\")||(line.match(/:/g)||[]).length!==2)throw Error();
+    const obj=JSON.parse(line);
+    const i=directory.get(obj.id);
+    if(i===undefined||values[i]||Object.keys(obj).sort().join(",")!=="id,order"||!valid(obj.order))throw Error();
+    if(!/\[\s*[0-7](?:\s*,\s*[0-7]){7}\s*\]/.test(line))throw Error();
+    values[i]=obj.order;
+ }
+ return values;
+}
+async function read(){
+ const file=$("upload").files[0];
+ if(!file)return;
+ $("upload").value="";
+ try{
+    if(file.size>4194304)throw Error();
+    const table=load(new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer()));
+    const key="file-"+(++uploads);
+    orders[key]=table;
+    $("preset").add(new Option("Imported order "+uploads,key));
+    switchPolicy(key);
+    $("io").className="fine";
+    put("io","Loaded all 196 orders as Imported order "+uploads+". Your other edits are still available.");
+ }catch{
+    $("io").className="fine bad";put("io","File rejected. Use exactly one valid JSON line for each of the 196 wheels.");
+ }
+}
+function setup(){
+ if(cases.length!==196||orders.margin.length!==196||Object.keys(orders).length!==35||
+    Object.values(orders).some(a=>a.length!==196||!a.every(valid))||rotor.parts.length!==196)throw Error("Incomplete schedules");
+ $("game").classList.toggle("blind",!ready);
+ put("stage",ready?"Simulation replay":"Blind exercise");
+ put("license","Modified drawings derived from S8 and H16. Project code under MIT. Original measurements and forecasts under CC BY 4.0.\n\n"+notice);
+ for(const [i] of cases.entries())$("wheel").add(new Option(identify(i),String(i)));
+ const names=Object.keys(labels);
+ const modes=names.concat(Object.keys(orders).filter(k=>!names.includes(k)));
+ for(const key of modes){
+    if(!Object.hasOwn(orders,key))throw Error("Unknown method "+key);
+    const [stage,seed]=key.replace("inspect-","").split("-");
+    const task=key.startsWith("inspect-")?"Inspector":"AI";
+    const method=stage==="league"?"self-play":stage;
+    const name=task+" · "+method+(seed?" · "+seed:"");
+    $("preset").add(new Option(labels[key]||name,key));
+ }
+ $("previous").onclick=()=>begin(index-1);
+ $("next").onclick=()=>begin(index+1);
+ $("wheel").onchange=()=>begin(Number($("wheel").value));
+ $("differ").onclick=()=>begin(different.find(i=>i>index)??different[0]);
+ $("preset").onchange=()=>switchPolicy($("preset").value);
+ $("reset").onclick=()=>{active().delete(index);selection=schedule(index)[0];draw();};
+ $("top").onclick=()=>move(selection,0,"pick");
+ $("apply").onclick=()=>{
+    if(ready&&!revealed){revealed=true;draw();}
+    else begin(index+1);
+ };
+ $("skip").onchange=()=>{skip=$("skip").checked;draw();};
+ $("download").onclick=download;
+ $("upload").onchange=read;
+ $("open").onclick=()=>$("upload").click();
+ window.addEventListener("resize",paint);
+ $("game").hidden=false;
+ const key=location.hash.slice(1);
+ if(directory.has(key))index=directory.get(key);
+ switchPolicy("margin");
+}
+try{setup();}catch(err){
+ $("game").hidden=true;$("problem").hidden=false;
+ put("problem","Unable to load the drawing or schedules. Please open a fresh copy of First Miss.");
+ console.error(err);
+}
+})();
+</script>
+</body>
+</html>

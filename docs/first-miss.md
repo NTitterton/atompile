@@ -108,3 +108,23 @@ Give the competitor only `questions.jsonl` and optionally `practice.jsonl`. Resp
 Use all eight indices once per line. Duplicate, missing or extra answers invalidate the submission. The validator checks format without opening the force data. Keep the printed SHA-256 digest with the submission. The example baseline uses only the spring margins.
 
 After publication of the observations, run `score my-orders.jsonl`, `replay league` or `verify` in place of `validate margin.jsonl`. Check `study.all.tests` for the total number of attempts and `study.all.against_margin.saved` for the primary comparison. `saved` directly under `all` means the difference from always using all eight tests. The `valid_only` results require a valid failure to stop.
+
+## Pick the first test on a wheel
+
+[Save First Miss](https://raw.githubusercontent.com/NTitterton/atompile/main/examples/benchmark/first-miss.html) as an HTML file, or open [the local copy](../examples/benchmark/first-miss.html). It works offline. The page includes all 196 drawings and the 35 published schedules. There are no outcomes in this edition. To evaluate a new model without hints, use the exported questions above. This exercise shows competitors’ choices and an extra view of the atoms.
+
+1. Start on **miss-001**, a wheel with cuts 02, 03, 04 and 07. The spring rule puts 2–6 + first. Its estimate of 42.902 millidegrees is 2.902 above the upper limit.
+2. Select **3–7 +**. The two gold arcs now mark different sectors. The GPT-OSS self-play ensemble gives this sign a 5.17% chance of passing, just below the 5.22% it gives 2–6 +. Move 3–7 + to first, then try the arrow buttons to choose the rest of the order.
+3. Choose **Next disagreement** to visit miss-051 and miss-195. These three cases are the only disagreements on the first test. Use **Start from** to compare the full order with another player. Each starting rule keeps its own edits while the file is open.
+4. Select **Save all 196 orders**. Unchanged wheels keep their chosen policy. Load a saved file with **Load JSONL**. Each import creates a new starting rule. To reproduce the filename below, select **Spring margin** again before saving.
+
+The gold atoms are the carbon sites that receive tangential force. In the original follower frame, sectors span 45° counterclockwise from the positive x-axis, starting with sector 0. The two sectors share the axial torque equally. The drawing uses the [same site assignments as the experiment](../src/atompile/free_states.py) before rounding for display. The picture shows the unloaded coordinates, with atom centers rounded to 0.01 Å. It omits the driver included in the mass.
+
+```sh
+export PYTHONPATH=.:src
+python examples/benchmark/first_miss.py validate first-miss-margin.jsonl
+python scripts/workshop/miss_desk.py
+python scripts/check_miss_desk.py
+```
+
+The [builder](../scripts/workshop/miss_desk.py) verifies the frozen orders, the carbon cuts, the local atom arrays, the applied fields and the [page receipt](../reports/miss-desk.json). The [browser test](../scripts/check_miss_desk.py) requires Playwright and Chromium. It compares every preset with the portable scorer. On the blind page it exercises a separate synthetic set of outcomes in memory, including a miss at the eighth attempt.

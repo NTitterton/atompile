@@ -6303,3 +6303,7 @@ The Spark finished the 18 adapters in 105 minutes. Across 180 paired updates on 
 ## 2027-01-01 · Keep the load history with every bid
 
 The Torque Levels reader checked all 24 prior paths on the Spark. The same wheel passed four trials from Original and six from Shifted at 1,070 pN nm. The starting coordinates differ by more than 0.01 Å at 1,228 of 10,095 atoms. A Parquet replay kept all 34,048 saved scores and the 32 public tasks byte for byte. It exercised the missing trials with deliberate stops only in memory. The Spark passed 137 tests and skipped five awaiting results. The new load levels have no outcomes in this checkpoint.
+
+## 2027-01-01 · Which test would you run first?
+
+The offline First Miss exercise includes all 196 verified drawings and 6,860 frozen orders without the new outcomes. Only three first choices differ between spring margin and the self-play ensemble. Chromium reproduced the 35 canonical submissions, saved and reloaded an edited order and checked all eight views, 23 viewport widths and 12 touch sizes. A separate in-memory fixture checked the stopping rule. The Spark passed 91 tests and skipped five pending results.
