@@ -30,6 +30,21 @@ The [primary test](../configs/two-bridges.json) gives the self-play ensemble one
 
 These tests measure how an isolated wheel bends. The driver counts toward mass but does not push the gear during this test.
 
+## Where does adding two estimates fail?
+
+Cut paths 6 and 7. On diameter 37 their individual effects add up to **4.729% more twist** than the parent. The [joint spring calculation](../reports/bridge-interactions.json) gives **7.851% more**. This drawing cleared the geometry checks. In another eligible drawing, removing path 1 and restoring path 4 changed diameter 04 by **1.759%**. Adding their separate responses predicted **4.195%**.
+
+For each pair we took the largest absolute difference on the four diameters. Express the difference in percentage points of parent twist. The counts include geometry failures at this intermediate step.
+
+| Edits together | Pairs | Geometry accepted | Difference ≥ 0.1 point | Largest difference, points |
+| --- | ---: | ---: | ---: | ---: |
+| Two removals | 185 | 101 | 85 | 3.454 |
+| Remove and restore | 1,501 | 954 | 88 | 2.436 |
+| Two restorations | 2,926 | 2,196 | 29 | 0.413 |
+| Total | 4,612 | 3,251 | 202 | 3.454 |
+
+The median difference was just 0.000031 point. The largest came from cuts 5 and 9 on an unbalanced wheel. The two traversals agreed on all 97 singles and all 4,612 pairs, including the 1,323 intermediate shapes that failed balance and the 55 with converging hydrogen caps. All network solves returned values. Whether the corrections improve the choice of a complete eight-path design remains a separate question.
+
 ## Rebuild the interaction table
 
 Use the [project environment](../AGENTS.md#checks) with the machine files installed. The first pass solves directly on the carbon graph. The reverse pass uses the complete capped drawing wherever geometry permits and solves the carbon graph again elsewhere. Every record must repeat at the stored precision. Both passes use the same elastic model.

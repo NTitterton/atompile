@@ -6163,3 +6163,7 @@ An allowlist test rebuilt and audited the prompt tables on the Spark using ten i
 ## 2027-01-01 · Separate the questions from the graders
 
 Event Prompts is a public work in progress. We downloaded all 15 files anonymously on the Spark and replayed 9,024 presentations across nine tasks. The documented torque example also worked with just one split and its provenance, 702,922 bytes. Its four prompts matched the event runner byte for byte. Another 63 tests passed. The research index now covers 74 supplemental datasets and 26 experimental model releases. All 5,995 indexed archive files total 21,077,651,791 bytes. These counts exclude the original 1.0 snapshots and upstream scientific source files.
+
+## 2027-01-01 · Two cuts can soften the gear more than their sum
+
+On the Spark, two traversals agreed for all 97 singles and 4,612 compatible edit pairs. Of those pairs, 202 changed the additive twist estimate by at least 0.1 percentage point on a diameter. A separate rational calculation recovered all 18,836 coefficients exactly. The two-cut case with the largest discrepancy failed balance. We have no simultaneous eight-path measurements at this stage. Nineteen tests passed.
