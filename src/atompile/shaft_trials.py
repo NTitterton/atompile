@@ -10,6 +10,7 @@ from itertools import product
 import numpy as np
 
 from . import common_drive as drive
+from . import drive_balance as balance
 from . import load_tables as joined
 from . import loaded_gears as bodies
 from . import startup_readings as readings
@@ -69,6 +70,7 @@ def require(docs, pins):
         short["selection_sha256"] is not None
         or long["selection_sha256"] != pins["calibration"]
         or long["matched"] != 64
+        or not all(joined.valid(long.get(k)) for k in ("confirmation", "balance"))
     ):
         raise ValueError("Missing frozen installation choices")
     for name in drive.NAMES:
@@ -243,7 +245,7 @@ def interval(i, index, values, grade):
 
 def separate(setup, release, row, moment):
     """Store the motion readings once, separately from the smaller interval records."""
-    grade = drive.check(
+    grade = balance.check(
         row,
         json.loads(setup["settings_json"]),
         seat(release),

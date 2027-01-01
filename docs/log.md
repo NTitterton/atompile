@@ -6167,3 +6167,7 @@ Event Prompts is a public work in progress. We downloaded all 15 files anonymous
 ## 2027-01-01 · Two cuts can soften the gear more than their sum
 
 On the Spark, two traversals agreed for all 97 singles and 4,612 compatible edit pairs. Of those pairs, 202 changed the additive twist estimate by at least 0.1 percentage point on a diameter. A separate rational calculation recovered all 18,836 coefficients exactly. The two-cut case with the largest discrepancy failed balance. We have no simultaneous eight-path measurements at this stage. Nineteen tests passed.
+
+## 2027-01-01 · Catch a rounding discrepancy on nearly stalled wheels
+
+The first confirmation run stopped on the intact follower. The two evaluation orders differed by less than one floating-point spacing of the contact energy. A separate check now verifies the saved residual and both ratios exactly before auditing the equivalent expression used by the independent grader. A changed pass decision still stops the run. The 15 finished groups will be rerun from scratch under the new runner. Calibration, motion, limits and the measurement script used for the original archive stay fixed. Both affected 5 fs starts passed the new consistency checks. The Spark passed 78 tests and skipped two that require later publications.

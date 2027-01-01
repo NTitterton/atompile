@@ -9,9 +9,9 @@ from nanollm.rival import league
 from nanollm.workshop import shaft_archive as data
 
 if __package__:
-    from . import common_drive as runner
+    from . import drive_confirmation as runner
 else:
-    import common_drive as runner
+    import drive_confirmation as runner
 
 
 def main():

@@ -72,9 +72,27 @@ done
 
 This repeats all 2,496 starts in reverse group and direction order on the same host. Each traversal can use up to 335,462,400 integration steps plus 41,932,800 steps to generate the startup commands. The command generator and the final integration must agree on every step through handoff or an earlier stop. The solver preserves the full and abbreviated trace hashes, sampled speeds, motion under each motor command and the interval accounts. The scorer reconstructs the commands, impulse, work, changes in stored energy, interval joins and grades.
 
-Publish the SHA-256 of `reports/common-drive-mounts.json` before starting confirmation. Pass that value as `--choice` to `confirm` for the same five stages. The runner regrades the entire placement search before accepting a choice. It compares the first 672 ps of all 64 selected calibration starts to their longer continuations. Confirmation adds 1,024 trajectories per traversal, up to 1,032,192,000 integration steps plus 32,256,000 for control.
+Publish the SHA-256 of `reports/common-drive-mounts.json` before starting confirmation. Pass that value as `--choice` to the [confirmation runner](../scripts/workshop/drive_confirmation.py) for the same five stages.
+
+```sh
+CHOICE=ae0df81acdfdbf331b2f38bbdae7c53dd8479af8dd4500d9a53385a7ca3a1197
+for stage in measure repeat record verify check
+do
+    python scripts/workshop/drive_confirmation.py "$stage" --root runs/common-drive --choice "$CHOICE" --workers 5
+done
+```
+
+The runner regrades the entire placement search before accepting a choice. It compares the first 672 ps of all 64 selected calibration starts to their longer continuations. Confirmation adds 1,024 trajectories per traversal, up to 1,032,192,000 integration steps plus 32,256,000 for control.
 
 Four control starts on the Spark reproduced earlier startup measurements exactly. The controls include both signs and time steps, full torque and two-picosecond feedback. Two of the replays extended through three intervals. The check compares the first interval to the saved short run. The four reference hashes and case names digest to `68421e8dc6b04adc7365f49f751453329459a1e55dd77950e95f94c54836acd4`.
+
+### Why the confirmation uses a separate energy check
+
+Two intact wheels at positions 6 and 7 under the 5 fs step exposed a rounding issue in interval three. At position 6, the two calculations differed by 4.73 × 10⁻¹⁷ eV. The positive input was only 1.38 × 10⁻⁷ eV. Dividing turned that difference into 3.43 × 10⁻¹⁰ in relative error, above the checker's 10⁻¹⁰ tolerance. Both values were below the physical limit of 0.005.
+
+The [recorder](../src/nanollm/transmission/torque.py) computes `(kinetic change + final contact) − initial contact`. The [original grader](../src/atompile/angle_tolerance.py) uses `kinetic change + (final contact − initial contact)`. The [new check](../src/atompile/drive_balance.py) requires an exact match to the saved arithmetic, bounds the rounding difference and recomputes the two ratios using the grader's order on a separate copy. It stops if this changes the energy decision. The grader still checks the work, endpoints, balance and every other acceptance condition. Stored readings stay in recorder order.
+
+We kept the calibration, placements and cutoffs fixed. The first 15 completed confirmation groups from the interrupted run stay outside the published sample. Both traversals of every group start fresh in `confirm-balance`. [Regression tests](../tests/test_drive_balance.py) exercise the two original discrepancies, altered readings and a synthetic threshold crossing.
 
 ## Reuse the matched starts
 

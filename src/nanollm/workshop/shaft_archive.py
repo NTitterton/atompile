@@ -32,6 +32,7 @@ MODULES = tuple(
         (
             api,
             d,
+            api.balance,
             d.control,
             d.base,
             d.base.seat,
@@ -190,8 +191,9 @@ def rotors(env, rules):
 def one_split(split, doc, payload, runner, env, prior):
     stage = api.SPLIT[split]
     choices = None if split == "calibration" else doc["selection"]
-    header = runner.header(env, stage, doc["selection_sha256"])
-    fresh = runner.evaluate(env, stage, choices, payload, prior)
+    grader = runner.start if choices is None else runner
+    header = grader.header(env, stage, doc["selection_sha256"])
+    fresh = grader.evaluate(env, stage, choices, payload, prior)
     if doc != dict(**header, **fresh, archive=doc["archive"], payload=runner.fingerprint(payload)):
         raise ValueError("Different choices, scores or stage identity")
     grades = {}
@@ -202,7 +204,7 @@ def one_split(split, doc, payload, runner, env, prior):
         for way in d.DIRECTIONS:
             key = (*item["key"], way)
             i = len(setup)
-            mesh, src = runner.fixture(env, n, j, step, way, span, axial)
+            mesh, src = runner.start.fixture(env, n, j, step, way, span, axial)
             start = api.setting(i, key, choices, src, mesh.follower.inertia)
             t, h, series, score = api.separate(
                 start, item["release"], item["rows"][way], mesh.follower.inertia
@@ -224,7 +226,7 @@ def one_split(split, doc, payload, runner, env, prior):
 
 def make(runner):
     docs, plan = plans()
-    env = runner.prepare(False)
+    env = runner.start.prepare(False)
     yield "plans", "settings", plan
     yield "rotors", "geometry", rotors(env, docs["rules"])
     prior = None
