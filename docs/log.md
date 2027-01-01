@@ -6723,3 +6723,7 @@ Move 42 passed three of 16 odd starts after calibration, all forward. Only three
 ## 2027-01-01 · Two of thirteen repairs retained the original demonstration
 
 Both orders and an independent calculation from the shorter-step masks agreed on draft 1 at start 93 and draft 24 at start 125. Draft 2 improved at each step while gaining a different start. A follow-up will also count available improvements among all 1,536 proposed edits and test direct contact.
+
+## 2027-01-01 · The inspection tables reconstructed every score
+
+Two independent readings of 12,845,056 original and alternative launch flags on the Spark reproduced all 3,342,336 inspections and the paired scores. The 33-file dataset includes 398 direct integrations and a separate first-32-draft table at shorter steps.

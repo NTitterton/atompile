@@ -1,0 +1,210 @@
+{
+  "dataset": "e1f622756b56ae773f9fc425fb6d9c0c1a651d929f9648cdacef317706b88cc1",
+  "counts": {
+    "rotors": {
+      "geometry": 2
+    },
+    "cuts": {
+      "geometry": 1
+    },
+    "training": {
+      "train": 2560
+    },
+    "starts": {
+      "settings": 128
+    },
+    "questions": {
+      "designer": 2048,
+      "tester": 2048
+    },
+    "requests": {
+      "test": 2048
+    },
+    "trials": {
+      "test": 100352
+    },
+    "decisions": {
+      "observed": 67584,
+      "shifted": 67584
+    },
+    "predictions": {
+      "observed": 38912,
+      "shifted": 38912
+    },
+    "refinements": {
+      "proposed": 3136
+    },
+    "launches": {
+      "direct": 398
+    },
+    "plans": {
+      "settings": 13
+    }
+  },
+  "package": "6a31ea5148a8e9258bdcba05bfa30a585ff47d4a958238d82ce8bfa5ade560c1",
+  "sources": {
+    "rules-five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "rules-one-inspection.json": "294eadeeea0704403b5ba0d4a429c58d066b9b65b4af1bb65499db9b77de83a3",
+    "tooth-recipe.json": "459ea1f4ce91238e63c66e24e1d3de9f46efc355d7fee7361b5bb1740169f395",
+    "inspection-training.json": "9857fd6e9a46f3dcc150b2cd6c02a3de637098e68c757133c916b4a0e34c396f",
+    "inspection-tokens.json": "31f824b5c97288a56010fe40168aae2a268f753ee67988aadfcf65e2daa2bf56",
+    "inspection-fit.json": "e10dc05b67503cdd9fd746b5285d3ca4592083fb4b568c2f8f970341b45efb7f",
+    "inspection-drawings.json": "ea0950cf3e2323e11849db7fe4331753e911226643671c0b8b43df5f62e303cd",
+    "inspection-initial.json": "0a257e76963fe5d72cc63e591e7ad91b556423b59c427dfd8f2a1fb39e8b1083",
+    "inspection-choices.json": "a687923f13855808480fd729414ccb7e58f67f63a2d2d167b8d32d27ba364edc",
+    "inspection-alternatives.json": "81b4cbf32fd492bfe9082221dfbc80caa61c1cedb8dd9b151153c70c6dd70d37",
+    "one-inspection.json": "aef34aca1f5cb2b45e338dd69c5ab153b4c41cfe7296b974b1b9b6b8d280c83b",
+    "inspection-steps.json": "c709533d67f46ae836b26100460d768c8fe137f40a663401ef097bb7f6c6a175",
+    "inspection-direct.json": "f731d5931cba17a941943fa53551163180e2a7168c2cc2d3cbcb02efd0b10fe0",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.gear_inspections": "7a2c3e374aa66fc8ba0bfc6fa52aee7cb6d27efe36fac4333b90baaf9f8c1f87",
+    "atompile.inspection_replay": "3160996c036eddfd80117948685b798d1cdcdd5b133329e59807dd8fe7aedc03",
+    "atompile.tooth_recipe": "e5a918bf41cf6d9118b5295f8c65db0f9a95a88ad7b077ea8f930fe863168064",
+    "atompile.tooth_launches": "f8ffcfeec105758e86388046a745f016ea31d28f0a11904a149df42408fe9276",
+    "atompile.inspection_results": "326b63a56fabd3759d61ebb333d676aaa0e6d2fd93c8bc3fcfe9f428a7992cf5",
+    "atompile.inspection_checks": "24f4b2adf777a00a0f1c08c01195c3474914d666e8cb5884b85bfab5eb005893",
+    "atompile.load_tables": "04fa083cc8ce41459402b1adc192628011d5d82b99b06e040a8301f0ea6f4028",
+    "atompile.inspection_choices": "ee170fd5f22ccff14c51390ac5799fce6eaacc29f5ff08aa5c34fc47369c46bb",
+    "atompile.inspection_panels": "0f078105fb4dfb0c7aac068d03572e7b3d26abe3ca31369573f57fa0d9bb8a50",
+    "atompile.inspection_fit": "a01862928f8a8e7181bb0afa8a04eea8dd9f8cbbe55a15827bacb9f02773113c",
+    "atompile.one_inspection": "db249926393d6ee499b5fb2956e30d2c7b1433e0833a9a58f8fb4a6d09a2bd3a",
+    "atompile.inspection_history": "7bb899f59a4627d2e50382ec8445a35b574160fe39d61cc095b975bb35aa7098",
+    "atompile.inspection_rules": "647c9525202ee657123861ce82510fb4ff0b9f5bf30cc4f92c906e1d546dd403",
+    "atompile.inspection_training": "bc5d3826721b53e5e9644c439651eadd96766d8e079a40fcbdc45a1f9017b971",
+    "nanollm.workshop.inspection_checks": "b4a25d321554d609b439a844c72b5942803086485dead910fbf7a810fbc4845f",
+    "nanollm.workshop.inspection_trials": "5ed68d3670416af1de1710c8f1d539b0dcf6a07b0b9bed8621769467b0695e45",
+    "nanollm.workshop.tooth_patterns": "c42f353c0e5d2d3381f613b9dcaa9fc5ea1e1f90be998edc3ccceb6229aa1b2f",
+    "nanollm.workshop.mixed_teeth": "e2759e24c25d5284fdda31a53a14c17d22be26dc1acbd917309ca06263b24f39",
+    "nanollm.workshop.preserve_archive": "9c0e22601ac0b3539bcea9fcb59b4bb30de1df585a6dcf70b50d0c52c5fa9e7a",
+    "atompile.preserve_repairs": "574cfd948460424415be267da67d9f63f467c91c6bd14eeca07e848b923f8ef9",
+    "atompile.preserve_replay": "0a46460f489b5bb993448b49edd2914936a7d4d2124341775a3a86f7c1e99e1c",
+    "atompile.protected_choices": "f2bef92295828b88facf2a76e6f9983df8572b1e984c3ec1c3838501829dfe6c",
+    "atompile.protected_panels": "41611a30cfff9f473a4b92ad7765e68d066974fa440c7f0c7662eb649c2e2da4",
+    "atompile.protected_starts": "3a8d0af6df2e4739698805ea6bd56401e53231852e6a14757946b68b979677e2",
+    "atompile.protected_checks": "e09250aa0ef927b53fe9049ef32b5b3d5477795da1315ad7687168162c145719",
+    "atompile.protected_results": "4e9c2d0ba4162ff82ca07445a0676fc24b63045889db6c423f96e92221010f01",
+    "atompile.one_challenge": "69c17fdc06706972f020a413838eb0792480ecb99ac718bd269f5c45fc4370ac",
+    "atompile.repair_instruction": "c23f31a8eac3dd3690c693b60c09e87992185f5bc762a558697549b1ed461f3b",
+    "atombench.launch": "b38c2e69b9cc02446688642dcc62af838a4505afa13648f1f91a87915b4cbaa7",
+    "nanollm.workshop.protected_checks": "865fa41a0383513758dea05fddb1c482fb44170482abf80266f17990996a2d40",
+    "nanollm.workshop.protected_trials": "99a8980200d108218665a0656cfe9e5af23062a6cdee41a93bb824914c444195",
+    "nanollm.workshop.path_archive": "c0a997894472b1e5d15968427911d7de596f6dfbdf3662e45c07cf834e4b64d7",
+    "atompile.repair_paths": "8c8a0b3ab077e2ec59f71521aa2b19df58fb33868026b0686e3174b418f12805",
+    "atompile.repair_order": "1012086181f24152b42b1e4053d9ef6e5355e596a3b26f7fdc8f0de57fcdf024",
+    "atompile.repair_centering": "c9240ab9bd5bce6fd67ca54882bb0ff31258c1cbf1bae819889ee5f958474e4d",
+    "atompile.repair_checks": "f063b84b4d14f4f193119ff300479758680075f2f17c2de517ec6585b2363d05",
+    "atompile.repair_rounds": "ac5333453900149d8f38cd43e3d3b400a9165a09fc68ab00633ec5f8ed29b401",
+    "atompile.repair_series": "d19da3090794cf448dbdf0e8da65ef5f9c61e3e0c577783732b7173466b986ed",
+    "atompile.cut_candidates": "0939290b779ef5fd833efb0f8303fc5dc796c1193c91f3bd6417c5392e01c27b",
+    "nanollm.workshop.repair_checks": "dee22aac8a113299a9e08810e942ce6b9edfda6c6c76b784ec04ccbaefddf1dc",
+    "nanollm.workshop.repair_rounds": "011d94c552eec13575548a2138db6e4227db50b8af4be766ad244f384ab444fa",
+    "nanollm.workshop.repair_series": "d37af2b6d21a13e988a85875ae9d254eb1c677c33189acfe4a034682362ce25e",
+    "nanollm.workshop.neighbor_archive": "660710949e7bdb42b20873724ed2c6284f26c4bcf421a11b3e9fe13dae751597",
+    "atompile.neighbor_games": "47e3042be388b50433aa32085c8b3da32584ae79bfd283a79cd8c23a1bd5c68d",
+    "atompile.neighbor_contacts": "7b2966a5cc5fe15d109d6663c555ccc6e1fa8635eadca488add744db302a2793",
+    "atompile.neighbor_steps": "427b4b375b6d2aea2683c8fe4560dc289d7fbc3fcfb771a88523efa48d3df12a",
+    "atompile.neighbor_results": "c8d949863d22d9bef593554c1e48c44619959bc5b58eb542697daeccb2296344",
+    "atompile.neighbor_actions": "3e301bfb1efe402429b0a5288a560827dd6814fd8219fc3899b9b617877506ce",
+    "atompile.neighbor_panels": "c9b7b1bc6eb739d025c644b1eba85f7e5c4e2fc3022bd95d39afed3f88e9cf39",
+    "atompile.tooth_neighbors": "8d8886e88038e9e7944f017881380e90e13757d4ad0c954619791a3f8a6edc2f",
+    "nanollm.workshop.neighbor_contacts": "3bf064ac5927c61f445bc14acd4ecf69916ab82c893b89dcdcb6807b65d7969d",
+    "nanollm.workshop.neighbor_steps": "f80e6e7a58e356c1ef99e655dfcf2c84cdda0a36ee832304b234fc765254418a",
+    "nanollm.workshop.neighbor_players": "029889182513d44bf964247499edfa3fde563b04b9cd5ce6d685838c2731371e",
+    "nanollm.workshop.neighbor_loss": "86952c69453f564ee2915d651e5b56efbb765a5e1516a99d1e88bc2ad691afe8",
+    "nanollm.workshop.neighbor_fit": "b3103890a88ed1fc57922248a6b42b9c17e6810c0e2c80fd362685c9f252a2cf",
+    "nanollm.workshop.neighbor_trials": "fc2fa060803d7eedba2364130359516d264bd81a0381479348051445293d173d",
+    "nanollm.workshop.start_archive": "89b06ff9fd6746825678fabcfa208f3dfd46ba076a9ecd2d0e8fd9e1a6083dd7",
+    "atompile.start_repairs": "00b0042590afba9c5fe631e3cab5b3eb3e5828236454e23e6668e938cdb26494",
+    "atompile.launch_contact": "b9456d7a5ed12fc150b8125840d1cdde214c5e2b6d933a7a7c4fdc1c5f517506",
+    "atompile.launch_refinement": "e9d24f76810b3c82252b400b261810dccdefb39a5c435b19644ecd1f0645afeb",
+    "atompile.launch_results": "0f80a447bb5d0ba99ddb26cfbc633ae376e3da59d52907589142c1b9c2f601f6",
+    "atompile.launch_choices": "a9754acac503e018978c385727afde0e82393eb1603a8c3d480b8532d282fb73",
+    "atompile.pattern_choices": "043fe2e9e8e94792e22472eca5f6d6ef80719403d8b253c9e36ac5a915de2bfb",
+    "atompile.pattern_strategy": "bd97273b2ecb2e46e0cf0ca68629631229573742f8b609197444d7fe1e6f8cb1",
+    "atompile.launch_repair": "33b6c2062a5dce33587305cb5db21753f0f103d983f664b336b5e7c001d11d9d",
+    "atompile.motion_search": "ff80087a127a5fe3847a914aa5814aaa8ae15875e8f5741256f771e80dbfbc45",
+    "atompile.motion_trials": "4fbaa39ba3e124e47b3e564e2b10fd17732e88a592046f190f29c6baf13bea09",
+    "atompile.tooth_motion": "81696ec712a61eb201ffeffbad591c3d3c74f1eba27915556f2a3a85783fbd44",
+    "atompile.five_loads": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "atompile.brake": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+    "atompile.limit_states": "9e8bc24861a0e317025a5d38f892820386702b3c63ebe1640f10d9b149536582",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "nanollm.workshop.launch_contact": "b3057e7f0cf6390e7420fc2c17814de8153fce520c489d03c1594e6e8e9002a7",
+    "nanollm.workshop.launch_refinement": "7a54425d60ea4f5e225a50bc0b2f73864e862464060479a4ff9ab9bd6b92c97b",
+    "nanollm.workshop.launch_players": "b79257d57e4834758831018c226522d8142a79aef91c437e3267c50d4e622f75",
+    "nanollm.workshop.launch_audit": "4dfa13d0c4a8a445bf4ea96cf4cd6320317be21acb7d987a6f974974ee9e11b7",
+    "nanollm.workshop.launch_fit": "b18e02d9d5362e2751df1224fe5ce8aa48945ec260d364a4cbe653d0a595963b",
+    "nanollm.workshop.launch_prefix": "d5466dbbca5ddcc49b789bcb89fbc385a204603b2e52f89fdb2a4b26c5efc029",
+    "nanollm.workshop.launch_screen": "406dd3a8c5a7fd1c89af903897e429db0a94071e58528d92f724780f5ea97af5",
+    "nanollm.workshop.motion_search": "ba06218d53e27c16d9b6d1b5f5da6e1a628d14a48457101690809908c19d1bb8",
+    "nanollm.workshop.indexed_candidates": "df118e444d865ab124af378e17ca00b42b1132bc378a06539b2de4b699afc3f1",
+    "nanollm.workshop.indexed_fields": "5379c9bd9670b71878d9c3dbe8e94cf4194750108b56b23ff942745f8fd5dac9",
+    "nanollm.workshop.motion_trials": "3a5239abb45aec2448ec727aa3e580a5fc4d2c4790ce6792d3024d360220a935",
+    "nanollm.workshop.tooth_motion": "38b44d8b1e27c682ff876fad204cc744e94157e3ef2b7753e43d9594e1de2cc2",
+    "nanollm.workshop.five_loads": "8550d55cc82dab6b26ad5eb6eb3624c2c99e4ef25287001b6be780f33f3ff3b8",
+    "nanollm.workshop.small_rim_drive": "7b2e28ad5e109e03e71c8b43e1fa6941d4dc7ec5bd01a3fa33bc8f9ef2b5d02e",
+    "nanollm.workshop.body_cuts": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "nanollm.workshop.indexed_archive": "dc9b320c22ab87d009a2fee27e99fbf20fa4258015dbf9c1ccb85ad0149e1103",
+    "nanollm.workshop.limit_rows": "9c381999ec5398c18ae0224949def2afa19f7e3dcfe39a1ad473a60f2d4ba831",
+    "nanollm.workshop.signal_rows": "0676a1dc338ff9b93d2ff41ff1c80e562e1331bc918f8ef6d71767f68f4b76d6",
+    "nanollm.workshop.elastic_archive": "b2ad895ad4be0c0f8d4c1398f98d5bf8dfce4542e7cd13bc6e6c66fca4dd6c6b",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9"
+  },
+  "raw": {
+    "inspection-initial.json.gz": "dfdf8a7f6fdcae116ac81c9a8f8dcd68d465e1a55e5cb855dc2be0d31b226aa0",
+    "inspection-alternatives.json.gz": "b89314d5ce20457c58d54a53018631481360e73db08a6d6bf7ed8f10e09eb722",
+    "inspection-choices.json.gz": "bde7784854df044dc16aebc425e570277ae133c1d944bc9f4c8f18a03e0a9637",
+    "one-inspection.json.gz": "d438be88beb71938af6f06c844953100e78a281f5eb3d93695b3c830c84885cb",
+    "inspection-steps.json.gz": "e76afb0d83b14339fe8c2ab1285f088c410495c5faec759c2d99272b12d2fb70",
+    "inspection-direct.json.gz": "4bb9a1c76e0f53b717310c76e7c6f8212a4fa72926059d6c3b286e9fc7517103"
+  },
+  "references": 133,
+  "drafts": 2048,
+  "launches": 12845056,
+  "scores": 7208960,
+  "checks": 3342336,
+  "edits": 65536,
+  "primary": {
+    "a": 48935,
+    "a_only": 4815,
+    "b": 52781,
+    "b_only": 8661,
+    "bootstrap": {
+      "bounds": [
+        -0.041880289713541664,
+        -0.036336263020833336
+      ],
+      "digest": "c8ceb404d6c2ef9839c3b2625628dae98f8ec54e84ecb8b1c6c5c78df03f5efd",
+      "method": "inverted_cdf",
+      "n": 10000,
+      "seed": 261231194,
+      "unit": "draft"
+    },
+    "both": 44120,
+    "difference": -0.03912353515625,
+    "drafts": {
+      "a": 398,
+      "b": 1392,
+      "tie": 258
+    },
+    "left": "league",
+    "n": 98304,
+    "neither": 40708,
+    "right": "ridge"
+  },
+  "details": "ce466693945924a9c13251f4b319a3b8f19599b8664c17601a5fd4c9676f6457",
+  "fine": 401408,
+  "direct": 398,
+  "passed": {
+    "5fs": 126,
+    "1.25fs": 124
+  },
+  "disagreements": {
+    "5fs": 8,
+    "1.25fs": 13
+  }
+}
