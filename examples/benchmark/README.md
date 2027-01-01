@@ -207,6 +207,22 @@ On draft 421 this example spent all 128 calls on four attempts without proving a
 
 For drafts 0–31, `match.comparison()` after a successful proof reports gains and losses at 20, 5 and 1.25 fs. `same_witness` asks whether the *paid* gain still works with no losses. On draft 2, `league` finds 109. At both shorter steps 101 is the only gain. The later checks never feed back into the match.
 
+## First Check
+
+Use [two submitted answers](../../docs/first-check.md) to guide the repair game. A single design choice goes first. One nominated start per edit goes first too. Omit either priority to see how much difference the other makes. Use the two **answers.jsonl** files from the [nine-task runner](#run-the-nine-additional-tasks). These are practice data.
+
+```sh
+game=examples/benchmark/first_check.py
+python "$game"
+python "$game" --moves moves.jsonl
+python "$game" --checks checks.jsonl
+python "$game" --moves moves.jsonl --checks checks.jsonl
+python "$game" --moves moves.jsonl --checks checks.jsonl --draft 421 --save first-421.json
+python examples/benchmark/one_sweep.py check first-421.json
+```
+
+Use one JSON object per drawing in any order. For Inspect Design give `id` such as `inspect.designer.0421` and an integer `move`. For Inspect Test use `inspect.tester.0421` and a `checks` list of 48 original passes. A file with a missing response or an illegal nomination cannot play under that name. The ordinary public scorer can still report invalid responses. Add `--reverse` to reverse the fallback order while leaving the two model priorities intact. The evaluator needs only [first_check.py](first_check.py), [one_sweep.py](one_sweep.py) and the saved `sweeps.js` panel.
+
 ## Two Cuts
 
 Try an [open gear design problem](../../docs/five-brake-design.md). The gear has a fixed mass, size and set of four tooth shapes. An example is `21X1011122020Y31`. Returning `"21"` puts cut 2 at X and cut 1 at Y. The inspector plays independently and names a starting position where a different answer would have made the biggest improvement. Both players get the same drawing.

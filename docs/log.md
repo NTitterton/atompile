@@ -6811,3 +6811,7 @@ The [Python judge](../examples/benchmark/README.md#one-more-start) accepts a cal
 ## 2027-01-01 · Connect the designer and tester to the same repair game
 
 [First Check](first-check.md) asks whether one nominated test per edit saves enough calls to verify another repair. The plan fixes both traversal orders and the main paired comparison before combining the public answers. This is retrospective. The unassisted callback has already repaired 88 drafts in 260,998 calls.
+
+## 2027-01-01 · A public player can enter with just two answer files
+
+The [First Check evaluator](../examples/benchmark/README.md#first-check) reads Inspect Design and Inspect Test submissions. A separate audit counts to the decisive bit using complete masks. Both methods agreed in four controls covering 8,192 matches. The Spark passed 71 tests. Two tests need the combined nine-task results.

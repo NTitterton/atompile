@@ -20,3 +20,11 @@ The main comparison uses the three-seed GPT-OSS self-play vote from the [direct 
 For a sensitivity check, keep the two preferred choices first and reverse the remaining edit IDs and the numeric order inside each of the three start groups. Report it separately. Also report both frozen checkpoints, each training phase and each individual GPT-OSS seed. The same drawings recur throughout. The matched counts describe this collection, without claiming independent observations across seeds or orders.
 
 Unlike [Repair Budget](repair-budget.md), a contestant does not need to submit a complete ranking of test risks or an estimate of each gain probability. The tester cannot change the second and later checks on an edit. Any model that can answer the two ordinary questions can play.
+
+## Reproduce a comparison
+
+[Supply two answer files](../examples/benchmark/README.md#first-check) for your own player. The [evaluator](../examples/benchmark/first_check.py) reads only the original flags and submitted priorities to set the order. The judge then reveals one outcome per paid call.
+
+For the recorded players, the [archive builder](../scripts/workshop/first_check.py) reconstructs both responses and checks their SHA-256 values against the nine-task scores. It counts how many failures each tester caught across all 98,304 proposals, then verifies the game by a second method. With all outcomes visible it finds the first loss or first gain in each group and counts how many earlier starts must be billed. The price, number of attempts, chosen edit and witness must agree on every drawing. A second run visits the players and drawings in reverse and reconstructs the paid transcript hashes.
+
+The two controls for order serve different purposes. Reversing **which draft we run first** must leave the results unchanged. Reversing **the numeric tie order within a draft** can change the result. We measure that effect.
