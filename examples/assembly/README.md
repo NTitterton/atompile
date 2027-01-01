@@ -82,6 +82,16 @@ Three more tests separate the choice of shape from the choice of mounting and mo
 | [Change the drive](drives.html) | On that 15,792-atom transmission choose Reverse from rest, then Closest atoms. The steady motor reaches 92% of target speed. The closest approach and support force both break their limits. | [Repeat the start](../../docs/two-drives.md#run-one-transmission-on-cpu) |
 | [Change the mounting](shims.html) | Correction E raises the number of installations passing all eight starts from 10 to 23. The learned tester repeatedly found a weakness on reverse starts. | [Shims](../../docs/shims.md) · [Measurements](https://huggingface.co/datasets/nicktitterton/atompile/tree/shims) · [GPT-OSS adapters](https://huggingface.co/nicktitterton/nanollm/tree/shim-players) |
 
+## Would the same shafts work for four different gears?
+
+Give the same S8 driver four followers. At 81.5 Å separation and −5.75 Å shift, **three trimmed wheels pass all 16 short starts**. Move the shafts 1 Å closer and one drops to 12. To see which wheel and which positions failed, run this command from the repository root with Python 3.11 or later.
+
+```sh
+python examples/assembly/placements.py --at 80.5 -5.75
+```
+
+Read `FR` as a pass in both directions and a dot as a miss. Omit `--at` for the selected settings, or use `--csv` for all 624 starts per gear. The [comparison](../../docs/common-drive.md#which-placements-survived-the-short-test) includes the intact H16 and every failed trial.
+
 ## Did the launch last?
 
 Move the axes of [two prepared gears](../../docs/shaft-spacing.md#did-moving-the-shafts-help) 2 Å closer. At position 3, turning forward, the first interval passes at both step sizes. When does the follower drop below 90% of the target speed?

@@ -31,6 +31,31 @@ Also run the even positions, both directions, and repeat the full 32 starts afte
 
 These are **familiar drawings**. The odd positions are reserved from this placement search only. Related runs at the original fixture helped develop the motor, geometry and benchmark. Report every setting and every miss. The search is finite and the two axes are fixed in space throughout each drive. This is a rigid contact model. Body cuts can change inertia, but the solver cannot measure spoke flex, heating, wear or strength. The swept bounds of atom centers describe size without any extra housing clearance. This test asks about mass and work, with no common size cap.
 
+## Which placements survived the short test?
+
+**Move 42 passed every start at five shaft placements. Ring 94 did so at two and Shims at one.** All three passed at the original 81.5, −5.75 Å setting. The intact pair’s only pass came with the shafts much closer together. None of the other pairs passed that start at the intact pair’s chosen placement.
+
+| Follower | Passes over all 624 starts | Placements with all starts passing, out of 39 | Chosen spacing and shift, Å | Passes there | Credited brake work there, eV |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Intact H16 | 1 | 0 | 78.0, −5.75 | 1 | 32.46 |
+| Shims | 174 | 1 | 81.5, −5.75 | 16 | 577.28 |
+| Ring 94 | 216 | 2 | 81.5, −5.75 | 16 | 578.42 |
+| Move 42 | 246 | 5 | 80.5, −5.75 | 16 | 577.40 |
+
+Each row uses the same 39 placements and 16 starts per placement. Work is the sum over the 16 attempts at the chosen location. The largest number of perfect placements and the greatest total work went to different gears. The longer trials use the [published choices](../reports/common-drive-mounts.json) even when the short result is poor.
+
+At the same placement, opening and direction, Move 42 and Ring 94 passed together 194 times. Move 42 passed alone in 52 of their comparisons and Ring 94 alone in 22. So switching from the regular to the irregular wheel can lose a working start. Either can beat the other on a particular installation.
+
+The second pass reproduced all 2,496 [launch records](../reports/common-drive-mounts.json.gz). Both passes used the same Spark. Each executed 307,293,420 integration steps. An [independent reader](../examples/assembly/placements.py) checks the limits, assigns zero work to failures and reconstructs the four rankings. Compare all four gears on one fixture or export all matched starts without installing a simulator.
+
+```sh
+python examples/assembly/placements.py
+python examples/assembly/placements.py --at 80.5 -5.75
+python examples/assembly/placements.py --csv > matched-starts.csv
+```
+
+The strongest evidence here concerns **fit to this drive**. The controller was developed on related trimmed wheels, and the intact pair’s best placement is at the smallest spacing we tried. We cannot infer its best possible drive or placement from this grid. These short runs selected the mounting positions, so they cannot independently confirm performance over three intervals.
+
 ## Reproduce the comparison
 
 Follow the [machine setup](five-loads.md) to build the reference parts and the [native kernels](../AGENTS.md#checks). Start from the checkout root. `check` recomputes the grades from stored measurements once the corresponding archive is published. To measure again, work in a separate copy without the four Common Drive output files. Keep the earlier reports and check their digests. Use a fresh run directory.

@@ -6019,3 +6019,7 @@ Both historical counting procedures reproduced the three reference policies and 
 ## 2027-01-01 · Trained a forecaster and inspector for eight loads
 
 The Spark saved all 18 GPT-OSS-120B adapters. Independent CPU replay agreed within 1.8 × 10⁻¹⁵ on the metrics. With 88 historical outcomes the final training batches gave nearly equal Brier scores for self-play and fixed opponents. The 196 new wheels remain for evaluation. The suite passed 60 checks with three waiting for later stages. [See the training record](eight-signs.md#did-the-players-learn-the-historical-cases).
+
+## 2027-01-01 · Fixed four placements for the longer drive trials
+
+Reversed the 2,496 calibration attempts on the Spark. A separate reader and the Shaft Trials tables reproduced all 637 passes. The original H16 had one pass. At the same 81.5 Å setting the other three passed all 16. Move 42 passed every short start at five settings. The comparison suite passed 70 checks with two awaiting longer trials. [Try any of the 39 placements](common-drive.md#which-placements-survived-the-short-test).
