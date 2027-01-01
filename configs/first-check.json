@@ -1,0 +1,48 @@
+{
+  "study": "first-check-1",
+  "sources": {
+    "examples/benchmark/one_sweep.py": "9300d2f9dcb3ceb154a699bfa57261a777e55ca1fd0ae4584caf73a039e0f720",
+    "configs/direct-events.json": "515f532bc592b725bf29ebd7284c1a5116786908b16dda5744ba71a6c0ffecd9",
+    "reports/direct-prompts.json": "ff3da972f73e64ef73bc8389e3d41b5337cfef5748b5f00cfcb8dcdb514fe17e",
+    "reports/gallery-sweep.json": "2bc16d37592fa6fb3adcb1d14e1241b1584c52e4690b6f19a155028b70fcfe2b",
+    "examples/benchmark/inspect_launches.py": "56a6b8f77750841c636bdca428fa45abacde94dee94bded1efc00a8de240d6c9",
+    "site/sweeps.js": "8d47bc489301b0be36d6ab4eadaef36af25cff85ecaab96c37eb720123dd5d8c"
+  },
+  "panels": 2048,
+  "edits": 48,
+  "calls": 128,
+  "design": "inspect-design",
+  "test": "inspect-test",
+  "main": "gpt-oss/league",
+  "control": "flags",
+  "policies": [
+    "inkling/base",
+    "gpt-oss/base",
+    "gpt-oss/supervised",
+    "gpt-oss/supervised-2731503",
+    "gpt-oss/supervised-2731504",
+    "gpt-oss/supervised-2731505",
+    "gpt-oss/fixed",
+    "gpt-oss/fixed-2731503",
+    "gpt-oss/fixed-2731504",
+    "gpt-oss/fixed-2731505",
+    "gpt-oss/league",
+    "gpt-oss/league-2731503",
+    "gpt-oss/league-2731504",
+    "gpt-oss/league-2731505"
+  ],
+  "orders": [
+    "increasing",
+    "decreasing"
+  ],
+  "variants": [
+    "neither",
+    "designer",
+    "tester",
+    "both"
+  ],
+  "primary": "Count verified repairs for GPT-OSS league in increasing order with both answers minus the same designer with the flags rule. Count every original drawing. Tie or negative fails.",
+  "retest": "Keep both model priorities. Traverse unused edit IDs in reverse order, and reverse numeric ties within each of the three ordinary start groups. Report both schedules separately.",
+  "evidence": "Per-draft outcomes, witness, final move, billed calls and attempts. Hash each full paid tape. Reproduce all outcomes in another draft order.",
+  "scope": "Retrospective. The outcomes, the classroom baseline, and some responses are already public. No model refit and no use of launch results to choose priorities."
+}

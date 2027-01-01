@@ -6807,3 +6807,7 @@ Verified [Split Gears](https://huggingface.co/datasets/nicktitterton/atompile/tr
 ## 2027-01-01 · Give a repair agent one paid launch at a time
 
 The [Python judge](../examples/benchmark/README.md#one-more-start) accepts a callback, a line of JSON per turn or an exported browser log. It rebuilt every recorded team’s result and the hashes of all 2,734,624 calls. The offline browser exported matching full, partial and manual records in both rendering modes. On the Spark, 77 tests passed and one awaits the Shared Gains measurements.
+
+## 2027-01-01 · Connect the designer and tester to the same repair game
+
+[First Check](first-check.md) asks whether one nominated test per edit saves enough calls to verify another repair. The plan fixes both traversal orders and the main paired comparison before combining the public answers. This is retrospective. The unassisted callback has already repaired 88 drafts in 260,998 calls.
