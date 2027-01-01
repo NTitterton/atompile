@@ -6231,3 +6231,7 @@ Repeated all 1,940 GPT-OSS scores, checked the 16 full rankings independently an
 ## 2027-01-01 · When the cuts change the best repair
 
 The largest possible improvement from matching the repair to each wheel over the best common site was 0.01533 millidegrees per wheel on average. Ridge beat self-play by 0.02437 on mean margin with equal best-choice counts. Recalculated all 2,560 direction labels, all player outcomes and the paired interval independently. All 84 targeted tests passed.
+
+## 2027-01-01 · Grade repair and challenge submissions
+
+Bound the standalone grader to the questions, votes and verified targets. The three installations reproduced all 31 submissions and grades. The focused examples passed 58 tests, with sign forecasting and torque checks still awaiting independent outcomes.

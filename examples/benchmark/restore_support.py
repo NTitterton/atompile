@@ -17,7 +17,11 @@ from atompile.practice import parse
 
 ROOT = Path(__file__).resolve().parents[2] / "reports"
 RULE = "2333f92f12b1dd532c0b087cd5a8b53dd08d0712b7d3cbf977541c5a4fe98a54"
-PINS = {"support-questions": "24a4f7c50bcf60217502b6d297789fd617f60edabf608f4c4ca8b6053c9ef1d2"}
+PINS = {
+    "support-questions": "24a4f7c50bcf60217502b6d297789fd617f60edabf608f4c4ca8b6053c9ef1d2",
+    "support-choices": "eacb2974fbcc29f771734aecd6cd7a69e418060f22c4db00b8ade0ea2fd24c29",
+    "paired-supports": "82b7d17c238722d136f00fac19061462735bfb06c67eee86c567bc287d4e7c99",
+}
 LIMIT = 3_000_000
 TICKS = 100_000_000
 LETTERS = "ABCD"

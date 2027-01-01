@@ -280,3 +280,7 @@ Ridge picked the best option as often as self-play but lost less margin on its m
 The self-play challenger found the weakest diameter on 493 of 640 repairs, up from 458 after supervision. Its choices matched the fixed-opponent challenger on every repair. Ridge found 535, a constant choice based on the training set found 412 and the original checkpoint found zero. The original checkpoint always selected 0–4. **Finding the limiting direction is distinct from making a better repair.**
 
 An independent calculation reproduced every signed minimum from the stiffness ratios, all player scores, the shared-site limits and the 10,000-resample interval. We still need the force-field check to interpret the predicted failures.
+
+### Replay the published choices
+
+The [portable reader](../examples/benchmark/restore_support.py) pins the questions, decisions and grades. On the Spark the checked-out source, 1.0.0 wheel and 1.0.0 standalone benchmark reproduced all 31 decision lists and their scores. The two paired-support events are now available for grading in the [nine-event runner](../examples/benchmark/README.md#run-the-nine-additional-tasks). A new model can use the identical prompts.
