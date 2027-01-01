@@ -122,6 +122,8 @@ On the [first four repair questions](docs/neighbor-repairs.md#did-direct-forces-
 
 ## Weight, size and springback
 
+**What torque will the same mass carry?** At 121,998.151 Da, Shared passed all eight static directions at [1,060 pN nm](docs/tested-torque.md#which-wheel-carried-the-largest-tested-load), 10 more than Spring. Original never passed all eight, even at 1,000. Taking the same atoms through an extra loading cycle first gave a second resting state that passed through 1,045.
+
 **One weak direction ruled out all 12 restored wheels.** At 121,998.151 Da, [every wheel bent too far](docs/restored-paths.md#where-did-every-restored-gear-bend-too-far) when tested across sectors 2 and 6 in either direction. The supervised model came closest at 40.45347 millidegrees against a limit of 40. Self-play and the two local rules also managed six passes out of eight.
 
 **How light can we make a compliant gear pair?** [CD](examples/assembly/compact-cd.png) kept two carbon chains inside a smaller rim. It was the [lightest static pass among 68 tested drawings](docs/balanced-rim.md#one-repair-clears-both-limits). The pair weighed **112,412.754 Da**, 17.55% less than the solid reference with trimmed teeth. It had just 0.0855 millidegrees of twist to spare. Against a 925 pN nm brake it passed [21 of 64 starts at its better spacing](docs/compact-drive.md#what-happened-on-the-brake), all under speed control. [Compare the static and moving records](docs/balanced-gears.md#does-a-gear-that-bends-also-turn) or [find a gear that meets your limits](examples/assembly/limits.html).

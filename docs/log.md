@@ -6751,3 +6751,7 @@ Published [Shaft Trials](https://huggingface.co/datasets/nicktitterton/atompile/
 ## 2027-01-01 · The Light Machines tables recover the late miss
 
 Audited 126 candidates, 1,008 signed load outcomes and 224 starts shared across both grids. Reintegrating the first forward miss on grown-032 and one reverse success on the two-bridge nominee matched the exported measurements on the Spark.
+
+## 2027-01-01 · Shared clears a higher static torque at fixed mass
+
+Two traversals of [Tested Torque](tested-torque.md#which-wheel-carried-the-largest-tested-load) agreed. Shared cleared eight signs at 1,060 pN nm. Spring and Loss reached 1,050. Original missed at every tested torque, but its second resting state passed at 1,045. The independent count recovered 267 passes, 52 completed misses and one stopped path.

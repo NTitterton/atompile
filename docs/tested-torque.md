@@ -26,6 +26,24 @@ We also retest Original starting from its [second resting shape](second-rest.md)
 
 There are **320 paths** per traversal. The [scorer](../src/atompile/tested_torque.py) checks for missing and repeated signs. Each of the 40 signed starts must agree at 535 across every final load. All 24 familiar two-step paths at 1,070 must match their full records from [Load Steps](load-steps.md) and [Second Rest](second-rest.md). These shared controls are counted once. The second traversal reverses trial and sign order on the same Spark.
 
+## Which wheel carried the largest tested load?
+
+**Shared passed all eight directions at 1,060 pN nm.** This was 10 pN nm more than Spring at the same mass. Several players put forward Shared, including self-play and simple controls. The result answers the question about the wheels. The [bidding game](torque-bids.md) tests what each player could predict.
+
+| Drawing | 1,000 | 1,040 | 1,045 | 1,050 | 1,055 | 1,060 | 1,065 | 1,070 | Highest pass in pN nm |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shared | 8 | 8 | 8 | 8 | 8 | 8 | 6 | 6 | **1,060** |
+| Spring | 8 | 8 | 8 | 8 | 6 | 6 | 6 | 6 | 1,050 |
+| Loss | 8 | 8 | 8 | 8 | 6 | 6 | 6 | 6 | 1,050 |
+| Original | 6 | 6 | 6 | 5 | 5 | 5 | 4 | 4 | None |
+| Shifted | 8 | 8 | 8 | 6 | 6 | 6 | 6 | 6 | 1,045 |
+
+The entries count passes out of eight. On Shared the highest twist rose from 39.92962 to 40.11800 millidegrees between 1,060 and 1,065. Both signs across sectors 2 and 6 then exceeded the limit. The same two signs limited Spring, Loss and Shifted. Spring at 1,055 missed by only 0.02383 millidegrees at its worst sign. The upper limit is a simulation rule. We have no evidence that this small a difference would hold under a change of force field or temperature.
+
+**The starting shape changed the outcome.** Even at 1,000, Original bent too far and failed to return on the positive 2–6 and 3–7 tests. Across 15 missed returns the largest residual displacement always belonged to hydrogen 6,046 and rounded to 0.168613 Å. A sixteenth trial, positive 2–6 at 1,045, stopped on the displacement or coordinate check before release. Shifted passed all eight at that level. The preparation cycle must be accounted for if the machine needs to work from its first use.
+
+Both Spark traversals agreed on the [320 signed paths](../reports/tested-torque.json.gz). The [grades](../reports/tested-torque.json) include 267 passes, 52 completed misses and one stop. An independent count using the signed angle increments, unloaded displacement and energy reproduced all 40 panel scores.
+
 ## Reproduce the comparison
 
 Use the [pinned potential and LAMMPS setup](bevel-flex.md#reproduce-the-comparison) from Four Cuts. The [runner](../scripts/workshop/tested_torque.py) reads the original drawings and both earlier force archives. Set `LIBRARY` to the shared library. Run `inputs` to regrade the 24 historical paths without integrating new ones.
@@ -44,7 +62,7 @@ Use a fresh run directory and a working copy without either new result file to r
 
 ## Check against the earlier paths
 
-The new reader reproduced all 24 signed grades on the historical two-step paths. For a separate test we reran the positive 2–6 path at 1,070 on Shared and Shifted on the Spark. All recorded values matched the earlier simulations. These controls do not tell us how either shape behaves at the seven lower loads. The [players’ torque choices](torque-bids.md) are public ahead of those trials.
+The new reader reproduced all 24 signed grades on the historical two-step paths. For a separate test we reran the positive 2–6 path at 1,070 on Shared and Shifted on the Spark. All recorded values matched the earlier simulations. We published the [players’ torque choices](torque-bids.md) before measuring the seven lower loads.
 
 ## Compare the torque levels
 
