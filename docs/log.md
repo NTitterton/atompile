@@ -6495,3 +6495,7 @@ The Spark rebuilt 34,319 programs, including 10,859 eligible wheels. It checked 
 ## 2027-01-01 · Release Support Repairs and replay the public tables
 
 The [research branch](https://huggingface.co/datasets/nicktitterton/atompile/tree/support-repairs) includes 21 table splits. The Spark retrieved questions and geometry separately without a token, checked all 1,280 prompts, then reloaded the full set and reproduced the summary. The updated index verifies 6,120 files. All 207 available checks passed with one awaiting the adapter replay. The pinned release and earlier experiments are unchanged.
+
+## 2027-01-01 · Run the Restored Paths nominee under feedback
+
+The [selected Restored Paths wheel](../reports/light-drive-restored.json) passed 6 of eight static tests. Of 32 signed cold starts, 32 passed the first interval and 32 passed all three on both integration grids. The grids disagreed on 0 starts. Mean credited brake work was 38.166 eV per 672 ps interval. The original integrator independently reproduced the 403,200-step forward run from position zero at 5 fs. Excess twist on two static loads still rules this gear out.

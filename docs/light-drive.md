@@ -75,6 +75,14 @@ Each row links to the ranked drawings and the selected gear’s carbon sites. A 
 | [Restored Paths](../reports/light-drive-restored-choice.json) | 12 | `restore-09-10-15-17-19-44` | 6/8 | −0.45347 |
 | [Paired Supports](../reports/light-drive-paired-choice.json) | 16 | `restore-00-03-04-10-15-41` | 4/8 | −1.16608 |
 
+## Which starts lasted three intervals?
+
+A successful start must pass at both integration steps. The first column of motion results uses just the opening 672 ps interval. The next one requires all three. A disagreement counts one position and direction where only one grid passed all three. For specific work, average the conservative brake work per interval over all 32 starts, giving zero to failures. Divide by moving mass.
+
+| Panel | Static | First interval | Three intervals | Grid disagreements | eV per kDa | Qualifies |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| [Restored Paths](../reports/light-drive-restored.json) | 6/8 | 32/32 | 32/32 | 0 | 0.312839 | No |
+
 ## Rebuild all 126 gears
 
 **Light Machines** combines the equal-mass static comparisons with the drives. The [reader](../src/atompile/light_machines.py) can reproduce each carbon selection and its hydrogen caps from three stored parts. The [replay](../src/atompile/light_replay.py) recalculates load classifications, joins each 5 fs trial to its 1.25 fs partner and recovers the final comparison with both controls.
