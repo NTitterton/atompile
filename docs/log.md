@@ -6631,3 +6631,7 @@ The [practice grader](eight-signs.md#try-eight-signs) now pins the forecasts, si
 ## 2027-01-01 · Measure the value of feedback during three swaps
 
 The [three-swap results](cut-walk.md#did-feedback-help) give the self-play forecaster a net gain of one signed pass over 79 light starts when it uses the available readings. An independent enumeration from the cut sets recovered the 1,027 exchanges, 249,466 paths and exact random expectations. The geometry prior had the highest submitted total in the lightest group.
+
+## 2027-01-01 · Make all 207 measured cut drawings reproducible
+
+The [Balanced Cuts archive](all-cuts.md#play-a-search-budget) recovers 2,090,413 follower atom sites across 207 drawings, 3,517 measured states and 3,312 ranks. Both Spark reads reproduced the 1,656 load decisions and the 29 signed prediction and inspection submissions.
