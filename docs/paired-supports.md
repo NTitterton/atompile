@@ -212,3 +212,33 @@ Give the competitor just one `questions.jsonl`, and present each line independen
 * For a challenge, return one line like `{"id":"challenge-000-0","axes":[2,1,3,0]}`. Each integer selects a diameter for the corresponding option. You can instead give four probability vectors, one per option with diameters 0 through 3 in order.
 
 A missing, invalid or duplicate answer invalidates all four views of that drawing. It receives −10 millidegrees for a repair with no credit for a tie. A missing challenge receives no hits and the maximum additional margin of 20 millidegrees. Each submission can use up to 4 MiB, with at most 4,096 lines of up to 4,096 bytes each.
+
+## Try the Support Players
+
+The support model archive is in preparation. The instructions below need the complete archive.
+
+The [command](../scripts/workshop/try_supports.py) reports the chosen site, its letter on the original menu and the predicted weakest axis of each option. A probability measures how often the policy would choose an action under sampling. It does not tell you whether the resulting wheel will pass a force test.
+
+For a replay with no GPU, run either command. The second one needs only the `inputs/test` and `readouts/test` tables of [Support Repairs](#rebuild-the-repaired-gears). The other wheel with the same four options has index 1.
+
+```sh
+export PYTHONPATH=src
+tool=scripts/workshop/try_supports.py
+python "$tool" --index 0
+python "$tool" --index 0 --archive artifacts/experiments/support-repairs
+```
+
+The default policy averages the three self-play seeds. Use `--policy supervised`, `--policy fixed` or `--policy base` for the other model comparisons. Use `--seed 2731503` for one trained pair. The base model has no seed or energy term.
+
+For a fresh evaluation on the Spark, point `CHECKPOINTS` to the directory containing the original GPT-OSS-120B checkpoint. The indexed call preserves the original batch shapes and checks the requested scores bit for bit. A custom call uses four rotations of a single menu. Here is a training example so you can check the file format.
+
+```sh
+python "$tool" --live --index 0 --checkpoints "$CHECKPOINTS"
+mkdir -p runs
+printf '%s\n' '{"removed":[3,8,10,11,19],"menu":[50,39,36,38]}' > runs/support-menu.json
+python "$tool" --live --request runs/support-menu.json --checkpoints "$CHECKPOINTS"
+```
+
+Choose five ordered removal IDs between 0 and 19. The four distinct restoration IDs lie between 0 and 76. Their order gives A through D. Requests use Move 42 and the same driver. The [reader](../src/atompile/support_duel.py) checks carbon counts, shared sites and forbidden path combinations. It reconstructs every numerical input from the archived path bank. **Custom placements still need geometry, balance and force checks.** The adapters cannot establish whether a gear will run.
+
+The model archive keeps each of the 18 weight sets in a separate `role/phase/seed` directory. Each adapter uses the same frozen GPT-OSS checkpoint. The [full replay](../scripts/workshop/replay_support_players.py) compares the frozen prefix and every raw score with the archived values. This is more demanding than matching the final action.
