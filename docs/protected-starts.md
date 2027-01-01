@@ -141,6 +141,25 @@ The earlier centered league had a different aim. It gained many more starts in t
 
 The self-play ensemble recovered 6,049 starts and broke 5,341. Its 152 strict wins accounted for 441 recovered starts. Giving only the neural correction a different gear’s report changed the winning set, with 13 wins lost and 13 gained. Shifting just the report used by the rule cost nine wins. Shifting both cost none in total and exchanged 27 in each direction. See the [paired decisions](../reports/protected-starts.json.gz) to follow individual gears. These are short, rigid 20 fs estimates.
 
+## Which repairs survived both finer tests?
+
+**Thirteen of the 152 self-play wins met the stronger requirement.** Another 39 edits qualified that had missed at 20 fs. We kept the proposed tooth fixed and reran the original and edited drawing at each timestep.
+
+| Method | 20 fs | 5 fs | 1.25 fs | Intersection | Common gain with no losses | Also won at 20 fs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nearby pairs | 122 | 127 | 122 | 83 | 58 | 21 |
+| Earlier centered league | 115 | 115 | 119 | 84 | 60 | 19 |
+| Combined estimate | 185 | 166 | 167 | 113 | 57 | 18 |
+| Protected self-play | 152 | 161 | 163 | 106 | 52 | 13 |
+
+Each entry counts drawings out of 2,048. The intersection includes only starts passing at both timesteps before the edit and only starts passing at both after it. This drops any original success unique to a timestep. The next column protects **every** pass at each timestep and requires at least one start that changed from failure to success at both. The last column counts how many of those repairs the initial screen found.
+
+Even requiring a win at each timestep separately can mislead. Four self-play edits won at both but recovered different starts. A designer promising the same improvement needs the stricter test.
+
+Of the 52 self-play repairs with a common gain and no losses, 32 also qualified for the combined estimate on the same drawing. Self-play alone won on 20 and the estimate alone on 25. The gap was **−0.24 percentage points** with a paired 95% interval of −0.88 to +0.39. The initial advantage for the estimate weakened. Neither method has a clear advantage on this check.
+
+The [two simulations](../reports/protected-steps.json) disagreed on 20,325 of 946,688 matched starts (2.15%) across 7,396 distinct drawings. Each repair depends on 128 such starts before and after the edit. Our [saved launch masks](../reports/protected-steps.json.gz) reproduced all four counts in a separate set-based recount. Neither step size establishes the exact trajectory.
+
 ## Try the Preserve questions
 
 These 2,048 [AtomBench follow-up questions](atombench-transfer.md#preserve) use one edit and one binary score per gear. Every original success must stay a success, and at least one failure must become a success. A change from 109 to 112 passes can score zero if it breaks one of the 109.

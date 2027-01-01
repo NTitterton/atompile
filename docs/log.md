@@ -5929,3 +5929,7 @@ The [development sweep](tooth-context.md#choose-a-setting-on-published-gears) im
 ## 2027-01-01 · Smaller increments left all 64 grades unchanged
 
 Move 42 kept eight passes, chain 15 still lacked a resolved positive 3–7 load and the self-play selection missed the 2–6 limits. Stepping the positive 2–6 load on the base selection reached 48.602 millidegrees. Its release left a 0.1686 Å maximum displacement. The Spark reproduced 290 states in reverse trial order. The original one-jump results stand.
+
+## 2027-01-01 · Only thirteen protected wins survived with a common gain
+
+The Spark repeated 1,893,376 launches at 5 and 1.25 fs. Of the 152 self-play wins at 20 fs, thirteen kept all passes and recovered a common start at both finer steps. Another 39 edits qualified. The combined estimate scored 57 against 52. A second recount with sets agreed on all four methods. The two-draft direct comparison comes next.
