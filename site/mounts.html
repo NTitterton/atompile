@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Four gears, one brake · nanoLLM</title>
+  <meta name="description" content="Fit four atomistic followers to the same shafts. Compare speed, support and work in 2,496 simulated starts.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="alignment.css">
+  <link rel="stylesheet" href="mounts.css">
+  <script defer src="fixtures.js"></script>
+  <script defer src="mounts.js"></script>
+  <script defer src="renderer.js"></script>
+</head>
+<body>
+  <a class="skip" href="#experiment">Skip to the experiment</a>
+  <div hidden>
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="m8 10-5 0V5m.3 5A9 9 0 1 1 4 16"/></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 16c-4-.7-6-2-6-4 0-2.6 4.5-5 10-5s10 2.4 10 5-4.5 5-10 5m3-3-3 3 3 3"/><circle cx="12" cy="7" r="2.4" fill="currentColor"/></symbol>
+      <symbol id="mark" viewBox="0 0 36 36">
+        <g fill="currentColor" stroke="none">
+          <circle cx="18" cy="18" r="5.6"/>
+          <circle cx="18" cy="4.8" r="4.1"/><circle cx="18" cy="31.2" r="4.1"/>
+          <circle cx="6.57" cy="11.4" r="4.1"/><circle cx="29.43" cy="11.4" r="4.1"/>
+          <circle cx="6.57" cy="24.6" r="4.1"/><circle cx="29.43" cy="24.6" r="4.1"/>
+        </g>
+        <path d="M18 5v26M6.57 11.4l22.86 13.2M6.57 24.6l22.86-13.2" stroke-width="2.6"/>
+      </symbol>
+    </svg>
+  </div>
+  <header class="page cap">
+    <a href="index.html" class="brand" aria-label="nanoLLM home"><svg aria-hidden="true"><use href="#mark"/></svg>nanoLLM</a>
+    <a href="index.html#repair" class="return"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg>Gallery</a>
+  </header>
+  <main class="page" id="experiment">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><i></i>Gear design · 39 placements</p>
+        <h1>Four gears, <em>one brake.</em></h1>
+      </div>
+      <p>Which cuts help the wheel turn? Swap the orange gear and keep the shafts fixed. Then move the shafts and try the same starts.</p>
+    </div>
+    <noscript>Enable JavaScript to change gears or <a href="../docs/common-drive.md">read the study</a>.</noscript>
+    <p id="problem" role="alert" hidden></p>
+    <div id="experiment-body" hidden>
+      <div id="lineup" role="group" aria-label="Choose the driven gear"></div>
+      <div class="bench">
+        <figure aria-label="Initial atomic positions">
+          <div id="stage">
+            <div id="scene" class="frame" tabindex="0" role="group" aria-describedby="help" aria-label="Gear assembly"></div>
+            <div class="look" role="group" aria-label="Camera">
+              <button type="button" data-view="pair" aria-pressed="true">Pair</button>
+              <button type="button" data-view="face" aria-pressed="false">Face</button>
+              <button type="button" data-view="teeth" aria-pressed="false">Teeth</button>
+            </div>
+            <div class="lens">
+              <button type="button" id="closer" aria-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              <button type="button" id="wider" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+              <button type="button" id="recenter" aria-label="Reset camera"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+            </div>
+            <div id="ruler"></div>
+            <span id="atoms"></span>
+            <p id="empty" hidden>No seated position · showing nominal angles</p>
+          </div>
+          <figcaption>
+            <div>
+              <strong id="caption"></strong>
+              <p id="change" class="annotation"></p>
+            </div>
+            <button type="button" class="textlink" id="xyz">Save XYZ <svg aria-hidden="true"><use href="#save"/></svg></button>
+          </figcaption>
+        </figure>
+        <div class="adjust">
+          <div class="strip"><h2>Place the shafts</h2>
+            <button type="button" id="original">Original setting</button>
+          </div>
+          <div class="shift">
+            <label for="span">Center distance</label>
+            <output id="distance" for="span"></output>
+            <input id="span" type="range" min="0" max="12" step="1" value="5" aria-describedby="spacing">
+            <div class="bounds" id="spacing"><span>78 Å</span><span>13 settings</span><span>86 Å</span></div>
+          </div>
+          <div class="offset">
+            <span>Axial offset</span>
+            <div class="segments" role="group" aria-label="Axial offset">
+              <button type="button" data-zone="0">−5.75 Å</button>
+              <button type="button" data-zone="1">0 Å</button>
+              <button type="button" data-zone="2">+5.75 Å</button>
+            </div>
+          </div>
+          <button type="button" id="selected"><span id="use"></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="trial">
+            <div class="strip">
+              <h2>Inspect a start</h2>
+              <strong id="score"></strong>
+            </div>
+            <div id="choices" role="group" aria-label="Choose position and motor direction"></div>
+            <div class="key"><span class="mark ok">Pass</span><span class="mark no">Fail</span></div>
+          </div>
+          <div id="verdict" role="status" aria-atomic="true">
+            <p id="pick"></p>
+            <strong id="judgement"></strong>
+            <p id="reason"></p>
+          </div>
+        </div>
+      </div>
+      <div class="bench details">
+        <div>
+          <p class="eyebrow">At this placement</p>
+          <h2>All four on <em>the same shafts.</em></h2>
+          <p class="small" id="plate"></p>
+          <table id="across">
+            <thead><tr><th scope="col">Pair</th><th scope="col">Mass<br>kDa</th><th scope="col">Passes<br>of 16</th><th scope="col">Work<br>eV / start</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="annotation">Work counts as zero on every failed start. The mean includes all 16 attempts. Mass includes the shared driver and hydrogen caps.</p>
+        </div>
+        <div>
+          <p class="eyebrow" id="case"></p>
+          <h2>This <em>start.</em></h2>
+          <dl id="readings"></dl>
+          <button type="button" class="textlink" id="save-grid">Save all 2,496 starts <svg aria-hidden="true"><use href="#save"/></svg></button>
+        </div>
+      </div>
+      <section class="about">
+        <div>
+          <h3>What moves?</h3>
+          <p id="help">The view shows atom centers at release. Drag or use arrow keys to rotate, + and − to zoom and Home to reset. Every position indexes a different tooth pair. Forward and reverse share a starting pose.</p>
+        </div>
+        <div>
+          <h3>Why zero credit?</h3>
+          <p>A launch can move the brake and still miss its speed, ratio, contact, energy or phase limit. A missing equilibrium also fails. The motor adjusts every 2 ps until 84 ps. The brake is rated at 1,070 pN nm at the target speed.</p>
+        </div>
+        <div>
+          <h3>What is tested?</h3>
+          <p>These are the short calibration starts, one 672 ps interval at 5 fs. The selected placement favors passes, then positions working both ways, then work. The <a href="../docs/common-drive.md">longer test</a> adds other positions and a finer step. All parts stay rigid.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="page">
+    <p>nanoLLM · Simulated pairs based on Tom Moore’s Diamond Machine Parts.</p>
+    <a href="../docs/common-drive.md">Study</a>
+    <a href="../reports/common-drive-mounts.json">Measurements</a>
+    <a href="alignment.html">Alignment</a>
+    <a href="../NOTICE.md">Source credits</a>
+  </footer>
+</body>
+</html>

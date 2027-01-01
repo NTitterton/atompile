@@ -23,6 +23,8 @@ python atombench.pyz replay base
 python atombench.pyz verify
 ```
 
+[Compare four gears on the same shafts](site/README.md#compare-four-gears-on-the-same-shafts). Open `site/mounts.html` from the checkout. Try 39 placements, swap the driven gear, inspect a failed start and save the atoms at release.
+
 In a local checkout, [follow one tooth after release](site/README.md#follow-one-tooth-after-release). Rotate the wheel, select an atom and trace its bonds. Five load paths share the same starting coordinates.
 
 The [current gallery](site/README.md#try-an-atombench-exercise) also adds three AtomBench experiments. Trade carbon paths without changing the mass, guess the direction of a push, or see how reordering the answers affects GPT-OSS.

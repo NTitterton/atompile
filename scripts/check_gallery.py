@@ -470,6 +470,7 @@ def test_offline(browser, root, data, film, software):
         assert page.locator('a[href="deflection.html"]').count() == 1
         assert page.evaluate("typeof window.nanoReturns === 'undefined'")
         assert page.locator('a[href="returns.html"]').count() == 1
+        assert page.locator('a[href="mounts.html"]').count() == 1
         if not software:
             geometry(page, data, film)
             grading(page, data)

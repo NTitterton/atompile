@@ -49,6 +49,18 @@ Every numbered position has a circle for a pass or a diamond for a failure. Sele
 
 The [cutting experiment](../docs/gallery-cuts.md) covers 453 combinations. You can export any of the 207 balanced drawings. The original panel of 11 nominated shapes has signed load and release measurements. The page shows which numbers are estimates. No new measurements run in the browser.
 
+## Compare four gears on the same shafts
+
+Open [mounts.html](mounts.html) in a local checkout or [build a portable copy](#build-a-portable-copy). Try **Teeth** to zoom in on the gap, **Face** for the orange follower alone and **Pair** for both gears. The atoms show the initial pose at release. Each mark below the shaft controls represents a simulated launch from rest. Both directions share the same pose.
+
+1. Start on **Move 42**, 80.5 Å apart at −5.75 Å. Choose **Forward 0**. All 16 launches pass at these settings. Switch to **Shims**. On the same start the second half reaches only 89.1% of target. The shaft force and clearance also miss their limits. Try **Original setting** to put the shafts 1 Å farther apart.
+2. Use 81.5 Å, **0 Å** offset, **Reverse 8**. Move 42 puts 36.912 eV into the brake but exceeds the shaft limit at 10.865 nN. Ring 94 puts 36.679 eV into the brake and passes. Compare brake work with credited work in the readings below the controls.
+3. Pick **Intact H16** and use its chosen placement, 78 Å apart at −5.75 Å. **Forward 8** is its only pass anywhere in this search. Try the other three gears without moving the shafts. All three fail there.
+
+**Save XYZ** exports the full pair in ångströms, driver first. It keeps the physical coordinates even if you turned the view or zoomed in. **Save all 2,496 starts** exports the 39 placements, 16 starts and four pairs as CSV. The selected row in the comparison table follows the displayed wheel. The CSV’s `selected` column marks the [placement chosen by the search](../docs/common-drive.md#which-placements-survived-the-short-test) for each pair.
+
+The [page data](../reports/gallery-mounts.json) stores five local shapes and 1,248 release poses. To compare every placed atom against the simulator, follow the [study setup](../docs/common-drive.md#reproduce-the-comparison), build the native kernels and run `python scripts/check_mount_poses.py`. The check also recomputes the initial contact field. The Spark reproduced all 1,248 fields exactly. Across 19,328,712 atom positions the largest difference was below 4 × 10⁻¹⁴ Å.
+
 ## Follow one tooth after release
 
 Open [returns.html](returns.html) from the checkout or a [new build](#build-a-portable-copy). Choose **Patch** and switch from **Before** to **Loaded** to **Released**. The same 169 atoms stay in view. The colors measure distance from each atom’s own starting point. The viewer draws the displacement at its measured scale.
@@ -96,7 +108,7 @@ For the contact gallery, compare the ZIP to its [published checksum](https://git
 
 To verify the original alignment preview, use the [published checksum](https://github.com/NTitterton/atompile/releases/download/gallery-20261231/SHA256SUMS). To reproduce it from source, use the [exact checkout](https://github.com/NTitterton/atompile/tree/3e62e47c40ef517032b363c55b2df6c59d341eb4) and pass `--revision 3e62e47c40ef517032b363c55b2df6c59d341eb4` to both commands.
 
-The [packager](../scripts/build_gallery.py) includes the main gallery, the alignment, displacement, chain and release comparisons, 19 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py`, `python scripts/check_deflection.py`, `python scripts/check_cut_gallery.py` and `python scripts/check_returns.py`. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
+The [packager](../scripts/build_gallery.py) includes the main gallery, the alignment, displacement, chain, release and shaft comparisons, 19 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py`, `python scripts/check_deflection.py`, `python scripts/check_cut_gallery.py`, `python scripts/check_returns.py` and `python scripts/check_mounts.py`. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
 
 ## Rebuild the drawings
 
@@ -106,9 +118,10 @@ Use the [reference CAD and build environment](../AGENTS.md#checks), including th
 python scripts/workshop/gallery.py --check
 python scripts/workshop/gallery_repairs.py validate
 python scripts/gallery_returns.py verify
+python scripts/gallery_mounts.py verify
 python -m pytest -q tests/test_gallery.py tests/test_build_gallery.py \
     tests/test_gallery_motion.py tests/test_gallery_repairs.py tests/test_gallery_alignment.py tests/test_gallery_deflection.py tests/test_gallery_cuts.py \
-    tests/test_gallery_returns.py
+    tests/test_gallery_returns.py tests/test_gallery_mounts.py
 ```
 
 The drawings derive from [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3) by Tom Moore. Retain the [MIT notice](../third_party/Diamond_Machine_Parts.LICENSE). New measurements and annotations © 2026 Nick Titterton, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code under [MIT](../LICENSE). Keep the [source terms](../NOTICE.md) with any copy.

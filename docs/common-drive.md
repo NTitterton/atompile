@@ -33,6 +33,8 @@ These are **familiar drawings**. The odd positions are reserved from this placem
 
 ## Which placements survived the short test?
 
+[Try all four pairs on the same shafts](../site/README.md#compare-four-gears-on-the-same-shafts). Pick a spacing, change the follower and compare a single start. Each XYZ file uses the seated coordinates before the motor turns on.
+
 **Move 42 passed every start at five shaft placements. Ring 94 did so at two and Shims at one.** All three passed at the original 81.5, −5.75 Å setting. The intact pair’s only pass came with the shafts much closer together. None of the other pairs passed that start at the intact pair’s chosen placement.
 
 | Follower | Passes over all 624 starts | Placements with all starts passing, out of 39 | Chosen spacing and shift, Å | Passes there | Credited brake work there, eV |

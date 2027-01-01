@@ -6023,3 +6023,7 @@ The Spark saved all 18 GPT-OSS-120B adapters. Independent CPU replay agreed with
 ## 2027-01-01 · Fixed four placements for the longer drive trials
 
 Reversed the 2,496 calibration attempts on the Spark. A separate reader and the Shaft Trials tables reproduced all 637 passes. The original H16 had one pass. At the same 81.5 Å setting the other three passed all 16. Move 42 passed every short start at five settings. The comparison suite passed 70 checks with two awaiting longer trials. [Try any of the 39 placements](common-drive.md#which-placements-survived-the-short-test).
+
+## 2027-01-01 · Four gears and one brake in the gallery
+
+Change the follower on the same shafts or inspect any of 2,496 simulated launches. The new [walkthrough](../site/README.md#compare-four-gears-on-the-same-shafts) gives examples where extra brake work earns zero credit. A separate check matched all 1,248 starting contact fields and all placed atoms to within 4 × 10⁻¹⁴ Å. Both renderers matched the CSV and four XYZ downloads across 20 viewports. All 25 pages loaded offline. The Spark passed 28 tests and skipped one awaiting longer drives. The existing downloadable ZIP is unchanged.
