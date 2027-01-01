@@ -2,6 +2,29 @@
 
 Start with [**version 1.0.0**](docs/release-1.0.md) for the standalone gallery, the benchmark, the Python wheel and the [13 tagged editions](docs/release-1.0.md#read-the-release-record). The [AtomBench questions](docs/atombench-data.md) are separate from the answer keys. Use `atompile release` from the wheel to select exact versions.
 
+## How much space do I need?
+
+| Goal | Payload |
+| --- | ---: |
+| Ask all tagged AtomBench questions | 814 kB |
+| Download one tagged GPT-OSS-120B adapter | 63–75 MB |
+| Keep all seven tagged adapters | 453 MB |
+| Keep the main AtomPile edition | 42.85 GB |
+| Restore all 13 tagged downloads as separate folders | 47.46 GB |
+| Rebuild from [original source files](docs/data.md#reproduce-the-audited-subset) | 2.27 TB for inputs alone |
+
+The adapters share a [base model](docs/training.md#make-a-fresh-prediction). Its weights, the training cache and any space needed for a new build are separate. Several smaller data editions include records from the main edition. The table gives decimal sizes for each goal independently. Allow room for temporary files and filesystem overhead.
+
+To see current totals, run these commands in a checkout with the [reader installed](docs/data.md#install-just-the-reader). The first two work offline. The third checks current branch and tag revisions through two public Hugging Face requests.
+
+```sh
+python scripts/edition_sizes.py
+python scripts/edition_sizes.py --json
+python scripts/edition_sizes.py --check-hub
+```
+
+The [counter](scripts/edition_sizes.py) checks each registry against its audit. It reports the size of every complete public edition including its notices. The older reproducibility archives can differ slightly in size. A branch can hold several adapters. The tag and branch totals overlap, and neither measures the hosting provider’s storage use. To verify file contents on disk, use the download checks below.
+
 ## Original v1 checkpoint
 
 [AtomPile on Hugging Face](https://huggingface.co/datasets/nicktitterton/atompile) · [GPT-OSS adapters](https://huggingface.co/nicktitterton/nanollm) · [Source code](https://github.com/NTitterton/atompile)

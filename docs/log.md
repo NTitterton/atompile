@@ -5973,3 +5973,9 @@ Both browser renderers reproduced the original state bytes from CSV on the Spark
 We registered [two starting arrays](second-rest.md) for the wheel missing chains 4, 7, 14 and 15. Recheck both without load and repeat every signed two-step trial from each. The first eight paths must match the earlier static study throughout. The main question is whether the shifted wheel returns to its own shape after every load. We will also compare the two ordinary pass counts.
 
 Before any new solve, the scorer matched the four earlier two-step releases against their starting and shifted shapes on the Spark. The initial tests passed 29 checks. The test requiring the new result remains pending.
+
+## 2027-01-01 · How much of the collection can I download?
+
+The new [size report](../RELEASE.md#how-much-space-do-i-need) distinguishes the 2,404 source objects from the 36,028,913 selected frames, the 42.85 GB main edition, seven tagged adapters and later branches. The optional live check matched all 111 registered branches and 13 tags on the Spark through two anonymous requests. It checks references only. The sizes and saved receipts of all 2,404 local inputs matched the selected 2,268,438,651,571 bytes. We did not rehash those payloads this time. Of the original files, 2,357 have upstream Hugging Face links. The other sources account for 47 files.
+
+The Spark passed 25 tests. The optional experiment download test needs all editions under the selected local roots and was skipped in this checkout.

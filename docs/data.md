@@ -15,6 +15,14 @@
 | Simulate machines | [Compare two designs from 3.5 MB](#compare-two-machines-without-running-a-simulation) · [Task counts and solvability](#how-many-machine-requests-have-a-solution) · [Machine edition](#build-atompile-machines) · [Drive Cycles](robust.md#use-the-drive-cycles-training-supplement) · [Restore the simulator](#run-a-design-episode-from-a-snapshot) · [Atoms and bonds](#from-a-program-to-its-atoms-and-contacts) |
 | Rebuild the collection | [Frozen inputs](#reproduce-the-audited-subset) · [Complete snapshot](#assemble-the-complete-edition) · [Training coverage](#how-much-of-the-collection-reached-the-model) |
 
+## What happened to the original files?
+
+**AtomPile includes a selection from every scientific source.** It keeps 36,028,913 of 632,130,285 examined structures, or 5.70%. [Sampling rules](../project-design.md#1-atompile) vary by source. The download also includes data we generated, such as gear launches, design requests and self-play results. Training then drew from a [smaller curriculum](#which-sources-supplied-the-training-examples).
+
+The main **42.85 GB** edition contains the processed tables. To change the sampling rules you need the relevant original files. The [source index](../sources/objects.csv) gives their URLs, sizes and checksums. [The selection](../sources/v1.json) fixes the 2,404 files we used. Of these, 2,357 files covering 1.75 TB have upstream Hugging Face links. The other 47 come from FAIR, Caltech, Zenodo and GitHub. A copy of the selection lets you [request those same objects](#reproduce-the-audited-subset) while their upstream hosts still serve them. It cannot restore a file that disappears from its source.
+
+To see the list without transferring payloads, run `atompile list --v1 --objects`. For a machine-readable list, add `--json`. To check existing raw files and their saved receipts, run `atompile status --v1 --raw PATH` with the path to the raw directory. Add `--verify` to reread the contents. See [the storage guide](../RELEASE.md#how-much-space-do-i-need) for the size of the tagged downloads.
+
 The [full audit](../reports/atompile.json) covers 2,268,438,651,571 verified bytes in 2,404 objects from 61 sources. Every downloaded raw object and every normalized table was hashed again. Of 2,585 objects in the original [lock](../sources/objects.csv), 181 remain outside this build. We completed 59 sources, retained 20 of 90 Materials Project phonon files and 23 of 134 QM9 density files. The [sample](../reports/atompile-sample.json) and [core](../reports/atompile-core.json) audits are earlier subsets. Avoid adding their counts.
 
 | What the readers counted | Observations |
