@@ -116,3 +116,19 @@ python scripts/workshop/support_results.py verify --questions "$QUESTIONS" --cho
 ```
 
 Use `record` before `verify` to create the first copy. The spring score and its interval exclude the separate AIREBO check.
+
+## Test every option on four drawings
+
+Set aside the first two test pairs in the recorded order. The [load runner](../scripts/workshop/support_forces.py) rebuilds all four repairs of each drawing and checks the same hub, external surface, mass and force fixture. Each repaired wheel gets one zero-load relaxation and eight independent signed loads followed by releases at the same reference. All 128 signed tests count, even if a relaxation fails. Reverse the order and compare the records.
+
+For each design method count how many of its four choices pass every direction. Also record the number of successful individual tests, valid loads and safe returns. For each challenger consider all 16 wheels. It exposes a failure when the assigned diameter fails under either sign. Several different diameters can expose a failure on the same drawing.
+
+```sh
+for phase in inputs measure repeat verify
+do
+    python scripts/workshop/support_forces.py "$phase" --questions "$QUESTIONS" \
+        --choices "$PICKS" --root runs/support-forces --workers 2
+done
+```
+
+Use `record` before `verify` when creating the reports. Use `check` with the published archives to repeat the checks without LAMMPS. These four drawings can show a disagreement between the spring estimator and the force field. They are too few to estimate a general success rate.

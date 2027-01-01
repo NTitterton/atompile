@@ -6083,3 +6083,7 @@ For a full-size synthetic test the Spark wrote and reread 291,840 simulated scor
 ## 2027-01-01 · Check the denominator and swap calculation
 
 One synthetic case needed a different repair on each drawing. Another had no solved repairs. In the full-size rehearsal the grader kept all 768 missing estimates and all 192 layouts. The suite passed 77 tests on the Spark with six skips for results still to come.
+
+## 2027-01-01 · Specify the small force comparison before training
+
+The nominal force panel shares the Restored Paths implementation. Every method sees the same two complete pairs, four restorations and eight signs. Synthetic tests caught changed masses, jobs, force status, option order and returns. The combined Spark suite passed 167 checks with nine pending data tests.
