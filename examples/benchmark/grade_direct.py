@@ -11,7 +11,10 @@ from atompile.fetch import digest
 
 d = g.d
 HERE = Path(__file__).resolve().parent
-PINS = {}
+PINS = {
+    "gpt-oss": "41129c5a7ed0ce2c17d67db2dbbfe20daa54c163a4b73dfb96f50a9f6ba5c223",
+    "inkling": "64bf76b4bc533f42d442a82de16164839c617e1fbbdb1f6b580e2702899cf86d",
+}
 
 
 def main(argv=None):

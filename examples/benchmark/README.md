@@ -147,7 +147,7 @@ python "$task" run torque-bid runs/bids --settings runs/settings.json
 
 ### Check before grading
 
-Once the direct model responses and answer keys are available, use [the comparison script](../../docs/direct-events.md#compare-your-model-on-the-same-drafts) to compare a completed run with GPT-OSS, its task adapters or Inkling. Launch design comparisons also show which side won the disputed drafts.
+Use [the comparison script](../../docs/direct-events.md#compare-your-model-on-the-same-drafts) to compare a completed run with GPT-OSS, its task adapters or Inkling. Launch design comparisons also show which side won the disputed drafts.
 
 ```sh
 python "$task" inspect runs/zero

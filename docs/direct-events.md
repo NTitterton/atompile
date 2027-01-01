@@ -10,6 +10,30 @@ In [Inspect Design](one-inspection.md) each player sees an original gear and 128
 
 The other eight events address different questions. Report each in its original units. Count 80 pairs for the support questions and 196 wheels for the signed load questions. The four rotations used by each of those tasks provide four views of one answer. Direct torque bids and bids computed from probabilities share four wheels. Treat a win on either as a result on those wheels only.
 
+## What did the public questions measure?
+
+**The self-play vote repaired 67 drafts. Frozen GPT-OSS repaired 71.** On 63 drafts both earned a strict win. Self-play gained four wins and lost eight, a net change of −4 in 2,048 attempts. The exact two-sided sign test on the 12 disagreements gives *p* = 0.3877. The edits differed on 201 drafts. There is little evidence of an advantage for either player here.
+
+The [full results](../reports/direct-events.json) cover 126 submissions and 126,336 replies. All were valid under the constrained choice rules. The first two columns of scores use the frozen models. Each remaining column combines three GPT-OSS training seeds using the rule for that event. Higher is better except on Sign Forecast.
+
+| Event and unit | Inkling | GPT-OSS | Supervised | Fixed opponent | Self-play |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Inspect Design · strict wins in 2,048 | 50 | 71 | 67 | 67 | 67 |
+| Inspect Test · failures found in 98,304 | 903 | 1,245 | 7,083 | 941 | 1,015 |
+| Preserve · wins in 2,048 | 66 | 63 | 54 | 51 | 52 |
+| Sign Forecast · mean squared error ↓ | 0.393294 | 0.224645 | 0.310652 | 0.265476 | 0.263068 |
+| Sign Inspect · weighted error exposed | 0.175181 | 0.183769 | 0.183879 | 0.185757 | 0.185837 |
+| Support Repair · mean worst margin, millidegrees | −3.399749 | −3.401038 | −3.404515 | −3.404515 | −3.404515 |
+| Support Load · weakest directions in 640 | 0 | 0 | 412 | 412 | 412 |
+| Torque Bid · mean credit, pN nm | 0 | 0 | 0 | 0 | 0 |
+| Torque Forecast · mean credit, pN nm | 0 | 0 | 0 | 0 | 0 |
+
+**The designers made very few distinct choices.** Inkling used two of 48 possible edit numbers and chose zero on 2,034 drafts. Both frozen GPT-OSS and the self-play vote used six numbers. They selected edit 42 on 1,190 and 1,189 drafts respectively. A preference for the same number can still change different atoms on different gears.
+
+In the [original inspection experiment](one-inspection.md#did-the-trained-players-repair-the-gear) the self-play designer earned 193 strict wins, and the tester found 48,935 failures. Those players used their own input format, a learned estimate from earlier gears and corrections from the model. This comparison changed all three at once. We cannot attribute the difference to any one change from these scores alone.
+
+The weakest-direction task shows a clear change after supervision. All three adapted votes found 412 of 640, even though the two frozen models found none. Finding a weak direction and repairing a support are separate abilities. The repair margins stayed negative on average. All 14 direct bidders abstained on all four wheels. Only one bid from a forecast was positive, a failed 1,050 pN nm attempt by frozen GPT-OSS. The zeroes have different explanations, and four machines give little information about transfer.
+
 ## How to submit without a parser
 
 Use the exact user text from the [question archive](atombench-data.md#nine-more-tasks). Apply each checkpoint’s [native completion template](../src/nanollm/posttrain/text.py). Insert fixed answer markers on the assistant side. Read the next-token logits at all markers in a single causal forward pass. Later markers see the earlier blanks without any chosen token. This measures constrained decisions. Free generation, reasoning traces and JSON syntax are outside this comparison.
@@ -99,11 +123,11 @@ The [GPT-OSS run](../reports/direct-gpt-oss.json) answered all 9,024 prompts, 3,
 
 On Inspect Test the frozen model’s highest-scoring launch fell outside the legal set on 2,709 of 98,304 proposals. For the three supervised players it happened on 11,966, 12,404 and 12,160. For the three self-play players it happened on 3,050, 5,766 and 5,030. The public action rule limits inspection to starts the original wheel passed. Each submitted choice respects that restriction.
 
-All 13 submissions gave exactly the same direct torque bids, even though their forecast files all differed. On Inspect Design the first supervised seed reproduced its full ensemble’s submission. The [scorer](../examples/benchmark/grade_direct.py) needs the simulation outcomes to tell whether a changed decision helped.
+All 13 submissions gave exactly the same direct torque bids, even though their forecast files all differed. On Inspect Design the first supervised seed reproduced its full ensemble’s submission. The [scorer](../examples/benchmark/grade_direct.py) checks each changed decision against the simulation outcomes.
 
 ## Compare your model on the same drafts
 
-Use the [event runner](../examples/benchmark/README.md#collect-a-run) to record your model’s answers. When the direct model reports and the task’s answer key are available, the [comparison script](../examples/benchmark/grade_direct.py) reads your local run and calls the task’s original scorer. It sends no data to an inference service.
+Use the [event runner](../examples/benchmark/README.md#collect-a-run) to record your model’s answers. The [comparison script](../examples/benchmark/grade_direct.py) reads your local run and calls the task’s original scorer. It sends no data to an inference service.
 
 ```sh
 grader=examples/benchmark/grade_direct.py

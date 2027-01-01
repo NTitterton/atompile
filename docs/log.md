@@ -6835,3 +6835,7 @@ The [First Check evaluator](../examples/benchmark/README.md#first-check) reads I
 ## 2027-01-01 · Inkling repeated every block of the direct comparison
 
 The [frozen Inkling run](direct-events.md#inkling-on-the-same-questions) matched all 35 score hashes for 9,024 prompts. Each pass scored 12,811,616 entries. The original pass mask changed 4,526 first inspection choices. The standalone CPU reader reconstructed all nine files from the stored evidence.
+
+## 2027-01-01 · Two frozen models and three kinds of training on the same questions
+
+After both archives were fixed, both scoring passes reproduced the same [nine-event report](../reports/direct-events.json). On 2,048 public Inspect Design drafts, the self-play vote gained four wins and lost eight against frozen GPT-OSS, with 63 in common. Inkling earned 50. Across 98,304 proposed edits, supervision caught 7,083 failures compared with 1,015 for self-play. The [comparison](direct-events.md#what-did-the-public-questions-measure) uses each event’s own units. The Spark checks passed 157 tests with one optional interpreter check skipped. All seven compact model checks passed separately with the interpreter enabled.
