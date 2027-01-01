@@ -1,5 +1,5 @@
 /* Nominal gear geometry for Two Cuts. This module has no access to grades. */
-window.toothCamera = function(data,download) {
+window.toothCamera = function(data,download,exercise) {
   "use strict";
   const $=k=>document.getElementById(k);
   const tell=(k,v)=>{$(k).textContent=v;};
@@ -135,7 +135,7 @@ window.toothCamera = function(data,download) {
     ctx.fillStyle="#eff0eb";ctx.fillRect(0,0,out.width,out.height);
     ctx.drawImage(canvas,0,0);
     ctx.fillStyle="#142129";ctx.font="bold "+size+"px sans-serif";
-    ctx.fillText("Two Cuts   /   "+item().id+"   /   "+$("caption").textContent,pad,h+size*1.35,w-2*pad);
+    ctx.fillText((exercise||"Two Cuts")+"   /   "+item().id+"   /   "+$("caption").textContent,pad,h+size*1.35,w-2*pad);
     ctx.font=size+"px monospace";
     ctx.fillText((designing()?assembly.word+"   ·   "+code:"Unfinished   ·   "+item().drawing)+"   /   Opening "+opening,pad,h+size*2.85,w-2*pad);
     ctx.font=Math.floor(size*.84)+"px sans-serif";

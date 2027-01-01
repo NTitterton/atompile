@@ -6987,3 +6987,7 @@ Added a [single-wheel and batch example](../examples/benchmark/README.md#eight-m
 ## 2027-01-01 · Two Cuts training complete
 
 Trained both roles for 5,040 updates on the Spark. All 18 adapters reloaded and matched their practice logits. CPU checks covered 80,640 presentations with maximum derivative discrepancy below 1.8 × 10⁻¹⁵. All 74 focused tests passed. The [practice scores](brake-players.md#what-training-changed) differ by 0.000130 between the two continuation methods. No evaluation motion was used.
+
+## 2027-01-01 · Shared wheel snapshots
+
+The offline camera accepts the exercise name when exporting PNG files. Both renderers reproduced the blind editor checks on the Spark, including 1,200 answers and three exports. A separate synthetic test walked 8,640 frames in each renderer for the planned Eight Moves replay. The synthetic data stay out of the distribution.
