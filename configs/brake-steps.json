@@ -1,0 +1,36 @@
+{
+  "version": "brake-steps-1",
+  "sources": {
+    "src/atompile/brake_tolerance.py": "319e0497cef31aa041283e3a5a76feaff9b40e8ac105d4ae1533abdbdfc0fbcd",
+    "src/nanollm/workshop/tolerance_archive.py": "2dfc280af9a5bad8c01572ad3913cf021f67adba8a6f53e4101737deb1f36de2",
+    "reports/brake-tolerance-dataset.json": "3a37493ad3e5579f13f99a0f6a90695f38eed7fd43d4490351621ac6c1b62ba7",
+    "reports/brake-tolerance-audit.json": "c6bd4626a46b7380b5ccc67c07c18432b49f5e6af5dc57979b529a003eaa9f6b",
+    "src/atompile/five_loads.py": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "src/nanollm/workshop/tooth_rows.py": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+    "src/nanollm/workshop/tooth_motion.py": "38b44d8b1e27c682ff876fad204cc744e94157e3ef2b7753e43d9594e1de2cc2",
+    "src/atompile/brake.py": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+    "src/nanollm/gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c"
+  },
+  "manifest": "93383cb73851476594d0b3d1d140bdb7841bc73bb939696ae0ecd996a3d9b1fd",
+  "reference": [
+    "5fs",
+    "1.25fs"
+  ],
+  "steps_ps": {
+    "2.5fs": 0.0025,
+    "1fs": 0.001
+  },
+  "roles": [
+    "uniform",
+    "cold"
+  ],
+  "disagreements": 195,
+  "old_complete": {
+    "uniform": 81,
+    "cold": 78
+  },
+  "runs": 1185,
+  "main": "Count the 128 possible starts on each wheel passing every load at 5, 1.25 and 1 fs. Does Uniform still beat Cold? Test the extra grid on every previously complete start of both wheels. Any other start already fails the intersection.",
+  "dispute": "For all eight wheels and 195 disputed launches, add 2.5 and 1 fs. For how many does 1 fs match the earlier 1.25 fs decision? Count flips in descending time step order. Report every trajectory including early stops.",
+  "limits": "Do not use these selected finer runs for a population pass rate at 1 fs, to re-rank the other six wheels, or to claim convergence."
+}

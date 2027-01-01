@@ -134,6 +134,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | [Does the useful cut move with the contact?](opposite-teeth.md) | Swap a repair between opposite teeth on 64 fresh drawings. Turn each wheel halfway and score both openings. |
 | [Why did an accepted repair lose?](repair-sensitivity.md) | Vary contact grid, inertia calculation and timestep separately on the same 229 edits. |
 | [Does the extra cold start survive five brake settings?](cold-loads.md) | Compare both Cold Ring wheels at four more loads and check delivered work on the same starts. |
+| [Does the lead survive a third time step?](brake-steps.md) | Repeat the complete starts at 1 fs. Revisit all 195 disagreements at 2.5 and 1 fs. |
 | [Can another tooth pattern recover a cold start?](cold-ring.md) | Try to beat 119 out of 128 by combining patterns and testing the offspring. |
 | [Where should we check a repair?](tooth-context.md) | Compare inspection choices using the two teeth beside the change or two farther away. |
 | [Which single start should we inspect?](one-inspection.md) | Given the edit and the original observations, try to expose a broken start in one test. |

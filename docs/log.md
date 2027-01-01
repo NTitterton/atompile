@@ -6827,3 +6827,7 @@ The [First Check evaluator](../examples/benchmark/README.md#first-check) reads I
 ## 2027-01-01 · Brake Tolerance is available for reuse
 
 [Brake Tolerance](https://huggingface.co/datasets/nicktitterton/atompile/tree/brake-tolerance) offers 1,024 grouped starts and every underlying launch. The coverage download needed 700,847 bytes. An anonymous readback on the Spark reconstructed all eight wheels and both recorded comparisons. The registry now has 84 additional datasets and 29 model editions. The original 1.0.0 editions remain unchanged.
+
+## 2027-01-01 · Test whether the three-start lead survives a shorter time step
+
+[Brake Steps](brake-steps.md) registers 795 finer trials on the two leading wheels and 390 on the individual disputes. Before the new measurements, the Spark reproduced four historical records exactly. The launch selection and table checks passed 44 tests. Three await data. The control recovered the Cold torque failure at 5 fs and pass at 1.25 fs on start 5 under the lightest brake.

@@ -102,3 +102,5 @@ print(proof["status"], proof["split"])
 ```
 
 The reader reconstructs the two full scoring reports from the launch summaries and verifies the atom and bond signatures against the reference drawings. It uses saved simulator outputs. The measurements cover five discrete settings of a viscous brake. A pass at both ends of an interval leaves its interior open.
+
+The [third-step study](brake-steps.md) checks all 159 qualifying starts on Cold and Uniform with a smaller time step. It also returns to each disputed trial on the eight wheels.
