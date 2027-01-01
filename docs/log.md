@@ -6283,3 +6283,7 @@ The [first round](evolving-paths.md#which-exchanges-can-the-first-round-use) has
 ## 2027-01-01 · Check model nominations on past queries
 
 [The reader](evolving-paths.md#reproduce-the-nominations) can accept up to 56 distinct finalists. In a dry run with older inputs, the Spark checked the tokenizer over 65,280 active tokens, eighteen weight files and 9,728 control scores. The 42 available checks passed. Eight further checks require future measurements or proposals. The new candidates have yet to enter these tests.
+
+## 2027-01-01 · Keep the failed load in the denominator
+
+The [force grader](evolving-paths.md#repeat-the-service-test) reconstructed all 32 earlier signed results on the four starting wheels with the eligibility restriction disabled only in the historical test fixture. A test first expected 67 saved states. The stopped 26+ measurement supplied neither the loaded state nor a release. The corrected test checks both missing records, the total of 66 and all 32 decisions. The Spark passed 51 checks with six awaiting new reports.

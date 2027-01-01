@@ -109,3 +109,21 @@ python "$model" check --plan "$QUESTIONS" --picks "$CHOICES"
 ```
 
 Use the digests of `evolving-questions.json` and `evolving-choices.json` for `QUESTIONS` and `CHOICES`. To create those artifacts, use `questions` before `confirm` without `--plan`, and `record` before `verify`. Use a separate output folder from the model files. The [CPU check](../src/atompile/evolved_players.py) needs neither the checkpoint nor GPU state. It recovers the four presentations and all proposals from the recorded logits. Model ties use exact integer comparisons of the rounded probabilities.
+
+## Repeat the service test
+
+Set `LIBRARY` to the same [LAMMPS build](bevel-flex.md#reproduce-the-comparison) as Four Cuts. Give `LOADS` a separate local directory for working measurements. Set the thread limits as for the search.
+
+```sh
+forces=scripts/workshop/evolved_loads.py
+for phase in inputs measure repeat verify
+do
+    python "$forces" "$phase" --questions "$QUESTIONS" --choices "$CHOICES" \
+        --root "$LOADS" --library "$LIBRARY" --workers 2
+done
+python "$forces" check --questions "$QUESTIONS" --choices "$CHOICES"
+```
+
+Use `record` before `verify` for a new report. The [force runner](../scripts/workshop/evolved_loads.py) rebuilds the finalists, checks the unchanged exterior and spring stiffness, and verifies the force distribution. The [grader](../src/atompile/evolved_loads.py) assigns every measurement back to its starting wheel and policy. The primary count covers all four self-play tickets even if two point to the same final wheel. Counts of distinct geometries exclude repeats.
+
+A test counts even if it stops before producing a valid loaded state. On the earlier four starting wheels the grader reproduced 32 signed decisions from 66 saved states. The positive 2–6 load on `04, 07, 14, 15` stopped. It supplied neither a loaded state nor a release. The denominator includes this failure.
