@@ -6595,3 +6595,7 @@ The [selected Two Bridges wheel](../reports/light-drive-bridges.json) passed 5 o
 ## 2027-01-01 · One test rejected all 41 repair drawings
 
 The history-only schedule starts with the positive load across sectors 2 and 6. We independently recovered all 328 force labels and checked the costs of 35 schedules with and without stopping on invalid loads. Self-play tied the spring margin on every drawing. Logistic regression had the best Brier score on all three panels.
+
+## 2027-01-01 · Run the Evolving Paths nominee under feedback
+
+The [selected Evolving Paths wheel](../reports/light-drive-evolved.json) passed 6 of eight static tests. Of 32 signed cold starts, 32 passed the first interval and 31 passed all three on both integration grids. The grids disagreed on 0 starts. Both static misses came on diameter 2–6. In forward motion from opening 1, the follower slowed below the 90% minimum in the last half of the third interval. The two time steps gave 89.9185% and 89.9190%. A single interval would have missed this failure.
