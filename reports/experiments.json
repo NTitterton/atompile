@@ -567,6 +567,13 @@
       "bytes": 25642054,
       "experiment": "gpt-oss-sign-players-v1"
     },
+    "inspection-players": {
+      "kind": "adapter",
+      "sha256": "509696bfd01beb9a5e7b009a00631fee902f53ff9f6278b462b06bc075ad36c5",
+      "files": 57,
+      "bytes": 60054283,
+      "experiment": "gpt-oss-inspection-players-v1"
+    },
     "centered-players": {
       "kind": "adapter",
       "sha256": "556630fa8a5cc9928d07a01c78df48b62c77ad3624991b5085d4c57a00b87205",
@@ -729,6 +736,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 6630,
-  "bytes": 21358427429
+  "files": 6687,
+  "bytes": 21418481712
 }

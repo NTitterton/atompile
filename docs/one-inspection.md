@@ -408,7 +408,7 @@ The [full replay](../src/atompile/inspection_replay.py) refits the historical co
 
 ## Try the inspection players
 
-The [reader](../src/atompile/inspection_release.py) and [live model interface](../src/nanollm/workshop/inspection_duel.py) are ready for testing. The model archive still requires verified weights, two prediction runs and the matching data release.
+The [reader](../src/atompile/inspection_release.py) and [live model interface](../src/nanollm/workshop/inspection_duel.py) are ready for testing. Get [Inspection Players](https://huggingface.co/nicktitterton/nanollm/tree/inspection-players) with `python scripts/download_experiments.py inspection-players`. The local folder is `artifacts/experiments/inspection-players` and the verified manifest digest is [`509696bfd01beb9a5e7b009a00631fee902f53ff9f6278b462b06bc075ad36c5`](https://huggingface.co/nicktitterton/nanollm/blob/791cf441bcda7104516f5bb9751f53c3f442bf92/manifest.json).
 
 For example, let the self-play designer choose an edit. Ask the tester which start to inspect if you made that change. Then check its answer against the simulation. Use the checkout containing the readers, the model folder `players` and its manifest digest `pin`. This example uses the verified `db` from the previous section.
 

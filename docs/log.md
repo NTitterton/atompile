@@ -6947,3 +6947,7 @@ The [parallel environment](../examples/benchmark/README.md#play-two-cuts-in-pett
 ## 2027-01-01 · Reproduce 7,208,960 scores from the inspection players
 
 The Spark loaded all 18 [Inspection Players](one-inspection.md#try-the-inspection-players) adapters from the export. It replayed 77,824 predictions on the original drawings and the altered prompts, matching the full scores on two passes. Verification covered 57 files and 60,054,283 bytes. All 90 available checks passed with one waiting for the public copy.
+
+## 2027-01-01 · Open the trained inspection players
+
+Published [Inspection Players](https://huggingface.co/nicktitterton/nanollm/tree/inspection-players). Anonymous readback verified all 57 archive files. Before upload the Spark rebuilt the historical statistics byte for byte from the public training data. All 32 scanner matches in that file came from the text encoding of two arrays of counts. Both the binary arrays and the numbers written as decimal text scanned cleanly. All 120 focused checks passed with the public edition available. The Spark verified 6,687 files in 117 supplemental releases.

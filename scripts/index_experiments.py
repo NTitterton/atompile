@@ -1278,6 +1278,10 @@ def adapter(folder, name, reports, machines, robust):
         from atompile import sign_release
 
         return sign_release.adapter(folder, reports)
+    if name == "inspection-players":
+        from atompile import inspection_release
+
+        return inspection_release.adapter(folder, reports)
     if name == "centered-players":
         from atompile import centered_release
 

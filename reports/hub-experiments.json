@@ -1,5 +1,5 @@
 {
-  "index": "edb71e54cc76466a7df7d66111740528f0efaa7d3831a61ee320e3ceefab19e4",
+  "index": "35023e2aa9f9e53f86ac1d0317ad485c90d86a7fa385dbc6eb2fd656f883f566",
   "snapshots": {
     "robust": {
       "repo_id": "nicktitterton/atompile",
@@ -930,6 +930,16 @@
       "manifest": "8277f769ecf96ac65df0a3762e88cdb8caca6682ea2230de9fd52d44d987bb42",
       "files": 48,
       "bytes": 25654969
+    },
+    "inspection-players": {
+      "repo_id": "nicktitterton/nanollm",
+      "repo_type": "model",
+      "branch": "inspection-players",
+      "archive": "791cf441bcda7104516f5bb9751f53c3f442bf92",
+      "revision": "9d1ae71cfe5b37ec01777f71386c874bcd8127d9",
+      "manifest": "fffb064c2e2e409840ebc37797f4f8b837d5df18254241f131e89fb8ff973bcc",
+      "files": 58,
+      "bytes": 60067219
     },
     "centered-players": {
       "repo_id": "nicktitterton/nanollm",
