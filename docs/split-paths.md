@@ -236,7 +236,7 @@ The [two new levels](../reports/split-window.json.gz) agreed across two traversa
 
 ## Rebuild a split wheel
 
-The reader is ready. The public Split Gears archive will follow the load and motion results.
+[Split Gears on Hugging Face](https://huggingface.co/datasets/nicktitterton/atompile/tree/split-gears) contains all 4,760 visits, the 3,864-wheel index, the static records and the matched drive trajectories. The checked manifest SHA-256 is [`f9168488e10823744fbd315408c32d235d5d3b454010bb0366a089c8d26c1b32`](https://huggingface.co/datasets/nicktitterton/atompile/blob/de259bacd1f835564d34468227b41cee6852f827/manifest.json). The complete archive contains outcomes. Use the geometry tables below to study how the supports evolved.
 
 A **visit** identifies one proposal in a particular search. A physical wheel can have several visits, sometimes with different parents. For example, in the equal-carbon search, 019, 033 and 040 all proposed the same finalist. The [reader](../src/atompile/split_gears.py) lets you trace each route separately. A visit uses the SHA-256 of the deleted carbon sites. Use the follower fingerprint to verify the finished wheel, including all its hydrogens.
 

@@ -6791,3 +6791,7 @@ The [Split Gears tables](split-paths.md#rebuild-a-split-wheel) trace 4,760 visit
 ## 2027-01-01 · Cold cleared the earlier five-load count while Uniform stayed ahead
 
 [Cold Loads](cold-loads.md#which-starts-survived-all-five-loads) found 78 complete starts for Cold, 77 for Equal, 71 for Previous and 81 for Uniform. Cold tied Previous on the finer grid. Neither nominal reverse gain worked throughout. The original SSH connection dropped during the experiment. Both complete traversals were intact on the Spark and matched. We verified all 5,120 launch decisions, including the earlier controls.
+
+## 2027-01-01 · Split Gears is available for reuse
+
+Verified [Split Gears](https://huggingface.co/datasets/nicktitterton/atompile/tree/split-gears) from a fresh public download. The first registration check caught a misplaced geometry helper. We corrected the index before publication. The 21 table splits recovered all 12 audited fields. The Spark passed 126 tests with one deferred until the new spacing trials finish.

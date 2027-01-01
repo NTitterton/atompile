@@ -7618,6 +7618,198 @@ def torque_levels(folder, reports, record, receipt):
         raise ValueError("Different Torque Levels counts or payments")
 
 
+def split_gears(folder, reports, record, receipt):
+    files = [
+        "all-cuts.json",
+        "cut-recipe.json",
+        "evolving-paths.json",
+        "four-cuts-list.json",
+        "light-drive-evolved-choice.json",
+        "light-drive-evolved.json",
+        "restored-paths-list.json",
+        "rules-evolving-paths.json",
+        "rules-split-drive.json",
+        "rules-split-paths.json",
+        "rules-split-window.json",
+        "split-drive.json",
+        "split-menus.json",
+        "split-paths.json",
+        "split-search.json",
+        "split-window.json",
+        "trim-service-plan.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k: digest(reports / k)
+        for k in [
+            "all-cuts.json.gz",
+            "evolving-paths.json.gz",
+            "light-drive-evolved.json.gz",
+            "split-drive.json.gz",
+            "split-paths.json.gz",
+            "split-search.json.gz",
+            "split-window.json.gz",
+        ]
+    }
+    scripts = rebuild_digests("""
+        atompile.all_cuts
+        atompile.angle_tolerance
+        atompile.balanced_cuts
+        atompile.brake
+        atompile.carbon_lineages
+        atompile.common_drive
+        atompile.cut_deletions
+        atompile.cut_load_test
+        atompile.cut_recipe
+        atompile.cut_replay
+        atompile.drive_balance
+        atompile.edge_trimming
+        atompile.eight_signs
+        atompile.evolved_loads
+        atompile.evolved_players
+        atompile.evolving_paths
+        atompile.first_miss
+        atompile.five_loads
+        atompile.four_cuts
+        atompile.gear_states
+        atompile.indexed_motion
+        atompile.light_drive
+        atompile.light_machines
+        atompile.light_replay
+        atompile.limit_states
+        atompile.lineage_replay
+        atompile.load_tables
+        atompile.loaded_gears
+        atompile.miss_inputs
+        atompile.miss_results
+        atompile.miss_transfer
+        atompile.motion_search
+        atompile.motion_trials
+        atompile.prepared_feedback
+        atompile.restored_paths
+        atompile.service_loads
+        atompile.shaft_spacing
+        atompile.shaft_trials
+        atompile.sign_choices
+        atompile.sign_models
+        atompile.sign_results
+        atompile.sign_review
+        atompile.split_drive
+        atompile.split_gears
+        atompile.split_loads
+        atompile.split_paths
+        atompile.split_replay
+        atompile.split_window
+        atompile.start_angle
+        atompile.startup_readings
+        atompile.support_repairs
+        atompile.tooth_launches
+        atompile.tooth_motion
+        atompile.tooth_patterns
+        atompile.tooth_recipe
+        atompile.two_bridges
+        atompile.whole_pattern
+        nanollm.gears.beam
+        nanollm.gears.dynamics
+        nanollm.gears.parts
+        nanollm.workshop.body_archive
+        nanollm.workshop.body_cuts
+        nanollm.workshop.common_drive
+        nanollm.workshop.cut_archive
+        nanollm.workshop.elastic_archive
+        nanollm.workshop.five_loads
+        nanollm.workshop.four_cuts
+        nanollm.workshop.indexed_archive
+        nanollm.workshop.indexed_candidates
+        nanollm.workshop.indexed_fields
+        nanollm.workshop.indexed_motion
+        nanollm.workshop.indexed_refinement
+        nanollm.workshop.light_archive
+        nanollm.workshop.light_drive
+        nanollm.workshop.limit_rows
+        nanollm.workshop.lineage_archive
+        nanollm.workshop.mixed_teeth
+        nanollm.workshop.motion_search
+        nanollm.workshop.motion_trials
+        nanollm.workshop.pattern_teacher
+        nanollm.workshop.prepared_feedback
+        nanollm.workshop.reading_archive
+        nanollm.workshop.shaft_archive
+        nanollm.workshop.signal_rows
+        nanollm.workshop.small_rim_drive
+        nanollm.workshop.support_archive
+        nanollm.workshop.tooth_motion
+        nanollm.workshop.tooth_patterns
+    """)
+    proof = read(reports / "split-gears-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/split_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/split-gears.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong split-gears sources or run identity")
+
+    from atompile import split_replay as study
+
+    d = {k: read(paths[v + ".json"]) for k, v in study.m.PLANS.items()}
+    pins = {k: sources[v + ".json"] for k, v in study.m.PLANS.items()}
+    study.require(d, pins)
+    counts = study.dimensions(d)
+    for k in ("cuts", "parents", "search", "forces", "window", "earlier", "drive"):
+        if raw[study.m.PLANS[k] + ".json.gz"] != d[k].get("archive", d[k].get("raw")):
+            raise ValueError("Different Split Gears history")
+    panel = d["search"]
+    verdict = d["forces"]["decision"]
+    launches = counts["trials"]["confirmation"]
+    measured_steps = sum(n["steps"] for n in d["drive"]["results"].values())
+    if (
+        measured_steps != d["drive"]["steps"]
+        or launches != d["drive"]["recorded"] + d["drive"]["reused"]
+        or proof
+        != dict(
+            **base,
+            dataset=receipt["sha256"],
+            counts=counts,
+            launches=launches,
+            paired=launches // 2,
+            intervals=3 * launches,
+            visits=panel["trials"],
+            unique=panel["unique"],
+            solved=panel["solved"],
+            finalists=len(panel["jobs"]),
+            signed=sum(counts["loads"].values()),
+            all_eight=verdict["all_eight"],
+            nominee=verdict["selected"],
+            joint=d["drive"]["success"],
+            qualified=d["window"]["decision"]["qualified"],
+        )
+        or verdict["selected"] != d["drive"]["panel"]["selected"]
+    ):
+        raise ValueError("Different Split Gears launch, load or geometry counts")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -7643,6 +7835,7 @@ def index(root, reports):
         "shaft-trials": read(reports / "shaft-trials-dataset.json"),
         "light-machines": read(reports / "light-machines-dataset.json"),
         "torque-levels": read(reports / "torque-levels-dataset.json"),
+        "split-gears": read(reports / "split-gears-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -7830,6 +8023,7 @@ def index(root, reports):
         root / "light-machines", reports, records["light-machines"], out["light-machines"]
     )
     torque_levels(root / "torque-levels", reports, records["torque-levels"], out["torque-levels"])
+    split_gears(root / "split-gears", reports, records["split-gears"], out["split-gears"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}
