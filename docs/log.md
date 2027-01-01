@@ -6763,3 +6763,7 @@ The [public tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/
 ## 2027-01-01 · The two primary bidders tied at 750 pN nm
 
 The [four-gear bidding test](torque-bids.md#who-earned-the-most-torque) earned 750 pN nm apiece for self-play and logistic regression. Their squared errors were 0.15077 and 0.13050. Using earlier measurements, the physical control predicted all 191 passes and 33 failures. Three software entry points reproduced the grades. The Spark passed 133 related tests.
+
+## 2027-01-01 · The nine AtomBench events now have measured answer keys
+
+The current exercises grade all 9,024 prompts using the checkout, 1.0 wheel or released standalone archive. The same controlled answers produced the same scores through all three paths, with 94 tests passing. The [Torque Levels export](tested-torque.md#compare-the-torque-levels) separately reproduced 958 measured states, 34,048 readouts and the tie across four gears. Its 101 tests passed.
