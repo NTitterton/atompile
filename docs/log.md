@@ -6599,3 +6599,7 @@ The history-only schedule starts with the positive load across sectors 2 and 6. 
 ## 2027-01-01 · Run the Evolving Paths nominee under feedback
 
 The [selected Evolving Paths wheel](../reports/light-drive-evolved.json) passed 6 of eight static tests. Of 32 signed cold starts, 32 passed the first interval and 31 passed all three on both integration grids. The grids disagreed on 0 starts. Both static misses came on diameter 2–6. In forward motion from opening 1, the follower slowed below the 90% minimum in the last half of the third interval. The two time steps gave 89.9185% and 89.9190%. A single interval would have missed this failure.
+
+## 2027-01-01 · Reproduce the Two Bridges players from the package
+
+The Spark rebuilt the five shared prefixes for [Two Bridges](two-bridges.md) twice from the pinned GPT-OSS-120B checkpoint. Each traversal reproduced 193,344 scores across 1,696 inputs and 19 players. The archive includes eighteen adapters, the frozen model reference and the example inputs.

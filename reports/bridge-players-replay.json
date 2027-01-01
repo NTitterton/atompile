@@ -1,0 +1,24 @@
+{
+  "inputs": 1696,
+  "predictions": 32224,
+  "logits": 193344,
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "tokenizer": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+  "prefixes": {
+    "pairs-0": "b1d7912bcce4701cdf15c8df2a2bab4ebd7dfe014a2d3d88e1fc01d6a2e0db6d",
+    "pairs-1": "db378b745b11fd9a43cb5668f06dc4aa2437cc021db481403adf0013f6a4744d",
+    "pairs-2": "cab7831de7cb133ef015f91e35e1f719a7f12db869be1ee045eeda053e478c39",
+    "pairs-3": "25f0ff882a7b0d80c7e59d60d3d331aab9ce5f69565fca6d213d35bf44841971",
+    "pairs-4": "e8614d2dabb8e4acc3404f73093379c536cb5658b0913531a0291bfb57a527fb"
+  },
+  "scores": {
+    "pairs-0": "07cd076675082c041039be0739bf461a1ce1354f38e04b3b29d6915e7df53762",
+    "pairs-1": "fe6c892f9ed7f1ba7b686074f898624fd4919a7123de45bce86b8784d4d7f5d0",
+    "pairs-2": "b53db976553981c5672d79150377fd321117c609fead16a86de3753e78e60e44",
+    "pairs-3": "c42faba9f0fd33be155ab3784d193fac187ba0c36e66f27f3293fdc38b8e1da6",
+    "pairs-4": "1c31a2ffa0ff09cf6fefcab505a17d1d673bdf8673aff1a59707111736e125ec"
+  },
+  "model": "1047c6abe1bc9131a879300ef568755813bbf34155285f5f62cab884fdfa835f",
+  "package": "bc0efdbcbe5bb5edd6396d8a37a12a068d3e0486d8033ca4a24db8cb38d2952f",
+  "script": "f610d2a708e69c85c6a54d3ed3985aeaf4a84d0d7e2429d667f47023aa276393"
+}
