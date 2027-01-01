@@ -149,7 +149,8 @@ def check(study, stage, key, entry, history):
             if encode(history[key]["rows"][i][2]["nominal"]) != encode(rows["nominal"]):
                 raise ValueError("Selected calibration trace changed")
         _, source, moment = command(study, key, step, direction)
-        grades = solver.audit(rows, source, settings, moment)
+        view = {method: api.boundary_view(row) for method, row in rows.items()}
+        grades = solver.audit(view, source, settings, moment)
         results.extend((step, direction, m, grades[m]) for m in methods)
     return results
 

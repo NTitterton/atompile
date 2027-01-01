@@ -5999,3 +5999,7 @@ The wheel missing paths 4, 7, 14 and 15 improved from four to six static passes 
 ## 2027-01-01 · Check whether both designers recovered a specific launch
 
 Drafts 244 and 1,739 each recovered start 3 without a loss under all nine estimates. Check that exact gain and every original start under both direct steps. Include all six other proposals that survived the eight controlled settings. The Spark reconstructed 16 drawings and all 512 launch groups from the sealed selection. The grader ran with previously recorded groups assigned for testing only. Fifty checks passed and one awaits new measurements.
+
+## 2027-01-01 · A nearly stalled wheel exposed a difference in summation order
+
+The [axial search](axial-search.md#rechecking-a-nearly-motionless-interval) halted on a reverse start that missed throughput. After checking the recorded energy calculation and the independently grouped sum, a repeat reproduced all six intervals and both failed starts exactly. Stored grades, thresholds, integration and the grid stay fixed. Restart calibration from the beginning. On the Spark 74 tests passed, including the 384 prior shaft-spacing cases, a one-bit change and a borderline disagreement. Two await the new archives.

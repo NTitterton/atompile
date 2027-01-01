@@ -186,3 +186,81 @@ def test_published_part_checks(stage):
         assert choice == json.loads(run.OUTPUT["calibrate"].read_bytes())["winner"]
     else:
         assert doc["choice_sha"] is None and len(doc["ranking"]) == 153
+
+
+def test_energy_roundoff_on_a_stalled_reverse_launch():
+    # Third interval, position 12 at 78.5 and -4 Angstrom. Tiny late
+    # movement makes the 1e-8 eV floor control the normalized value.
+    first = -0.3642881082353185
+    end = -0.36428810832577807
+    m = dict(
+        delta_driver_ev=-1.6056321295414372e-18,
+        delta_follower_ev=-1.3244563617247574e-18,
+        net_work_ev=-9.045133167600368e-11,
+        load_work_ev=0.0,
+        positive_work_ev=4.182479897723861e-09,
+        delta_energy_ev=-9.045958426767697e-11,
+        energy_error_ev=8.25259167329095e-15,
+        energy_error_fraction=8.252591673290949e-7,
+        delivery_fraction=0.0,
+        status="completed",
+        failures=["ratio", "throughput", "settled"],
+        admissible=False,
+    )
+    window = dict(end=[0.0] * 6 + [end], result=m)
+    archived = run.encode(window)
+    view = a.accounting(window, first)["result"]
+    assert view["energy_error_fraction"] == pytest.approx(8.255521761777378e-7, rel=0, abs=1e-20)
+    assert view == dict(m, energy_error_fraction=view["energy_error_fraction"])
+    assert archived == run.encode(window)
+    for key in ("delta_energy_ev", "energy_error_ev", "energy_error_fraction", "delivery_fraction"):
+        with pytest.raises(ValueError, match="Changed reported"):
+            a.accounting(
+                dict(window, result=dict(m, **{key: float(np.nextafter(m[key], 1.0))})), first
+            )
+    with pytest.raises(ValueError, match="Changed reported"):
+        a.accounting(dict(window, result=dict(m, failures=m["failures"] + ["energy"])), first)
+    work = m["delta_energy_ev"] + 4.9999999e-11
+    error = work - m["delta_energy_ev"]
+    borderline = dict(
+        m, net_work_ev=work, energy_error_ev=error, energy_error_fraction=error / 1e-8
+    )
+    assert borderline["energy_error_fraction"] < 0.005
+    with pytest.raises(ValueError, match="energy verdict"):
+        a.accounting(dict(window, result=borderline), first)
+    for failures in ([], ["settled"]):
+        intact = dict(window, result=dict(m, admissible=not failures, failures=failures))
+        assert a.accounting(intact, first) is intact
+
+
+def test_energy_reader_preserves_the_prior_trajectories():
+    path = Path("reports/shaft-spacing.json.gz")
+    payload = run.store.read(path, run.old.ARC_LIMIT)
+    original = run.old.fingerprint(payload)
+    n = 0
+    for case in payload["records"]:
+        for row in case["rows"].values():
+            n += 1
+            view = a.boundary_view(row)
+            if row is None:
+                assert view is None
+                continue
+            for before, after in zip(row["intervals"], view["intervals"], strict=True):
+                if before is after:
+                    continue
+                assert "throughput" in before["result"]["failures"]
+                for field in ("energy_error_fraction", "delivery_fraction"):
+                    x, y = before["result"][field], after["result"][field]
+                    if x is None:
+                        assert y is None
+                    else:
+                        assert y == pytest.approx(x, abs=1e-10, rel=1e-10)
+                expected = dict(
+                    before["result"],
+                    **{
+                        k: after["result"][k]
+                        for k in ("energy_error_fraction", "delivery_fraction")
+                    },
+                )
+                assert after == dict(before, result=expected)
+    assert n == 384 and run.old.fingerprint(payload) == original

@@ -53,3 +53,16 @@ done
 ```
 
 Use `record` before `verify` for new reports. With published measurements, `check` is sufficient for each stage. The [runner](../scripts/workshop/axial_search.py) stores three calibration files in increasing order of center distance. Each contains 408 groups with the setup scan and two directions. Before confirmation the [scorer](../src/atompile/axial_search.py) must reconstruct the choice from all three files.
+
+## Rechecking a nearly motionless interval
+
+The first search stopped during calibration. At position 12, distance 78.5 Å and axial displacement −4 Å, the reverse start missed the speed requirement in its first interval. By the third interval it barely moved. It still completed all 134,400 steps. The two ways of computing the change in total energy differed by 2.93 × 10⁻¹⁸ eV.
+
+* The integrator adds both changes in kinetic energy to the final contact energy and subtracts the initial contact energy last. The fractional residual was 8.25259 × 10⁻⁷.
+* The reader takes the contact energy difference first. Its fractional residual was 8.25552 × 10⁻⁷.
+
+The denominator reached the 10⁻⁸ eV floor. The two ratios differed by more than the reader's tolerance of 10⁻¹⁰. Both were far below the 0.005 energy limit.
+
+For intervals that already fail throughput, the [reader](../src/atompile/axial_search.py) now requires exact agreement with the stored calculation using the integrator's order. It separately checks the other order against the interval endpoints. **Both must give the same energy verdict.** A disagreement stops the run. Passing intervals still use the original check. The stored values, solver, search grid and scoring rules are unchanged.
+
+Replaying the two directions in reverse order on the Spark reproduced the entire group byte for byte (SHA-256 `8c3ca337cb61119a44b8e556e9994746bf72338d9cd2fbf6713c005f244305b7`). Both starts failed. The calibration run starts over in a fresh directory. None of the partial counts enter the ranking.

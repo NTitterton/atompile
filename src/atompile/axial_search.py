@@ -42,6 +42,66 @@ ATTEMPTS = (2448, 384)
 MAX_STEPS = (987033600, 387072000)
 
 
+def accounting(window, first_energy):
+    """Check the saved calculation, then check a stalled window in the reader's order.
+
+    The torque integrator adds final contact energy before subtracting the
+    initial energy. The independent boundary reader takes that difference
+    first. Both ways must return the same energy decision. A projection is
+    only needed for a rejected speed check, and never changes the record.
+    """
+    m = window["result"]
+    if m["admissible"] or "throughput" not in m["failures"]:
+        return window
+    kinetic = m["delta_driver_ev"] + m["delta_follower_ev"]
+    end_energy = window["end"][6]
+    delta = (kinetic + end_energy) - first_energy
+    delivered = m["load_work_ev"]
+    positive = m["positive_work_ev"]
+    work = m["net_work_ev"]
+    done = m["status"] == "completed"
+
+    def quantities(change):
+        residual = work - delivered - change
+        relative = abs(residual) / max(1e-8, positive, delivered, abs(change))
+        spent = positive + max(0.0, -change)
+        fraction = delivered / spent if done and spent > 1e-10 else None
+        good = (
+            relative <= 0.005 and fraction is not None and 0 <= fraction <= 1 + 2 * relative + 1e-8
+        )
+        return residual, relative, fraction, good
+
+    error, ratio, fraction, ok = quantities(delta)
+    if (
+        delta != m["delta_energy_ev"]
+        or error != m["energy_error_ev"]
+        or ratio != m["energy_error_fraction"]
+        or fraction != m["delivery_fraction"]
+        or ok != ("energy" not in m["failures"])
+    ):
+        raise ValueError("Changed reported energy on a failed speed check")
+    _, independent, delivery, other = quantities(kinetic + (end_energy - first_energy))
+    if ok != other:
+        raise ValueError("Addition order changes the energy verdict")
+    # All primitive values, including work, velocity, energy and displacement,
+    # are still independently checked by angle_tolerance.window. Preserve all
+    # status, threshold and cost fields. Do not change the archived ratios.
+    return dict(
+        window, result=dict(m, energy_error_fraction=independent, delivery_fraction=delivery)
+    )
+
+
+def boundary_view(row):
+    if row is None or not row["intervals"]:
+        return row
+    first = row["initial"]
+    items = []
+    for interval in row["intervals"]:
+        items.append(accounting(interval, first[6]))
+        first = interval["end"]
+    return dict(row, intervals=items)
+
+
 def validate(cfg):
     a = cfg["calibration"]
     b = cfg["confirmation"]
