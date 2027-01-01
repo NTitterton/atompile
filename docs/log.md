@@ -6955,3 +6955,7 @@ Published [Inspection Players](https://huggingface.co/nicktitterton/nanollm/tree
 ## 2027-01-01 · Move the shafts inward by 0.25 angstrom
 
 Selected an 80.25 Å center for the [new tolerance test](mount-window.md) from the first two grids. Keep both edges, add the midpoints and compare the same 160 signed offset cases per wheel. The primary decision requires all 32 starts, an increase in the count and higher mean credited work at the proposed setting. Finer Mount is running. No new spacing has been measured for this study.
+
+## 2027-01-01 · Replay the original motor tests at four controls
+
+The [Mount Window runner](mount-window.md#replay-the-drive) reproduced 384 earlier grades, four entire control trajectories and the two-start lead. It checked settings for the 768 new trials. Corrected a test to distinguish an absent repeat directory from an incomplete one. All 46 available checks passed with three awaiting the new measurements.

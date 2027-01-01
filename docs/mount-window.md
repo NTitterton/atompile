@@ -29,3 +29,28 @@ Apply the [same limits](finer-mount.md) separately to every interval at 5, 1.25 
 Reconstruct the 576 signed launches on the earlier three spacings from Split Tolerance and [Finer Mount](finer-mount.md). Reuse each common spacing wherever it appears in the table. The four new spacings require 768 launches across the two wheels, up to 1,341,849,600 integration steps and 55,910,400 additional controller steps. Run the set again in reverse order on the same host. Count each launch once.
 
 A perfect result here would cover only the sampled points. A rigid trajectory measures the effect of the geometry and moments of inertia on the drive. The existing flexible twist tests run separately with the gears stationary. Neither test establishes durability.
+
+## Replay the drive
+
+Run `python scripts/download_experiments.py split-tolerance` for the [Split Tolerance files](split-mount.md#replay-a-drive-at-three-spacings) and the project Python environment. Set `PREVIOUS` to the SHA-256 of `reports/finer-mount.json` and `WINDOW` to that of `reports/mount-window.json` when the corresponding studies finish.
+
+```sh
+export PYTHONPATH=src
+run=scripts/workshop/mount_window.py
+manifest=2b61a5f8cf3a8ff12860ee2556aa3b61ff53e3669bc1b9dedd2f845c8ccce598
+python "$run" inputs --manifest "$manifest"
+python "$run" check --manifest "$manifest" --previous "$PREVIOUS" --sha256 "$WINDOW"
+```
+
+The [reader](../src/atompile/mount_window.py) reconstructs the earlier 576 results from Split Tolerance and the third step archive. A new trial shares its nominal input’s wheel, forward or reverse command, clock, feedback law and time step. The [simulation](../src/nanollm/workshop/mount_window.py) solves for a new starting angle at each spacing. All six releases at the same opening and spacing on one wheel must agree exactly, across both signs and all three steps.
+
+For a new measurement use the contact build and a fresh working folder. Exact replay depends on the recorded native build. Run the four historical controls before measuring. Keep all working files for the reverse pass. To create the archived pair of outputs use `record` before `verify` in a checkout where the two mount-window reports are absent.
+
+```sh
+sh scripts/build-contacts.sh
+for phase in control measure repeat
+do
+    python "$run" "$phase" --manifest "$manifest" --workers 4 --root runs/window || exit 1
+done
+python "$run" verify --manifest "$manifest" --root runs/window --previous "$PREVIOUS"
+```
