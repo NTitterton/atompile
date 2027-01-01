@@ -1,0 +1,55 @@
+{
+  "version": "split-paths-1",
+  "source": "reports/evolving-paths.json",
+  "sha256": "9169b8f34a7b3244c897b08571503b8e39e6d2318a1b4f49c5f8647b3e92287c",
+  "sources": {
+    "reports/evolving-paths.json": "9169b8f34a7b3244c897b08571503b8e39e6d2318a1b4f49c5f8647b3e92287c",
+    "reports/evolving-choices.json": "1145c4175306ddac049e1db1aee02b2b71c0879e581207b1b556ac20fce9d408",
+    "reports/evolving-search.json": "28787e497ab4d6cbcd73a9fefe904d08aef01cc38f0385d0ac01de00c102c2d1",
+    "configs/evolving-paths.json": "fce9e40cb4af876092e769c20dc2f41151ab815f3736d5ff15a426f035d256bc"
+  },
+  "starts": [
+    "grown-019",
+    "grown-032",
+    "grown-033",
+    "grown-040"
+  ],
+  "scope": "Start from every Evolving Paths force nominee that passed exactly six tests and returned eight times. All four missed both directions of 26. All previous outcomes are visible.",
+  "offsets": [
+    0,
+    1,
+    2
+  ],
+  "geometry": "Cut two nonadjacent paths, restore one. Keep every valid reversal, carbon witness and common exterior. Rebalance only by rejecting assemblies above 0.05 angstrom in-plane center drift. Subsequent exchanges preserve the new formula.",
+  "mass_mDa": [
+    121996135,
+    121984124,
+    121972113
+  ],
+  "rule": "Keep the original 1070 pN nm force field and the 20 through 40 millidegree band, both endpoints included. An unresolved load or failed release is a failure.",
+  "search": {
+    "anchors": [
+      "parent",
+      "reference"
+    ],
+    "depth": 10,
+    "per_generation": 24,
+    "per_anchor": 2,
+    "radius": 10,
+    "scale": 100000000,
+    "order": "Use the top two children from each calibration at each depth. Alternate streams by rank then calibration, parent first on odd depths. Share seen drawings within each start and mass. Take one admissible child per live stream per turn, ordered by the field margin for its own calibration, then by the cut and fill lists.",
+    "failed": "Retain failures in the denominator. Rank only complete spring solutions. Stop a population with no solved children.",
+    "nominees": [
+      "parent",
+      "reference",
+      "initial"
+    ],
+    "ties": "Largest worst signed margin, rounded to 1e-8 millidegrees, then smallest carbon SHA-256. Initial means the parent-calibrated winner before the ten further generations. Use the entire common pool for the other two nominations."
+  },
+  "service": {
+    "torque_pN_nm": 1070,
+    "primary": "Does any parent-calibrated full-search nomination pass every signed load and return? Count every nomination, even on repeated drawings. Report distinct counts separately.",
+    "secondary": "Compare signed successes with reference ranking on exactly the same pools and initial parent ranking. Report the number of 26 pairs rescued and every complete success. These twelve strata are related. No claim about independent starting machines.",
+    "motion": "If any drawing passes all eight signed tests, fix the lightest before testing motion. Break ties by best observed worst twist margin then carbon hash. Use the same mounting, loads, step sizes and 32 signed starts as Light Drive. With no static success select the highest pass count, returns, valid angles, best measured worst margin, lowest mass then smallest carbon hash as a diagnostic."
+  }
+}

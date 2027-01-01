@@ -6547,3 +6547,7 @@ Among 10 candidates at 121,998.151 Da, `grown-032` led the signed test ranking w
 ## 2027-01-01 · Replay a wheel from the public edition
 
 The anonymous [Carbon Lineages](https://huggingface.co/datasets/nicktitterton/atompile/tree/carbon-lineages) download reconstructed a descendant from each of the eight searches. We replayed the full public table set, checked the exact archive and updated the index to 77 datasets and 27 model editions, 6,197 files in total.
+
+## 2027-01-01 · Measure the value of a nearby calibration
+
+The [Split Paths plan](split-paths.md) starts with all four evolved wheels that passed six loads. We found 1,880 geometrically admissible moves across three lower mass levels. Give the nearest measurement and the original calibration access to the same solved wheels. Compare both final choices with an early stop. No new spring or load outcome entered the design.

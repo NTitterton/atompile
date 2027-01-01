@@ -1,0 +1,61 @@
+# Can two short cuts brace one weak diameter?
+
+Every [Evolving Paths finalist tested](evolving-paths.md#did-the-evolving-wheels-pass-the-force-test) missed both loads across rim points 2 and 6. Four wheels cleared **every other direction**. Can we give those four a stiffer connection across the weak diameter and save more mass?
+
+[Split Paths](../configs/split-paths.json) starts at `grown-019`, `grown-032`, `grown-033` and `grown-040`. Each has the same 8-tooth driver, 16-tooth follower, mass of 121,998.151 Da and eight releases inside the return limits. All ten earlier wheels informed the experiment. The two nearest relatives have very similar spring predictions. Treat the twelve starting conditions here as variations of a single design family.
+
+## Where does the extra bond come from?
+
+Remove **two** separate exposed carbon chains and fill **one** gap. The chains and the gap must have two to ten sites each. They cannot touch one another. Require a valid reverse edit on the new surface. Preserve the hub and the teeth. Rebuild all bonds and hydrogen caps, require connectivity and clearance, and keep the center shift within 0.05 Å in the wheel plane. At least one changed site must remain outside the old menu of 97 paths.
+
+A removable chain of length `n` has two ends with two carbon neighbors each and `n − 2` interior sites with three each. Its internal bonds get counted twice in the degree sum. Removing the chain breaks `2n − 1` distinct carbon bonds. Filling a gap of the same size creates `2n − 1` bonds. When the two removals and one fill use equal total carbon, this leaves the wheel with **one extra carbon bond**. Two fewer hydrogens finish the remaining open valences.
+
+Try three versions. The last two remove one or two additional carbons. The [builder](../src/nanollm/workshop/split_paths.py) checks the final atom and bond counts directly for each geometry.
+
+| Net carbons removed | Follower carbon | Follower hydrogen | Carbon bonds | Pair mass in Da |
+| ---: | ---: | ---: | ---: | ---: |
+| Original | 6,589 | 3,506 | 11,425 | 121,998.151 |
+| 0 | 6,589 | 3,504 | 11,426 | 121,996.135 |
+| 1 | 6,588 | 3,504 | 11,424 | 121,984.124 |
+| 2 | 6,587 | 3,504 | 11,422 | 121,972.113 |
+
+Our geometry check found 3,220 combinations across the twelve menus. It rejected 1,339 for imbalance and one for a carbon with too few neighbors. The 1,880 remaining proposals all recovered their origin under reversal. No predicted or measured child torque entered this count.
+
+## Does a nearby measurement help?
+
+Suppose a parent twists by 38 millidegrees and the new wheel has 95% of its spring stiffness on that diameter. Estimate the new twist as `38 / 0.95 = 40` millidegrees. Use the same ratio on the opposite sign, starting with the measured angle for that sign.
+
+**Parent** starts from each evolved wheel’s measured angles and its calculated stiffnesses. **Reference** always starts from [Move 42](trim-exchange.md). This choice matters. On the unchanged wheel 019, Reference predicts a positive margin of 0.01338 millidegrees, while Parent recovers the observed miss of 0.81480. On 032 the error points the other way. Reference predicts a miss of 0.87086 compared with the observed 0.45207. We want to know which calibration gives better choices on their descendants.
+
+## Give the two rules the same pool
+
+1. For each start and budget solve all the valid two-cut proposals. Use a separate minimization for each of the four rim diameters. Order by the smallest distance to the edges of the 20–40 millidegree band across both signs on each diameter. Round this signed margin to 10⁻⁸ millidegrees and break ties by ascending carbon SHA-256. Keep failed solves in the counts. Only resolved estimates can win.
+2. Refine the best two proposals from each ranking. The two rules can choose the same parent. In each of ten generations allow ordinary one-chain exchanges that preserve the new composition. Each parent offers children in order of its rule’s estimated margin using [local relaxation](evolving-paths.md#why-relax-the-neighboring-atoms) out to ten bonds.
+3. Give each list one turn and repeat until 24 distinct new geometries reach the full spring solve or the lists are exhausted. Start with both rules’ first choices and then their second choices. Parent goes first in odd generations and Reference first in even generations. Skip invalid shapes and any structure already evaluated at that start and mass. Stop a search if no new solve succeeds.
+4. The two final rankings use the same complete pool, including the first round. A third nomination, **Initial**, takes the best Parent proposal before refinement. Comparing it with Parent tests the extra search budget. All nominations come from the [same mechanical search](../src/atompile/split_paths.py). This experiment makes no comparison between trained players.
+
+## Decide before testing
+
+The main question is whether any of the twelve Parent nominations passes all eight independent static tests and recoveries. Use the existing nominal 1,070 pN nm load and return criteria. A solver failure, invalid state or failed release counts as a miss. Count both signs on 2–6 together as a separate outcome. Compare the number of signed passes across 96 tests per method. Repeated nominations of a drawing share the same measurements.
+
+If any wheel qualifies, take the lightest and break ties by its worst observed angular margin, then by carbon hash. If none qualifies, take the best diagnostic wheel by pass count, returns, valid loads, worst margin, lower mass and then hash. Use the [Light Drive](light-drive.md) mounting for the separate launch test. A good launch cannot repair a failed static test.
+
+## Rebuild the search
+
+From the checkout use the [ASE environment and native libraries](../AGENTS.md#checks). Keep the math libraries single-threaded. The [runner](../scripts/workshop/split_paths.py) records all eligible initial edits before computing their responses. The repeat reverses the group and solve orders while keeping the search turns fixed. It compares all solved rows, including full failures and predecessor identities.
+
+```sh
+export PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+run=scripts/workshop/split_paths.py
+python "$run" menus
+# Set MENUS to the printed SHA-256
+python "$run" confirm --menus "$MENUS"
+for phase in measure repeat record verify
+do
+    python "$run" "$phase" --menus "$MENUS" --root runs/split-paths
+done
+# Set SEARCH to the first SHA-256 printed by record
+python "$run" check --menus "$MENUS" --search "$SEARCH"
+```
+
+To read the released files, skip the writing steps and use `check` with the two published digests. To make an independent record, use a separate copy with empty output paths. Keep the Evolving Paths source reports in place.

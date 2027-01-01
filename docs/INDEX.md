@@ -46,6 +46,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | [Taking four chains off the wheel](four-cuts.md) · [Try a cut](gallery-cuts.md) | Can the GPT-OSS designer keep all eight loads and releases below 122,000 Da? Compare four mass budgets and a spring solve of each proposed shape. |
 | [Light Drive](light-drive.md) | Compare five interiors with the same mass, teeth and mount. Ask which clear all eight bends and drive the brake from every start. |
 | [Evolving Paths](evolving-paths.md) | Look for new sites to move with every generation. Compare strain-guided and shuffled exchanges at fixed mass, then let the model nominate a wheel. |
+| [Split Paths](split-paths.md) | Remove two chains and fill one gap. Compare design rankings based on the original gear and the nearest measured wheel. |
 | [Two Bridges](two-bridges.md) | Choose six cuts and two restorations across three mass limits. Estimate how any two edits affect each other before solving a complete wheel. |
 | [Paired Supports](paired-supports.md) | Give the same four restoration sites to two damaged wheels. Can the designer adapt the repair to the cuts? |
 | [Restoring one carbon path](restored-paths.md) | Take out five chains and put one back. Which placements keep all eight loads working below 122,000 Da? |
