@@ -50,3 +50,20 @@ The engineering comparison comes **after** the blind test. For self-play and Loc
 Of 134 candidate draws, 14 had a neighbor among the 317,521 earlier rotation classes. All 14,520 accepted starting wheels and one-pair alternatives belong to distinct rotation classes. None is in the list of 17,619 disallowed drawings. This separation applies to the starting neighborhoods. Two or more coordinated changes can land anywhere, including on the reference gear.
 
 Regenerate in a fresh checkout with the report absent using `python scripts/workshop/eight_drawings.py draw`. With the report present, run `python scripts/workshop/eight_drawings.py verify` to reproduce it in memory. Both paths check every candidate completion under all 16 rotations.
+
+## Reproduce decisions
+
+The starting report has SHA-256 `09f32de2b39c577c28a35f71fc387b677452b10e1cfa6c6ccd46b43bf2ba6051`. See [training](brake-players.md) for the optimizer, prompts and adapter layout. Provide the parent of the unmodified GPT-OSS checkpoint, the folder of fitted adapters and a fresh directory for the trajectories. Replace `fit` with the SHA-256 of `reports/brake-fit.json`.
+
+```sh
+plan=09f32de2b39c577c28a35f71fc387b677452b10e1cfa6c6ccd46b43bf2ba6051
+for phase in predict repeat record verify
+do
+    python scripts/workshop/eight_moves.py "$phase" --plan "$plan" --fit "$fit" \
+        --models "$players" --checkpoints "$checkpoints" --output "$moves" || exit 1
+done
+```
+
+The 36 groups each have 120 prompts. A group computes the original model and all nine designer outputs at 16 markers with two digits apiece, even if that turn needs just one policy. The complete trace has 1,382,400 binary32 values. For the base model, subtract the score of 0 from the score of 1 at each marker and apply softmax across the 16 resulting margins. For a fitted designer subtract the base margin before softmax. Average the three policies within a method, round each probability to 12 decimal places and choose the first maximum in the order `00`, `01`, …, `33`.
+
+The second run starts from the same wheels and computes its own edits. It visits the five model methods and all ten sets of weights in reverse order. It starts the last decoder block with rows 112–119, followed by 96–111 and so on. Each batch retains its original members. Both runs must agree on prompts, feature hashes, raw scores and the installed edits. Verification also tokenizes every marker and both next digits again. The [portable reader](../src/atompile/eight_choices.py) can replay decisions from the frozen logits without loading a model.

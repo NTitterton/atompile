@@ -6967,3 +6967,7 @@ The [Mount Window runner](mount-window.md#replay-the-drive) reproduced 384 earli
 ## 2027-01-01 · Eight Moves starting wheels
 
 Drew 134 wheels to retain 120. Fourteen families revisited earlier designs. Two enumerations agree on 14,520 distinct starting and one-pair rotation classes with no overlap against 317,521 historical classes. The [schedule](eight-moves.md#starting-wheels) covers every unordered pair in each turn. All 60 focused tests passed on the Spark.
+
+## 2027-01-01 · Eight Moves replay
+
+Added [sequential design](eight-moves.md#reproduce-decisions) and independent order checks. The real tokenizer and synthetic scores produced 7,680 edits in 36 groups. The Spark ran 103 focused tests with two waiting for Two Cuts artifacts. No outcomes from these drawings entered the code checks.
