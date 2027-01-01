@@ -6483,3 +6483,7 @@ The [reader](../examples/assembly/README.md#do-the-same-starts-work-nearby) chec
 ## 2027-01-01 · Compare the spring and force-field results on 16 repairs
 
 Of 128 signed tests, 60 passed. That includes all 25 inside the estimated band and 35 outside. [No gear passed more than four](paired-supports.md#did-any-repaired-wheel-pass-the-eight-force-tests). All 16 design policies scored 14 of 32 signed choices. The Spark reproduced 268 states in reverse order and passed all 177 checks. A separate grader matched the signed tests and both roles for all 31 policies.
+
+## 2027-01-01 · Register the Paired Supports entry before the drive test
+
+Among 16 candidates at 121,998.151 Da, `restore-00-03-04-10-15-41` led the signed test ranking with 4 of eight directions passing. This was the only candidate to recover safely on all eight tests. Four twists exceeded 40 millidegrees. The drive test still counts every start and this gear cannot earn a joint pass.

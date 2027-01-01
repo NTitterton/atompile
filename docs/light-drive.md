@@ -73,6 +73,7 @@ Each row links to the ranked drawings and the selected gear’s carbon sites. A 
 | Source | Candidates | Selected gear | Static passes | Smallest margin in millidegrees |
 | --- | ---: | --- | ---: | ---: |
 | [Restored Paths](../reports/light-drive-restored-choice.json) | 12 | `restore-09-10-15-17-19-44` | 6/8 | −0.45347 |
+| [Paired Supports](../reports/light-drive-paired-choice.json) | 16 | `restore-00-03-04-10-15-41` | 4/8 | −1.16608 |
 
 ## Rebuild all 126 gears
 
