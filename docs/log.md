@@ -6403,3 +6403,7 @@ On the Spark, three and six workers each reproduced the six control wheels in bo
 ## 2027-01-01 · Five Brake Design · two-player protocol
 
 The [training design](brake-players.md) fixes three seeds, two branches from each supervised checkpoint and a paired test against the supervised ensemble. The opening inspector earns avoidable loss. The Spark checked all 16 markers against the pinned GPT-OSS tokenizer on synthetic questions. All 56 available checks passed, including independent gradients for the two roles and all training stages. Three checks await the drawings, tokens or training table. No new training or evaluation labels were used.
+
+## 2027-01-01 · Evolving Paths · nominations before force tests
+
+Seven methods on four starting wheels select [ten distinct drawings](evolving-paths.md#which-shapes-did-each-player-nominate). The fixed-opponent ensemble follows the spring margin while the self-play ensemble chooses alternatives on all four starts. All 72 rankings were independently recovered from the recorded probabilities and margins. The two runs agreed exactly, including the aligned historical controls. There were 156 passing checks and seven awaiting downstream results.

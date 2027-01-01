@@ -117,6 +117,23 @@ The [registered inputs](../reports/evolving-questions.json) describe 43 carbon s
 
 Twenty-four historical control wheels fill the remaining positions. Four views per input give 256 contexts and 65,280 tokens before padding. Here 40 is a multiple of four, so the controls already occupy their original groups of four in the last layer. This gives a check on the [First Miss batch discrepancy](first-miss.md#why-preserve-the-groups) before using the force results.
 
+## Which shapes did each player nominate?
+
+The [filed choices](../reports/evolving-choices.json) contain **10 distinct wheels** across 28 nominations. Numbers refer to `grown-NNN` in the record. Three starting drawings share the same guided winner and the same self-play alternative.
+
+| Initial cuts | Guided | Shuffled | Margin | Base | Supervised | Fixed opponents | Self-play |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 04, 07, 14, 15 | 019 | 008 | 019 | 020 | 003 | 019 | 003 |
+| 04, 10, 13, 15 | 019 | 030 | 019 | 038 | 003 | 019 | 003 |
+| 04, 10, 15, 16 | 019 | 032 | 019 | 032 | 003 | 019 | 003 |
+| 09, 10, 15, 19 | 033 | 021 | 033 | 021 | 033 | 033 | 040 |
+
+The spring rule and fixed-opponent ensemble select **019** from the first three pools. It is the only drawing inside the target range in the spring calculation. The self-play ensemble gives its weakest direction a pass probability of 45.42%. It prefers **003** at 46.76%, even though the spring estimate there exceeds the upper limit by about 0.1005 millidegrees. Both probabilities refer to one direction at a time.
+
+For the last starting drawing, all eight rounded inputs for **040** exceed the corresponding inputs for **033** by just one microdegree. The self-play ensemble still assigns their weakest directions 30.06% and 27.24% respectively. That sensitivity is a reason to check both candidates with the force model. A change in forecast alone does not establish a mechanical difference.
+
+Both GPT-OSS traversals matched for all 48,640 new scores. Here all 29,184 repeated control scores also matched the original group, in addition to the full 116,736-score replay. The [batch check](../reports/sign-controls-evolved.json) confirms that the discrepancy seen with 41 new inputs in First Miss disappears for these 40 inputs when the groups of four stay intact. Other inputs and groupings could still behave differently.
+
 ## Reproduce the nominations
 
 Use the [Eight Signs](eight-signs.md) tokenizer and eighteen trained adapters. The [runner](../scripts/workshop/evolved_players.py) first registers the distinct inputs and their membership in every finalist pool. For the two GPU traversals, fill unused positions in a batch of 64 with historical queries from the original evaluation. Each supplies 1,216 binary32 scores. The [First Miss control experiment](first-miss.md#why-preserve-the-groups) found differences when old queries acquired new neighbors in the final batch. We registered the following procedure before the Evolving Paths model runs. Keep all finalist scores from the registered 64. Also run the first 96 historical wheels in their original order. Check the repeated inputs and activations byte for byte and require exact agreement on all 116,736 historical scores. Archive both sets of scores. Use only the controls from the second pass when checking against the old archive. The controls never enter the nominations.
