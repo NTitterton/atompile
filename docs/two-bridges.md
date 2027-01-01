@@ -86,3 +86,23 @@ python scripts/workshop/bridge_tokens.py verify --interactions "$INTERACTIONS" -
 ```
 
 Use `record` before `verify` for a fresh build. The input verification checks that every permitted response appends exactly one token at the intended position, then reconstructs the context groups in reverse order.
+
+## One update over all drawings
+
+Both players see the same frozen prefix of GPT-OSS-120B. Each trains 331,776 parameters in attention projections of the last decoder block. A designer uses the two letter scores at the first blank. A challenger uses the four digit scores at the second blank. The letter stays blank even when scoring the digit.
+
+One pass uses 106 batches of 16 prompts. The program differentiates the game over the whole table, including all the drawings that share a given pair. It then runs each batch again, requires every score to match and sends the derivatives through the model. The two gradients accumulate separately. Each player takes one AdamW step after the last batch. The ten duplicate rows used for padding must have exactly zero gradient.
+
+For each of three seeds the same 20 supervised updates start two branches. In the fixed branch, both players train against the frozen supervised opponent. The league branch updates against its opponent. The challenger also faces a half-uniform mix of drawings. Both players get fresh optimizers at the split. Training uses the exact expected payoff of the 16 possible outcomes per group of four. A CPU audit recomputes objectives and derivatives from all 180 saved tables. It checks orders, starting scores, adapter files and per-step summaries. This checks the learning signal at the output layer. It does not independently retrain the transformer.
+
+```sh
+export STUDY=$(sha256sum reports/bridge-game.json | cut -d' ' -f1)
+export TOKENS=$(sha256sum reports/bridge-tokens.json | cut -d' ' -f1)
+set -- --checkpoints "$CHECKPOINTS" --study "$STUDY" --tokens "$TOKENS" \
+    --output runs/bridge-players --scores runs/bridge-scores
+python scripts/workshop/bridge_audit.py preflight "$@"
+python scripts/workshop/bridge_fit.py "$@"
+python scripts/workshop/bridge_audit.py verify "$@"
+```
+
+Use the CUDA environment from [the training notes](../AGENTS.md#checks). Keep the two output directories separate and retain both for replay. For a fresh receipt, run `record` before `verify`. Restarting an interrupted fit checks completed stages and loads them again.

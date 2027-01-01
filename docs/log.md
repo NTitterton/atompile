@@ -6103,3 +6103,7 @@ The Two Bridges designer will combine contributions from 27 pairs of edits per t
 ## 2027-01-01 · Verify shared model prompts
 
 All 10,176 allowed continuations matched their token boundaries with synthetic responses in the input fields. Reversing the five context groups recovered the same receipts. The Spark passed 50 checks with three pending inputs.
+
+## 2027-01-01 · Rehearse both branches of the bridge game
+
+A synthetic rehearsal used all 34,319 candidate slots with a small projection, 20 supervised steps, 20 fixed and 20 league. Reloaded checkpoints reproduced the final scores. The largest absolute discrepancy in an output derivative was below 4.3 × 10⁻¹¹. These are checks of the implementation, with no GPT-OSS run or completed eight-edit drawing measured in this test.
