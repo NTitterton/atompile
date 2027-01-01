@@ -28,6 +28,8 @@ Two simple estimates chose move 42. The trained designers chose 123. The spring 
 
 **More loading steps left every signed grade unchanged.** In [64 comparisons](docs/load-steps.md#did-smaller-increments-rescue-a-wheel) the lighter self-play wheel still missed both 2–6 limits. Another wheel that had stopped reached full load on both stepped paths, twisted 48.602 millidegrees against a limit of 40 and missed the return checks.
 
+**Three loads left [one repeatable change](docs/load-steps.md#what-did-the-atom-positions-show)** on the wheel missing paths 4, 7, 14 and 15. Each shifted the same 86 atoms by at least 0.05 Å after release. Of these, 82 formed one bonded group. The opposite loads returned each site to within 0.0000004 Å of the starting shape.
+
 **The starting shape changed the outcome.** At their original spacing and nominal alignment, [Move 42 passed 32 of 32 starts in the drawn shape and zero after separate relaxation](docs/prepared-launch.md#did-the-launches-survive). The new shape exceeded the phase limit in the first 672 ps on both step sizes. Adjusting the starting angle alone did not rescue it. The successful alignment and motor tests below used the original, rigid drawings.
 
 **One starting angle per position worked in either direction.** For Cut 33 and move 42, [holding the follower midway between the two loaded angles](docs/start-angle.md#did-one-angle-work-in-both-directions) recovered all 16 misses and kept every other success. That gives each prepared drawing **128 of 128 starts**. On move 42, the minimum mean braking torque across all starts and both integration steps was 960.33 pN nm. The fixture would have to hold the gear until release. Free 92 and Ring 94 each missed one start using the same method.

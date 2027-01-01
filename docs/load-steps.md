@@ -59,6 +59,24 @@ We count a shared endpoint if each pair of missed returns agrees within **0.0000
 
 For a second view, count which atoms moved at least 0.01, 0.05 and 0.1 Å and how many connect through bonds between displaced sites. These thresholds describe the extent of the motion. They do not define damage. Agreement on a shape does not prove a unique minimum or explain the path between the shapes.
 
+### What did the atom positions show?
+
+**All three positive paths reached the same shifted shape within our tolerance.** The largest distance between any two of these releases at a matched atom was below 0.000000296 Å. The wheel as a whole had a root mean square residual shift of 0.0102 Å. Both negative controls returned to within 0.000000399 Å of the starting coordinates at every site.
+
+The same **86 atoms** moved at least 0.05 Å in each missed return. Following bonds between those atoms links 82 into one group. Four others had no neighbor above the threshold. The largest shifts were 0.16861 Å at hydrogen 6046 and 0.10993 Å at carbon 3498. All indices start at zero in the [finished follower](all-cuts.md#rebuild-a-balanced-drawing).
+
+These counts were identical for all three released states.
+
+| Minimum displacement (Å) | Carbons | Hydrogens | Total | Largest bonded group |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.01 | 715 | 513 | 1,228 | 1,045 |
+| 0.05 | 43 | 43 | 86 | 82 |
+| 0.10 | 5 | 11 | 16 | 12 |
+
+The distance between bonded atoms 3463 and 3465 increased by 0.03274 Å from 1.54786 Å. This was the largest change in a listed bond length after all three positive releases. These are static endpoints from a constrained model. The repeated local change suggests where to test a repair. It cannot establish what caused the change or how a moving gear would respond.
+
+The [measurements](../reports/released-shape.json) and [11 sets of positions and forces](../reports/released-shape.json.gz) match the original state digests. A separate calculation using scalar distances and a second method for grouping sites reproduced the displacements, largest bond changes and component counts.
+
 ### Recover the coordinates
 
 Use the same environment and paths as in the commands below. The [runner](../scripts/workshop/released_shape.py) needs only one CPU worker. Set `WORK` to an existing working directory. Keep the recovered files in their own folder.
@@ -73,6 +91,36 @@ recover_shape verify
 ```
 
 For the first calculation use `record` before `verify` in a checkout with fresh result paths. To read saved arrays and repeat the [coordinate comparison](../src/atompile/released_shape.py) without LAMMPS use `python scripts/workshop/released_shape.py check`. The archive stores the drawing, the initial zero, five full-load states and their five releases. Each state contains six little-endian float64 columns in local atom order, first Cartesian positions in Å, then internal force components in eV/Å. The suffix `.on` identifies full load. For example, `half.26+` is the release following `half.26+.on`.
+
+### Read one displacement
+
+With the current checkout and NumPy, inspect the original, loaded and released positions without starting a simulator. The last three columns in each row are the internal forces.
+
+```python
+import gzip
+import json
+from pathlib import Path
+
+import numpy as np
+
+from atompile import released_shape as study
+from atompile.fetch import digest
+
+cfg = study.plan()
+path = Path("reports/load-steps.json.gz")
+assert digest(path) == cfg["states"]
+with gzip.open(path) as src:
+    pins = study.expected(cfg, json.load(src))
+with gzip.open("reports/released-shape.json.gz") as src:
+    part, states = study.decode(json.load(src), cfg, pins)
+shift = study.distances(states["zero"][:, :3], states["half.26+"][:, :3])
+j = int(np.argmax(shift))
+print(j, part.numbers[j], shift[j])
+for name in ("zero", "half.26+.on", "half.26+"):
+    print(name, states[name][j, :3])
+```
+
+The first line gives site 6046, atomic number 1 and a displacement of about 0.1686 Å. For the negative control, use `half.26-`.
 
 ## Repeat the calculation
 

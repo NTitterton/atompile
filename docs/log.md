@@ -5957,3 +5957,7 @@ The [public research branch](https://huggingface.co/datasets/nicktitterton/atomp
 ## 2027-01-01 · Test the three solver changes separately
 
 The estimate and self-play designer made 229 distinct winning edits on 219 drafts. Of those, 49 still won at 5 fs and 48 at 1.25 fs. The [comparison](repair-sensitivity.md) fixes eight combinations for all 448 drawings and requires the two historical endpoints to match. Compare losses, reversals and each setting’s average contribution over the six possible orders of changes. Seventeen tests passed and one needs both sweeps.
+
+## 2027-01-01 · Eighty-two shifted sites form one bonded group
+
+All five trajectories matched the stored state digests. The [three missed returns](load-steps.md#what-did-the-atom-positions-show) finished within 0.000000296 Å at each atom. Both controls returned to the initial state within 0.000000399 Å. A separate scalar and graph calculation found the same 86 displaced sites at 0.05 Å, 82 in one group. The public archive holds all 11 endpoint arrays and 14,931 drawing bonds. The Spark passed all 19 tests and ran the reader example.
