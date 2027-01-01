@@ -1,0 +1,59 @@
+{
+  "version": "shared-gains-1",
+  "question": "Which single edits preserve every working start and recover at least one identical start across three field settings and two direct contact settings?",
+  "scope": "Retrospective enumeration of 1,536 edits on the 32 One Inspection drafts with complete shorter-step grids. The field outcomes and earlier inspections were visible before registration. Some earlier direct inspections overlap the test. Use them to check numerical agreement. No fitting or ranking from these outcomes.",
+  "sources": {
+    "configs/repair-budget.json": "9af56994cbe1aeff7a517d8165553b18228cff4e41cfdce362fd382ecc67d790",
+    "src/atompile/repair_budget.py": "db80a454b1fd9f7df83b0a238f32c207ef3c29933d320937222250740bbf5dfc",
+    "src/atompile/repair_orders.py": "6559bbe2cb4e09df5316b434f65e1113df9b99ac4a584e5c54adf07abe6d2b07",
+    "src/atompile/inspection_checks.py": "24f4b2adf777a00a0f1c08c01195c3474914d666e8cb5884b85bfab5eb005893",
+    "src/nanollm/workshop/inspection_checks.py": "b4a25d321554d609b439a844c72b5942803086485dead910fbf7a810fbc4845f",
+    "src/nanollm/workshop/repair_checks.py": "dee22aac8a113299a9e08810e942ce6b9edfda6c6c76b784ec04ccbaefddf1dc",
+    "src/nanollm/workshop/protected_checks.py": "865fa41a0383513758dea05fddb1c482fb44170482abf80266f17990996a2d40",
+    "reports/inspection-steps.json": "c709533d67f46ae836b26100460d768c8fe137f40a663401ef097bb7f6c6a175",
+    "reports/inspection-direct.json": "f731d5931cba17a941943fa53551163180e2a7168c2cc2d3cbcb02efd0b10fe0",
+    "reports/repair-budget-steps.json": "6470d76a0de09092646dff6cf9bb8a320d340b5fa693faa7fafa8cde64c1eb28"
+  },
+  "originals": 32,
+  "edits": 48,
+  "starts": 128,
+  "fields": [
+    "20fs",
+    "5fs",
+    "1.25fs"
+  ],
+  "direct": [
+    "5fs",
+    "1.25fs"
+  ],
+  "selection": "All strict improvements at each of the three field settings. Do not require the same gain at selection. The case totals were known at registration. Fix all six before integrating full direct outcomes.",
+  "eligible": [
+    [
+      1,
+      36
+    ],
+    [
+      2,
+      21
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      26,
+      39
+    ],
+    [
+      26,
+      45
+    ],
+    [
+      28,
+      12
+    ]
+  ],
+  "primary": "Keep every working start within each of the five settings. Require at least one identical start to change from a failure into a success at all five settings.",
+  "secondary": "Within each setting list every gain and loss. Count strict edits with any gain at both direct steps and then all five settings. Show the gains shared across the three field settings, both direct steps and all five settings.",
+  "cost": "Deduplicate original drawings. Repeat all 128 starts at both steps including starts present in prior direct inspections. Use the direct contact solver from One Inspection, with the same limits, motor, seating and brake. Require a second traversal with identical measurements."
+}

@@ -135,3 +135,5 @@ These checks show why a simulated proof needs a specified numerical setting. The
 refinement=c709533d67f46ae836b26100460d768c8fe137f40a663401ef097bb7f6c6a175
 python "$tool" finer --verify --orders "$orders" --grade "$grade" --refinement "$refinement"
 ```
+
+[Shared Gains](shared-gains.md) counts improvements among all 1,536 edits on these 32 gears and takes every edit that improves at all three field settings through direct contact.

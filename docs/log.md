@@ -6727,3 +6727,7 @@ Both orders and an independent calculation from the shorter-step masks agreed on
 ## 2027-01-01 · The inspection tables reconstructed every score
 
 Two independent readings of 12,845,056 original and alternative launch flags on the Spark reproduced all 3,342,336 inspections and the paired scores. The 33-file dataset includes 398 direct integrations and a separate first-32-draft table at shorter steps.
+
+## 2027-01-01 · Six distinct edits gained working starts in all three field settings
+
+The registered follow-up takes all six strict improvements, including two that gained different starts. The shortlist uses previously published masks for 1,536 edits. It matches a separate recount and the reversed traversal. Next, repeat 2,816 direct integrations and check overlapping launches against the first two drafts in One Inspection.
