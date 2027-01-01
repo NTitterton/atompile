@@ -6603,3 +6603,7 @@ The [selected Evolving Paths wheel](../reports/light-drive-evolved.json) passed 
 ## 2027-01-01 · Reproduce the Two Bridges players from the package
 
 The Spark rebuilt the five shared prefixes for [Two Bridges](two-bridges.md) twice from the pinned GPT-OSS-120B checkpoint. Each traversal reproduced 193,344 scores across 1,696 inputs and 19 players. The archive includes eighteen adapters, the frozen model reference and the example inputs.
+
+## 2027-01-01 · Share all eighteen Two Bridges adapters
+
+The Spark downloaded all 53 files of [Bridge Players](https://huggingface.co/nicktitterton/nanollm/tree/bridge-players) without credentials and verified the package digest. The 25,940,285 bytes include the decision example and raw scores. All 136 archive and release checks passed.

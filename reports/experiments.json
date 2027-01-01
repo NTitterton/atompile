@@ -499,6 +499,13 @@
       "bytes": 25276445,
       "experiment": "gpt-oss-support-players-v1"
     },
+    "bridge-players": {
+      "kind": "adapter",
+      "sha256": "1047c6abe1bc9131a879300ef568755813bbf34155285f5f62cab884fdfa835f",
+      "files": 53,
+      "bytes": 25940285,
+      "experiment": "gpt-oss-bridge-players-v1"
+    },
     "centered-players": {
       "kind": "adapter",
       "sha256": "556630fa8a5cc9928d07a01c78df48b62c77ad3624991b5085d4c57a00b87205",
@@ -661,6 +668,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 6246,
-  "bytes": 21190145359
+  "files": 6299,
+  "bytes": 21216085644
 }

@@ -270,7 +270,11 @@ The edition reuses every six-path example as potential training material. Treat 
 
 ## Use the bridge players
 
-The model release is in preparation. Both examples need the completed Bridge Players archive.
+Download [Bridge Players](https://huggingface.co/nicktitterton/nanollm/tree/bridge-players) to score your own menu of compatible drawings. The verified model manifest SHA-256 is [`1047c6abe1bc9131a879300ef568755813bbf34155285f5f62cab884fdfa835f`](https://huggingface.co/nicktitterton/nanollm/blob/bf86b2d9210b075f56fc2378d86813cca670f7a6/manifest.json).
+
+```sh
+python scripts/download_experiments.py bridge-players
+```
 
 Start with the first four programs from the lightest budget. The [command](../scripts/workshop/try_bridges.py) uses 27 learned interaction terms per eight-path program. The physics estimate also includes the restoration pair. A new combination of edits can reuse previously calculated model outputs because the players only see one pair at a time.
 

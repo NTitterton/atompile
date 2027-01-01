@@ -1270,6 +1270,10 @@ def adapter(folder, name, reports, machines, robust):
         from atompile import support_release
 
         return support_release.adapter(folder, reports)
+    if name == "bridge-players":
+        from atompile import bridge_release
+
+        return bridge_release.adapter(folder, reports)
     if name == "centered-players":
         from atompile import centered_release
 

@@ -1,5 +1,5 @@
 {
-  "registry": "e01cb6180ee310a41ac34dbb5dac8d3c3a0874d9cecd88c7331b26947abf933b",
+  "registry": "31eca502382ec01cd0287ce8d59876b7df97f57aa27a6cba1c499ee9b1adfaaa",
   "script": "d4d57dc7ee5b8ac02f70111a7a6fc53bfa4d475bb7517421c0e869a44aa65f37",
   "checks": {
     "robust": {
@@ -1050,6 +1050,16 @@
       "git": 29,
       "lfs": 20,
       "manifest": "3bebf6651bfd5e0293d17d21ad707f135e0f7a2e0c6c071622daab06271d11d6",
+      "license_file": "LICENSE"
+    },
+    "bridge-players": {
+      "archive": "bf86b2d9210b075f56fc2378d86813cca670f7a6",
+      "public": "f2c9f3f53eb9f25f8ab791ab73c2e70d7216183b",
+      "files": 53,
+      "bytes": 25940285,
+      "git": 30,
+      "lfs": 23,
+      "manifest": "1047c6abe1bc9131a879300ef568755813bbf34155285f5f62cab884fdfa835f",
       "license_file": "LICENSE"
     }
   }

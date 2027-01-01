@@ -269,6 +269,8 @@ The [rival-policies branch](https://huggingface.co/nicktitterton/nanollm/tree/ri
 
 [Support Players](https://huggingface.co/nicktitterton/nanollm/tree/support-players) includes eighteen GPT-OSS-120B adapters to [select a support and predict the weakest loading direction](docs/paired-supports.md#try-the-support-players) for a cut gear.
 
+[Bridge Players](https://huggingface.co/nicktitterton/nanollm/tree/bridge-players) contains eighteen GPT-OSS-120B adapters to [choose a program and predict the weakest diameter](docs/two-bridges.md#use-the-bridge-players) from the measurements of individual and paired edits.
+
 [Centered Players](https://huggingface.co/nicktitterton/nanollm/tree/centered-players) contains 12 adapters to [choose among the remaining edits](docs/three-repairs.md#try-a-centered-designer) or challenge the designer on a type of launch.
 
 [Combination Players](https://huggingface.co/nicktitterton/nanollm/tree/combination-players) includes 24 GPT-OSS-120B adapters to [choose all 16 cuts or a load](docs/tooth-combinations.md#recover-one-designers-move). The two prompts name each cut by physical shape or by its rank in individual tests.
@@ -322,6 +324,7 @@ python scripts/download_experiments.py start-players
 python scripts/download_experiments.py neighbor-players
 python scripts/download_experiments.py preserve-players
 python scripts/download_experiments.py support-players
+python scripts/download_experiments.py bridge-players
 python scripts/download_experiments.py centered-players
 python scripts/download_experiments.py tooth-combinations combination-players
 python scripts/download_experiments.py one-tooth tooth-repairers
