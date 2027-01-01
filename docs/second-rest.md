@@ -37,3 +37,24 @@ python scripts/workshop/second_rest.py check
 ```
 
 Use `record` before `verify` for a new result. With both published files, `check` uses the saved coordinates and bare forces without running new minimizations. The [runner](../scripts/workshop/second_rest.py) requires exact agreement across traversals. The [scorer](../src/atompile/second_rest.py) reconstructs the changes relative to each start and checks the raw arrays against the recorded digests.
+
+## Did the second shape persist?
+
+**Yes, on all eight tested paths.** Starting in B, the gear came back to B after every release. Starting in A, it came back to A six times and moved to B twice. Both zero-load controls stayed in their own shapes. For every endpoint including the controls, the farthest atom was within 0.00000072 Å of the matched shape and the energy difference was below 0.0000000053 eV.
+
+Starting in B increased the pass count from **four to six**. At 3–7 the positive twist dropped by 17.296 millidegrees and the negative twist by 0.464. Both now fell in the 20–40 millidegree band. At 2–6 the wheel still twisted too far in both directions, even when it returned perfectly.
+
+| Loaded sectors and sign | Twist from A (mdeg) | Released shape | Twist from B (mdeg) | Released shape |
+| --- | ---: | :---: | ---: | :---: |
+| 0–4 positive | 38.655 | A | 38.475 | B |
+| 0–4 negative | 38.538 | A | 38.483 | B |
+| 1–5 positive | 38.121 | A | 37.976 | B |
+| 1–5 negative | 38.043 | A | 37.976 | B |
+| 2–6 positive | **48.602** | B | **40.799** | B |
+| 2–6 negative | **40.954** | A | **40.809** | B |
+| 3–7 positive | **56.979** | B | 39.683 | B |
+| 3–7 negative | **40.211** | A | 39.747 | B |
+
+Bold values exceed the travel limit. Angles are measured in the load direction from each trial’s starting coordinates. Starting from B treats the [earlier change of shape](load-steps.md#what-did-the-atom-positions-show) as complete before the test. Reaching B from A still costs a loading cycle and failed the original recovery check. None of these eight paths took B back to A. We have no measurement of a reverse transition or a thermal lifetime.
+
+Both Spark traversals agreed on the [50 atomic states](../reports/second-rest.json.gz) and [grades](../reports/second-rest.json). Every A path matched the earlier two-step record. A second calculation read the packed coordinates and forces, rebuilt the opposing torques on the eight rim sectors and checked all 1,587 fixed hub carbons. It reproduced the twist readings to within 0.000000000001 millidegree and the free force norms to within 0.000000000001 eV/Å. All 18 endpoints resolved.

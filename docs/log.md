@@ -5991,3 +5991,7 @@ The earlier 79.5 Å choice restored no complete start. The new test keeps the mo
 ## 2027-01-01 · Only two repairs recovered a common start across nine settings
 
 On the Spark both traversals agreed on 458,752 observations apiece. Among 229 accepted edits, changing only the grid overturned 169 wins and changing only the timestep overturned 181. Recomputing inertia changed 660 trace hashes and zero pass or reserve masks. Eight edits remained wins in the full factorial test. Only two held a common gain without losing a pass when the 1.25 fs check was included. Both designers had proposed them. A separate set-based tally recovered the grades and all three attributions. All 18 checks passed.
+
+## 2027-01-01 · The shifted shape survived all eight releases
+
+The wheel missing paths 4, 7, 14 and 15 improved from four to six static passes when started in the shifted shape. The two remaining failures returned accurately but exceeded 40 millidegrees. The original wheel shifted twice. Both idle controls stayed in their own shapes. Reversed traversal on the Spark matched 50 positions and force arrays, with 30 tests passing. Independent scalar calculations recovered the matched endpoints, twists and free force norms. The static comparison leaves thermal lifetime and behavior in motion open.
