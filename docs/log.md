@@ -6015,3 +6015,7 @@ The two Spark traversals matched all 7,208,960 raw scores. Switching only the ne
 ## 2027-01-01 · Do neighboring teeth change the inspection?
 
 Both historical counting procedures reproduced the three reference policies and all eight sets of nominations. The nearest neighbors changed 41,981 checks for the ridge estimator and 39,703 for the self-play ensemble. These are disagreements only. All eight submissions matched with each of the three readers. The Spark passed 27 checks, with three awaiting measurements. [Read the comparison](tooth-context.md#how-much-does-the-choice-of-teeth-matter).
+
+## 2027-01-01 · Trained a forecaster and inspector for eight loads
+
+The Spark saved all 18 GPT-OSS-120B adapters. Independent CPU replay agreed within 1.8 × 10⁻¹⁵ on the metrics. With 88 historical outcomes the final training batches gave nearly equal Brier scores for self-play and fixed opponents. The 196 new wheels remain for evaluation. The suite passed 60 checks with three waiting for later stages. [See the training record](eight-signs.md#did-the-players-learn-the-historical-cases).

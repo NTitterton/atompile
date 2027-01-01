@@ -85,6 +85,20 @@ python "$audit" verify --tokens "$sign_tokens" --checkpoints "$CHECKPOINTS" \
 
 Use `record` before `verify` when creating the receipt. The [replay](../src/atompile/sign_review.py) recalculates all losses and gradients with respect to both raw digit scores in NumPy, using explicit derivatives. It checks the recorded adapter gradient norms for finite values and file digests but does not repeat the backpropagation through GPT-OSS on the CPU.
 
+### Did the players learn the historical cases?
+
+The [Spark run](../reports/sign-fit.json) produced 18 distinct adapters. The table shows the forecaster’s mean squared probability error **during** each phase, averaged over three seeds and the batches of the indicated epoch. Those batches reuse the same 88 signed outcomes as the weights change.
+
+| Phase | First epoch | Last epoch |
+| --- | ---: | ---: |
+| Supervised | 0.12796 | 0.13034 |
+| Opponents held fixed | 0.12203 | 0.11859 |
+| Self-play | 0.12206 | 0.11881 |
+
+The supervised loss uses log probabilities. Its Brier score rose slightly. Both follow-ups lowered the Brier score on the training batches. Their final difference was just 0.00022, favoring the fixed opponents. The registered comparison still uses the self-play ensemble and logistic regression on unseen wheels.
+
+Across the 924 paired updates the independent CPU replay matched the eight recorded metrics within 1.8 × 10⁻¹⁵ and the derivatives with respect to raw scores within 1.4 × 10⁻¹⁷. Both follow-ups saw the same batch order for each seed. The SHA-256 of the training record is `a0257e5d1542c9238f28079f2cd4071783e90d79377935f55405cb4e438fcdb4`.
+
 ## Publish forecasts first
 
 After fitting all players, run these commands using the folders above and a fresh `PREDICTIONS` directory. The [prediction runner](../src/nanollm/workshop/sign_players.py) accepts the question archive, training receipt, model and adapters. Its inputs exclude the later force measurements.
