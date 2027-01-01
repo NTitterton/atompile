@@ -58,7 +58,7 @@ def test_release(tmp_path, monkeypatch):
         assert z.read("repairs.js") == site.source("site/repairs.js")
         assert b'src="repairs.js"' in z.read("index.html")
         assert b"blob/v1.0.0/docs/trim-exchange.md" in z.read("index.html")
-        assert len(site.PAGES) == 33
+        assert len(site.PAGES) == 37
         assert b'href="returns.html"' in landing and b"released.js" not in landing
         assert b'href="mounts.html"' in landing and b"fixtures.js" not in landing
         assert b"mounts.html" in z.read("START.txt")
@@ -162,7 +162,15 @@ def test_release(tmp_path, monkeypatch):
         assert b"blob/v1.0.0/docs/load-steps.md" in returned
         assert b'href="cuts.html#cuts-4-7-14-15"' in returned
         assert z.read("released.js") == site.source("site/released.js")
-        for name in ("cut-walk", "guess-torque", "six-orders"):
+        for name in (
+            "cut-walk",
+            "cut-walk-measured",
+            "first-miss",
+            "first-miss-measured",
+            "models",
+            "guess-torque",
+            "six-orders",
+        ):
             file = f"examples/benchmark/{name}.html"
             assert f'href="{file}"'.encode() in landing
             assert f"{name}.html".encode() in z.read("START.txt")

@@ -85,6 +85,10 @@ PAGES = (
     "examples/assembly/return.html",
     "examples/assembly/settling.html",
     "examples/benchmark/cut-walk.html",
+    "examples/benchmark/cut-walk-measured.html",
+    "examples/benchmark/first-miss.html",
+    "examples/benchmark/first-miss-measured.html",
+    "examples/benchmark/models.html",
     "examples/benchmark/guess-torque.html",
     "examples/benchmark/practice.html",
     "examples/benchmark/six-orders.html",
@@ -151,7 +155,12 @@ and save the positions, bonds or all 5,120 measurements.
 From AtomBench, open two-cuts.html. Keep one carbon pair on each of two
 teeth or choose an opening to inspect. Save answers before closing. The
 command-line scorer takes full JSONL submissions for one role at a time.
-Open three more exercises under examples/benchmark/.
+Open the other AtomBench exercises under examples/benchmark/.
+models.html compares the original and trained models on nine additional events.
+Go to the draft picker to inspect a repair or download all 2,048 answers for a comparison.
+first-miss.html lets you try a test order. Compare it with the recorded results
+in first-miss-measured.html. An invalid measurement has two scoring options.
+cut-walk-measured.html reveals all eight recorded tests after each committed swap.
 cut-walk.html lets you exchange carbon paths and save a route using spring estimates.
 guess-torque.html compares a push with the same heated gear moving freely.
 six-orders.html shows the choices of 28 players, before and after moving the answers.

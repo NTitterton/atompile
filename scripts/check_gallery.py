@@ -419,7 +419,15 @@ def motion(page, data, film, software):
 
 def exercises(page, root):
     """Follow the actual installed links with no network, then make a choice on each."""
-    for key in ("cut-walk", "guess-torque", "six-orders"):
+    for key in (
+        "cut-walk",
+        "cut-walk-measured",
+        "first-miss",
+        "first-miss-measured",
+        "models",
+        "guess-torque",
+        "six-orders",
+    ):
         page.goto((root / "index.html").as_uri() + "#benchmark")
         link = page.locator(f'nav.trials a[href="examples/benchmark/{key}.html"]')
         link.click()
@@ -429,6 +437,31 @@ def exercises(page, root):
             page.locator('[data-gear="four-02-10-18-19"]').click()
             page.locator("#test").click()
             assert page.locator("#best").inner_text() == "Best 6/8"
+        elif key == "cut-walk-measured":
+            assert page.locator("#start").input_value() == "four-02-05-10-19"
+            assert page.locator("#best").inner_text() == "Best 2/8"
+            page.locator('[data-gear="four-02-10-11-19"]').click()
+            page.locator("#test").click()
+            assert page.locator("#best").inner_text() == "Best 6/8"
+        elif key.startswith("first-miss"):
+            page.select_option("#wheel", "1")
+            page.select_option("#preset", "league")
+            page.click("#differ")
+            assert page.locator("#wheel").input_value() == "51"
+            answers = page.evaluate(
+                "() => Boolean(JSON.parse(document.querySelector('#source').textContent).answers)"
+            )
+            assert answers == key.endswith("-measured")
+        elif key == "models":
+            page.click("#clear")
+            assert page.locator("#draft option").count() == 2048
+            page.select_option("#draft", "2047")
+            page.click("#next")
+            assert page.locator("#draft").input_value() == "0"
+            with page.expect_download() as export:
+                page.click("#exportDraft")
+            row = json.loads(export.value.path().read_bytes())
+            assert row["id"] and row["before"]
         elif key == "guess-torque":
             page.locator("#pos").click()
             assert page.locator("#unloaded").is_visible()
@@ -438,7 +471,7 @@ def exercises(page, root):
             assert page.locator("#player option").count() == 28
             page.locator("#next").click()
             assert page.locator("#questionTitle").text_content() == "forecast.006"
-    print("All three exercise links worked offline", flush=True)
+    print("All seven benchmark links worked offline", flush=True)
     page.goto((root / "index.html").as_uri() + "#data")
     page.locator('#data a[href="examples/data/inputs.html"]').click()
     page.wait_for_url(re.compile(r"/inputs[.]html$"))

@@ -43,7 +43,7 @@ python atombench.pyz verify
 
 In a local checkout, [follow one tooth after release](site/README.md#follow-one-tooth-after-release). Rotate the wheel, select an atom and trace its bonds. Five load paths share the same starting coordinates.
 
-The [current gallery](site/README.md#try-an-atombench-exercise) also adds three AtomBench experiments. Trade carbon paths without changing the mass, guess the direction of a push, or see how reordering the answers affects GPT-OSS.
+The [current gallery](site/README.md#try-an-atombench-exercise) also includes AtomBench practice and measured replays. Compare GPT-OSS and Inkling on nine events, choose the first load to test, trade carbon paths at fixed mass or inspect how reordering answers affects GPT-OSS.
 
 Try the [browser questions](examples/benchmark/README.md#try-it-yourself) or [run your own model](docs/atombench.md#run-your-model). Open the HTML examples from a local copy. The public practice track has **384 questions across seven events**, including torque under a mass limit, the lightest compliant pair, sizing, startup and repair. The two [transfer studies](docs/atombench-transfer.md) add 96 changes to the interior and 128 launch repairs. All **608 problems** have [question files without answers](docs/atombench-data.md). Each event keeps its own units and baselines.
 

@@ -6855,3 +6855,7 @@ The [First Check comparison](first-check.md#did-the-first-check-help) replayed 1
 ## 2027-01-01 · Replay all 126 submissions by question
 
 The public [event-results tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/event-results) passed signed-out verification on the Spark. We retrieved the paired Inspect Design tables first, then rebuilt all 126 packets from the 18 published tables. The research index now covers 85 datasets and 29 model supplements. The delivery and reader checks passed 106 tests.
+
+## 2027-01-01 · Ship the complete offline practice set
+
+The [gallery builder](../scripts/build_gallery.py) now includes all 37 pages. It adds the model comparison, both First Miss versions and the measured Cut Walk to the previous package. The Spark passed 49 targeted tests. Its offline browser loaded every page, followed the benchmark links, reconstructed 28 molecular downloads, checked 392 static grades and replayed the 50 stored launches in both renderers. The new menu fit at six widths from 320 to 1,360 pixels.
