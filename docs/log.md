@@ -5995,3 +5995,7 @@ On the Spark both traversals agreed on 458,752 observations apiece. Among 229 ac
 ## 2027-01-01 · The shifted shape survived all eight releases
 
 The wheel missing paths 4, 7, 14 and 15 improved from four to six static passes when started in the shifted shape. The two remaining failures returned accurately but exceeded 40 millidegrees. The original wheel shifted twice. Both idle controls stayed in their own shapes. Reversed traversal on the Spark matched 50 positions and force arrays, with 30 tests passing. Independent scalar calculations recovered the matched endpoints, twists and free force norms. The static comparison leaves thermal lifetime and behavior in motion open.
+
+## 2027-01-01 · Check whether both designers recovered a specific launch
+
+Drafts 244 and 1,739 each recovered start 3 without a loss under all nine estimates. Check that exact gain and every original start under both direct steps. Include all six other proposals that survived the eight controlled settings. The Spark reconstructed 16 drawings and all 512 launch groups from the sealed selection. The grader ran with previously recorded groups assigned for testing only. Fifty checks passed and one awaits new measurements.

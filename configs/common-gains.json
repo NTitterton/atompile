@@ -1,0 +1,62 @@
+{
+  "version": "common-gains-1",
+  "inputs": {
+    "configs/repair-sensitivity.json": "33ddfab8e9a87f69bd66dd0c7d99f260c8af0146c3bc39bd4dd1d439ac429928",
+    "reports/repair-sensitivity-plan.json": "58b896b3114b4ff43211d9008dbf26d0090b10cd1f59582302c361fc53e5cfe5",
+    "reports/repair-sensitivity.json": "f1aa3438dfaa69b24dbd15eaf48838c9bd801f7fb684ef09c2e7f2490fe00682",
+    "reports/repair-sensitivity.json.gz": "d0e720eb7e1accea28b3a462c92343f96a078cf43f9aaa7bab3bc10a0ae759d9",
+    "reports/protected-drawings.json": "a4159284a87ba67a44cdd43139b7eb685e453849c75bee8bbd9539be48dd68a0",
+    "reports/protected-direct.json": "f3764300cabcabc3aecb19dfeb7eebb2d730ea0af45619e0a515d064aac40e81",
+    "reports/neighbor-contacts.json": "78654cac4e0253af43084155a18a4570254e61328c8d63424caf692595fe9928",
+    "reports/launch-contact.json": "003960e519013dcf06754fa775d4e616bc4481d48a012d0e8ee2d2f627f8dbb7",
+    "reports/motion-trials.json": "5b1bb339b6f2e11aa3f458129328814f7bb9d31dee066c8664e421475ccf8a9c",
+    "src/atompile/motion_trials.py": "4fbaa39ba3e124e47b3e564e2b10fd17732e88a592046f190f29c6baf13bea09",
+    "src/atompile/tooth_motion.py": "81696ec712a61eb201ffeffbad591c3d3c74f1eba27915556f2a3a85783fbd44",
+    "src/atompile/repair_sensitivity.py": "0200af342e1c77afd54fe315ea2ca9ef0c59e553b66311f216f9fb0e12dfe2e8",
+    "src/nanollm/workshop/tooth_motion.py": "38b44d8b1e27c682ff876fad204cc744e94157e3ef2b7753e43d9594e1de2cc2",
+    "src/nanollm/workshop/repair_checks.py": "dee22aac8a113299a9e08810e942ce6b9edfda6c6c76b784ec04ccbaefddf1dc",
+    "reports/three-repairs-direct.json": "765e8a5187b23b64cf359470964a700145fc01b00192837e1c03b79d1924f8ae",
+    "reports/tooth-motion.json": "8743ee007f2768696f2f1f7386367be680f76a664072063df3f435377c75540f",
+    "src/atompile/launch_contact.py": "b9456d7a5ed12fc150b8125840d1cdde214c5e2b6d933a7a7c4fdc1c5f517506",
+    "src/atompile/indexed_motion.py": "ab9e908748981d78ad241c1f0f4e0f89722be4fb9498fafe5bf1d23c663f4a70"
+  },
+  "goal": "Do both proposals that always recovered start 3 in the field estimates keep it with directly evaluated rigid contacts?",
+  "selection": "Begin with all 229 proposed edits from Repair Sensitivity. Admit every strict win at every one of the eight solver settings. Retain the 1.25 fs field measurement as a ninth screen for the primary group. Include all eight edits regardless of that result.",
+  "primary": "Require no lost pass at 5 or 1.25 fs using direct contacts and recovery of the same start as across all nine estimates, at each direct step. Both nominated repairs must qualify.",
+  "controls": "For each of the eight report the recovered and lost starts at each step and common gains. Keep the two primary cases separate. Count gains that reproduce a particular predicted start and gains at a different one separately.",
+  "draft_indices": [
+    244,
+    257,
+    415,
+    928,
+    1257,
+    1539,
+    1739,
+    1790
+  ],
+  "primary_drafts": [
+    244,
+    1739
+  ],
+  "required_starts": [
+    3
+  ],
+  "candidates": 229,
+  "always": 8,
+  "always_nine": 4,
+  "drawings": 16,
+  "full_grid": [
+    "111",
+    "1.25fs"
+  ],
+  "steps_fs": [
+    5,
+    1.25
+  ],
+  "brake_rating_pN_nm": 925,
+  "openings": 16,
+  "starts_per_opening": 8,
+  "per_traversal": 4096,
+  "traversals": 2,
+  "scope": "Select using field estimates and keep earlier direct panels separate. This small sample cannot rank designers or establish behavior under heat or flexing."
+}

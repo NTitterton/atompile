@@ -77,3 +77,5 @@ Of the 229 edits, 20 passed the common-gain check at 5 and 1.25 fs on the finer 
 Start 3 is a reverse launch from rest under prescribed speed at opening zero. These two recoveries are in the part of the calculation where the forecasts were most consistent. To protect a repair we still need to check every start under both motors. Direct contact forces are a separate test.
 
 The [scores](../reports/repair-sensitivity.json) and [eight measurements per drawing](../reports/repair-sensitivity.json.gz) agree with the [initial and finer controls](../reports/repair-sensitivity-plan.json). Both traversals on the Spark agreed on all **458,752 launches** apiece. A separate calculation decoded the masks as sets of start IDs. It reproduced every count for each of the eight settings and each change, including the separate designer results. This sample contains only initial winners. The numbers describe their stability. Use the [full panel](protected-starts.md#did-self-play-protect-more-starts) to compare designers.
+
+[Check the eight edits with direct contact forces](common-gains.md). Two must preserve the exact gain at start 3 to meet the new primary requirement.
