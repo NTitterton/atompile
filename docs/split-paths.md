@@ -170,3 +170,62 @@ done
 ```
 
 Use `check` alone with the published reports. [The runner](../scripts/workshop/split_window.py) rebuilds all five structures and verifies each historical record before [comparing the levels](../src/atompile/split_window.py).
+
+## Rebuild a split wheel
+
+The reader is ready. The public Split Gears archive will follow the load and motion results.
+
+A **visit** identifies one proposal in a particular search. A physical wheel can have several visits, sometimes with different parents. For example, in the equal-carbon search, 019, 033 and 040 all proposed the same finalist. The [reader](../src/atompile/split_gears.py) lets you trace each route separately. A visit uses the SHA-256 of the deleted carbon sites. Use the follower fingerprint to verify the finished wheel, including all its hydrogens.
+
+Read the geometry tables with NumPy and PyArrow. Use the project environment in a source checkout.
+
+```sh
+export PYTHONPATH=src
+python scripts/download_tables.py split-gears --limit-mb 16 \
+  --table rotors geometry --table cuts geometry --table paths geometry \
+  --table parents geometry --table edits geometry --table wheels geometry
+```
+
+```python
+from atompile import split_gears as gears
+
+db = gears.evidence("artifacts/tables/split-gears")
+lab = gears.library(db)
+row = next(v for v in gears.joined.rows(db, "wheels", "geometry")
+           if v["carbon_sha256"].startswith("150f3f478412"))
+key = row["carbon_sha256"]
+for start in ("grown-019", "grown-033", "grown-040"):
+    path = lab.trace(start, 0, key)
+    print(start, len(path), path[0]["remove"], path[0]["fill"])
+    driver, wheel = lab.build(start, 0, key)
+    assert wheel.signature() == row["follower_sha256"]
+    print(len(wheel.numbers), len(wheel.bonds), wheel.xyz[0])
+```
+
+The first five tables suffice to reconstruct a wheel by name, for example `lab.named("split-362d5adb0920")`. Each part has its own local coordinates in angstroms and zero-based bond indices. The `remove` column is a list of paths. `fill` is a single path. All edit indices refer to the uncut mask 963 follower.
+
+**Check just the geometry.** The [packaging script](../scripts/workshop/pack_split_gears.py) has a geometry mode. Run `python scripts/workshop/pack_split_gears.py geometry --verify` with the original source geometry. The [geometry check](../reports/split-gears-geometry.json) rebuilt every visit and compared each distinct wheel with the original builder in two orders on the Spark. All 38,994,972 follower atoms and 57,680,760 bonds matched, including the cap positions and bond order. There were 975 unique wheels at the original carbon count, 1,398 with one less carbon and 1,491 with two fewer.
+
+### Replay from tables
+
+A separate check recovered all 64 starting poses and motion records of 032. We reintegrated the reverse start at opening zero with a 1.25 fs step using the rebuilt coordinates. The release and trajectory matched exactly. This was a repeat on the same Spark.
+
+The [replay code](../src/atompile/split_replay.py) recovers the search ordering, signed force grades and paired launch credits without recomputing the physics. A complete study also contains the drive controller settings and observations. Keep repeated drawings, all load signs and related trajectories together in any evaluation.
+
+```sh
+python scripts/download_experiments.py split-gears
+```
+
+```python
+from atompile import split_gears as gears
+
+db = gears.evidence()
+print(gears.replay(db))
+pairs = gears.driven(db)
+start = next(gears.joined.rows(db, "starts", "confirmation"))
+record = next(gears.joined.rows(db, "trials", "confirmation"))
+pose = pairs.release(start, record)
+print(start["drawing"], start["position"], start["direction"], pose is not None)
+```
+
+With the native [drive kernel](../AGENTS.md#checks) installed, `nanollm.workshop.light_archive.simulate(pairs, start)` runs the physical trajectory from that start. A single trial tests one timestep and one direction. Use `matched` for the two-grid score.

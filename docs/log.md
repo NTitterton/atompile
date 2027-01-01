@@ -6671,3 +6671,7 @@ Selected the three Split Paths winners descended from 032 using the registered s
 ## 2027-01-01 · Both tooth 9 edits recovered the reverse start
 
 Two direct traversals on the Spark agreed on 4,096 starts each. Both primary edits recovered start 3 by clearing the 0.68 threshold with about 0.00046 to spare. Six of eight recovered some start without losing a pass on either grid. Recomputed pass sets and paired torque changes from the raw launches. The focused suite passed all 51 tests.
+
+## 2027-01-01 · Every split wheel matches the original atom builder
+
+Compared 38,994,972 follower atoms, 57,680,760 bonds, cap counts and center shifts on the Spark in two orders. Reconstructed 4,760 visits after a Parquet round trip, regraded the 40 historical signed attempts and recovered 64 parent launch records. One fresh native integration exactly matched its stored trajectory. The focused suite passed 55 tests with two pending complete reports.
