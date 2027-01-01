@@ -113,3 +113,7 @@ done
 A nomination can be any balanced drawing among that player's 120 final choices. If both players pick the same drawing, measure it once per traversal and give both the same result. If a player picks the repeating reference, measure it again and require the old result. If no terminal drawing is balanced for a player, record a failure for that player.
 
 There are 1,280 integrations per distinct selection per traversal. Each of 16 openings has two drives, four starting conditions, five loads and two time steps. The control is the earlier set of 1,280 measurements on Uniform. To beat it a design has to improve the count of robust starts at **each** step and on the intersection of steps, and improve the useful fraction of supplied work on the shared robust starts on **both** grids. We tested the complete selection reader against the repeating gear and an irregular control using their 2,560 archived integrations.
+
+## Try a new policy
+
+[Play one drawing or submit all 120](../examples/benchmark/README.md#eight-moves). The example takes earlier answers and prints the next prompt. It can also ask all eight questions against the unchanged starting wheel. Neither route opens a score file.

@@ -237,6 +237,44 @@ python examples/benchmark/one_sweep.py check first-421.json
 
 Use one JSON object per drawing in any order. For Inspect Design give `id` such as `inspect.designer.0421` and an integer `move`. For Inspect Test use `inspect.tester.0421` and a `checks` list of 48 original passes. A file with a missing response or an illegal nomination cannot play under that name. The ordinary public scorer can still report invalid responses. Add `--reverse` to reverse the fallback order while leaving the two model priorities intact. The evaluator needs only [first_check.py](first_check.py), [one_sweep.py](one_sweep.py) and the saved `sweeps.js` panel.
 
+## Eight Moves
+
+Design a complete rim in [eight rounds](../../docs/eight-moves.md). Use a fresh terminal in the checkout. This [Python example](eight_moves.py) needs the standard library and the project source. The only report it opens is the starting set.
+
+```sh
+export PYTHONPATH=src
+game=examples/benchmark/eight_moves.py
+python "$game" show 0
+python "$game" show 0 00
+python "$game" show 0 00 --simultaneous
+python "$game" show 0 12 12 12 12 12 12 12 12
+```
+
+The first command asks for the two missing digits in `X11031320102002Y`. Choose `00` and the next question becomes `0X103132010200Y0`. In simultaneous mode the second question uses the original first digit, 3. With eight answers the command assembles the final wheel. For instance, the last command produces `1111111122222222`.
+
+### Submit all 120 drawings together
+
+Run this example in a directory where the output names are free. It uses a constant answer to demonstrate the file format. To test a different policy, pass each question batch to it and save the corresponding replies in place of the `--constant` command. Keep the same mode for the whole run.
+
+```sh
+(
+    set -e
+    set -C
+    set --
+    for turn in 1 2 3 4 5 6 7 8
+    do
+        python "$game" round "$@" > "questions-$turn.jsonl"
+        python "$game" round "$@" --constant 00 > "answers-$turn.jsonl"
+        set -- "$@" "answers-$turn.jsonl"
+    done
+    python "$game" round "$@" > completed.jsonl
+)
+```
+
+Each question has an `id`, a `drawing` and a `prompt`. Each reply must contain just `id` and `answer`. Copy the complete ID and use a string like `"01"` for the answer. The order of replies within a batch does not matter. The program checks the drawing behind each ID, detects missing and duplicate answers, and installs all eight moves. To test independent choices on the original rim, add `--simultaneous` after every `round`.
+
+This is a blind design exercise. A file of completed drawings does not say how the gears move. The public simulations will cover the filed trajectories. A new wheel requires a new measurement.
+
 ## Two Cuts
 
 Try an [open gear design problem](../../docs/five-brake-design.md). The gear has a fixed mass, size and set of four tooth shapes. An example is `21X1011122020Y31`. Returning `"21"` puts cut 2 at X and cut 1 at Y. The inspector plays independently and names a starting position where a different answer would have made the biggest improvement. Both players get the same drawing.

@@ -6979,3 +6979,7 @@ Verified all 11,520 historical control launches in each order across the three s
 ## 2027-01-01 · Eight Moves engineering comparison
 
 Published the [direct procedure](eight-moves.md#reproduce-the-search-after-the-blind-test) before new trajectories. Verified the scorer on 2,560 archived launches for Uniform and an irregular wheel. The Spark passed 46 focused checks. One older check awaits the Two Cuts direct results.
+
+## 2027-01-01 · Eight Moves public questions
+
+Added a [single-wheel and batch example](../examples/benchmark/README.md#eight-moves) for external policies. The Spark passed 33 tests and completed eight rounds for 120 drawings with site packages disabled. Only the starting report is required.
