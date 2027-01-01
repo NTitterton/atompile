@@ -1,4 +1,4 @@
-"""Exercise and audit the 196 actual display drawings without using the force labels."""
+"""Keep the spring exercise separate from the same 196 wheels with measured outcomes."""
 
 import json
 import re
@@ -95,3 +95,39 @@ def test_spring_boundaries_and_missing_pin():
     assert atlas.spring({"gears": {"wheel": {"estimate_udeg": values}}}) == {"wheel": expected}
     with pytest.raises(ValueError, match="Pin"):
         atlas.measured({}, None)
+
+
+def test_recorded_edition_matches_the_practice_wheels_and_all_force_labels():
+    pin = "32e5ba2441040f3e5c109d719a5b9d884fd70917249419bb362bbadbe9331632"
+    page, receipt = atlas.build(pin)
+    assert atlas.PAGE.with_name("cut-walk-measured.html").read_bytes() == page
+    assert atlas.REPORT.with_name(
+        "cut-atlas-measured.json"
+    ).read_bytes() == atlas.runner.signs.p.encode(receipt)
+    assert receipt["players"] == 16 and receipt["grade"] == pin
+    measured = json.loads(payload(page))
+    practice = json.loads(payload(atlas.PAGE.read_bytes()))
+    assert measured["measured"] and not practice["measured"]
+    for key in ("board", "rotor", "xy"):
+        assert measured[key] == practice[key]
+    results = measured["results"]
+    labels = atlas.game.read(
+        "all-cuts", "59e88c6360b86823d1dd6e85469ad1f6e3185f42576174484c4f19f9cdb12a41"
+    )
+    expected = {
+        name: "".join(
+            "1" if labels["results"][name]["directions"][s]["passed"] else "0"
+            for s in atlas.game.LABELS
+        )
+        for name in labels["new"]
+    }
+    assert results["answers"] == expected
+    assert [name for name, bits in expected.items() if bits == "11111111"] == ["one-02"]
+    assert expected["four-02-05-10-19"].count("1") == 2
+    assert practice["results"]["answers"]["four-02-05-10-19"] == "00000000"
+    for paths in results["players"].values():
+        assert paths.keys() == expected.keys()
+        for name, moves in paths.items():
+            best = max(expected[v].count("1") for v in (name, *moves))
+            assert best <= results["ceilings"][name]
+    assert not re.search(rb"fetch\s*\(|XMLHttpRequest|WebSocket|innerHTML|<script[^>]+src=", page)

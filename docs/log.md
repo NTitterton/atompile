@@ -6639,3 +6639,7 @@ The [Balanced Cuts archive](all-cuts.md#play-a-search-budget) recovers 2,090,413
 ## 2027-01-01 · Find a fixed first test that reaches the lower bound
 
 The [First Miss study](first-miss.md#how-many-tests-did-we-save) ties at 209 attempts for self-play and the spring margin. Starting with the positive twist on 2–6 reaches the minimum with or without counting invalid stops. A separate replay checked all 6,860 schedules and all four budgets against the original tests.
+
+## 2027-01-01 · Compare the same route under two scoring rules
+
+The [offline exercise](cut-walk.md#replay-the-same-route-with-measured-tests) uses the same geometry as spring practice. We recovered every player and score with both released packages and the checkout. Browser checks covered 196 starts, 588 swap previews, keyboard and camera controls, saved routes and 19 widths. The focused Spark suite passed all 63 checks.

@@ -33,6 +33,22 @@ PYTHONPATH=.:src python scripts/workshop/cut_atlas.py
 PYTHONPATH=.:src python scripts/check_cut_walk.py
 ```
 
+## Replay the same route with measured tests
+
+[Save the recorded edition](https://raw.githubusercontent.com/NTitterton/atompile/main/examples/benchmark/cut-walk-measured.html) or open [the measured page](../examples/benchmark/cut-walk-measured.html). It uses exactly the same 196 wheels and 1,027 possible swaps. You still see a spring prediction in the preview. **Test swap** reveals all eight outcomes of the saved force tests, including whether the wheel recovered.
+
+Try the route above. The starting wheel passes two loads. Restoring 05 and cutting 11 gets six passes immediately, two more than the estimate suggested. The next two steps also pass six. Use the comparison at the finish to check your best wheel against the recorded players, a random walk and the best result reachable from this start.
+
+This page contains the answer key. Give an external player only the current observation from the [host script](#give-another-model-a-turn). To verify the [recorded edition](../reports/cut-atlas-measured.json) use the published comparison digest.
+
+```sh
+export PYTHONPATH=.:src
+page=examples/benchmark/cut-walk-measured.html
+python scripts/workshop/cut_atlas.py --grade 32e5ba2441040f3e5c109d719a5b9d884fd70917249419bb362bbadbe9331632 \
+    --page "$page" --receipt reports/cut-atlas-measured.json
+python scripts/check_cut_walk.py --page "$page" --sha256 ff0055e2c3567d4c9ad075f59d992fa5b063c232766f88ec310dc7ff76640263
+```
+
 ## Why the starting wheel matters
 
 This task uses the same 196 new drawings as Eight Signs. The 11 previously measured nominations stay out, even as possible intermediate steps. A move must reach another balanced drawing in the same mass class. You may swap only one cut at a time and cannot visit a drawing twice in an episode.

@@ -85,6 +85,8 @@ Pick which signed load to test first on each gear. [Export 196 prompts and 88 hi
 
 [Open the exercise](cut-walk.html) or [save an offline copy](https://raw.githubusercontent.com/NTitterton/atompile/main/examples/benchmark/cut-walk.html). Starting from `02·05·10·19`, try to get six of the eight twists into the target range in three swaps. See [a worked route](../../docs/cut-walk.md#play-on-one-wheel). Practice uses spring estimates only.
 
+[Play with recorded tests](cut-walk-measured.html) or [download the measured edition](https://raw.githubusercontent.com/NTitterton/atompile/main/examples/benchmark/cut-walk-measured.html). Use the same swaps to compare the estimated and measured pass counts. The [walkthrough](../../docs/cut-walk.md#replay-the-same-route-with-measured-tests) explains why the first swap already gets six passes. Keep this answer key away from evaluated players.
+
 [Take three turns](../../docs/cut-walk.md#give-another-model-a-turn) with the [host script](cut_walk.py). Exchange one carbon path at a time while keeping the same mass. Each observation includes the results so far and the legal next drawings. Test the interface with synthetic pass bits or export the 196-drawing catalog without answers.
 
 ## Run the nine additional tasks
