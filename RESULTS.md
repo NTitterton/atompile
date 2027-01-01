@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**The best load forecast missed the only complete pass on its shortlist.** Across 1,568 [signed tests](docs/eight-signs.md#which-predictions-held-up), logistic regression scored 0.116451 versus 0.169032 after self-play. Lower is better. Among five fresh one-cut wheels, the logistic fit ranked the only success fifth. The three trained ensembles and the spring peak each ranked it second.
+
 **One of 207 balanced wheels passed all eight load tests.** [Cut chain 2 alone](docs/all-cuts.md#which-cuts-worked) and the pair weighs 122,196.375 Da. Spring search found it third and self-play fourth. None of the 83 wheels under 122,000 Da passed either twist on diameter 2–6. The best under budget passed six of eight.
 
 **One signed load rejected all 41 repairs.** In [First Miss](docs/first-miss.md#did-the-test-order-transfer-to-the-41-repairs), the historical order and logistic control needed just 41 tests. Self-play and the spring rule each needed 42. Their decisions cost the same on every drawing. These selected repairs all shared a weak direction, which made this a poor test of adapting the order to each gear.

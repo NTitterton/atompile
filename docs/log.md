@@ -6615,3 +6615,7 @@ Self-play and the prior both chose the closest four-cut gear first. It passed si
 ## 2027-01-01 · Register the All Cuts entry before the drive test
 
 Among 83 candidates at 121,998.151 Da, `four-09-10-15-19` led the signed test ranking with 6 of eight directions passing. It returned after all eight loads. The two twists outside the band were 40.30639 and 40.29562 millidegrees on diameter 2–6. With no static qualifiers across the five panels, the motion tests can still tell us whether a static miss predicts a difficult start.
+
+## 2027-01-01 · Find the gap between predicting loads and choosing a wheel
+
+The [signed load results](eight-signs.md#which-predictions-held-up) favor logistic regression on 178 of the 196 wheels. Self-play improved over the original GPT-OSS model but lost to fixed opponents in every seed. A separate calculation recovered the scores, load and mass breakdowns, paired differences and inspector rewards from the earlier published probabilities and force records.

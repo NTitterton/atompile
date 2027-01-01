@@ -10,7 +10,7 @@ Take an unfamiliar wheel. Apply a torque of 1,070 pN nm along each of four diame
 
 The [rules](../configs/eight-signs.json) fix one primary comparison. Compute the mean squared error of the predicted probabilities against those eight binary answers for each wheel, then average over the 196 wheels. This is the Brier score. A forecast of 0.9 costs 0.01 for a pass and 0.81 for a failure. Lower is better. Compare **GPT-OSS-120B after self-play** with a regularized logistic regression trained on exactly the same historical answers.
 
-[All Cuts](all-cuts.md) tests the rankings fixed by an earlier experiment. Eight Signs uses the same new physical results to judge a different task. It cannot change that ranking experiment. We will publish all predictions before reading the force results on these 196 wheels.
+[All Cuts](all-cuts.md) tests the rankings fixed by an earlier experiment. Eight Signs uses the same new physical results to judge a different task. It cannot change that ranking experiment. We published all predictions before reading the force results on these 196 wheels.
 
 [First Miss](first-miss.md) reuses these probabilities for a second decision. How many loads would it take to decide which wheels qualify if we stopped at the first zero?
 
@@ -133,7 +133,7 @@ Both Spark traversals matched all **238,336** [raw scores](../reports/sign-reado
 
 The 50% cutoff just illustrates where the methods disagree. The primary score uses probabilities. Self-play and the fitted logistic model nominate different top wheels at every mass. Even on the lightest group, their choices differ. Self-play favors 8, 10, 18 and 19, while the logistic model favors 10, 12, 18 and 19.
 
-The self-play inspector assigns the largest weight to **3–7 positive on 195 of 196 wheels**. On average it puts 35.2% of its probability on its favorite sign. We can check how much the remaining variation contributes by comparing its distribution with one shared across wheels. This follow-up was motivated by the forecasts alone. The measurements remain sealed until the [Cut Walk choices](cut-walk.md) are also recorded.
+The self-play inspector assigns the largest weight to **3–7 positive on 195 of 196 wheels**. On average it puts 35.2% of its probability on its favorite sign. We can check how much the remaining variation contributes by comparing its distribution with one shared across wheels. This follow-up was motivated by the forecasts alone. The measurements stayed sealed until the [Cut Walk choices](cut-walk.md) were also recorded.
 
 SHA-256 of the forecast file is `c926c6e1cfcf9a0754d6760310472eb1bcee1f7c38a9077e706b009d42f50c92`.
 
@@ -157,6 +157,35 @@ python scripts/workshop/inspector_focus.py grade --plan "$focus" --results "$EIG
 ```
 
 Use the SHA-256 of the completed `reports/eight-signs.json` for `EIGHT_SIGNS`. Add `--write` only to create a missing report.
+
+## Which predictions held up?
+
+**Logistic regression won the [registered comparison](../reports/eight-signs.json).** The Brier difference for self-play minus logistic was **+0.052581**. Self-play did better on 18 wheels and worse on 178. The simpler fit had lower error at every mass. These are the 196 remaining wheels in this set. The same paths recur, so treat the counts as a comparison across this collection.
+
+| Method | Brier score ↓ | Errors at 50% | Predicted pass rate |
+| --- | ---: | ---: | ---: |
+| Logistic regression | 0.116451 | 187 | 49.12% |
+| Fixed opponents | 0.165241 | 380 | 43.12% |
+| Self-play | 0.169032 | 394 | 42.54% |
+| Soft spring band | 0.177316 | 418 | 41.50% |
+| Supervised | 0.212987 | 529 | 36.49% |
+| Historical frequency | 0.217713 | 501 | 69.74% |
+| Hard spring band | 0.266582 | 418 | 42.54% |
+| Base GPT-OSS-120B | 0.305063 | 899 | 39.33% |
+
+The true pass rate was **68.05%** (1,067 of 1,568). Training made a substantial difference relative to the base model. Against a fixed opponent the three seeds scored 0.175096, 0.157060 and 0.164999. After self-play the same seeds scored 0.178794, 0.158664 and 0.171172. All three moved in the wrong direction on this measure.
+
+### Where did the forecaster go wrong?
+
+Only one wheel passed on diameter 2–6 in each direction. Self-play made just two classification mistakes there. Across diameter 3–7 it made **240**. In the positive direction 135 of 196 passed, while the mean predicted probability was 23.13%. In the negative direction 164 passed and the mean prediction was 37.37%.
+
+The inspector learned to direct attention to errors. Drawing a sign from its distribution raised mean squared error from 0.169032 under uniform sampling to **0.232005**. Always choosing its largest weight reached 0.392954. An inspector with all the answers could reach 0.513386. How much of this gain depends on seeing a particular drawing?
+
+### Did the best forecaster find the best wheel?
+
+In the five fresh one-cut drawings, ranking by the sum of the eight probabilities put the only success, `one-02`, **last for logistic regression**. The three trained ensembles and the smallest estimated peak twist each put it second. The earlier [All Cuts ranking](all-cuts.md#which-cuts-worked) included the original sixth drawing and used a different score. It found `one-02` fourth with self-play.
+
+All methods topped out at six passes in the 79 fresh wheels under budget. A single success in the heavier group gives little evidence about how well these rankings transfer to other machines.
 
 ## Check the probability scores
 
