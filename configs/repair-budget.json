@@ -1,0 +1,98 @@
+{
+  "version": "repair-budget-1",
+  "question": "Can a proposed repair be verified on one complete launch sweep worth of calls by abandoning bad edits early?",
+  "scope": "Retrospective on the 2,048 published One Inspection drafts. No refit or changes to policy outputs. Use the first 32 fine panels only to audit fixed coarse selections, with both the proposal and first recovery held fixed.",
+  "sources": {
+    "src/atompile/inspection_choices.py": "ee170fd5f22ccff14c51390ac5799fce6eaacc29f5ff08aa5c34fc47369c46bb",
+    "src/atompile/inspection_rules.py": "647c9525202ee657123861ce82510fb4ff0b9f5bf30cc4f92c906e1d546dd403",
+    "src/atompile/inspection_training.py": "bc5d3826721b53e5e9644c439651eadd96766d8e079a40fcbdc45a1f9017b971",
+    "src/atompile/inspection_fit.py": "a01862928f8a8e7181bb0afa8a04eea8dd9f8cbbe55a15827bacb9f02773113c",
+    "src/atompile/tooth_context.py": "bae9c196c9a6782625c954d0c87adc1b18dc382e97b6049e7f7fefd1ab25820e",
+    "src/atompile/one_inspection.py": "db249926393d6ee499b5fb2956e30d2c7b1433e0833a9a58f8fb4a6d09a2bd3a",
+    "src/atompile/inspection_history.py": "7bb899f59a4627d2e50382ec8445a35b574160fe39d61cc095b975bb35aa7098",
+    "src/atompile/inspection_panels.py": "0f078105fb4dfb0c7aac068d03572e7b3d26abe3ca31369573f57fa0d9bb8a50",
+    "src/atompile/inspection_results.py": "326b63a56fabd3759d61ebb333d676aaa0e6d2fd93c8bc3fcfe9f428a7992cf5",
+    "src/atompile/inspection_checks.py": "24f4b2adf777a00a0f1c08c01195c3474914d666e8cb5884b85bfab5eb005893",
+    "configs/one-inspection.json": "294eadeeea0704403b5ba0d4a429c58d066b9b65b4af1bb65499db9b77de83a3",
+    "configs/tooth-context.json": "97ec8c5c4fc68088e61d857d3f136c910558d3da7913350428674178722b4aca",
+    "reports/inspection-initial.json": "0a257e76963fe5d72cc63e591e7ad91b556423b59c427dfd8f2a1fb39e8b1083",
+    "reports/inspection-training.json": "9857fd6e9a46f3dcc150b2cd6c02a3de637098e68c757133c916b4a0e34c396f",
+    "reports/inspection-fit.json": "e10dc05b67503cdd9fd746b5285d3ca4592083fb4b568c2f8f970341b45efb7f",
+    "reports/inspection-drawings.json": "ea0950cf3e2323e11849db7fe4331753e911226643671c0b8b43df5f62e303cd"
+  },
+  "players": "a687923f13855808480fd729414ccb7e58f67f63a2d2d167b8d32d27ba364edc",
+  "neighbors": "ece62c8aee0e135cf58ee0eae573d82ed888d04c7601e57abd9f83f8ddd03936",
+  "outcomes": "81b4cbf32fd492bfe9082221dfbc80caa61c1cedb8dd9b151153c70c6dd70d37",
+  "grades": "aef34aca1f5cb2b45e338dd69c5ab153b4c41cfe7296b974b1b9b6b8d280c83b",
+  "inputs": {
+    "words": 2048,
+    "edits": 48,
+    "starts": 128,
+    "original": "available",
+    "responses": "one binary outcome per request at 20 fs"
+  },
+  "orders": "Rank moves from the published designer scores and working starts from the published tester scores, including the three-seed averages of log probabilities. Break all ranking ties by lower index. All teams share one ordering of failed starts from the training recovery table.",
+  "placement": "Treat testing old failures as a block that ends at the first gain or when all fail. Use the training loss and recovery rates to place this block among working starts. Also compare always testing for recovery first and always checking all previous passes first.",
+  "charge": "Pay for each distinct edited launch. Respond only to the queries actually made. Never retest a pair. Stop on a lost pass or no possible gain and move to the next edit. Stop the entire search on a verified gain without losses. Return the original if the budget expires.",
+  "budget": 128,
+  "sensitivity": [
+    128,
+    256,
+    512,
+    1024,
+    6144
+  ],
+  "primary": [
+    "league",
+    "ridge"
+  ],
+  "goal": "Difference in fraction of original gears with a verified repair within 128 paid calls. Include drafts without a possible improvement. Resample paired drafts with the same fixed bootstrap draws as One Inspection.",
+  "teams": {
+    "base": [
+      "base",
+      "base"
+    ],
+    "neighbors": [
+      "neighbors",
+      "ridge"
+    ],
+    "margin": [
+      "margin",
+      "margin"
+    ],
+    "ridge": [
+      "margin",
+      "ridge"
+    ],
+    "adjacent": [
+      "margin",
+      "adjacent-ridge"
+    ],
+    "supervised": [
+      "supervised",
+      "supervised"
+    ],
+    "fixed": [
+      "fixed",
+      "fixed"
+    ],
+    "league": [
+      "league",
+      "league"
+    ],
+    "league-ridge": [
+      "league",
+      "ridge"
+    ],
+    "league-adjacent": [
+      "league",
+      "adjacent-ridge"
+    ],
+    "margin-league": [
+      "margin",
+      "league"
+    ]
+  },
+  "fine": "For the first 32 only, keep each coarse success at budget 128. On each grid require every originally passing launch on that grid to remain a pass and the exact recorded witness to go from fail to pass. Count agreement on both grids. Also report losses and any strict improvement on each, regardless of witness.",
+  "calibration": "All differences between teams describe these fixed readouts. Timesteps and thresholds are numerical choices within a rigid contact model. A certificate covers only these 128 starts at the measured setting."
+}

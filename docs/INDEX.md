@@ -136,6 +136,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | [Can another tooth pattern recover a cold start?](cold-ring.md) | Try to beat 119 out of 128 by combining patterns and testing the offspring. |
 | [Where should we check a repair?](tooth-context.md) | Compare inspection choices using the two teeth beside the change or two farther away. |
 | [Which single start should we inspect?](one-inspection.md) | Given the edit and the original observations, try to expose a broken start in one test. |
+| [How many repairs can one launch sweep verify?](repair-budget.md) | Use 128 calls to reject bad edits and verify a gain without losing an old pass. |
 | [Three successive repairs](three-repairs.md) | Let nine policies change the same gears over three rounds. Test whether centering the correction during training helps. |
 | [Choosing teeth for motion](indexed-motion.md) | The [earlier pattern](mixed-teeth.md#did-the-irregular-teeth-help-the-gears-turn) passed 103 starts to the uniform gear’s 111. The [motion search](indexed-motion.md#did-the-irregular-teeth-help) predicted 119 passes for a different irregular pattern. Direct simulation confirmed 118. |
 | [Using a repair rule to choose every tooth](cut-order.md) | Rank a space of 4,294,967,296 possible gears. Test the same number of proposals with nearest pairs, single teeth and random choice. |

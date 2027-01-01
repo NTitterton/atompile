@@ -6683,3 +6683,7 @@ The [selected All Cuts wheel](../reports/light-drive-cuts.json) passed 6 of eigh
 ## 2027-01-01 · Ask whether the preferred edit follows the starting register
 
 [Opposite Teeth](opposite-teeth.md) fixes 64 new pairs of edit sites after excluding 316,497 earlier rotation classes. The 1,024 possible completions are disjoint, including the twelve unused options per background. Two independent draws were identical. The recorder initially wrote the brake rating as an integer. Restoring the original floating-point representation reproduced all 16 old controls exactly. The main test requires a reversal between openings on both grids at 925 pN nm. No new launches were used to select the sample.
+
+## 2027-01-01 · Freeze complete move and inspection orders
+
+[Repair Budget](repair-budget.md) asks how often 128 launches can prove that one edit adds a pass and loses none. Six designer rankings and seven inspection rankings reproduced in reverse order, including all earlier first votes. The published One Inspection outcomes make this a retrospective test. No later answers enter the order. A separate caller, cost calculation and transcript reader agreed on synthetic examples, including success on the final paid call.

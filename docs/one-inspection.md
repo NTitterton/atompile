@@ -319,6 +319,8 @@ The neighbors rule gains the most starts overall, yet it breaks at least one on 
 
 Giving self-play the next gear's readings for the model correction moved detections from 48,935 to 48,752. Strict repairs rose from 193 to 206 in this diagnostic. The changed choices show that the adapters react to the readings, but these numbers provide little evidence for better repairs from using the correct readings.
 
+[Repair Budget](repair-budget.md) asks what changes when we can spend one sweep across several edits. The same scores order subsequent proposals and checks. A single lost start ends the current attempt.
+
 ## Repeat just the registered inspections
 
 On the first 32 drafts, repeat all 49 drawings and 128 launches on the full contact grid at each of the two shorter steps. This gives 401,408 measurements per traversal. Keep the same decisions as at 20 fs. A tester must identify **the very same start** as a pass before and a failure after the edit at both 5 and 1.25 fs. An original failure at either resolution counts as unavailable and earns no credit.
