@@ -42,3 +42,11 @@ Publish the full paths before running the simulations. Use the 20 fs screen at e
 ## Let each method search among its own designs
 
 The engineering comparison comes **after** the blind test. For self-play and Local separately, choose among the 120 terminal drawings using their measured outcomes. Prefer more starts passing all ten fine trials, then greater joint credit, then the smaller drawing in digit order. Intermediate drawings cannot enter. Test each distinct nominee twice with direct atomic contact. Apply the [original comparison with Uniform](five-brake-design.md#test-motion-directly), which requires gains in coverage and efficiency. We will report this search separately, with all the earlier design and evaluation calls counted.
+
+## Starting wheels
+
+[The 120 numbered drawings](../reports/eight-drawings.json) and their edit schedules are public. Drawing 0 starts with `3110313201020020`. Its first question is `X11031320102002Y`. If the policy answers `00`, its second question is `0X103132010200Y0`. The simultaneous control sees `3X103132010200Y0` instead.
+
+Of 134 candidate draws, 14 had a neighbor among the 317,521 earlier rotation classes. All 14,520 accepted starting wheels and one-pair alternatives belong to distinct rotation classes. None is in the list of 17,619 disallowed drawings. This separation applies to the starting neighborhoods. Two or more coordinated changes can land anywhere, including on the reference gear.
+
+Regenerate in a fresh checkout with the report absent using `python scripts/workshop/eight_drawings.py draw`. With the report present, run `python scripts/workshop/eight_drawings.py verify` to reproduce it in memory. Both paths check every candidate completion under all 16 rotations.

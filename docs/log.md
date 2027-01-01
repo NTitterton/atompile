@@ -6963,3 +6963,7 @@ The [Mount Window runner](mount-window.md#replay-the-drive) reproduced 384 earli
 ## 2027-01-01 · Commit the whole-rim comparison before testing the players
 
 [Eight Moves](eight-moves.md) gives the designer eight ordered decisions with no intermediate simulation. Compare the self-play and local choices at both finer grids on 120 new rims. Also keep the previous seven turns and compare the same self-play policies acting independently on the original wheel. The two engineering nominees use measurements after the blind comparison. The five-brake training run is in progress.
+
+## 2027-01-01 · Eight Moves starting wheels
+
+Drew 134 wheels to retain 120. Fourteen families revisited earlier designs. Two enumerations agree on 14,520 distinct starting and one-pair rotation classes with no overlap against 317,521 historical classes. The [schedule](eight-moves.md#starting-wheels) covers every unordered pair in each turn. All 60 focused tests passed on the Spark.
