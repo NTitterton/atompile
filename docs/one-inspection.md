@@ -348,7 +348,7 @@ Use `record` before each `verify` for new receipts. To use only the saved trials
 
 ## Which detections survived both shorter steps?
 
-On the first 32 drafts, self-play found **616 of 1,536** regressions under the joint rule and margin-aware ridge found **654 of 1,536**. Here the denominator counts every proposed edit. Both caught 555, only self-play caught 61 and only ridge caught 99. Self-play led on eight drafts, trailed on 19 and tied on five.
+Across **1,536 proposals** on the first 32 drafts, self-play found **616 regressions** under the joint rule and margin-aware ridge found **654**. Both caught 555, only self-play caught 61 and only ridge caught 99. Self-play led on eight drafts, trailed on 19 and tied on five.
 
 The [shorter-step results](../reports/inspection-steps.json) keep every decision fixed. The first column counts detections on the original grid at 20 fs for these same gears. **Repeated from 20 fs** counts detections credited in all three tests, on the same launch. **Unavailable** counts cases where the original gear failed at one or both fine steps.
 
@@ -366,6 +366,20 @@ The [shorter-step results](../reports/inspection-steps.json) keep every decision
 The equal self-play totals of 664 hide **96 changes** between timesteps. Each step credited 48 detections that the other missed. Of the 733 detections at 20 fs, 568 survived both checks and 165 did not. Another 48 appeared at both fine steps only. The fine grid and step size both differ from the original test.
 
 Across all 1,568 drawings and 128 launches, 4,668 of 200,704 pass bits changed between 5 and 1.25 fs. A separate recount joined the [mask archive](../reports/inspection-steps.json.gz) to the original drawings, alternatives and choices. It reproduced the three scores and unavailable counts for all 17 testers. Both full Spark traversals agreed on 401,408 trajectories.
+
+### Does direct contact agree?
+
+The [direct check](../reports/inspection-direct.json) used the first two drafts and 96 edits. The three testers requested 199 distinct combinations of drawing and start, counting the original and edited states. Each went through two steps for **398 integrations** and 134,001,000 integration steps per traversal on the Spark. Repeating them in reverse order reproduced the [direct records](../reports/inspection-direct.json.gz).
+
+| Tester | Grid detections | Direct detections | Same detections | Direct original unavailable |
+| --- | ---: | ---: | ---: | ---: |
+| History with margin | 29 | 33 | 27 | 21 |
+| Margin-aware ridge | 31 | 31 | 28 | 20 |
+| Self-play | 29 | 33 | 27 | 30 |
+
+A detection in either method requires agreement at both timesteps. For instance, ridge caught 31 regressions each way, but three changed in each direction. Across the 199 launches, eight pass bits changed between contact methods at 5 fs and 13 at 1.25 fs. A separate count used the admissibility flags, the grid masks and the original tester choices. Every requested launch was present and the counts matched.
+
+This comparison uses the same rigid gears and a different way of calculating contact. Two drafts are too few to rank the testers. Each draft contributes 48 related edits.
 
 ## Inspect a gear from tables
 

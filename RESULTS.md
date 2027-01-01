@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**Direct contact changed which edits failed.** On [two drafts and 96 edits](docs/one-inspection.md#does-direct-contact-agree), ridge detected 31 regressions with each contact method and 28 in common. The three testers requested 199 distinct launches, each checked at two timesteps.
+
 **The 121,984.124 Da pair passed all 24 static tests across three loads.** At 1,075 pN nm its worst angle came within 0.0662 millidegrees of the upper limit. [Nearby loads](docs/split-paths.md#which-wheels-kept-their-margin) reduced the score of the lighter 121,972.113 Da drawing from eight to seven to six as the load increased.
 
 **An early failure can save enough tests for another repair.** With [128 new launches per draft](docs/repair-budget.md#how-much-did-another-attempt-buy), self-play verified 488 repairs on 2,048 drafts, up from 193 with one edit. Switching just its tester to ridge reached 518. The margin designer and ridge tester led with 526. This retrospective comparison reused the One Inspection simulations.

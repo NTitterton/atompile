@@ -6703,3 +6703,7 @@ A retrospective replay of 2,048 drafts gave self-play 488 verified repairs, up f
 ## 2027-01-01 · The lighter split design kept all eight passes at each tested torque
 
 One of five wheels passed every trial at nominal loads of 1,065, 1,070 and 1,075 pN nm. The 121,984.124 Da pair reached a peak twist of 39.934 millidegrees. Its lighter neighbor went from eight passes to six. Two Spark traversals agreed on the 170 new states, and an independent count reproduced all added scores.
+
+## 2027-01-01 · Ridge found 31 regressions each way and shared 28
+
+Measured all 199 requested drawing and launch pairs at two steps on the Spark. The repeat reproduced 398 trajectories. A separate count verified every direct and grid detection. The difference between the contact methods changed eight pass flags at 5 fs and 13 at 1.25 fs. Keep this two-draft comparison separate from the original rankings.
