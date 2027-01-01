@@ -6143,3 +6143,7 @@ The Spark encoded 758,160 unpadded GPT-OSS tokens across both splits and reprodu
 ## 2027-01-01 · Try one wheel without revealing the test answers
 
 Both indexed and standalone calls reproduced all 80 token boundaries for the first wheel on the Spark, with exact input checks across a block boundary. An isolated synthetic package of 18 adapters reproduced all 10,400 repair and diameter decisions across 160 wheels and 13 model policies. This verifies the reader, with no claim about trained scores. Focused tests passed 87 cases with three future artifacts pending.
+
+## 2027-01-01 · Use one adapter for nine separate scores
+
+Fixed question digests cover 9,024 calls. The checkout, published 1.0 wheel and zipapp produced identical saved answers and the same available grade using fixed demonstration actions. The bid driver passed a four-request pipe test. The Spark passed 90 focused tests and skipped four grades awaiting measurements. The adapter can save answers now and grade later. No external model call was made.

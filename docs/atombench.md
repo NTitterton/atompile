@@ -4,6 +4,8 @@
 
 [Prompt-only dataset](atombench-data.md) · [Play in a browser](../examples/benchmark/README.md#try-it-yourself) · [What the measurements mean](machine-practice.md#what-counts) · [Run your model](#run-your-model) · [Transfer tests](atombench-transfer.md) · [See the results](machine-practice.md#what-did-the-models-get-right)
 
+**Want to run a new model on gear repairs and load forecasts?** The [additional tasks](../examples/benchmark/README.md#run-the-nine-additional-tasks) use one model interface for nine separate grades. Try the four bids first. You can inspect a sealed run before the answers are available.
+
 ## Start offline
 
 Use [the 1.0.0 download](release-1.0.md#try-the-benchmark) with Python 3.11–3.13 and the standard library, or build it from a checkout with the first command below. Afterward the file works from any directory.

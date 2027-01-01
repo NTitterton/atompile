@@ -80,3 +80,68 @@ Run [`predict_signs.py`](predict_signs.py) with the [checkout instructions](../.
 [Open the exercise](cut-walk.html) or [save an offline copy](https://raw.githubusercontent.com/NTitterton/atompile/main/examples/benchmark/cut-walk.html). Starting from `02·05·10·19`, try to get six of the eight twists into the target range in three swaps. See [a worked route](../../docs/cut-walk.md#play-on-one-wheel). Practice uses spring estimates only.
 
 [Take three turns](../../docs/cut-walk.md#give-another-model-a-turn) with the [host script](cut_walk.py). Exchange one carbon path at a time while keeping the same mass. Each observation includes the results so far and the legal next drawings. Test the interface with synthetic pass bits or export the 196-drawing catalog without answers.
+
+## Run the nine additional tasks
+
+Start with four bids. Use the [event runner](events.py) in the current checkout alongside the AtomBench 1.0 library. It calls a user-supplied adapter once per prompt. The host keeps the ordering, checks the files and applies the original graders. No hosted service or account is required.
+
+```sh
+export PYTHONPATH=src
+task=examples/benchmark/events.py
+python "$task" list
+python "$task" verify
+python "$task" show torque-bid 0
+python "$task" export torque-bid runs/torque-packet
+```
+
+| Event | Prompts | Unit of comparison | Return field |
+| --- | ---: | --- | --- |
+| [torque-bid](../../docs/torque-bids.md#try-it-with-atombench) | 4 | One bid per gear, credit in pN nm | `torque_pN_nm` |
+| [torque-forecast](../../docs/torque-bids.md) | 28 | The same four gears across seven levels | `probabilities` |
+| [support-repair](../../docs/paired-supports.md#bring-another-model) | 640 | 80 matched pairs, worst margin in millidegrees | `choice` |
+| [support-load](../../docs/paired-supports.md) | 640 | Four directions per menu, one per candidate repair | `axes` |
+| [sign-forecast](../../docs/eight-signs.md#try-eight-signs) | 784 | 196 wheels with eight signed loads each | `probabilities` |
+| [sign-inspect](../../docs/eight-signs.md) | 784 | Find a likely error of the self-play forecaster | `weights` |
+| [preserve](../../docs/protected-starts.md) | 2,048 | Fix a failed start and break none | `move` |
+| [inspect-design](../../docs/one-inspection.md#try-one-inspection) | 2,048 | The repairer sees three original launch grades | `move` |
+| [inspect-test](../../docs/one-inspection.md) | 2,048 | Inspect one old pass for each of 48 proposed edits | `checks` |
+
+The [question list](../../reports/extension-questions.json) pins **9,024 calls** by count and SHA-256. It includes all four menu rotations for the support and signed tasks. Multiple calls can concern the same machine. The freely chosen bid and the bid derived from probabilities are separate events. The practice suite above, [Cut Walk](#cut-walk) and [Two Bridges](../../docs/two-bridges.md) have different action spaces. Their scores stay separate.
+
+### Collect a run
+
+In Python, try a rule that always abstains. This takes four calls and leaves a complete result for the torque grader. Use fresh directories.
+
+```python
+from examples.benchmark import events
+
+def abstain(item):
+    return {"torque_pN_nm": 0}
+
+events.collect("torque-bid", "runs/zero", abstain, events.EXAMPLE)
+print(events.inspect("runs/zero")["attempts"])
+```
+
+For a model, replace the rule with a function that accepts a dictionary with `id`, `prompt` and `reply`. The last field describes the JSON value to return. For example, the first torque question expects a response like `{"torque_pN_nm": 1000}`. The runner supplies the ID. If a response includes one, it must match exactly. Use a fresh conversation for every request and report any formatting instructions in the settings. Give the model the prompt and reply requirements only. Never give it the repository, grade, other answers or simulator access.
+
+To run the same protocol from another language, start a child process. Read one JSON line from its standard output and send exactly one newline-terminated reply to its standard input. Keep each reply within 4,096 bytes including the newline. The receipt goes to standard error at completion. For the settings file supply a model name and revision, adapter, hardware, decoding and prompt format. Use batch size one and null for an unknown cost. Keep credentials out of settings and outputs.
+
+```sh
+mkdir -p runs
+python "$task" settings > runs/settings.json
+# Edit the settings to describe your model before launching this command from a driver.
+python "$task" run torque-bid runs/bids --settings runs/settings.json
+```
+
+### Check before grading
+
+```sh
+python "$task" inspect runs/zero
+python "$task" score runs/zero
+```
+
+The first command verifies the run and reports latency including adapter overhead. It does not read test answers. The second uses the event’s own grader once `list` shows `grade_available`. A run collected before the results are public will still work after the answer keys arrive if the question hashes match.
+
+* Keep `answers.jsonl`, `timing.jsonl` and `run.json` together. The local hashes can expose changed files. They cannot prove when a prediction was made. To make a prospective claim, publish the run digest before seeing evaluation results.
+* A missing or malformed response receives the task’s penalty. For an inspection, the grader can still count other valid checks on that line. The final score includes illegal choices and the effects of incomplete rotations. An interrupted connection produces no receipt. No failed round gets a free retry.
+* Costs and model settings are supplied by the operator. The host has no provider client and does not send a prompt anywhere by itself. A public score is a reproducibility result on exposed problems.
