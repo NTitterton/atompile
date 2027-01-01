@@ -58,7 +58,7 @@ def test_release(tmp_path, monkeypatch):
         assert z.read("repairs.js") == site.source("site/repairs.js")
         assert b'src="repairs.js"' in z.read("index.html")
         assert b"blob/v1.0.0/docs/trim-exchange.md" in z.read("index.html")
-        assert len(site.PAGES) == 25
+        assert len(site.PAGES) == 26
         assert b'href="returns.html"' in landing and b"released.js" not in landing
         assert b'href="mounts.html"' in landing and b"fixtures.js" not in landing
         assert b"mounts.html" in z.read("START.txt")
@@ -67,6 +67,14 @@ def test_release(tmp_path, monkeypatch):
         assert mounts.index(b"mounts.js") < mounts.index(b"renderer.js")
         assert b"machines.js" not in mounts and b"repairs.js" not in mounts
         assert z.read("fixtures.js") == site.source("site/fixtures.js")
+        assert b'href="repairs.html"' in landing and b"supports.js" not in landing
+        assert b"repairs.html" in z.read("START.txt")
+        choices = z.read("repairs.html")
+        assert b'src="supports.js"' in choices and b'src="restore.js"' in choices
+        assert choices.index(b"supports.js") < choices.index(b"restore.js")
+        assert b"blob/v1.0.0/reports/paired-supports.json" in choices
+        assert z.read("supports.js") == site.source("site/supports.js")
+        assert b"blob/v1.0.0/third_party" in z.read("restore.js")
         assert b"returns.html" in z.read("START.txt")
         returned = z.read("returns.html")
         assert b'src="released.js"' in returned and b'src="returns.js"' in returned

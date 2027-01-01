@@ -6,6 +6,8 @@ A designer gets one choice per gear. A challenger sees that repair and chooses o
 
 This is a training task based on **estimated elastic responses**. We reserve a small set of complete menus for a later atomic force test. Neither score measures a spinning machine.
 
+[Try the 80 pairs](../site/README.md#where-should-the-carbon-go) in the offline gallery. Both gears rotate together. Choose one repair per gear, then reveal the signed predictions and the choices of the trained players.
+
 ## How the two wheels are matched
 
 [Restored Paths](restored-paths.md) includes 25,492 placements of an eight-carbon restoration after removing 32 carbons. Each new pair weighs **121,998.151 Da** with the driver. There are 902 patterns of five cuts, each with 26 to 31 possible restorations before geometry checks.

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Where should the carbon go? · nanoLLM</title>
+  <meta name="description" content="Try 80 pairs of atomic repair puzzles. Place eight carbons on two gears and compare your choices with GPT-OSS and the spring estimates.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="alignment.css">
+  <link rel="stylesheet" href="restore.css">
+  <script defer src="machines.js"></script>
+  <script defer src="repairs.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="supports.js"></script>
+  <script defer src="restore.js"></script>
+</head>
+<body>
+  <a class="skip" href="#experiment">Skip to the experiment</a>
+  <div hidden>
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="m8 10-5 0V5m.3 5A9 9 0 1 1 4 16"/></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 16c-4-.7-6-2-6-4 0-2.6 4.5-5 10-5s10 2.4 10 5-4.5 5-10 5m3-3-3 3 3 3"/><circle cx="12" cy="7" r="2.4" fill="currentColor"/></symbol>
+      <symbol id="mark" viewBox="0 0 36 36">
+        <g fill="currentColor" stroke="none">
+          <circle cx="18" cy="18" r="5.6"/>
+          <circle cx="18" cy="4.8" r="4.1"/><circle cx="18" cy="31.2" r="4.1"/>
+          <circle cx="6.57" cy="11.4" r="4.1"/><circle cx="29.43" cy="11.4" r="4.1"/>
+          <circle cx="6.57" cy="24.6" r="4.1"/><circle cx="29.43" cy="24.6" r="4.1"/>
+        </g>
+        <path d="M18 5v26M6.57 11.4l22.86 13.2M6.57 24.6l22.86-13.2" stroke-width="2.6"/>
+      </symbol>
+    </svg>
+  </div>
+  <header class="page cap">
+    <a href="index.html" class="brand" aria-label="nanoLLM home"><svg aria-hidden="true"><use href="#mark"/></svg>nanoLLM</a>
+    <a href="index.html#repair" class="return"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg>Gallery</a>
+  </header>
+  <main class="page" id="experiment">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><i></i>AtomBench · 80 pairs</p>
+        <h1>Where should the <em>carbon go?</em></h1>
+      </div>
+      <p>Each gear has five cuts. Put eight carbons back where they’ll help the most. Would you pick the same spot twice?</p>
+    </div>
+    <noscript>Enable JavaScript to edit the gears or <a href="../docs/paired-supports.md">read the study</a>.</noscript>
+    <p id="problem" role="alert" hidden></p>
+    <div id="lab" hidden>
+      <div class="tools">
+        <div class="row travel">
+          <button id="back" aria-label="Previous pair"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <label><span class="sr-only">Choose a pair</span><select id="pair"></select></label>
+          <button id="forward" aria-label="Next pair"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <div class="row markers">
+          <span class="added">Eight restored</span>
+          <span class="cut">32 removed</span>
+          <span class="force" id="rim-key" hidden>Under load</span>
+        </div>
+        <div class="row camera">
+          <button id="xray" aria-pressed="true">Show edits</button>
+          <button id="local" aria-pressed="false">Close up</button>
+          <button id="wider" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+          <button id="closer" aria-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+          <button id="home" aria-label="Reset camera"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+        </div>
+      </div>
+      <div class="loads" id="loads" hidden>
+        <span>Highlight the loaded rim</span>
+        <div role="group" aria-label="Choose a diameter" id="axis"></div>
+      </div>
+      <div class="wheels">
+        <figure aria-labelledby="label0" id="wheel0">
+          <div class="view">
+            <div class="frame" tabindex="0" role="group" aria-describedby="help" id="scene0" aria-label="Wheel 1"></div>
+            <canvas class="edits" aria-hidden="true"></canvas>
+            <h2 id="label0">Wheel 1</h2>
+            <span class="rim" hidden></span>
+            <span class="rule"></span>
+            <span class="path"></span>
+          </div>
+          <div class="choices" role="group" aria-label="Repair wheel 1"></div>
+          <figcaption>
+            <span class="status" aria-live="polite"></span>
+            <div class="files">
+              <button data-type="xyz" aria-label="Save wheel 1 and driver in XYZ format">XYZ <svg aria-hidden="true"><use href="#save"/></svg></button>
+              <button data-type="json" aria-label="Save wheel 1, driver and bonds as JSON">JSON <svg aria-hidden="true"><use href="#save"/></svg></button>
+            </div>
+          </figcaption>
+        </figure>
+        <figure aria-labelledby="label1" id="wheel1">
+          <div class="view">
+            <div class="frame" tabindex="0" role="group" aria-describedby="help" id="scene1" aria-label="Wheel 2"></div>
+            <canvas class="edits" aria-hidden="true"></canvas>
+            <h2 id="label1">Wheel 2</h2>
+            <span class="rim" hidden></span>
+            <span class="rule"></span>
+            <span class="path"></span>
+          </div>
+          <div class="choices" role="group" aria-label="Repair wheel 2"></div>
+          <figcaption>
+            <span class="status" aria-live="polite"></span>
+            <div class="files">
+              <button data-type="xyz" aria-label="Save wheel 2 and driver in XYZ format">XYZ <svg aria-hidden="true"><use href="#save"/></svg></button>
+              <button data-type="json" aria-label="Save wheel 2, driver and bonds as JSON">JSON <svg aria-hidden="true"><use href="#save"/></svg></button>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="decision">
+        <p id="goal">Pick A, B, C or D for each wheel. Aim for 20–40 millidegrees of twist under all eight loads.</p>
+        <button id="submit" class="button primary"><span>Score both repairs</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <section id="answer" hidden aria-labelledby="heading">
+        <div class="verdict">
+          <h2 id="heading" tabindex="-1"></h2>
+          <p id="explain"></p>
+          <p id="count"></p>
+          <div id="pressure" aria-live="polite">
+            <h3>Estimated twist</h3>
+            <p class="note">Both directions on the highlighted diameter. The target is 20–40 millidegrees.</p>
+            <div id="twists"></div>
+          </div>
+        </div>
+        <div>
+          <table class="compare">
+            <caption>Choose a row to see its repairs</caption>
+            <thead><tr><th scope="col">Designer</th><th scope="col">Wheel 1</th><th scope="col">Wheel 2</th><th scope="col">Best picks</th></tr></thead>
+            <tbody id="players"></tbody>
+          </table>
+          <p class="note">Each value is the worst margin in millidegrees. Higher is better. Negative means at least one load misses the target. Scores use the full precision of the benchmark. The display rounds to three decimals.</p>
+        </div>
+      </section>
+      <section id="weak" hidden aria-label="Weakest directions">
+        <h3>Where does each repair fall short?</h3>
+        <div class="charts"></div>
+        <p class="note">Four diameters, each twisted both ways. Each number shows the smaller margin, clipped at ±10. A missing spring solution scores −10 throughout. The underline marks the weakest diameter. The dot shows the self-play challenger’s prediction.</p>
+      </section>
+      <section class="about">
+        <div>
+          <h3>What changed?</h3>
+          <p id="help">Drag either gear or use the arrow keys to turn both. Use + and − to zoom and Home to reset. Show edits projects the cut and restored sites through the surface. Close up centers each repair.</p>
+        </div>
+        <div>
+          <h3>What stays fixed?</h3>
+          <p>Every combination weighs 121,998.151 Da with the driver. The wheels keep the same teeth and axle. The coordinates include the driver and the hydrogen atoms that cap broken bonds.</p>
+        </div>
+        <div>
+          <h3>What counts as best?</h3>
+          <p>We estimate each twist at 1,070 pN nm using a spring model. The best option has the largest safety margin on its weakest diameter. It can still miss the target. These estimates say nothing about whether the gear will turn.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="page">
+    <p>nanoLLM · Edited from Tom Moore’s Diamond Machine Parts.</p>
+    <a href="../docs/paired-supports.md">Study</a>
+    <a href="../reports/paired-supports.json">Scores</a>
+    <a href="cuts.html">Try four cuts</a>
+    <a href="../NOTICE.md">Source credits</a>
+  </footer>
+</body>
+</html>

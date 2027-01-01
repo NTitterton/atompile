@@ -23,6 +23,8 @@ python atombench.pyz replay base
 python atombench.pyz verify
 ```
 
+[Where should the carbon go?](site/README.md#where-should-the-carbon-go) Try 80 pairs of equal-mass repairs in `site/repairs.html`. Compare your picks with GPT-OSS, light up the carbons carrying the load and save any of the 640 assemblies.
+
 [Compare four gears on the same shafts](site/README.md#compare-four-gears-on-the-same-shafts). Open `site/mounts.html` from the checkout. Try 39 placements, swap the driven gear, inspect a failed start and save the atoms at release.
 
 In a local checkout, [follow one tooth after release](site/README.md#follow-one-tooth-after-release). Rotate the wheel, select an atom and trace its bonds. Five load paths share the same starting coordinates.

@@ -33,6 +33,9 @@ ASSETS = (
     "site/mounts.js",
     "site/mounts.css",
     "site/fixtures.js",
+    "site/restore.js",
+    "site/restore.css",
+    "site/supports.js",
     "site/alignment.js",
     "site/alignment.css",
     "site/renderer.js",
@@ -46,6 +49,7 @@ PAGES = (
     "site/deflection.html",
     "site/returns.html",
     "site/mounts.html",
+    "site/repairs.html",
     "examples/assembly/carbon-map.html",
     "examples/assembly/drives.html",
     "examples/assembly/learned.html",
@@ -91,6 +95,9 @@ carbon with the largest shift. Switch between Isolated and Held without moving t
 Replay opens the original rigid trajectory at the first interval's support peak.
 Compare four gears on the same shafts opens mounts.html. Pick a setting and a
 direction, then change the driven gear. Save a release pose or all 2,496 results.
+Where should the carbon go? opens repairs.html. Choose A through D on each
+wheel and score both repairs. Change the load to see which rim atoms carry it.
+Save the full assembly with XYZ or add individual bonds with JSON.
 Follow one tooth after release opens returns.html. Switch between Loaded and Released.
 Choose Patch to see the same 169 atoms on five paths, or select Site to follow bonds.
 The CSV records the whole wheel in the state you see, including bare forces.
@@ -206,7 +213,7 @@ def build(ref="main"):
             todo.update(linked)
         else:
             data = source(key)
-            if key in ("site/workshop.js", "site/alignment.js", "site/cuts.js"):
+            if key in ("site/workshop.js", "site/alignment.js", "site/cuts.js", "site/restore.js"):
                 data = data.replace(b"/blob/main/", f"/blob/{ref}/".encode())
         entries[destination(key)] = data
     if set(entries) != {destination(k) for k in (*PAGES, *ASSETS)}:

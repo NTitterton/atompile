@@ -61,6 +61,30 @@ Open [mounts.html](mounts.html) in a local checkout or [build a portable copy](#
 
 The [page data](../reports/gallery-mounts.json) stores five local shapes and 1,248 release poses. To compare every placed atom against the simulator, follow the [study setup](../docs/common-drive.md#reproduce-the-comparison), build the native kernels and run `python scripts/check_mount_poses.py`. The check also recomputes the initial contact field. The Spark reproduced all 1,248 fields exactly. Across 19,328,712 atom positions the largest difference was below 4 × 10⁻¹⁴ Å.
 
+## Where should the carbon go?
+
+Open [repairs.html](repairs.html) from the project folder or [build the portable site](#build-a-portable-copy). Start with **Pair 01**. Both wheels offer the same four places to restore a path of eight carbon atoms. Blue dots show the proposed repair and white rings show the 32 carbon sites removed in the five cuts. On wheel 2 choose **D**, then switch between **A** and **D**. Turn either wheel to move both views together. **Close up** centers the camera on each repair.
+
+**Score both repairs** records your first choices for the session. Change either selection afterward to see what would have happened. Every check mark identifies a best choice, even if the estimated twist misses the 20–40 millidegree band. Scores use the worst of eight signed loads per wheel. Rounded values can hide small differences.
+
+- Choose a designer in the table to see its choices on this pair. GPT-OSS uses the unmodified checkpoint. Supervised, fixed opponent and self-play average the action probabilities of three independently trained models from the [paired support study](../docs/paired-supports.md). The self-play challenger predicts where each repair is most vulnerable.
+- Choose **Weakest** to see each wheel’s limiting diameter, or select one diameter to apply the same test to both. Green marks the loaded rim carbons. The numbers 0 through 7 are 45° sectors of the original H16 in its local frame. Both ends of the chosen diameter carry torque. The + and − labels refer to the two load directions. The twist readouts show magnitudes.
+- Save **XYZ** for the S8 driver followed by the selected H16, or **JSON** for the same 14,613 sites, separate zero-based bond lists, source checksums and original edit indices. Once scored, JSON also carries the signed spring estimates, integer margins and loaded H16 sites. Camera changes have no effect on these files.
+
+For a clear example of the difference between two strategies, try **Pair 61**. After scoring it, alternate between **Self-play** and **Ridge**. Wheel 1 keeps the same eight blue carbons while wheel 2 switches supports. We chose this example after scoring because the benefit of selecting two different sites was the largest in the set. Across all 80 pairs the average benefit of using the two best sites instead of the best shared site was much smaller.
+
+[All 640 drawings](../reports/gallery-pairs.json) use the same stock and a shared set of hydrogen caps. The [builder](../scripts/workshop/gallery_pairs.py) checks each reconstructed wheel against fresh geometry and checks that the signed twists reproduce every grade. The [browser test](../scripts/check_repair_pairs.py) replays the controls, checks files on both renderers and hashes all exported geometries. The gallery shows **estimates** for the loaded wheels. Its atom positions show the unloaded reference pose.
+
+Rebuild with the research environment from the project root.
+
+```sh
+python scripts/workshop/gallery_pairs.py geometry
+python scripts/workshop/gallery_pairs.py verify \
+    --picks eacb2974fbcc29f771734aecd6cd7a69e418060f22c4db00b8ade0ea2fd24c29 \
+    --result 82b7d17c238722d136f00fac19061462735bfb06c67eee86c567bc287d4e7c99
+python scripts/check_repair_pairs.py
+```
+
 ## Follow one tooth after release
 
 Open [returns.html](returns.html) from the checkout or a [new build](#build-a-portable-copy). Choose **Patch** and switch from **Before** to **Loaded** to **Released**. The same 169 atoms stay in view. The colors measure distance from each atom’s own starting point. The viewer draws the displacement at its measured scale.
@@ -108,7 +132,7 @@ For the contact gallery, compare the ZIP to its [published checksum](https://git
 
 To verify the original alignment preview, use the [published checksum](https://github.com/NTitterton/atompile/releases/download/gallery-20261231/SHA256SUMS). To reproduce it from source, use the [exact checkout](https://github.com/NTitterton/atompile/tree/3e62e47c40ef517032b363c55b2df6c59d341eb4) and pass `--revision 3e62e47c40ef517032b363c55b2df6c59d341eb4` to both commands.
 
-The [packager](../scripts/build_gallery.py) includes the main gallery, the alignment, displacement, chain, release and shaft comparisons, 19 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py`, `python scripts/check_deflection.py`, `python scripts/check_cut_gallery.py`, `python scripts/check_returns.py` and `python scripts/check_mounts.py`. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
+The [packager](../scripts/build_gallery.py) includes the main gallery, the alignment, displacement, chain, release, shaft and repair comparisons, 19 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py`, `python scripts/check_deflection.py`, `python scripts/check_cut_gallery.py`, `python scripts/check_returns.py` and `python scripts/check_mounts.py`. Run `python scripts/check_repair_pairs.py` to check the eight-carbon menus. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
 
 ## Rebuild the drawings
 

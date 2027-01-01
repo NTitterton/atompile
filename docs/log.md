@@ -6239,3 +6239,9 @@ Bound the standalone grader to the questions, votes and verified targets. The th
 ## 2027-01-01 · A bit-exact compact Inkling reader
 
 An eager allocator warmup and a signed-zero mismatch stopped two preliminary runs on the Spark. The revised path matched all 24,461,180,928 expert values and 168 earlier control logits twice. All 43 standard checks passed with the interpreter case reserved for a second test run. All seven interpreter checks then passed. The standard convolution fallback affects runtime.
+
+## 2027-01-01 · Place eight carbons on paired wheels
+
+The [repair gallery](../site/README.md) presents all 80 test pairs on their 10,095-atom drawings. Pick one of four sites on each side before revealing the signed stiffness limits. The comparison includes seven players. Pair 61 illustrates the largest observed benefit of different choices. This is public practice using spring estimates. The new force-field checks on selected drawings are separate.
+
+On the Spark, 69 tests passed. An offline browser exported every one of the 640 drawings as XYZ and JSON and checked them against the geometry builder. The WebGL and fallback views also passed controls at 25 window sizes. The full gallery checks passed in the same environment.
