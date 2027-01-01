@@ -1262,6 +1262,10 @@ def ranking_adapter(folder, reports):
 
 
 def adapter(folder, name, reports, machines, robust):
+    if name == "preserve-players":
+        from atompile import preserve_release
+
+        return preserve_release.adapter(folder, reports)
     if name == "centered-players":
         from atompile import centered_release
 

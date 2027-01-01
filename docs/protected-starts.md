@@ -264,7 +264,14 @@ python scripts/workshop/pack_preserve.py audit --sha256 "$MANIFEST" --verify
 
 ## Try the Preserve designer
 
-This example needs the completed Preserve Players and Preserve Repairs archives. With the dataset alone, replay the designer from [saved scores on a CPU](../src/atompile/preserve_designer.py). Try the same drawing with the original instruction, the [explicit instruction](keep-every-pass.md) and the [fixed challenge](one-challenge.md).
+Get the [Preserve Players adapters](https://huggingface.co/nicktitterton/nanollm/tree/preserve-players) with the current checkout and the [Preserve Repairs tables](#keep-the-good-starts). Use `CK` for your base model folder.
+
+```sh
+python scripts/download_experiments.py preserve-players
+export MODEL=d3170fd6b5e3022415bd64d47302bf90ca53404f389c67d57205081f18933284
+```
+
+With the dataset alone, replay the designer from [saved scores on a CPU](../src/atompile/preserve_designer.py). Try the same drawing with the original instruction, the [explicit instruction](keep-every-pass.md) and the [fixed challenge](one-challenge.md).
 
 ```sh
 reader=scripts/workshop/try_preserve.py

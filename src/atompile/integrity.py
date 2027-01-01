@@ -525,6 +525,7 @@ HEADS = {
     "joint-head": JOINT_HEAD,
     "motor-repair": MOTOR_EDIT,
     "drive-selector": DRIVE_SELECTOR,
+    "preserve-players": PRESERVE_PLAYERS,
     "centered-players": CENTERED_PLAYERS,
     "neighbor-players": NEIGHBOR_PLAYERS,
     "start-players": START_PLAYERS,

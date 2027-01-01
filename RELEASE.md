@@ -260,6 +260,8 @@ The [rival-policies branch](https://huggingface.co/nicktitterton/nanollm/tree/ri
 
 [Neighbor Players](https://huggingface.co/nicktitterton/nanollm/tree/neighbor-players) contains 12 adapters to [modify a local repair estimate](docs/neighbor-repairs.md#try-the-corrected-designer) or challenge the designer on a type of launch.
 
+[Preserve Players](https://huggingface.co/nicktitterton/nanollm/tree/preserve-players) includes 15 GPT-OSS-120B adapters that [propose one tooth edit or try to catch a regression](docs/protected-starts.md#try-the-preserve-designer) on the 2,048 Preserve drafts.
+
 [Centered Players](https://huggingface.co/nicktitterton/nanollm/tree/centered-players) contains 12 adapters to [choose among the remaining edits](docs/three-repairs.md#try-a-centered-designer) or challenge the designer on a type of launch.
 
 [Combination Players](https://huggingface.co/nicktitterton/nanollm/tree/combination-players) includes 24 GPT-OSS-120B adapters to [choose all 16 cuts or a load](docs/tooth-combinations.md#recover-one-designers-move). The two prompts name each cut by physical shape or by its rank in individual tests.
@@ -311,6 +313,7 @@ python scripts/download_experiments.py reply-designers
 python scripts/download_experiments.py bounded-players
 python scripts/download_experiments.py start-players
 python scripts/download_experiments.py neighbor-players
+python scripts/download_experiments.py preserve-players
 python scripts/download_experiments.py centered-players
 python scripts/download_experiments.py tooth-combinations combination-players
 python scripts/download_experiments.py one-tooth tooth-repairers

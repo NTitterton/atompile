@@ -6187,3 +6187,7 @@ Both GPU traversals recovered 4,669,440 scores for 88,064 predictions using the 
 ## 2027-01-01 · The torque bids tie before measurement
 
 Two GPT-OSS traversals gave identical raw scores. The self-play ensemble and logistic regression both bid 1,000 pN nm on Loss, Shared and Spring, abstaining on Original. The primary difference is necessarily zero. Forecasts still disagree on all 224 individual probabilities. The three AtomBench builds reproduced 44 submission files. The Spark passed 129 tests and skipped four awaiting independent measurements.
+
+## 2027-01-01 · Verify a fresh download of all fifteen Preserve adapters
+
+[Preserve Players](https://huggingface.co/nicktitterton/nanollm/tree/preserve-players) is public as a research branch. An anonymous download on the Spark verified every file of the 66,367,788-byte replay archive. The release and study tests passed 111 checks using a distinct search directory for the supplemental files. The original 1.0 downloads are unchanged.
