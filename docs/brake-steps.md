@@ -31,3 +31,5 @@ python "$file" check --reference "$reference"
 ```
 
 The [Contact Checks reader](contact-checks.md) groups measurements for the same wheel, start and brake across time steps. It preserves the selection rules for all three studies.
+
+A [separate comparison](third-grid.md) will fill the remaining 1 fs trials for Uniform and the Two Cuts and Eight Moves nominees. A matching launch here counts only once there.

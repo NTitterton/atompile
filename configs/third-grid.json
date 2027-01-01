@@ -1,0 +1,68 @@
+{
+  "version": "third-grid-1",
+  "sources": {
+    "configs/brake-steps.json": "77866850ab28e7f0c07b8cd4be7e19d47afdf5316695c2c9c8fdd4309b289f4f",
+    "src/atompile/brake_steps.py": "320119ce30b311076654e1f0bf8a7e7af0ab73824aa95a0b1a0269bd62d0538b",
+    "src/nanollm/workshop/brake_steps.py": "f0f386938ef54d36c6ad78ad9ee9b29bc9bf088b160ef1e1c9bcb098dc9d7cbc",
+    "src/atompile/brake_tolerance.py": "319e0497cef31aa041283e3a5a76feaff9b40e8ac105d4ae1533abdbdfc0fbcd",
+    "src/nanollm/workshop/tolerance_archive.py": "2dfc280af9a5bad8c01572ad3913cf021f67adba8a6f53e4101737deb1f36de2",
+    "src/atompile/five_loads.py": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "src/nanollm/workshop/tooth_rows.py": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+    "src/nanollm/workshop/tooth_motion.py": "38b44d8b1e27c682ff876fad204cc744e94157e3ef2b7753e43d9594e1de2cc2",
+    "src/atompile/brake.py": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+    "src/nanollm/gears/duty.py": "9aa0d868b6798d12f7f0fa17fe21c67dd4453c10cca9958f8add0c9e7e7d075c",
+    "configs/five-brake-design.json": "88e38c32909588462cb477232395b84e634227105076731ef29aa8575a393a27",
+    "configs/brake-players.json": "6ecd36b4a764da495a3e9661b96f4df727051590e43d3d14d4b6e9eb058886c1",
+    "reports/brake-fit.json": "ac22eb27b355a307169628a169f46e6661bba2da02b1f35b9ba5d9ff72fd2020",
+    "reports/brake-tasks.json": "9bcfc7ed62c7d9a0a2623472c4d3366e166bf4cb1ccb2a4fbf8b1a312a91aaa2",
+    "src/atompile/brake_finals.py": "ab4edb3696728c9917fa6de587beb53d333355189c0da3ce8404cab507d71f4d",
+    "src/nanollm/workshop/brake_finals.py": "be1aaf0156ede96f95200c4e01bf9db5b9981f8cb6f43cdf10cf435dcf7f031f",
+    "src/atompile/brake_transfer.py": "f04eb701be241daede725300a3fea78212e4389f5734b0ab939e950d251c23fc",
+    "configs/eight-moves.json": "441e15faa8e47c70b5fc18de8f2fa156d4f6569ee6c37495c81f1d18bb17ee8d",
+    "reports/eight-drawings.json": "09f32de2b39c577c28a35f71fc387b677452b10e1cfa6c6ccd46b43bf2ba6051",
+    "src/atompile/eight_finals.py": "87c0662ab2e5aa449db207d8a2d7f55d0f9bb6266564209338f9aa64a3444c37",
+    "src/nanollm/workshop/eight_finals.py": "0524c5e40abe365fe8d65058b3709128cffe872e40b8c74ea82939f5b20fa7ec",
+    "src/atompile/eight_results.py": "78360c2fad3f8dd568f3028986fb843282c8fa4343b2a4a60cf07faa6d06ebf9"
+  },
+  "manifest": "93383cb73851476594d0b3d1d140bdb7841bc73bb939696ae0ecd996a3d9b1fd",
+  "base": "0000000000000000",
+  "roles": {
+    "learned": [
+      "two",
+      "learned"
+    ],
+    "search": [
+      "two",
+      "search"
+    ],
+    "league": [
+      "eight",
+      "league"
+    ],
+    "local": [
+      "eight",
+      "local"
+    ]
+  },
+  "order": [
+    "5fs",
+    "1.25fs",
+    "1fs"
+  ],
+  "step_ps": 0.001,
+  "loads_pN_nm": [
+    650,
+    787.5,
+    925,
+    1062.5,
+    1200
+  ],
+  "starts": 128,
+  "old_complete": 81,
+  "question": "Does the single learned proposal improve on Uniform when every start also faces a third time step? Compare all other nominees descriptively under the same rule.",
+  "selection": "Use the exact nominations from the two direct tests, including the reference if nominated. Preserve ineligible or missing nominees as such. Deduplicate by full oriented rim. Do not substitute another proposal after seeing any motion result.",
+  "evidence": "Require the two published motion reports and Brake Steps. Keep both previous grids. Reuse every 1 fs record from Brake Steps with the same oriented drawing, opening, drive, condition and load. Recheck service, initial geometry and kernel identity. Run every other 1 fs launch twice in opposite order. Include every failure.",
+  "main": "Require the original joint test, more all-five starts at 1 fs and more starts passing all fifteen trials. Also require a strictly larger ratio of total uniform work to total charged supply on starts passing all fifteen trials in both drawings, at every grid. An empty common set cannot pass.",
+  "extra": "Show per-step counts, intersections and all eight patterns across the three grids on complete starts and on individual loads. Compare work on the shared set by load and drive. Do not extrapolate to convergence or the distribution of all gears.",
+  "reference": "Uniform"
+}

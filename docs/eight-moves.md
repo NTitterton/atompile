@@ -121,3 +121,5 @@ There are 1,280 integrations per distinct selection per traversal. Each of 16 op
 ## Trace one player’s decisions
 
 The [Rim Replays reader](rim-replays.md#replay-a-wheel) separates the blind schedules from the prompts, raw model scores, paths and motor measurements. Use the 16-digit wheel strings to join repeated appearances of a drawing.
+
+[Third Grid](third-grid.md) will retain both engineering nominations and check them at 1 fs, including every earlier failure.

@@ -262,3 +262,5 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -c 'from atompile import five_br
 ```
 
 The [CPU audit](../src/atompile/brake_replay.py) reconstructs the games from the masks and energy sums, refits the controls and replays both roles from the original model scores. It rechecks the selection decisions and the contact outcomes on the new wheels and the repeating reference. That reference joins 256 earlier launches at the middle load to 1,024 at the four others. Replaying these records does not perform new dynamics.
+
+The [third grid](third-grid.md) will cover all 128 starts on every nominated rim at 1 fs. It keeps the original comparison intact and asks if the conclusions survive a stricter acceptance rule.

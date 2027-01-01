@@ -6995,3 +6995,7 @@ The offline camera accepts the exercise name when exporting PNG files. Both rend
 ## 2027-01-01 · A reader for whole-rim trajectories
 
 [Rim Replays](rim-replays.md) keeps prompts, edits, measurements and the blind problems in separate tables. On the Spark a synthetic exercise went through all 7,680 decisions and round-tripped the tables through Parquet. The reader recovered the original 1,280 reference launches exactly. Of 83 focused checks, 82 passed and one awaits the separate Two Cuts finalists. Eight Moves has no measured test scores yet.
+
+## 2027-01-01 · A third grid before evaluating the designs
+
+[Third Grid](third-grid.md) will retain all engineering nominations from the two five-brake exercises. Check all 128 starts, use existing direct trials once and fill the entire 1 fs panel. The primary comparison is the single learned proposal against Uniform. The acceptance rule requires work and coverage gains on top of the original direct test. The rule is fixed before the held-out responses have been simulated.
