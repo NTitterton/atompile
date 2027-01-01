@@ -54,6 +54,8 @@ Two simple estimates chose move 42. The trained designers chose 123. The spring 
 
 **Only [13 of the 152 self-play wins](docs/protected-starts.md#which-repairs-survived-both-finer-tests) passed a stricter check.** At 5 and 1.25 fs the same edits had to keep every pass at each timestep and recover a common start. Another 39 edits newly qualified. That gives 52 wins for self-play and 57 for the estimate, a gap of −0.24 percentage points (paired 95% interval −0.88 to +0.39).
 
+**The solver changed the repair grade.** Of [229 initially successful edits](docs/repair-sensitivity.md#which-setting-changed-the-verdict), 169 lost their win after changing just the grid and 181 after changing just the timestep. On 138 edits either change alone overturned the win. Recomputing inertia changed no pass decisions. All the changes in launch grade were under the torque motor.
+
 On [two drafts checked with direct contact forces](docs/protected-starts.md#what-changed-with-direct-contact-forces), none of the four designers kept every pass and recovered a new one. On one edit, the 5 fs estimate showed seven gains and no losses. The direct calculation showed five gains and two losses. One loss persisted at 1.25 fs.
 
 A [fixed challenge](docs/one-challenge.md#did-learning-a-challenger-help) during training produced 150 successful repairs, a uniform tester 151 and a learned challenger 152. Checking reverse motion under torque every time would have caught more damage than sampling the learned challenger's predictions. [Asking explicitly](docs/keep-every-pass.md#did-the-explicit-instruction-help) to preserve every working start changed 364 self-play decisions but gained and lost 21 wins each.

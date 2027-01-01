@@ -5987,3 +5987,7 @@ At 79.5 Å seven of the 16 held-out Move 42 starts satisfied the phase limit at 
 ## 2027-01-01 · Slide one gear along its shaft
 
 The earlier 79.5 Å choice restored no complete start. The new test keeps the motor, brake, alignment and limit checks fixed. Search 153 combinations of separation and axial shift on the even positions of prepared Move 42. Publish the choice before testing the odd positions and Ring 94. The Spark repeated both directions at the old setting exactly in a control. The suite passed 72 checks with two waiting for new results. A small reference fixture also checks the sign of the shift at its own contact distance.
+
+## 2027-01-01 · Only two repairs recovered a common start across nine settings
+
+On the Spark both traversals agreed on 458,752 observations apiece. Among 229 accepted edits, changing only the grid overturned 169 wins and changing only the timestep overturned 181. Recomputing inertia changed 660 trace hashes and zero pass or reserve masks. Eight edits remained wins in the full factorial test. Only two held a common gain without losing a pass when the 1.25 fs check was included. Both designers had proposed them. A separate set-based tally recovered the grades and all three attributions. All 18 checks passed.

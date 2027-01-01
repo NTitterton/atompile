@@ -46,3 +46,34 @@ python "$study" check --plan "$plan"
 ```
 
 To build the plan from the earlier archive, use `plan` with a fresh plan path. For a fresh result use `record` before `verify`. The final `check` uses the published masks and recorded trace digests without running the integrator again.
+
+## Which setting changed the verdict?
+
+**Both the timestep and contact grid mattered.** The inertia calculation made no difference to the pass decisions. A grid change alone removed 169 of the 229 original wins. Taking 5 fs steps alone removed 181. These effects overlapped on **138 repairs**. Only 17 retained their win in both single-change comparisons.
+
+The table shows successes among the original 229. A correct edit must gain at least one launch and preserve all the others at that setting. Each of the first four rows shows two runs with different ways of computing inertia. They agreed on every pass flag.
+
+| Grid | Timestep | Codes | Still won | Gained and lost starts | Only lost starts | Same pass set |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| Original | 20 fs | 000, 010 | 229 | 0 | 0 | 0 |
+| Finer | 20 fs | 100, 110 | 60 | 156 | 10 | 3 |
+| Original | 5 fs | 001, 011 | 48 | 167 | 10 | 4 |
+| Finer | 5 fs | 101, 111 | 49 | 154 | 19 | 7 |
+| Finer | 1.25 fs | Earlier check | 48 | 154 | 22 | 5 |
+
+Averaging the six orders of changing settings assigns **96 net lost wins to the timestep, 84 to the grid and zero to inertia**. They sum to 180, the observed drop from 229 to 49. The tiny inertia changes affected all 660 paired trace records on the 165 drawings with unequal moments. None changed a pass or a reserve flag.
+
+Changing the grid alone flipped 1,819 of 57,344 original launch grades across the 448 drawings. Changing just the step flipped 2,028. **Every flip was under the torque motor.** None of the speed-controlled launches changed grade. The most frequent change was a reverse start already in motion, accounting for 777 and 880 flips respectively. One change in 128 can invalidate an entire repair.
+
+## Did any one repair always work?
+
+Of the 229 edits, 20 passed the common-gain check at 5 and 1.25 fs on the finer grid. We also tested stability over the entire grid of settings. Eight edits won under all eight controlled settings. Four of those still won at 1.25 fs. As a follow-up we asked whether a **particular start** was recovered every time. Two of the four did that. Both the combined estimate and self-play had selected each one. Both changed tooth 9 from cut 1 to cut 0, using indices from zero.
+
+| Preserve draft index | Original drawing | Repaired drawing | Common recovery |
+| ---: | --- | --- | --- |
+| 244 | `2223200001111130` | `2223200000111130` | Start 3 |
+| 1,739 | `2202011101102211` | `2202011100102211` | Start 3 |
+
+Start 3 is a reverse launch from rest under prescribed speed at opening zero. These two recoveries are in the part of the calculation where the forecasts were most consistent. To protect a repair we still need to check every start under both motors. Direct contact forces are a separate test.
+
+The [scores](../reports/repair-sensitivity.json) and [eight measurements per drawing](../reports/repair-sensitivity.json.gz) agree with the [initial and finer controls](../reports/repair-sensitivity-plan.json). Both traversals on the Spark agreed on all **458,752 launches** apiece. A separate calculation decoded the masks as sets of start IDs. It reproduced every count for each of the eight settings and each change, including the separate designer results. This sample contains only initial winners. The numbers describe their stability. Use the [full panel](protected-starts.md#did-self-play-protect-more-starts) to compare designers.
