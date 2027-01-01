@@ -6207,3 +6207,7 @@ The Spark reconstructed all 126,336 synthetic response rows in both block orders
 ## 2027-01-01 · Preserve exact submissions across math libraries
 
 The direct model reader stores float64 vote probabilities alongside all their original logits. A test changed the local exponential result by one representable step and recovered identical submission bytes. A larger change failed. The comparison tool uses the original graders and independently checks strict wins as set inclusions on 128 launch states. Both synthetic traversals recovered 126,336 answers. The Spark gave 146 passes and ten skips pending training, predictions and locked results.
+
+## 2027-01-01 · Eighteen players for the repair game
+
+Fitted the two roles with supervision and both game branches for each of three GPT-OSS-120B seeds on the Spark. The readout audit covered 54,720 training presentations. All 57 targeted checks passed. The test answers remain sealed until we post the decisions.

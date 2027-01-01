@@ -242,3 +242,9 @@ python "$tool" --live --request runs/support-menu.json --checkpoints "$CHECKPOIN
 Choose five ordered removal IDs between 0 and 19. The four distinct restoration IDs lie between 0 and 76. Their order gives A through D. Requests use Move 42 and the same driver. The [reader](../src/atompile/support_duel.py) checks carbon counts, shared sites and forbidden path combinations. It reconstructs every numerical input from the archived path bank. **Custom placements still need geometry, balance and force checks.** The adapters cannot establish whether a gear will run.
 
 The model archive keeps each of the 18 weight sets in a separate `role/phase/seed` directory. Each adapter uses the same frozen GPT-OSS checkpoint. The [full replay](../scripts/workshop/replay_support_players.py) compares the frozen prefix and every raw score with the archived values. This is more demanding than matching the final action.
+
+## What ran on the Spark
+
+The [training record](../reports/support-fit.json) covers three random seeds. Each produced a designer and a challenger after supervision and a fresh pair of each after the two game branches. That gives **18 adapters**. Each fits 331,776 parameters in the last attention layer of GPT-OSS-120B. The frozen model supplied representations for 1,520 presentations of 380 training wheels.
+
+The training process took 2,294 seconds on the DGX Spark. The independent CPU replay checked all 3,420 batches, or 54,720 presentations counting repeats. The largest absolute discrepancy was 3.56 × 10⁻¹⁵ or less for the losses and 1.87 × 10⁻⁹ or less for derivatives with respect to the output scores. These checks establish that the updates used the registered objective. They leave generalization to the held-out pairs open.
