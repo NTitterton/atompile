@@ -151,3 +151,23 @@ python "$tool" check --picks "$PICKS"
 ```
 
 For a fresh build, use `record` before `verify`. These runs rebuild geometry and fit ridge independently using ranking chunks of 8,192 and 3,119 programs. The portable `check` repeats the ranking with recorded geometry decisions. The claims file stores all attempted geometry decisions, shortlist and sample indices, plus the complete designer scores and axis predictions for each drawing to be measured.
+
+## How the spring ballot is scored
+
+After publishing predictions, solve one carbon network with all eight edits applied to each distinct drawing. For the reverse pass, rebuild vacancies with both restorations first and use the bare carbon graph. Check that the carbon positions match those of the capped wheel exactly. All four directional stiffnesses and their derived margins must repeat at stored precision. This is a repeat on the same machine using the same harmonic model.
+
+Each group of four sampled programs gets a single choice per designer. Break a tie by lower program index. Score the lowest margin over the four axes in 10⁻⁸ millidegrees, clipped to ±10 millidegrees. Regret is the difference between the best margin in that group and the chosen margin. Any tied optimum earns credit. The challenger receives credit for naming any axis tied for worst, on every drawing. A missing solve receives −10 on all four axes. The resolved-only challenge counts exclude those automatic ties. Report uniform random expectations and paired better, equal and worse counts against the league designer.
+
+The [force ballot](../src/atompile/bridge_screen.py) always keeps each of the eight methods’ first valid proposals, even if a spring solve fails. For the two additional proposals per mass, give the pair and league methods eight solves each. Among resolved proposals use the largest worst signed margin at stored physical precision, breaking ties by earlier nomination. If no solve resolves, keep the first. Deduplicate for simulation only. The main test remains the league’s **first** nomination with 24 carbons saved.
+
+```sh
+tool=scripts/workshop/bridge_screen.py
+for step in inputs measure repeat verify
+do
+    python "$tool" "$step" --root runs/bridge-screen --picks "$PICKS"
+done
+export SCREEN=$(sha256sum reports/bridge-screen.json | cut -d' ' -f1)
+python "$tool" check --sha256 "$SCREEN"
+```
+
+Run `record` before `verify` if creating new receipts. The final check recomputes margins, selections, challenger scores and force nominations directly from the archived elastic results.

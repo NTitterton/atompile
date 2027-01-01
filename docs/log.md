@@ -6115,3 +6115,7 @@ The archive retains 193,344 scores for the checkpoint and the 18 adapters, inclu
 ## 2027-01-01 · Reserve an independent set of 3,072 wheels
 
 A full-size rehearsal on the Spark used synthetic interactions, model scores and outcomes. Both ranking chunk sizes gave identical results over all 2,424,022 programs. The first pass examined 14,000 distinct geometries. The second used the recorded geometry decisions. This checks the search and accounting only. No complete eight-path wheel has been solved.
+
+## 2027-01-01 · Separate first proposals from eight-solve refinement
+
+Registered the bridge spring screen, replay checks, independent set of 768 four-way questions and handoff to the signed force tests. Missing results and failed proposals retain a place. All measurement code was tested on synthetic scores and simulated files. Eight-path responses stay sealed pending public shortlists.
