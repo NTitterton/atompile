@@ -14,6 +14,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Two ways to improve a gear
 
+**Fourteen wheels reached 120 of 128 in a motion estimate.** The [search emphasizing starts from rest](docs/cold-ring.md#which-drawings-reach-120-in-the-screen) found all 14 at two step limits. The equal-weight comparison topped out at 119. The direct contact record remains a separate test.
+
 **Can an irregular interior carry as much load at lower mass?** At the 1,070 pN nm brake setting, the pair with the six-carbon repair weighs **4.29% less** than Ring 94, the lightest regular pattern that passed the same checks. It passes every prescribed-speed start. At the same mass and with identical teeth, moving the cut to a different part of the gear makes it fail the static test.
 
 | Pair | Mass, Da | Static passes of 8 | Speed starts of 64 | Torque starts of 64 |

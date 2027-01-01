@@ -6427,3 +6427,7 @@ The [two-resolution check](five-brake-design.md#separate-a-learned-choice-from-a
 ## 2027-01-01 · Five Brake Design · direct comparison
 
 The [direct grader](five-brake-design.md#test-motion-directly) checked all 1,280 stored reference launches and compared the previous five candidates. An initial diagnostic passed single-resolution starts to a routine that requires success at both resolutions. We isolated that calculation, added a regression and repeated the check. The 119-start wheel trailed the repeating wheel on shared uniform delivery by 1.91 percentage points. The Spark passed 109 checks and skipped ten pending new runs.
+
+## 2027-01-01 · Fourteen wheels clear 120 starts on the two fine grids
+
+Both traversals of 1,081,344 launches agreed. Among the 64 finalists per search, Cold had 14 paired estimates of 120 while Equal peaked at 119. The replay recovered both full shortlists from the archived masks. Fix `3222010133011131` and `3300101033222033` for direct testing at the original 925 pN nm. The 84 checks passed on the Spark.

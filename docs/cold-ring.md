@@ -95,3 +95,16 @@ done
 On a checkout without the two final reports, use `record` before `verify`. Use `check` on its own to replay the decisions, the earlier torque references and the saved trajectories.
 
 [Five Brake Design](five-brake-design.md) excludes the rotation classes in this entire screen from both random panels. It asks which two tooth changes to make when every start must survive five load settings.
+
+## Which drawings reach 120 in the screen?
+
+**Fourteen reached 120 of 128** in the [paired field estimates](../reports/cold-ring-screen.json). All 14 came from Cold. The winner, `3222010133011131`, already appeared at position 1,032 in the fitted ranking. It kept all 96 other starts, 15 forward cold starts and nine reverse cold starts. That prediction trades one forward start for two reverse starts relative to the earlier direct winner.
+
+| Search | Best among first 2,048 | At 120 among all 4,096 | At 120 among 64 refined | Selected drawing | Paired estimate |
+| --- | ---: | ---: | ---: | --- | ---: |
+| Cold | 120 | 57 | 14 | `3222010133011131` | 120 |
+| Equal | 119 | 0 | 0 | `3300101033222033` | 119 |
+
+The unweighted winner appeared on trial 2,732 and ranked third at the first resolution. Refinement changed the order. Equal had the better average across the 4,096 first estimates, 116.223 starts against 115.705. Cold found more candidates at the top end. These counts describe two particular searches that also differed in parent choice and mutation strategy. They cannot isolate the effect of a single weight.
+
+Of 8,192 slots, 1,591 drawings appeared in both lists, leaving **6,601 distinct drawings**. Every shared observation agreed. Both orders of all 1,081,344 launches agreed on the Spark. An independent pass over the [saved masks](../reports/cold-ring-screen.json.gz) recovered both complete shortlists and the same tie breaks. The two drawings in the table are the only entrants for the direct check. A field prediction has no standing in the direct record.
