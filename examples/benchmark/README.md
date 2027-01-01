@@ -269,3 +269,37 @@ python "$game" practice two-cuts-train
 ```
 
 The resulting `practice.jsonl` holds 1,920 different training drawings. For each one, `payoffs["21"]` gives the 16 scores for answer `"21"` in opening order, from 0 to 15. Divide by `divisor` to get the mean credit per start at one opening. Average across openings for the designer's score. At a fixed opening, subtract the designer's score there from the best score there to get the inspector's reward. These are interpolated motion results.
+
+### Play Two Cuts in PettingZoo
+
+Start at the repository root with a new output directory. If you just exported the practice file, reuse it and skip the second command.
+
+```sh
+uv sync --frozen --extra rl
+PYTHONPATH=src .venv/bin/python examples/benchmark/two_cuts.py practice two-cuts-train
+```
+
+Save the following as a Python file and run it with the same interpreter, or paste it into `.venv/bin/python`.
+
+```python
+from nanollm.workshop.two_cuts_env import DESIGNER, INSPECTOR, TwoCuts
+
+game = TwoCuts("two-cuts-train/practice.jsonl")
+obs, info = game.reset(options={"id": "cuts-train-0000"})
+print(info[DESIGNER]["drawing"], info[DESIGNER]["actions"][9])
+moves = {DESIGNER: 9, INSPECTOR: 0}
+_, rewards, terminated, truncated, outcome = game.step(moves)
+print(outcome[DESIGNER]["completed"], outcome[DESIGNER]["score"])
+print(rewards)
+game.close()
+```
+
+You should get `3230313002X11Y21`, answer `21` and the completed wheel `3230313002211121`. Its score across all openings is **0.319783546875**. With the default training mixture, the designer earns 0.33702112890625 and the inspector earns 0.126918931640625.
+
+* Use `game.reset(seed=7)` to start a reproducible sequence, then `game.reset()` for the next independent round. The [parallel environment](../../src/nanollm/workshop/two_cuts_env.py) accepts only the 1,920 practice games. It checks the SHA-256 of the complete file.
+* Each player sees its own copy of the same 16 site codes. Digits 0 through 3 are fixed cuts, 4 marks X and 5 marks Y. The reset info includes each role’s text prompt. The player acts without seeing the other choice.
+* The designer chooses `4 * X + Y`. The inspector chooses an opening from 0 through 15. Both take a single simultaneous step. Look up `score` for the all-opening credit, `local` for the challenged opening and `regret` for the shortfall there relative to the best pair for that opening.
+* For a [training round](../../docs/brake-players.md), the designer earns 75% of `score` plus 25% of `local`. The inspector earns 75% of `regret` plus 25% of the average regret over all 16 possible answers at the chosen opening. Sampling from independent policies yields the same expected rewards as the full training game. A learner supplies its own optimizer and any policy penalties.
+* Pass `mode="opening"` to the constructor for an unmodified challenge. Rewards then equal `local` and `regret`. Both players can earn positive credit. To compare independent designers, keep using `score`, which gives every opening equal weight.
+
+The practice file is 4,308,480 bytes. On the Spark we checked all 491,520 combinations of drawing, answer and opening in each reward mode. Both roles agreed with the training equations to within 2 × 10⁻¹⁶. With a verified [Five Brakes snapshot](../../docs/five-brake-design.md), `TwoCuts.from_archive(db)` reads the training games and reconstructs the same file in memory.

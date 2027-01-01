@@ -415,3 +415,7 @@ python3 src/nanollm/drive_game.py artifacts/atompile/league/drive.json.gz --spli
 ```
 
 The builder rechecks the frozen source files, all 75 scores per request and two five-call histories per request against the original prompt generator. The test suite also runs the preview with third-party Python imports disabled.
+
+## Try a different game
+
+In [Two Cuts](../benchmark/README.md#play-two-cuts-in-pettingzoo), one player fills two missing teeth and the other picks a starting angle. Use a training file from this checkout to play either role in PettingZoo. An inspector earns more for showing where changing the answer could help.

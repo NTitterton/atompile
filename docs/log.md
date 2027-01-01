@@ -6939,3 +6939,7 @@ The [example](../examples/benchmark/README.md#fit-your-own-rule) wrote all 1,920
 ## 2027-01-01 · Where a change of cut can matter
 
 The [drive breakdown](drive-modes.md) found 76,516 drawing and start pairs where two answers disagree on passing all five brakes in training. Torque accounts for 74,315. The Spark reproduced the totals twice and passed all 40 available focused checks. Four wait on held-out decisions and results. The same breakdown will use the original decisions at both resolutions.
+
+## 2027-01-01 · Play 983,040 rounds against the complete practice table
+
+The [parallel environment](../examples/benchmark/README.md#play-two-cuts-in-pettingzoo) runs both roles from the training file or the training table in Five Brakes. On the Spark all 491,520 simultaneous moves in each reward mode agreed with the training equations within 2 × 10⁻¹⁶. A bare interpreter exported the practice file. The documented game reproduced the wheel and rewards. All 93 focused tests passed.

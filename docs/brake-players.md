@@ -160,3 +160,7 @@ The [package builder](../scripts/workshop/export_brake_players.py) keeps each of
 ### Where a different answer matters
 
 On the 1,920 practice drawings, changing the cuts could change pass or fail on 76,516 of the 245,760 starts. [Compare the two motors](drive-modes.md) and see how to separate new passes from improvements in work on starts both choices handle.
+
+## Train a pair of players without a checkpoint
+
+[Play Two Cuts in PettingZoo](../examples/benchmark/README.md#play-two-cuts-in-pettingzoo) using just the 4.3 MB practice export. The default rewards average the same mixtures used for the GPT-OSS designers and inspectors. Select `opening` to see how much the wheel earned and how much a different choice could have earned on a particular challenge.
