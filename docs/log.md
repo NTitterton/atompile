@@ -6367,3 +6367,7 @@ The First Miss transfer pilot agreed across passes, then failed its historical c
 ## 2027-01-01 · Three starting wheels find one carbon pattern
 
 All 3,072 spring solves reproduced on the reverse traversal. Strain-guided edits beat the shuffled margins at all four starts. Three branches reached the same wheel, the only one of 2,447 distinct drawings inside all eight estimated ranges. Its tightest margin is 0.0134 millidegrees. A separate replay recovered all carbon hashes and finalist lists. The Spark passed 62 search checks. Nomination and physical testing are separate.
+
+## 2027-01-01 · Forty inputs for 43 evolving wheels
+
+The Eight Signs representation merges one group of three and one pair of the Evolving Paths finalists. Keep every wheel eligible, run one forecast per distinct input and include the first 24 archived controls. The Spark independently reproduced the prompts, with 46 tests passing and four waiting for later records.

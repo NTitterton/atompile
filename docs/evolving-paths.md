@@ -111,6 +111,12 @@ The largest estimated twist is **39.9866 millidegrees** on 2–6 +. Even a small
 
 The [compressed action history](../reports/evolving-search.json.gz) includes every parent reference and exchange. A separate reconstruction applied the changes to each starting carbon list, hashed the resulting sorted lists as little-endian 64-bit integers, recomputed all margins from the stiffnesses and recovered all eight sets of seven finalists.
 
+## How many drawings can the model distinguish?
+
+The [registered inputs](../reports/evolving-questions.json) describe 43 carbon sets but only **40 distinct prompts** before rotation. Three drawings have the same rounded angle estimates. Another two share a second set. The model receives just the mass, torque and eight estimates in integer microdegrees. Give identical inputs the same predictions, then let every distinct drawing compete. Near the top, even one microdegree can influence a tie.
+
+Twenty-four historical control wheels fill the remaining positions. Four views per input give 256 contexts and 65,280 tokens before padding. Here 40 is a multiple of four, so the controls already occupy their original groups of four in the last layer. This gives a check on the [First Miss batch discrepancy](first-miss.md#why-preserve-the-groups) before using the force results.
+
 ## Reproduce the nominations
 
 Use the [Eight Signs](eight-signs.md) tokenizer and eighteen trained adapters. The [runner](../scripts/workshop/evolved_players.py) first registers the distinct inputs and their membership in every finalist pool. For the two GPU traversals, fill unused positions in a batch of 64 with historical queries from the original evaluation. Each supplies 1,216 binary32 scores. The [First Miss control experiment](first-miss.md#why-preserve-the-groups) found differences when old queries acquired new neighbors in the final batch. We registered the following procedure before the Evolving Paths model runs. Keep all finalist scores from the registered 64. Also run the first 96 historical wheels in their original order. Check the repeated inputs and activations byte for byte and require exact agreement on all 116,736 historical scores. Archive both sets of scores. Use only the controls from the second pass when checking against the old archive. The controls never enter the nominations.
