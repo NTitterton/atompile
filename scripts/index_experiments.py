@@ -7907,6 +7907,85 @@ def brake_tolerance(folder, reports, record, receipt):
         raise ValueError("Changed load masks or contact measurements")
 
 
+def event_results(folder, reports, record, receipt):
+    files = [
+        "direct-events.json",
+        "direct-gpt-oss.json",
+        "direct-inkling.json",
+        "direct-prompts.json",
+        "extension-questions.json",
+        "rules-direct-events.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {k: digest(reports / k) for k in ["direct-gpt-oss.json.gz", "direct-inkling.json.gz"]}
+    scripts = rebuild_digests("""
+        atombench.files
+        atombench.launch
+        atombench.transfer
+        atompile.direct_events
+        atompile.direct_grades
+        atompile.direct_players
+        atompile.event_prompts
+        atompile.event_results
+        atompile.guide
+        atompile.practice
+        atompile.practice_tables
+        atompile.snapshot
+        atompile.tables
+        nanollm.workshop.event_archive
+    """)
+    proof = read(reports / "event-results-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/result_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/event-results.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong event-results sources or run identity")
+
+    from atompile import event_results as api
+
+    summary = read(reports / "direct-events.json")
+    if (
+        proof["counts"] != api.COUNTS
+        or proof["packets"] != 126
+        or proof["replies"] != 126336
+        or proof["ensembles"] != 27072
+        or proof["primary"] != summary["primary"]
+        or summary["protocol"] != sources["rules-direct-events.json"]
+        or sources["extension-questions.json"] != api.questions.PIN
+        or sources["direct-prompts.json"] != api.grades.archive.TOKENS
+        or summary["predictions"]
+        != {k: sources["direct-" + k + ".json"] for k in api.policy.MODELS}
+        or any(v != read(reports / k[:-3])["archive"] for k, v in raw.items())
+        or len(raw) != 2
+        or len(summary["events"]) != 9
+        or any(len(entry["players"]) != 14 for entry in summary["events"].values())
+    ):
+        raise ValueError("Changed benchmark replies or launch comparison")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -7934,6 +8013,7 @@ def index(root, reports):
         "torque-levels": read(reports / "torque-levels-dataset.json"),
         "split-gears": read(reports / "split-gears-dataset.json"),
         "brake-tolerance": read(reports / "brake-tolerance-dataset.json"),
+        "event-results": read(reports / "event-results-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -8125,6 +8205,7 @@ def index(root, reports):
     brake_tolerance(
         root / "brake-tolerance", reports, records["brake-tolerance"], out["brake-tolerance"]
     )
+    event_results(root / "event-results", reports, records["event-results"], out["event-results"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

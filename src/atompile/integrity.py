@@ -39,6 +39,7 @@ SUPPLEMENTS = (
     "torque-levels",
     "split-gears",
     "brake-tolerance",
+    "event-results",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",

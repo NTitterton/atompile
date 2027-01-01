@@ -6851,3 +6851,7 @@ The public questions are separate from this [answer archive](direct-events.md#co
 ## 2027-01-01 · When a first test uses up the repair budget
 
 The [First Check comparison](first-check.md#did-the-first-check-help) replayed 176,128 matches with 22,423,683 paid calls and verified every result against a second calculation. An independent recount from the compressed games found 9,315 completed proofs. Holding the self-play designer fixed, adding its tester lost five wins in the first order and nine in the second, with no gains. The 73 focused tests passed.
+
+## 2027-01-01 · Replay all 126 submissions by question
+
+The public [event-results tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/event-results) passed signed-out verification on the Spark. We retrieved the paired Inspect Design tables first, then rebuilt all 126 packets from the 18 published tables. The research index now covers 85 datasets and 29 model supplements. The delivery and reader checks passed 106 tests.

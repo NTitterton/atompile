@@ -156,13 +156,13 @@ Run `TRITON_INTERPRET=1 python -m pytest -q tests/test_inkling_compact.py` for t
 
 ## Compare single answers
 
-The tables will be released after both checkpoints finish the nine events and their answers can be graded.
+[Download Event Results](https://huggingface.co/datasets/nicktitterton/atompile/tree/event-results) for exact submissions and scores. The checked archive manifest SHA-256 is [`a3d3c26a8ab2467fcb92dc1b358cadd0ff0db38176d438c823feef03d99b8362`](https://huggingface.co/datasets/nicktitterton/atompile/blob/4f42bb5f8f283a8e9d73143d6bc46297a8baf545/manifest.json).
 
 [Event Prompts](atombench-data.md#nine-more-tasks) contains just the questions. Event Results holds exact model replies and the original score for each full submission. Keep the two editions separate when testing another model. The [reader](../src/atompile/event_results.py) can compare two launch designers on each draft without running either model or the simulator.
 
 Each event has two frozen checkpoints, nine individual GPT-OSS adapters and three votes over those adapters. A model’s `reply` is a single JSON line, preserving the original IDs and numbers. Join it to a question by event and ID and check `prompt_sha256`. The split name uses underscores where the event ID uses hyphens. The `unit` column groups multiple views or loads on the same example. For paired supports one unit holds two wheels.
 
-The following example needs only the two Inspect Design tables. Run it after publication from an updated checkout.
+The following example needs only the two Inspect Design tables. Run it from an updated checkout.
 
 ```sh
 python scripts/download_tables.py event-results --table scores inspect_design \
