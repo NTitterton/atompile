@@ -345,6 +345,29 @@ Of 15,179 distinct geometry checks, 11,646 exceeded the imbalance limit and 369 
 
 At **121,998.151 Da**, the league, fixed opponent and supervised ensembles all chose removals `4 10 13 14 15 18` and restorations `13 38`. Removal and restoration indices refer to separate lists. The pair estimate put program 48,021 first. At this mass the estimate and those ensembles put the same eight eligible designs on their shortlists. They disagree on which comes first. Even a successful first choice here would leave the question of a specific self-play benefit open. The primary test still uses the league's first choice. The independent sample provides a separate comparison on many more decisions.
 
+## Which choices survive a full spring calculation?
+
+[All 3,164 measurements](../reports/bridge-screen.json) resolved and the [recorded responses](../reports/bridge-sample.json.gz) matched exactly in the second traversal on the Spark. None put all eight estimated twists inside 20–40 millidegrees.
+
+On the independent sample each designer picked one of four equally heavy drawings. The challenger had to name the diameter nearest failure on each drawing. The gap below is the difference in worst signed margin between a designer's choice and the best available drawing. It is averaged over all 768 choices in millidegrees. Higher counts and smaller gaps are better.
+
+| Selection rule | Best of four, out of 768 | Mean gap, millidegrees | Weakest diameter, out of 3,072 |
+| --- | ---: | ---: | ---: |
+| Uniform random, expectation | 192 | — | 768 |
+| GPT-OSS native digit scores | 221 | 0.798556 | 0 |
+| Individual edits | 498 | 0.175005 | 2,613 |
+| Pair estimate | 725 | 0.005125 | 3,037 |
+| Ridge regression | **736** | **0.002907** | **3,049** |
+| Supervised GPT-OSS | 729 | 0.004333 | 3,041 |
+| Against a fixed opponent | 728 | 0.004385 | 3,039 |
+| Self-play GPT-OSS | 728 | 0.004385 | 3,039 |
+
+The native digit rule always chose diameter 04. The weakest diameter was 26 on 2,058 drawings and 37 on 1,014. Always choosing 26 would already get 67% right on this sample. The native rule reads the model's pair scores with no elastic estimate. It does not measure performance on an ordinary language question.
+
+Self-play picked the same 768 designs as the fixed-opponent ensemble. Compared with ridge, self-play found a better margin twice, a worse one ten times and the same margin on 756 choices. The two choices can be very close on this scale. For example, at 121,998.151 Da the self-play shortlist began with program 1,407,924, which missed by 1.17889 millidegrees. Solving all eight shortlisted drawings improved the miss to 1.14672, with program 48,021. The pair estimator and ridge chose that one immediately.
+
+The **13 distinct force nominations** include four drawings at each heavier mass and five at the lightest. Keep 1,407,924 as the primary self-play choice. A spring estimate says nothing about whether a relaxed structure returns to its original configuration. We test the 13 nominees separately under load and after release.
+
 ## Choose between equal-mass wheels
 
 Try the [AtomBench exercise](../examples/benchmark/two_bridges.py) with Python 3.11 or later. There are 768 four-way design questions and 3,072 questions about the weakest diameter. Every group of four has the same mass. The questions use the independent sample from the search. The two roles reuse the same drawings.

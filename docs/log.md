@@ -6339,3 +6339,7 @@ Five searches can supply one 121,998.151 Da design each. Freeze each choice afte
 ## 2027-01-01 · One Inspection compares the full launch masks
 
 On 2,048 new drafts, all 98,304 one-tooth edits agreed across two traversals of 12,582,912 launches per pass on the Spark. The independent mask count found 2,333 strict improvements, 2,298 pure losses, 93,407 edits with gains and losses and 266 unchanged sets of working starts. All 67 available tests passed and five await later results. The players and neighbor controls were already public before measurement.
+
+## 2027-01-01 · Two Bridges compares 768 equal-mass decisions
+
+All 3,164 complete wheels resolved twice. On the independent sample self-play and the fixed-opponent control made the same choices and picked 728 winners. Ridge picked 736. Native scores consistently selected diameter 04, which was never the weakest on the sample. An independent check reproduced all 99 method and mass comparisons. The Spark passed 82 tests. The force study has 13 distinct drawings, including five at the lightest mass.
