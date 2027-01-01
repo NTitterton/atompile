@@ -78,3 +78,16 @@ python "$run" check --starts "$STARTS" --search "$SEARCH"
 ```
 
 The [runner](../scripts/workshop/evolving_paths.py) can resume from the last whole generation. Use `roots` to write a new initial report, omitting `--starts`. Use `record` before `verify` to write new search files. `check` only needs the published files. It follows the parent of each child, replays the exchange, reconstructs the carbon set and recomputes the population rankings from the recorded stiffness values. `measure` and `repeat` rebuild the geometry and redo the sparse solves.
+
+## Which exchanges can the first round use?
+
+These are counts and **local estimates** before solving any new child. Read the [initial exchange lists and calibration data](../reports/evolving-roots.json). Reproduce them on the Spark with `confirm`.
+
+| Initial cuts | Available pairs | Reach a new site | Pass all geometry checks | In both batches of 32 | Best local margin, millidegrees |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 04, 07, 14, 15 | 411 | 130 | 65 | 14 | −0.669 |
+| 04, 10, 13, 15 | 365 | 76 | 67 | 14 | −0.767 |
+| 04, 10, 15, 16 | 385 | 105 | 78 | 11 | −1.031 |
+| 09, 10, 15, 19 | 407 | 80 | 70 | 17 | −1.627 |
+
+Balance ruled out 111 of the 391 exchanges that reached a new site. Of the 128 field proposals, 56 also appear in the shuffled batches on the same starting wheel. One drawing recurs across starts. The 256 first-round tickets describe **199 distinct carbon sets**. Two enumerations and recalculations of these initial menus gave identical files.

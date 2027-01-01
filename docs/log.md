@@ -6275,3 +6275,7 @@ The [portable example](first-miss.md#try-your-own-test-order) exports the 196 co
 ## 2027-01-01 · Look for improvements outside the original paths
 
 [Evolving Paths](evolving-paths.md) starts from the four original 121,998.151 Da nominations. A candidate must change a carbon outside all 525 sites in the original menu. Freeze two search methods, give them up to 32 full spring trials in each of 12 rounds, then let the forecasters pick from both histories. We chose the ten-bond mobile neighborhood after comparing ten local approximations on 36 historical exchanges. Its spring margin error averaged 0.656 millidegrees. All 59 available tests passed on the Spark. Three await additional records.
+
+## 2027-01-01 · Freeze 256 proposals before evaluating their children
+
+The [first round](evolving-paths.md#which-exchanges-can-the-first-round-use) has 280 geometrically valid exchanges on four starting wheels. Balance rejected 111 others. Of 128 field selections, 56 coincide with the shuffled policy from the same start. Two Spark processes reproduced the menus, calibration and proposed edits. The tests passed 61 checks, leaving the full ledger check pending.
