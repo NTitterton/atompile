@@ -6151,3 +6151,7 @@ Fixed question digests cover 9,024 calls. The checkout, published 1.0 wheel and 
 ## 2027-01-01 · Count the starts that survive the handoff
 
 On the 16 reserved Move 42 starts neither six speed readings nor constant torque qualified. The only first-interval pass changed from position 3 forward to position 11 reverse. Faster control gave one three-interval pass at 1.25 fs that missed the speed limit at 5 fs. Both traversals on the Spark matched across 768 attempts. The independent count confirmed the first and final grades for all arms. All 61 focused tests passed.
+
+## 2027-01-01 · Read both speed histories with standard Python
+
+The independent reader matches the initial states and recovers the five observed motion limits across 1,536 intervals. It reproduces the four summary rows and keeps the missed second interval visible after speed recovers. Eleven focused tests passed. The isolated CPU export matched the 1,536 expected records.

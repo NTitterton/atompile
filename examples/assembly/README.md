@@ -118,3 +118,18 @@ A warning from a [different pattern](patterns.html) illustrates why the grid mat
 ---
 
 [AtomPile data](https://huggingface.co/datasets/nicktitterton/atompile) · [Trained adapters](https://huggingface.co/nicktitterton/nanollm) · [Seven practice events](../../docs/machine-practice.md) · [Study index](../../docs/INDEX.md) · [CAD license](../../third_party/Diamond_Machine_Parts.LICENSE) · [Release and reuse terms](../../RELEASE.md)
+
+## Did the motor help?
+
+At the same 79.5 Å placement, how much does a controller change the outcome? [Compare the two archives](speeds.py) at identical starting states with standard Python. Inspect one case, then see all 16 reserved starts and export the full nominal panel.
+
+```sh
+python examples/assembly/speeds.py --position 9
+python examples/assembly/speeds.py --position 11 --direction reverse
+python examples/assembly/speeds.py
+python examples/assembly/speeds.py --all > speeds.csv
+```
+
+At position 9 forward, find the six `live` rows. The 5 fs trajectory misses the late speed requirement in interval two. Its mean speed over that whole interval still reaches 90.02% of target. The last half reaches just 89.38%. The third interval is clear again, but `clear_so_far` stays at zero for this drive.
+
+`every12` uses six pairs of speed readings, `live` reads every 0.5 ps and `clock12` uses a fixed recording. Compare those with `constant` torque. The CSV has 1,536 rows across two gears, 16 positions, two directions, two timesteps, four controls and three continuous intervals. Each summary fault counts a start once even if it occurred several times. See [the full report](../../docs/prepared-feedback.md#did-feedback-keep-a-prepared-gear-running) for the test criteria.
