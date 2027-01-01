@@ -346,6 +346,27 @@ inspect_step direct verify --refinement "$REFINED"
 
 Use `record` before each `verify` for new receipts. To use only the saved trials, use `replay` in place of `controls`, skip the measurement loop and use `check` for each verification. Direct comparisons use the margin table, ridge correction and self-play ensemble. There are only two gears in this last test.
 
+## Which detections survived both shorter steps?
+
+On the first 32 drafts, self-play found **616 of 1,536** regressions under the joint rule and margin-aware ridge found **654 of 1,536**. Here the denominator counts every proposed edit. Both caught 555, only self-play caught 61 and only ridge caught 99. Self-play led on eight drafts, trailed on 19 and tied on five.
+
+The [shorter-step results](../reports/inspection-steps.json) keep every decision fixed. The first column counts detections on the original grid at 20 fs for these same gears. **Repeated from 20 fs** counts detections credited in all three tests, on the same launch. **Unavailable** counts cases where the original gear failed at one or both fine steps.
+
+| Tester | Original | 5 fs | 1.25 fs | Both fine steps | Repeated from 20 fs | Unavailable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Base | 0 | 0 | 0 | 0 | 0 | 0 |
+| Binary history | 724 | 680 | 669 | 632 | 585 | 148 |
+| History with margin | 737 | 676 | 662 | 621 | 573 | 189 |
+| Binary ridge | 775 | 721 | 716 | **658** | **607** | 159 |
+| Margin-aware ridge | 778 | 728 | 709 | 654 | 600 | 195 |
+| Supervised | 737 | 666 | 655 | 608 | 561 | 207 |
+| Fixed opponent | 727 | 655 | 654 | 609 | 567 | 173 |
+| Self-play | 733 | 664 | 664 | 616 | 568 | 177 |
+
+The equal self-play totals of 664 hide **96 changes** between timesteps. Each step credited 48 detections that the other missed. Of the 733 detections at 20 fs, 568 survived both checks and 165 did not. Another 48 appeared at both fine steps only. The fine grid and step size both differ from the original test.
+
+Across all 1,568 drawings and 128 launches, 4,668 of 200,704 pass bits changed between 5 and 1.25 fs. A separate recount joined the [mask archive](../reports/inspection-steps.json.gz) to the original drawings, alternatives and choices. It reproduced the three scores and unavailable counts for all 17 testers. Both full Spark traversals agreed on 401,408 trajectories.
+
 ## Inspect a gear from tables
 
 The [table builder](../src/nanollm/workshop/inspection_archive.py) and [reader](../src/atompile/gear_inspections.py) are available. A complete archive needs the model submissions and both follow-up measurements. The prompt tables can be built and tested now using only original starts.

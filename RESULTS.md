@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**Equal detection totals hid 96 changed decisions.** In [One Inspection](docs/one-inspection.md#which-detections-survived-both-shorter-steps), self-play found 664 regressions at each shorter timestep on 1,536 proposals. Only 616 qualified at both. Margin-aware ridge found 654 and binary ridge found 658.
+
 **A lighter wheel cleared all eight static tests.** [Split Paths](docs/split-paths.md#which-wheel-bent-and-recovered-in-every-direction) found a 121,984.124 Da pair that bent 36.422–39.748 millidegrees and returned after each load. Just one of 17 wheels qualified. A wheel 12.011 Da lighter missed one limit by 0.0144 millidegrees.
 
 **A fixed first test reached the minimum of 203 attempts.** On the [196-wheel screening benchmark](docs/first-miss.md#how-many-tests-did-we-save), the historical order and logistic regression started with the same twist. It rejected 195 wheels. Self-play and the spring margin each needed 209 attempts. They differed in cost on just two wheels.

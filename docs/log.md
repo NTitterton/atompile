@@ -6691,3 +6691,7 @@ The [selected All Cuts wheel](../reports/light-drive-cuts.json) passed 6 of eigh
 ## 2027-01-01 · One split wheel cleared the weak diameter and every return
 
 Both Spark traversals agreed on 289 states for 17 wheels. A separate calculation from the raw trials recovered all 101 passes out of 136 and the sole complete success, `split-e5fe5d9e31f1` at 121,984.124 Da. The selections improved from 69 to 71 signed passes across twelve searches, with gains and losses in four each. The next tests ask how a small change in load affects that margin and how the wheel launches under feedback.
+
+## 2027-01-01 · The same number of detections hid different starts
+
+For the first 32 drafts of One Inspection, both traversals of 401,408 launches agreed. A separate bit count over the fine masks recovered every score. Self-play caught 664 regressions at each fine step and 616 in common. Margin-aware ridge caught 654 at both steps. Of 733 original detections for self-play, 568 survived both finer checks.
