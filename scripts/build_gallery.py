@@ -40,6 +40,10 @@ ASSETS = (
     "site/alignment.js",
     "site/alignment.css",
     "site/renderer.js",
+    "site/teeth.css",
+    "site/teeth.js",
+    "site/carve.js",
+    "site/blanks.js",
     "site/workshop.js",
     "site/style.css",
 )
@@ -50,6 +54,7 @@ PAGES = (
     "site/deflection.html",
     "site/returns.html",
     "site/mounts.html",
+    "site/two-cuts.html",
     "site/repairs.html",
     "examples/assembly/carbon-map.html",
     "examples/assembly/drives.html",
@@ -107,7 +112,10 @@ Cut the weight opens cuts.html. Choose a number to restore or remove a chain.
 Compare loads shows the spring estimate and any measured twists for that wheel.
 Save drawing exports the selected pair. Show original only changes the view.
 
-From AtomBench, open three more exercises under examples/benchmark/.
+From AtomBench, open two-cuts.html. Keep one carbon pair on each of two
+teeth or choose an opening to inspect. Save answers before closing. The
+command-line scorer takes full JSONL submissions for one role at a time.
+Open three more exercises under examples/benchmark/.
 cut-walk.html lets you exchange carbon paths and save a route using spring estimates.
 guess-torque.html compares a push with the same heated gear moving freely.
 six-orders.html shows the choices of 28 players, before and after moving the answers.

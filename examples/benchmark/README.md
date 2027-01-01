@@ -160,6 +160,8 @@ The first command verifies the run and reports latency including adapter overhea
 
 Try an [open gear design problem](../../docs/five-brake-design.md). The gear has a fixed mass, size and set of four tooth shapes. An example is `21X1011122020Y31`. Returning `"21"` puts cut 2 at X and cut 1 at Y. The inspector plays independently and names a starting position where a different answer would have made the biggest improvement. Both players get the same drawing.
 
+To play by hand, [open the editor](../../site/README.md#two-cuts-five-brakes) from a local copy. Save a complete sheet as `test-designer.jsonl` or `test-inspector.jsonl`. Substitute those files in the last two commands below. For the repeating wheel use `repeat` instead of `test`.
+
 These commands run in a source checkout with standard Python. They never load a model or open an answer key.
 
 ```sh

@@ -6463,3 +6463,7 @@ In temporary memory on the Spark, assembled 18 synthetic adapters and recovered 
 ## 2027-01-01 · Check every Two Cuts geometry in the browser
 
 The two ungraded panels contain 9,600 answer slots across 8,809 distinct wheels. Each tip retains one of four carbon pairs. The 788,914-byte [geometry table](../reports/gallery-two-cuts.json) includes the original coordinates, both cut stages and the exact hydrogen cap positions. The Spark [browser check](../reports/gallery-two-cuts-check.json) visited every distinct wheel twice. All element, position and bond signatures matched the CPU builder. All 42 focused tests passed. Nominal openings precede seating under load. This check consumes no new motion outcomes.
+
+## 2027-01-01 · Offer the Two Cuts questions in the offline gallery
+
+Complete the tips of two teeth or challenge an unknown design at one opening. The [editor](../site/README.md#two-cuts-five-brakes) keeps four answer sheets separate, supports draft recovery and exports full JSONL submissions. On the Spark both WebGL and the fallback renderer matched the command-line validator on all 1,200 answers and the atom builder for three exported assemblies. The tests checked 11 widths down to 320 pixels, plus 51 focused tests and the full 28-page offline gallery. The gallery has no access to held-out grades.

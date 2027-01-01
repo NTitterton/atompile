@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Two cuts, five brakes · nanoLLM</title>
+  <meta name="description" content="Design the tips of two teeth on a 16-tooth carbon gear, inspect a starting alignment and enter the Two Cuts benchmark.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="alignment.css">
+  <link rel="stylesheet" href="teeth.css">
+  <script defer src="machines.js"></script>
+  <script defer src="repairs.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="blanks.js"></script>
+  <script defer src="carve.js"></script>
+  <script defer src="teeth.js"></script>
+</head>
+<body>
+  <a class="skip" href="#experiment">Skip to the experiment</a>
+  <div hidden>
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="resetIcon" viewBox="0 0 24 24"><path d="m8 10-5 0V5m.3 5A9 9 0 1 1 4 16"/></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 16c-4-.7-6-2-6-4 0-2.6 4.5-5 10-5s10 2.4 10 5-4.5 5-10 5m3-3-3 3 3 3"/><circle cx="12" cy="7" r="2.4" fill="currentColor"/></symbol>
+      <symbol id="mark" viewBox="0 0 36 36">
+        <g fill="currentColor" stroke="none">
+          <circle cx="18" cy="18" r="5.6"/>
+          <circle cx="18" cy="4.8" r="4.1"/><circle cx="18" cy="31.2" r="4.1"/>
+          <circle cx="6.57" cy="11.4" r="4.1"/><circle cx="29.43" cy="11.4" r="4.1"/>
+          <circle cx="6.57" cy="24.6" r="4.1"/><circle cx="29.43" cy="24.6" r="4.1"/>
+        </g>
+        <path d="M18 5v26M6.57 11.4l22.86 13.2M6.57 24.6l22.86-13.2" stroke-width="2.6"/>
+      </symbol>
+    </svg>
+  </div>
+  <header class="page cap">
+    <a href="index.html" class="brand" aria-label="nanoLLM home"><svg aria-hidden="true"><use href="#mark"/></svg>nanoLLM</a>
+    <a href="index.html#two-cuts" class="return"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg>AtomBench</a>
+  </header>
+  <main class="page" id="experiment">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><i></i>AtomBench · Two Cuts</p>
+        <h1>Two cuts, <em>five brakes.</em></h1>
+      </div>
+      <p>Two teeth need a tip. Choose which carbon atoms to keep so the gears can deliver useful work under five different loads.</p>
+    </div>
+    <noscript>Enable JavaScript to edit a wheel or <a href="../docs/five-brake-design.md">read the protocol</a>.</noscript>
+    <p id="problem" role="alert" hidden></p>
+    <div id="lab" hidden>
+      <div class="bar">
+        <div class="switch" role="group" aria-label="Play as">
+          <button aria-pressed="true" id="designer">Designer</button>
+          <button aria-pressed="false" id="inspector">Inspector</button>
+        </div>
+        <div class="queries">
+          <select id="panel" aria-label="Question set">
+            <option value="test">Random · 480</option>
+            <option value="repeat">Repeating · 120</option>
+          </select>
+          <div class="drawing-jump">
+            <button id="prev" aria-label="Previous drawing"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <select id="entry" aria-label="Drawing number"></select>
+            <button id="next" aria-label="Next drawing"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <a class="record" href="#notebook"><span id="counter">0 of 480</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="workspace">
+        <figure>
+          <div class="studio">
+            <div id="wheel" class="frame" tabindex="0" role="group" aria-label="3D carbon gear" aria-describedby="help"></div>
+            <div id="sight" aria-hidden="true"><span class="pin x">X</span><span class="pin y">Y</span></div>
+            <div class="row presets">
+              <div class="switch" role="group" aria-label="Camera preset">
+                <button id="face" aria-pressed="true">Wheel</button>
+                <button id="focusX" aria-pressed="false">Tip X</button>
+                <button id="focusY" aria-pressed="false">Tip Y</button>
+                <button id="both" aria-pressed="false">Pair</button>
+                <button id="mesh" aria-pressed="false">Mesh</button>
+              </div>
+            </div>
+            <div class="metric" id="toothScale"></div>
+            <div class="zoomControls row">
+              <button id="out" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+              <button id="in" aria-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              <button id="reset" aria-label="Reset camera"><svg aria-hidden="true"><use href="#resetIcon"/></svg></button>
+            </div>
+          </div>
+          <figcaption>
+            <span id="help"><svg aria-hidden="true"><use href="#orbit"/></svg> Drag or use arrow keys to turn</span>
+            <span id="caption">Nominal mesh before seating</span>
+          </figcaption>
+        </figure>
+        <section class="task" aria-labelledby="prompt">
+          <div id="strip" aria-label="Incomplete drawing"></div>
+          <p class="mono" id="tipSites"></p>
+          <h2 id="prompt">Keep one pair at each tip.</h2>
+          <p id="instructions"></p>
+          <div id="cuts">
+            <div class="cut x"><button class="spot" id="lookX" aria-label="Inspect tip X">X</button><div id="cutX" role="group" aria-label="Cut at X"></div></div>
+            <div class="cut y"><button class="spot" id="lookY" aria-label="Inspect tip Y">Y</button><div id="cutY" role="group" aria-label="Cut at Y"></div></div>
+            <p id="tipnote" class="note">The dots show four possible pairs, looking inward at the tip. Color marks the pair that stays. Try a close-up with Tip X or Tip Y.</p>
+          </div>
+          <div id="starts" hidden>
+            <div id="angles" role="group" aria-label="Challenge at opening"></div>
+            <p class="note">The inspector sees the four possible sites together. The designer’s answer stays hidden. Each step turns the driver one tooth and the larger wheel one tooth in reverse.</p>
+          </div>
+          <div class="preview"><span id="word"></span><span id="choice"></span></div>
+          <div class="commit row">
+            <button id="apply">Record 00 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button id="advance">Next blank</button>
+            <button id="erase" disabled>Clear</button>
+          </div>
+          <p id="notice" role="status"></p>
+        </section>
+      </div>
+      <section class="row inspect" aria-labelledby="nominal">
+        <div>
+          <h3 id="nominal">Nominal opening</h3>
+          <p id="mount"></p>
+        </div>
+        <div class="slider">
+          <input type="range" min="0" max="15" step="1" value="0" id="opening" aria-label="Nominal opening">
+          <output for="opening" id="indexValue">0</output>
+        </div>
+        <div class="row downloads">
+          <button id="png"><svg aria-hidden="true"><use href="#save"/></svg> Image</button>
+          <button id="xyz">XYZ</button>
+          <button id="json">JSON</button>
+        </div>
+        <p id="fileNote">13,880 atoms · 115,570.736 Da. XYZ uses the chosen opening. JSON includes the local coordinates, transforms and bonds.</p>
+      </section>
+      <section id="notebook" class="explain">
+        <div>
+          <p class="eyebrow">Local answer sheet</p>
+          <h2>Keep your choices.</h2>
+          <p id="progress"></p>
+          <p class="note">Your answers live in this tab until you reload or close it. Save a draft for each role and set. Open a draft here to fill empty rows. Conflicting answers stop the import.</p>
+        </div>
+        <div>
+          <div class="row files">
+            <button class="outline" id="draft">Save draft</button>
+            <button class="outline" id="resume">Open draft</button>
+            <input hidden type="file" accept=".json,application/json" id="picker">
+            <button class="solid" id="submit" disabled>Save JSONL <svg aria-hidden="true"><use href="#save"/></svg></button>
+          </div>
+          <p id="remaining"></p>
+          <details>
+            <summary>Use one answer for the remaining blanks</summary>
+            <p class="note" id="pattern"></p>
+            <div class="row files"><button class="outline" id="fill"></button><button id="undo" disabled>Undo fill</button></div>
+          </details>
+          <p role="status" id="saved"></p>
+        </div>
+      </section>
+      <section class="explain">
+        <div>
+          <p class="eyebrow">Playing both sides</p>
+          <h2>What earns credit?</h2>
+          <p>There are 16 ways to finish each wheel. Each faces 16 openings, two motor types, two directions and two initial speeds. That gives 128 starts.</p>
+        </div>
+        <div>
+          <p><b>Designer.</b> Maximize the average credit across the 128 starts. Each start must pass at 650, 787.5, 925, 1,062.5 and 1,200 pN nm. One failure gives that start zero. Otherwise divide total uniform-speed work by input energy over the five loads, capped at one.</p>
+          <p><b>Inspector.</b> Work independently from the incomplete drawing. Find an opening where changing the two cuts could improve the designer’s score the most. Compare the average of the eight starts at that opening.</p>
+          <p>The drawings show the nominal mesh before any settling under load. The viewer computes positions only. <a href="../examples/benchmark/README.md#two-cuts">Validate a submission</a> or read the <a href="../docs/five-brake-design.md">experiment design</a>.</p>
+          <details>
+            <summary>Which atoms change?</summary>
+            <p id="indices"></p>
+            <p>Each cut removes 24 carbon atoms. Eighteen are common to all four cuts. Each option keeps two of the other eight. Exposed bonds receive hydrogen caps. A separate interior cut stays fixed.</p>
+            <p>The <a href="../reports/tooth-recipe.json">recipe</a> uses original H16 indices. Site numbers start at zero. The <a href="../reports/gallery-two-cuts-check.json">geometry check</a> compares every completed wheel with the CPU builder.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="page">
+    <a href="index.html">nanoLLM</a>
+    <a href="repairs.html">Repair a wheel <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <p>Adapted from Tom Moore’s <a href="../NOTICE.md">Diamond Machine Parts</a>. Edits © Nick Titterton, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </footer>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 One irregular wheel [passed 119 of 128 starts at 925 pN nm](cut-loads.md#which-gear-kept-working-at-every-load). Only **71** of those starts also passed at the four other brake settings. Repeating a single tooth around the wheel gave **81**. What would a designer pick if it knew from the start that it had to cover all five loads?
 
+[Try the two cuts](../site/README.md#two-cuts-five-brakes) directly on an atomic drawing. The offline editor has the same 480 random and 120 repeating questions. Save your choices for the command-line scorer before reading any outcomes.
+
 ## Choose two teeth
 
 Keep the complete gear pair at **115,570.736 Da**, the shaft spacing at 81.5 Å and the axial offset at −5.75 Å. A 16-character drawing specifies the shape at every tooth on the driven gear. Each digit selects one of [four cuts](indexed-motion.md). The driver stays fixed. Two sites are blank. Return the cut at X followed by the cut at Y.

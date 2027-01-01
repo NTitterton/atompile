@@ -58,7 +58,7 @@ def test_release(tmp_path, monkeypatch):
         assert z.read("repairs.js") == site.source("site/repairs.js")
         assert b'src="repairs.js"' in z.read("index.html")
         assert b"blob/v1.0.0/docs/trim-exchange.md" in z.read("index.html")
-        assert len(site.PAGES) == 27
+        assert len(site.PAGES) == 28
         assert b'href="returns.html"' in landing and b"released.js" not in landing
         assert b'href="mounts.html"' in landing and b"fixtures.js" not in landing
         assert b"mounts.html" in z.read("START.txt")
@@ -79,6 +79,19 @@ def test_release(tmp_path, monkeypatch):
         assert b"blob/v1.0.0/reports/paired-supports.json" in choices
         assert z.read("supports.js") == site.source("site/supports.js")
         assert b"blob/v1.0.0/third_party" in z.read("carbon.js")
+        assert b'href="two-cuts.html"' in landing and b"blanks.js" not in landing
+        assert b"two-cuts.html" in z.read("START.txt")
+        exercise = z.read("two-cuts.html")
+        assert (
+            exercise.index(b"renderer.js")
+            < exercise.index(b"blanks.js")
+            < exercise.index(b"carve.js")
+            < exercise.index(b"teeth.js")
+        )
+        assert b"blob/v1.0.0/reports/gallery-two-cuts-check.json" in exercise
+        assert b"blob/v1.0.0/examples/benchmark/README.md#two-cuts" in exercise
+        assert z.read("blanks.js") == site.source("site/blanks.js")
+        assert b"carbon.js" not in exercise
         assert b"returns.html" in z.read("START.txt")
         returned = z.read("returns.html")
         assert b'src="released.js"' in returned and b'src="returns.js"' in returned

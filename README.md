@@ -14,6 +14,8 @@
 
 [**Download the expanded gallery**](https://github.com/NTitterton/atompile/releases/download/gallery-cuts-20261231/gallery.zip) and open `cuts.html` to [cut weight from a wheel](docs/gallery-cuts.md). Compare the 11 original nominations under eight loads and export any of the 207 balanced drawings. Open `deflection.html` to [follow a single carbon](site/README.md#follow-a-single-carbon). Open `alignment.html` to change the starting angle and compare 448 launches on two pairs. Try [position 4 on Move 42](site/README.md#try-half-a-degree). The teeth can get too close even when the force on the shafts stays below the limit.
 
+[Play Two Cuts](site/README.md#two-cuts-five-brakes) in a local checkout or a fresh gallery build. Choose the tip atoms on two teeth, compare 16 openings and export your answers for the [Two Cuts validator](examples/benchmark/README.md#two-cuts). The editor is a later addition to the 1.0 gallery.
+
 [Download AtomBench](https://github.com/NTitterton/atompile/releases/download/v1.0.0/atombench.pyz) or build it with the first command below. With Python 3.11–3.13 and the standard library you can read a question, score a recorded player and verify the archive.
 
 ```sh

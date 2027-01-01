@@ -21,6 +21,30 @@ Open the **AtomBench** section in the checkout or in a [fresh build](#build-a-po
 
 The exercises include the data needed for local scoring. Use the [question files](../docs/atombench-data.md) to evaluate a new player without revealing the answers.
 
+## Two cuts, five brakes
+
+Choose **Play Two Cuts** in the AtomBench section of the gallery or open [two-cuts.html](two-cuts.html) in a local checkout. Both players see the same 16-tooth pattern with two blanks. Try the first random drawing, `331122120X103Y13`.
+
+1. As the **Designer**, choose **Tip X**. Alternate between 0 and 3. The two carbon atoms at the lower right disappear and a pair appears at the upper left. Drag to see how far the pair extends. **Reset camera** restores the end view.
+2. Keep 3 at X. Choose 2 at Y. **Wheel** locates both sites, **Pair** adds the small driver and **Mesh** shows the gap between them. The completed drawing is `3311221203103213`. Use **Record 32** to keep this choice.
+3. Move the opening from 0 to 8. The small gear completes a full turn. The larger gear has turned only halfway. The **Image** download preserves your view. **XYZ** exports both parts at the nominal opening before any settling under load. **JSON** preserves the local coordinates, bonds and rotation for each part.
+4. Switch to **Inspector**. The designer’s choices stay on a separate sheet. Each opening has eight starts. Choose the opening where switching to better tips would most improve their average score. Both blanks show all four possible pairs. The schematic has no coordinate export.
+
+**Answer a panel.** Use **Next blank** to move between unanswered questions. Keep the two panels separate. Random has 480 questions, Repeating has 120. Each has a designer sheet and an inspector sheet. **Save draft** before leaving the page. **Open draft** merges that file with the same sheet in another session. If an answer conflicts, the existing sheet stays untouched.
+
+**Try a constant rule.** Record a few proposals, then use **Use one answer for the remaining blanks**. This copies your current preview into empty rows. **Undo fill** preserves later hand edits. The **Save JSONL** button becomes available when the sheet is complete. Use the [Two Cuts validator](../examples/benchmark/README.md#two-cuts) in a project checkout to check the file.
+
+The [offline data](../reports/gallery-two-cuts.json) contains the original pair, carbon selections, hydrogen cap coordinates, nominal poses and questions. It contains no predictions or grades. Each designer can make 16 proposals per question. Repeated answers on the transfer panel reduce 9,600 possible choices to 8,809 distinct wheels. The [geometry check](../reports/gallery-two-cuts-check.json) covers every one. The viewer makes no claim about motion or how to fabricate a gear.
+
+To repeat the checks, use the project environment, [original carbon structures](../docs/data.md) and Playwright with Chromium.
+
+```sh
+export PYTHONPATH=src
+python scripts/workshop/gallery_two_cuts.py --verify
+python scripts/check_two_cuts_geometry.py --verify
+python scripts/check_gallery_two_cuts.py
+```
+
 ## Choose original files
 
 From **AtomPile** open [Choose original files](../examples/data/inputs.html) in the checkout. Set free space to 2000 GB. All of v1's original files would exceed that budget, even though the 42.85 GB main edition fits easily. Choose **Small sample** to keep the four inputs of the [first local build](../docs/data.md#build-and-verify). Open any source to see individual files and its citation. Save the selection for the command line or download the credits and hashes separately. The guide works offline. [Fetching the originals](../docs/data.md#choose-original-files-by-size) needs access to the relevant upstream hosts.
@@ -136,7 +160,7 @@ For the contact gallery, compare the ZIP to its [published checksum](https://git
 
 To verify the original alignment preview, use the [published checksum](https://github.com/NTitterton/atompile/releases/download/gallery-20261231/SHA256SUMS). To reproduce it from source, use the [exact checkout](https://github.com/NTitterton/atompile/tree/3e62e47c40ef517032b363c55b2df6c59d341eb4) and pass `--revision 3e62e47c40ef517032b363c55b2df6c59d341eb4` to both commands.
 
-The [packager](../scripts/build_gallery.py) includes the main gallery, the alignment, displacement, chain, release, shaft and repair comparisons, 20 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py`, `python scripts/check_deflection.py`, `python scripts/check_cut_gallery.py`, `python scripts/check_returns.py` and `python scripts/check_mounts.py`. Run `python scripts/check_repair_pairs.py` to check the eight-carbon menus. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
+The [packager](../scripts/build_gallery.py) includes the main gallery, Two Cuts, the alignment, displacement, chain, release, shaft and repair comparisons, 20 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py`, `python scripts/check_deflection.py`, `python scripts/check_cut_gallery.py`, `python scripts/check_returns.py` and `python scripts/check_mounts.py`. Run `python scripts/check_repair_pairs.py` to check the eight-carbon menus. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
 
 ## Rebuild the drawings
 
@@ -148,7 +172,7 @@ python scripts/workshop/gallery_repairs.py validate
 python scripts/gallery_returns.py verify
 python scripts/gallery_mounts.py verify
 python -m pytest -q tests/test_gallery.py tests/test_build_gallery.py \
-    tests/test_gallery_motion.py tests/test_gallery_repairs.py tests/test_gallery_alignment.py tests/test_gallery_deflection.py tests/test_gallery_cuts.py \
+    tests/test_gallery_two_cuts.py tests/test_gallery_motion.py tests/test_gallery_repairs.py tests/test_gallery_alignment.py tests/test_gallery_deflection.py tests/test_gallery_cuts.py \
     tests/test_gallery_returns.py tests/test_gallery_mounts.py
 ```
 
