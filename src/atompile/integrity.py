@@ -27,6 +27,7 @@ SUPPLEMENTS = (
     "bevel",
     "bevel-flex",
     "bevel-control",
+    "preserve-repairs",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",

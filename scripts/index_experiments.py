@@ -6182,6 +6182,209 @@ def startup_readings(folder, reports, record, receipt):
             raise ValueError("Different decision or launch totals")
 
 
+def preserve_repairs(folder, reports, record, receipt):
+    files = [
+        "centered-fit.json",
+        "keep-every-pass-result.json",
+        "keep-every-pass.json",
+        "launch-training.json",
+        "one-challenge-choices.json",
+        "one-challenge-fit.json",
+        "one-challenge.json",
+        "protected-alternatives.json",
+        "protected-choices.json",
+        "protected-direct.json",
+        "protected-drawings.json",
+        "protected-fit.json",
+        "protected-initial.json",
+        "protected-starts.json",
+        "protected-steps.json",
+        "protected-training.json",
+        "rules-five-loads.json",
+        "rules-keep-every-pass.json",
+        "rules-one-challenge.json",
+        "rules-protected-starts.json",
+        "three-repairs-plan.json",
+        "tooth-neighbors.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k: digest(reports / k)
+        for k in [
+            "keep-every-pass.json.gz",
+            "launch-training.json.gz",
+            "motion-search.json.gz",
+            "one-challenge-choices.json.gz",
+            "protected-alternatives.json.gz",
+            "protected-choices.json.gz",
+            "protected-direct.json.gz",
+            "protected-initial.json.gz",
+            "protected-starts.json.gz",
+            "protected-steps.json.gz",
+            "protected-training.json.gz",
+        ]
+    }
+    scripts = rebuild_digests("""
+        atombench.launch
+        atompile.brake
+        atompile.cut_candidates
+        atompile.five_loads
+        atompile.gear_states
+        atompile.launch_choices
+        atompile.launch_contact
+        atompile.launch_refinement
+        atompile.launch_repair
+        atompile.launch_results
+        atompile.limit_states
+        atompile.load_tables
+        atompile.motion_search
+        atompile.motion_trials
+        atompile.neighbor_actions
+        atompile.neighbor_contacts
+        atompile.neighbor_games
+        atompile.neighbor_panels
+        atompile.neighbor_results
+        atompile.neighbor_steps
+        atompile.one_challenge
+        atompile.pattern_choices
+        atompile.pattern_strategy
+        atompile.preserve_repairs
+        atompile.preserve_replay
+        atompile.protected_checks
+        atompile.protected_choices
+        atompile.protected_panels
+        atompile.protected_results
+        atompile.protected_starts
+        atompile.repair_centering
+        atompile.repair_checks
+        atompile.repair_instruction
+        atompile.repair_order
+        atompile.repair_paths
+        atompile.repair_rounds
+        atompile.repair_series
+        atompile.start_repairs
+        atompile.tooth_launches
+        atompile.tooth_motion
+        atompile.tooth_neighbors
+        nanollm.workshop.body_archive
+        nanollm.workshop.body_cuts
+        nanollm.workshop.elastic_archive
+        nanollm.workshop.five_loads
+        nanollm.workshop.indexed_archive
+        nanollm.workshop.indexed_candidates
+        nanollm.workshop.indexed_fields
+        nanollm.workshop.launch_audit
+        nanollm.workshop.launch_contact
+        nanollm.workshop.launch_fit
+        nanollm.workshop.launch_players
+        nanollm.workshop.launch_prefix
+        nanollm.workshop.launch_refinement
+        nanollm.workshop.launch_screen
+        nanollm.workshop.limit_rows
+        nanollm.workshop.motion_search
+        nanollm.workshop.motion_trials
+        nanollm.workshop.neighbor_archive
+        nanollm.workshop.neighbor_contacts
+        nanollm.workshop.neighbor_fit
+        nanollm.workshop.neighbor_loss
+        nanollm.workshop.neighbor_players
+        nanollm.workshop.neighbor_steps
+        nanollm.workshop.neighbor_trials
+        nanollm.workshop.path_archive
+        nanollm.workshop.protected_checks
+        nanollm.workshop.protected_trials
+        nanollm.workshop.repair_checks
+        nanollm.workshop.repair_rounds
+        nanollm.workshop.repair_series
+        nanollm.workshop.signal_rows
+        nanollm.workshop.small_rim_drive
+        nanollm.workshop.start_archive
+        nanollm.workshop.tooth_motion
+        nanollm.workshop.tooth_patterns
+    """)
+    proof = read(reports / "preserve-repairs-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/preserve_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt,
+            **base,
+            counts=proof["counts"],
+            card=digest(Path("cards/preserve-repairs.md")),
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong preserve-repairs sources or run identity")
+
+    from atompile import preserve_repairs as api
+
+    d = {k: read(paths[v + ".json"]) for k, v in api.PLANS.items()}
+    pins = {k: sources[v + ".json"] for k, v in api.PLANS.items()}
+    api.validate(d, pins)
+    grade, fine, direct = d["result"], d["fine"], d["direct"]
+    changed, fixed = d["rewritten"], d["challenge"]
+    counts = api.sizes(len(direct["drawings"]), fine["drawings"])
+
+    def wins(section):
+        return {k: v["wins"] for k, v in section["common"]["methods"].items()}
+
+    if (
+        proof["counts"] != counts
+        or proof["launches"] != direct["recorded"]
+        or proof["atom_records"] <= 0
+        or proof["possible"] != grade["best_protected_wins"]
+        or proof["logits"] != 5849088
+        or proof["wins"] != {k: v["wins"] for k, v in grade["methods"]["observed"].items()}
+        or proof["explicit"] != {k: v["explicit"]["wins"] for k, v in changed["players"].items()}
+        or proof["fixed"] != fixed["policies"]["fixed"]["wins"]
+        or changed["grade"] != pins["result"]
+        or fixed["primary"] != pins["result"]
+        or wins(fine) != proof["strict"]
+        or wins(direct["actual"]) != proof["direct"]
+        or grade["plan"] != pins["plan"]
+        or grade["training"] != pins["learning"]
+        or grade["fit"] != pins["fit"]
+        or grade["picks"] != pins["choices"]
+        or fine["score"] != pins["result"]
+        or direct["refinement"] != pins["fine"]
+        or set(proof)
+        != set(base)
+        | {
+            "dataset",
+            "counts",
+            "launches",
+            "atom_records",
+            "wins",
+            "fixed",
+            "explicit",
+            "possible",
+            "logits",
+            "strict",
+            "direct",
+        }
+    ):
+        raise ValueError("Different protected-start grades")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -6197,6 +6400,7 @@ def index(root, reports):
         "cycle-play": read(reports / "cycle-play.json"),
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
+        "preserve-repairs": read(reports / "preserve-repairs-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -6363,6 +6567,9 @@ def index(root, reports):
     )
     startup_readings(
         root / "startup-readings", reports, records["startup-readings"], out["startup-readings"]
+    )
+    preserve_repairs(
+        root / "preserve-repairs", reports, records["preserve-repairs"], out["preserve-repairs"]
     )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (

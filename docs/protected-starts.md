@@ -209,7 +209,15 @@ The same current example and checkout reports reproduced these grades and the sa
 
 ## Keep the good starts
 
-The reader and table builder are available. The full archive needs the choice records and the finer measurements.
+Get the [public Preserve Repairs archive](https://huggingface.co/datasets/nicktitterton/atompile/tree/preserve-repairs) with the [reader installation](data.md#install-just-the-reader). Use the current checkout to download the exact revision used here.
+
+```sh
+python scripts/download_experiments.py preserve-repairs
+export ARCHIVE=artifacts/experiments/preserve-repairs
+export MANIFEST=7e6f13b6cee0fd974b69f786539ef4738702009a28101642aaef187e994067af
+```
+
+For an attempt without answers, use `python scripts/download_tables.py preserve-repairs --table questions test --limit-mb 5 --out artifacts/blind`.
 
 The Preserve Repairs edition separates the [benchmark questions](#try-the-preserve-questions) from every answer. To run a blind attempt, give the model only `questions/test`. The `id` identifies the question. The prompt includes the 128 observed starts on the original drawing. The edit indices run from 0 to 47 in tooth order. At each tooth skip the existing digit and enumerate the other three in ascending order.
 
@@ -218,9 +226,12 @@ The `training/train` rows cover the 512 earlier gears. Each includes the origina
 After submitting a move, open `trials/test`. The original is action −1. Each change has a gain count, a loss count and the identities of all working starts. Compare a proposal with the original to see which starts it repairs. Unsuccessful proposals leave the drawing untouched.
 
 ```python
+import os
+from pathlib import Path
+
 from atompile import preserve_repairs as preserve
 
-db = preserve.evidence()
+db = preserve.evidence(Path(os.environ["ARCHIVE"]), sha256=os.environ["MANIFEST"])
 print(preserve.ask(db, 0)["prompt"])
 
 gear = next(preserve.games(db))
@@ -257,9 +268,9 @@ This example needs the completed Preserve Players and Preserve Repairs archives.
 
 ```sh
 reader=scripts/workshop/try_preserve.py
-python "$reader" --index 0 --manifest "$MANIFEST"
-python "$reader" --index 0 --manifest "$MANIFEST" --case explicit
-python "$reader" --index 0 --manifest "$MANIFEST" --policy fixed
+python "$reader" --archive "$ARCHIVE" --index 0 --manifest "$MANIFEST"
+python "$reader" --archive "$ARCHIVE" --index 0 --manifest "$MANIFEST" --case explicit
+python "$reader" --archive "$ARCHIVE" --index 0 --manifest "$MANIFEST" --policy fixed
 ```
 
 The default `ensemble` averages log probabilities from three self-play seeds. `base` uses the frozen model. Choose `supervised`, `direct` or `league` and a seed for an individual designer. Here `direct` trains against the uniform tester. The fixed control uses condition 5 and gives the three-seed ensemble unless you supply a seed. Only the original prompts have fixed-control scores. The two instruction variants use identical observed starts. With `--case shifted` both the model and the conditional rule get the next drawing’s starts. That diagnostic cannot measure real-world repair success.
@@ -270,7 +281,7 @@ For a new request, supply a 16-digit drawing and its 128 launch flags as describ
 
 ```sh
 python "$reader" --live --model-sha256 "$MODEL" --checkpoints "$CK" --request request.json
-python "$reader" --live --model-sha256 "$MODEL" --checkpoints "$CK" --manifest "$MANIFEST" --index 0
+python "$reader" --live --model-sha256 "$MODEL" --checkpoints "$CK" --archive "$ARCHIVE" --manifest "$MANIFEST" --index 0
 ```
 
 ### Rebuild the Preserve players

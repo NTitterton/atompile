@@ -5949,3 +5949,7 @@ Three positive loads on the same four-cut wheel left similar peak displacements 
 ## 2027-01-01 · Rebuild the Preserve comparisons from the tables
 
 The 37,446,753-byte research archive covers the 512 training gears, 2,048 new drafts, all 98,304 edits, 5,849,088 output scores and two finer checks. CPU replay on the Spark recovered the original wins, the instruction and challenger comparisons, the common gains and the 2,304 direct launches. The local copy matched all 50 files. Sixty-eight tests passed.
+
+## 2027-01-01 · Download Preserve Repairs without a login
+
+The [public research branch](https://huggingface.co/datasets/nicktitterton/atompile/tree/preserve-repairs) now has an immutable copy and a CC BY 4.0 card retaining the CAD notice. The Spark checked both revisions, fetched the questions alone in 779,680 bytes and replayed all 23 splits from a fresh anonymous download without Torch. All three documented CPU commands worked. The combined index verifies 99 research archives, including 73 datasets. The offline guide covers 1,010 configuration and split combinations. All 97 checks passed.
