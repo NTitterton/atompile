@@ -52,6 +52,7 @@ ASSETS = (
     "site/alignment.css",
     "site/renderer.js",
     "site/teeth.css",
+    "site/tooth-camera.js",
     "site/teeth.js",
     "site/carve.js",
     "site/braking.js",

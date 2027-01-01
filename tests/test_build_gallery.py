@@ -149,6 +149,7 @@ def test_release(tmp_path, monkeypatch):
             exercise.index(b"renderer.js")
             < exercise.index(b"blanks.js")
             < exercise.index(b"carve.js")
+            < exercise.index(b"tooth-camera.js")
             < exercise.index(b"teeth.js")
         )
         assert b"blob/v1.0.0/reports/gallery-two-cuts-check.json" in exercise
