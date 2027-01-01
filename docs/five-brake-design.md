@@ -151,3 +151,15 @@ done
 Use the SHA-256 digest of `reports/brake-refined.json` for `FINALISTS`. Build the [native contact libraries](../AGENTS.md#which-native-code-do-i-need) for simulation. The check command needs the reports and launch archives. Use `record` before `verify` for fresh outputs.
 
 As a check before selecting new gears, we fed the six earlier Cut Loads records through this comparison. The 119-start wheel lost ten robust starts to the repeating pattern. Its fraction of uniform work on shared successes fell by 1.910 and 1.906 percentage points at 5 and 1.25 fs respectively. All five earlier irregular wheels trailed the reference in both coverage and matched delivery. This comparison motivated the design objective and does not score a new player.
+
+## Which drawings are new?
+
+We [fixed all 2,520 questions](../reports/brake-drawings.json) before starting the training screen. Seed 270101107 produced 47 rejections. For 39, at least one completion matched the motion history. Eight overlapped a rotation within the new draws. No question needed replacement for balance or for having too few nonzero teeth.
+
+| Panel | Questions per pair | Distinct oriented answers | Distinct up to rotation | Also in earlier motion studies, up to rotation |
+| --- | ---: | ---: | ---: | ---: |
+| Training | 16 | 30,720 | 30,720 | 0 |
+| Random test | 4 | 7,680 | 7,680 | 0 |
+| Repeating wheel | 1 | 1,129 | 73 | 54 |
+
+We checked all 38,400 completions of the random drawings against each other and against 278,078 earlier rotation classes, including the 6,601 from Cold Ring. None overlapped. A second check rebuilt each possible word, the 120 pair counts and the rotation classes from the published drawings. The final row shows why the repeating wheel makes a useful engineering challenge but a poor measure of generalization to new wheels.

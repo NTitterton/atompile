@@ -6431,3 +6431,7 @@ The [direct grader](five-brake-design.md#test-motion-directly) checked all 1,280
 ## 2027-01-01 · Fourteen wheels clear 120 starts on the two fine grids
 
 Both traversals of 1,081,344 launches agreed. Among the 64 finalists per search, Cold had 14 paired estimates of 120 while Equal peaked at 119. The replay recovered both full shortlists from the archived masks. Fix `3222010133011131` and `3300101033222033` for direct testing at the original 925 pN nm. The 84 checks passed on the Spark.
+
+## 2027-01-01 · Separate new designs from the repeating-wheel transfer test
+
+The 1,920 training and 480 random test drawings have no completion in common with one another or the earlier 278,078 rotation classes. Repeating designs cover 73 classes, including 54 already in the motion records. A second enumeration confirmed all 120 site pairs and all three inventories. The Spark passed 46 checks.
