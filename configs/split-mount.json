@@ -1,0 +1,83 @@
+{
+  "version": "split-mount-1",
+  "source": "The nominal static and launch results were visible before this extension. Reuse each nominal drive exactly once. Hold the selected split wheel and its sole parent fixed.",
+  "sources": {
+    "reports/split-drive.json": "5a768e13af1a00bdf08626dac6db5ca571251a9ebc299b06b4051c265f75f182",
+    "reports/split-paths.json": "d20a90036237cb383aa0559ba47fcca4940a27aba820813ef1e7381053373303",
+    "reports/light-drive-evolved.json": "09fe0dd1ccfecdd8cdc163d3399beca07c75fa7357f6c633696c038d17dca80c",
+    "reports/split-window.json": "34070afee7d7a3d1b6f9ee9105c0624da11541bcf774dae33cb97d50fe81b1ed",
+    "reports/split-drive.json.gz": "875e8f6a82fa03f99f49d3b822ab9d1fbc2af5bb7e177849aab005d721bccdb9",
+    "configs/split-drive.json": "3b27eb819c2781b28028325a269e4d77fef7c1782e4803fa7e9d002ae83ce334",
+    "reports/light-drive-evolved.json.gz": "3ea20b9f79de05df18afdb99f3d591e8d8ca6869975d201d0bd512c8c8daa066",
+    "src/atompile/split_drive.py": "8f8bb02335cd5ca44a52e0bbd816a5950f6754a4873ada37ea9d569e5f4620a2",
+    "src/atompile/common_drive.py": "b4525ea1aac9e781e746a114c12d50c53c9bb46233da2ad2e393d77d3eb73209",
+    "src/atompile/drive_balance.py": "33931402ff81bacc9286ccbc710132e9ae34833322c7f0e799543e24b58cf5ec",
+    "src/nanollm/workshop/common_drive.py": "0b7890cfa6052255d42a83fec70375ea756e737d26460d0e574515e9a03d6dc8",
+    "scripts/workshop/common_drive.py": "734fc675182b3dcef233a5c6a3e1ce1b3567c046fffe75b597e5892d1f9441dd",
+    "scripts/workshop/drive_confirmation.py": "3a2245c933437bb832a4ac01819fff19c853f2856fe4bd6cc58b3089251c49d5",
+    "scripts/workshop/split_drive.py": "da27dcf685128601ed4334ca7c105037d147f7c1cf04159563a4f4357fe2c2db"
+  },
+  "wheels": [
+    "split-e5fe5d9e31f1",
+    "grown-032"
+  ],
+  "mass_mDa": [
+    121984124,
+    121998151
+  ],
+  "followers": [
+    "537b1f223008f40b95314e52a4c1c4362790b0174b4796b5235b06ff1011889f",
+    "3680d763739708b1cf3f3d7d01809bd0b406eba38a57f547257d81b0fa7a891b"
+  ],
+  "primary": "Count each signed start only if all three intervals pass at all three shaft spacings with feedback, at both time steps. The split wheel must strictly exceed the parent in this count. A tie fails the primary test.",
+  "strict": "Require all 32 such starts on the split wheel and strictly higher mean credited work per kDa over all 96 signed trials at the three spacings. Also require the primary win.",
+  "control": "Nominal spacing with full torque from the start instead of feedback. Compare successes, common-pass work and missed intervals separately. Do not pool with feedback or change the decision based on this control.",
+  "track": "Follow opening 1 forward at every setting. Keep failures and all disagreements between grids. Count every miss as zero work on both grids. For passes take the smaller mean brake work over three 672 ps intervals.",
+  "profiles": {
+    "chosen": [
+      80.5,
+      -5.75,
+      "every2",
+      3
+    ],
+    "minus": [
+      80.25,
+      -5.75,
+      "every2",
+      3
+    ],
+    "plus": [
+      80.75,
+      -5.75,
+      "every2",
+      3
+    ],
+    "step": [
+      80.5,
+      -5.75,
+      "step",
+      3
+    ]
+  },
+  "new": [
+    "minus",
+    "plus",
+    "step"
+  ],
+  "step_fs": [
+    5,
+    1.25
+  ],
+  "positions": 16,
+  "signs": [
+    "cold_forward",
+    "cold_reverse"
+  ],
+  "motor_pN_nm": 535,
+  "brake_pN_nm": 1070,
+  "interval_budget_eV": 80,
+  "integrations": 384,
+  "repeat": 384,
+  "reused": 128,
+  "step_limit_per_traversal": 387072000
+}

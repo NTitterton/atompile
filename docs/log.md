@@ -6779,3 +6779,7 @@ The [split wheel](split-paths.md#the-repaired-start) passed all 32 starts. At po
 ## 2027-01-01 · A repair game and 2,734,624 replayed calls
 
 Added [One more start](../site/README.md#one-more-start) to fresh builds of the offline gallery. Both Chromium rendering paths on the Spark recovered every saved tape by digest. They checked manual play, losses, a gain confirmed on call 113, shorter steps on three other drafts and exported images and atoms. The portable build opened all 31 pages offline. The first link check needed copies of three study pages in the isolated test checkout.
+
+## 2027-01-01 · Fix the shafts and controls for the split wheel follow-up
+
+Registered [Split Mount](split-mount.md) after seeing the gain on a single nominal start. Both wheels keep their original geometry. Count the same positions and signs across three spacings on both grids. A full-torque start is a separate control. This study has 384 new integrations per traversal. Nominal data and control replays checked before measurement.
