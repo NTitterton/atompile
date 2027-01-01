@@ -127,3 +127,49 @@ python "$forces" check --questions "$QUESTIONS" --choices "$CHOICES"
 Use `record` before `verify` for a new report. The [force runner](../scripts/workshop/evolved_loads.py) rebuilds the finalists, checks the unchanged exterior and spring stiffness, and verifies the force distribution. The [grader](../src/atompile/evolved_loads.py) assigns every measurement back to its starting wheel and policy. The primary count covers all four self-play tickets even if two point to the same final wheel. Counts of distinct geometries exclude repeats.
 
 A test counts even if it stops before producing a valid loaded state. On the earlier four starting wheels the grader reproduced 32 signed decisions from 66 saved states. The positive 2–6 load on `04, 07, 14, 15` stopped. It supplied neither a loaded state nor a release. The denominator includes this failure.
+
+## Retrace an exchange
+
+The archive reader is ready. It needs the complete recorded search, ballots and load trials before release.
+
+A **visit** is a proposed wheel that reached the simultaneous spring calculation. A **drawing** is a unique set of occupied carbon sites. Two searches can arrive at the same drawing. Keep both visits so that you can retrace the routes. Count that wheel once when counting distinct designs or physical trials.
+
+The [reader](../src/atompile/carbon_lineages.py) uses AtomPile with NumPy and PyArrow. After publication, download just the geometry tables from a source checkout with the project environment active.
+
+```sh
+export PYTHONPATH=src
+python scripts/download_tables.py carbon-lineages --limit-mb 16 \
+  --table rotors geometry --table cuts geometry \
+  --table paths geometry --table edits geometry
+```
+
+```python
+from atompile import carbon_lineages as carbon
+
+db = carbon.evidence("artifacts/tables/carbon-lineages")
+lab = carbon.library(db)
+root, arm = carbon.BRANCHES[0]
+last = next(reversed(lab.histories[root, arm]))
+for move in lab.trace(root, arm, last):
+    print(move["generation"], move["remove"], move["fill"])
+driver, wheel = lab.build(root, arm, last)
+print(wheel.signature(), (driver.mass_mDa + wheel.mass_mDa) / 1000)
+print(wheel.numbers[:5], wheel.xyz[:5], wheel.bonds[:5])
+```
+
+The example uses the last recorded visit on the first branch. It makes no claim about that wheel’s quality. The driver and follower have separate local coordinate frames in angstroms. The zero-based carbon indices refer to the uncut mask 963 follower, before renumbering or adding hydrogen caps. Each move gives two lists. Remove the first list from the occupied set and restore the second. The `novel` field describes **all** differences outside the original 97 paths relative to Move 42. It can include changes inherited from earlier generations.
+
+The Spark rebuilt the first 256 registered proposals from their edit lists alone. Every atom number, coordinate, bond, cap count and center shift matched the original builder. The visits comprised 199 distinct follower structures. All 256 had 6,589 carbons, 3,506 hydrogens and 11,425 carbon–carbon bonds each. Their combined mass with the driver was 121,998.151 Da.
+
+### Compare the recorded outcomes
+
+Join `edits` and `springs` on start (`root`), search method (`arm`), generation and turn. Check the carbon hash too. A null solution is a failed solve. An absent field estimate is expected for the shuffled method. The `menus` table records skipped proposals by reason and commits to the original ranking by digest. It does not contain the geometry of every skipped proposal.
+
+The four geometry tables reveal where the search went. Use them for reconstruction and analysis. For a blind forecast use just the desired `questions` split. Keep all views, repeated carbon hashes and related trajectories together. All four starts derive from one parent wheel, so this is a single design family.
+
+```sh
+python scripts/download_experiments.py carbon-lineages
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -c 'from atompile import carbon_lineages as m; print(m.replay(m.evidence("artifacts/experiments/carbon-lineages")))'
+```
+
+The [audit](../src/atompile/lineage_replay.py) walks the recorded actions, checks the first-round commitments, recomputes the beam and the finalist selections, verifies old controls and grades the signed records. It uses the reported work bounds, stiffnesses and force traces as observations. The [builder](../src/nanollm/workshop/lineage_archive.py) checks them against the original receipts. To repeat the actual simulations use the study procedure above.

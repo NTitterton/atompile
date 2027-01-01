@@ -6287,3 +6287,7 @@ The [first round](evolving-paths.md#which-exchanges-can-the-first-round-use) has
 ## 2027-01-01 · Keep the failed load in the denominator
 
 The [force grader](evolving-paths.md#repeat-the-service-test) reconstructed all 32 earlier signed results on the four starting wheels with the eligibility restriction disabled only in the historical test fixture. A test first expected 67 saved states. The stopped 26+ measurement supplied neither the loaded state nor a release. The corrected test checks both missing records, the total of 66 and all 32 decisions. The Spark passed 51 checks with six awaiting new reports.
+
+## 2027-01-01 · Carbon Lineages reader
+
+The Spark independently reconstructed all 256 published first-round visits. Every element, position, bond, cap count and center shift agreed with the search builder across 199 distinct structures. Practice tables used invented stiffness values to test empty menus, failed solves and shared contexts. A first fixture used unquantized inputs and was rejected. After applying the registered precision to that fixture, 109 tests passed and 14 awaited outstanding runs. The signed replay used earlier Four Cuts records only. The new archive awaits the actual search and force studies.
