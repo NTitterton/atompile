@@ -6423,3 +6423,7 @@ The [evaluation procedure](brake-players.md#read-the-test-result) counts tied be
 ## 2027-01-01 · Five Brake Design · engineering selection
 
 The [two-resolution check](five-brake-design.md#separate-a-learned-choice-from-a-search) accepts only 24 double changes for the search entry. It preserves the learned proposal even if it abstains or another drawing scores better. Tests included a different winner on intersecting starts and a shared winner needing only one direct run. The Spark passed 87 checks and skipped seven awaiting later records.
+
+## 2027-01-01 · Five Brake Design · direct comparison
+
+The [direct grader](five-brake-design.md#test-motion-directly) checked all 1,280 stored reference launches and compared the previous five candidates. An initial diagnostic passed single-resolution starts to a routine that requires success at both resolutions. We isolated that calculation, added a regression and repeated the check. The 119-start wheel trailed the repeating wheel on shared uniform delivery by 1.91 percentage points. The Spark passed 109 checks and skipped ten pending new runs.

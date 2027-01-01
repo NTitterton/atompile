@@ -124,3 +124,30 @@ done
 ```
 
 Set `CHOICES`, `RIMS` and `SELECTION` to the digests of `brake-players.json`, `brake-rims.json` and `brake-selection.json` under `reports/`. The first two commands only need a checkout with published receipts. The loop uses the indexed fields. Use `select` before `confirm` and `record` before `verify` for fresh outputs.
+
+## Test motion directly
+
+A direct entry uses the original [speed and torque kernels](indexed-motion.md#test-the-six-drawings-in-motion). Recompute contact from atomic positions instead of looking it up in the interpolated field. Keep the same masses, moments from the full assemblies, mount, launch schedules and motion limits.
+
+For each distinct new entry, the [runner](../src/nanollm/workshop/brake_finals.py) measures 16 openings × 8 starts × 5 settings × 2 step limits, **1,280 launches**. Repeat every launch in reverse group order on the same machine. If the design routes nominate the same wheel, integrate it only once per traversal. Read the original 1,280 direct results for the repeating reference from Cut Loads. Reuse the reference also when the learned entry abstains.
+
+The [direct scorer](../src/atompile/brake_finals.py) reports the intersection of the ten pass masks and the five-load count at each step. To claim joint improvement require all of the following.
+
+- More starts than the reference on the ten-way intersection, where the reference keeps 81.
+- A higher five-load count at 5 fs and at 1.25 fs separately.
+- Higher total uniform work divided by total charged supply at both step limits, on the same robust starts shared by the two drawings. Use unrounded direct energies for this check.
+
+For each candidate the two step limits use the same shared set when deciding improvement. The report also shows the torque, energy, power and work ratios for each load on that set. A separate diagnostic compares the starts shared at only one step limit. That diagnostic can use a larger set and has no influence on the decision.
+
+```sh
+contacts=scripts/workshop/brake_finals.py
+python "$contacts" check --finalists "$FINALISTS"
+for phase in measure repeat verify
+do
+    python "$contacts" "$phase" --finalists "$FINALISTS" --workers 4
+done
+```
+
+Use the SHA-256 digest of `reports/brake-refined.json` for `FINALISTS`. Build the [native contact libraries](../AGENTS.md#which-native-code-do-i-need) for simulation. The check command needs the reports and launch archives. Use `record` before `verify` for fresh outputs.
+
+As a check before selecting new gears, we fed the six earlier Cut Loads records through this comparison. The 119-start wheel lost ten robust starts to the repeating pattern. Its fraction of uniform work on shared successes fell by 1.910 and 1.906 percentage points at 5 and 1.25 fs respectively. All five earlier irregular wheels trailed the reference in both coverage and matched delivery. This comparison motivated the design objective and does not score a new player.
