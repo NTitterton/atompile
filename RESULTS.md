@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**A fixed first test reached the minimum of 203 attempts.** On the [196-wheel screening benchmark](docs/first-miss.md#how-many-tests-did-we-save), the historical order and logistic regression started with the same twist. It rejected 195 wheels. Self-play and the spring margin each needed 209 attempts. They differed in cost on just two wheels.
+
 **Three swaps with feedback gained one signed pass across 79 starts.** The [Cut Walk comparison](docs/cut-walk.md#did-feedback-help) found three gains, two losses and 74 ties for self-play. The geometry prior improved 39 starting wheels and achieved the highest total. A perfect player could have improved 43.
 
 **The best load forecast missed the only complete pass on its shortlist.** Across 1,568 [signed tests](docs/eight-signs.md#which-predictions-held-up), logistic regression scored 0.116451 versus 0.169032 after self-play. Lower is better. Among five fresh one-cut wheels, the logistic fit ranked the only success fifth. The three trained ensembles and the spring peak each ranked it second.

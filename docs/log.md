@@ -6635,3 +6635,7 @@ The [three-swap results](cut-walk.md#did-feedback-help) give the self-play forec
 ## 2027-01-01 · Make all 207 measured cut drawings reproducible
 
 The [Balanced Cuts archive](all-cuts.md#play-a-search-budget) recovers 2,090,413 follower atom sites across 207 drawings, 3,517 measured states and 3,312 ranks. Both Spark reads reproduced the 1,656 load decisions and the 29 signed prediction and inspection submissions.
+
+## 2027-01-01 · Find a fixed first test that reaches the lower bound
+
+The [First Miss study](first-miss.md#how-many-tests-did-we-save) ties at 209 attempts for self-play and the spring margin. Starting with the positive twist on 2–6 reaches the minimum with or without counting invalid stops. A separate replay checked all 6,860 schedules and all four budgets against the original tests.

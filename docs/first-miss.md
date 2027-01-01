@@ -125,6 +125,32 @@ python "$transfer" replay --plan "$QUESTIONS" --picks "$ORDERS" \
 
 Use SHA-256 digests of `miss-questions.json` and `miss-transfer.json` for the first two arguments. The remaining three identify `restored-paths.json`, `support-forces.json` and `two-bridges.json` in `reports/`. The [reader](../src/atompile/miss_transfer.py) verifies membership, sign, mass, carbon identity and angle estimates before charging for any tests. It also reports the Brier score of the rounded probabilities on each repair panel. There is no bootstrap or primary claim on these selected drawings.
 
+## How many tests did we save?
+
+**Both the self-play vote and the spring margin needed 209 attempts.** Each saved 1,359 of 1,568 signed tests on paper. We [measured every sign](../reports/first-miss.json) to compare all 35 schedules on the same wheels. Replaying the schedules gave 194 draws, one gain and one loss. The paired resampling interval ran from −3 to +3 tests saved.
+
+| Order | Stops on first test | Total attempts ↓ | Attempts if invalid results cannot stop testing |
+| --- | ---: | ---: | ---: |
+| Historical sign order | 195 | 203 | 210 |
+| Logistic regression | 195 | 203 | 210 |
+| GPT-OSS after supervision | 191 | 208 | 216 |
+| GPT-OSS with fixed opponents | 189 | 209 | 217 |
+| GPT-OSS after self-play | 189 | 209 | 217 |
+| Spring margin | 190 | 209 | 217 |
+| Base GPT-OSS | 36 | 483 | 491 |
+| Listed order | 8 | 951 | 958 |
+
+Picking a random order on each wheel would cost **528.45 attempts** in expectation. Even with perfect foresight, the one complete pass requires eight tests. Each other drawing needs at least one. The historical order and logistic regression both reached this lower bound of 203.
+
+They always started with `26+`. On that sign 191 wheels twisted too far, three failed to return, one lacked a valid measurement and only `one-02` passed. Continuing past invalid attempts left one undecided wheel, `three-03-13-15`. It had no valid reference state. This raised the minimum from 203 to 210. The same two orders still reached it.
+
+### What changed the tie?
+
+- On **miss-112** (`three-01-15-17`), both started with `37+`, which passed. The spring rule tried `37−` next and got another pass. Self-play tried `26+` and could stop a test sooner.
+- On **miss-195** (`two-15-17`), the spring rule tried `26+` immediately. Self-play tried `37+` first and had to pay for a second test.
+
+Both schedules stopped on 183 excessive twists, ten failed returns and two invalid tests. Continuing until a valid failure left them tied at 217. A better test of adapting an inspection to a wheel would include multiple families with different weak directions.
+
 ## Did the test order transfer to the 41 repairs?
 
 **A single direction rejected every drawing.** The historical sign order tried `26+` first. Along that diameter, 37 wheels turned too far and four failed to recover. All 41 of those measurements were valid. The other sign, `26-`, rejected 40 wheels for excessive twist and had one unresolved result. The task left little room for choosing a different first test on each wheel.
