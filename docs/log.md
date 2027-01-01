@@ -6259,3 +6259,7 @@ The [offline gallery](../site/README.md) now uses the same site indexing, cap pl
 ## 2027-01-01 · Count the tests needed for a decision
 
 [First Miss](first-miss.md) fixes a comparison of the existing self-play vote and the weakest spring margin. Count each signed attempt until a zero or a complete pass. Retain a second replay that pays for invalid attempts and continues. The primary panel has 196 drawings. Keep selected restoration cases separate. The Spark passed 80 checks, including the historical order search against all 40,320 permutations of a synthetic panel. Three checks await new measurements.
+
+## 2027-01-01 · Seal the test order on every fresh wheel
+
+The [plans](../reports/miss-orders.json) cover all 35 policies. Self-play and the margin rule choose the same first load on 193 of 196 wheels and the same complete order on 96. Two Spark traversals reproduced the schedule file. The combined tests passed 80 checks with three awaiting the forces.

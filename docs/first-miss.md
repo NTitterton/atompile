@@ -54,3 +54,17 @@ python "$run" grade check \
 Use `record` for a new output and `check` to reproduce an existing one. For independent work, take the hashes from a trusted checkout before running the checks. Grading needs both force and forecast results. An absent sign blocks the entire grade.
 
 These are simulated load and release attempts. Setup, training, inference, solver retries and parallel execution affect elapsed time. We make no claim about a reduction in actual runtime or fabrication cost.
+
+## Orders before the force results
+
+The [frozen orders](../reports/miss-orders.json) contain **6,860 complete schedules**. Entry `j` of a policy gives the eight indices into `signs` for drawing `names[j]`. We published the [original probabilities](../reports/sign-predictions.json) earlier.
+
+| Method | Different first test from margin | Different full order |
+| --- | ---: | ---: |
+| Base GPT-OSS | 176 | 196 |
+| Supervised vote | 124 | 193 |
+| Self-play vote | 3 | 100 |
+| Logistic control | 19 | 195 |
+| Historical Four Cuts rank order | 0 | 196 |
+
+The two primary policies agree on the first test on 193 of 196 drawings. Most opportunities to separate them therefore require an initial pass. These are comparisons of proposed actions. No cost has been inferred from the new force measurements.
