@@ -74,6 +74,7 @@ Each row links to the ranked drawings and the selected gear’s carbon sites. A 
 | --- | ---: | --- | ---: | ---: |
 | [Restored Paths](../reports/light-drive-restored-choice.json) | 12 | `restore-09-10-15-17-19-44` | 6/8 | −0.45347 |
 | [Paired Supports](../reports/light-drive-paired-choice.json) | 16 | `restore-00-03-04-10-15-41` | 4/8 | −1.16608 |
+| [Two Bridges](../reports/light-drive-bridges-choice.json) | 5 | `b24-1395407` | 5/8 | Unresolved |
 
 ## Which starts lasted three intervals?
 

@@ -6503,3 +6503,7 @@ The [selected Restored Paths wheel](../reports/light-drive-restored.json) passed
 ## 2027-01-01 · Compare the two-bridge force tests at three masses
 
 [None of the 13 distinct wheels](two-bridges.md#did-any-of-the-two-bridge-wheels-qualify) passed all eight directions. The primary self-play wheel passed five, with two missed returns. The two eight-solve searches chose a wheel that returned every time but passed four. The Spark repeated 219 states and passed 99 tests. Recomputing all 30 nominations gave the same signed scores.
+
+## 2027-01-01 · Register the Two Bridges entry before the drive test
+
+Among 5 candidates at 121,998.151 Da, `b24-1395407` led the signed test ranking with 5 of eight directions passing. The strain energy rule picked this program. Its seven safe returns broke a tie with the trained designers’ first proposal, which had six. One load was unresolved and two exceeded the twist limit.
