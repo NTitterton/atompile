@@ -1,0 +1,95 @@
+{
+  "dataset": "7fd75a3d8a97bde170f4eb13a2c8d38e1b9dc71668a357dfab644f26ec9b7cdd",
+  "counts": {
+    "intervals": {
+      "calibration": 2496,
+      "confirmation": 3072
+    },
+    "matched": {
+      "confirmation": 512
+    },
+    "placements": {
+      "calibration": 156
+    },
+    "plans": {
+      "settings": 3
+    },
+    "rotors": {
+      "geometry": 5
+    },
+    "signals": {
+      "calibration": 2496,
+      "confirmation": 1024
+    },
+    "starts": {
+      "calibration": 2496,
+      "confirmation": 1024
+    },
+    "trials": {
+      "calibration": 2496,
+      "confirmation": 1024
+    }
+  },
+  "package": "3f1a55fb98891fe53dfa536d36bca0e9de300f47a9bc2591babb8442d23c981a",
+  "sources": {
+    "rules-common-drive.json": "559a5d95c638b7039147ed65c728d21f32e7abed31c3e0964d7ed8c1945b4726",
+    "common-drive-mounts.json": "ae0df81acdfdbf331b2f38bbdae7c53dd8479af8dd4500d9a53385a7ca3a1197",
+    "common-drive.json": "f8af00e57b27a8b6bb3b1b5b05940c484ee35aac5585a6d81e50436ecd76225b",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.shaft_trials": "efec5b270cebbb4856c039fe281f23d1ffa151dcf8fad6b45da8afd9818d979f",
+    "atompile.common_drive": "b4525ea1aac9e781e746a114c12d50c53c9bb46233da2ad2e393d77d3eb73209",
+    "atompile.drive_balance": "33931402ff81bacc9286ccbc710132e9ae34833322c7f0e799543e24b58cf5ec",
+    "atompile.prepared_feedback": "30e6e71eb7b24840f0ad22651e48c3342e3f3d2222018e68362e552d1159855a",
+    "atompile.angle_tolerance": "5c591bab6552788b62d055d12fe9040de8814f37aa90df19881a22e236ffe07b",
+    "atompile.start_angle": "df121ee3c8e284d1b232bf3a41b451ea8fe6fadba672170f8a8b123bf701f7b1",
+    "atompile.shaft_spacing": "954658aed6dfb0ed2f621b1cc398b36cb2abb8f0d67f497bd773a9a45bef3dd3",
+    "atompile.brake": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+    "atompile.startup_readings": "4aa04b484c7cf2ffbf46fa3ecab3d607b2fb342a3573fe1cdccfbdb6f349af8f",
+    "atompile.tooth_launches": "f8ffcfeec105758e86388046a745f016ea31d28f0a11904a149df42408fe9276",
+    "atompile.loaded_gears": "a9f81001f450f3bc8f2c0dbd4032f2389aabf760e86b51a43260bd74093b8359",
+    "atompile.load_tables": "04fa083cc8ce41459402b1adc192628011d5d82b99b06e040a8301f0ea6f4028",
+    "nanollm.workshop.common_drive": "0b7890cfa6052255d42a83fec70375ea756e737d26460d0e574515e9a03d6dc8",
+    "nanollm.workshop.prepared_feedback": "e03d8bf670b8d3115af682abd56ec8febaa2a5fd33d7b1a6de1c09d21a18f3e7",
+    "nanollm.workshop.reading_archive": "ade2ffb4faf66f09088f94d98518960650738bd515cb3da292483026f2d8be4f",
+    "nanollm.workshop.indexed_archive": "dc9b320c22ab87d009a2fee27e99fbf20fa4258015dbf9c1ccb85ad0149e1103",
+    "nanollm.workshop.elastic_archive": "b2ad895ad4be0c0f8d4c1398f98d5bf8dfce4542e7cd13bc6e6c66fca4dd6c6b",
+    "nanollm.gears.beam": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+    "nanollm.gears.dynamics": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+    "nanollm.gears.parts": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750"
+  },
+  "raw": {
+    "common-drive-mounts.json.gz": "e2f3b2bf35f08727fd81593d6693258116d62111d761c8234275ac69fb644e90",
+    "common-drive.json.gz": "d537a40a796f4c4c85e8ce1a79babf64a0092fe929c139c593c1f48ac81528e3"
+  },
+  "atoms": 48397,
+  "replay": {
+    "calibration": {
+      "attempts": 2496,
+      "steps": 307293420,
+      "measured_intervals": 2496,
+      "passed": 637,
+      "matched": 0
+    },
+    "confirmation": {
+      "attempts": 1024,
+      "steps": 1032192000,
+      "measured_intervals": 3072,
+      "passed": 630,
+      "matched": 64
+    }
+  },
+  "selection": {
+    "both-34-042": 9,
+    "intact": 0,
+    "ring-94": 15,
+    "shims": 15
+  },
+  "decision": {
+    "primary": true,
+    "robust": false
+  }
+}

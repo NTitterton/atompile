@@ -6739,3 +6739,7 @@ At 121,998.151 Da, none of 126 entries passed every signed static test. Four nom
 ## 2027-01-01 · One Inspection now has a downloadable release
 
 Published [Gear Inspections](https://huggingface.co/datasets/nicktitterton/atompile/tree/gear-inspections) as a supplemental revision. An anonymous download on the Spark replayed all twelve tables. The index now covers 79 supplemental datasets and 29 adapter releases. One test awaits the separate adapter replay.
+
+## 2027-01-01 · The shaft tables reproduce both a passing and a failed drive
+
+Verified 48,397 atoms and 3,520 trajectories. On the Spark, two fresh integrations from just the exported parts and settings reproduced a successful Ring 94 trial and a reverse Move 42 trial that missed the speed limit. The latter used 1,612,800 integration steps.
