@@ -6555,3 +6555,7 @@ The [Split Paths plan](split-paths.md) starts with all four evolved wheels that 
 ## 2027-01-01 · Count repeated shapes across the split menus
 
 The [1,880 admitted edits](split-paths.md#where-does-the-extra-bond-come-from) represent 1,700 distinct drawings. Both menu orders agreed. An independent reconstruction verified all deleted-site hashes. One rejected edit violated both the balance and new-site rules and counts only once.
+
+## 2027-01-01 · Check the signed force protocol on known wheels
+
+The [Split Paths grader](split-paths.md#recheck-the-signed-loads) reproduced all 80 historical reference forecasts. The tests cover missing and repeated nominations, solver stops, failed recovery and the tie breaks that choose a single wheel for the motion trial.

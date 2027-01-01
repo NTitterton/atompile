@@ -23,7 +23,7 @@ Our geometry check found 3,220 combinations across the twelve menus. It rejected
 
 The [registered menus](../reports/split-menus.json) match in both enumeration orders. The reader checks for a change outside the original 97 paths first. One of the imbalanced proposals from 032 also failed that requirement, so the ledger assigns one rejection to that check, 1,338 to imbalance and one to carbon coordination. Both orders accepted exactly the same 1,880 proposals.
 
-| Start | Keep all carbons | Remove one more | Remove two more |
+| Start | Keep the carbon count | Remove one more | Remove two more |
 | --- | ---: | ---: | ---: |
 | 019 | 55 | 116 | 151 |
 | 032 | 122 | 330 | 237 |
@@ -71,3 +71,20 @@ python "$run" check --menus "$MENUS" --search "$SEARCH"
 ```
 
 To read the released files, skip the writing steps and use `check` with the two published digests. To make an independent record, use a separate copy with empty output paths. Keep the Evolving Paths source reports in place.
+
+## Recheck the signed loads
+
+The [force runner](../scripts/workshop/split_loads.py) rebuilds the nominated wheels from the source drawings. It checks mass, all exterior sites, the original torque fixture, geometry hashes, center shifts, spring stiffnesses and composition. On an earlier control it reproduced the 80 reference estimates for ten Evolving Paths wheels exactly.
+
+Use the same [LAMMPS build](bevel-flex.md#reproduce-the-comparison) and potential as the earlier trials. Set `LIBRARY` to the checked shared library, `LOADS` to a new work folder and `SEARCH` to the recorded search digest.
+
+```sh
+forces=scripts/workshop/split_loads.py
+for phase in inputs measure repeat record verify check
+do
+    python "$forces" "$phase" --search "$SEARCH" --workers 4 \
+        --library "$LIBRARY" --root "$LOADS"
+done
+```
+
+Run `check` alone to replay the published measurements. The [grader](../src/atompile/split_loads.py) tracks every ticket and every distinct structure. As a calibration diagnostic it compares absolute angular errors on the same valid loaded states. That calculation counts repeated nominations, includes a valid load even when the gear fails to return, and omits invalid angles. The performance scores continue to count all attempts.
