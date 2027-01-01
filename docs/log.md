@@ -6198,4 +6198,8 @@ A new reader can compare up to 128 eight-path programs in one mass group using t
 
 ## 2027-01-01 · Nine prompt sets for the same checkpoints
 
-Both pinned tokenizers reproduced 9,024 complete input strings and 6,308 representative single-token answer continuations per model on the Spark. Each code has a legal boundary, including four bid letters that merged after an equals sign in the draft. The comparison will measure how many strict wins a self-play vote gains or loses on Inspect Design. All nine original graders accepted synthetic submissions. The tests gave 109 passes and four waits for outcomes.
+Both pinned tokenizers reproduced 9,024 complete input strings and 6,308 representative single-token answer continuations per model on the Spark. Each code has a legal boundary, including four bid letters that merged after an equals sign in the draft. The comparison will measure how many strict wins a self-play vote gains or loses on Inspect Design. All nine response formats accepted synthetic submissions during normalization. Four test suites still awaited the outcomes needed for grading. The tests gave 109 passes and four waits for outcomes.
+
+## 2027-01-01 · Archive each decision on the common prompts
+
+The Spark reconstructed all 126,336 synthetic response rows in both block orders, including the three-seed votes. It validated all 24 layer layouts for the optional Inkling comparison and identified 28 earlier questions for its numerical check. The test suite gave 131 passes with nine checks deferred until the weights, predictions and outcomes are available. No new model score is claimed. Clarified that the earlier format test used response normalization.

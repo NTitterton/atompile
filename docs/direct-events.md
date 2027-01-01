@@ -50,3 +50,45 @@ python scripts/workshop/direct_prompts.py verify --checkpoints "$CHECKPOINTS"
 ```
 
 The [encoder](../src/nanollm/workshop/direct_prompts.py) reads the prompt tables and both tokenizers. The [response functions](../src/atompile/direct_events.py) implement the masks and votes. The two encodings reproduced the same receipt when the order of tasks and models was reversed on the Spark. Predictions are pending.
+
+## Running the comparison
+
+The inference code is in place. Checkpoint verification and scored runs are pending. Keep the standard [experiment setup](../AGENTS.md#checks) and the pinned CUDA environment separate. Use one GPU job at a time.
+
+The [Inkling loader](../src/nanollm/workshop/inkling_compact.py) keeps eight of the recurrent layers’ expert weights expanded. The remaining layers share space for one pair of BF16 matrices. Each layer reconstructs the values it needs from the original NVFP4 or MXFP8 checkpoint. Before measuring the new tasks, require both of these checks.
+
+1. Compare every BF16 bit with the installed Transformers converter across all 24 layers. Include both the gate and up projection and the down projection. This covers 24,461,180,928 scalars.
+2. Take the first and last question in each event and order from the [earlier practice comparison](machine-practice.md), plus the shortest and longest token sequences. All six previous answer scores must match on all 28 prompts.
+
+The [GPT-OSS inference path](../src/nanollm/workshop/direct_gpt.py) decodes groups of 16 experts once per layer and reuses them across batches. It checks each new set of expert matrices against the original streaming operation on its first input. The prompt and readout batch sizes are four and eight. Keep the last, adapted layer in memory, sharing the other layers’ outputs across all ten players per task. With four bid prompts we duplicate the questions to fill the last batch. Extra rows have no vote.
+
+### Reproduce the predictions
+
+Supply the verified Event Prompts tables at `artifacts/experiments/event-prompts`, the four task adapter archives at their matching paths in `artifacts/experiments` and the pinned base checkpoints under `CHECKPOINTS`. Or point `--models` at the parent of the original three training folders `inspection-players`, `support-players` and `sign-players`, and `--preserve` at the exported `preserve-players`. The [runner](../scripts/workshop/direct_players.py) verifies the individual adapters against the training receipts. A source checkout needs the matching support fit report.
+
+In a new run use fresh output directories. The `record` commands write new reports in `reports/`. Keep previously published copies separately when regenerating them. Use `verify` with existing reports.
+
+```sh
+python scripts/workshop/inkling_compact.py record --checkpoints "$CHECKPOINTS"
+python scripts/workshop/inkling_compact.py verify --checkpoints "$CHECKPOINTS"
+fit=$(python -c 'from atompile.direct_players import FIT, digest; print(digest(FIT))')
+proof=$(python -c 'from atompile.direct_players import PROOF, digest; print(digest(PROOF))')
+
+runner=scripts/workshop/direct_players.py
+for step in inputs first repeat record verify
+do
+    python "$runner" gpt-oss "$step" --fit "$fit" --checkpoints "$CHECKPOINTS" --root runs/direct-gpt
+done
+for step in inputs first repeat record verify
+do
+    python "$runner" inkling "$step" --proof "$proof" --checkpoints "$CHECKPOINTS" --root runs/direct-inkling
+done
+```
+
+Use `--count 1` with `first` or `repeat` to finish one more block before stopping. A subsequent run verifies previously recorded blocks against the model, code and token checks. The second traversal reverses the block and player orders. For each block it must reproduce the SHA-256 of the complete float32 score matrix. The per-block timings include the body, projections and transfer of scores. They exclude checkpoint verification, setup, prompt encoding and storage. Both runs use the same Spark.
+
+### What is retained?
+
+The [archive reader](../src/atompile/direct_players.py) recovers individual responses, votes and legal start masks. Inspect Test has 98,304 choices, with 128 possible scores each. It retains the winner and runner-up among the original passes and the unrestricted winner for every move, along with those three scores. You can audit how often the legality check changed an action. Recomputing the full distribution over starts requires the checkpoint. The other eight events keep all their decision logits, including the losing options.
+
+A complete synthetic trial on the Spark checked both traversal orders with the released prompts. It reconstructed all 117,312 GPT-OSS response rows, including votes, and 9,024 Inkling responses. These counts test the archive format. They provide no evidence of model quality.
