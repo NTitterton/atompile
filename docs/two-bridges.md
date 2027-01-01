@@ -212,7 +212,7 @@ Use `record` before `verify` for a fresh run. Both passes must give the same sav
 
 ## Explore the two-bridge designs
 
-The table reader is ready. The release needs the final rankings, simultaneous measurements and force records.
+[Bridge Search on Hugging Face](https://huggingface.co/datasets/nicktitterton/atompile/tree/bridge-search) contains all 2,424,022 programs and their supporting tables. The checked manifest SHA-256 is [`5f5df914aadff3c3a5b47efd33b397eb7c335812d164634a3eb76b7c90a0d132`](https://huggingface.co/datasets/nicktitterton/atompile/blob/a767ff1f28ec86607392efecdb2b1390a413c6b6/manifest.json). The complete download includes answers. Use individual program splits to keep outcomes separate.
 
 The [portable reader](../src/atompile/bridge_drawings.py) addresses a drawing by the number of carbons removed and its zero-based index within that budget. The eight stored bytes describe **six removals and two restorations**. The restoration IDs start at zero. The gear ID `b24-0000000` means the first program in the 24-carbon group. A program can satisfy the path rules and still fail balance or hydrogen clearance.
 

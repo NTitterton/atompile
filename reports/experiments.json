@@ -74,6 +74,12 @@
       "files": 42,
       "bytes": 5970988
     },
+    "bridge-search": {
+      "kind": "dataset",
+      "sha256": "5f5df914aadff3c3a5b47efd33b397eb7c335812d164634a3eb76b7c90a0d132",
+      "files": 36,
+      "bytes": 8276907
+    },
     "startup-readings": {
       "kind": "dataset",
       "sha256": "f9890b63b827dce25eaee15d93a295456d71735aba4a92fd48cf67a4ebcc5d39",
@@ -642,6 +648,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 6120,
-  "bytes": 21149990567
+  "files": 6156,
+  "bytes": 21158267474
 }

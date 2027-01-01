@@ -30,6 +30,7 @@ SUPPLEMENTS = (
     "preserve-repairs",
     "event-prompts",
     "support-repairs",
+    "bridge-search",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",

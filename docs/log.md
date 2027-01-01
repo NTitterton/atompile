@@ -6523,3 +6523,7 @@ The [reader](../scripts/workshop/model_board.py) replays the nine event scores f
 ## 2027-01-01 · Check the evolved supports on all eight signed loads
 
 Both traversals reproduced 168 stored states and an independent calculation recovered all 28 ticket scores. [Every nominee](evolving-paths.md#did-the-evolving-wheels-pass-the-force-test) missed both signs on diameter 2–6. Self-play passed 21/32 tests versus 24/32 for the spring rule. Three starts shared the same two drawings and the same lost check. The wheel with the smallest miss reached 40.452 millidegrees.
+
+## 2027-01-01 · Rebuild a two-bridge wheel from Hugging Face
+
+[Bridge Search](https://huggingface.co/datasets/nicktitterton/atompile/tree/bridge-search) includes all 2,424,022 edit programs. An anonymous check recovered the two public snapshots, reconstructed sample gears and reproduced the table audit for all 13 force nominees. With these tables the research index now covers 76 datasets and 27 model releases.

@@ -6595,6 +6595,149 @@ def support_repairs(folder, reports, record, receipt):
         raise ValueError("Different Support Repairs study")
 
 
+def bridge_search(folder, reports, record, receipt):
+    files = [
+        "bridge-choices.json",
+        "bridge-fit.json",
+        "bridge-game.json",
+        "bridge-interactions.json",
+        "bridge-players.json",
+        "bridge-screen.json",
+        "bridge-tokens.json",
+        "cut-recipe.json",
+        "restored-paths-list.json",
+        "rules-bridge-game.json",
+        "rules-two-bridges.json",
+        "trim-service-plan.json",
+        "two-bridges.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k: digest(reports / k)
+        for k in [
+            "bridge-logits.json.gz",
+            "bridge-rankings.json.gz",
+            "bridge-sample.json.gz",
+            "restored-paths-list.json.gz",
+            "two-bridges.json.gz",
+        ]
+    }
+    scripts = rebuild_digests("""
+        atompile.all_cuts
+        atompile.balanced_cuts
+        atompile.brake
+        atompile.bridge_choices
+        atompile.bridge_drawings
+        atompile.bridge_forces
+        atompile.bridge_game
+        atompile.bridge_replay
+        atompile.bridge_screen
+        atompile.bridge_search
+        atompile.cut_deletions
+        atompile.cut_load_test
+        atompile.cut_recipe
+        atompile.cut_replay
+        atompile.eight_signs
+        atompile.five_loads
+        atompile.four_cuts
+        atompile.gear_states
+        atompile.indexed_motion
+        atompile.limit_states
+        atompile.load_tables
+        atompile.motion_search
+        atompile.motion_trials
+        atompile.restored_paths
+        atompile.service_loads
+        atompile.sign_choices
+        atompile.sign_models
+        atompile.sign_results
+        atompile.sign_review
+        atompile.support_policy
+        atompile.support_repairs
+        atompile.tooth_launches
+        atompile.tooth_motion
+        atompile.tooth_patterns
+        atompile.tooth_recipe
+        atompile.two_bridges
+        atompile.whole_pattern
+        nanollm.workshop.body_archive
+        nanollm.workshop.body_cuts
+        nanollm.workshop.cut_archive
+        nanollm.workshop.elastic_archive
+        nanollm.workshop.five_loads
+        nanollm.workshop.four_cuts
+        nanollm.workshop.indexed_archive
+        nanollm.workshop.indexed_candidates
+        nanollm.workshop.indexed_fields
+        nanollm.workshop.indexed_motion
+        nanollm.workshop.indexed_refinement
+        nanollm.workshop.limit_rows
+        nanollm.workshop.mixed_teeth
+        nanollm.workshop.motion_search
+        nanollm.workshop.motion_trials
+        nanollm.workshop.pattern_teacher
+        nanollm.workshop.signal_rows
+        nanollm.workshop.small_rim_drive
+        nanollm.workshop.support_archive
+        nanollm.workshop.tooth_motion
+        nanollm.workshop.tooth_patterns
+    """)
+    proof = read(reports / "bridge-search-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/bridge_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/bridge-search.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong bridge-search sources or run identity")
+
+    from atompile import bridge_replay as study
+
+    d = {k: read(paths[v + ".json"]) for k, v in study.m.PLANS.items()}
+    pins = {k: sources[v + ".json"] for k, v in study.m.PLANS.items()}
+    study.require(d, pins)
+    if (
+        raw["restored-paths-list.json.gz"] != d["library"]["raw"]
+        or raw["bridge-logits.json.gz"] != d["logits"]["archive"]
+        or raw["bridge-rankings.json.gz"] != d["picks"]["archive"]
+        or raw["bridge-sample.json.gz"] != d["graded"]["archive"]
+        or raw["two-bridges.json.gz"] != d["forces"]["raw"]
+    ):
+        raise ValueError("Different raw bridge search files")
+    counts = study.dimensions(d)
+    summary = study.overview(d)
+    if (
+        proof != dict(**base, dataset=receipt["sha256"], counts=counts, **summary)
+        or summary["programs"] != 2424022
+        or sum(counts["programs"].values()) != summary["programs"]
+        or counts["loads"]["test"] != summary["directions"]
+        or counts["readouts"]["pairs"] * 6 != summary["scores"]
+        or counts["springs"]["test"] != summary["solves"]
+    ):
+        raise ValueError("Different bridge search counts")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -6613,6 +6756,7 @@ def index(root, reports):
         "preserve-repairs": read(reports / "preserve-repairs-dataset.json"),
         "event-prompts": read(reports / "event-prompts-dataset.json"),
         "support-repairs": read(reports / "support-repairs-dataset.json"),
+        "bridge-search": read(reports / "bridge-search-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -6787,6 +6931,7 @@ def index(root, reports):
     support_repairs(
         root / "support-repairs", reports, records["support-repairs"], out["support-repairs"]
     )
+    bridge_search(root / "bridge-search", reports, records["bridge-search"], out["bridge-search"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}
