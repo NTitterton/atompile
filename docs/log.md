@@ -6223,3 +6223,7 @@ The 10,859 balanced wheels all solved. The best predicted margin was −1.002238
 ## 2027-01-01 · A training set for the second bridge
 
 The two builds matched on 10,859 single-restoration drawings, split into groups of four. Of 1,686 candidate interactions, 172 are absent from these drawings. Verified the inputs and the per-seed schedules with 53 checks before fitting or opening any eight-path answers.
+
+## 2027-01-01 · Twelve wheels for the force test
+
+Repeated all 1,940 GPT-OSS scores, checked the 16 full rankings independently and ran 74 tests. Self-play and the fixed opponent selected the same first wheel. Spring refinement of 32 self-play candidates selected the local rule’s first wheel. No force results on these new nominations entered the selection.

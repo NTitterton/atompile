@@ -99,3 +99,19 @@ After [publishing the menu choices](https://github.com/NTitterton/atompile/commi
 | 10 | 335 | −1.75654 |
 
 The [compressed records](../reports/restored-paths-list.json.gz) keep every failed balance check. All rows use the same driver and the same pair mass. Restoring a longer path requires a correspondingly larger cut.
+
+## Which drawings go to the force field?
+
+The [16 selectors](../reports/restored-paths-choices.json) named eight distinct first choices. Including the four-choice and refinement budgets gives **12 distinct drawings**. The same 1,940 GPU logits repeated on the reverse traversal. A second implementation recovered all 16 complete rankings from the published scores.
+
+| One choice | Five cuts | Restore | Estimated worst margin, millidegrees |
+| --- | --- | ---: | ---: |
+| Self-play | 8, 9, 10, 15, 19 | 8 | −2.46522 |
+| Fixed opponent | 8, 9, 10, 15, 19 | 8 | −2.46522 |
+| Supervision | 9, 10, 15, 17, 19 | 44 | −2.40833 |
+| Original model | 7, 11, 13, 15, 19 | 38 | −2.95902 |
+| Local rule | 9, 10, 15, 18, 19 | 13 | −1.14511 |
+| Unrounded local rule | 4, 10, 15, 16, 18 | 13 | −1.65952 |
+| Full spring search | 0, 4, 10, 15, 18 | 13 | −1.00224 |
+
+The restoration column uses a separate numbering scheme from the cuts. The spring model prefers the second self-play nomination to the first. That second proposal is the local rule’s first choice. Within a budget of 32, the local and unrounded rules both recovered the full spring search winner, at ranks 25 and 12 respectively. The independent tests will include the cut sets that the spring comparison disfavored.
