@@ -6491,3 +6491,7 @@ Among 16 candidates at 121,998.151 Da, `restore-00-03-04-10-15-41` led the signe
 ## 2027-01-01 · Reconstruct the Support Repairs dataset before release
 
 The Spark rebuilt 34,319 programs, including 10,859 eligible wheels. It checked 1,280 rotated questions, 243,200 model readouts, 4,960 decisions and 224 signed force tests on 28 distinct wheels. Both archive audits matched. The 42 files occupy 5,970,988 bytes. The focused tests passed 178 checks with one awaiting the model replay.
+
+## 2027-01-01 · Release Support Repairs and replay the public tables
+
+The [research branch](https://huggingface.co/datasets/nicktitterton/atompile/tree/support-repairs) includes 21 table splits. The Spark retrieved questions and geometry separately without a token, checked all 1,280 prompts, then reloaded the full set and reproduced the summary. The updated index verifies 6,120 files. All 207 available checks passed with one awaiting the adapter replay. The pinned release and earlier experiments are unchanged.

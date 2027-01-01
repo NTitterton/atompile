@@ -29,6 +29,7 @@ SUPPLEMENTS = (
     "bevel-control",
     "preserve-repairs",
     "event-prompts",
+    "support-repairs",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",

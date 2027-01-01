@@ -158,7 +158,7 @@ Also count how often we could have brought both wheels within the twist limits a
 
 ## Rebuild the repaired gears
 
-The table builder and reader are ready. The release needs both signed load studies and the graded model choices.
+[Support Repairs on Hugging Face](https://huggingface.co/datasets/nicktitterton/atompile/tree/support-repairs) contains the menus, policies, results and atom reconstruction tables. The exact reproduction archive has manifest SHA-256 [`e5b462406809b4c6fa32050fd4b6460d567adc84c97dc56cb1a1a41e81e90817`](https://huggingface.co/datasets/nicktitterton/atompile/blob/5af6c93a69e37dfb840282bf029d3e1a416b7df9/manifest.json). The branch adds a notice and an updated card. The data tables are identical. Keep the five-cut search separate from the paired holdout. The full archive contains both training and evaluation outcomes.
 
 **Use the smallest set that answers the question.** The [reader](../src/atompile/support_repairs.py) uses NumPy and PyArrow. The checks below need neither a simulator nor a model checkpoint. They use the current checkout.
 
@@ -175,7 +175,7 @@ The table builder and reader are ready. The release needs both signed load studi
 
 The training and test split for the repair task is by the presence of path 15 among the five cuts. **The full search includes held-out drawings.** Use only training inputs and training targets to learn on the matched task. Keep both sides and all rotations of a pair together. Within a program the first five indices address the 20 possible cuts. The last index addresses the separate list of 77 restorations.
 
-After publication, request the four geometry tables.
+To rebuild a wheel, request the four geometry tables.
 
 ```sh
 export PYTHONPATH=src
