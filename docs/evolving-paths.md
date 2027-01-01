@@ -217,3 +217,22 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -c 'from atompile import carbon_
 ```
 
 The [audit](../src/atompile/lineage_replay.py) walks the recorded actions, checks the first-round commitments, recomputes the beam and the finalist selections, verifies old controls and grades the signed records. It uses the reported work bounds, stiffnesses and force traces as observations. The [builder](../src/nanollm/workshop/lineage_archive.py) checks them against the original receipts. To repeat the actual simulations use the study procedure above.
+
+## Did the evolving wheels pass the force test?
+
+**No. All ten wheels failed both signs on diameter 2–6.** The other three diameters gave 17, 17 and 12 passes out of 20 each. At 121,998.151 Da, even the only spring winner bent too far. Wheel `grown-019` had an estimated twist of 39.98662 millidegrees on 26+. The atomic force test gave 40.81480, outside the 20–40 range. Its opposite sign gave 40.79788. It returned successfully after all eight loads.
+
+The [results](../reports/evolving-paths.json) count one nomination per starting wheel. Each start gives a nominee eight signed tests. The last column compares the four nominees with the four original wheels, which passed 22 of 32 tests.
+
+| How the wheel was selected | Start 1 | Start 2 | Start 3 | Start 4 | Total | Change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Guided search, spring margin or fixed opponent | 6 | 6 | 6 | 6 | **24** | +2 |
+| Self-play or supervised | 5 | 5 | 5 | 6 | **21** | −1 |
+| Shuffled search | 3 | 5 | 6 | 4 | 18 | −4 |
+| Frozen GPT-OSS | 5 | 0 | 6 | 4 | 15 | −7 |
+
+Self-play missed its primary goal. It selected `grown-003` three times, and all three lost the same 37+ test relative to `grown-019`. These three losses represent **one distinct comparison**. On the last start, `grown-040` and `grown-033` passed the same six tests. Supervision alone produced the same choices as self-play on the first three starts and picked `grown-033` on the last.
+
+A different drawing came closest. The shuffled search and the base model both nominated `grown-032` from start 3. Its largest twist was **40.45207 millidegrees**. That is the smallest miss among the wheels with six passes and eight returns. [Light Drive](light-drive.md) takes the winner of that ranking into the motion test, even when the static target remains out of reach.
+
+Across 80 distinct signed tests, 46 passed, 20 returned after twisting too far, six valid loads failed the return requirement and eight lacked a valid loaded angle. All eight invalid outcomes were on `grown-038`. The spring filter predicted 55 passes, including 11 misses. It rejected two that passed. Both traversals on the Spark agreed on all [168 stored states](../reports/evolving-paths.json.gz). A separate check recovered the 80 grades and the outcomes of all 28 nominations.

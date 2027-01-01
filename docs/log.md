@@ -6519,3 +6519,7 @@ The [gallery](../site/README.md#six-cuts-two-bridges) compares all 30 nomination
 ## 2027-01-01 · Check the paired comparisons before scoring the players
 
 The [reader](../scripts/workshop/model_board.py) replays the nine event scores for each submission and matches choices by the same starting drawing. On the two design tasks it records how often each player alone found a passing launch. A browser rehearsal used test values, checked 392 paired comparisons at 12 widths, and read the exports back. No experimental scores appear in this rehearsal.
+
+## 2027-01-01 · Check the evolved supports on all eight signed loads
+
+Both traversals reproduced 168 stored states and an independent calculation recovered all 28 ticket scores. [Every nominee](evolving-paths.md#did-the-evolving-wheels-pass-the-force-test) missed both signs on diameter 2–6. Self-play passed 21/32 tests versus 24/32 for the spring rule. Three starts shared the same two drawings and the same lost check. The wheel with the smallest miss reached 40.452 millidegrees.

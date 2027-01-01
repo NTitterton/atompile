@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**Ten evolved wheels failed in the same place.** All ten [missed both loads across rim points 2 and 6](docs/evolving-paths.md#did-the-evolving-wheels-pass-the-force-test). The closest wheel peaked at 40.452 millidegrees, above the ceiling of 40. Across four starts, self-play picked wheels that passed 21 of 32 signed tests. Ranking by the spring estimate achieved 24. The same two drawings account for all three losses.
+
 **A wheel can pass more tests and fail more severely.** At the [lightest two-bridge setting](docs/two-bridges.md#did-any-of-the-two-bridge-wheels-qualify), self-play’s first proposal passed 5/8 and twisted as far as 56.636 millidegrees. Checking eight shortlisted drawings led to a wheel that passed 4/8, peaked at 40.989 and returned safely every time. Both missed the 40 millidegree ceiling.
 
 **Changing the load model changed 35 individual answers.** On [16 repaired wheels](docs/paired-supports.md#did-any-repaired-wheel-pass-the-eight-force-tests), 25 of 128 signed tests fell inside the estimated twist band. The force-field calculation passed all 25 and another 35. No wheel passed all eight. Every design rule scored 14/32 on its own four choices.
