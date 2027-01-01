@@ -6531,3 +6531,7 @@ Both traversals reproduced 168 stored states and an independent calculation reco
 ## 2027-01-01 · Register the Evolving Paths entry before the drive test
 
 Among 10 candidates at 121,998.151 Da, `grown-032` led the signed test ranking with 6 of eight directions passing. Four wheels tied on passes and returns. The smallest miss was 0.45207 millidegrees on 26+. It remains a failure on the static criterion even if this gear completes every launch.
+
+## 2027-01-01 · Reconstruct a wheel from its carbon exchanges
+
+[Carbon Lineages](evolving-paths.md#retrace-an-exchange) includes every visit by both searches. The Spark replayed the beam and ticket choices and recovered the force test grades twice. Both checks found 2,447 distinct descendants, 43 finalists and 10 wheels with force tests.
