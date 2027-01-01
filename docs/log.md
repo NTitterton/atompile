@@ -6251,3 +6251,7 @@ On the Spark, 69 tests passed. An offline browser exported every one of the 640 
 The [Event Results reader](direct-events.md#compare-single-answers) compares two designers on exactly the same drafts. Its score table retains each task’s original units. The answer table includes the exact JSON replies, the launch masks for the chosen repairs and the failed starts caught by the inspector. A three-way vote can be reconstructed from the individual seeds.
 
 On the Spark, 76 tests passed and one awaits both published submissions. A separate exercise filled all 126,336 response slots with synthetic answers, audited 126 score rows and checked 27,072 votes. The exercise used the real public prompts and synthetic outcomes. It measures no model’s performance.
+
+## 2027-01-01 · One reconstruction routine for single and double repairs
+
+The [offline gallery](../site/README.md) now uses the same site indexing, cap placement and bond order for one or two restorations. The show-edits control hides the two marker layers immediately on click. All 640 original drawings exported with their original atom and bond digests in the browser. The gallery passed 69 targeted tests and opened offline with both WebGL and the canvas fallback. Work on the two-restoration comparison continues separately.

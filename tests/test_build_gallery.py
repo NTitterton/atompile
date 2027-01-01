@@ -71,10 +71,14 @@ def test_release(tmp_path, monkeypatch):
         assert b"repairs.html" in z.read("START.txt")
         choices = z.read("repairs.html")
         assert b'src="supports.js"' in choices and b'src="restore.js"' in choices
-        assert choices.index(b"supports.js") < choices.index(b"restore.js")
+        assert (
+            choices.index(b"supports.js")
+            < choices.index(b"carbon.js")
+            < choices.index(b"restore.js")
+        )
         assert b"blob/v1.0.0/reports/paired-supports.json" in choices
         assert z.read("supports.js") == site.source("site/supports.js")
-        assert b"blob/v1.0.0/third_party" in z.read("restore.js")
+        assert b"blob/v1.0.0/third_party" in z.read("carbon.js")
         assert b"returns.html" in z.read("START.txt")
         returned = z.read("returns.html")
         assert b'src="released.js"' in returned and b'src="returns.js"' in returned

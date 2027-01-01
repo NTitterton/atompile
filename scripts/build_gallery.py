@@ -33,6 +33,7 @@ ASSETS = (
     "site/mounts.js",
     "site/mounts.css",
     "site/fixtures.js",
+    "site/carbon.js",
     "site/restore.js",
     "site/restore.css",
     "site/supports.js",
@@ -213,7 +214,7 @@ def build(ref="main"):
             todo.update(linked)
         else:
             data = source(key)
-            if key in ("site/workshop.js", "site/alignment.js", "site/cuts.js", "site/restore.js"):
+            if key in ("site/workshop.js", "site/alignment.js", "site/cuts.js", "site/carbon.js"):
                 data = data.replace(b"/blob/main/", f"/blob/{ref}/".encode())
         entries[destination(key)] = data
     if set(entries) != {destination(k) for k in (*PAGES, *ASSETS)}:
