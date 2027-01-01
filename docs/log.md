@@ -6675,3 +6675,7 @@ Two direct traversals on the Spark agreed on 4,096 starts each. Both primary edi
 ## 2027-01-01 · Every split wheel matches the original atom builder
 
 Compared 38,994,972 follower atoms, 57,680,760 bonds, cap counts and center shifts on the Spark in two orders. Reconstructed 4,760 visits after a Parquet round trip, regraded the 40 historical signed attempts and recovered 64 parent launch records. One fresh native integration exactly matched its stored trajectory. The focused suite passed 55 tests with two pending complete reports.
+
+## 2027-01-01 · Run the All Cuts nominee under feedback
+
+The [selected All Cuts wheel](../reports/light-drive-cuts.json) passed 6 of eight static tests. Of 32 signed cold starts, 32 passed the first interval and 32 passed all three on both integration grids. The grids disagreed on 0 starts. The 2–6 diameter returned to its starting position but twisted 40.30639 and 40.29562 millidegrees under opposite loads, just beyond the 40 limit. All 192 intervals were reconstructed. One fresh forward trajectory reproduced all 403,200 steps on the Spark.

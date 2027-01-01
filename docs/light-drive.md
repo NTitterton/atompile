@@ -88,6 +88,7 @@ A successful start must pass at both integration steps. The first column of moti
 | [Paired Supports](../reports/light-drive-paired.json) | 4/8 | 32/32 | 32/32 | 0 | 0.312920 | No |
 | [Two Bridges](../reports/light-drive-bridges.json) | 5/8 | 32/32 | 32/32 | 0 | 0.312922 | No |
 | [Evolving Paths](../reports/light-drive-evolved.json) | 6/8 | 32/32 | 31/32 | 0 | 0.303214 | No |
+| [All Cuts](../reports/light-drive-cuts.json) | 6/8 | 32/32 | 32/32 | 0 | 0.312825 | No |
 
 **One launch only failed after 1,344 ps.** Look at [grown-032](../reports/light-drive-evolved.json.gz), opening 1, forward. Its follower averaged 92.82% of target speed over the third interval. Over the last half of that interval it managed 89.9185% at 5 fs and 89.9190% at 1.25 fs. Both fall just below the 90% minimum. Neither the average over that interval nor the first two intervals would have caught this. The full trajectory earns zero work under the scoring rule.
 
