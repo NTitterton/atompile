@@ -6507,3 +6507,7 @@ The [selected Restored Paths wheel](../reports/light-drive-restored.json) passed
 ## 2027-01-01 · Register the Two Bridges entry before the drive test
 
 Among 5 candidates at 121,998.151 Da, `b24-1395407` led the signed test ranking with 5 of eight directions passing. The strain energy rule picked this program. Its seven safe returns broke a tie with the trained designers’ first proposal, which had six. One load was unresolved and two exceeded the twist limit.
+
+## 2027-01-01 · Package all two-bridge programs and measured subsets
+
+Both Spark audits reconstructed 2,424,022 programs, 4,709 individual and paired estimates, 193,344 learned scores, 3,164 full spring solves and 104 signed force tests. All 36 files occupy 8,276,907 bytes. A short program entry records the paths. The archive includes the original reference parts for rebuilding the geometries. The 106 available tests passed with one awaiting the adapter release.
