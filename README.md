@@ -18,6 +18,8 @@ In a checkout or a fresh build, [find the only cut that passed all eight loads](
 
 [Repair a gear in 128 tests](site/README.md#one-more-start) or watch how eleven teams tackle the same 2,048 drawings. Save your play log, an image or the atoms of the edited wheel.
 
+[Change the brake on four wheels](site/README.md#under-load) and see which starts survive. Compare the tooth tips atom by atom and download all 5,120 measurements.
+
 [Play Two Cuts](site/README.md#two-cuts-five-brakes) in a local checkout or a fresh gallery build. Choose the tip atoms on two teeth, compare 16 openings and export your answers for the [Two Cuts validator](examples/benchmark/README.md#two-cuts). The editor is a later addition to the 1.0 gallery.
 
 [Download AtomBench](https://github.com/NTitterton/atompile/releases/download/v1.0.0/atombench.pyz) or build it with the first command below. With Python 3.11–3.13 and the standard library you can read a question, score a recorded player and verify the archive.

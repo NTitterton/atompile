@@ -54,6 +54,9 @@ ASSETS = (
     "site/teeth.css",
     "site/teeth.js",
     "site/carve.js",
+    "site/braking.js",
+    "site/brakes.js",
+    "site/brakes.css",
     "site/sweep.js",
     "site/sweeps.js",
     "site/sweep.css",
@@ -69,6 +72,7 @@ PAGES = (
     "site/returns.html",
     "site/mounts.html",
     "site/two-cuts.html",
+    "site/cold-loads.html",
     "site/one-sweep.html",
     "site/repairs.html",
     "site/bridges.html",
@@ -141,6 +145,9 @@ Save drawing exports the selected pair. Show original only changes the view.
 
 From AtomBench, open one-sweep.html to repair a gear within 128 tests.
 Compare your play log with eleven saved teams. Save an image or all atoms.
+In cold-loads.html, compare four equal-mass wheels as the brake changes.
+Select a start to see both time steps, inspect the changed atoms on a tooth
+and save the positions, bonds or all 5,120 measurements.
 From AtomBench, open two-cuts.html. Keep one carbon pair on each of two
 teeth or choose an opening to inspect. Save answers before closing. The
 command-line scorer takes full JSONL submissions for one role at a time.

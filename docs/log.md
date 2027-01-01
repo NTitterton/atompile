@@ -6799,3 +6799,7 @@ Verified [Split Gears](https://huggingface.co/datasets/nicktitterton/atompile/tr
 ## 2027-01-01 · Trace the split wheel from the parent to a measured start
 
 [Two cuts, one bridge](../site/README.md#two-cuts-one-bridge) links 4,760 proposals to 3,864 different carbon layouts. The offline viewer reconstructs the exact atoms, bonds and cap positions from each branch. It displays the spring estimates separately from the 232 signed loads and the measured cold starts. The browser checks cover all visits, each nominee and all 384 late speed values in both rendering modes. Two [image exports](../examples/assembly/split-e5fe5d9e31f1.png) at the initial view matched byte for byte.
+
+## 2027-01-01 · See how the choice of wheel changes with the load
+
+[Under load](../site/README.md#under-load) follows the same 128 starts under five brakes on four wheels. The new page pairs each view of the teeth with the 5 and 1.25 fs measurements at that opening. You can inspect a missed start, save the nominal geometry and export all 5,120 readings. The offline browser checks read back the values and exports with and without WebGL.

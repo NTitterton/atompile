@@ -2,6 +2,8 @@
 
 [Cold Ring](cold-ring.md#does-the-120th-start-survive-direct-contacts) found a wheel that launched 120 of 128 times at 925 pN nm. The earlier winner launched 119 times there, yet only **71** of those starts passed [across five loads](cut-loads.md#which-gear-kept-working-at-every-load). Even a wheel with the same cut at every tooth kept **81**. This raises a practical question. If the load can change after the gear is installed, which tooth pattern should we choose?
 
+[Inspect the four wheels](../site/README.md#under-load) in an offline browser. Follow one opening across all five loads, compare the atoms at the tip and export the measurements.
+
 ## Decide before looking at the four other brakes
 
 Keep the [two finalists](../configs/cold-loads.json) and the existing controls. Each pair weighs 115,570.736 Da. The shaft spacing is 81.5 Å and the axial offset is −5.75 Å. The driver is fixed.

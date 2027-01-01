@@ -58,7 +58,7 @@ def test_release(tmp_path, monkeypatch):
         assert z.read("repairs.js") == site.source("site/repairs.js")
         assert b'src="repairs.js"' in z.read("index.html")
         assert b"blob/v1.0.0/docs/trim-exchange.md" in z.read("index.html")
-        assert len(site.PAGES) == 32
+        assert len(site.PAGES) == 33
         assert b'href="returns.html"' in landing and b"released.js" not in landing
         assert b'href="mounts.html"' in landing and b"fixtures.js" not in landing
         assert b"mounts.html" in z.read("START.txt")
@@ -79,6 +79,18 @@ def test_release(tmp_path, monkeypatch):
         assert b"blob/v1.0.0/reports/paired-supports.json" in choices
         assert z.read("supports.js") == site.source("site/supports.js")
         assert b"blob/v1.0.0/third_party" in z.read("carbon.js")
+        assert b'href="cold-loads.html"' in landing and b"braking.js" not in landing
+        assert b"cold-loads.html" in z.read("START.txt")
+        cold = z.read("cold-loads.html")
+        assert (
+            cold.index(b"blanks.js")
+            < cold.index(b"carve.js")
+            < cold.index(b"braking.js")
+            < cold.index(b"brakes.js")
+        )
+        assert b"blob/v1.0.0/reports/gallery-cold-loads.json" in cold
+        assert z.read("braking.js") == site.source("site/braking.js")
+        assert b"braking.js" not in z.read("two-cuts.html")
         assert b'href="one-sweep.html"' in landing and b"sweeps.js" not in landing
         assert b"one-sweep.html" in z.read("START.txt")
         sweep = z.read("one-sweep.html")

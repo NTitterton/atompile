@@ -41,6 +41,23 @@ python scripts/workshop/gallery_sweep.py --verify
 python scripts/check_gallery_sweep.py
 ```
 
+## Under load
+
+Open [cold-loads.html](cold-loads.html) from a local checkout or a fresh build. Which wheel would you install if you could set the brake yourself? What if the load changes while you are away?
+
+1. Start with **Cold** and **Previous** at opening 7. Select **925**. Cold launches in reverse from rest with torque control. Previous misses the clearance limit. Change to **650**. Cold now passes on only one time step, so the start earns no credit.
+2. Click a green digit to see the changed carbon pair. Switch wheels to compare the two tips at the same angle. **Image** saves the current view. **XYZ** and **Bonds** give the full pair in its initial pose, before settling.
+3. Choose **All 128**. Compare Cold with **Uniform** and alternate between **925** and **All five brakes**. Cold leads 120 to 111 at one setting. Uniform leads 81 to 78 when the same start has to pass all ten tests. Select any square to inspect the two step sizes.
+
+The [experiment](../docs/cold-loads.md) counts each combination of opening, direction, motor and initial speed separately. A half mark means one of the two step sizes failed. The [data file](../reports/gallery-cold-loads.json) covers all four wheels. Export **All 5,120 readings** to count the passes yourself. These are rigid contact simulations at five discrete settings.
+
+To check the stored page against the source measurements and exercise the controls in an offline browser, run these from the repository root.
+
+```sh
+python scripts/workshop/gallery_cold_loads.py --source 27bc2871c81803af0228690db42b66cfee1cdef728b65aa63d735a60494b3286 --verify
+python scripts/check_gallery_cold_loads.py
+```
+
 ## Two cuts, five brakes
 
 Choose **Play Two Cuts** in the AtomBench section of the gallery or open [two-cuts.html](two-cuts.html) in a local checkout. Both players see the same 16-tooth pattern with two blanks. Try the first random drawing, `331122120X103Y13`.
@@ -235,7 +252,7 @@ For the contact gallery, compare the ZIP to its [published checksum](https://git
 
 To verify the original alignment preview, use the [published checksum](https://github.com/NTitterton/atompile/releases/download/gallery-20261231/SHA256SUMS). To reproduce it from source, use the [exact checkout](https://github.com/NTitterton/atompile/tree/3e62e47c40ef517032b363c55b2df6c59d341eb4) and pass `--revision 3e62e47c40ef517032b363c55b2df6c59d341eb4` to both commands.
 
-The [packager](../scripts/build_gallery.py) includes the main gallery, Two Cuts, the alignment, displacement, chain, release, shaft, repair, two-bridge, carbon lineage and split path comparisons, 20 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py`, `python scripts/check_deflection.py`, `python scripts/check_cut_gallery.py`, `python scripts/check_returns.py` and `python scripts/check_mounts.py`. Run `python scripts/check_repair_pairs.py` to check the eight-carbon menus. For the Two Bridges nominees run `python scripts/check_gallery_bridges.py`. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
+The [packager](../scripts/build_gallery.py) includes the main gallery, One more start, Under load, Two Cuts, the alignment, displacement, chain, release, shaft, repair, two-bridge, carbon lineage and split path comparisons, 20 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py`, `python scripts/check_deflection.py`, `python scripts/check_cut_gallery.py`, `python scripts/check_returns.py` and `python scripts/check_mounts.py`. Run `python scripts/check_repair_pairs.py` to check the eight-carbon menus. For the Two Bridges nominees run `python scripts/check_gallery_bridges.py`. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
 
 ## Rebuild the drawings
 

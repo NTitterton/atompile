@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Which wheel keeps turning? · nanoLLM</title>
+  <meta name="description" content="Inspect atom-by-atom changes in four wheels of equal mass. Compare their 128 starts at five brake settings and two time steps.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="alignment.css">
+  <link rel="stylesheet" href="brakes.css">
+  <script defer src="machines.js"></script>
+  <script defer src="repairs.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="blanks.js"></script>
+  <script defer src="carve.js"></script>
+  <script defer src="braking.js"></script>
+  <script defer src="brakes.js"></script>
+</head>
+<body>
+  <a class="skip" href="#experiment">Skip to the experiment</a>
+  <div hidden>
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="resetIcon" viewBox="0 0 24 24"><path d="m8 10-5 0V5m.3 5A9 9 0 1 1 4 16"/></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 16c-4-.7-6-2-6-4 0-2.6 4.5-5 10-5s10 2.4 10 5-4.5 5-10 5m3-3-3 3 3 3"/><circle cx="12" cy="7" r="2.4" fill="currentColor"/></symbol>
+      <symbol id="mark" viewBox="0 0 36 36">
+        <g fill="currentColor" stroke="none">
+          <circle cx="18" cy="18" r="5.6"/>
+          <circle cx="18" cy="4.8" r="4.1"/><circle cx="18" cy="31.2" r="4.1"/>
+          <circle cx="6.57" cy="11.4" r="4.1"/><circle cx="29.43" cy="11.4" r="4.1"/>
+          <circle cx="6.57" cy="24.6" r="4.1"/><circle cx="29.43" cy="24.6" r="4.1"/>
+        </g>
+        <path d="M18 5v26M6.57 11.4l22.86 13.2M6.57 24.6l22.86-13.2" stroke-width="2.6"/>
+      </symbol>
+    </svg>
+  </div>
+  <header class="page cap">
+    <a href="index.html" class="brand" aria-label="nanoLLM home"><svg aria-hidden="true"><use href="#mark"/></svg>nanoLLM</a>
+    <a href="index.html#cold-loads" class="return"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg>Gallery</a>
+  </header>
+  <main class="page" id="experiment">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><i></i>Gear trials · Four wheels</p>
+        <h1>Under <em>load.</em></h1>
+      </div>
+      <p>Change a few atoms at the tips of the teeth. Does the wheel that starts most often at one brake setting still win across all five?</p>
+    </div>
+    <noscript>Read the <a href="../docs/cold-loads.md">five-load study</a> or enable JavaScript to compare the gears.</noscript>
+    <p id="problem" hidden role="alert"></p>
+    <div id="lab" hidden>
+      <div id="fleet" role="group" aria-label="Choose a wheel. Counts out of 128 starts."></div>
+      <div class="bench">
+        <figure>
+          <div class="plate">
+            <div class="frame" id="wheel" tabindex="0" role="group" aria-label="Inspect the gear pair" aria-describedby="help"></div>
+            <div class="tabs" id="views" role="group" aria-label="Camera view">
+              <button aria-pressed="true" id="pair">Pair</button>
+              <button aria-pressed="false" id="face">Wheel</button>
+              <button aria-pressed="false" id="mesh">Contact</button>
+              <button aria-pressed="false" id="tip">Tip</button>
+            </div>
+            <div class="ruler" id="brakeRuler"><span id="unit"></span></div>
+            <div class="tabs" id="zoom">
+              <button id="out" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+              <button id="in" aria-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              <button id="home" aria-label="Reset camera"><svg aria-hidden="true"><use href="#resetIcon"/></svg></button>
+            </div>
+          </div>
+          <figcaption>
+            <span id="caption"></span>
+            <span id="help"><svg aria-hidden="true"><use href="#orbit"/></svg>Drag or use arrows</span>
+          </figcaption>
+          <div class="cuts">
+            <div class="row"><h3>Tooth by tooth</h3><span id="changed"></span></div>
+            <div id="pattern" role="group" aria-label="Inspect a tooth from 0 to 15"></div>
+            <p class="small" id="tipLabel"></p>
+          </div>
+        </figure>
+        <section class="dial" aria-labelledby="title">
+          <div class="row">
+            <h2 id="title">One start</h2>
+            <a class="jump" href="#map">All 128 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <div class="row choice">
+            <label for="compare">Compare with</label>
+            <select id="compare"></select>
+          </div>
+          <div class="row move">
+            <button id="back" aria-label="Previous opening"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <label for="opening">Opening <output id="number" for="opening"></output></label>
+            <input id="opening" type="range" min="0" max="15" value="7" step="1">
+            <button id="next" aria-label="Next opening"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <div class="drive">
+            <label>Motor<select id="motor"><option value="torque">Torque</option><option value="speed">Speed</option></select></label>
+            <label>Start<select id="initial"><option value="cold">At rest</option><option value="moving">Rolling</option></select></label>
+            <label>Direction<select id="direction"><option value="reverse">Reverse</option><option value="forward">Forward</option></select></label>
+          </div>
+          <div class="row bandTop"><strong>Brake <small>pN nm</small></strong><span id="pairLegend"></span></div>
+          <div role="group" id="loadSet" aria-label="Choose a nominal brake torque in pN nm"></div>
+          <div class="row both"><span id="startStatus" role="status"></span><span class="key">✓ Both steps</span></div>
+          <table id="stepTable">
+            <caption class="offscreen">Outcome of the selected start at each integration step</caption>
+            <thead><tr><th scope="col">Step</th><th scope="col" id="whoA"></th><th scope="col" id="whoB"></th></tr></thead>
+            <tbody id="detailRows"></tbody>
+          </table>
+          <p class="small" id="reading"></p>
+        </section>
+      </div>
+      <div class="exports">
+        <div>
+          <strong>Save this view</strong>
+          <p class="small">The nominal pose before seating, with 13,880 atoms and a mass of 115,570.736 Da.</p>
+        </div>
+        <div class="files">
+          <button id="png"><svg aria-hidden="true"><use href="#save"/></svg>Image</button>
+          <button id="xyz"><svg aria-hidden="true"><use href="#save"/></svg>XYZ</button>
+          <button id="json"><svg aria-hidden="true"><use href="#save"/></svg>Bonds</button>
+        </div>
+        <p class="small" id="notice" role="status"></p>
+      </div>
+      <section id="map" aria-labelledby="matrix">
+        <div class="row mapTop">
+          <div>
+            <p class="eyebrow"><i></i>16 openings × 8 starts</p>
+            <h2 id="matrix">Which starts <em>changed?</em></h2>
+          </div>
+          <div class="scope">
+            <label for="scope">Count passes at</label>
+            <select id="scope"><option value="all">All five brakes</option></select>
+          </div>
+        </div>
+        <div class="mapKey" id="mapKey"></div>
+        <div class="gridWrap">
+          <div id="grid" role="group" aria-label="Start comparisons, grouped by motor and direction" aria-describedby="instructions"></div>
+        </div>
+        <div class="row gridBelow">
+          <p class="small" id="instructions">Choose a square to inspect that start. Use arrow keys to move. On narrow screens, scroll the grid sideways.</p>
+          <a href="#title" class="jump">Inspect start <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <p id="selected" role="status"></p>
+        <div id="ledger"></div>
+        <div class="row note">
+          <p class="small" id="common"></p>
+          <button id="csv"><svg aria-hidden="true"><use href="#save"/></svg>All 5,120 readings · CSV</button>
+        </div>
+      </section>
+      <div class="notes">
+        <div>
+          <h3>Two extra reverse starts</h3>
+          <p>Cold launched 120 times at 925 pN nm. Previous managed 119. Under torque from rest, Cold gained reverse at <button id="three">opening 3</button> and <button id="seven">opening 7</button>. It gave up forward at <button id="loss">opening 3</button>. Trace those starts at the other four settings.</p>
+          <p>These rigid gears share the same driver, core, mass and mounting. A changed digit moves a pair of carbon atoms to a different corner of the tooth. Choose a digit to see that tip. Switch wheels to inspect the same site from the same angle.</p>
+        </div>
+        <div>
+          <h3>What counts as a pass?</h3>
+          <p>Both time steps must pass the motion limits and stay within 80 eV. A split result counts as a miss. “All five” requires the same start to pass ten measurements. The viscous brake reaches its nominal torque at the target speed.</p>
+          <p>The image shows the starting alignment. All numbers come from simulated trajectories. See the <a href="../docs/cold-loads.md">experiment</a>, <a href="../reports/cold-loads.json">scores</a> and <a href="../reports/gallery-cold-loads.json">gallery checks</a>. To design your own pair of tips, try <a href="two-cuts.html">Two Cuts</a>.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="page">
+    <a href="index.html">nanoLLM</a>
+    <a href="two-cuts.html">Try two cuts <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <p>Adapted from Tom Moore’s <a href="../NOTICE.md">Diamond Machine Parts</a>. Edits © Nick Titterton, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </footer>
+</body>
+</html>
