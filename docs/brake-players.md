@@ -164,3 +164,7 @@ On the 1,920 practice drawings, changing the cuts could change pass or fail on 7
 ## Train a pair of players without a checkpoint
 
 [Play Two Cuts in PettingZoo](../examples/benchmark/README.md#play-two-cuts-in-pettingzoo) using just the 4.3 MB practice export. The default rewards average the same mixtures used for the GPT-OSS designers and inspectors. Select `opening` to see how much the wheel earned and how much a different choice could have earned on a particular challenge.
+
+## Let the designer choose every tooth
+
+[Eight Moves](eight-moves.md) uses the same policies on 120 new starting drawings. After each choice, cover two different sites. Compare the completed rims with the local rule and a version in which the designer makes all eight decisions independently on the original wheel.

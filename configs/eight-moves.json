@@ -1,0 +1,99 @@
+{
+  "version": "eight-moves-1",
+  "question": "Can the Two Cuts designer improve a whole rim in eight blind moves, and does it outperform a local rule?",
+  "stage": "Decided after building the practice games and starting GPT-OSS training. Use the specified Two Cuts weights without further fitting. No measurements of the new designs enter the proposal policy.",
+  "sources": {
+    "configs/five-brake-design.json": "88e38c32909588462cb477232395b84e634227105076731ef29aa8575a393a27",
+    "configs/brake-players.json": "6ecd36b4a764da495a3e9661b96f4df727051590e43d3d14d4b6e9eb058886c1",
+    "reports/brake-drawings.json": "61abe7ecb644efef9c8f6e20e9394f69a83baaeb1a47bfbc1ad191f671ee479d",
+    "reports/brake-tasks.json": "9bcfc7ed62c7d9a0a2623472c4d3366e166bf4cb1ccb2a4fbf8b1a312a91aaa2",
+    "src/atompile/brake_design.py": "c451446024d4fd4c6acb532fc01e72f29cb040e6cd8c8f3b83d85c2ed2998976",
+    "src/atompile/brake_players.py": "6acbf7cb61d4d96c0066344ea51b1b585fa0f193aeb486ac7cf7803aa82ae3c3",
+    "src/atompile/brake_choices.py": "122d4b9c01001fcf73f7f05d899f884dea05ed61543a7c7333dede07e9e69649",
+    "src/atompile/brake_tasks.py": "fcca08b77aed477217cf32c95ca80f20e28c58827b47af64a576dc3227dbeeae",
+    "src/nanollm/workshop/brake_tokens.py": "05c54927818db2f11b317b3a1ee1dc1cb6ffe97c1915fb313ceec130090ec25f",
+    "src/nanollm/workshop/brake_fit.py": "970398e84e69703d8f6d463639cb1bb45c2ef74e14d6eefb9ddc6355f4ee5774",
+    "src/nanollm/workshop/brake_players.py": "092925674e5893cb964e65d6cce2a95061317083646606abaa0c691a07a0001a",
+    "src/atompile/brake_scores.py": "0a1a0ce6aa9d4abb413fd6e4c02f3f05917a352cdaf90c8e28a19e3b5a2f5ab2",
+    "src/nanollm/workshop/brake_fields.py": "a76591feaf10d35aacb91d67b2b4267650a438d83b037e00b9cf58c485fb2fb0",
+    "src/nanollm/workshop/brake_trials.py": "f40fd83b39e6baf184ca9e87d4ec814bdde6a1acb33f336a2bccde701c51f143",
+    "src/nanollm/workshop/brake_transfer.py": "a04f5ddec0aadf8791ba1e0e75750c5420b9d1ea525c49fbe8351305b3e23fd2",
+    "src/atompile/brake_finals.py": "ab4edb3696728c9917fa6de587beb53d333355189c0da3ce8404cab507d71f4d",
+    "src/nanollm/workshop/brake_finals.py": "be1aaf0156ede96f95200c4e01bf9db5b9981f8cb6f43cdf10cf435dcf7f031f",
+    "configs/opposite-teeth.json": "8fd140d5332039a47ca36a6f62e66fac0f8ba070546b784684a9334de241dc7f",
+    "reports/opposite-teeth-plan.json": "fead97fba7fbd8884e2ec6da6e147c87d054c90eecbcbdb8c9230d58db88079c",
+    "src/atompile/opposite_teeth.py": "a8bc7ca63e2db39d4d9a56573886a94c8e3b4b0c67e56113c9891f89bbce1323",
+    "src/nanollm/workshop/opposite_teeth.py": "235a34eae3cfcf0daa7ac168ffd760e12bc6b3f7a484c1edfbc33af69f62fb19",
+    "reports/common-gains-plan.json": "3edfb2e76745dab99575b625b5838e46edef97a8908cdbd1f660f69842c63e42"
+  },
+  "draw": {
+    "seed": 270101851,
+    "questions": 120,
+    "factors": 15,
+    "moves": 8,
+    "sites": 16,
+    "digits": "0123",
+    "cyclic_schedule": "For factor f, pair site 15 with f. For k=1 through 7, pair (f-k) mod 15 with (f+k) mod 15. Sort each pair, then take the eight cyclic orders. Use increasing f, then increasing starting offset. The same schedule goes to each policy.",
+    "sample": "Random.Random(seed).getrandbits(32), printed as 16 base-four digits. Exclude all rotations of previous drawings through Opposite Teeth including every possible completion of the reserved Two Cuts drawings. Reject imbalance, proximity to the repeating wheel (14 or more zeros in any candidate), and rotational collisions among the distinct answers possible at one pair on the original input. Check all eight pairs at once. Each accepted input excludes its 121 possible wheels across those questions for subsequent inputs.",
+    "later": "Permit repeat designs, including the reference. Never look up grades while deciding. For every frame report collisions with the initial exclusion set up to rotation and duplicates. A balance failure gets zero for that frame. It is still the input to the next decision. No retries."
+  },
+  "players": [
+    "base",
+    "supervised",
+    "fixed",
+    "league",
+    "simultaneous",
+    "local",
+    "position",
+    "constant"
+  ],
+  "model": "openai/gpt-oss-120b",
+  "seeds": [
+    27010171,
+    27010172,
+    27010173
+  ],
+  "proposal": "Fill X then Y in the current drawing. Show only the 14 other digits. Each model uses the Two Cuts prompt and action rule, including the raw base margin for base and the three-seed mean policy with base margins subtracted for adapters. Round to 12 decimal places and break ties by first action. The simultaneous control uses the league on the original drawing each time. Apply every answer, including a pair identical to the erased one. Keep the historical local, position and constant rules from the practice matrix frozen.",
+  "verification": "One group of 120 different site pairs per move and model. Share group zero. Verify all raw digit scores, every action and every resulting drawing with a second computation reversing policy and adapter execution order, and reversing final batch order without changing any input batches. No outcome files before committing the paths.",
+  "settings": {
+    "mass_mDa": 115570736,
+    "span_A": 81.5,
+    "axial_A": -5.75,
+    "loads_pN_nm": [
+      650,
+      787.5,
+      925,
+      1062.5,
+      1200
+    ],
+    "starts": 128,
+    "fields_fs": [
+      20,
+      5,
+      1.25
+    ],
+    "direct_fs": [
+      5,
+      1.25
+    ],
+    "passes": 2
+  },
+  "measure": "After committing every trajectory, record the 20 fs screen on every balanced initial, intermediate and final wheel. Use the two finer grids on all valid initial and terminal wheels. Include the all-zero reference as a control. Measure unique strings once per grid and traversal, without collapsing rotations. Reuse each grade wherever requested. Repeat in reverse order on the same Spark.",
+  "primary": "Compare the league and local terminal choices on the same 120 inputs. Use the mean difference in joint fine credit. A strictly positive difference with a positive lower sensitivity endpoint is a win. Also require the league to improve on the input wheels on average. Keep every attempt and all 128 starts in the divisor.",
+  "score": "The same start must pass every brake at both 5 and 1.25 fs. Sum the two integer work credits on that intersection and divide by 256,000,000 per drawing. Failed starts earn zero. For the 20 fs path use only the five gates at that step and divide by 128,000,000. Equal weights per input. No headroom adjustment.",
+  "resampling": {
+    "seed": 270101852,
+    "draws": 20000,
+    "unit": "Resample eight paired starting drawings with replacement within each of the 15 site matchings, pooled equally. Select the 500th and 19501st sorted means using one-based ranks. Reuse the same draws for all contrasts. This describes sensitivity to the starting rims and their ordered pair schedules.",
+    "endpoints": [
+      500,
+      19501
+    ]
+  },
+  "secondary": [
+    "Compare league to input, supervised, fixed, simultaneous, base, position and constant. Show paired wins, ties, losses, coverage, mass, work, number of changed teeth, distinct strings, rotation classes and repeated patterns.",
+    "Report the path of coarse credit and five-brake coverage from move 0 through move 8. Grade stored proposals only after all moves. Count distinct solver calls and unique questions separately.",
+    "Count identical decisions and where a win changes under refinement. Report every arm on the same 120 cases. No model selection or reranking."
+  ],
+  "engineering": "After the policy test, take one balanced final wheel each from league and local. Prefer more robust starts at both finer settings, then greater joint credit, then smaller drawing. If all entries are invalid, the arm fails and receives no direct runs. Count only its 120 final entries, never the intermediate measurements. Test the union of these nominations with direct contact twice, retaining the verified uniform reference and prior measurements as controls. Compare against Uniform under the unchanged Five Brake Design joint improvement rule. This is search using outcomes and is separate from the blind score."
+}

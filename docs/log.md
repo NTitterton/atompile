@@ -6959,3 +6959,7 @@ Selected an 80.25 Å center for the [new tolerance test](mount-window.md) from t
 ## 2027-01-01 · Replay the original motor tests at four controls
 
 The [Mount Window runner](mount-window.md#replay-the-drive) reproduced 384 earlier grades, four entire control trajectories and the two-start lead. It checked settings for the 768 new trials. Corrected a test to distinguish an absent repeat directory from an incomplete one. All 46 available checks passed with three awaiting the new measurements.
+
+## 2027-01-01 · Commit the whole-rim comparison before testing the players
+
+[Eight Moves](eight-moves.md) gives the designer eight ordered decisions with no intermediate simulation. Compare the self-play and local choices at both finer grids on 120 new rims. Also keep the previous seven turns and compare the same self-play policies acting independently on the original wheel. The two engineering nominees use measurements after the blind comparison. The five-brake training run is in progress.

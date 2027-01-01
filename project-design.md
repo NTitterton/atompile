@@ -226,6 +226,8 @@ A useful result improves the chance of passing every start while retaining deliv
 
 For [one tooth edit](docs/launch-repair.md#did-self-play-beat-the-table), the table learned from 512 training drawings kept its lead over the self-play ensemble at both finer steps. [Changing only the reported starts](docs/launch-feedback.md#did-the-right-report-help) hurt the ensemble on average. The [two direct checks](docs/launch-repair.md#which-repairs-held-up-under-direct-forces) support the four individual accept or reject decisions from the finer estimates. Neither experiment establishes transfer to unseen tooth profiles or another gear family.
 
+**1 January update.** [Eight Moves](docs/eight-moves.md) lets each GPT-OSS designer choose the cuts at all 16 teeth, two at a time, before any feedback from the simulator. Use the same eight moves for a local rule. Compare completion quality with and without showing the designer the result of its previous choices. Keep a later engineering search, which can see measurements, separate from the test of a single complete proposal.
+
 ## A public site for AtomPile and the machines
 
 The [offline site](site/README.md) brings the model, data, benchmark and 28 atomic drawings together. Visitors can inspect the two gears, zoom in on one tooth, look through the middle of a wheel and download a drawing with its measurements. Each export credits the original CAD. [The illustrated studies](examples/assembly/README.md) show why the designs differ. A hosted version remains on the roadmap.

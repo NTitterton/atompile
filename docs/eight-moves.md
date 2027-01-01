@@ -1,0 +1,44 @@
+# Can the designer make a whole rim in eight moves?
+
+The [Two Cuts designer](brake-players.md) fills two holes on a carbon gear. What if we let it do this eight times, once for every pair in a partition of the 16 teeth? By the last turn the designer has chosen the shape at **every tooth**. It may also have chosen to keep some of the original teeth.
+
+The [protocol](../configs/eight-moves.json) uses frozen policies. We fixed the test while the three-seed training run on 1,920 practice drawings was underway, before its test decisions or any outcomes on these new drawings. Each method begins with the same 120 random wheels. No one sees a start grade, work measurement or simulator response between decisions.
+
+## One round
+
+1. Cover two sites with X and Y in ascending order. Give the designer the other 14 cuts.
+2. The designer chooses an ordered pair of digits, each from 0 to 3. Install both choices. A choice can match the previous cut.
+3. Cover the next pair of sites. Continue until all eight pairs have been filled.
+
+For example, one partition covers sites 0 and 15, then 1 and 14, 2 and 13, and so on through 7 and 8. To make the other 14 partitions advance the first 15 site numbers around a circle, leaving 15 fixed. For each partition, assign one fresh wheel to each of the eight possible cyclic starting points. At turn six, just like at every other turn, **every one of the 120 possible pairs appears exactly once**. This keeps the order of the choices from favoring one pair.
+
+Each initial wheel must be new, even up to rotation. We check all 16 answers to each of its eight questions on the unmodified rim. This covers 121 distinct possible wheels including the original. Reject a family on a balance violation, a historical rotation, a collision with an accepted family, a repeated rotation class among distinct wheels or any completion with at least 14 zeros. The history includes all the Two Cuts drawings and all completions in [Opposite Teeth](opposite-teeth.md).
+
+Later choices can bring the designer back to familiar patterns. Keep them. We will report how often the paths repeat or return to the historical collection. A drawing that fails balance gets zero and still goes to the next turn. No player can replace a poor choice after checking it.
+
+## What to compare
+
+| Player | What it sees and how it chooses |
+| --- | --- |
+| Self-play | Current drawing. Average the three GPT-OSS-120B designer policies trained against changing inspectors. |
+| Local | Current drawing. Count the 16 overlapping triples of neighboring cuts, including the seam, using the coefficients from the practice games. Take the highest predicted score. |
+| Supervised | Same inputs and prompt as self-play, using the three adapters saved after supervision. |
+| Fixed | Same as supervised followed by four more passes against fixed opponents. |
+| Base | Same prompt using the unmodified GPT-OSS-120B model. |
+| Simultaneous | Same designers as self-play. Make each decision on the **original** wheel and assemble all eight answers. This measures how much it helps to see the earlier decisions. |
+| Position | Best practice answer for each pair of sites, ignoring the other cuts. |
+| Constant | Best practice answer across all pairs, `00`. This produces the repeating wheel. |
+
+Also score the initial wheels. The eight methods make 7,680 decisions altogether. The five model methods share the same first group of 120 questions. The remaining seven turns require five groups each. For each of the 36 groups keep the original 120-row order, including the eight-row last batch. Verify all 4,320 model inputs in a second traversal with the policy and adapter order reversed within turns. The order of moves within a path stays fixed.
+
+## What counts as success?
+
+Compare each terminal wheel at 5 and 1.25 fs with the [same gears, brake and mount](five-brake-design.md#choose-two-teeth). Give a start credit only if it passes all five loads on **both** grids. Use the [joint work score](fine-cuts.md) with all 128 starts, including misses. The main number is the self-play score minus the local score averaged across 120 starting wheels.
+
+To call it a win the mean gain over the local rule and the low end of a paired 95% sensitivity interval must both be positive. The average self-play score must also improve over the original wheels. Draw 20,000 samples. Within each partition draw eight starting drawings with replacement, keeping each drawing’s answers together. Sort the 20,000 means and take numbers 500 and 19,501, counting from one. This check describes dependence on these starting drawings and their edit schedules. Several schedules could give the same final wheel.
+
+Publish the full paths before running the simulations. Use the 20 fs screen at every turn to see where gains or losses occur. Keep this separate from the two finer estimates on the initial and final wheels. Score each distinct drawing once in each traversal of a grid. Reuse that exact observation when the drawing repeats. Rotating it can change the opening and requires a separate run.
+
+## Let each method search among its own designs
+
+The engineering comparison comes **after** the blind test. For self-play and Local separately, choose among the 120 terminal drawings using their measured outcomes. Prefer more starts passing all ten fine trials, then greater joint credit, then the smaller drawing in digit order. Intermediate drawings cannot enter. Test each distinct nominee twice with direct atomic contact. Apply the [original comparison with Uniform](five-brake-design.md#test-motion-directly), which requires gains in coverage and efficiency. We will report this search separately, with all the earlier design and evaluation calls counted.
