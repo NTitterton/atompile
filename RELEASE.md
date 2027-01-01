@@ -231,6 +231,7 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [support-repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/support-repairs) | [Compare 34,319 path programs and the paired repair choices](docs/paired-supports.md#rebuild-the-repaired-gears) |
 | [bridge-search](https://huggingface.co/datasets/nicktitterton/atompile/tree/bridge-search) | [Explore 2,424,022 programs for lighter carbon gears](docs/two-bridges.md#explore-the-two-bridge-designs) |
 | [carbon-lineages](https://huggingface.co/datasets/nicktitterton/atompile/tree/carbon-lineages) | [Follow the carbon exchanges through 12 generations and test the nominees](docs/evolving-paths.md#retrace-an-exchange) |
+| [balanced-cuts](https://huggingface.co/datasets/nicktitterton/atompile/tree/balanced-cuts) | [Compare 207 balanced gears at four matched masses](docs/all-cuts.md#play-a-search-budget) |
 | [startup-readings](https://huggingface.co/datasets/nicktitterton/atompile/tree/startup-readings) | [Try six speed readings](docs/sparse-feedback.md#follow-a-command-from-speed-to-work) and check the next torque |
 | [screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) | Inspect contact fields and approximate motions for ten gear pairs, 7.56 MB |
 | [cold-starts](https://huggingface.co/datasets/nicktitterton/atompile/tree/cold-starts) | Compare [4:1 drives](docs/bidirectional.md#could-the-same-drive-start-in-either-direction) on paired launches from rest, 4.84 MB |

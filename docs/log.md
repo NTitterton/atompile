@@ -6647,3 +6647,7 @@ The [offline exercise](cut-walk.md#replay-the-same-route-with-measured-tests) us
 ## 2027-01-01 · Open the First Miss score sheet
 
 The [portable grader](first-miss.md#try-your-own-test-order) reproduces the same 35 comparisons with the checkout, wheel and AtomBench archive. Input validation can still run independently of the answers. All 87 focused tests passed.
+
+## 2027-01-01 · Open the 207 balanced drawings and their load records
+
+An anonymous read of [Balanced Cuts](https://huggingface.co/datasets/nicktitterton/atompile/tree/balanced-cuts) recovered all drawings before opening the measurements. The 40-file package is 7,562,624 bytes. The source tables and signed choices replayed on the Spark. The separate GPU replay of the sign adapter archive is pending.

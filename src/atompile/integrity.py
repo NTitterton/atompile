@@ -32,6 +32,7 @@ SUPPLEMENTS = (
     "support-repairs",
     "bridge-search",
     "carbon-lineages",
+    "balanced-cuts",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",

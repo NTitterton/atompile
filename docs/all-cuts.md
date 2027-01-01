@@ -129,7 +129,7 @@ As a calibration check, we measured the original self-play choice of chains 9, 1
 
 The [Balanced Cuts reader](../src/atompile/balanced_cuts.py) separates choosing a shortlist from looking up the tests. For example, give the self-play ranking a budget of four inspections in the lightest class. Change `league` to `prior` or `springs` to compare the same number of drawings at exactly the same mass.
 
-The table edition is in preparation. The sealed [rankings](../reports/all-cuts-ranks.json) are already available. This command reads only the list of choices.
+The [Balanced Cuts tables](https://huggingface.co/datasets/nicktitterton/atompile/tree/balanced-cuts) are public. Run `python scripts/download_experiments.py balanced-cuts` and set `folder` to `artifacts/experiments/balanced-cuts` and `manifest` to [`872a5cce8a6b2d49b952bbbdb3b9dd879c0b3be1e48e820f6e0a66b9521e339d`](https://huggingface.co/datasets/nicktitterton/atompile/blob/24d8e7e4ba07be6eb4a75d2f360a5a6f089f6c88/manifest.json). The sealed [rankings](../reports/all-cuts-ranks.json) are already available. This command reads only the list of choices.
 
 ```sh
 python -c 'import json, pathlib; d=json.loads(pathlib.Path("reports/all-cuts-ranks.json").read_bytes()); print(d["ranks"]["four"]["league"]["order"][:4])'

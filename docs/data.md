@@ -510,7 +510,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 77 additional datasets and 29 experimental model releases. The Spark verified all 6,299 files, 21,216,085,644 bytes. These folders live under `artifacts/experiments`. The datasets occupy 18,885,456,318 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 78 additional datasets and 29 experimental model releases. The Spark verified all 6,339 files, 21,223,648,268 bytes. These folders live under `artifacts/experiments`. The datasets occupy 18,893,018,942 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -584,6 +584,7 @@ The [research index](../reports/experiments.json) covers 77 additional datasets 
 | [support-repairs](paired-supports.md#rebuild-the-repaired-gears) | Rebuild 34,319 carbon programs and replay 31 policy and baseline decisions per matched menu | [Choose a support or load a wheel](paired-supports.md#rebuild-the-repaired-gears) |
 | [bridge-search](two-bridges.md#explore-the-two-bridge-designs) | Stream 2,424,022 eight-edit programs and replay three mass budgets, search and signed load tests | [Read a program and rebuild a wheel](two-bridges.md#explore-the-two-bridge-designs) |
 | [carbon-lineages](evolving-paths.md#retrace-an-exchange) | Trace equal-mass carbon exchanges and reconstruct the entire search tree from the stock wheel | [Trace a wheel from its parent](evolving-paths.md#retrace-an-exchange) |
+| [balanced-cuts](all-cuts.md#play-a-search-budget) | Rebuild 207 balanced gears and compare rankings under an inspection budget | [Choose the first four](all-cuts.md#play-a-search-budget) in a mass class |
 | [startup-readings](sparse-feedback.md#follow-a-command-from-speed-to-work) | Read the speeds and replay the startup motor | [Follow one command](sparse-feedback.md#follow-a-command-from-speed-to-work) from shaft speeds to work |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |
