@@ -49,6 +49,31 @@ The positive 3–7 load on that same wheel reached 56.979 millidegrees in two st
 
 The Spark repeated all **290 states** in reverse trial order. The [scores and intermediate readings](../reports/load-steps.json) and [state records](../reports/load-steps.json.gz) retain the attempts that ended early. The two schedules use familiar wheels and identical initial states. Neither is a new design trial.
 
+## Did three releases reach one shape?
+
+For the wheel missing chains 4, 7, 14 and 15, three paths left a maximum shift of 0.1686 Å and a drop of about 0.01837 eV. These are the positive 2–6 test under both schedules and the positive 3–7 test in two steps. The same maximum could come from three different atoms. Matching energies alone cannot resolve that.
+
+The [comparison](../configs/released-shape.json) uses these known exceptions. Rerun each load increment, comparing every saved digest with the original calculation. Include the two negative two-step tests as controls. Use the same 10,095 atoms, same hub and same coordinate system throughout. In particular, do not fit rotations to the released wheels.
+
+We count a shared endpoint if each pair of missed returns agrees within **0.00001 Å at every atom**, each miss differs from the starting shape by more than that on at least one atom, and both controls return within that tolerance. This tolerance exceeds the largest shift in the previously successful returns on this drawing. It is a numerical comparison for this simulator. It is far smaller than the precision available for a physical device.
+
+For a second view, count which atoms moved at least 0.01, 0.05 and 0.1 Å and how many connect through bonds between displaced sites. These thresholds describe the extent of the motion. They do not define damage. Agreement on a shape does not prove a unique minimum or explain the path between the shapes.
+
+### Recover the coordinates
+
+Use the same environment and paths as in the commands below. The [runner](../scripts/workshop/released_shape.py) needs only one CPU worker. Set `WORK` to an existing working directory. Keep the recovered files in their own folder.
+
+```sh
+recover_shape() {
+    python scripts/workshop/released_shape.py "$1" --root "$WORK/returns" --library "$LIBRARY"
+}
+recover_shape inputs
+recover_shape measure
+recover_shape verify
+```
+
+For the first calculation use `record` before `verify` in a checkout with fresh result paths. To read saved arrays and repeat the [coordinate comparison](../src/atompile/released_shape.py) without LAMMPS use `python scripts/workshop/released_shape.py check`. The archive stores the drawing, the initial zero, five full-load states and their five releases. Each state contains six little-endian float64 columns in local atom order, first Cartesian positions in Å, then internal force components in eV/Å. The suffix `.on` identifies full load. For example, `half.26+` is the release following `half.26+.on`.
+
 ## Repeat the calculation
 
 From the project root use the [same LAMMPS library](bevel-flex.md#reproduce-the-comparison) as the original study. Set `LIBRARY` to the shared library and `WORK` to a fresh working directory. These commands use two CPU workers.

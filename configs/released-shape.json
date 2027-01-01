@@ -1,0 +1,29 @@
+{
+  "version": "released-shape-1",
+  "study": "Do the three known missed returns on one wheel end at the same atomic positions?",
+  "gear": "four-04-07-14-15",
+  "selection": "Retrospective. Keep all three resolved releases outside the limits and the negative two-step control on each diameter.",
+  "source": "f33d5c644b063fd2700110a6fe84adb25003b9e16233905e5f409601645fb30d",
+  "states": "c46dc185600fc8d6f7958dfd62dea8d331f9a3ea6e79d58f71a023b49e7831e8",
+  "engine": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+  "fixture": "Unchanged hub. Finished local atom order. Compare all three coordinates directly without translation or rotation.",
+  "drawing": "88d35e01f63f2d4b6e124b4014c9e69fd33b7d3844764a59d9621dd33f0f999d",
+  "atoms": 10095,
+  "misses": [
+    "half.26+",
+    "fifth.26+",
+    "half.37+"
+  ],
+  "controls": [
+    "half.26-",
+    "half.37-"
+  ],
+  "same_A": 0.00001,
+  "shifts_A": [
+    0.01,
+    0.05,
+    0.1
+  ],
+  "comparison": "Every pair of misses must agree within same_A at every atom. Both controls must agree with the initial zero state at that tolerance. Also require that each miss differs from zero by more than same_A on at least one atom.",
+  "limits": "A shared endpoint in the saved calculations establishes neither a unique minimum nor a switch that will occur in a working device."
+}

@@ -5941,3 +5941,7 @@ The Spark trained three pairs per seed with supervision, fixed opponents and sel
 ## 2027-01-01 · Direct contacts reversed one apparent win
 
 The first two drafts and seven edits gave 2,304 launches, each repeated on the Spark. No designer won at either direct timestep. At 5 fs the earlier centered league appeared to gain seven starts at no cost on the second draft. Direct integration lost starts 29 and 70. Launch 70 failed after the edit at 1.25 fs as well. The two-draft check cannot rank the players. All 46 focused tests passed.
+
+## 2027-01-01 · Specify what counts as the same released wheel
+
+Three positive loads on the same four-cut wheel left similar peak displacements and energies. Compare all 10,095 positions across the three released states, checking two opposite loads against the original zero. Keep the initial, full-load and released coordinates and forces for replay. The original state digests, drawing and library matched during preflight. Eighteen tests passed and one awaits recovery.
