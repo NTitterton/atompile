@@ -5937,3 +5937,7 @@ The Spark repeated 1,893,376 launches at 5 and 1.25 fs. Of the 152 self-play win
 ## 2027-01-01 · Check the inspector and designer before testing new edits
 
 The Spark trained three pairs per seed with supervision, fixed opponents and self-play. It spent 4,623 seconds in the training run. Two CPU passes reconstructed the objectives and score gradients over 122,880 training examples and 7,680 paired updates. The largest absolute discrepancies were below 7.2 × 10⁻¹⁵ and 7 × 10⁻¹⁸. Sixty-five tests passed. Seven await choices and new measurements.
+
+## 2027-01-01 · Direct contacts reversed one apparent win
+
+The first two drafts and seven edits gave 2,304 launches, each repeated on the Spark. No designer won at either direct timestep. At 5 fs the earlier centered league appeared to gain seven starts at no cost on the second draft. Direct integration lost starts 29 and 70. Launch 70 failed after the edit at 1.25 fs as well. The two-draft check cannot rank the players. All 46 focused tests passed.

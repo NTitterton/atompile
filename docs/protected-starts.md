@@ -160,6 +160,21 @@ Of the 52 self-play repairs with a common gain and no losses, 32 also qualified 
 
 The [two simulations](../reports/protected-steps.json) disagreed on 20,325 of 946,688 matched starts (2.15%) across 7,396 distinct drawings. Each repair depends on 128 such starts before and after the edit. Our [saved launch masks](../reports/protected-steps.json.gz) reproduced all four counts in a separate set-based recount. Neither step size establishes the exact trajectory.
 
+## What changed with direct contact forces?
+
+We checked the first two drafts and all seven different proposals for them. **No method won on either gear at either timestep** using direct contact. This is a check on the measurements. Two drafts cannot rank four designers.
+
+On the second draft the earlier centered league changed `0123212112012302` to `0123012112012302`. It replaced the fifth tooth, counting from the left. At 5 fs the estimated field gave seven gains without a loss. Direct forces gave five gains and two losses. Both lost starts completed the run but failed the settling requirement.
+
+| Launch ID | Opening | Torque start | Direct result at 5 fs | Direct result at 1.25 fs |
+| ---: | ---: | --- | --- | --- |
+| 29 | 3 | Moving in reverse | Lost | No loss |
+| 70 | 8 | From rest, forward | Lost | Lost |
+
+IDs and openings start at zero. Launch 70 prevents this proposal from winning under either direct calculation. At 1.25 fs it gained seven starts and lost that one.
+
+Across [all nine drawings](../reports/protected-direct.json) the 5 fs estimate gave 13 false passes and 17 false rejections against direct integration. At 1.25 fs the counts were 13 and 12. The two direct timesteps disagreed on 29 of 1,152 starts. The [saved summaries](../reports/protected-direct.json.gz) cover 2,304 integrations, each repeated in a second traversal. Both use rigid rotors.
+
 ## Try the Preserve questions
 
 These 2,048 [AtomBench follow-up questions](atombench-transfer.md#preserve) use one edit and one binary score per gear. Every original success must stay a success, and at least one failure must become a success. A change from 109 to 112 passes can score zero if it breaks one of the 109.

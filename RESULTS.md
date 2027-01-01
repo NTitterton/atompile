@@ -50,6 +50,8 @@ Two simple estimates chose move 42. The trained designers chose 123. The spring 
 
 **Only [13 of the 152 self-play wins](docs/protected-starts.md#which-repairs-survived-both-finer-tests) passed a stricter check.** At 5 and 1.25 fs the same edits had to keep every pass at each timestep and recover a common start. Another 39 edits newly qualified. That gives 52 wins for self-play and 57 for the estimate, a gap of −0.24 percentage points (paired 95% interval −0.88 to +0.39).
 
+On [two drafts checked with direct contact forces](docs/protected-starts.md#what-changed-with-direct-contact-forces), none of the four designers kept every pass and recovered a new one. On one edit, the 5 fs estimate showed seven gains and no losses. The direct calculation showed five gains and two losses. One loss persisted at 1.25 fs.
+
 A [fixed challenge](docs/one-challenge.md#did-learning-a-challenger-help) during training produced 150 successful repairs, a uniform tester 151 and a learned challenger 152. Checking reverse motion under torque every time would have caught more damage than sampling the learned challenger's predictions. [Asking explicitly](docs/keep-every-pass.md#did-the-explicit-instruction-help) to preserve every working start changed 364 self-play decisions but gained and lost 21 wins each.
 
 **Can a model use failures to choose a tooth to replace?** On 128 new drafts, the ensemble gained 321 starts with the original reports, 281 with a neighbor’s reports and 272 when told that everything worked. Those [comparisons](docs/launch-feedback.md#did-the-right-report-help) use a 20 fs estimate. An elementary table learned on 512 training gears gained 425 starts without reading the reports.
