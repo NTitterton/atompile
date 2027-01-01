@@ -6699,3 +6699,7 @@ For the first 32 drafts of One Inspection, both traversals of 401,408 launches a
 ## 2027-01-01 · A second chance improved repairs at the same simulation cost
 
 A retrospective replay of 2,048 drafts gave self-play 488 verified repairs, up from 193 with one proposal. Ridge verified 526, and the self-play designer paired with ridge reached 518. All 2,734,624 requests across eleven teams agreed with the original masks. Draft 421 shows how an edit can qualify on the last call.
+
+## 2027-01-01 · The lighter split design kept all eight passes at each tested torque
+
+One of five wheels passed every trial at nominal loads of 1,065, 1,070 and 1,075 pN nm. The 121,984.124 Da pair reached a peak twist of 39.934 millidegrees. Its lighter neighbor went from eight passes to six. Two Spark traversals agreed on the 170 new states, and an independent count reproduced all added scores.

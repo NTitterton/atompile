@@ -196,6 +196,24 @@ done
 
 Use `check` alone with the published reports. [The runner](../scripts/workshop/split_window.py) rebuilds all five structures and verifies each historical record before [comparing the levels](../src/atompile/split_window.py).
 
+### Which wheels kept their margin?
+
+**Only `split-e5fe5d9e31f1` passed all 24 signed tests.** It held the peak twist on the weak diameter to 39.9338 millidegrees at 1,075 pN nm. That leaves **0.0662 millidegrees** of headroom. These are three sampled loads on a specific fixture. We have no continuous guarantee between them or above them.
+
+Each cell gives passes out of eight, then the largest measured twist in millidegrees. The last column totals passes across the [three levels](../reports/split-window.json).
+
+| Drawing | 1,065 pN nm | 1,070 pN nm | 1,075 pN nm | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Chain 2 | 8 / 39.792 | 8 / 39.979 | 6 / 40.166 | 22 |
+| `grown-032` | 6 / 40.263 | 6 / 40.452 | 6 / 40.641 | 18 |
+| `split-2a89b829f5c1` | 7 / 55.012 | 7 / 55.189 | 7 / 55.366 | 21 |
+| `split-e5fe5d9e31f1` | 8 / 39.562 | 8 / 39.748 | 8 / 39.934 | **24** |
+| `split-362d5adb0920` | 8 / 39.827 | 7 / 40.014 | 6 / 40.201 | 21 |
+
+The lightest drawing, `split-362d5adb0920`, cleared both signs at 2–6 at the lower load, lost the positive sign in the middle and lost both at the higher load. Chain 2 lost both signs at the upper load. Its mass also exceeds the 122,000 Da budget. The wheel with the original carbon count, `split-2a89b829f5c1`, missed the same positive 3–7 test each time.
+
+The [two new levels](../reports/split-window.json.gz) agreed across two traversals on the Spark. They add ten zero states, 80 loads and 80 releases. A separate count from the residual forces, shifts and release records reproduced the added scores. The middle column reuses the 40 original attempts.
+
 ## Rebuild a split wheel
 
 The reader is ready. The public Split Gears archive will follow the load and motion results.
