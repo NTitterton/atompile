@@ -6175,3 +6175,7 @@ The first confirmation run stopped on the intact follower. The two evaluation or
 ## 2027-01-01 · Separate the tokenizer check from the search
 
 The Spark verified all 1,696 encoded rows, including ten repeats at zero training weight. Both traversals tested every letter and digit continuation on its own prefix. All 1,686 distinct prompts describe pairs and avoid the full eight-edit responses. The test run passed 52 checks and skipped one that needs the earlier inventory.
+
+## 2027-01-01 · Keep the full program inventory next to measured examples
+
+The three lists of path indices took 1,064,425 compressed Parquet bytes in a Spark memory test. All 2,424,022 programs survived the round trip in order. An index supplies a possible drawing, and a separate table records geometry verdicts. The public study still needs its choices and measurements. The tests passed 69 checks with two deferred, then four archive checks with one deferred after adding the shared schema dependency.

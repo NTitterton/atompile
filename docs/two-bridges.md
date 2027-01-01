@@ -205,3 +205,60 @@ python "$tool" check --screen "$SCREEN"
 ```
 
 Use `record` before `verify` for a fresh run. Both passes must give the same saved coordinates, forces and decisions. The last command uses the archived measurements without starting LAMMPS. First-try and additional-search scores stay separate, including for the same mass.
+
+## Explore the two-bridge designs
+
+The table reader is ready. The release needs the final rankings, simultaneous measurements and force records.
+
+The [portable reader](../src/atompile/bridge_drawings.py) addresses a drawing by the number of carbons removed and its zero-based index within that budget. The eight stored bytes describe **six removals and two restorations**. The restoration IDs start at zero. The gear ID `b24-0000000` means the first program in the 24-carbon group. A program can satisfy the path rules and still fail balance or hydrogen clearance.
+
+To try the programs once the tables are available, run this from the checkout.
+
+```sh
+export PYTHONPATH=src
+python scripts/download_tables.py bridge-search --table programs minus24 --limit-mb 5
+```
+
+```python
+from atompile import bridge_drawings as bridges
+
+db = bridges.evidence("artifacts/tables/bridge-search")
+print(bridges.program(db, 24, 0))
+for block in bridges.programs(db, 24, offset=250, take=5):
+    print(block)
+```
+
+Only `programs` is needed to read the codes. The Spark wrote all three program tables to compressed Parquet in memory and read them back. The 2,424,022 programs occupied 19,392,176 bytes of raw indices. The recovered program lists matched all three registered SHA-256 digests.
+
+### Reconstruct a checked gear
+
+The four geometry tables below include which drawings were inspected, so save your own ranking before opening them for a blind search. A missing inspection is an untested program. A failed inspection carries a reason. A successful inspection does not imply a stiffness or force pass.
+
+```sh
+python scripts/download_tables.py bridge-search --limit-mb 16 \
+    --table rotors geometry --table cuts geometry \
+    --table paths geometry --table inspections geometry
+```
+
+```python
+from atompile import bridge_drawings as bridges
+
+lab = bridges.library(bridges.evidence("artifacts/tables/bridge-search"))
+name = next(k for k, row in lab.checked.items() if row["status"] == "eligible")
+driver, wheel = lab.build(name)
+print(name, wheel.signature(), (driver.mass_mDa + wheel.mass_mDa) / 1000)
+print(wheel.numbers[:8], wheel.xyz[:8], wheel.bonds[:8])
+```
+
+Each rotor has its own local coordinate frame. Positions use angstroms, atom numbers identify carbon or hydrogen and bonds use zero-based endpoints. Rebuilding the caps on a selected wheel takes no network solve.
+
+### Check the published search
+
+Download the entire edition for the [independent replay](../src/atompile/bridge_replay.py). This verification uses the recorded geometry verdicts and simultaneous spring results. It refits no adapters and runs no new elastic or force calculations. It checks the coefficients against the ridge equations, recomputes the scores and rankings, replays the sample and shortlists, rebuilds the force-test wheels and grades the recorded signed trials. Give NumPy one worker. The complete ranking can take several minutes.
+
+```sh
+python scripts/download_experiments.py bridge-search
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -c 'from atompile import bridge_drawings as b; print(b.replay(b.evidence("artifacts/experiments/bridge-search")))'
+```
+
+The edition reuses every six-path example as potential training material. Treat its players as exposed to the complete earlier [Support Repairs](paired-supports.md) benchmark. The proposed transfer test holds out eight-path combinations on the same parent. The [builder](../src/nanollm/workshop/bridge_archive.py) needs every earlier receipt listed in the reader, including signed force results.
