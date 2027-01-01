@@ -115,3 +115,32 @@ The standalone question files describe the task in ordinary language. The traini
 Yes. [Two passes through the tokenizer](../reports/brake-tokens.json) recovered the same 947,520 unpadded tokens and 40,320 marker positions. Adding a 0 or a 1 at every marker left all preceding tokens unchanged. The next IDs were 15 and 16 respectively. Each drawing used 376 positions plus eight padding tokens.
 
 The training split has five groups of 384 drawings, the test split two of 240, and the repeating-wheel split one of 120. The final decoder block runs on 16 drawings at a time, except that the last repeating batch contains eight. Keep those group boundaries for exact replay. Both players and all adapter states use the same groups as the unmodified model.
+
+## Ask the players about a wheel
+
+These examples need the Brake Players archive. Publication follows the simulation, training and replay checks.
+
+In a project checkout the [command](../scripts/workshop/try_brakes.py) can read the recorded decision for any drawing. This path works on CPU using the raw model logits in the archive. Try the last repeating-wheel question, which has X and Y at positions 14 and 15.
+
+```sh
+export PYTHONPATH=src
+tool=scripts/workshop/try_brakes.py
+python "$tool" --split repeat --index 119
+python "$tool" --split repeat --index 119 --policy supervised --seed 27010171
+python "$tool" --split repeat --index 119 --policy base
+```
+
+The default `league` policy averages the three self-play seeds. `fixed` selects the same number of additional updates against frozen opponents. `supervised` stops after supervision. Give a seed for an individual adapter pair. The unmodified `base` predicts a design only.
+
+Use `--live` with the [CUDA environment](../AGENTS.md#checks) and the registered GPT-OSS-120B checkpoint. If you give a published index the script runs the original final-layer batch and compares every raw digit logit before showing the result. This check includes the other examples in the batch. Digests are specific to the original numerical stack.
+
+```sh
+python "$tool" --live --checkpoints "$CHECKPOINTS" --split repeat --index 119
+python "$tool" --live --checkpoints "$CHECKPOINTS" --drawing X00Y002311200000
+```
+
+A custom drawing takes 14 digits from 0 through 3 and two blanks in the order X, Y. The [inference code](../src/nanollm/workshop/brake_duel.py) places that drawing first in a full batch with 15 distinct training drawings. It obtains the frozen and adapted logits on this batch. The fillers are separate sequences. No training labels appear in the prompts.
+
+Read `designer.answer` as a pair of cuts, `designer.completed` as a gear and `inspector.opening` as a proposed challenge. Both roles act from the same incomplete drawing. Divide the 16 probabilities by `scale` to recover the policies. The values quantify action preferences. Only a simulation can establish whether a proposed wheel clears the balance and motion checks.
+
+The [package builder](../scripts/workshop/export_brake_players.py) keeps each of the 18 adapters separate. The [replay](../scripts/workshop/replay_brake_players.py) checks all 1,532,160 raw scores across training and evaluation. Each stored adapter goes with its own `adapter_config.json` and a matching base revision. Model and data release identifiers are independent.

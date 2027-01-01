@@ -6455,3 +6455,7 @@ The two traversals agreed on all 204 states. AIREBO resolved all 96 loads. Of th
 ## 2027-01-01 · Register the Restored Paths entry before the drive test
 
 Among 12 candidates at 121,998.151 Da, `restore-09-10-15-17-19-44` led the signed test ranking with 6 of eight directions passing. It returned on release in all eight cases. Two twists exceeded the upper limit. It remains in the motion comparison but cannot earn a joint pass.
+
+## 2027-01-01 · Check the brake-player packaging and single-drawing inference
+
+In temporary memory on the Spark, assembled 18 synthetic adapters and recovered all 1,532,160 synthetic logits through the archive layout. The real tokenizer agreed on 1,280 digit continuations across all three final batches. The custom drawing test also ran through tokenization. The focused suite passed 64 tests with eight pending. These are software checks. Training, release and fresh GPU inference with the new weights remain separate.
