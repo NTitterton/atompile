@@ -6711,3 +6711,7 @@ Measured all 199 requested drawing and launch pairs at two steps on the Spark. T
 ## 2027-01-01 · Move 42 won the mass comparison and missed the spacing target
 
 The Spark reproduced 1,024 continuous trajectories across two traversals. An independent calculation recovered each miss and mean brake work in all 28 groups. At the selected mount Move 42 delivered 0.31246 eV per kDa on the 16 reserved starts, 4.42% above Ring 94. Across three spacings their pass counts were 92 and 95 of 96 respectively. Three of the four misses for Move 42 split on timestep.
+
+## 2027-01-01 · Nearby teeth improved both inspection rules
+
+Reused 401,408 launches from the first 32 drafts. Counting a regression only when it held at both shorter steps, ridge went from 654 to 689 detections with adjacent teeth and self-play from 616 to 692. Across all three settings their scores were 645 and 644 respectively.

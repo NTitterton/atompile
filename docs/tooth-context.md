@@ -73,6 +73,25 @@ The same table change helped self-play find another 4,090 regressions with no ch
 
 The [report](../reports/tooth-context.json) includes packed catch flags for every method. All eight submissions reproduced their scores using the source, released wheel and AtomBench archive.
 
+## Do the same detections survive at shorter steps?
+
+The adjacent teeth still helped on the first 32 drawings. With the ridge correction, the neighboring digits added **35 detections in 1,536 proposals** under the joint rule. The two methods agreed on 577 detections. The new one added 112 and missed 77 caught by the old one. It led on 16 drafts, trailed on ten and tied on six.
+
+Each row uses its [original choices](../reports/tooth-context-choices.json) at all resolutions. The last column requires that the same detection also earned credit at the original 20 fs setting.
+
+| Tester | 20 fs | 5 fs | 1.25 fs | Both shorter steps | All three |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| History | 737 | 676 | 662 | 621 | 573 |
+| History with neighbors | 808 | 745 | 736 | 685 | 640 |
+| Ridge | 778 | 728 | 709 | 654 | 600 |
+| Ridge with neighbors | 836 | 754 | 735 | 689 | 645 |
+| Ridge two teeth away | 771 | 708 | 684 | 639 | 589 |
+| Ridge three teeth away | 755 | 688 | 675 | 624 | 578 |
+| Self-play | 733 | 664 | 664 | 616 | 568 |
+| Self-play with neighbors | 801 | 736 | 739 | 692 | 644 |
+
+Self-play with neighbors gained 76 detections over ordinary self-play. Its three-detection edge over ridge with neighbors came from 70 unique detections against 67. On the stricter three-way count, ridge led by one. The [shorter-step report](../reports/tooth-context-steps.json) supports the use of neighboring teeth in the risk estimate. It gives little reason to prefer either correction on this small panel.
+
 ## Reproduce
 
 Use the [project environment](../AGENTS.md#checks) from the checkout. The [runner](../scripts/workshop/tooth_context.py) verifies an existing report by default. Add `--write` to create a new one. Verification computes neighbor bins independently from the literal digits and uses a histogram for each start. Both orders must produce identical counts and selections.
