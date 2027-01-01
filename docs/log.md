@@ -6383,3 +6383,7 @@ Fourfold cold weight shifted the best 1,024 development patterns from 18.97 to 1
 ## 2027-01-01 · Two independent lists share 1,524 drawings
 
 Recreated every fitted score and rank-order tie in the first 2,048 candidates per arm. The rankings have 524 drawings each that the other list missed. The top pattern is the same. Three of the 512 possible donor hybrids are already present in the Cold list. The Spark passed 83 checks with one waiting for the two launch passes.
+
+## 2027-01-01 · An independent check on the Cold Ring finalists
+
+Rebuilt the 119 and 111 control runs and passed older measured trajectories through the new scorer. A shared winner keeps both tickets and must have the same forecasts on every start. The Spark passed 33 tests in the first check and 19 in a focused rerun. Only the forthcoming finalists and their new measurements remain to be checked.

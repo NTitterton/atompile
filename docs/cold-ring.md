@@ -75,3 +75,21 @@ done
 ```
 
 Use `fit` before `refit`, `draw` before `validate` and `record` before `verify` for fresh output files. To replay just the public records run `refit`, `validate` and `check`. The [runner](../src/nanollm/workshop/cold_ring.py) replays each adaptive round from only the measurements available at that point. To verify the dynamics too, perform both simulation passes and keep every rejection and failed start.
+
+## Check the finalists with direct contacts
+
+The [direct solver](../src/nanollm/workshop/ring_finals.py) rebuilds atom coordinates and uses the registered contact kernels at every step. There is no interpolation grid in this test. Start each selected design at 16 openings with each motor, in each direction, from motion and rest. Run each start at 5 fs and 1.25 fs. Require the complete [launch checks](indexed-motion.md#test-the-six-drawings-in-motion) at both resolutions, then repeat every group in reverse order.
+
+The [paired scorer](../src/atompile/ring_finals.py) recovers the earlier 119 and 111 from trajectory records. For each new candidate it reports the gained and lost openings separately. Brake torque comparisons use only common successes, including a comparison using the lower of the two torque estimates at each such start. The torque motor can deliver less than the nominal brake setting.
+
+Set `CHOICE` to the SHA-256 of `reports/cold-ring-screen.json` and give `RUNS` a separate subdirectory for the direct runs. Keep one prediction per search even if both methods select the same winner. Shared winners need only one set of contact tests.
+
+```sh
+for phase in measure repeat verify check
+do
+    python scripts/workshop/ring_finals.py "$phase" --selection "$CHOICE" \
+        --root "$RUNS/direct" --workers 4
+done
+```
+
+On a checkout without the two final reports, use `record` before `verify`. Use `check` on its own to replay the decisions, the earlier torque references and the saved trajectories.
