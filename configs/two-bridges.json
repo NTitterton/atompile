@@ -1,0 +1,71 @@
+{
+  "version": "two-bridges-1",
+  "question": "Can two restored carbon paths support a lighter wheel under 1,070 pN nm? Can a designer trained only on single restorations choose a complete eight-path drawing in fewer spring solves than a search using the elastic interactions alone?",
+  "parent": "both-34-042",
+  "parent_mass_mDa": 122294479,
+  "features_sha256": "4fc419594e607c0be7b8f9a5250182ea99a03b61cf5336b9871bd5a1c14e97c4",
+  "moves": "Remove exactly six of the 20 chains and restore exactly two of the 77 openings in the original parent. Select all eight before the change. Distinct paths must share neither a site nor a direct carbon bond. Sort the six removal IDs and then the two restoration IDs. No further edits. Use the original driver. Rebuild the full capped rotor and apply all geometry and balance checks before accepting a proposal.",
+  "removed": 6,
+  "added": 2,
+  "levels": [
+    {
+      "carbon": 16,
+      "hydrogen": 8,
+      "cc_bonds": 28,
+      "mass_mDa": 122094239,
+      "cut_patterns": 842,
+      "proposals": 100043
+    },
+    {
+      "carbon": 20,
+      "hydrogen": 8,
+      "cc_bonds": 36,
+      "mass_mDa": 122046195,
+      "cut_patterns": 5605,
+      "proposals": 551946
+    },
+    {
+      "carbon": 24,
+      "hydrogen": 8,
+      "cc_bonds": 44,
+      "mass_mDa": 121998151,
+      "cut_patterns": 16097,
+      "proposals": 1772033
+    }
+  ],
+  "chains": 97,
+  "forbidden": 44,
+  "pairs": 4612,
+  "primary": "For the 24-carbon saving, the self-play ensemble's highest ranked geometry-valid proposal must resolve, stay intact, meet the 20 to 40 millidegree twist band and return on all eight signed tests of the original single-step 1,070 pN nm AIREBO protocol. Each nomination gets one drawing. Compare the two other mass levels separately. No credit for a spring forecast on this endpoint.",
+  "torque_pN_nm": 1070,
+  "axes": [
+    "04",
+    "15",
+    "26",
+    "37"
+  ],
+  "measure": "Work from the original carbon numbering. Solve the parent, each isolated edit, and each allowed pair of edits at four diameters. The elastic screen uses only carbon sites. Independently rebuild the capped drawings and compare stiffnesses whenever the full geometry passes. If an isolated edit fails the cap or balance checks, its carbon graph still contributes a term to the expansion. This is not an accepted machine. Report unresolved elastic solves separately. Reverse the evaluation order on the same host.",
+  "approximation": "Let r(U) equal parent stiffness divided by stiffness after U, minus one. Compute it independently per diameter. Round r to units of 1e-8 with ties to even, using the stored eight-decimal stiffnesses. Estimate the fractional change in twist by the sum of the single terms. For the second estimate add r(ij) minus r(i) minus r(j) for every pair. Use zero for a missing single or an unavailable interaction, with no interaction when either single is unavailable. Bound the resulting twist ratio to 0.25 through 4. Multiply the signed parent twists by that ratio. Use the smallest margin to either band edge over both signs per diameter, rounded to 1e-8 millidegrees, and rank by the worst diameter.",
+  "response_scale": 100000000,
+  "ratio_limits": [
+    0.25,
+    4
+  ],
+  "selection": "Lock the model protocol before learning from the solved Restored Paths set. No eight-path outcomes for fitting, prompting or selecting the methods. Publish nominations before computing full elastic responses to any eight-path drawing. Keep the single nomination separate from engineering screens with additional calls. Require a public force ballot before new AIREBO tests.",
+  "known": "The graph counts and individual path response ranges were explored before registration. All first-order stiffness checks that also had a fully capped drawing agreed in that pilot. The 4,612 two-path interactions and all complete eight-path responses remain unmeasured at registration.",
+  "engine": "255c9fd7b8fff3dda4c5e4fec6122a37762785945e42937ffc4368f09a997e95",
+  "sources": {
+    "configs/restored-paths.json": "709b4997fc610247b0fb1779b2b0433fb26cb2b093146dfbbc783f2d46be1688",
+    "src/atompile/restored_paths.py": "3b59451f580aa072201c8458b229e8a43943e1cb18aee39332a5a34c7dcb45e4",
+    "src/nanollm/workshop/restored_paths.py": "8d6d0b379b898f4860e3674cbf56b1253096dfc3683fb194e7acfe6f6a141375",
+    "scripts/workshop/restored_paths.py": "2ce537e9afce11c12f348cbb69a4c2a85883b82b67d4c926dcd456acf4cc362b",
+    "src/atompile/restore_players.py": "0fe26905081ac4c4e56fc995157d9f65b0b84603592753a51d137f7e4b294249",
+    "src/atompile/restore_loads.py": "76dc2349c610db070051a2c62bf898aa15a39f3a08831f4d4fedc4649fc89d5b",
+    "scripts/workshop/restore_loads.py": "040c5424196fc09ce842ffd66e285e5c28df7eea60166d2a64f436ba92dfe4ed",
+    "src/nanollm/workshop/body_cuts.py": "08a3d12eebdaa4251dc3e5854f2632cb445b70abf14f415ad5ae82b3a9fb1042",
+    "src/nanollm/workshop/load_paths.py": "f2f680b770bb60f5938657029b0255f8c9454e9915360e813296b8b8766a792d",
+    "src/nanollm/workshop/patches.py": "ea3978f18f921b1e66dc0d93903e603a415716753cf8e503f00201751d2c44a6",
+    "src/nanollm/workshop/four_cuts.py": "86fd13f9845b3de18e6d4684c094e3fc8aad384140fde7dd0153f6f377355d9f",
+    "src/atompile/four_cuts.py": "2334ecd35d4d2d0364c765444e54d0c8ab0eae566d899279314986606f09d114"
+  }
+}

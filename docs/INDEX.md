@@ -41,6 +41,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | [Cut Walk](cut-walk.md) | Change one cut at a time at the same mass. Does feedback help a designer improve the best wheel in three exchanges? |
 | [Ranking all the cuts](all-cuts.md) | Test all 207 balanced wheels, including 196 that the first nominations missed. How much does a budget of four tests buy? |
 | [Taking four chains off the wheel](four-cuts.md) · [Try a cut](gallery-cuts.md) | Can the GPT-OSS designer keep all eight loads and releases below 122,000 Da? Compare four mass budgets and a spring solve of each proposed shape. |
+| [Two Bridges](two-bridges.md) | Choose six cuts and two restorations across three mass limits. Estimate how any two edits affect each other before solving a complete wheel. |
 | [Paired Supports](paired-supports.md) | Give the same four restoration sites to two damaged wheels. Can the designer adapt the repair to the cuts? |
 | [Restoring one carbon path](restored-paths.md) | Take out five chains and put one back. Which placements keep all eight loads working below 122,000 Da? |
 | [Torque Bids](torque-bids.md) | Choose one torque on each of four familiar gears. [Bid directly or forecast the signs](torque-bids.md#try-it-with-atombench). |

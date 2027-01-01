@@ -6091,3 +6091,7 @@ The nominal force panel shares the Restored Paths implementation. Every method s
 ## 2027-01-01 · Check the ceiling on adapting to each drawing
 
 Added the best common repair comparison from the research design before opening the held-out responses. The fast calculation matched an exhaustive search over the 16 possible pairs on synthetic examples. The Spark passed 78 checks with six pending results. The primary comparison remains unchanged.
+
+## 2027-01-01 · Count two-bridge programs from the carbon graph
+
+Two independent enumerations gave 2,424,022 combinations over the three mass budgets, including 1,772,033 at 121,998.151 Da before balance and clearance. In the individual-path pilot, 80 of 97 edits met full geometry checks and all 80 matched the bare carbon calculation. Keep the other 17 isolated responses only as analytical terms. The Spark passed 18 tests with one pending measurement. No eight-path stiffness or force results have been used.
