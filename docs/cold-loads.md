@@ -63,7 +63,7 @@ done
 
 ## Replay all eight wheels
 
-The public tables will follow the archive checks. The reader is available in the checkout.
+[Brake Tolerance on Hugging Face](https://huggingface.co/datasets/nicktitterton/atompile/tree/brake-tolerance) contains all ten measurements per start on eight wheels. The verified manifest SHA-256 is [`93383cb73851476594d0b3d1d140bdb7841bc73bb939696ae0ecd996a3d9b1fd`](https://huggingface.co/datasets/nicktitterton/atompile/blob/a01e06aff3a7e0fe99ec01e7084340a90fac97ca/manifest.json). Download the small coverage table to compare the eight patterns without retrieving all the trajectories.
 
 [Brake Tolerance](../src/atompile/brake_tolerance.py) brings the [six original wheels](cut-loads.md) and the two later additions into one comparison. The two shared controls appear once. All 10,240 trajectories reached the end of their scheduled interval. Of those, 8,559 passed the motion and energy checks. Across the 5,120 pairs of step sizes, 195 disagreed. An individual failure can violate several limits.
 

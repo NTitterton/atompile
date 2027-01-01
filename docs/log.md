@@ -6823,3 +6823,7 @@ The [First Check evaluator](../examples/benchmark/README.md#first-check) reads I
 ## 2027-01-01 · Eight wheels now share a matched archive
 
 [Brake Tolerance](cold-loads.md#replay-all-eight-wheels) contains 10,240 direct launch measurements and 1,024 rows summarizing all five settings. The Spark rechecked every reused and new record, all 3,467,520,000 integration steps as counts, and both time-step masks. The archive contains 22 files and 4,687,969 bytes.
+
+## 2027-01-01 · Brake Tolerance is available for reuse
+
+[Brake Tolerance](https://huggingface.co/datasets/nicktitterton/atompile/tree/brake-tolerance) offers 1,024 grouped starts and every underlying launch. The coverage download needed 700,847 bytes. An anonymous readback on the Spark reconstructed all eight wheels and both recorded comparisons. The registry now has 84 additional datasets and 29 model editions. The original 1.0.0 editions remain unchanged.

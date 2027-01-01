@@ -510,7 +510,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 83 additional datasets and 29 experimental model releases. The Spark verified all 6,515 files, 21,308,981,292 bytes. These folders live under `artifacts/experiments`. The datasets occupy 18,978,351,966 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 84 additional datasets and 29 experimental model releases. The Spark verified all 6,537 files, 21,313,669,261 bytes. These folders live under `artifacts/experiments`. The datasets occupy 18,983,039,935 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -590,6 +590,7 @@ The [research index](../reports/experiments.json) covers 83 additional datasets 
 | [light-machines](light-drive.md#rebuild-all-126-gears) | Join 1,008 signed static loads to 224 matched starts on five light gears and two controls | [Rebuild all 126 gears](light-drive.md#rebuild-all-126-gears) |
 | [torque-levels](tested-torque.md#compare-the-torque-levels) | Compare 320 two-step load paths, including two starting shapes of one gear, and replay 26 bids per drawing | [Compare the two atomic states](tested-torque.md#compare-the-torque-levels) |
 | [split-gears](split-paths.md#rebuild-a-split-wheel) | Trace split carbon paths through 12 searches, regrade 256 signed load attempts and replay paired motion | [Build an edited wheel](split-paths.md#rebuild-a-split-wheel) |
+| [brake-tolerance](cold-loads.md#replay-all-eight-wheels) | Read both time steps for 5,120 starts across eight equal-mass wheels. Each gear has 128 starts at five brake settings | [Compare two wheels](cold-loads.md#replay-all-eight-wheels) |
 | [startup-readings](sparse-feedback.md#follow-a-command-from-speed-to-work) | Read the speeds and replay the startup motor | [Follow one command](sparse-feedback.md#follow-a-command-from-speed-to-work) from shaft speeds to work |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |

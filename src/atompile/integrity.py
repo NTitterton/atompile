@@ -38,6 +38,7 @@ SUPPLEMENTS = (
     "light-machines",
     "torque-levels",
     "split-gears",
+    "brake-tolerance",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",

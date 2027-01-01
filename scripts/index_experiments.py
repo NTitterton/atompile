@@ -7810,6 +7810,103 @@ def split_gears(folder, reports, record, receipt):
         raise ValueError("Different Split Gears launch, load or geometry counts")
 
 
+def brake_tolerance(folder, reports, record, receipt):
+    files = [
+        "cold-loads.json",
+        "cold-ring.json",
+        "cut-finals.json",
+        "cut-loads.json",
+        "motion-trials.json",
+        "rules-cold-loads.json",
+        "rules-cut-loads.json",
+        "rules-five-loads.json",
+        "tooth-motion.json",
+        "tooth-recipe.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k: digest(reports / k)
+        for k in [
+            "cold-loads.json.gz",
+            "cold-ring.json.gz",
+            "cut-finals.json.gz",
+            "cut-loads.json.gz",
+            "motion-trials.json.gz",
+            "tooth-motion.json.gz",
+        ]
+    }
+    scripts = rebuild_digests("""
+        atompile.brake_design
+        atompile.brake_replay
+        atompile.brake_tolerance
+        atompile.cold_loads
+        atompile.cut_loads
+        atompile.five_brakes
+        atompile.five_loads
+        atompile.load_tables
+        atompile.tooth_recipe
+        nanollm.rival.package
+        nanollm.workshop.body_archive
+        nanollm.workshop.brake_archive
+        nanollm.workshop.cut_loads
+        nanollm.workshop.indexed_archive
+        nanollm.workshop.inspection_archive
+        nanollm.workshop.limit_rows
+    """)
+    proof = read(reports / "brake-tolerance-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/tolerance_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/brake-tolerance.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong brake-tolerance sources or run identity")
+
+    from atompile import brake_tolerance as study
+
+    d = {k: read(paths[v + ".json"]) for k, v in study.PLANS.items()}
+    pins = {k: sources[v + ".json"] for k, v in study.PLANS.items()}
+    study.require(d, pins)
+    for k in study.RAW:
+        if raw[study.PLANS[k] + ".json.gz"] != d[k]["archive"]:
+            raise ValueError("Changed raw brake measurements")
+    launches = sum(d[k]["recorded"] + d[k]["reused"] for k in ("primary", "second"))
+    if launches != 10240 or proof != dict(
+        **base,
+        dataset=receipt["sha256"],
+        counts=study.COUNT,
+        launches=launches,
+        wheels=len(study.NAMES),
+        steps=3467520000,
+        split=195,
+        failures=dict(settled=908, support=797, clearance=688, throughput=6),
+        status=dict(completed=launches, passed=8559, over_budget=0),
+        results=study.summary(d),
+    ):
+        raise ValueError("Changed load masks or contact measurements")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -7836,6 +7933,7 @@ def index(root, reports):
         "light-machines": read(reports / "light-machines-dataset.json"),
         "torque-levels": read(reports / "torque-levels-dataset.json"),
         "split-gears": read(reports / "split-gears-dataset.json"),
+        "brake-tolerance": read(reports / "brake-tolerance-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -8024,6 +8122,9 @@ def index(root, reports):
     )
     torque_levels(root / "torque-levels", reports, records["torque-levels"], out["torque-levels"])
     split_gears(root / "split-gears", reports, records["split-gears"], out["split-gears"])
+    brake_tolerance(
+        root / "brake-tolerance", reports, records["brake-tolerance"], out["brake-tolerance"]
+    )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}
