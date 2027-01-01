@@ -6419,3 +6419,7 @@ The [response reader](brake-players.md#commit-the-proposed-machines-before-testi
 ## 2027-01-01 · Five Brake Design · test arithmetic
 
 The [evaluation procedure](brake-players.md#read-the-test-result) counts tied best actions, matches the four examples within each site pair in every resample and checks which openings reveal avoidable loss. Synthetic fixtures covered both a known ranking and a complete draw. There were 82 passing checks and six pending measurements or fitted players.
+
+## 2027-01-01 · Five Brake Design · engineering selection
+
+The [two-resolution check](five-brake-design.md#separate-a-learned-choice-from-a-search) accepts only 24 double changes for the search entry. It preserves the learned proposal even if it abstains or another drawing scores better. Tests included a different winner on intersecting starts and a shared winner needing only one direct run. The Spark passed 87 checks and skipped seven awaiting later records.

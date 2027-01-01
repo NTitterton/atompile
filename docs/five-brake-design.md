@@ -106,3 +106,21 @@ done
 ```
 
 For fresh outputs run `draw` before `validate` and `record` before `verify`. For either evaluation split change `train` to `test` or `repeat` and pass the SHA-256 of the committed model choices with `--vote`. Here `repeat` in the split position means the repeating-rim family. As a phase it means the second traversal.
+
+## Separate a learned choice from a search
+
+The [selection rule](../src/atompile/brake_transfer.py) counts a double change when exactly two digits of the repeating rim become nonzero. Each such rim occurs in just one question on the repeating panel. Its orientation matters. The 48 single changes and the original gear also appear on those ballots but cannot enter the 24-place engineering shortlist. The learned proposal may be any one of the 1,129 drawings, including the original gear.
+
+[Run both fine step limits](../src/nanollm/workshop/brake_transfer.py) on the 24 shortlisted drawings, the learned entry and the reference. Reuse duplicate drawings within that run. Require the repeating gear to reproduce both archived traces exactly. Only the 24 are eligible for selection as the engineering entry. For each, intersect ten pass masks before counting starts. To decide ties, add up the integer rewards from the two step limits on that intersection. Use the smaller drawing if this also ties. Neither the fine score nor the shortlist can replace the learned entry.
+
+```sh
+refine=scripts/workshop/brake_transfer.py
+python "$refine" confirm --votes "$CHOICES" --rims "$RIMS"
+python "$refine" check --selection "$SELECTION"
+for phase in measure repeat verify
+do
+    python "$refine" "$phase" --selection "$SELECTION" --workers 4
+done
+```
+
+Set `CHOICES`, `RIMS` and `SELECTION` to the digests of `brake-players.json`, `brake-rims.json` and `brake-selection.json` under `reports/`. The first two commands only need a checkout with published receipts. The loop uses the indexed fields. Use `select` before `confirm` and `record` before `verify` for fresh outputs.
