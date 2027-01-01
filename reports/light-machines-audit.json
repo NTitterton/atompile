@@ -1,0 +1,165 @@
+{
+  "dataset": "f61b9bedf8ba002f38a09d540589648a846b3974e548b8656873dd31c62cbbd3",
+  "counts": {
+    "candidates": {
+      "geometry": 126
+    },
+    "finalists": {
+      "geometry": 7
+    },
+    "intervals": {
+      "confirmation": 1344
+    },
+    "loads": {
+      "static": 1008
+    },
+    "matched": {
+      "confirmation": 224
+    },
+    "plans": {
+      "settings": 22
+    },
+    "rotors": {
+      "geometry": 3
+    },
+    "signals": {
+      "confirmation": 448
+    },
+    "starts": {
+      "confirmation": 448
+    },
+    "trials": {
+      "confirmation": 448
+    }
+  },
+  "package": "6161206d936f46a3a7a6f7c88935eb358ce1741fe9104e86833ab0448e1c3dc6",
+  "sources": {
+    "rules-light-drive.json": "6f899c257ceb905fbd01bd4be25f854d9f9870e730d374992090c79920290798",
+    "rules-common-drive.json": "559a5d95c638b7039147ed65c728d21f32e7abed31c3e0964d7ed8c1945b4726",
+    "cut-recipe.json": "e9f9dc7a9fef77d57752fdcdde0f8eff26e9349f4fa138a2b504d941a5cf122d",
+    "common-drive-mounts.json": "ae0df81acdfdbf331b2f38bbdae7c53dd8479af8dd4500d9a53385a7ca3a1197",
+    "common-drive.json": "f8af00e57b27a8b6bb3b1b5b05940c484ee35aac5585a6d81e50436ecd76225b",
+    "all-cuts.json": "59e88c6360b86823d1dd6e85469ad1f6e3185f42576174484c4f19f9cdb12a41",
+    "restored-paths.json": "472369406ab05813a2f01be52d43040a3f2f0f38dd22518956d431291de05cc3",
+    "support-forces.json": "36b7fc5d8f66e303b8daf36a0ba27ea28df754d1bd5cb8758b2161ea9ded40b2",
+    "two-bridges.json": "4279db8db97d988b841d11f7635eb017de455f2ad422062225572a3b1c70d36b",
+    "evolving-paths.json": "9169b8f34a7b3244c897b08571503b8e39e6d2318a1b4f49c5f8647b3e92287c",
+    "light-drive-cuts-choice.json": "31b8a4abf11c5e2d19bf70a29adc4192569c01b6219d511fb5e38cb1addd9cdb",
+    "light-drive-restored-choice.json": "ee476d92c4b403485b9fc29fb86248b37f9d2385c3c2f989015781ffec2c9e79",
+    "light-drive-paired-choice.json": "e5d59ccb0891fec917142f0329fad2f13ab58c85063c54ade02a303f7ba8281f",
+    "light-drive-bridges-choice.json": "638ca3b54aa23313654683c048fd84aba495ba281f7e75ee7bc696780f2d844d",
+    "light-drive-evolved-choice.json": "217b11f5ce2a9456c7eb540f279563b7212b806a102b2240b8422e0dc54a1525",
+    "light-drive-cuts.json": "f22042c8983455a354f548c765d8a6e954fe490008dc0354529708ed20eaa3d8",
+    "light-drive-restored.json": "6529a54423cd5ed4ba39d68578528311a3e03d2b708bfd13e4aa5ead3533d84c",
+    "light-drive-paired.json": "9219398919cd5343ce85f3b86f60008a5ee4d5ab3a816167906e56a03b41e9e8",
+    "light-drive-bridges.json": "b9607ed811899b5f18b4a305e6877fab702831428efdc8c1b0d40a27e9a65262",
+    "light-drive-evolved.json": "09fe0dd1ccfecdd8cdc163d3399beca07c75fa7357f6c633696c038d17dca80c",
+    "light-drive-panels.json": "75207b13aac2404873d883de6274a5a3e7f3c688cdbd5d1af05d0d1254260e57",
+    "light-drive.json": "8a2315bc63cede8ebb61b6cfe8f24a2640c24c30e46ca807478bb232f32225fb",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.light_machines": "7ab3a8517d0096cf7a0a134f9580466d9392d6ff7ed5316760e562b0d5d83be6",
+    "atompile.light_replay": "5fe1b1f250a82be73680aeecf6ac17d88f274b2ad6867fc552af7e46ddae1445",
+    "atompile.light_drive": "47dc21875c28b5a3bddf9c152db7d2cbbc2c18a96d00c8104657ca8545f77ac0",
+    "atompile.four_cuts": "2334ecd35d4d2d0364c765444e54d0c8ab0eae566d899279314986606f09d114",
+    "atompile.edge_trimming": "c620367c1204932dc1268ddf34cb5c45dd247a33d0e83ddeb7a3a70ca416c020",
+    "atompile.miss_results": "b39731cf82f9dc913dc7d8a159fe240408284e215a2dc5531e01783002f9c45e",
+    "atompile.eight_signs": "f887c3b32b0ce0253e2924d99606fe05359aa7ead3455d1b80255e8e2dc92e1d",
+    "atompile.cut_recipe": "7900bb9937a671c471f7f9182bc8b7e1a2a9f3ee7d1440564ee7217d95e54b7d",
+    "atompile.tooth_recipe": "e5a918bf41cf6d9118b5295f8c65db0f9a95a88ad7b077ea8f930fe863168064",
+    "nanollm.workshop.cut_archive": "e8bf1fdbd88185c1da78a72336a5205c22715d272207696594b14a93c1d74772",
+    "nanollm.workshop.shaft_archive": "3f1a55fb98891fe53dfa536d36bca0e9de300f47a9bc2591babb8442d23c981a",
+    "nanollm.workshop.light_drive": "c4ae88f93f4fe1b98f5f820488f206d02c8a155e4d8a2572196b8ecc663aaa59",
+    "nanollm.workshop.four_cuts": "86fd13f9845b3de18e6d4684c094e3fc8aad384140fde7dd0153f6f377355d9f",
+    "atompile.shaft_trials": "efec5b270cebbb4856c039fe281f23d1ffa151dcf8fad6b45da8afd9818d979f",
+    "atompile.common_drive": "b4525ea1aac9e781e746a114c12d50c53c9bb46233da2ad2e393d77d3eb73209",
+    "atompile.drive_balance": "33931402ff81bacc9286ccbc710132e9ae34833322c7f0e799543e24b58cf5ec",
+    "atompile.prepared_feedback": "30e6e71eb7b24840f0ad22651e48c3342e3f3d2222018e68362e552d1159855a",
+    "atompile.angle_tolerance": "5c591bab6552788b62d055d12fe9040de8814f37aa90df19881a22e236ffe07b",
+    "atompile.start_angle": "df121ee3c8e284d1b232bf3a41b451ea8fe6fadba672170f8a8b123bf701f7b1",
+    "atompile.shaft_spacing": "954658aed6dfb0ed2f621b1cc398b36cb2abb8f0d67f497bd773a9a45bef3dd3",
+    "atompile.brake": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+    "atompile.startup_readings": "4aa04b484c7cf2ffbf46fa3ecab3d607b2fb342a3573fe1cdccfbdb6f349af8f",
+    "atompile.tooth_launches": "f8ffcfeec105758e86388046a745f016ea31d28f0a11904a149df42408fe9276",
+    "atompile.loaded_gears": "a9f81001f450f3bc8f2c0dbd4032f2389aabf760e86b51a43260bd74093b8359",
+    "atompile.load_tables": "04fa083cc8ce41459402b1adc192628011d5d82b99b06e040a8301f0ea6f4028",
+    "nanollm.workshop.common_drive": "0b7890cfa6052255d42a83fec70375ea756e737d26460d0e574515e9a03d6dc8",
+    "nanollm.workshop.prepared_feedback": "e03d8bf670b8d3115af682abd56ec8febaa2a5fd33d7b1a6de1c09d21a18f3e7",
+    "nanollm.workshop.reading_archive": "ade2ffb4faf66f09088f94d98518960650738bd515cb3da292483026f2d8be4f",
+    "nanollm.workshop.indexed_archive": "dc9b320c22ab87d009a2fee27e99fbf20fa4258015dbf9c1ccb85ad0149e1103",
+    "nanollm.workshop.elastic_archive": "b2ad895ad4be0c0f8d4c1398f98d5bf8dfce4542e7cd13bc6e6c66fca4dd6c6b",
+    "nanollm.gears.beam": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+    "nanollm.gears.dynamics": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+    "nanollm.gears.parts": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750"
+  },
+  "raw": {
+    "common-drive-mounts.json.gz": "e2f3b2bf35f08727fd81593d6693258116d62111d761c8234275ac69fb644e90",
+    "common-drive.json.gz": "d537a40a796f4c4c85e8ce1a79babf64a0092fe929c139c593c1f48ac81528e3",
+    "all-cuts.json.gz": "fd2282021be985df46e440b1274cb854f035a5685a834044b8c81f80e206422d",
+    "restored-paths.json.gz": "fad40192d200d9857abb8f82be1f2b4801ac7fd150922d80e64f6c0b6296937d",
+    "support-forces.json.gz": "75d9bfc471dfb67eaa1e8c06add92c7c773aa3ccb9a22db3558e20f034d8d554",
+    "two-bridges.json.gz": "e584926ab0a7c960415265392d96100a41db922f15dcad1a309c29d60499fa53",
+    "evolving-paths.json.gz": "7de269c2b125ccf328ef902f476d598be9306277d035512581cd4191bfcb5756",
+    "light-drive-cuts.json.gz": "4d56917dd49445806aac4a1e9b67bd5fdea83695df4a2a746a947853768021e3",
+    "light-drive-restored.json.gz": "87e2e48d8887c2e9579b4d9eb303f8dbfcaf7cf24a9821eb3dffed789883bf76",
+    "light-drive-paired.json.gz": "53c311d9f12dccac8cb9dd59b1d8f493dbb7e9707bdb903141340b7e6c78eb93",
+    "light-drive-bridges.json.gz": "33354e39fcc09ee4ae3fe6037b7b7124fda43578475387e561e46ffab2989eae",
+    "light-drive-evolved.json.gz": "3ea20b9f79de05df18afdb99f3d591e8d8ca6869975d201d0bd512c8c8daa066"
+  },
+  "candidates": 126,
+  "static_passes": 0,
+  "distinct": 126,
+  "attempts": 448,
+  "matched": 224,
+  "measured": 1344,
+  "starts": {
+    "cuts": {
+      "passing": 32,
+      "disagreed": 0,
+      "measured": 192,
+      "payload": "fcb692f61cdef73d9cdee9fc90742da4f6ed34f5d184553bc9080edd21af9097"
+    },
+    "restored": {
+      "passing": 32,
+      "disagreed": 0,
+      "measured": 192,
+      "payload": "210040d8759caad62b3eec2c5a4b1261329afadb81d5ce6de96b5eca95d84c84"
+    },
+    "paired": {
+      "passing": 32,
+      "disagreed": 0,
+      "measured": 192,
+      "payload": "71f3390c0f94d62eebb47c0852273ac400f7b7beb8183791301b1f8293c4af1c"
+    },
+    "bridges": {
+      "passing": 32,
+      "disagreed": 0,
+      "measured": 192,
+      "payload": "ad75c995603443318ffb19999063b9f160863820b6a7cac234bd22767ea676ac"
+    },
+    "evolved": {
+      "passing": 31,
+      "disagreed": 0,
+      "measured": 192,
+      "payload": "832c6d0e24fc65668cc3d12bb1b343086a20cb37b10195c6279aff75ad02e1cc"
+    },
+    "both-34-042": {
+      "passing": 32,
+      "disagreed": 0,
+      "measured": 192,
+      "payload": "b3c945d8fa80a8731165372f8bb1d9763b09f193bb573cc3bcdbc416ccaed96d"
+    },
+    "intact": {
+      "passing": 0,
+      "disagreed": 0,
+      "measured": 192,
+      "payload": "48272f2c94431f7bf369484685d7541efea2f6726b95fbe94fab5331e6c1a245"
+    }
+  },
+  "qualified": [],
+  "winners": [],
+  "best_floor_pN_nm": null
+}

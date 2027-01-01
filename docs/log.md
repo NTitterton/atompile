@@ -6747,3 +6747,7 @@ Verified 48,397 atoms and 3,520 trajectories. On the Spark, two fresh integratio
 ## 2027-01-01 · Shaft Trials is available for replay
 
 Published [Shaft Trials](https://huggingface.co/datasets/nicktitterton/atompile/tree/shaft-trials) and checked the public copy anonymously. The first upload attempt timed out and the guarded retry succeeded. Regrading all trajectories from the public tables recovered the four placement choices and both conclusions.
+
+## 2027-01-01 · The Light Machines tables recover the late miss
+
+Audited 126 candidates, 1,008 signed load outcomes and 224 starts shared across both grids. Reintegrating the first forward miss on grown-032 and one reverse success on the two-bridge nominee matched the exported measurements on the Spark.
