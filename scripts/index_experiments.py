@@ -1274,6 +1274,10 @@ def adapter(folder, name, reports, machines, robust):
         from atompile import bridge_release
 
         return bridge_release.adapter(folder, reports)
+    if name == "sign-players":
+        from atompile import sign_release
+
+        return sign_release.adapter(folder, reports)
     if name == "centered-players":
         from atompile import centered_release
 

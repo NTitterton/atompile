@@ -587,6 +587,7 @@ HEADS = {
     "preserve-players": PRESERVE_PLAYERS,
     "support-players": SUPPORT_PLAYERS,
     "bridge-players": BRIDGE_PLAYERS,
+    "sign-players": SIGN_PLAYERS,
     "centered-players": CENTERED_PLAYERS,
     "neighbor-players": NEIGHBOR_PLAYERS,
     "start-players": START_PLAYERS,

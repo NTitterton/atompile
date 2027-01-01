@@ -6875,3 +6875,7 @@ The [edit comparison](edit-readout.md) uses the public scores and the original O
 ## 2027-01-01 · Reload the sign predictors and inspectors
 
 Two fresh replays on the Spark restored every adapter on GPT-OSS-120B and reproduced both feature and score hashes. The [Sign Players](eight-signs.md#try-the-sign-players) bundle contains 18 adapters for two roles, three training conditions and three seeds. The check covers 784 inputs, 119,168 predictions and 238,336 token scores.
+
+## 2027-01-01 · Forecast a load failure with the released adapters
+
+[Sign Players](https://huggingface.co/nicktitterton/nanollm/tree/sign-players) is public with the original saved forecasts, inspectors, prompts and signed grades in the linked data. The Spark reconstructed the full 47-file bundle of 25,642,054 bytes without authentication. Model and delivery checks passed 126 tests. The additional research index now includes 30 model snapshots.

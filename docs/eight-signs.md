@@ -257,7 +257,7 @@ The Spark recovered the same scores for all 17 forecasters and 12 inspectors wit
 
 ## Use the Balanced Cuts tables
 
-The [table reader](../src/atompile/balanced_cuts.py) shares its wheel identifiers with [All Cuts](all-cuts.md#play-a-search-budget). The table edition is in preparation.
+The [table reader](../src/atompile/balanced_cuts.py) shares its wheel identifiers with [All Cuts](all-cuts.md#play-a-search-budget). Get [Balanced Cuts](https://huggingface.co/datasets/nicktitterton/atompile/tree/balanced-cuts) with `python scripts/download_experiments.py balanced-cuts`. Set `DATA` to `artifacts/experiments/balanced-cuts` and `DATA_SHA` to `872a5cce8a6b2d49b952bbbdb3b9dd879c0b3be1e48e820f6e0a66b9521e339d`.
 
 - Use `training/train` for 88 historical wheel and torque combinations. The 11 original Four Cuts nominations are included here.
 - Use `inputs/test` for 196 new wheels and `questions/forecaster` or `questions/inspector` for the model-facing requests. Each request contains only an identifier and text. All four orders of a wheel belong together.
@@ -268,7 +268,7 @@ The [table reader](../src/atompile/balanced_cuts.py) shares its wheel identifier
 
 ## Try the Sign Players
 
-The [CPU reader](../src/atompile/sign_duel.py) and [inference script](../scripts/workshop/try_signs.py) support an indexed example and a new request. The weights and model archive are in preparation. To replay a recorded wheel, use either the model folder or the `inputs/test` and `readouts/test` splits from Balanced Cuts.
+The [CPU reader](../src/atompile/sign_duel.py) and [inference script](../scripts/workshop/try_signs.py) support an indexed example and a new request. Get [Sign Players](https://huggingface.co/nicktitterton/nanollm/tree/sign-players) with `python scripts/download_experiments.py sign-players`. Set `MODEL` to `artifacts/experiments/sign-players` and `MODEL_SHA` to [`b5e1e5f94faa9934a80f6b6cd83c35f0d5b1cac73f5537225694f88087f91f17`](https://huggingface.co/nicktitterton/nanollm/blob/e94dd6860c847f2be3ff172eceaa5e694f32e013/manifest.json). To replay a recorded wheel, use either the model folder or the `inputs/test` and `readouts/test` splits from Balanced Cuts.
 
 ```sh
 try=scripts/workshop/try_signs.py
