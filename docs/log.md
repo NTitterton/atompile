@@ -6707,3 +6707,7 @@ One of five wheels passed every trial at nominal loads of 1,065, 1,070 and 1,075
 ## 2027-01-01 · Ridge found 31 regressions each way and shared 28
 
 Measured all 199 requested drawing and launch pairs at two steps on the Spark. The repeat reproduced 398 trajectories. A separate count verified every direct and grid detection. The difference between the contact methods changed eight pass flags at 5 fs and 13 at 1.25 fs. Keep this two-draft comparison separate from the original rankings.
+
+## 2027-01-01 · Move 42 won the mass comparison and missed the spacing target
+
+The Spark reproduced 1,024 continuous trajectories across two traversals. An independent calculation recovered each miss and mean brake work in all 28 groups. At the selected mount Move 42 delivered 0.31246 eV per kDa on the 16 reserved starts, 4.42% above Ring 94. Across three spacings their pass counts were 92 and 95 of 96 respectively. Three of the four misses for Move 42 split on timestep.

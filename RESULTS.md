@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**Move 42 delivered 4.42% more work per kDa than Ring 94 on the 16 reserved starts.** In the [matched drive experiment](docs/common-drive.md#how-much-work-did-the-lighter-pairs-deliver), Ring 94 delivered slightly more total work and passed 95 of 96 starts across three spacings. Move 42 passed 92, missing the robustness target of 96.
+
 **Direct contact changed which edits failed.** On [two drafts and 96 edits](docs/one-inspection.md#does-direct-contact-agree), ridge detected 31 regressions with each contact method and 28 in common. The three testers requested 199 distinct launches, each checked at two timesteps.
 
 **The 121,984.124 Da pair passed all 24 static tests across three loads.** At 1,075 pN nm its worst angle came within 0.0662 millidegrees of the upper limit. [Nearby loads](docs/split-paths.md#which-wheels-kept-their-margin) reduced the score of the lighter 121,972.113 Da drawing from eight to seven to six as the load increased.

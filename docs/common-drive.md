@@ -58,6 +58,34 @@ python examples/assembly/placements.py --csv > matched-starts.csv
 
 The strongest evidence here concerns **fit to this drive**. The controller was developed on related trimmed wheels, and the intact pair’s best placement is at the smallest spacing we tried. We cannot infer its best possible drive or placement from this grid. These short runs selected the mounting positions, so they cannot independently confirm performance over three intervals.
 
+## How much work did the lighter pairs deliver?
+
+**Move 42 passed all 16 reserved starts at its chosen setting. It missed four of 96 across the three spacings.** That meets the primary comparison against the intact pair. It falls short of the registered robustness requirement. The intact pair scored zero for three intervals at its selected spacing under these drive conditions.
+
+Here are the [three-interval results](../reports/common-drive.json) on odd openings. Work is the credited average per interval across all attempts. The mean torque includes zeros for misses. The supply column averages the larger of the two step estimates on successful launches only.
+
+| Follower | Passes | Brake work in eV | eV per kDa | Brake torque in pN nm | Supply in eV |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Intact | 0/16 | 0 | 0 | 0 | — |
+| Shims | 14/16 | 33.600 | 0.24645 | 865.85 | 38.890 |
+| Ring 94 | 16/16 | **38.235** | 0.29924 | **985.21** | 38.644 |
+| Move 42 | 16/16 | 38.212 | **0.31246** | 984.22 | 38.479 |
+
+Ring 94 delivered slightly more work per start than Move 42. The lower moving mass gave Move 42 **4.42% more brake work per kDa**. The margin fell to 0.95% across all spacings. We compared the two chosen assemblies, so both geometry and shaft placement differ.
+
+| Follower | −0.25 Å | Chosen | +0.25 Å | Combined | eV per kDa across 96 | Full torque at chosen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Intact | 0 | 0 | 0 | 0 | 0 | 0 |
+| Shims | 22 | 27 | 22 | 71 | 0.20784 | 12 |
+| Ring 94 | 31 | 32 | 32 | **95** | 0.29611 | 16 |
+| Move 42 | 31 | 32 | 29 | 92 | **0.29892** | 16 |
+
+All counts except Combined are out of 32. Starting with full torque removes the speed correction. With feedback, both Ring 94 and Move 42 retained all 16 successes of that control and gained 16 more. On the starts Move 42 passed either way, feedback reduced mean brake work by 0.36–0.38 eV per interval depending on timestep.
+
+All four misses for Move 42 involved reverse motion and a second-half speed outside the allowed range. At the closer setting, both rings missed opening 1. At the wider setting Move 42 also missed openings 2, 3 and 4. Three of its four misses had a different verdict at the two steps. The same rule counts them all as misses.
+
+The two Spark traversals agreed on [1,024 trajectories](../reports/common-drive.json.gz) and 1,032,192,000 integration steps per traversal. An independent calculation from the original interval measurements reproduced all 28 combinations of follower and test group, including the exact failed starts and mean credited work. These tests cover rigid dynamics and ideal feedback. They cannot establish strength or a general advantage over another machine.
+
 ## Reproduce the comparison
 
 Follow the [machine setup](five-loads.md) to build the reference parts and the [native kernels](../AGENTS.md#checks). Start from the checkout root. `check` recomputes the grades from stored measurements once the corresponding archive is published. To measure again, work in a separate copy without the four Common Drive output files. Keep the earlier reports and check their digests. Use a fresh run directory.
