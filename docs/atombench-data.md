@@ -99,3 +99,5 @@ print(reader.questions(db, "torque_bid")[0]["prompt"])
 ```
 
 The [builder](../src/nanollm/workshop/event_archive.py) reproduces nine splits from the original task generators. The [reader](../src/atompile/event_prompts.py) checks every index, grouping field and text hash before returning a packet. The nine files total **9,024 calls and 8,810,988 uncompressed JSON Lines bytes**. The compressed download is smaller. The [test](../tests/test_event_archive.py) limits the report files opened during assembly and replay to a list of ten inputs. No model or simulator is needed.
+
+For completed submissions, [Event Results](direct-events.md#compare-single-answers) keeps the model replies, launch outcomes and original scores in a separate edition. Record all decisions on the prompt tables first.

@@ -6245,3 +6245,9 @@ An eager allocator warmup and a signed-zero mismatch stopped two preliminary run
 The [repair gallery](../site/README.md) presents all 80 test pairs on their 10,095-atom drawings. Pick one of four sites on each side before revealing the signed stiffness limits. The comparison includes seven players. Pair 61 illustrates the largest observed benefit of different choices. This is public practice using spring estimates. The new force-field checks on selected drawings are separate.
 
 On the Spark, 69 tests passed. An offline browser exported every one of the 640 drawings as XYZ and JSON and checked them against the geometry builder. The WebGL and fallback views also passed controls at 25 window sizes. The full gallery checks passed in the same environment.
+
+## 2027-01-01 · An answer table separate from the question bank
+
+The [Event Results reader](direct-events.md#compare-single-answers) compares two designers on exactly the same drafts. Its score table retains each task’s original units. The answer table includes the exact JSON replies, the launch masks for the chosen repairs and the failed starts caught by the inspector. A three-way vote can be reconstructed from the individual seeds.
+
+On the Spark, 76 tests passed and one awaits both published submissions. A separate exercise filled all 126,336 response slots with synthetic answers, audited 126 score rows and checked 27,072 votes. The exercise used the real public prompts and synthetic outcomes. It measures no model’s performance.

@@ -119,3 +119,31 @@ Two implementation issues surfaced before those checks passed.
 - The first kernel disagreed on raw bits even though the largest numerical difference was zero. BF16 can store both positive and negative zero. The [kernel](../src/nanollm/workshop/inkling_expand.py) now forms each sign from the codes and scale factors. It rounds the magnitude to nearest with ties to even. This also keeps the CPU interpreter’s result consistent with the GPU.
 
 Run `TRITON_INTERPRET=1 python -m pytest -q tests/test_inkling_compact.py` for the small checks. They cover 8,192 synthetic values including signed zeros, both storage formats and both projection arrangements. They also check that changing only a zero’s sign fails the comparison. A complete run uses the original checkpoint and commands above.
+
+## Compare single answers
+
+The tables will be released after both checkpoints finish the nine events and their answers can be graded.
+
+[Event Prompts](atombench-data.md#nine-more-tasks) contains just the questions. Event Results holds exact model replies and the original score for each full submission. Keep the two editions separate when testing another model. The [reader](../src/atompile/event_results.py) can compare two launch designers on each draft without running either model or the simulator.
+
+Each event has two frozen checkpoints, nine individual GPT-OSS adapters and three votes over those adapters. A model’s `reply` is a single JSON line, preserving the original IDs and numbers. Join it to a question by event and ID and check `prompt_sha256`. The split name uses underscores where the event ID uses hyphens. The `unit` column groups multiple views or loads on the same example. For paired supports one unit holds two wheels.
+
+The following example needs only the two Inspect Design tables. Run it after publication from an updated checkout.
+
+```sh
+python scripts/download_tables.py event-results --table scores inspect_design \
+    --table answers inspect_design --limit-mb 20
+```
+
+```python
+from atompile import event_results as results
+
+db = results.evidence()
+print(results.compare(db))  # GPT-OSS self-play compared with the frozen checkpoint
+print(results.compare(db, challenger="inkling/base"))
+print(results.answers(db).splitlines()[0])  # First self-play vote
+```
+
+On Preserve and Inspect Design, read the `before` and `after` masks as hexadecimal integers. A set bit at position *i* means start *i* passed. Compare the two integers to find every start a particular edit lost or recovered. The two-sided test counts drafts where only one player earned a strict win. On Inspect Test, one bit of `caught_mask` per edit records whether the selected start failed after the edit.
+
+The builder checks the [public scorer](../examples/benchmark/grade_direct.py) against the two recorded predictions and the original task outcomes. The table reader can independently reconstruct each response file, verify the three-seed votes, count recovered and lost starts, and recompute the paired win totals. A score on these public practice drafts is descriptive. A new generalization test needs new machines.
