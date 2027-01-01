@@ -6971,3 +6971,7 @@ Drew 134 wheels to retain 120. Fourteen families revisited earlier designs. Two 
 ## 2027-01-01 · Eight Moves replay
 
 Added [sequential design](eight-moves.md#reproduce-decisions) and independent order checks. The real tokenizer and synthetic scores produced 7,680 edits in 36 groups. The Spark ran 103 focused tests with two waiting for Two Cuts artifacts. No outcomes from these drawings entered the code checks.
+
+## 2027-01-01 · Eight Moves simulation and paired scores
+
+Verified all 11,520 historical control launches in each order across the three step sizes. Pinned the [joint score and simulation procedure](eight-moves.md#reproduce-the-blind-simulation-test) before any model paths or new outcomes. The Spark passed 57 tests with one older test awaiting fine-screen nominations.

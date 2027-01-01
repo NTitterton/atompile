@@ -67,3 +67,33 @@ done
 The 36 groups each have 120 prompts. A group computes the original model and all nine designer outputs at 16 markers with two digits apiece, even if that turn needs just one policy. The complete trace has 1,382,400 binary32 values. For the base model, subtract the score of 0 from the score of 1 at each marker and apply softmax across the 16 resulting margins. For a fitted designer subtract the base margin before softmax. Average the three policies within a method, round each probability to 12 decimal places and choose the first maximum in the order `00`, `01`, …, `33`.
 
 The second run starts from the same wheels and computes its own edits. It visits the five model methods and all ten sets of weights in reverse order. It starts the last decoder block with rows 112–119, followed by 96–111 and so on. Each batch retains its original members. Both runs must agree on prompts, feature hashes, raw scores and the installed edits. Verification also tokenizes every marker and both next digits again. The [portable reader](../src/atompile/eight_choices.py) can replay decisions from the frozen logits without loading a model.
+
+## Reproduce the blind simulation test
+
+We first replayed the six historical controls in both orders on the Spark. They matched the saved traces on all 3,840 coarse and 7,680 fine launches per traversal. This checks the implementation on the same machine. It does not establish how accurately the simulation represents a physical gear.
+
+Once the decisions are public, set `picks` to the SHA-256 of `reports/eight-moves.json`. Use the indexed motion fields folder and a separate empty work directory. No training or new decision calls occur here.
+
+```sh
+for mode in coarse fine
+do
+    for phase in measure repeat record verify
+    do
+        python scripts/workshop/eight_fields.py "$mode" "$phase" --picks "$picks" \
+            --root "$work" --fields "$fields" --workers 4 || exit 1
+    done
+done
+coarse=$(shasum -a 256 reports/eight-coarse.json | cut -d' ' -f1)
+fine=$(shasum -a 256 reports/eight-fields.json | cut -d' ' -f1)
+for phase in record verify
+do
+    python scripts/workshop/eight_results.py "$phase" --picks "$picks" \
+        --coarse "$coarse" --fine "$fine" || exit 1
+done
+```
+
+With archived results present, the `check` phase of `eight_fields.py` uses the choices and public traces. The `check` phase of `eight_results.py` takes `--sha256` of the result report and recomputes the grades.
+
+The logs distinguish all 7,800 coarse scoring requests and 1,080 fine requests from the number of distinct balanced wheels requiring simulations. The history count uses the same exclusion set as the sampling procedure. Each distinct wheel is simulated again even if it occurs in that history. All references to the same wheel on the same grid share one measurement per traversal.
+
+[Scoring code](../src/atompile/eight_results.py) splits the exact difference into credit on starts both rims served, plus gains and losses on the rest. It reports the number of times a win becomes a loss under refinement and keeps ties separate. Use the integer difference over all 120 cases divided by 30,720,000,000 for the mean score gap on the joint test. The resampling implementation uses NumPy `default_rng(270101852)` and integer draws in `[0, 8)` in sample, partition and slot order.
