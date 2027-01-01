@@ -6111,3 +6111,7 @@ A synthetic rehearsal used all 34,319 candidate slots with a small projection, 2
 ## 2027-01-01 · Check both orders before ranking the new drawings
 
 The archive retains 193,344 scores for the checkpoint and the 18 adapters, including unused outputs. The verifier checks the live passes against each other and the joined scores against the fit. A synthetic traversal exercised the complete file protocol and restart checks on the Spark. It produces no eight-path responses.
+
+## 2027-01-01 · Reserve an independent set of 3,072 wheels
+
+A full-size rehearsal on the Spark used synthetic interactions, model scores and outcomes. Both ranking chunk sizes gave identical results over all 2,424,022 programs. The first pass examined 14,000 distinct geometries. The second used the recorded geometry decisions. This checks the search and accounting only. No complete eight-path wheel has been solved.

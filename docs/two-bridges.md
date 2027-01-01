@@ -123,3 +123,31 @@ done
 ```
 
 Use `record` before `verify` to create a fresh prediction receipt. With the recorded files alone run `check --study "$STUDY" --players "$PLAYERS"`, where `PLAYERS` is the digest of `reports/bridge-players.json`.
+
+## Count every attempted design
+
+The [ranker](../src/atompile/bridge_search.py) evaluates all programs at each mass before calling the [geometry check](../src/nanollm/workshop/bridge_search.py). It ranks higher scores first. Exact ties go to the smaller zero-based program number in the published lexicographic list. Ties in an attack go to the first of `04`, `15`, `26` and `37`.
+
+| Method | Design score | Axis selected |
+| --- | --- | --- |
+| Gain | Sum of the signed rounded strain-energy changes, in ppm | No directional prediction |
+| Single or pair | Lowest directional margin from that mechanical estimate | Lowest margin |
+| Ridge | Lowest corrected directional margin | Lowest corrected margin |
+| Native | Mean A minus B logit over 27 pairs | Highest mean digit logit |
+| Supervised, fixed or league | Worst estimated pair margin on the game scale, plus the learned design correction | Highest negative scaled margin plus its learned correction |
+
+The two mechanical estimates keep the full angular margins. The learned corrections and ridge start from the pair estimate clipped to ±10 millidegrees. Ridge uses the four residuals on every training drawing with a penalty of 32 and no intercept. Each drawing has 15 indicators. On a new drawing sum the 27 applicable coefficients and multiply by 15/27, without changing the mechanical term. The archive includes the coefficients so that a reader can check the normal equations and replay the rankings without relying on an identical linear algebra backend.
+
+Store margins in 10⁻⁸ millidegrees. For logit scores, multiply by 10⁸ and round to nearest with ties to even. Ensemble the three learned corrections before rounding. Every method pays for all its own geometry checks, including rejected attempts, until it has eight valid proposals. A repeated program need only be built once. Charge both methods if both ask for it.
+
+For the independent sample, sort all programs at each mass by the SHA-256 of `bridge-game-1/sample/{saving}/{index}` as ASCII, without zero padding or a trailing newline. Take the first 1,024 passing geometry checks in that order. The sampling rule uses neither training outcomes nor prediction scores. A sampled drawing can also appear in one or more shortlists. Preserve its order for the groups of four. Store the forecasts before any eight-path spring solves.
+
+```sh
+export PLAYERS=$(sha256sum reports/bridge-players.json | cut -d' ' -f1)
+tool=scripts/workshop/bridge_search.py
+python "$tool" verify --study "$STUDY" --players "$PLAYERS"
+export PICKS=$(sha256sum reports/bridge-choices.json | cut -d' ' -f1)
+python "$tool" check --picks "$PICKS"
+```
+
+For a fresh build, use `record` before `verify`. These runs rebuild geometry and fit ridge independently using ranking chunks of 8,192 and 3,119 programs. The portable `check` repeats the ranking with recorded geometry decisions. The claims file stores all attempted geometry decisions, shortlist and sample indices, plus the complete designer scores and axis predictions for each drawing to be measured.
