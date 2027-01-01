@@ -6679,3 +6679,7 @@ Compared 38,994,972 follower atoms, 57,680,760 bonds, cap counts and center shif
 ## 2027-01-01 · Run the All Cuts nominee under feedback
 
 The [selected All Cuts wheel](../reports/light-drive-cuts.json) passed 6 of eight static tests. Of 32 signed cold starts, 32 passed the first interval and 32 passed all three on both integration grids. The grids disagreed on 0 starts. The 2–6 diameter returned to its starting position but twisted 40.30639 and 40.29562 millidegrees under opposite loads, just beyond the 40 limit. All 192 intervals were reconstructed. One fresh forward trajectory reproduced all 403,200 steps on the Spark.
+
+## 2027-01-01 · Ask whether the preferred edit follows the starting register
+
+[Opposite Teeth](opposite-teeth.md) fixes 64 new pairs of edit sites after excluding 316,497 earlier rotation classes. The 1,024 possible completions are disjoint, including the twelve unused options per background. Two independent draws were identical. The recorder initially wrote the brake rating as an integer. Restoring the original floating-point representation reproduced all 16 old controls exactly. The main test requires a reversal between openings on both grids at 925 pN nm. No new launches were used to select the sample.

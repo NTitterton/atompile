@@ -1,0 +1,68 @@
+{
+  "version": "opposite-teeth-v1",
+  "question": "Does the successful tooth edit switch sides with the starting register on fresh patterns?",
+  "sources": {
+    "configs/brake-margin.json": "35b9614c26876bb729e6ce02a429b691885c57aba314e620152f37bea1b29100",
+    "configs/five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "src/atompile/brake_design.py": "c451446024d4fd4c6acb532fc01e72f29cb040e6cd8c8f3b83d85c2ed2998976",
+    "src/nanollm/workshop/brake_trials.py": "f40fd83b39e6baf184ca9e87d4ec814bdde6a1acb33f336a2bccde701c51f143",
+    "src/nanollm/workshop/brake_margin.py": "2afd6f2cbe6d414958a1598ebfe7b4e0ba35399823c3d7ec4fb6b4f2506a50a2",
+    "src/nanollm/workshop/tooth_motion.py": "38b44d8b1e27c682ff876fad204cc744e94157e3ef2b7753e43d9594e1de2cc2",
+    "src/nanollm/workshop/tooth_rows.py": "61e79e40b4951e050faac8222f8077dd1ada0a4f585f14b7247b07849c8a10db",
+    "src/nanollm/rival/steady.py": "8a8631f2116eebe2f10b04432fa343dd50df4f5181691c7540e2757709c7693c",
+    "src/nanollm/workshop/mixed_teeth.py": "e2759e24c25d5284fdda31a53a14c17d22be26dc1acbd917309ca06263b24f39",
+    "src/atompile/tooth_motion.py": "81696ec712a61eb201ffeffbad591c3d3c74f1eba27915556f2a3a85783fbd44",
+    "src/atompile/five_loads.py": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "src/nanollm/workshop/small_rim_drive.py": "7b2e28ad5e109e03e71c8b43e1fa6941d4dc7ec5bd01a3fa33bc8f9ef2b5d02e",
+    "reports/brake-drawings.json": "61abe7ecb644efef9c8f6e20e9394f69a83baaeb1a47bfbc1ad191f671ee479d",
+    "reports/common-gains-plan.json": "3edfb2e76745dab99575b625b5838e46edef97a8908cdbd1f660f69842c63e42",
+    "reports/common-gains.json": "c0b7d586c79344aae2b93d757d60e28d129b1cb7ca6947960a0f04e3bbaf742d",
+    "reports/common-gains.json.gz": "64dd1656730e21f414ca2a9cb2bcddfecbddbcb79c3929869586fa69707e38e6"
+  },
+  "pair": [
+    1,
+    9
+  ],
+  "completions": [
+    "11",
+    "10",
+    "01",
+    "00"
+  ],
+  "openings": [
+    0,
+    8
+  ],
+  "timesteps": [
+    "5fs",
+    "1.25fs"
+  ],
+  "drive": "speed",
+  "start": "cold_reverse",
+  "seed": 270101413,
+  "draws": 64,
+  "min_successes": 33,
+  "primary": "At 925 require 10 to pass and 01 to fail at opening zero, with the reverse at opening eight, on both grids. Count once per new background. A majority is descriptive for these 64 designs.",
+  "secondary": "Report comparisons against 11 and 00 and exact same pattern reversals across all five load settings. Retain ties and step disagreements. Trace the closest pair in every seated run.",
+  "controls": "Keep original and repaired drafts 244 and 1739 separate. At 925 reproduce the cold reverse speed trials from Common Gains at both openings and both steps.",
+  "exclude": "Reject a draw if any of its 16 completions conflicts with an earlier rotation in the Five Brakes history, any Five Brakes panel or Common Gains, or fails the existing balance screen. All 16 cyclic classes must be unique within and across draws.",
+  "ratings_pN_nm": [
+    920.375,
+    924.075,
+    925,
+    925.925,
+    929.625
+  ],
+  "offsets_per_thousand": [
+    -5,
+    -1,
+    0,
+    1,
+    5
+  ],
+  "supply_cap_eV": 80,
+  "clearance_floor": 0.68,
+  "entries": 260,
+  "trials_per_pass": 5200,
+  "traversals": 2
+}

@@ -79,3 +79,7 @@ The first column of results counts starts that pass on both grids. A common gain
 Torque uses each drawing’s lower mean reading across the two grids per matched start. Subtract the original average from the edited average. The two primary edits both raised this quantity. Two other edits recovered a common launch while reducing it.
 
 The Spark produced 4,096 launches in each order, **1,387,008,000 integration steps per traversal**. An independent calculation read the raw outcomes, applied the 80 eV supply cap, recovered all pass sets and recomputed the matched torque differences from the drag update. Its largest discrepancy was below 5 × 10⁻¹⁰ pN nm. The field estimates gave seven false passes and thirteen false rejections across the 4,096 decisions. This panel was deliberately enriched for repairs that survived earlier screens.
+
+## Can another wheel use this repair?
+
+The two primary repairs switch tooth 9 from cut 1 to cut 0. [Opposite Teeth](opposite-teeth.md) tests whether the useful edit moves to tooth 1 when the starting position advances eight pitches. It uses new backgrounds and keeps both old pairs as controls.

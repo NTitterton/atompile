@@ -130,6 +130,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | [Does asking for protection change the choice?](keep-every-pass.md) | Change ten tokens while holding the observed launches, marker positions, weights and estimates fixed. |
 | [Can a repair preserve every working start?](protected-starts.md) | Make one edit on each of 2,048 new gears. Compare a conditional estimate and a GPT-OSS-120B designer against a tester that can expose lost starts. |
 | [Will a consistent gain survive direct contact?](common-gains.md) | Check eight repairs at both direct integration steps. Two must repeat the same recovery without sacrificing any other pass. |
+| [Does the useful cut move with the contact?](opposite-teeth.md) | Swap a repair between opposite teeth on 64 fresh drawings. Turn each wheel halfway and score both openings. |
 | [Why did an accepted repair lose?](repair-sensitivity.md) | Vary contact grid, inertia calculation and timestep separately on the same 229 edits. |
 | [Does the extra cold start survive five brake settings?](cold-loads.md) | Compare both Cold Ring wheels at four more loads and check delivered work on the same starts. |
 | [Can another tooth pattern recover a cold start?](cold-ring.md) | Try to beat 119 out of 128 by combining patterns and testing the offspring. |
