@@ -256,3 +256,27 @@ The [submitted choices](../reports/support-choices.json) contain 16 design rules
 **The three learned design ensembles chose exactly the same repairs as the local gain rule on all 160 wheels.** The primary difference must be zero, regardless of the sealed scores. All 80 pairs got the same site on both wheels. The unmodified checkpoint changed sites on 50 pairs and ridge regression on 33. Whether either change helped remains open.
 
 The self-play and fixed-opponent challengers also agreed on every repair. Both differed from the supervised challenger on 35 of the 640 repairs. These challengers choose a direction for every option, so we can assess them independently of the designer.
+
+## Did the cuts change the best repair?
+
+**Yes, on 26 of 80 pairs.** Every wheel had a unique best repair. On 54 pairs one site was best on both wheels. Even with perfect knowledge of the answers, adapting the repair to each wheel would add just 0.01533 millidegrees per wheel over the best common selection. All 640 estimated repairs missed the twist target.
+
+The [primary comparison](../reports/paired-supports.json) is a tie. The self-play designers selected exactly what the local gain rule did. Their mean difference is zero and the 95% interval from 10,000 paired resamples is [0, 0]. Replaying the test on another wheel family could give a different answer.
+
+| Rule | Best of four, out of 160 | Different sites, out of 80 pairs | Mean worst margin, millidegrees | Change versus swapping, millidegrees |
+| --- | ---: | ---: | ---: | ---: |
+| Self-play, fixed opponent, supervision or gain | 113 | 0 | −3.40316 | 0 |
+| Training mean by repair | 111 | 0 | −3.40444 | 0 |
+| Original model | 51 | 50 | −3.52363 | −0.00513 |
+| Ridge | 113 | 33 | **−3.37879** | **+0.06130** |
+| Uniform expectation | 40 | 60 | −3.53273 | 0 |
+
+Ridge picked the best option as often as self-play but lost less margin on its mistakes. It found five more best repairs on the 52 wheels that needed different choices, and five fewer on the other 108. Swapping its two choices within each pair made the mean worse. That is evidence that ridge used information about the cuts on these drawings. The original model changed sites more often than ridge, yet performed slightly better after swapping.
+
+**Try pair 61** (test IDs 060-0 and 060-1). On wheel 1 site 38 beats site 60 by 0.409 millidegrees. On wheel 2 site 60 beats 38 by 0.625. Site 60 is the best shared choice. Picking 38 and then 60 adds 0.20441 millidegrees per wheel. This was the largest such difference in the set, identified after scoring.
+
+### Finding the weak diameter
+
+The self-play challenger found the weakest diameter on 493 of 640 repairs, up from 458 after supervision. Its choices matched the fixed-opponent challenger on every repair. Ridge found 535, a constant choice based on the training set found 412 and the original checkpoint found zero. The original checkpoint always selected 0–4. **Finding the limiting direction is distinct from making a better repair.**
+
+An independent calculation reproduced every signed minimum from the stiffness ratios, all player scores, the shared-site limits and the 10,000-resample interval. We still need the force-field check to interpret the predicted failures.

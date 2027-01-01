@@ -6227,3 +6227,7 @@ The two builds matched on 10,859 single-restoration drawings, split into groups 
 ## 2027-01-01 · Twelve wheels for the force test
 
 Repeated all 1,940 GPT-OSS scores, checked the 16 full rankings independently and ran 74 tests. Self-play and the fixed opponent selected the same first wheel. Spring refinement of 32 self-play candidates selected the local rule’s first wheel. No force results on these new nominations entered the selection.
+
+## 2027-01-01 · When the cuts change the best repair
+
+The largest possible improvement from matching the repair to each wheel over the best common site was 0.01533 millidegrees per wheel on average. Ridge beat self-play by 0.02437 on mean margin with equal best-choice counts. Recalculated all 2,560 direction labels, all player outcomes and the paired interval independently. All 84 targeted tests passed.

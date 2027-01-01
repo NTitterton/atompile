@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**Knowing where to restore carbon helped on 26 of 80 matched pairs.** The [self-play designers](docs/paired-supports.md#did-the-cuts-change-the-best-repair) and the mechanical rule picked exactly the same repairs. Both picked the best of four on 113 of 160 wheels. Ridge regression got the same number right and lost less margin on its mistakes. None of the 640 options met every estimated twist limit.
+
 **Which machine would you pick?** Try the [seven practice events](examples/benchmark/README.md#try-it-yourself) before you [review the answers](examples/benchmark/README.md#review-after-an-attempt). On the 48 questions about moving material inside a gear, self-play lifted the GPT-OSS score from 0.333 to **0.488**. A rule estimating the net gain scored **0.780**. On 96 launch forecasts, every GPT-OSS player always predicted failure and Inkling always predicted success. [Check the scores by event](docs/machine-practice.md#what-did-the-models-get-right) or [see what changed when the options moved](docs/practice-pairs.md#which-machines-did-the-models-prefer). These public questions include familiar machines.
 
 **Rotating the options changed every forecast.** When we [averaged all six orders](docs/six-orders.md#did-the-model-recognize-both-outcomes), GPT-OSS and its 27 adapters predicted success on every launch. Each got 72 right and missed all 24 failures. Balanced accuracy stayed at 50%. On Exchange, pooling raised self-play to **0.569** and supervision to **0.563** while the base model dropped to **0.174**. This comparison takes six calls per question.
