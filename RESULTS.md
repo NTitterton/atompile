@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**Only two of 13 distinct repairs retained the demonstrated gain.** On the [first 32 gears](docs/repair-budget.md#were-these-the-same-gains-on-the-fine-grid), eleven teams made 59 overlapping choices. A third edit still improved both shorter-step simulations, but recovered a different start.
+
 **Including both neighboring teeth improved inspection at two finer steps.** On [1,536 proposals](docs/tooth-context.md#do-the-same-detections-survive-at-shorter-steps), self-play gained 76 detections and ridge gained 35. The resulting scores of 692 and 689 were close, with 622 detections in common.
 
 **Move 42 delivered 4.42% more work per kDa than Ring 94 on the 16 reserved starts.** In the [matched drive experiment](docs/common-drive.md#how-much-work-did-the-lighter-pairs-deliver), Ring 94 delivered slightly more total work and passed 95 of 96 starts across three spacings. Move 42 passed 92, missing the robustness target of 96.

@@ -6719,3 +6719,7 @@ Reused 401,408 launches from the first 32 drafts. Counting a regression only whe
 ## 2027-01-01 · Moving one shaft recovered three reserved starts
 
 Move 42 passed three of 16 odd starts after calibration, all forward. Only three of the original six even successes held at both steps. No opening passed at every alignment. On the Spark, both confirmation traversals reproduced all 384 trajectories including the 16 earlier calibration controls.
+
+## 2027-01-01 · Two of thirteen repairs retained the original demonstration
+
+Both orders and an independent calculation from the shorter-step masks agreed on draft 1 at start 93 and draft 24 at start 125. Draft 2 improved at each step while gaining a different start. A follow-up will also count available improvements among all 1,536 proposed edits and test direct contact.

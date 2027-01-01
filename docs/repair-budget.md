@@ -107,3 +107,31 @@ python "$tool" recount --orders "$orders" --grade "$grade"
 ```
 
 In the [compressed transcripts](../reports/repair-budget.json.gz), decode each team's `queries` from base64 as 2,048 rows of 128 unsigned little-endian 16-bit integers. Skip padding 65,535. Each observed call is `2 * (128 * edit + start) + passed`. The separate `full` array stores four signed little-endian 16-bit integers per draft for the unrestricted run. They give the cost, edit, recovered start and number of attempts.
+
+## Were these the same gains on the fine grid?
+
+**Only two of 13 distinct repairs recovered their original gain and preserved every working start at both shorter steps.** We checked the first 32 drafts. Each team spent up to 128 calls at 20 fs and kept the resulting decisions. Its first observed gain had to survive at 5 and 1.25 fs on the finer contact grid. We also counted strict improvements with any new gain on each grid.
+
+The 11 teams made 59 choices with just 13 distinct draft, edit and gain combinations. The [per-edit results](../reports/repair-budget-steps.json) list the changed starts. Teams with identical choices share a row below.
+
+| Team | Repairs at 20 fs | Strict at 5 fs | Strict at 1.25 fs | Same gain at both with no losses |
+| --- | ---: | ---: | ---: | ---: |
+| Base | 1 | 0 | 0 | 0 |
+| Neighbors | 5 | 1 | 1 | 1 |
+| Margin, Ridge, Adjacent, Margin–League | 5 | 2 | 1 | 0 |
+| Supervised | 7 | 3 | 2 | 1 |
+| Fixed, League–Ridge | 7 | 2 | 1 | 0 |
+| League, League–Adjacent | 6 | 2 | 1 | 0 |
+
+Three distinct edits were strict improvements on **both** shorter steps.
+
+- Neighbors changed draft 1 to `2232231133110210` with edit 36. It recovered start 93 and five other starts in common across the shorter steps.
+- Supervised changed draft 24 to `2222030113112003` with edit 12. Starts 45, 76 and 125 worked at both steps after the change, including the original gain at 125.
+- Several teams changed draft 2 to `0331102130133203` with edit 21. They recovered start 109 at 20 fs. The only gain at either shorter step was 101. This is an improvement under all three tests, yet the original demonstration failed to transfer.
+
+These checks show why a simulated proof needs a specified numerical setting. The key question is whether **the same launch** improves. The 32 drafts are a small subset, and the team choices overlap heavily.
+
+```sh
+refinement=c709533d67f46ae836b26100460d768c8fe137f40a663401ef097bb7f6c6a175
+python "$tool" finer --verify --orders "$orders" --grade "$grade" --refinement "$refinement"
+```
