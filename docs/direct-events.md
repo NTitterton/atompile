@@ -108,3 +108,14 @@ python "$grader" answers inspect-design --player supervised > supervised.jsonl
 The default comparison is the self-play ensemble. In the two launch design tasks, `gained` counts drafts **your model alone wins** and `lost` counts drafts only the reference wins. A missed or invalid move earns no win. The net gain equals your total wins minus the reference wins. The paired test uses only the drafts with different win indicators. Set `--player` to one seed such as `league-2731504` for Inspect Design. On Inkling only `base` is available.
 
 The reader keeps the original submitted float64 probabilities alongside the float32 logits. The two Spark passes must match on both. This lets another computer export the exact same JSON even when its exponential function differs in the last bit. The reader checks probabilities against the softmax within eight times float64 machine epsilon in relative error and verifies the SHA-256 of each reconstructed answer file. The integer votes require exact agreement.
+
+## Compact Inkling verification
+
+The [two Spark checks](../reports/inkling-compact.json) matched every bit of **24,461,180,928 BF16 expert values** against the original converter. They also matched **168 earlier logits**, covering 28 control questions with six choices apiece. Both runs included the same 24 layers. The compact loader leaves 11,083,984,896 bytes of expert codes and scales packed and expands them as needed during a forward pass. The result checks the expert values exhaustively and the end-to-end path on a sample.
+
+Two implementation issues surfaced before those checks passed.
+
+- The upstream loader tried to reserve 49.19 GiB in one optional warmup request by counting the virtual expert arrays at their logical size. We disable this preallocation inside the isolated load call. The allocation cap and host memory reserve still apply.
+- The first kernel disagreed on raw bits even though the largest numerical difference was zero. BF16 can store both positive and negative zero. The [kernel](../src/nanollm/workshop/inkling_expand.py) now forms each sign from the codes and scale factors. It rounds the magnitude to nearest with ties to even. This also keeps the CPU interpreter’s result consistent with the GPU.
+
+Run `TRITON_INTERPRET=1 python -m pytest -q tests/test_inkling_compact.py` for the small checks. They cover 8,192 synthetic values including signed zeros, both storage formats and both projection arrangements. They also check that changing only a zero’s sign fails the comparison. A complete run uses the original checkpoint and commands above.

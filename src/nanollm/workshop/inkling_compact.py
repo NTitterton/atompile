@@ -145,8 +145,11 @@ def compare(raw, gate, actual, check):
         expected = reference(raw, gate, s)
         if not torch.equal(actual[s].view(torch.int16), expected.view(torch.int16)):
             delta = (expected - actual[s]).abs()
+            diff = expected.view(torch.int16) != actual[s].view(torch.int16)
+            signed = (diff & (expected == 0) & (actual[s] == 0)).sum().item()
             raise ValueError(
-                f"Different BF16 expert values at {start}, maximum {delta.max().item():.9g}"
+                f"Different BF16 expert values at {start}, maximum {delta.max().item():.9g}, "
+                f"{signed} signed zeros among {diff.sum().item()} differences"
             )
         if not torch.isfinite(expected).all():
             raise ValueError("Nonfinite original expert")
@@ -155,7 +158,9 @@ def compare(raw, gate, actual, check):
 
 def backbone_only(folder, src):
     """Let the checkpoint's loader apply all nonexpert mappings as usual."""
-    from transformers import AutoConfig
+    from unittest.mock import patch
+
+    from transformers import AutoConfig, modeling_utils
     from transformers.models.inkling2_loop.modeling_inkling2_loop import (
         Inkling2LoopForConditionalGeneration,
     )
@@ -180,18 +185,22 @@ def backbone_only(folder, src):
             state[names(i) + key] = torch.zeros((), device="cuda", dtype=torch.bfloat16).expand(
                 EXPERTS, ROWS, n
             )
-    net, report = Inkling2LoopForConditionalGeneration.from_pretrained(
-        None,
-        config=conf,
-        state_dict=state,
-        device_map={"": "cuda:0"},
-        dtype=torch.bfloat16,
-        local_files_only=True,
-        attn_implementation="eager",
-        experts_implementation="grouped_mm",
-        output_loading_info=True,
-        use_kernels=False,
-    )
+    # The default warmup counts virtual expert placeholders at their dense size.
+    # Skip that one optional preallocation in this single-process loader. Keep
+    # the actual weight transfers and the allocator's memory limit unchanged.
+    with patch.object(modeling_utils, "caching_allocator_warmup", lambda *a, **k: None):
+        net, report = Inkling2LoopForConditionalGeneration.from_pretrained(
+            None,
+            config=conf,
+            state_dict=state,
+            device_map={"": "cuda:0"},
+            dtype=torch.bfloat16,
+            local_files_only=True,
+            attn_implementation="eager",
+            experts_implementation="grouped_mm",
+            output_loading_info=True,
+            use_kernels=False,
+        )
     if any(report.values()):
         raise ValueError("Incomplete text model")
     body = net.model.language_model

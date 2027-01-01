@@ -36,13 +36,26 @@ def _expand(
         sf = tl.load(scales + i // 8).to(tl.int32)
         step = tl.load(fp + sf)
         factor = tl.load(factors + pid // (ROWS * (COLS // BLOCK)))
-        raw = tl.interleave(_e2m1(byte) * step, _e2m1(byte >> 4) * step)
-        tl.store(dest + output, raw * factor)
+        # Preserve the sign of zero even if arithmetic simplifies -0.0 to 0.0.
+        # E2M1 and E4M3 use the top bit of each code for the sign. A product
+        # takes the XOR of the component signs, including the outer scale.
+        raw = tl.interleave(_e2m1(byte & 7) * step, _e2m1((byte >> 4) & 7) * step)
+        factor_sign = (factor.to(tl.int32, bitcast=True) >> 16) & 32768
+        scale_sign = ((sf & 128) << 8) ^ factor_sign
+        sign = tl.interleave(((byte & 8) << 12) ^ scale_sign, ((byte & 128) << 8) ^ scale_sign)
+        value = raw * factor
     else:
         j = original + tl.arange(0, BLOCK)
         code = tl.load(w + j).to(tl.int32)
         sf = tl.load(scales + j // 32).to(tl.int32)
-        tl.store(dest + output, tl.load(fp + code) * tl.load(powers + sf))
+        sign = (code & 128) << 8
+        value = tl.load(fp + code) * tl.load(powers + sf)
+    # Finite FP32 -> BF16, round to nearest with ties going to an even low bit.
+    # Explicit rounding gives the same bits in Triton's interpreter and CUDA.
+    bits = value.to(tl.int32, bitcast=True) & 2147483647
+    magnitude = (bits + 32767 + ((bits >> 16) & 1)) >> 16
+    restored = (magnitude | sign).to(tl.uint16).to(tl.bfloat16, bitcast=True)
+    tl.store(dest + output, restored)
 
 
 def expand(target, packed, lookup, gate):

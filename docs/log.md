@@ -6235,3 +6235,7 @@ The largest possible improvement from matching the repair to each wheel over the
 ## 2027-01-01 · Grade repair and challenge submissions
 
 Bound the standalone grader to the questions, votes and verified targets. The three installations reproduced all 31 submissions and grades. The focused examples passed 58 tests, with sign forecasting and torque checks still awaiting independent outcomes.
+
+## 2027-01-01 · A bit-exact compact Inkling reader
+
+An eager allocator warmup and a signed-zero mismatch stopped two preliminary runs on the Spark. The revised path matched all 24,461,180,928 expert values and 168 earlier control logits twice. All 43 standard checks passed with the interpreter case reserved for a second test run. All seven interpreter checks then passed. The standard convolution fallback affects runtime.

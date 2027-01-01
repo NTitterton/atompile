@@ -84,3 +84,61 @@ def test_record():
     ref = ink.control()
     expected = [ref["records"][i]["logits"] for i in d["questions"]]
     assert ink.d.stamp(expected) == d["logits"]
+
+
+def test_different_zero_sign():
+    try:
+        from transformers.core_model_loading import Inkling2LoopDequantizeExperts
+    except ImportError:
+        pytest.skip("Use the pinned CUDA environment for the original converter")
+    assert Inkling2LoopDequantizeExperts.EXPERTS_PER_CHUNK > 0
+    raw = [
+        torch.full((1, 4, 8), 0x08, dtype=torch.uint8),
+        torch.ones(1, 4, 1).to(torch.float8_e4m3fn),
+        torch.ones(1),
+        torch.ones(1),
+    ]
+    y = ink.reference(raw, False, slice(0, 1))
+    assert y.shape == (1, 4, 16) and (y == 0).all() and torch.signbit(y).sum().item() == 32
+    assert ink.compare(raw, False, y, lambda: None) == 64
+    with pytest.raises(ValueError, match="32 signed zeros among 32 differences"):
+        ink.compare(raw, False, torch.zeros_like(y), lambda: None)
+
+
+def test_interpreted_expert_codes():
+    """Run with TRITON_INTERPRET=1 before importing any Triton kernels."""
+    import os
+
+    if os.environ.get("TRITON_INTERPRET") != "1":
+        pytest.skip("Requires the Triton CPU interpreter")
+    pytest.importorskip("triton")
+    from nanollm.workshop import inkling_expand as k
+
+    x = torch.arange(256)
+    fp = x.to(torch.uint8).view(torch.float8_e4m3fn).float()
+    powers = torch.exp2(x.float() - 127)
+    for nv in [True, False]:
+        for gate in [True, False]:
+            dims = (2, 4)
+            n = 256
+            if nv:
+                w = torch.arange(2 * 4 * (n // 2)).to(torch.uint8).view(*dims, n // 2)
+                s = (
+                    torch.cat([torch.tensor([-0.0, 0.0, 0.25, -0.25]), torch.arange(1.0, 125.0)])
+                    .reshape(*dims, n // 16)
+                    .to(torch.float8_e4m3fn)
+                )
+                raw = [w, s, torch.tensor([2.0, -0.5]), torch.tensor([3.0])]
+            else:
+                w = torch.arange(256).to(torch.uint8)
+                w[[127, 255]] = 0
+                w = w.view(torch.float8_e4m3fn).repeat(2, 4, 1)
+                s = torch.arange(96, 160).view(*dims, n // 32).to(torch.uint8)
+                raw = [w, s]
+            ref = ink.reference(raw, gate, slice(0, 2))
+            w8, s8, f = ink.pack(raw)
+            t = torch.zeros_like(ref)
+            k._expand[(8,)](w8, s8, f if nv else fp, fp, powers, t, nv, gate, 4, n, n, num_warps=2)
+            q = t.view(torch.int16) != ref.view(torch.int16)
+            assert (ref.view(torch.int16) == -32768).sum().item() > 0
+            assert not q.any()
