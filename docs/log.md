@@ -6067,3 +6067,7 @@ The self-play inspector puts an average 35.19% of its weight on the positive 3�
 ## 2027-01-01 · Check the test on a known wheel
 
 The restored gear runner recovered all 185 available states in the Four Cuts reference and repeated 17 of them from geometry through release on the Spark. All 17 matched. The simulator, audit and selection tests passed with 93 checks and three skips. The new load measurements wait for public choices.
+
+## 2027-01-01 · Differentiate the two decisions independently
+
+The CPU calculation agreed with Torch for supervision, fixed opponents and self-play on synthetic menus. We checked how a change of opponent changes each gradient and included missing solutions. The Spark ran 40 tests with three skips for pending data.

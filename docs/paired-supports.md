@@ -58,3 +58,11 @@ In a fresh checkout with the question and training files, set `QUESTIONS` and `T
 python scripts/workshop/support_tokens.py verify --questions "$QUESTIONS" \
     --training "$TRAINING" --checkpoints "$CHECKPOINTS"
 ```
+
+## Verify the game
+
+We can afford to score all 16 repair and load combinations on each menu. The [training code](../src/nanollm/workshop/support_game.py) adds the designer’s change in scores for A through D to `asinh(gain / 2000)`, where gain is in parts per million. For each repair the challenger starts with equal probabilities for all four diameters. The change in its digit scores adjusts that distribution. Both players use softmax.
+
+Supervision uses soft targets on the worst margin for design and on the negative directional margins for challenge, with a temperature of 0.25 millidegrees. For play, subtract the best available worst margin, divide by 0.5 millidegrees and apply the hyperbolic tangent. Average the transformed worst and challenged margins. The two players move in opposite directions. Each keeps a penalty of 0.05 times its divergence from its supervised distribution and 0.1 times its original supervised loss.
+
+The [CPU calculation](../src/atompile/support_policy.py) differentiates each expectation by hand. [Tests](../tests/test_support_game.py) compare the values and derivatives against Torch in all three phases. Perturbing the other player’s scores changes the update only during self-play. Neither optimizer receives gradients through the other player.
