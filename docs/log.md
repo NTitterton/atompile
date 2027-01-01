@@ -6435,3 +6435,7 @@ Both traversals of 1,081,344 launches agreed. Among the 64 finalists per search,
 ## 2027-01-01 · Separate new designs from the repeating-wheel transfer test
 
 The 1,920 training and 480 random test drawings have no completion in common with one another or the earlier 278,078 rotation classes. Repeating designs cover 73 classes, including 54 already in the motion records. A second enumeration confirmed all 120 site pairs and all three inventories. The Spark passed 46 checks.
+
+## 2027-01-01 · Try 600 two-cut questions with standard Python
+
+The standalone example reads just the drawing receipt to export four question files. In a bare Python environment the Spark validated all 1,200 example responses. A synthetic panel reproduced 17 designer and 36 head-to-head scores. Of 37 focused checks 33 passed and four await measurements or choices.

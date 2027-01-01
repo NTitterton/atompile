@@ -103,3 +103,9 @@ python scripts/workshop/brake_results.py verify --tasks "$TASKS" --votes "$CHOIC
 ```
 
 For `TEST` and `RIMS` use the SHA-256 digests of `reports/brake-test.json` and `reports/brake-rims.json`. On fresh outputs use `record` before `verify`. These scores concern the [coarse screen](five-brake-design.md#does-the-screen-get-the-right-starts). The engineering comparison uses separately measured direct motion.
+
+## Enter either role without a model
+
+The [Two Cuts example](../examples/benchmark/README.md#two-cuts) exports both sets of questions and checks responses with standard Python. Give the designer only the incomplete drawing and ask for two digits. Give the inspector the same incomplete drawing, independently, and ask for one opening. Save submissions before reviewing the motion results.
+
+The standalone question files describe the task in ordinary language. The training run uses the marker format above, where each answer and each opening have their own logit pair. The two interfaces share the drawings and scoring rules.

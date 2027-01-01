@@ -155,3 +155,26 @@ The first command verifies the run and reports latency including adapter overhea
 * Keep `answers.jsonl`, `timing.jsonl` and `run.json` together. The local hashes can expose changed files. They cannot prove when a prediction was made. To make a prospective claim, publish the run digest before seeing evaluation results.
 * A missing or malformed response receives the task’s penalty. For an inspection, the grader can still count other valid checks on that line. The final score includes illegal choices and the effects of incomplete rotations. An interrupted connection produces no receipt. No failed round gets a free retry.
 * Costs and model settings are supplied by the operator. The host has no provider client and does not send a prompt anywhere by itself. A public score is a reproducibility result on exposed problems.
+
+## Two Cuts
+
+Try an [open gear design problem](../../docs/five-brake-design.md). The gear has a fixed mass, size and set of four tooth shapes. An example is `21X1011122020Y31`. Returning `"21"` puts cut 2 at X and cut 1 at Y. The inspector plays independently and names a starting position where a different answer would have made the biggest improvement. Both players get the same drawing.
+
+These commands run in a source checkout with standard Python. They never load a model or open an answer key.
+
+```sh
+export PYTHONPATH=src
+game=examples/benchmark/two_cuts.py
+python "$game" export two-cuts
+python "$game" example test > designer.jsonl
+python "$game" example test --inspector > inspector.jsonl
+python "$game" validate test designer.jsonl
+python "$game" validate test inspector.jsonl --inspector
+```
+
+Each question file contains one JSON object per line. Send the `prompt` to a model or use `drawing` directly. Replace each example answer and keep its ID. Order can change. Do not add fields or reuse IDs. The designer submits a two-digit string from `"00"` through `"33"` with neither digit larger than 3. The inspector submits an integer from 0 to 15. A valid submission covers every question on its panel.
+
+* `test` has 480 random drawings. All 7,680 possible wheels are new, even after allowing rotation.
+* `repeat` has 120 pairs of editable sites in the same wheel. Keep this transfer score separate. Repeated completions are intentional.
+
+For a prospective comparison, save both question and answer digests before seeing any results. [How the models play](../../docs/brake-players.md) describes the difference between choosing good cuts and inspecting for an avoidable loss.
