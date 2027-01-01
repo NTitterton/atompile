@@ -6011,3 +6011,7 @@ Tested the [Shaft Trials reader](common-drive.md#reuse-the-matched-starts) on fi
 ## 2027-01-01 · What changed when we switched the readings?
 
 The two Spark traversals matched all 7,208,960 raw scores. Switching only the neural observations changed 19,414 of 98,304 self-play checks and 452 of 2,048 edits. All 66 complete submissions matched across three ways to run AtomBench. The inspection suite passed 66 tests and skipped six pending later measurements or the archive. [Inspect the choices](one-inspection.md#do-the-readings-change-the-recommendations).
+
+## 2027-01-01 · Do neighboring teeth change the inspection?
+
+Both historical counting procedures reproduced the three reference policies and all eight sets of nominations. The nearest neighbors changed 41,981 checks for the ridge estimator and 39,703 for the self-play ensemble. These are disagreements only. All eight submissions matched with each of the three readers. The Spark passed 27 checks, with three awaiting measurements. [Read the comparison](tooth-context.md#how-much-does-the-choice-of-teeth-matter).

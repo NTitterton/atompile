@@ -36,6 +36,22 @@ Other comparisons leave out the regression, use teeth two or three places away, 
 
 Publish all choices before running the proposed edits. Keep all proposals in the denominator. Repeat the comparison for the first 32 drawings at both shorter timesteps. A hit in the combined check requires that the original launch worked at both steps and the edited launch failed at both. This smaller panel is descriptive.
 
+## How much does the choice of teeth matter?
+
+On the same 98,304 proposals, adding two neighboring digits changes which launch we inspect about four times in ten. Here we compare the [eight sets of nominations](../reports/tooth-context-choices.json) before running the edited gears.
+
+| Starting method | Extra teeth used for the counts | Choices that changed |
+| --- | --- | ---: |
+| Margin | Immediate neighbors | 41,862 |
+| Ridge | Immediate neighbors | **41,981** |
+| Ridge | Two places away | 32,857 |
+| Ridge | Three places away | 31,150 |
+| Self-play | Immediate neighbors | 39,703 |
+
+With the original counts the three methods reproduce their [One Inspection choices](../reports/inspection-choices.json) exactly. Changing the counts can alter an inspection even when the model’s own scores remain fixed. Only a broken launch can establish that the new choice detected a problem.
+
+The eight submission files round-trip through the example with the source and both 1.0 packages. SHA-256 of the nomination report is `ece62c8aee0e135cf58ee0eae573d82ed888d04c7601e57abd9f83f8ddd03936`.
+
 ## Reproduce
 
 Use the [project environment](../AGENTS.md#checks) from the checkout. The [runner](../scripts/workshop/tooth_context.py) verifies an existing report by default. Add `--write` to create a new one. Verification computes neighbor bins independently from the literal digits and uses a histogram for each start. Both orders must produce identical counts and selections.
