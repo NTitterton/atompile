@@ -330,3 +330,17 @@ The independent CPU replay checked the objective and its derivatives on all 180 
 The [19 sets of scores](../reports/bridge-players.json) matched on all **193,344 float32 values** in forward and reverse order on one Spark. The five groups took 1,440.43 and 1,453.33 seconds in total on the two passes. These times cover activation and prediction work inside the groups. The [compressed matrices](../reports/bridge-logits.json.gz) include the 10 padding rows for each player. The ranker excludes those rows.
 
 These are predictions about pairs of edits. They contain no observations of a complete eight-path wheel. We froze the scores before ranking the 2,424,022 candidate programs.
+
+## Which designs made the shortlist?
+
+We ranked all 2,424,022 programs with each of the 17 policies before testing any complete eight-path wheel. The [first choices](../reports/bridge-choices.json) and [full shortlists](../reports/bridge-rankings.json.gz) include geometry decisions and the predictions for every drawing selected for a spring solve. Program numbers start at zero within a mass.
+
+| Carbon atoms saved | Programs | Geometries checked | First valid self-play choice | Rank before geometry checks | Shared with pair estimate in best eight |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 16 | 100,043 | 5,505 | 56,619 | 7 | 7 |
+| 20 | 551,946 | 5,085 | 223,561 | 1 | 7 |
+| 24 | 1,772,033 | 4,589 | 1,407,924 | 1 | 8 |
+
+Of 15,179 distinct geometry checks, 11,646 exceeded the imbalance limit and 369 had converging caps. We selected 3,164 different wheels. The independent sample accounts for 3,072. Four of the 96 distinct shortlisted designs also appear in that sample. The checks are selective, so these counts cannot estimate eligibility across the complete search space.
+
+At **121,998.151 Da**, the league, fixed opponent and supervised ensembles all chose removals `4 10 13 14 15 18` and restorations `13 38`. Removal and restoration indices refer to separate lists. The pair estimate put program 48,021 first. At this mass the estimate and those ensembles put the same eight eligible designs on their shortlists. They disagree on which comes first. Even a successful first choice here would leave the question of a specific self-play benefit open. The primary test still uses the league's first choice. The independent sample provides a separate comparison on many more decisions.
