@@ -125,6 +125,25 @@ python "$transfer" replay --plan "$QUESTIONS" --picks "$ORDERS" \
 
 Use SHA-256 digests of `miss-questions.json` and `miss-transfer.json` for the first two arguments. The remaining three identify `restored-paths.json`, `support-forces.json` and `two-bridges.json` in `reports/`. The [reader](../src/atompile/miss_transfer.py) verifies membership, sign, mass, carbon identity and angle estimates before charging for any tests. It also reports the Brier score of the rounded probabilities on each repair panel. There is no bootstrap or primary claim on these selected drawings.
 
+## Did the test order transfer to the 41 repairs?
+
+**A single direction rejected every drawing.** The historical sign order tried `26+` first. Along that diameter, 37 wheels turned too far and four failed to recover. All 41 of those measurements were valid. The other sign, `26-`, rejected 40 wheels for excessive twist and had one unresolved result. The task left little room for choosing a different first test on each wheel.
+
+We [replayed the frozen schedules](../reports/miss-checks.json) over all 328 measurements. Each number in the three middle columns counts signed loads until the first miss on every wheel in that panel. One load per wheel is the minimum because every wheel failed at least one of the eight tests.
+
+| First-test rule | 12 restored | 16 supports | 13 bridges | All 41 | Keep going on an invalid load |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Historical sign order | 12 | 16 | 13 | **41** | **41** |
+| Logistic control | 12 | 16 | 13 | **41** | **41** |
+| GPT-OSS after supervision | 12 | 16 | 13 | **41** | 44 |
+| GPT-OSS after self-play | 12 | 16 | 14 | 42 | 45 |
+| Spring margin | 12 | 16 | 14 | 42 | 45 |
+| GPT-OSS base | 41 | 28 | 22 | 91 | 94 |
+
+The self-play vote and margin rule agreed on 39 first choices and tied on cost on **every wheel**. Their one extra attempt came on `b16-0062920`. Both tried `37+` first, which passed. They then found excessive twist on `26+`. A random order would use 85.67 tests on average. The totals describe a simulated stopping policy. We ran the whole physical panel so every rule could be scored.
+
+Across the 328 binary outcomes, the logistic control had the lowest Brier score at **0.12473**. It also led in each of the three repair groups. Fixed training scored 0.14858, self-play 0.15091, supervision 0.18324 and the base model 0.27562. A schedule can find one failure quickly while still predicting the other seven loads poorly. The result is specific to these selected repair families. The separate 196-drawing comparison remains the primary test.
+
 ## Try your own test order
 
 Use [the portable AtomBench example](../examples/benchmark/first_miss.py) from a source checkout with Python 3.11 or later. The released 1.0 wheel and ZIP application also supply its Python helpers. Neither prompts nor practice examples include the outcomes of the new cases.

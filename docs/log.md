@@ -6591,3 +6591,7 @@ The [Split Paths follow-up](split-paths.md#does-the-split-wheel-still-turn-under
 ## 2027-01-01 · Run the Two Bridges nominee under feedback
 
 The [selected Two Bridges wheel](../reports/light-drive-bridges.json) passed 5 of eight static tests. Of 32 signed cold starts, 32 passed the first interval and 32 passed all three on both integration grids. The grids disagreed on 0 starts. Both twists along 2–6 exceeded 41 millidegrees. One 3–7 measurement was unresolved and counted as a miss. Replaying the 192 intervals from the stored trials and integrating the first forward trajectory again gave the original results.
+
+## 2027-01-01 · One test rejected all 41 repair drawings
+
+The history-only schedule starts with the positive load across sectors 2 and 6. We independently recovered all 328 force labels and checked the costs of 35 schedules with and without stopping on invalid loads. Self-play tied the spring margin on every drawing. Logistic regression had the best Brier score on all three panels.
