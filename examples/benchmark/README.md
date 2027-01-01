@@ -261,3 +261,11 @@ Each question file contains one JSON object per line. Send the `prompt` to a mod
 * `repeat` has 120 pairs of editable sites in the same wheel. Keep this transfer score separate. Repeated completions are intentional.
 
 For a prospective comparison, save both question and answer digests before seeing any results. [How the models play](../../docs/brake-players.md) describes the difference between choosing good cuts and inspecting for an avoidable loss.
+
+### Fit your own rule
+
+```sh
+python "$game" practice two-cuts-train
+```
+
+The resulting `practice.jsonl` holds 1,920 different training drawings. For each one, `payoffs["21"]` gives the 16 scores for answer `"21"` in opening order, from 0 to 15. Divide by `divisor` to get the mean credit per start at one opening. Average across openings for the designer's score. At a fixed opening, subtract the designer's score there from the best score there to get the inspector's reward. These are interpolated motion results.

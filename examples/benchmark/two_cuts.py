@@ -21,7 +21,10 @@ from atompile.practice import parse
 
 ROOT = Path(__file__).resolve().parents[2] / "reports"
 PIN = "88e38c32909588462cb477232395b84e634227105076731ef29aa8575a393a27"
-PINS = {"brake-drawings.json": "61abe7ecb644efef9c8f6e20e9394f69a83baaeb1a47bfbc1ad191f671ee479d"}
+PINS = {
+    "brake-drawings.json": "61abe7ecb644efef9c8f6e20e9394f69a83baaeb1a47bfbc1ad191f671ee479d",
+    "brake-tasks.json": "9bcfc7ed62c7d9a0a2623472c4d3366e166bf4cb1ccb2a4fbf8b1a312a91aaa2",
+}
 SPLITS = ("test", "repeat")
 SCALE = 1_000_000
 OPENING = 8 * SCALE

@@ -6931,3 +6931,7 @@ The 240 [training batches](five-brake-design.md#what-the-training-wheels-survive
 ## 2027-01-01 · All 1,920 training questions have a single best choice
 
 The [training games](brake-players.md#how-much-room-was-there-to-learn) give a mean of 0.333569 for random answers and 0.368659 for the best answer on each question. A second calculation reproduced all 491,520 opening payoffs from the five pass masks and energy columns. The two motors had 97.96% and 14.25% coverage. The rules, fitted training baselines and training matrix were regenerated identically. All 59 focused tests passed.
+
+## 2027-01-01 · Fit a rule for either player offline
+
+The [example](../examples/benchmark/README.md#fit-your-own-rule) wrote all 1,920 labeled practice drawings in a bare Python process on the Spark. The four blind question files kept their original bytes. All 34 available checks passed, with three waiting on future results.
