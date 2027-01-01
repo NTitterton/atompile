@@ -44,4 +44,42 @@ Use a fresh run directory and a working copy without either new result file to r
 
 ## Check against the earlier paths
 
-The new reader reproduced all 24 signed grades on the historical two-step paths. For a separate test we reran the positive 2–6 path at 1,070 on Shared and Shifted on the Spark. All recorded values matched the earlier simulations. These controls do not tell us how either shape behaves at the seven lower loads. We will record the [players’ torque choices](torque-bids.md) before starting any of those trials.
+The new reader reproduced all 24 signed grades on the historical two-step paths. For a separate test we reran the positive 2–6 path at 1,070 on Shared and Shifted on the Spark. All recorded values matched the earlier simulations. These controls do not tell us how either shape behaves at the seven lower loads. The [players’ torque choices](torque-bids.md) are public ahead of those trials.
+
+## Compare the torque levels
+
+The reader is ready. The full tables will follow the two independent simulation passes on the Spark and the grading of the bids.
+
+One gear, two shapes and one load show why the initial coordinates matter. The historical 1,070 pN nm trials on Original passed four of eight signs. Shifted passed six. It has identical bonds and mass. For **1,228 of 10,095 atoms**, the starting positions differ by more than 0.01 Å. Sixteen moved over 0.1 Å. The largest displacement, 0.168613 Å, belongs to a hydrogen atom at index 6,046 in zero-based follower order. These counts compare local positions directly with the hub fixed.
+
+After publication the following commands use a source checkout and the project environment. They request just the two atomic states and the 40 level summaries. The states store three positions in Å followed by three bare force components in eV/Å per atom. Only the Original and Shifted starting states have full arrays here.
+
+```sh
+export PYTHONPATH=src
+python scripts/download_tables.py torque-levels --limit-mb 8 \
+  --table states history --table levels test
+```
+
+```python
+import numpy as np
+from atompile import torque_levels as torque
+
+db = torque.evidence("artifacts/tables/torque-levels")
+frames = torque.pair(db)
+delta = np.linalg.norm(frames["B"][:, :3] - frames["A"][:, :3], axis=1)
+print(delta.argmax(), delta.max(), (delta > 0.01).sum())
+for row in torque.joined.rows(db, "levels", "test"):
+    if row["arm"] in ("original", "shifted"):
+        print(row["arm"], row["peak_pN_nm"], row["passes"], row["misses"])
+```
+
+For the [bidding game](torque-bids.md#try-it-with-atombench) give a player only `questions bid` or `questions forecast`. The 32 prompts match the original AtomBench exports byte for byte. They exclude Shifted and 1,070 pN nm. These competitors have already seen the other four drawings in Eight Signs. Their challenge is to predict a new loading history. The 224 signed outcomes and 112 model prompt presentations give just four decisions per bidder.
+
+In the full archive, `paths history` holds the 24 prior paths that `paths test` must reproduce. These are a subset of the 320 signed paths. Count them once. Join `paths` and `loads` by `arm`, `peak_pN_nm` and `sign`. Filtering on `bid_case` selects the forecast panel. A stopped increment can have a different `last_load_pN_nm` from the requested signed peak. Missing twists remain null and the attempt fails.
+
+```sh
+python scripts/download_experiments.py torque-levels
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -c 'from atompile import torque_levels as m; print(m.replay(m.evidence("artifacts/experiments/torque-levels")))'
+```
+
+The [reader](../src/atompile/torque_levels.py) and [audit](../src/atompile/torque_replay.py) rebuild the four followers, verify both starting states against their recorded digests, refit the logistic baseline, reconstruct all 34,048 model scores from the table and regrade the load and release records. This takes a CPU with NumPy and PyArrow. The [builder](../src/nanollm/workshop/torque_archive.py) also compares the records against the checkout. The replay uses recorded observations without running GPT-OSS or recomputing atomic forces.

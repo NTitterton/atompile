@@ -93,4 +93,4 @@ python "$job" record --plan "$plan" --output runs/torque
 python "$job" verify --plan "$plan" --output runs/torque
 ```
 
-The second process reverses group and player order. Both runs must yield identical frozen prefix bytes and all 34,048 float32 scores. Use `record` only when there is no published prediction file. The [CPU reader](../src/atompile/torque_bids.py) reconstructs the decisions from the saved scores. We will publish the full bids before simulating the first new load.
+The second process reverses group and player order. Both runs must yield identical frozen prefix bytes and all 34,048 float32 scores. Use `record` only when there is no published prediction file. The [CPU reader](../src/atompile/torque_bids.py) reconstructs the decisions from the saved scores. The [saved bids](../reports/torque-bids-choices.json) precede every new trial. For atomic states, attempted increments and a CPU replay, see [Torque Levels](tested-torque.md#compare-the-torque-levels).
