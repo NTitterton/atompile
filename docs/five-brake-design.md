@@ -74,3 +74,35 @@ A pass for one load in the last column requires agreement between steps within e
 The coarse score even reverses the order of the random and local-pairs wheels. On shared robust starts, mean torque at each comparison step agreed to within 0.139 pN nm in the coarse screen and 0.095 pN nm in the fine one. The largest absolute difference in the uniform work fraction was 0.000228 and 0.000124 respectively. Errors in which starts pass matter far more for these six wheels.
 
 The [control report](../reports/brake-controls.json) contains the full masks and comparisons. The [raw archive](../reports/brake-controls.json.gz) stores 11,520 launch results. Each word and step maps to a base64 block of little-endian binary64 values in brake, start and [measurement](../src/atompile/indexed_motion.py) order. Both traversals on the Spark agreed byte for byte.
+
+## Make the three panels
+
+The [batch runner](../src/nanollm/workshop/brake_trials.py) checks the Cold Ring decisions, rebuilds the exclusion list and fixes all three lists of questions in one operation. Each batch holds up to 128 distinct drawings. Build the exact follower inertia from the complete atoms on each pass. Share the read-only field contributions between worker threads. Each drawing gets its own interpolation grid.
+
+The first traversal takes the batches, words within each batch, brakes and start indices in ascending list order. The second reverses all four and restores the original order for storage. Require identical masks, energy sums and digests of **all** floating-point traces, including failed starts. Each completed batch can be read on restart. Changing the code, launch settings, question order, panel, vote or traversal invalidates that checkpoint.
+
+| Panel | Questions | Distinct wheels | Launches per traversal | Batches |
+| --- | ---: | ---: | ---: | ---: |
+| Training | 1,920 | 30,720 | 19,660,800 | 240 |
+| Random test | 480 | 7,680 | 4,915,200 | 60 |
+| Repeating rim | 120 | 1,129 | 722,560 | 9 |
+
+Each archive is compressed JSON. Read records in list order. Each is a completed drawing and an array with three elements.
+
+- Five 32-character hexadecimal masks follow increasing brake settings. Bit `8*j + 4*m + k` marks a pass at opening `j`, motor `m` and start condition `k` in [launch order](../src/atompile/indexed_motion.py).
+- The base64 block holds little-endian unsigned 32-bit integers in millionths of an eV. The columns are charged supply, brake work and uniform work. Each row corresponds to a set bit in the intersection of the five masks, from least to most significant.
+- The SHA-256 covers the complete unrounded binary64 traces before compressing the measurements. The public numbers suffice to recover all rewards. Checking the full numerical trajectory digest requires the simulator.
+
+Set `CALIBRATION`, `COLD` and `DESIGN` to the SHA-256 digests of `brake-controls.json`, `cold-ring-screen.json` and `brake-drawings.json` under `reports/`. Use an existing parent directory for `runs/five-brakes`.
+
+```sh
+screen=scripts/workshop/brake_trials.py
+python "$screen" design validate --control "$CALIBRATION" --previous "$COLD"
+python "$screen" train check --design "$DESIGN"
+for phase in measure repeat verify
+do
+    python "$screen" train "$phase" --design "$DESIGN" --workers 6
+done
+```
+
+For fresh outputs run `draw` before `validate` and `record` before `verify`. For either evaluation split change `train` to `test` or `repeat` and pass the SHA-256 of the committed model choices with `--vote`. Here `repeat` in the split position means the repeating-rim family. As a phase it means the second traversal.

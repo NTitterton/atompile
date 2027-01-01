@@ -6395,3 +6395,7 @@ Both GPT-OSS-120B player orders reproduced 116,736 historical scores in their or
 ## 2027-01-01 · Five Brake Design · 23,040 control launches
 
 The [two-tooth protocol](five-brake-design.md) requires efficient motion on the same start at all five brake settings. Across six prior drawings the coarse fields disagreed with direct calculations on 64 of 768 starts and the fine fields on 41. The fine estimate counted 431 passes against 430 direct. Opposite orders reproduced all binary64 measurements on the same Spark. These controls precede any new design panels. All 35 checks passed.
+
+## 2027-01-01 · Five Brake Design · batch and response checks
+
+On the Spark, three and six workers each reproduced the six control wheels in both directions. Every pass matched the reference digest for all 3,840 launches. The [batch runner](five-brake-design.md#make-the-three-panels) requires both evaluation ballots before starting either evaluation panel. There were 44 passing checks and two pending the Cold Ring results or new drawings.
