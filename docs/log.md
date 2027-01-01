@@ -6183,3 +6183,7 @@ The three lists of path indices took 1,064,425 compressed Parquet bytes in a Spa
 ## 2027-01-01 · Replay Preserve Players from the packaged weights
 
 Both GPU traversals recovered 4,669,440 scores for 88,064 predictions using the frozen GPT-OSS-120B model and fifteen adapters on the Spark. The table audit covered 106,496 predictions when including the older centered comparisons. The model archive has 83 files and 66,367,788 bytes. The Spark passed 81 tests. One snapshot test awaits the public download.
+
+## 2027-01-01 · The torque bids tie before measurement
+
+Two GPT-OSS traversals gave identical raw scores. The self-play ensemble and logistic regression both bid 1,000 pN nm on Loss, Shared and Spring, abstaining on Original. The primary difference is necessarily zero. Forecasts still disagree on all 224 individual probabilities. The three AtomBench builds reproduced 44 submission files. The Spark passed 129 tests and skipped four awaiting independent measurements.

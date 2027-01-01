@@ -27,6 +27,22 @@ The inspector can point to a difficult sign. Its choice does not affect the bid.
 
 The other contestants include frozen GPT-OSS, the training pass frequency, two simple spring rules, constant bids and a player with extra measurements. That last player scales the actual earlier twists at 1,070, disqualifying a sign if its earlier load was unresolved or it failed to recover. The forecaster only reads spring estimates at prediction time.
 
+## What the players promised
+
+**The primary comparison is already a tie.** Self-play and logistic regression [submitted identical bids](../reports/torque-bids-choices.json) on all four drawings before the new force measurements. Whatever passes, the difference in their mean credit must be zero. Their probabilities differed on all 224 separate tests. Keep the forecast evaluation and the physical measurements separate from the bidding result.
+
+| Player or rule | Loss | Original | Shared | Spring |
+| --- | ---: | ---: | ---: | ---: |
+| Self-play · fixed opponent · supervised | 1,000 | 0 | 1,000 | 1,000 |
+| Logistic regression · either spring rule | 1,000 | 0 | 1,000 | 1,000 |
+| Frozen GPT-OSS-120B | 0 | 0 | 0 | 0 |
+| Training pass frequency | 1,065 | 1,065 | 1,065 | 1,065 |
+| With earlier 1,070 measurements | 1,050 | 0 | 1,060 | 1,050 |
+
+Bids are in pN nm. Zero is an abstention. All nine individual trained forecasters agreed on the bids. For example, on Spring at 1,040 pN nm the lowest probability from self-play was 0.452, compared with 0.389 from logistic regression. Both fall short of the 0.5 bidding threshold. At 1,000 the corresponding values were 0.801 and 0.724.
+
+The two GPT-OSS traversals agreed on all 34,048 scores. We replayed all 26 direct and 18 probability submissions in the checkout, the released wheel and the standalone AtomBench archive. A contestant with the earlier measured response has extra information and is listed separately.
+
 ## Try it with AtomBench
 
 The [exercise](../examples/benchmark/torque_bids.py) works in a checkout with Python 3.11 or later. The released wheel and standalone AtomBench archive can also supply the imports. Give each competitor the exported questions alone.
