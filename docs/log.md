@@ -6051,3 +6051,7 @@ The self-play inspector puts an average 35.19% of its weight on the positive 3�
 ## 2027-01-01 · Can we use the saved carbon more effectively?
 
 [Restored Paths](restored-paths.md) keeps the Four Cuts mass and tests a new way to distribute material. We found 34,319 distinct proposals and recovered the 43 overlapping estimates for restoring carbon chains. Two Spark traversals of a 20-drawing preflight matched, with 11 rejected for imbalance and nine eligible. The tests passed 36 checks with one awaiting the complete inventory. We fixed the nomination budgets, signed load rules and baseline comparisons before the full geometry scan. No new load results informed this plan.
+
+## 2027-01-01 · What will the restored path players see?
+
+[The GPT-OSS runner](restored-paths.md#score-the-restored-paths) verified 97 prompt encodings of 136 tokens each and reproduced the original 20 token sequences on the Spark CPU. We checked the public Bounded Players files. The scorer requires exact historical logits for each removal before using new restoration scores. All ten control cases rejected changes of one float32 increment. Tests passed 72 checks with two awaiting the scan and nominations. The model predictions remain pending.

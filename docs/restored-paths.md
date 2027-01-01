@@ -45,3 +45,18 @@ done
 ```
 
 To make the initial reports in a checkout without them, run `record` after `repeat` and before `verify`. The [reader](../src/atompile/restored_paths.py) validates the candidate order and checks every margin from the four stored stiffnesses. The two traversals on one Spark check repeatability. They share a solver and the same model of elasticity.
+
+## Score the restored paths
+
+Use the [Bounded Players release](bounded-chains.md) and the GPT-OSS-120B checkpoint from the original study. Set `CHECKPOINTS` to the folder containing the base checkpoint. The [runner](../scripts/workshop/restore_players.py) uses one 136-token context per path. The [model code](../src/nanollm/workshop/restore_players.py) visits the paths in both orders, reverses the nine adapters on the second pass and requires matching hidden states and logits. It checks the unmodified model as well.
+
+```sh
+python scripts/download_experiments.py bounded-players
+players=scripts/workshop/restore_players.py
+for step in inputs first repeat
+do
+    python "$players" "$step" --root runs/restore-players --checkpoints "$CHECKPOINTS"
+done
+```
+
+The 20 removal markers must reproduce every original logit pair. The 77 restoration markers occupy a separate range. Restoration number 4 and removal number 4 refer to different paths and have separate scores. The [CPU scorer](../src/atompile/restore_players.py) restores the original numbering, adds six endpoint scores per design, and rounds the total times 100,000,000 with ties to even. The learned corrections have the same sign convention, scaling and rounding as [Four Cuts](four-cuts.md#ask-the-same-model-a-new-question). We retain the top 32 and a digest of the entire ordering for each method.
