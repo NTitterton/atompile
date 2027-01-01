@@ -1,0 +1,39 @@
+{
+  "version": "cold-loads-1",
+  "sources": {
+    "reports/cold-ring.json": "e019ed5724b5422143aa63cffdc74da824110cfa5f3f3ab5fbdb66003e29354c",
+    "reports/cold-ring.json.gz": "ff086efbc0baade78f8b7ac53f44c96a5ff34d2bba682b84630fcfe39a0cca40",
+    "reports/cut-loads.json": "6b663267c927019f574429c6e4e3c7cce6d680012733a4cf0343688fe97a9094",
+    "reports/cut-loads.json.gz": "d8cdbfc7c5af6ddcd9023c035d12c16507282c42924508c32f207f1635a11bb0",
+    "configs/cut-loads.json": "27f7225b2f3b30504bf4b575692a5f533ec477ab06c2159ca595da02d8181f55",
+    "configs/cold-ring.json": "bf3bb21f90d1e03d733ace930785dcccb7ac9650e1f2fbf6c3fbbc553fa7f5e1"
+  },
+  "entries": {
+    "cold": "3222010133011131",
+    "equal": "3300101033222033"
+  },
+  "references": {
+    "previous": "3322010133222233",
+    "uniform": "0000000000000000"
+  },
+  "mass_mDa": 115570736,
+  "span_A": 81.5,
+  "axial_A": -5.75,
+  "supply_cap_eV": 80,
+  "loads_pN_nm": [
+    650,
+    787.5,
+    925,
+    1062.5,
+    1200
+  ],
+  "steps_fs": [
+    5,
+    1.25
+  ],
+  "primary": "Does Cold keep strictly more than the previous winner's 71 of 128 starts across all five load settings and both steps? Keep the winner of the nominal run fixed.",
+  "other": "Compare Equal and the repeating pattern on the same conditions. Report differences in robust starts, gained and lost openings, matched output and supply for each step, agreements across the five brakes and whether the two specific newly gained starts persist.",
+  "transfer": "For each proposed wheel and each reference report whether coverage improves at both step sizes and their intersection, with higher uniform work per supply on common robust starts at each step. Keep this stricter comparison separate from the primary question.",
+  "reuse": "Use existing 925 pN nm conditions and all control measurements. At all other settings measure from rest and in motion, in both directions, with speed and torque control at each of 16 openings. Reverse the order of the 256 groups in a separate process. Failures score zero.",
+  "disclosure": "The 925 pN nm results of both proposals and all previous controls were known before this follow-up. No new gear choice."
+}

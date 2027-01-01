@@ -6575,3 +6575,7 @@ Three adapter tests used only the default experiment directory. They now use the
 ## 2027-01-01 · Recover all eighteen support policies without credentials
 
 The [support-players branch](https://huggingface.co/nicktitterton/nanollm/tree/support-players) includes separate GPT-OSS-120B designers and challengers. A fresh anonymous download verified the model manifest. The research index now covers 28 model editions and 77 additional datasets. The archived package is 25,276,445 bytes.
+
+## 2027-01-01 · Follow the 120 starts across five brakes
+
+Compare Cold to the earlier 119-start wheel on all five settings. The middle brake and the controls are known. The reader reproduced the 71 and 81 complete starts of the control wheels before we ran the four additional settings. Report both gained and lost launches, then compare work on the same starts.

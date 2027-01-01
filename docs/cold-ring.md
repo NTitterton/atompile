@@ -126,3 +126,5 @@ The mean delivered torque over the **118 starts shared with the earlier winner**
 The field estimates recovered every pass and failure for Cold. On Equal, the moving forward launch at opening 1 under torque passed at 1.25 fs, but the 5 fs trial missed settling and clearance. That made the direct score one lower than the estimate. Both searches used fitted scores and physical trials. A language model did not propose these two patterns.
 
 The Spark reproduced [all 512 trajectories](../reports/cold-ring.json.gz) in reverse order, 173,376,000 integration steps per traversal. A separate pass over the records reconstructed the two masks from the failure lists and the 80 eV supply limit and reproduced all gains and losses. The two orders are repeat measurements on the same host.
+
+The [five-brake comparison](cold-loads.md) follows these same two designs at four additional loads. It tracks each changed launch separately.
