@@ -20,6 +20,9 @@ from atompile.practice import parse
 PINS = {
     "drawings": "ea0950cf3e2323e11849db7fe4331753e911226643671c0b8b43df5f62e303cd",
     "initial": "0a257e76963fe5d72cc63e591e7ad91b556423b59c427dfd8f2a1fb39e8b1083",
+    "choices": "a687923f13855808480fd729414ccb7e58f67f63a2d2d167b8d32d27ba364edc",
+    "alternatives": "81b4cbf32fd492bfe9082221dfbc80caa61c1cedb8dd9b151153c70c6dd70d37",
+    "result": "aef34aca1f5cb2b45e338dd69c5ab153b4c41cfe7296b974b1b9b6b8d280c83b",
 }
 RULE = "294eadeeea0704403b5ba0d4a429c58d066b9b65b4af1bb65499db9b77de83a3"
 ROOT = Path(__file__).resolve().parents[2] / "reports"

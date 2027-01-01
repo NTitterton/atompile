@@ -223,6 +223,21 @@ The source, downloaded 1.0.0 wheel and downloaded grader produced the same two f
 
 The exporter works before any answers are available. Grading and the replay of recorded players require the subsequent measurement releases.
 
+### Score an inspection or repair
+
+The answers are now public. Use these cases for practice. A blind comparison needs new drafts. With the same `play` variable and checkout as above, supply one answer per line or replay a saved player.
+
+```sh
+python "$play" score tester checks.jsonl
+python "$play" score designer edits.jsonl
+python "$play" replay tester league
+python "$play" replay tester ridge
+python "$play" replay designer league
+python "$play" verify
+```
+
+All 66 saved submissions gave matching counts in the checkout, the 1.0.0 wheel and the AtomBench zipapp. The [neighbor comparison](tooth-context.md#do-the-two-closest-teeth-help-on-new-gears) checks eight additional sets of inspections on the same proposals.
+
 ## Grade all proposals
 
 The primary measurement is **the fraction of all 48 edits on which the inspector catches a loss**. Each draft supplies one paired difference between the self-play ensemble and the margin-aware ridge rule. A draft with no possible losses contributes zero. The [grader](../src/atompile/inspection_results.py) resamples all 2,048 draft differences as whole units 10,000 times. The interval covers the middle 95% of those means using the registered empirical quantiles.

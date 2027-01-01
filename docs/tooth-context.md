@@ -52,6 +52,27 @@ With the original counts the three methods reproduce their [One Inspection choic
 
 The eight submission files round-trip through the example with the source and both 1.0 packages. SHA-256 of the nomination report is `ece62c8aee0e135cf58ee0eae573d82ed888d04c7601e57abd9f83f8ddd03936`.
 
+## Do the two closest teeth help on new gears?
+
+**Yes.** Adding the immediate neighbors to the history table let ridge catch **2,527 more problems** in 98,304 edits. The gain was 2.57 percentage points with a paired 95% interval of 2.32 to 2.82. We used one launch per edit in every case.
+
+| Correction to the table | Extra teeth | Regressions found | Per 100 proposals |
+| --- | --- | ---: | ---: |
+| None | None | 49,603 | 50.46 |
+| None | Both adjacent | 53,675 | 54.60 |
+| Ridge | None | 52,781 | 53.69 |
+| Ridge | Both adjacent | **55,308** | **56.26** |
+| Ridge | Both at distance two | 52,038 | 52.94 |
+| Ridge | Both at distance three | 51,361 | 52.25 |
+| Self-play | None | 48,935 | 49.78 |
+| Self-play | Both adjacent | 53,025 | 53.94 |
+
+The two ridge inspectors found 46,934 of the same failures. The new one found another 8,374 while missing 5,847 found by the earlier rule. Over 48 edits per gear, adding the adjacent teeth helped on 1,211 drafts, hurt on 533 and made no net difference on 304. The two more distant pairs fell below the original rule. Which teeth enter the table matters.
+
+The same table change helped self-play find another 4,090 regressions with no change to the adapter weights. The table by itself still found 650 more. This suggests using the local geometry in a future tester and checking which failures the neural correction can add without losing earlier detections.
+
+The [report](../reports/tooth-context.json) includes packed catch flags for every method. All eight submissions reproduced their scores using the source, released wheel and AtomBench archive.
+
 ## Reproduce
 
 Use the [project environment](../AGENTS.md#checks) from the checkout. The [runner](../scripts/workshop/tooth_context.py) verifies an existing report by default. Add `--write` to create a new one. Verification computes neighbor bins independently from the literal digits and uses a histogram for each start. Both orders must produce identical counts and selections.

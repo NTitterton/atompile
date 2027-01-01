@@ -100,6 +100,8 @@ On the [first four repair questions](docs/neighbor-repairs.md#did-direct-forces-
 
 **Can the model choose internal supports?** With a [pairwise spring estimate](docs/two-bridges.md#which-choices-survive-a-full-spring-calculation), GPT-OSS self-play picked the best of four designs **728 times in 768**. The fixed-opponent control made the same choices. Ridge regression got 736. None of the 3,164 simultaneous spring calculations cleared the full twist band.
 
+**Which part of the drawing helps?** Adding [both immediate neighbors](docs/tooth-context.md#do-the-two-closest-teeth-help-on-new-gears) to the inspection table improved ridge from 53.69% to **56.26%**. Teeth two or three places away lost ground. Self-play with the same local history reached 53.94%.
+
 **An irregular pattern can help with startup.** At a brake of 925 pN nm, [a search over individual teeth](docs/indexed-motion.md) found a pattern that passed 118 of 128 starts, against 111 for a repeating tooth with the same composition. The change gained 11 starts and lost four. That interior also [bent too far](docs/crossed-gears.md#which-gears-returned) at a higher static load. Either pattern on two stiffer interiors passed the same signed static tests.
 
 **Nearby teeth mattered.** A [rule fitted to one-tooth changes](docs/cut-order.md#did-the-extra-start-survive) and a motion screen found a pattern that passed **119 of 128** at the same 925 pN nm setting. It gained five forward starts and lost four in reverse against the previous irregular gear. Across their 114 common successes mean brake torque increased 1.74 pN nm at 1.25 fs. The repeating tooth still delivered more torque on its 111 successes.
