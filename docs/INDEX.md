@@ -37,6 +37,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 
 | Study | What the new experiment checks |
 | --- | --- |
+| [Answer the nine public tasks](direct-events.md) | Can the trained attention adapters select better edits from ordinary prompts without their task-specific scoring rules? Compare GPT-OSS, its tuned players and Inkling. |
 | [Two patterns at a stronger brake](crossed-gears.md) | Hold the mounting at 81.5 Å and compare three interiors with two tooth patterns each. [Gear Service](gear-service.md) joins the signed and rotating tests to twelve earlier drawings. |
 | [Cut Walk](cut-walk.md) | Change one cut at a time at the same mass. Does feedback help a designer improve the best wheel in three exchanges? |
 | [Ranking all the cuts](all-cuts.md) | Test all 207 balanced wheels, including 196 that the first nominations missed. How much does a budget of four tests buy? |

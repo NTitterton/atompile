@@ -1,0 +1,100 @@
+{
+  "study": "direct-events-1",
+  "sources": {
+    "reports/extension-questions.json": "dcaebea4f6718693ca6d6e9d8ae41ee6f7a3f94f77ba311d0a9dfc8a18304577",
+    "reports/event-prompts-dataset.json": "4f22141b606347b5dacac00119bc58cb29d81fbda6d2f8036169f914a1cff51e",
+    "configs/models.json": "14db95c0dc7a8b51d010f8601834f6312de1b5b4d639cef9a1dc8b85dfc9080d",
+    "configs/inkling-practice.json": "abf52d423fffc11acc34c3a28adf04d15e02a42be2610df92b29d3e63dee11e3",
+    "reports/preserve-players-export.json": "7cee3d0ff2d80fefcaf19cdcbb1126bd49dc0e8446e6870d48a82672f9ac6414",
+    "reports/sign-fit.json": "a0257e5d1542c9238f28079f2cd4071783e90d79377935f55405cb4e438fcdb4",
+    "reports/inspection-fit.json": "e10dc05b67503cdd9fd746b5285d3ca4592083fb4b568c2f8f970341b45efb7f",
+    "configs/paired-supports.json": "2333f92f12b1dd532c0b087cd5a8b53dd08d0712b7d3cbf977541c5a4fe98a54",
+    "src/atompile/event_prompts.py": "a7676f855660de868009d84095f48536d135163e80d7e280790187addc6edc0d",
+    "src/nanollm/posttrain/text.py": "23a69816a72ab487438647e07a48c5d82860d57dd40dce6e121406c05b5dd4a4"
+  },
+  "questions": "6a83db33361cd6a832b8a03913442feeacf554d617316aef96ca29597583ccbc",
+  "events": 9,
+  "prompts": 9024,
+  "models": [
+    "gpt-oss",
+    "inkling"
+  ],
+  "players": [
+    "base",
+    "supervised",
+    "fixed",
+    "league"
+  ],
+  "adapters": 63,
+  "groups": {
+    "preserve": [
+      "preserve",
+      "designer",
+      2731503
+    ],
+    "inspect_design": [
+      "inspection",
+      "designer",
+      2731503
+    ],
+    "inspect_test": [
+      "inspection",
+      "tester",
+      2731503
+    ],
+    "support_repair": [
+      "support",
+      "design",
+      2731503
+    ],
+    "support_load": [
+      "support",
+      "challenge",
+      2731503
+    ],
+    "sign_forecast": [
+      "sign",
+      "forecast",
+      2731506
+    ],
+    "sign_inspect": [
+      "sign",
+      "inspector",
+      2731506
+    ],
+    "torque_bid": [
+      "sign",
+      "forecast",
+      2731506
+    ],
+    "torque_forecast": [
+      "sign",
+      "forecast",
+      2731506
+    ]
+  },
+  "seeds_per_role": 3,
+  "preparation": "Read only the released prompt archive. Use each checkpoint's direct completion template and a fixed set of answer markers. Preserve user text. Never feed predicted tokens back into the question. Do not retrieve examples, labels, or mechanical predictions beyond the prompt.",
+  "primary": "Count strict wins on all 2048 Inspect Design prompts. Compare the ensemble of three self-play adapters against the same frozen GPT-OSS readout. A win needs one new pass without losing any. Report gains and losses on paired drafts and their exact two-sided sign test. Use the original launch screen. No pooling over tasks or seeds.",
+  "secondary": "Report each other task and phase separately with its own released grader. Include original task-specific systems as context with their original inputs. Inkling is a second frozen baseline. These are public practice cases, including tasks with previously observed outcomes. No claim about new machines.",
+  "selection": "Read the unchanged final vocabulary at the specified markers. For each scalar pick the largest score with ties to the first legal label. For inspection retain only originally passing starts. Record unconstrained top starts too. For vectors use float64 softmax at temperature one over the legal marker tokens. Submit probabilities for support menus and loads, weighted sign inspections and both forecast tracks.",
+  "ensemble": "Average probability vectors across three seeds in increasing order. Take a majority per integer choice, preferring the first seed when all three differ. The support and sign graders align four rotated views. The torque bid uses one letter per possible value and is scored separately from the computed forecast bid.",
+  "comparison": "Use identical prompts, markers and masking on every model. Reuse a single native prefix through GPT-OSS layer 34 for each batch. Change only the final attention adapter. Omit starting mechanical scores, centering and output-specific tuning. Read out Inkling unpadded with one example at a time.",
+  "repetition": "Require every finite float32 score to repeat byte for byte on the same Spark. Reverse block order. Record complete digests before shortening the 128-start answers to the top two legal and highest unrestricted choices. Retain full scores elsewhere. Keep both passes timed separately.",
+  "gpu_batch": 4,
+  "gpt_final": 8,
+  "token_budget": 131072,
+  "width_multiple": 64,
+  "max_tokens": 1024,
+  "engine_seed": 1728061,
+  "torques": [
+    0,
+    1000,
+    1040,
+    1045,
+    1050,
+    1055,
+    1060,
+    1065
+  ]
+}

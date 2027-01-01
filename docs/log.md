@@ -6195,3 +6195,7 @@ Two GPT-OSS traversals gave identical raw scores. The self-play ensemble and log
 ## 2027-01-01 · A menu for comparing bridge designs
 
 A new reader can compare up to 128 eight-path programs in one mass group using the stored readouts or the GPT-OSS checkpoint. On the Spark, 125 tests passed and nine await further results. A temporary 18-adapter archive recovered all 193,344 synthetic values. All five prompt groups reproduced their tokenizer digests. Mock subset inference agreed with complete tables and refused a changed value. Measured training, eight-edit ranking and physical results are still pending.
+
+## 2027-01-01 · Nine prompt sets for the same checkpoints
+
+Both pinned tokenizers reproduced 9,024 complete input strings and 6,308 representative single-token answer continuations per model on the Spark. Each code has a legal boundary, including four bid letters that merged after an equals sign in the draft. The comparison will measure how many strict wins a self-play vote gains or loses on Inspect Design. All nine original graders accepted synthetic submissions. The tests gave 109 passes and four waits for outcomes.

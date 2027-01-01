@@ -296,6 +296,8 @@ In [Two Bridges](docs/two-bridges.md), let GPT-OSS score pairs of edits once, th
 
 ### How to compare current LLMs
 
+Run the [nine public tasks](docs/direct-events.md) through a common set of answer markers. Test whether the same starting text and legal choices bring out different decisions when we swap the attention adapter. Preserve the original task-specific scores separately. Compare the self-play vote with the frozen checkpoint on the very same drafts.
+
 Three results from the [public practice set](docs/machine-practice.md#what-did-the-models-get-right) affect the proposed evaluation.
 
 * **Separate the requirements.** A gear can [pass compliance and miss every launch](docs/small-rim.md#did-the-smaller-gears-work-in-motion). Give credit for the property requested. If the brief requires a transmission, a good isolated spring is insufficient. Keep empty leaderboards when no design qualifies.
