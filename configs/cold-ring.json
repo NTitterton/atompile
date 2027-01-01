@@ -1,0 +1,115 @@
+{
+  "version": "cold-ring-1",
+  "sources": {
+    "configs/cut-order.json": "35ba398a727194a1ab26ebe913d9d34dd60cc62c603fe5d8386d708b8d711ade",
+    "configs/three-repairs.json": "09e00a5e37113b6284e25eaa30c3c2bc00897fde626db3fbd15efe97a3028320",
+    "configs/one-inspection.json": "294eadeeea0704403b5ba0d4a429c58d066b9b65b4af1bb65499db9b77de83a3",
+    "reports/inspection-drawings.json": "ea0950cf3e2323e11849db7fe4331753e911226643671c0b8b43df5f62e303cd",
+    "reports/inspection-initial.json": "0a257e76963fe5d72cc63e591e7ad91b556423b59c427dfd8f2a1fb39e8b1083",
+    "reports/inspection-alternatives.json": "81b4cbf32fd492bfe9082221dfbc80caa61c1cedb8dd9b151153c70c6dd70d37",
+    "reports/inspection-choices.json": "a687923f13855808480fd729414ccb7e58f67f63a2d2d167b8d32d27ba364edc",
+    "reports/one-inspection.json": "aef34aca1f5cb2b45e338dd69c5ab153b4c41cfe7296b974b1b9b6b8d280c83b",
+    "reports/cut-candidates.json": "b1e8667c355cbd98ab7fbb3992fc8c140f01ea24de460ff935800740cd3d3c1d",
+    "reports/cut-order.json": "e5e9d307dfd27e6b793360354f02b3a3db3c64740c20b9967d136afe7b0cf980",
+    "reports/cut-order.json.gz": "4e6fe8d95bddf24fb300b4b8914fad330a9168b9bc7d01472312a44c57a534b0",
+    "reports/cut-finals.json": "a3233acda6f99dc9d5ee262e5a043568225ef0b8ce2c06c8c81e685f6f4cc8e6",
+    "reports/cut-finals.json.gz": "d0fd7025bd2541524eba5abfd14b79f28d16564622227161884209c6c12daf5f",
+    "reports/indexed-fields.json": "10153a86b400e3c025bde6b9b823ef7c2828fc22084337e5f4c2be1d9b8edb51",
+    "reports/three-repairs-plan.json": "7d6c4af12750e3c8efe0723d990a89dbf7c9079fb5b73d39b5869926888d345c",
+    "reports/three-repairs-starts-0.json": "a722859f896d06088427076b56d8a180e10e15aac862a5077539ec61ed862c6b",
+    "reports/three-repairs-starts-1.json": "c68b0019f1ee3ee7bedd0bd1ca6badb30bc1561fdf69e942a8fbf0ecc75441af",
+    "reports/three-repairs-starts-2.json": "4a4a7cf3aad65beb479dcca6303567d1330c7e74512fb44adf11048b986f7357",
+    "reports/three-repairs-starts-3.json": "b25efa685f6a3ae23f1f9835b3038a878cc70e923d72866fcaf4397d022b1b03",
+    "src/atompile/cut_order.py": "87de9948f0468b97fe3de8a4135f44f7e1658148546b40ea28dbc325436d775c",
+    "src/atompile/cut_candidates.py": "0939290b779ef5fd833efb0f8303fc5dc796c1193c91f3bd6417c5392e01c27b",
+    "src/atompile/cut_finals.py": "b72d0810b0c79c424ed7cf398d71c03a382122af620e90d0f817499b63914bbd",
+    "src/atompile/inspection_panels.py": "0f078105fb4dfb0c7aac068d03572e7b3d26abe3ca31369573f57fa0d9bb8a50",
+    "src/atompile/inspection_history.py": "7bb899f59a4627d2e50382ec8445a35b574160fe39d61cc095b975bb35aa7098",
+    "src/atompile/inspection_choices.py": "ee170fd5f22ccff14c51390ac5799fce6eaacc29f5ff08aa5c34fc47369c46bb",
+    "src/atompile/motion_search.py": "ff80087a127a5fe3847a914aa5814aaa8ae15875e8f5741256f771e80dbfbc45",
+    "src/atompile/repair_series.py": "d19da3090794cf448dbdf0e8da65ef5f9c61e3e0c577783732b7173466b986ed",
+    "src/atompile/one_inspection.py": "db249926393d6ee499b5fb2956e30d2c7b1433e0833a9a58f8fb4a6d09a2bd3a",
+    "src/atompile/tooth_motion.py": "81696ec712a61eb201ffeffbad591c3d3c74f1eba27915556f2a3a85783fbd44",
+    "src/atompile/motion_trials.py": "4fbaa39ba3e124e47b3e564e2b10fd17732e88a592046f190f29c6baf13bea09",
+    "src/nanollm/workshop/motion_search.py": "ba06218d53e27c16d9b6d1b5f5da6e1a628d14a48457101690809908c19d1bb8",
+    "src/nanollm/workshop/cut_order.py": "456f96655a01f76a827c980f3e43e72139777b486ec8a5b26262f9bb5a74ccec",
+    "src/nanollm/workshop/cut_finals.py": "21836e5294f6d78c27a3bbc8053b296860e8a5ebb890937ff8b5232f77e3d421",
+    "src/nanollm/workshop/repair_series.py": "d37af2b6d21a13e988a85875ae9d254eb1c677c33189acfe4a034682362ce25e",
+    "src/nanollm/workshop/inspection_trials.py": "5ed68d3670416af1de1710c8f1d539b0dcf6a07b0b9bed8621769467b0695e45",
+    "src/nanollm/workshop/launch_refinement.py": "7a54425d60ea4f5e225a50bc0b2f73864e862464060479a4ff9ab9bd6b92c97b"
+  },
+  "objective": "More than 119 successful launches in direct contact calculations at both 5 and 1.25 fs at the registered 925 pN nm installation.",
+  "prior": "3322010133222233",
+  "threshold": 119,
+  "mass_mDa": 115570736,
+  "torque_pN_nm": 925,
+  "arms": [
+    "cold",
+    "equal"
+  ],
+  "primary": "cold",
+  "starts": 128,
+  "cold": [
+    6,
+    7
+  ],
+  "choices": 4,
+  "sites": 16,
+  "training": [
+    512,
+    2048,
+    2048
+  ],
+  "drawings": 225792,
+  "groups": 271477,
+  "excluded_sha256": "454097db981d009209ba2809af8dad928aca08440037974313e45046534e944e",
+  "unbalanced": 17619,
+  "model": {
+    "basis": "Each consecutive cyclic triple, separate coefficients for each position.",
+    "scale": 1000000,
+    "penalty": 32,
+    "sweeps": 4,
+    "method": "Hold the mean fixed. Alternate forward and backward visits. Fit both counts in millionths of a start with ties away from zero.",
+    "targets": [
+      "other",
+      "cold"
+    ],
+    "development": "Fit first 2560 families. Check rankings on 2048 more. Use all three public studies for the final fit."
+  },
+  "screen": {
+    "step_fs": 20,
+    "ranked": 2048,
+    "ratios": {
+      "cold": [
+        5,
+        6,
+        8,
+        16
+      ],
+      "equal": [
+        4
+      ]
+    },
+    "units": 4,
+    "adaptive_rounds": 16,
+    "width": 128,
+    "seed": 270101925,
+    "stage": "Alternate exact best remaining drawings from each ratio. Drop prior rotation classes, ineligible words and repeats within the arm.",
+    "cold": "First cover eligible descendants from the earlier direct winner and the most successful member of the best cold-start group in training. Exploit earlier cold-start leaders and candidates with many cold starts in evolution.",
+    "equal": "Search for total passes without special cold weights, donors or cold-start selection.",
+    "adaptive": "Keep the best measured parents and mutate or cross contiguous arcs. Preserve all accepted trials. A proposal cannot use measurements from the other arm."
+  },
+  "refinement": {
+    "keep": 64,
+    "step_fs": [
+      5,
+      1.25
+    ],
+    "selection": "Both arms use the same indexed motion joint priorities with lexical ties. Use the 20 fs screen to select 64 finalists for both finer estimates. Pick one winner per arm using the same rule on the resulting triples."
+  },
+  "validation": {
+    "prior": "Exclude the motion search, launch and neighbor edits, Cut Order candidates, Three Repairs measurements, Protected Starts edits and One Inspection edits, including cyclic equivalents.",
+    "arms": "Independent budgets. Check that shared drawings give identical launch records.",
+    "repeat": "Repeat each step with reversed arm and launch order. Directly simulate each distinct winner twice, report every gain and loss and compare delivered torque on shared successes."
+  }
+}

@@ -6371,3 +6371,7 @@ All 3,072 spring solves reproduced on the reverse traversal. Strain-guided edits
 ## 2027-01-01 · Forty inputs for 43 evolving wheels
 
 The Eight Signs representation merges one group of three and one pair of the Evolving Paths finalists. Keep every wheel eligible, run one forecast per distinct input and include the first 24 archived controls. The Spark independently reproduced the prompts, with 46 tests passing and four waiting for later records.
+
+## 2027-01-01 · Cold Ring compares two whole-wheel searches
+
+Reuse 225,792 earlier patterns after their tests are public. Seven recovered 24 starts from rest under torque, one more than the 119-start champion. None kept all the other starts. Fit the two counts separately, exclude 271,477 historical rotation classes and give both searches 4,096 new trials, 64 refinements and one direct candidate. The synthetic replay and supporting tests passed 81 checks, with three awaiting new receipts.

@@ -88,3 +88,5 @@ python "$study" steps --inspection "$PICKS" --choices "$CHOICES" --result "$GRAD
 ```
 
 Use the SHA-256 digests of the published JSON reports. `PICKS` specifies `inspection-choices`, `CHOICES` specifies `tooth-context-choices`, `RESULT` specifies `one-inspection`, `GRADE` specifies `tooth-context` and `FINE` specifies `inspection-steps`.
+
+The [Cold Ring design search](cold-ring.md) asks a different question about these local relationships. Can a score fitted to triples of consecutive teeth help select an entire wheel that moves in more starting positions?

@@ -83,6 +83,8 @@ On the 114 shared successes, mean brake torque rose from 880.83 to **882.57 pN n
 
 The [full records](../reports/cut-finals.json.gz) include 1,024 launches and a separate repeat. Reversing the run order reproduced all outcomes over 346,752,000 integration steps per pass. The fitted rule alone picked a 116. The motion screen mattered, and the comparison with one random sample cannot tell us how often each method would win on a different installation.
 
+The follow-up [Cold Ring](cold-ring.md) separates launches under torque from rest and asks whether inherited cuts can recover another one.
+
 ## Reproduce the search
 
 Start with [the native libraries](../AGENTS.md#checks) and [indexed fields](indexed-motion.md#rebuild-the-fields). Keep a fresh directory in `RUNS` separate from `FIELD`. In a checkout containing the saved lists and results use the following commands. Verify the Git revision before computing local digests.
