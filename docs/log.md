@@ -6511,3 +6511,7 @@ Among 5 candidates at 121,998.151 Da, `b24-1395407` led the signed test ranking 
 ## 2027-01-01 · Package all two-bridge programs and measured subsets
 
 Both Spark audits reconstructed 2,424,022 programs, 4,709 individual and paired estimates, 193,344 learned scores, 3,164 full spring solves and 104 signed force tests. All 36 files occupy 8,276,907 bytes. A short program entry records the paths. The archive includes the original reference parts for rebuilding the geometries. The 106 available tests passed with one awaiting the adapter release.
+
+## 2027-01-01 · Inspect the two paths that act together
+
+The [gallery](../site/README.md#six-cuts-two-bridges) compares all 30 nominations, 13 distinct drawings and eight directions per nomination. The browser reproduced all 240 views, checked the downloadable coordinates and bonds for every drawing, and opened all 29 pages offline. At 121,998.151 Da the league's choice cleared five tests. Another wheel cleared four, twisted less under its worst load and returned every time. Neither qualified.

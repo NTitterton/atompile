@@ -25,6 +25,8 @@ python atombench.pyz replay base
 python atombench.pyz verify
 ```
 
+[Six cuts, two bridges](site/README.md#six-cuts-two-bridges) shows the 30 gear proposals across three mass budgets. Compare elastic estimates with force tests and download the drawings or images in `site/bridges.html`.
+
 [Where should the carbon go?](site/README.md#where-should-the-carbon-go) Try 80 pairs of equal-mass repairs in `site/repairs.html`. Compare your picks with GPT-OSS, light up the carbons carrying the load and save any of the 640 assemblies.
 
 [Compare four gears on the same shafts](site/README.md#compare-four-gears-on-the-same-shafts). Open `site/mounts.html` from the checkout. Try 39 placements, swap the driven gear, inspect a failed start and save the atoms at release.

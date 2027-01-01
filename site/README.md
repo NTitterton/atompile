@@ -113,6 +113,24 @@ python scripts/workshop/gallery_pairs.py verify \
 python scripts/check_repair_pairs.py
 ```
 
+## Six cuts, two bridges
+
+[Open the nominated drawings](bridges.html) and choose a pair mass. All three options are lighter than the starting pair at 122,294.479 Da. Compare how much of the mass saving survives the signed load tests.
+
+1. Start with self-play at 121,998.151 Da. The two labeled bridge buttons take you to the added carbon chains. Open markers locate removals, including those behind the front surface.
+2. Choose a row in **Eight loads**. The highlighted rim atoms carry the load on that diameter. The signs reverse the torque. Compare the full spring estimate with the atomic force test. **Low** or **High** means a twist outside the 20–40 millidegree band. **No return** means release failed. **Unclear** marks an unresolved force test.
+3. Choose **Locate this pair**. Of the 28 ways to pair two edits, these two made the largest absolute correction to the sum of their separate effects on this diameter. The full eight-edit spring response can differ again.
+4. Compare the ten submissions at this mass. **Best of 8** spends eight whole-wheel spring calculations to choose one drawing. Identical drawing IDs share a force test.
+5. **Image** saves your view as PNG. **XYZ** saves the driver first, then the follower, using the original coordinates and angstroms. **JSON** also gives zero-based bond indices within each body, original H16 edit indices, per-load results, and the integer changes in compliance. Divide those terms by `unit_scale` for fractions of the parent twist. Camera controls and overlays do not change the coordinates.
+
+The [protocol](../docs/two-bridges.md) specifies the torque, return checks and primary comparison. The [gallery receipt](../reports/gallery-bridges.json) pins the inputs. To open a particular wheel, add a fragment such as `#b24-1407924` to the local URL. This opens the first matching method in the menu.
+
+```sh
+python scripts/workshop/gallery_bridges.py --verify \
+    --result 4279db8db97d988b841d11f7635eb017de455f2ad422062225572a3b1c70d36b
+python scripts/check_gallery_bridges.py
+```
+
 ## Follow one tooth after release
 
 Open [returns.html](returns.html) from the checkout or a [new build](#build-a-portable-copy). Choose **Patch** and switch from **Before** to **Loaded** to **Released**. The same 169 atoms stay in view. The colors measure distance from each atom’s own starting point. The viewer draws the displacement at its measured scale.
@@ -160,7 +178,7 @@ For the contact gallery, compare the ZIP to its [published checksum](https://git
 
 To verify the original alignment preview, use the [published checksum](https://github.com/NTitterton/atompile/releases/download/gallery-20261231/SHA256SUMS). To reproduce it from source, use the [exact checkout](https://github.com/NTitterton/atompile/tree/3e62e47c40ef517032b363c55b2df6c59d341eb4) and pass `--revision 3e62e47c40ef517032b363c55b2df6c59d341eb4` to both commands.
 
-The [packager](../scripts/build_gallery.py) includes the main gallery, Two Cuts, the alignment, displacement, chain, release, shaft and repair comparisons, 20 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py`, `python scripts/check_deflection.py`, `python scripts/check_cut_gallery.py`, `python scripts/check_returns.py` and `python scripts/check_mounts.py`. Run `python scripts/check_repair_pairs.py` to check the eight-carbon menus. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
+The [packager](../scripts/build_gallery.py) includes the main gallery, Two Cuts, the alignment, displacement, chain, release, shaft, repair and two-bridge comparisons, 20 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py`, `python scripts/check_deflection.py`, `python scripts/check_cut_gallery.py`, `python scripts/check_returns.py` and `python scripts/check_mounts.py`. Run `python scripts/check_repair_pairs.py` to check the eight-carbon menus. For the Two Bridges nominees run `python scripts/check_gallery_bridges.py`. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
 
 ## Rebuild the drawings
 
@@ -173,7 +191,7 @@ python scripts/gallery_returns.py verify
 python scripts/gallery_mounts.py verify
 python -m pytest -q tests/test_gallery.py tests/test_build_gallery.py \
     tests/test_gallery_two_cuts.py tests/test_gallery_motion.py tests/test_gallery_repairs.py tests/test_gallery_alignment.py tests/test_gallery_deflection.py tests/test_gallery_cuts.py \
-    tests/test_gallery_returns.py tests/test_gallery_mounts.py
+    tests/test_gallery_returns.py tests/test_gallery_mounts.py tests/test_gallery_pairs.py tests/test_gallery_bridges.py
 ```
 
 The drawings derive from [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3) by Tom Moore. Retain the [MIT notice](../third_party/Diamond_Machine_Parts.LICENSE). New measurements and annotations © 2026 Nick Titterton, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code under [MIT](../LICENSE). Keep the [source terms](../NOTICE.md) with any copy.

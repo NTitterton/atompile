@@ -14,6 +14,8 @@ These counts cover the [programs](../src/atompile/two_bridges.py) allowed by the
 
 [Evolving Paths](evolving-paths.md) makes a different comparison at 121,998.151 Da. It changes the surface repeatedly and allows each new opening to reveal another move.
 
+[Inspect the nominations](../site/README.md#six-cuts-two-bridges) in the offline gallery. Zoom in on a bridge, change the direction of torque and locate the two paths whose joint effect differs most from the sum of the separate effects. Each drawing includes an image export and its actual coordinates.
+
 ## How much does an interaction matter?
 
 The [elasticity calculation](../src/nanollm/workshop/two_bridges.py) holds the hub and applies torque on each of four rim diameters. To estimate the change in twist, divide the original stiffness by the changed stiffness and subtract one. A result of 0.02 means two percent more twist. Keep opposite signs separate when using the original signed twists.

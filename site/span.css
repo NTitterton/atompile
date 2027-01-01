@@ -1,0 +1,148 @@
+/* Two Bridges uses the same H16 camera and colors as the repair exercise. */
+.intro {gap:2rem; padding-block:clamp(1.5rem,2.4vw,2.6rem);}
+.intro h1 {font-size:clamp(3.1rem,5vw,5.3rem);}
+.intro>p {max-width:38ch;}
+h2 {font-size:clamp(2rem,3.1vw,3.4rem);letter-spacing:-.057em;line-height:1.02;}
+.choose,.masses,.method,#mass,.optics,figcaption,.key,.aim,.reads,.save {display:flex;align-items:center;}
+.choose,.reads,figcaption {justify-content:space-between;}
+.choose {flex-wrap:wrap;border-top:1px solid var(--rule);gap:.53rem 1.3rem;padding-block:.77rem;font-size:.91rem;color:var(--soft);}
+.masses,.method {gap:.8rem;}
+.masses b {font-weight:400;}
+#method {color:var(--ink);min-width:13.2rem;font-weight:500;background:var(--paper);}
+#mass,.aim {gap:3px;}
+#mass {margin:0;}
+#mass button,.aim button,#marks,.optics button,.save button {min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;color:var(--ink);padding:0 .9rem;border-radius:5px;font-weight:500;}
+#mass button {font-variant-numeric:tabular-nums;letter-spacing:-.015em;}
+#mass [aria-pressed=true],.aim [aria-pressed=true],#marks[aria-pressed=true] {color:var(--paper);background:var(--ink);}
+#mass button:hover,.aim button:hover,#marks:hover,.optics button:hover,.save button:hover {background:var(--blue-deep);color:var(--paper);}
+.assembly,.insight,.recreate {display:grid;align-items:start;grid-template-columns:minmax(0,1.5fr) minmax(375px,1fr);gap:clamp(1.8rem,4.2vw,4rem);}
+.scene {isolation:isolate;overflow:hidden;position:relative;background:var(--wash);height:clamp(430px,41vw,640px);border-radius:7px;}
+.frame {outline-offset:-4px;}
+.frame canvas,#projection {pointer-events:none;}
+#projection {position:absolute;inset:0;width:100%;height:100%;}
+.optics,.meter,#wheelName,#marks {position:absolute;z-index:1;}
+.optics {right:8px;top:8px;gap:2px;}
+.optics button,#marks {padding:.45rem;min-width:44px;background:color-mix(in srgb,var(--paper) 90%,transparent);border-radius:6px;}
+#marks {right:10px;bottom:10px;padding:.42rem .74rem;font-size:.84rem;}
+.meter,#wheelName {left:14px;font:.77rem/1.45 var(--mono);background:var(--wash);pointer-events:none;}
+.meter {bottom:15px;text-align:center;display:block;margin:0;}
+.meter::after {content:"";display:block;border:1.5px solid;border-top:0;height:5px;width:var(--length);}
+#wheelName {top:17px;letter-spacing:-.04em;}
+figcaption {gap:.5rem 1rem;margin:.69rem 0 .25rem;flex-wrap:wrap;font-size:.84rem;}
+.key {gap:1rem;}
+.key span {display:flex;align-items:center;gap:.42rem;}
+.key span::before {content:"";border-radius:50%;width:.69rem;height:.69rem;flex:none;box-sizing:border-box;}
+.key .cuts::before {border:1.5px solid var(--ink);}
+.key .adds::before {background:var(--blue);}
+.key .rim-color::before {background:var(--good);border-radius:2px;transform:rotate(45deg);}
+.aim button {padding:0 .77rem;}
+#help,.context {font-size:.84rem;color:var(--soft);max-width:70ch;}
+.reads {gap:.6rem;flex-wrap:wrap;margin:.4rem 0 .78rem;}
+.reads h2 {margin:0;}
+#outcome {font-size:1rem;letter-spacing:-.035em;font-weight:550;color:var(--blue-deep);font-variant-numeric:tabular-nums;}
+#outcome.clear,.hit {color:var(--good);}
+.criteria,#directionText {font-size:.95rem;}
+.reading {display:grid;grid-template-columns:1.04fr 1fr 1.26fr 1fr;align-items:center;text-align:right;font-variant-numeric:tabular-nums;width:100%;gap:.2rem;padding:.4rem .69rem;line-height:1.3;}
+.labels {font-size:.81rem;color:var(--soft);margin-top:.93rem;}
+.reading span:first-child {text-align:left;}
+button.reading {min-height:44px;border-top:1px solid var(--rule);font-size:.93rem;}
+button.reading span:nth-child(3) {font-weight:550;}
+button.reading span:last-child {font-size:.86rem;}
+button.reading:hover {background:var(--wash);}
+button.reading[aria-pressed=true] {background:var(--tint);box-shadow:inset 3px 0 var(--blue);}
+.miss {color:var(--miss);}
+#directions {border-bottom:1px solid var(--rule);}
+#directionText {padding:.7rem 0 .3rem;}
+.insight,.ballot,.recreate,details {border-top:1px solid var(--rule);padding-block:clamp(1.7rem,3.2vw,3.2rem);}
+.insight {margin-top:2rem;}
+.insight h2 {max-width:17ch;}
+.insight p,.ballot p,.recreate p {max-width:66ch;}
+.smallcap {margin-bottom:.8rem;text-transform:uppercase;font:.75rem/1.5 var(--mono);letter-spacing:.05em;color:var(--blue-deep);}
+#explain {max-width:52ch;}
+#focus {display:inline-flex;gap:.43rem;align-items:center;color:var(--blue-deep);font-weight:530;min-height:44px;margin:.5rem 0 0;}
+#focus:hover,.ballot button:hover {text-decoration:underline;text-underline-offset:.26em;}
+#estimates {display:grid;grid-template-columns:1fr auto;margin-bottom:.95rem;}
+#estimates>* {padding:.48rem 0;border-bottom:1px solid var(--rule);font-size:.93rem;}
+#estimates dd {font-variant-numeric:tabular-nums;text-align:right;}
+#estimates>*:nth-last-child(-n+2) {font-weight:550;}
+.ballot p+p,.recreate p+p {margin-top:.38rem;color:var(--soft);font-size:.91rem;}
+.ballot table {margin-top:1.4rem;}
+.ballot tr>*:not(:first-child) {text-align:right;}
+.ballot tr>* {padding:.4rem .6rem;}
+#players th {padding-block:0;}
+#players button {min-height:44px;text-align:left;color:var(--blue-deep);}
+#players td:first-of-type {font:.86rem var(--mono);white-space:nowrap;}
+#players tr.chosen {background:var(--tint);box-shadow:inset 3px 0 var(--blue);}
+#players tr.chosen button {font-weight:600;}
+.save {gap:.45rem;margin-bottom:.65rem;}
+.save button {border:1px solid var(--rule);font-size:.91rem;}
+.save #png {color:var(--paper);background:var(--blue-deep);border-color:var(--blue-deep);}
+.save #png:hover {background:var(--ink);}
+#exported {font-size:.88rem;color:var(--good);}
+details {font-size:.93rem;}
+summary {cursor:pointer;font-size:1.07rem;font-weight:540;}
+details p {margin:.8rem 0;max-width:74ch;}
+@media (max-width:1100px) {
+ .choose,.masses,.method {gap:.6rem;}
+ #mass button {padding:0 .62rem;}
+ .key {gap:.75rem;}
+ figcaption {gap:.6rem;}
+ .scene {height:clamp(380px,45vw,490px);}
+ #method {min-width:0;}
+}
+@media (max-width:900px) {
+ .intro {display:block;}
+ .intro>p {max-width:57ch;}
+ .assembly,.insight,.recreate {grid-template-columns:minmax(0,1fr);gap:1.35rem;}
+ .assembly {gap:2rem;}
+ .scene {height:clamp(365px,74vw,534px);}
+ .method,.masses {min-width:0;}
+ .method {flex:1 1 auto;justify-content:flex-end;}
+ .insight h2 {max-width:23ch;}
+ .ballot tr>* {padding-inline:.34rem;}
+ .load-tests .context {max-width:none;}
+}
+@media (max-width:760px) {
+ .masses,.method {justify-content:space-between;width:100%;}
+ #method {flex:0 1 15rem;}
+}
+@media (max-width:600px) {
+ .intro h1 {font-size:clamp(2.65rem,11vw,3.25rem);}
+ .intro {padding-block:1.12rem;}
+ .intro>p {font-size:.93rem;}
+ .masses {flex-wrap:wrap;gap:.15rem;font-size:.87rem;}
+ .choose {padding-block:.67rem;}
+ #mass {width:100%;}
+ #mass button {font-size:clamp(.77rem,3.55vw,.96rem);padding:0;flex:1;}
+ #method {flex:0 1 66%;min-width:0;font-size:1rem;}
+ .scene {height:clamp(315px,103vw,465px);}
+ .optics {right:5px;top:5px;}
+ #wheelName {left:10px;top:14px;font-size:.72rem;}
+ .aim,.key {justify-content:space-between;width:100%;}
+ .aim button {padding-inline:.48rem;flex:1 1 auto;}
+ .key {font-size:.82rem;gap:6px;}
+ #marks {bottom:6px;right:6px;}
+ .meter {left:10px;bottom:9px;}
+ .reading {padding-inline:.45rem;}
+ .ballot th,.ballot td {font-size:.86rem;}
+ .ballot tr>*:nth-child(3),.ballot tr>*:nth-child(4) {display:none;}
+ #players td:first-of-type {font-size:.78rem;}
+ #players button {line-height:1.26;}
+ .save {gap:.31rem;}
+ .save button {padding:0 .78rem;}
+}
+@media (max-width:359px) {
+ .key {font-size:.78rem;}
+ .reading {padding-inline:.34rem;font-size:.78rem;}
+ button.reading {font-size:.84rem;}
+ .optics button {background:transparent;}
+ #players td:first-of-type {font-size:.725rem;}
+ .ballot tr>* {padding-inline:.22rem;}
+ .ballot tr>*:last-child {padding-right:.32rem;}
+ .save button {padding:0 .59rem;}
+}
+@media print {
+ .scene {height:330px;}
+ .optics,.aim,.save,#help,#marks,#focus {display:none;}
+ .insight,.recreate,.ballot {break-inside:avoid;}
+}

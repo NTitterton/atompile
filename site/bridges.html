@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Six cuts, two bridges · nanoLLM</title>
+  <meta name="description" content="Inspect the two-restoration carbon gears and compare eight signed force tests against their spring estimates.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="alignment.css">
+  <link rel="stylesheet" href="span.css">
+  <script defer src="machines.js"></script>
+  <script defer src="repairs.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="supports.js"></script>
+  <script defer src="carbon.js"></script>
+  <script defer src="bridges.js"></script>
+  <script defer src="span.js"></script>
+</head>
+<body>
+  <a class="skip" href="#experiment">Skip to the experiment</a>
+  <div hidden>
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="m8 10-5 0V5m.3 5A9 9 0 1 1 4 16"/></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 16c-4-.7-6-2-6-4 0-2.6 4.5-5 10-5s10 2.4 10 5-4.5 5-10 5m3-3-3 3 3 3"/><circle cx="12" cy="7" r="2.4" fill="currentColor"/></symbol>
+      <symbol id="mark" viewBox="0 0 36 36">
+        <g fill="currentColor" stroke="none">
+          <circle cx="18" cy="18" r="5.6"/>
+          <circle cx="18" cy="4.8" r="4.1"/><circle cx="18" cy="31.2" r="4.1"/>
+          <circle cx="6.57" cy="11.4" r="4.1"/><circle cx="29.43" cy="11.4" r="4.1"/>
+          <circle cx="6.57" cy="24.6" r="4.1"/><circle cx="29.43" cy="24.6" r="4.1"/>
+        </g>
+        <path d="M18 5v26M6.57 11.4l22.86 13.2M6.57 24.6l22.86-13.2" stroke-width="2.6"/>
+      </symbol>
+    </svg>
+  </div>
+  <header class="page cap">
+    <a href="index.html" class="brand" aria-label="nanoLLM home"><svg aria-hidden="true"><use href="#mark"/></svg>nanoLLM</a>
+    <a href="index.html#bridges" class="return"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg>Gallery</a>
+  </header>
+  <main class="page" id="experiment">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><i></i>Machine studies · Two Bridges</p>
+        <h1>Six cuts, <em>two bridges.</em></h1>
+      </div>
+      <p>Take carbon out of a gear and put two chains back. Can a lighter wheel bend just enough under load and still spring back?</p>
+    </div>
+    <noscript>Enable JavaScript to explore the gears or <a href="../docs/two-bridges.md">read the study</a>.</noscript>
+    <p role="alert" id="problem" hidden></p>
+    <div id="lab" hidden>
+      <div class="choose">
+        <div class="masses">
+          <span>Pair mass <b>·</b> Da</span>
+          <div id="mass" role="group" aria-label="Pair mass in daltons"></div>
+        </div>
+        <label class="method">Picked by
+          <select id="method">
+            <optgroup label="First proposal">
+              <option value="league">Self-play</option><option value="fixed">Fixed opponent</option>
+              <option value="supervised">Supervised</option><option value="native">GPT-OSS</option>
+              <option value="ridge">Ridge</option><option value="pair">Pair estimate</option>
+              <option value="single">Single edits</option><option value="gain">Strain energy</option>
+            </optgroup>
+            <optgroup label="Best spring estimate out of eight">
+              <option value="league-eight">Self-play · best of 8</option>
+              <option value="pair-eight">Pair estimate · best of 8</option>
+            </optgroup>
+          </select>
+        </label>
+      </div>
+
+      <div class="assembly">
+        <figure>
+          <div class="scene">
+            <div class="frame" tabindex="0" role="group" aria-label="Rotate the carbon wheel" aria-describedby="help" id="wheel"></div>
+            <canvas id="projection" aria-hidden="true"></canvas>
+            <span id="wheelName"></span>
+            <div class="optics">
+              <button id="out" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+              <button id="in" aria-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              <button id="home" aria-label="Reset camera"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+            </div>
+            <span class="meter" id="scale"></span>
+            <button id="marks" aria-pressed="true">Show edits</button>
+          </div>
+          <figcaption>
+            <div class="key">
+              <span class="cuts">Removed</span><span class="adds">Restored</span><span class="rim-color">Load sites</span>
+            </div>
+            <div class="aim" role="group" aria-label="View">
+              <button id="whole" aria-pressed="true">Wheel</button>
+              <button id="first" aria-pressed="false">Bridge 1</button>
+              <button id="last" aria-pressed="false">Bridge 2</button>
+            </div>
+          </figcaption>
+          <p id="help">Drag or use arrow keys to rotate. Press + or − to zoom, Home to reset. Markers show sites through the wheel.</p>
+        </figure>
+
+        <section class="load-tests" aria-labelledby="check">
+          <div class="reads">
+            <h2 id="check">Eight loads</h2>
+            <p id="outcome" aria-live="polite"></p>
+          </div>
+          <p class="criteria">At 1,070 pN nm, aim for 20–40 millidegrees of twist and a return to the original shape after release.</p>
+          <div class="labels reading"><span>Load</span><span>Spring</span><span>Force test</span><span>Result</span></div>
+          <div id="directions" role="group" aria-label="Select a diameter and torque sign"></div>
+          <p id="directionText" aria-live="polite"></p>
+          <p class="context">Each load starts from the same unloaded wheel. The driver counts toward mass and stays out of this static test.</p>
+        </section>
+      </div>
+      <section class="insight" aria-labelledby="coupling">
+        <div>
+          <p class="smallcap" id="chosen"></p>
+          <h2 id="coupling">What changes when two edits meet?</h2>
+          <p id="explain"></p>
+          <button id="focus" aria-pressed="false">Locate this pair <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <div>
+          <p class="smallcap">Twist in millidegrees</p>
+          <dl id="estimates"></dl>
+          <p class="context">Single edits add the eight separate changes. The next estimate includes how each of the 28 pairs interacts. The spring calculation uses the entire carbon network. The last test uses atomic forces.</p>
+        </div>
+      </section>
+
+      <section class="ballot" aria-labelledby="roster">
+        <h2 id="roster">Who picked which wheel?</h2>
+        <p id="votes"></p>
+        <p>Choose a method to inspect its drawing. The last two methods each tried eight proposals in the spring model before sending one to the force test.</p>
+        <table>
+          <thead><tr><th>Method</th><th>Drawing</th><th>Resolved</th><th>Returned</th><th>Passed</th></tr></thead>
+          <tbody id="players"></tbody>
+        </table>
+      </section>
+
+      <section class="recreate" aria-labelledby="file">
+        <div>
+          <h2 id="file">Take the drawing</h2>
+          <p id="recipe"></p>
+          <p id="body"></p>
+        </div>
+        <div>
+          <div class="save">
+            <button id="png"><svg aria-hidden="true"><use href="#save"/></svg>Image</button>
+            <button id="xyz">XYZ</button><button id="json">JSON</button>
+          </div>
+          <p id="exported" role="status"></p>
+          <p>The image uses your current view. XYZ includes both gears at the reference pose. JSON also includes bonds, edit sites, estimates and the eight force tests.</p>
+        </div>
+      </section>
+
+      <details>
+        <summary>How to read this experiment</summary>
+        <p>Each proposal cuts six non-overlapping paths and restores two others on the same starting wheel. There are 2,424,022 possible edit programs across the three masses before geometry checks. The teeth, hub and loading sites stay fixed.</p>
+        <p>The primary test is the first self-play proposal at 121,998.151 Da. Self-play, supervision and fixed-opponent training all start with the same mechanical pair estimates and share training drawings with a single restored path. The unadapted GPT-OSS choice uses the model’s own score.</p>
+        <p>The signs indicate opposite directions of torque. Angles are measured along the applied torque. A passing direction needs a resolved rest and load, a twist inside the band and an acceptable release. The entire gear must pass all eight. We use unrounded angles to grade.</p>
+        <p>These are isolated force-field simulations. They do not answer whether a pair can start, stay meshed or run for many cycles. Read the <a href="../docs/two-bridges.md">protocol</a>, <a href="../reports/bridge-screen.json">spring results</a> and <a href="../reports/two-bridges.json">force measurements</a>.</p>
+      </details>
+    </div>
+  </main>
+  <footer class="page">
+    <a href="index.html">nanoLLM</a>
+    <a href="repairs.html">Try one repair <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <p>Adapted from Tom Moore’s <a href="../NOTICE.md">Diamond Machine Parts</a>. Edits and results © Nick Titterton, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </footer>
+</body>
+</html>

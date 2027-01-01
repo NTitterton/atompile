@@ -34,6 +34,9 @@ ASSETS = (
     "site/mounts.css",
     "site/fixtures.js",
     "site/carbon.js",
+    "site/span.js",
+    "site/span.css",
+    "site/bridges.js",
     "site/restore.js",
     "site/restore.css",
     "site/supports.js",
@@ -56,6 +59,7 @@ PAGES = (
     "site/mounts.html",
     "site/two-cuts.html",
     "site/repairs.html",
+    "site/bridges.html",
     "examples/assembly/carbon-map.html",
     "examples/assembly/drives.html",
     "examples/assembly/learned.html",
@@ -105,6 +109,9 @@ direction, then change the driven gear. Save a release pose or all 2,496 results
 Where should the carbon go? opens repairs.html. Choose A through D on each
 wheel and score both repairs. Change the load to see which rim atoms carry it.
 Save the full assembly with XYZ or add individual bonds with JSON.
+Six cuts, two bridges opens bridges.html. Choose a mass, a method and one
+of eight directions to compare estimates with a force test. Save an image,
+XYZ coordinates or the JSON with bonds and measurements.
 Follow one tooth after release opens returns.html. Switch between Loaded and Released.
 Choose Patch to see the same 169 atoms on five paths, or select Site to follow bonds.
 The CSV records the whole wheel in the state you see, including bare forces.
