@@ -6311,3 +6311,7 @@ The offline First Miss exercise includes all 196 verified drawings and 6,860 fro
 ## 2027-01-01 · A second check on the Ring 94 launch
 
 The drive comparison paused at position 0. We reproduced all 64 short starts twice on the Spark and evaluated both work calculations on each trajectory. Seventeen signed work values differed by at most 7.11 × 10⁻¹⁵ eV. All trajectories, acceptance decisions and credits agreed. The confirmation now checks the exact per-command record against a pinned short run. The 354 saved groups keep their original simulation identity and must pass both traversals. Calibration and scoring are unchanged.
+
+## 2027-01-01 · From a raw archive to a smaller rebuild
+
+An offline file picker now links the 2,404 originals to their retained frame counts, credits and byte totals. A user can export a selection for AtomPile and save the associated checksums and citations. The Spark rebuilt the page from the v1 inventory. All ten browser exports agreed with the CLI, including both incomplete sources and the exact 2,268,438,651,571-byte list. We tested 16 widths in light and dark mode with networking disabled and ran 34 focused tests. No upstream payload was mirrored.

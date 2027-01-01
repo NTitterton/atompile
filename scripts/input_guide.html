@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AtomPile · Source files</title>
+<style>
+:root{
+ color-scheme:light dark;
+ --paper:#fafbf8;--panel:#fff;--ink:#102e25;--dim:#48635b;--rule:#cedad4;
+ --strong:#819b91;--green:#005f49;--warm:#9f4311;--wash:#e7f3ed;--cta:#fff;
+ --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+ --serif:"Iowan Old Style",Georgia,"Liberation Serif",serif;
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#101a17;--panel:#152520;--ink:#e6f3ec;--dim:#afc8bd;--rule:#39584c;
+ --strong:#719987;--green:#86e4bc;--warm:#ffac76;--wash:#203e32;--cta:#10251a}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:16px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;max-width:1450px;padding:0 clamp(14px,4vw,72px);margin:auto}
+p,h1,h2,h3,dl,dd,pre{margin:0}
+p{color:var(--dim);max-width:68ch}
+a,.text,summary{color:var(--green);text-underline-offset:.18em}
+summary,select,button,label:has(input[type=checkbox]){cursor:pointer}
+button,select,input{color:inherit;font:inherit;max-width:100%;min-width:0}
+button{line-height:1.26}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+input:not([type=checkbox]),select{background:var(--panel);border:1px solid var(--strong);border-radius:.42rem;padding:.44rem .63rem;min-height:42px;}
+input[type=checkbox]{accent-color:var(--green);height:18px;width:18px;margin:auto}
+button{appearance:none;color:var(--green);background:none;border:0;padding:0;font-weight:560;touch-action:manipulation}
+button:disabled{opacity:.5;cursor:default}
+button:not(:disabled):hover,a:hover,summary:hover{text-decoration:underline;text-underline-offset:.19em}
+.action{min-height:42px;border:1px solid var(--strong);border-radius:.42rem;padding:.52rem .82rem;font-size:.95rem}
+.action:hover:not(:disabled){background-color:var(--wash);text-decoration:none}
+.primary,.primary:hover:not(:disabled){color:var(--cta);border-color:var(--green);background-color:var(--green)}
+.primary:hover:not(:disabled){text-decoration:underline}
+header,.select-row,.line,.tool,.exports,.presets,.pager,.details,footer{display:flex;gap:.68rem;align-items:center;flex-wrap:wrap}
+header,.line,.tool,.pager,footer{justify-content:space-between}
+header{padding:1.02rem 0;border-bottom:1px solid var(--ink)}
+.brand{font-size:1.2rem;font-weight:675;letter-spacing:-.035em;display:flex;align-items:center;gap:.55rem}
+.brand svg{width:1.6rem;height:1.6rem;color:var(--green)}
+.label,dt,.micro{font:500 .72rem/1.44 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.label{color:var(--green)}
+.micro,dt{color:var(--dim)}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:1.5rem;align-items:end;padding:1.85rem 0}
+h1,h2,h3{font:400 1.8rem/1.09 var(--serif);letter-spacing:-.032em}
+h1{font-size:clamp(2.7rem,4.5vw,4.8rem);max-width:18ch;line-height:1.03}
+.hero p{max-width:60ch;font-size:1.04rem}
+.hero strong{color:var(--ink)}
+.overview{padding:1.16rem 0;border-block:1px solid var(--rule)}
+.presets{gap:.52rem}
+.presets .action{font-size:.9rem}
+.presets .action[aria-pressed=true]{background:var(--wash);border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.metrics{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;margin-top:1.22rem;gap:1rem}
+dd{font:450 clamp(1.69rem,2.74vw,2.71rem)/1.18 var(--serif);letter-spacing:-.034em;margin-top:.19rem}
+dd small{color:var(--dim);font:400 .82rem/1.43 sans-serif;letter-spacing:0;display:block;margin-top:.29rem}
+.number{font:inherit}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);align-items:start;gap:clamp(1.45rem,3vw,4rem);margin:1.65rem 0}
+.grid>*{min-width:0}
+.select-row{margin:.95rem 0 .74rem}
+.select-row label{display:grid;gap:.21rem;color:var(--dim);font-size:.8rem;min-width:0;flex:1}
+.select-row label:first-of-type{flex:1.33}
+.select-row label input,.select-row label select{color:var(--ink);width:100%;font-size:.96rem}
+.tool{gap:.38rem;font-size:.85rem;min-height:42px;padding-bottom:.36rem}
+.check{display:inline-flex;align-items:center;gap:.44rem;min-height:40px}
+table{width:100%;border-collapse:collapse;font-size:.91rem;table-layout:fixed}
+th,td{text-align:right;vertical-align:middle;padding:.65rem .4rem;border-bottom:1px solid var(--rule)}
+thead th{font-size:.81rem;font-weight:500;color:var(--dim);border-bottom-color:var(--ink);padding-block:.2rem}
+thead th:first-child,tbody td:first-child{width:40px;text-align:left;padding:0}
+td label,th label{display:grid;place-items:center;min-height:44px;width:100%}
+tr>:nth-child(2){text-align:left}
+tr>:nth-child(3){width:5.4rem}
+tr>:nth-child(4){width:6.9rem}
+tr>:nth-child(5){width:6.3rem}
+tbody th{text-align:left;font-weight:400;overflow-wrap:anywhere;padding-block:.58rem}
+tbody th button{text-align:left;color:var(--ink);display:flex;gap:.28rem;align-items:center}
+tbody th small,td small{display:block;color:var(--dim);font-size:.78rem;letter-spacing:0;line-height:1.3;margin-top:.14rem}
+tr.chosen{background:var(--wash)}
+tr:hover{background:color-mix(in srgb,var(--green) 5%,var(--panel))}
+#file-table th button,#files-name{overflow-wrap:anywhere;word-break:break-word}
+#file-table th button{font:500 .78rem/1.35 var(--mono);display:block;max-width:100%;color:var(--green)}
+#file-table tr>:nth-child(3){width:6.9rem}
+#file-table tr>:nth-child(4){width:6.4rem}
+#file-table tr>:nth-child(5){width:6.3rem}
+.pager{padding:.95rem 0;gap:.2rem;font-size:.86rem}
+.pager .action{font-size:.82rem;min-height:38px;padding-inline:.6rem}
+.sheet{border-top:1px solid var(--rule);padding:.91rem 0}
+.sheet p,.side p,.details,.note{font-size:.87rem}
+.note{padding:.48rem 0}
+.side{border-radius:.67rem;background:var(--panel);border:1px solid var(--rule);padding:1.28rem}
+.side label{display:grid;grid-template-columns:1fr 7rem;gap:.56rem;align-items:center;font-size:.9rem}
+.side p{margin:.59rem 0}
+.side h3{font-size:1.42rem;margin-bottom:.78rem}
+.side .rule{border:0;border-top:1px solid var(--rule);margin:1.14rem 0}
+.exports{gap:.46rem;margin:.85rem 0 .45rem}
+.exports button{flex:auto}
+.code{background:var(--paper);padding:.82rem;overflow-wrap:anywhere;white-space:pre-wrap;font:.78rem/1.54 var(--mono);margin:.57rem 0 .87rem;border-radius:.43rem}
+details{font-size:.86rem;padding-block:.35rem}
+details p,details pre{margin-top:.52rem}
+#source-info{margin-top:.52rem}
+#source-info p,#source-info summary,#source-info a,#source-info code{overflow-wrap:anywhere}
+#source-info .action{margin-top:.7rem;font-size:.88rem}
+#message,#space{color:var(--ink)}
+#message.issue,#space.issue,#error{color:var(--warm)}
+#empty{padding:1.08rem 0}
+#files{margin-bottom:1rem}
+.back{font-weight:500;margin:0 0 1rem}
+.notes{border-block:1px solid var(--ink);padding:1.43rem 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.58rem}
+.notes h3{font-size:1.55rem;margin-bottom:.45rem}
+.notes p{font-size:.9rem}
+footer{font-size:.82rem;padding:1rem 0 1.6rem;color:var(--dim)}
+#space strong{color:inherit}
+@media(max-width:1110px){
+ .grid{grid-template-columns:minmax(0,1.5fr) minmax(306px,1fr)}
+ .select-row label:nth-child(3){flex:initial;width:100%}
+ .select-row{gap:.38rem .58rem}
+ tr>:nth-child(3){width:4.9rem}
+ tr>:nth-child(4){width:6.1rem}
+ tr>:nth-child(5){width:5.5rem}
+ .side{padding:1rem}
+}
+@media(max-width:954px){
+ .hero{grid-template-columns:1fr;gap:1rem;padding:1.24rem 0}
+ .hero h1{max-width:24ch}
+ .grid{grid-template-columns:1fr;gap:.82rem}
+ .select-row label:nth-child(3){flex:1;width:auto}
+ .metrics{grid-template-columns:1fr 1fr}
+ .notes{grid-template-columns:1fr;gap:1rem}
+}
+@media(max-width:665px){
+ .presets{gap:.42rem}
+ .presets .action{padding-inline:.68rem;font-size:.85rem}
+ .select-row label:first-child{flex:initial;width:100%}
+ .select-row label input,.select-row label select,.side input{font-size:1rem}
+ .metrics{gap:.96rem .62rem}
+ .select-row{gap:.68rem .52rem}
+ .label{font-size:.67rem}
+ .hero{padding:1rem 0}
+ .hero h1{font-size:2.25rem}
+ .hero p{font-size:.945rem}
+ .grid{margin-top:1.2rem}
+ .tool button,.check{min-height:44px}
+ .action{min-height:44px}
+ tr>:nth-child(5){display:none}
+ tr>:nth-child(3){width:4.69rem}
+ tr>:nth-child(4){width:5.96rem}
+ #file-table tr>:nth-child(4){display:none}
+ #file-table tr>:nth-child(3){width:5.65rem}
+ table{font-size:.84rem}
+ td,th{padding-inline:.24rem}
+ tbody th button{display:block;min-height:41px}
+ thead th:first-child,tbody td:first-child{width:34px}
+ dd small{font-size:.78rem}
+}
+@media(max-width:410px){
+ tr>:nth-child(3){width:3.8rem}
+ tr>:nth-child(4){width:5.15rem}
+ td small,tbody th small{font-size:.715rem}
+ .side{padding:.84rem}
+ .side label{grid-template-columns:1fr 6.2rem}
+ .label{font-size:.605rem}
+ .brand{font-size:1.05rem}
+ .hero h1{font-size:2rem}
+ dt{font-size:.63rem;letter-spacing:.05em}
+ dd{font-size:1.41rem}
+ .line .text{font-size:.86rem}
+}
+@media(min-width:666px){#file-table tbody th small,#source-table tbody th .small-frame{display:none}}
+@media(pointer:coarse){.tool button,.check,.line a,.pager .action,#back,#dismiss,.action,tbody th button,summary{min-height:44px}.line a{display:flex;align-items:center}}
+#file-info{overflow-wrap:anywhere}
+#file-info>*{margin-top:.42rem}
+#file-info code{font-size:.82rem}
+#source-info code{display:block;margin-block:.35rem;color:var(--dim)}
+#back{min-height:39px}
+#files-name{font:500 1.25rem/1.5 var(--mono)}
+#files{margin-top:.32rem}
+thead th{overflow-wrap:anywhere}
+td{overflow-wrap:anywhere}
+@media(max-width:665px){.tool button,.line a{padding-block:.5rem}.tool{gap:.1rem}.back{margin-bottom:.35rem}.pager .action{min-height:44px}}
+@media(max-width:410px){.pager .action{padding-inline:.28rem}.pager{font-size:.78rem}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8 14 2l11 6-11 6L3 8Zm0 6 11 6 11-6M3 20l11 6 11-6"/></svg>AtomPile</div>
+ <div class="label">Source files &nbsp; / &nbsp; v1.0.0</div>
+</header>
+<main>
+ <section class="hero">
+  <h1>Choose the originals you need</h1>
+  <p>The <strong>42.85 GB edition</strong> includes processed tables and generated examples. To explore a different sample, start here with the <strong>2.27 TB of original files</strong> behind the release. Make a list offline and fetch it separately.</p>
+ </section>
+ <noscript>Enable JavaScript to inspect the local file index and save a selection.</noscript>
+ <div id="error" role="alert" hidden></div>
+ <section class="overview" aria-label="Selection summary">
+  <div class="presets" role="group" aria-label="Replace your selection">
+   <button type="button" class="action" data-pick="all">All v1 inputs</button>
+   <button type="button" class="action" data-pick="demo">Small sample · 62 MB</button>
+   <button type="button" class="action" data-pick="carbon">Carbon</button>
+   <button type="button" class="action" data-pick="machine">Moore parts</button>
+   <button type="button" class="action" data-pick="partial">Two partial sources</button>
+   <button type="button" class="action" data-pick="none">Clear</button>
+  </div>
+  <dl class="metrics" aria-live="polite" aria-atomic="true">
+   <div><dt>Original files</dt><dd><span id="size">—</span><small id="bytes"></small></dd></div>
+   <div><dt>Selection</dt><dd><span id="count">—</span><small id="sources"></small></dd></div>
+   <div><dt>Structures kept</dt><dd><span id="kept">—</span><small id="examined"></small></dd></div>
+   <div><dt>Frames &amp; labels</dt><dd><span id="derived">—</span><small id="side"></small></dd></div>
+  </dl>
+ </section>
+ <div class="grid">
+  <section aria-label="Select sources and files">
+   <div class="line"><h2 id="heading">Sources</h2><a class="text" href="#plan">See download plan ↓</a></div>
+   <div id="files" hidden>
+    <button type="button" id="back" class="back">← All sources</button>
+    <h3 id="files-name"></h3>
+    <div id="source-info"></div>
+   </div>
+   <div class="select-row">
+    <label><span id="search-title">Search sources</span><input type="search" id="search" autocomplete="off" placeholder="Name, credit or license"></label>
+    <label id="family-group">Family<select id="family"><option value="">All families</option></select></label>
+    <label>Order by<select id="sort">
+     <option value="large">Largest first</option>
+     <option value="small">Smallest first</option>
+     <option value="name">Name</option>
+     <option value="frames">Most frames</option>
+    </select></label>
+   </div>
+   <div class="tool">
+    <div class="details"><span id="found" aria-live="polite"></span> · <label class="check"><input id="picked" type="checkbox">Selected only</label></div>
+    <div class="details"><button id="add" type="button">Add matches</button><button type="button" id="remove">Remove matches</button></div>
+   </div>
+   <table id="source-table" aria-labelledby="heading">
+    <thead><tr><th><label><input type="checkbox" id="choose" aria-label="Select all matches"></label></th>
+     <th id="names" scope="col">Source</th><th scope="col" id="num">Files</th>
+     <th scope="col" id="weight">Size</th><th scope="col" id="rows">Kept</th></tr></thead>
+    <tbody id="body"></tbody>
+   </table>
+   <p id="empty" hidden>No matches. <button type="button" id="reset">Clear filters</button></p>
+   <div class="pager">
+    <button type="button" class="action" id="prev">← Previous</button>
+    <span id="page"></span>
+    <button type="button" class="action" id="next">Next →</button>
+   </div>
+   <p id="explain" class="note"></p>
+   <div id="object" class="sheet" hidden>
+    <div class="line"><h3>File details</h3><button type="button" id="dismiss">Close</button></div>
+    <div id="file-info"></div>
+   </div>
+  </section>
+  <aside class="side" id="plan" aria-label="Download plan">
+   <h3>Will it fit?</h3>
+   <label>Free space in GB<input type="number" id="available" min="0" max="1000000000" step="any" inputmode="decimal" placeholder="e.g. 2000"></label>
+   <p id="space" aria-live="polite"></p>
+   <p>Allow 40 GB of free space after fetching. These estimates use decimal units and an empty cache. Unpacking files and building tables take extra room.</p>
+   <hr class="rule">
+   <h3>Save your list</h3>
+   <p id="message" role="status">Checking the original file index…</p>
+   <div class="exports">
+    <button class="action primary" type="button" id="save" disabled>Save inputs.json</button>
+    <button class="action" type="button" id="ledger" disabled>Credits &amp; hashes</button>
+   </div>
+   <p>Only the list or its file citations will download. Credits include the upstream URL, revision, license and SHA-256 for each file.</p>
+   <div id="commands" hidden>
+    <p>With the AtomPile 1.0 tools installed, run this beside <code>inputs.json</code> to check the list offline.</p>
+    <pre class="code" id="list"></pre>
+    <details id="instructions"><summary>Fetch from the original hosts</summary>
+     <p>Check each source’s terms first. The budget rounds up to the next MB. Files may move or require separate access.</p>
+     <pre class="code" id="fetch"></pre>
+     <p>Use <code>--raw PATH</code> on the fetch and status commands to choose a different destination.</p>
+    </details>
+    <details><summary>Selection fingerprint</summary><pre id="fingerprint" class="code"></pre></details>
+   </div>
+   <hr class="rule">
+   <h3>Structure counts</h3>
+   <p id="account"></p>
+   <p id="reason"></p>
+  </aside>
+ </div>
+ <section class="notes" aria-label="Reading this guide">
+  <div><h3>What was copied?</h3><p>We verified 2,404 of the 2,585 files in the original catalog. This list covers all of 59 sources, 20 of 90 phonon archives and 23 of 134 density files. It excludes 181 files outside the release.</p></div>
+  <div><h3>What did we keep?</h3><p>One frame describes one atomic structure. The readers sampled structures and checked their geometry. Frame and label sizes cover those tables only. The main edition also includes task tables and machine designs.</p></div>
+  <div><h3>What reached the model?</h3><p>The model used a smaller set of training examples. Open a source to see how many science questions it contributed. Moore’s parts are a design reference and supply no science frames.</p></div>
+ </section>
+</main>
+<footer><span>AtomPile · Verified v1 input index</span><a href="https://github.com/NTitterton/atompile/blob/main/docs/data.md#what-happened-to-the-original-files" target="_blank" rel="noopener noreferrer">Read the data guide ↗</a></footer>
+<script type="application/json" id="inventory">__AUDITED_INPUTS__</script>
+<script>
+"use strict";
+(() => {
+ const $ = id => document.getElementById(id);
+ const show = (id,value) => $(id).textContent=value;
+ const node = (tag,text) => {
+  const n=document.createElement(tag);
+  if(text!==undefined) n.textContent=text;
+  return n;
+ };
+ const link = (label,url) => {
+  const a=node("a",label+" ↗");
+  if(new URL(url).protocol!=="https:") throw Error("Expected an HTTPS source");
+  a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;
+ };
+ const integer = new Intl.NumberFormat("en-US");
+ const number = n => integer.format(n);
+ const precise = new Intl.NumberFormat("en-US",{maximumFractionDigits:2});
+ const short = new Intl.NumberFormat("en-US",{notation:"compact",maximumSignificantDigits:3});
+ const gb=1e9, reserve=40*gb;
+ function size(x,compact=false){
+  const k = Math.min(4, Math.floor(Math.log10(Math.max(1,x))/3));
+  return (compact?short:precise).format(x/(1000**k))+" "+["B","kB","MB","GB","TB"][k];
+ }
+ const doc=JSON.parse($("inventory").textContent);
+ const available=doc.objects.filter(v=>v.length===13);
+ const source=v=>v[0].split("/")[0];
+ const groups=new Map(doc.sources.map(s=>[s.id,{...s,files:[],total:0}]));
+ for (const v of doc.objects){
+  const s=groups.get(source(v));
+  if(s) s.total++;
+  if(v.length===13) s.files.push(v);
+ }
+ const presets={...doc.presets,all:available.map(v=>v[0]),none:[]};
+ const table=$("source-table");
+ const take=10;
+ const filters=()=>({text:$("search").value,family:$("family").value,sort:$("sort").value,only:$("picked").checked,page});
+ const reset=(f={})=>{
+  $("search").value=f.text??"";$("family").value=f.family??"";
+  $("sort").value=f.sort??"large";$("picked").checked=Boolean(f.only);page=f.page??0;
+ };
+ let selected=new Set(presets.all), group=null, page=0, saved=null, matching=[], epoch=0, manifest=null, ready=false;
+ const count=files=>files.reduce((n,v)=>n+Number(selected.has(v[0])),0);
+ const sum=(files,k)=>files.reduce((n,v)=>n+v[k],0);
+ const current=()=>available.filter(v=>selected.has(v[0]));
+ const values=files=>({files,n:count(files),weight:sum(files,2),frames:sum(files,9)});
+ const members=()=>matching.flatMap(f=>f.files);
+ const nameOf=v=>v[0].slice(source(v).length+1);
+ const families=Array.from(new Set(doc.sources.map(s=>s.family))).sort();
+ for(const id of families) $("family").add(new Option(id,id));
+
+ function capacity(){
+  const n=sum(current(),2), input=$("available"), have=input.valueAsNumber;
+  const need=n+reserve;
+  let line="Select one or more files to estimate space.";
+  let issue=false;
+  if(input.validity.badInput||!input.validity.valid){
+   line="Enter a nonnegative number of GB below one billion.";issue=true;
+  }else if(n&&Number.isFinite(have)){
+   const diff=Math.round(have*gb)-need;
+   issue=diff<0;
+   line=issue?"Short by "+size(-diff)+" including the reserve.":size(diff)+" beyond the reserve after download.";
+  }else if(n){
+   line="Allow at least "+preciseGB(need)+" GB for files and reserve.";
+  }
+  $("space").classList.toggle("issue",issue);show("space",line);
+ }
+ const preciseGB=n=>(Math.ceil(n/1e6)/1000).toLocaleString("en-US",{maximumFractionDigits:3});
+ async function hash(files){
+  const bytes=new TextEncoder().encode(files.map(v=>v[1]).join(""));
+  const sha=await crypto.subtle.digest("SHA-256",bytes);
+  return Array.from(new Uint8Array(sha),v=>v.toString(16).padStart(2,"0")).join("");
+ }
+ function failure(){
+  ready=false;manifest=null;epoch++;
+  $("commands").hidden=true;
+  $("save").disabled=true;$("ledger").disabled=true;
+  show("message","File export is unavailable.");$("message").classList.add("issue");
+  $("error").hidden=false;
+  show("error","Cannot verify the input catalog. Reopen the original guide locally in a browser with Web Crypto enabled.");
+ }
+ async function prepare(files){
+  const version=++epoch;
+  manifest=null;$("save").disabled=true;$("ledger").disabled=true;$("commands").hidden=true;
+  if(!ready)return;
+  if(!files.length){
+   show("message","Choose at least one original file.");return;
+  }
+  show("message","Checking the selection…");
+  const include=2*files.length<=doc.objects.length;
+  const item={
+   version:doc.selection.version,catalog_sha256:doc.selection.catalog_sha256,
+   selection_sha256:"",objects:files.length,bytes:sum(files,2),mode:include?"include":"omit",
+   keys:doc.objects.filter(v=>selected.has(v[0])===include).map(v=>v[0])
+  };
+  item.selection_sha256=await hash(files);
+  if(version!==epoch)return;
+  if(files.length===available.length&&Object.keys(item).some(k=>JSON.stringify(item[k])!==JSON.stringify(doc.selection[k])))throw Error("Invalid full selection");
+  const limit=(Math.ceil((item.bytes+1)/1e6)/1000).toFixed(3);
+  show("list","atompile list --selection inputs.json --objects");
+  show("fetch","atompile fetch --selection inputs.json --max-gb "+limit+" --reserve-gb 40\n\natompile status --selection inputs.json --verify");
+  show("fingerprint",item.selection_sha256);
+  show("message",number(item.objects)+(item.objects===1?" file · ":" files · ")+size(item.bytes)+" from upstream hosts.");
+  manifest=item;$("commands").hidden=false;$("save").disabled=false;$("ledger").disabled=false;
+ }
+ function summarize(){
+  const files=current(), bytes=sum(files,2), n=files.length;
+  const sources=new Set(files.map(source)).size;
+  const frames=sum(files,9), examined=sum(files,6), labels=sum(files,12);
+  for(const button of document.querySelectorAll("[data-pick]")){
+   const keys=presets[button.dataset.pick];
+   button.setAttribute("aria-pressed",String(n===keys.length&&keys.every(k=>selected.has(k))));
+  }
+  show("size",size(bytes));show("bytes",number(bytes)+" bytes");
+  show("count",number(n)+(n===1?" file":" files"));
+  show("sources",number(sources)+" of 61 sources");
+  show("kept",number(frames));show("examined","of "+number(examined)+" examined");
+  show("derived",size(sum(files,11)+labels));show("side",size(labels)+" in label tables");
+  if(examined){
+   const share=frames/examined*100;
+   show("account",number(examined)+" examined · "+number(sum(files,7))+" sampled out · "+number(sum(files,8))+" invalid.");
+   show("reason",number(frames)+" frames kept ("+(share>0&&share<.01?"under 0.01":precise.format(share))+"%) with "+number(sum(files,10))+" atomic sites across all frames.");
+  }else{
+   show("account",files.length?"These files supplied no science frames.":"Choose a source to see its frame counts.");
+   show("reason",files.length?"A reference file can support a design task without entering the frame tables.":"");
+  }
+  capacity();prepare(files).catch(failure);
+ }
+ function put(files,add){
+  for(const v of files) add?selected.add(v[0]):selected.delete(v[0]);
+  draw();summarize();
+ }
+ function save(filename,data,mime){
+  const a=node("a");const url=URL.createObjectURL(new Blob([data],{type:mime}));
+  a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+ }
+ $("save").onclick=()=>{if(manifest)save("inputs.json",JSON.stringify(manifest,null,2)+"\n","application/json");};
+ $("ledger").onclick=()=>{
+  if(!manifest)return;
+  const text=current().map(v=>{
+   const s=groups.get(source(v));
+   return JSON.stringify({source:s.id,key:v[0],bytes:v[2],url:v[3],checksum:v[4],sha256:v[5],lock_id:v[1],
+    origin:s.origin,revision:s.version,credit:s.credit,license:s.license,frames:v[9],selection_sha256:manifest.selection_sha256});
+  }).join("\n")+"\n";
+  save("input-credits.jsonl",text,"application/x-ndjson");
+ };
+ function cellText(tag,value,subtitle){
+  const n=node(tag,value);
+  if(subtitle!==undefined)n.append(node("small",subtitle));
+  return n;
+ }
+ function mark(check,files){
+  const n=count(files);
+  check.indeterminate=n>0&&n<files.length;
+  check.checked=!!n&&n===files.length;
+  check.disabled=!files.length;
+ }
+ function startHere(el){
+  el.focus({preventScroll:true});el.scrollIntoView({block:"nearest"});
+ }
+ function inspect(v){
+  const name=nameOf(v);
+  $("object").hidden=false;
+  const box=$("file-info");
+  box.replaceChildren(node("p",name),node("p",number(v[2])+" bytes · "+number(v[6])+" examined · "+number(v[9])+" kept · "+number(v[10])+" atomic sites"));
+  box.append(node("p","Frame tables "+size(v[11])+" · Labels "+size(v[12])),node("p","Original file SHA-256"),node("code",v[5]),node("p","Source checksum"),node("code",v[4]));
+  const credit=node("p");
+  credit.append("Find this file in ",link(source(v),groups.get(source(v)).origin),". Use the credits export for the pinned file URL.");
+  box.append(credit);
+  startHere($("dismiss"));
+ }
+ function openSource(s){
+  saved=filters();group=s;reset();
+  const part=s.total!==s.files.length;
+  $("files").hidden=false;$("family-group").hidden=true;
+  $("object").hidden=true;
+  const box=$("source-info");
+  box.replaceChildren();
+  const n=s.files.length;
+  show("heading","Files");show("files-name",s.id);
+  const first=node("p");
+  first.append(link(s.id,s.origin)," · "+s.family+" · "+s.license+" · "+s.role);
+  const details=node("details");
+  details.append(node("summary","Citation and revision"),node("p",s.credit),node("code",s.version));
+  box.append(first,node("p",(part?n+" of "+s.total+" files in v1":n===1?"1 file in v1":number(n)+" files in v1")+" · "+number(s.fit)+" science training questions from this source in total."),details);
+  show("search-title","Search files");$("search").placeholder="Name or SHA-256";
+  table.id="file-table";show("names","File");show("num","Size");show("weight","Kept");show("rows","Labels");
+  draw();startHere($("back"));
+ }
+ function closeSource(focus=true){
+  const id=group.id;
+  group=null;reset(saved);saved=null;
+  $("files").hidden=true;$("family-group").hidden=false;$("object").hidden=true;
+  table.id="source-table";show("names","Source");show("num","Files");show("weight","Size");show("rows","Kept");
+  show("heading","Sources");show("search-title","Search sources");$("search").placeholder="Name, credit or license";
+  draw();
+  const target=[...$("body").querySelectorAll("button")].find(b=>b.dataset.key===id);
+  if(focus)startHere(target??$("search"));
+ }
+ function renderRow(record){
+  const {files,n,weight,frames,label}=record;
+  const tr=node("tr");
+  if(n)tr.classList.add("chosen");
+  const field=node("td"),wrapper=node("label"),check=node("input");
+  check.type="checkbox";check.setAttribute("aria-label","Select "+label);
+  mark(check,files);wrapper.append(check);field.append(wrapper);tr.append(field);
+  check.onchange=()=>{
+   const order=[...$("body").querySelectorAll("input")],at=order.indexOf(check);
+   put(files,check.checked);
+   const fresh=$("body").querySelectorAll("input");
+   (fresh[at]??fresh[fresh.length-1]??$("search")).focus({preventScroll:true});
+  };
+  const th=node("th"),title=node("button",label);
+  title.type="button";title.dataset.key=label;th.scope="row";
+  th.append(title);tr.append(th);
+  if(group){
+   const v=files[0];
+   title.onclick=()=>inspect(v);
+   th.append(node("small",number(v[9])+" kept · "+size(v[12])+" labels"));
+   tr.append(node("td",size(weight,true)),node("td",short.format(frames)),node("td",size(v[12],true)));
+  }else{
+   const s=record.source;
+   title.onclick=()=>openSource(s);
+   const partial=s.total!==files.length;
+   const about=node("small",s.family+" · "+s.license+(partial?" · "+files.length+" of "+s.total+" files in v1":""));
+   const framesLabel=node("span"," · "+short.format(frames)+" kept");framesLabel.className="small-frame";
+   about.append(framesLabel);th.append(about);
+   const sub=n&&n<files.length?number(n)+" in":undefined;
+   tr.append(cellText("td",number(files.length),sub),node("td",size(weight,true)),node("td",short.format(frames)));
+  }
+  return tr;
+ }
+ function draw(){
+  const query=$("search").value.toLowerCase().trim(),family=$("family").value,sort=$("sort").value;
+  let items;
+  if(group){
+   items=group.files.filter(v=>[v[0],v[5]].join(" ").toLowerCase().includes(query))
+    .map(v=>({label:nameOf(v),...values([v])}));
+  }else{
+   items=[...groups.values()].filter(s=>(!family||s.family===family)&&
+    [s.id,s.credit,s.family,s.license,s.role].join(" ").toLowerCase().includes(query))
+    .map(s=>({label:s.id,source:s,...values(s.files)}));
+  }
+  if($("picked").checked)items=items.filter(r=>r.n);
+  matching=items.sort((a,b)=>(sort==="name"?0:sort==="frames"?b.frames-a.frames:
+   sort==="large"?b.weight-a.weight:a.weight-b.weight)||a.label.localeCompare(b.label,"en"));
+  const total=matching.length, pages=Math.ceil(total/take);
+  page=Math.max(0,Math.min(page,pages-1));
+  const shown=matching.slice(page*take,page*take+take);
+  $("body").replaceChildren(...shown.map(renderRow));
+  $("empty").hidden=!!total;table.hidden=!total;
+  $("prev").disabled=page===0;$("next").disabled=page+1>=pages;
+  $("prev").parentElement.hidden=pages<=1;
+  show("page",number(page*take+1)+"–"+number(page*take+shown.length)+" of "+number(total));
+  const set=members(),n=count(set);
+  mark($("choose"),set);$("add").disabled=set.length===n;$("remove").disabled=!n;
+  show("found",number(total)+(group?(total===1?" file":" files"):(total===1?" source":" sources")));
+  show("explain",group?
+   "Select files by checkbox. Open a name to inspect its size, frame count and hash. Changes to matches apply across pages.":
+   "Open a source name for files and credits. Figures in each row cover the whole v1 source. A dash in a checkbox means some files are selected. Add and remove apply to all matching sources across pages.");
+ }
+ for(const el of document.querySelectorAll("[data-pick]")){
+  el.onclick=()=>{
+   selected=new Set(presets[el.dataset.pick]);
+   if(group)closeSource(false);
+   reset();draw();summarize();el.focus({preventScroll:true});
+  };
+ }
+ for(const id of ["search","family","picked","sort"]){
+  $(id).addEventListener("input",()=>{page=0;$("object").hidden=true;draw();});
+ }
+ $("reset").onclick=()=>{reset();draw();$("search").focus();};
+ $("add").onclick=()=>put(members(),true);
+ $("remove").onclick=()=>put(members(),false);
+ $("choose").onchange=()=>put(members(),$("choose").checked);
+ $("back").onclick=closeSource;
+ $("dismiss").onclick=()=>{$("object").hidden=true;startHere($("search"));};
+ $("available").oninput=capacity;
+ for(const [id,move] of [["prev",-1],["next",1]]){
+  $(id).onclick=()=>{page+=move;$("object").hidden=true;draw();startHere($("body").querySelector("button"));};
+ }
+ async function init(){
+  selected=new Set(presets.all);
+  reset();draw();summarize();
+  if(!globalThis.crypto?.subtle||available.length!==doc.selection.objects||
+    selected.size!==available.length||sum(available,2)!==doc.selection.bytes||
+    await hash(doc.objects)!==doc.selection.catalog_sha256||await hash(available)!==doc.selection.selection_sha256)
+   throw Error("Different source selection");
+  ready=true;summarize();
+ }
+ init().catch(failure);
+})();
+</script>
+</body>
+</html>

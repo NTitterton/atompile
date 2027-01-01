@@ -13,6 +13,8 @@ Start with [**version 1.0.0**](docs/release-1.0.md) for the standalone gallery, 
 | Restore all 13 tagged downloads as separate folders | 47.46 GB |
 | Rebuild from [original source files](docs/data.md#reproduce-the-audited-subset) | 2.27 TB for inputs alone |
 
+[Choose original files by size](docs/data.md#choose-original-files-by-size) to rebuild a subset. The [offline picker](examples/data/inputs.html) lets you compare raw file sizes, frame counts and source credits and save a list for `atompile fetch`.
+
 The adapters share a [base model](docs/training.md#make-a-fresh-prediction). Its weights, the training cache and any space needed for a new build are separate. Several smaller data editions include records from the main edition. The table gives decimal sizes for each goal independently. Allow room for temporary files and filesystem overhead.
 
 To see current totals, run these commands in a checkout with the [reader installed](docs/data.md#install-just-the-reader). The first two work offline. The third checks current branch and tag revisions through two public Hugging Face requests.

@@ -21,6 +21,8 @@
 
 The main **42.85 GB** edition contains the processed tables. To change the sampling rules you need the relevant original files. The [source index](../sources/objects.csv) gives their URLs, sizes and checksums. [The selection](../sources/v1.json) fixes the 2,404 files we used. Of these, 2,357 files covering 1.75 TB have upstream Hugging Face links. The other 47 come from FAIR, Caltech, Zenodo and GitHub. A copy of the selection lets you [request those same objects](#reproduce-the-audited-subset) while their upstream hosts still serve them. It cannot restore a file that disappears from its source.
 
+For a smaller rebuild, [choose individual original files](#choose-original-files-by-size). You can see the bytes and number of retained frames before deciding whether to fetch a file.
+
 To see the list without transferring payloads, run `atompile list --v1 --objects`. For a machine-readable list, add `--json`. To check existing raw files and their saved receipts, run `atompile status --v1 --raw PATH` with the path to the raw directory. Add `--verify` to reread the contents. See [the storage guide](../RELEASE.md#how-much-space-do-i-need) for the size of the tagged downloads.
 
 The [full audit](../reports/atompile.json) covers 2,268,438,651,571 verified bytes in 2,404 objects from 61 sources. Every downloaded raw object and every normalized table was hashed again. Of 2,585 objects in the original [lock](../sources/objects.csv), 181 remain outside this build. We completed 59 sources, retained 20 of 90 Materials Project phonon files and 23 of 134 QM9 density files. The [sample](../reports/atompile-sample.json) and [core](../reports/atompile-core.json) audits are earlier subsets. Avoid adding their counts.
@@ -943,6 +945,24 @@ python scripts/check_questions.py "$demo/atompile" --sha256 "$SHA" \
 This reconstructs each answer from the physical rows, rejects repeated prompts and checks the reduced-composition split. The comparison uses the ordered prompt IDs and answers, task counts and source coverage. Each ID includes the printed menu. Keep the two report paths separate.
 
 The Mac and Spark rebuilt the example from the four input objects. All 23,583 prompt texts, menus, split assignments and answers matched in order. The separately computed details for 491 angle questions differed by at most 1.93 × 10⁻¹¹ degrees. Those digits changed the Parquet file hashes. Use `atompile verify` to test for a byte-identical copy and `--compare` to check the questions in a new build.
+
+### Choose original files by size
+
+Save [the source picker](../examples/data/inputs.html) to disk and open it in a browser. On GitHub use **Download raw file**. All 2,404 file records, credits and sizes are in the page. The **Small sample** button selects the four inputs of the [62 MB example](#build-and-verify). **Carbon** selects 14 files totaling 1,433,609,790 bytes. A source name opens its files. You can keep any subset, even a single archive.
+
+Enter your available space in decimal GB to see whether your selection fits with a 40 GB reserve. For example, fetching all originals into an empty folder with 2,000 GB free would leave you 308.44 GB short of that target. The estimate covers the transfer and reserve. Building and unpacking can require additional working space.
+
+**Save inputs.json** writes a list of file identities. **Credits & hashes** saves the original URL, revision, license, citation, size and SHA-256 for each entry. Neither button fetches the raw files. The two partial sources are restricted to the exact 43 files used in v1. Keep the citations and check each source's terms before reuse.
+
+With the [1.0 reader](#install-just-the-reader), inspect the saved selection locally.
+
+```sh
+atompile list --selection inputs.json --objects
+```
+
+The page prints a fetch command with a byte limit for the current selection. The command looks up URLs in AtomPile’s bundled catalog and rejects a changed selection. A new selection can change the resulting tables. The counts on the page describe the original v1 build. The science training counts shown under a source cover the whole source in v1.
+
+In a checkout, run `python scripts/input_guide.py` to check the [page receipt](../reports/input-guide.json), all file identities and source totals offline. Add `--inventory artifacts/inventory/objects.parquet` to reproduce it against the original audit. The [browser check](../scripts/check_input_guide.py) passes ten saved lists to the CLI with networking disabled.
 
 ### Reproduce the audited subset
 
