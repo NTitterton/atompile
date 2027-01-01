@@ -6255,3 +6255,7 @@ On the Spark, 76 tests passed and one awaits both published submissions. A separ
 ## 2027-01-01 · One reconstruction routine for single and double repairs
 
 The [offline gallery](../site/README.md) now uses the same site indexing, cap placement and bond order for one or two restorations. The show-edits control hides the two marker layers immediately on click. All 640 original drawings exported with their original atom and bond digests in the browser. The gallery passed 69 targeted tests and opened offline with both WebGL and the canvas fallback. Work on the two-restoration comparison continues separately.
+
+## 2027-01-01 · Count the tests needed for a decision
+
+[First Miss](first-miss.md) fixes a comparison of the existing self-play vote and the weakest spring margin. Count each signed attempt until a zero or a complete pass. Retain a second replay that pays for invalid attempts and continues. The primary panel has 196 drawings. Keep selected restoration cases separate. The Spark passed 80 checks, including the historical order search against all 40,320 permutations of a synthetic panel. Three checks await new measurements.

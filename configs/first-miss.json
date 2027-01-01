@@ -1,0 +1,82 @@
+{
+  "version": "first-miss-1",
+  "primary": {
+    "panel": "All Cuts fresh wheels",
+    "drawings": 196,
+    "treat": "league",
+    "control": "margin",
+    "metric": "control tests minus treatment tests, stopping on the first zero",
+    "unit": "one signed load and release attempt",
+    "all_pass_cost": 8,
+    "stop_zero": "any non-pass including invalid",
+    "sensitivity": "ignore all invalid attempts for stopping, still pay for each",
+    "cuts": [
+      5,
+      35,
+      77,
+      79
+    ],
+    "resample": "paired bootstrap, drawing within cut count, PCG64",
+    "draws": 20000,
+    "seed": 737552
+  },
+  "schedule": {
+    "torque_pN_nm": 1070,
+    "signs": [
+      "04+",
+      "04-",
+      "15+",
+      "15-",
+      "26+",
+      "26-",
+      "37+",
+      "37-"
+    ],
+    "band_udeg": [
+      20000,
+      40000
+    ],
+    "forecast": "ascending probability, 11 decimal places",
+    "inspector": "descending weight, 11 decimal places",
+    "margin": "ascending signed distance to nearer edge in integer microdegrees",
+    "ties": "physical sign index",
+    "fixed": "minimize total observed attempts on historical rows, then lexicographically first",
+    "training": [
+      88,
+      11
+    ],
+    "versions": [
+      "signs",
+      "ranks"
+    ],
+    "budgets": [
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "transfer": {
+    "role": "descriptive only, separate from primary and from each other",
+    "drawings": {
+      "restored-paths": "all 12 nominees",
+      "support-forces": "all 16 options",
+      "two-bridges": "all distinct shortlisted force drawings after full spring calculation, up to 30"
+    },
+    "overlap": "deduplicate and aggregate by carbon SHA-256, retain all memberships",
+    "forecast": "Eight Signs unchanged, same four shifts and three seeds, no retraining",
+    "check": "two traversals must match byte for byte"
+  },
+  "sources": {
+    "reports/sign-examples.json": "705a140eecdd44e1d5dad58e95ebebbbfa6808b1f6e25165f0d86865f2a8fa33",
+    "reports/sign-predictions.json": "c926c6e1cfcf9a0754d6760310472eb1bcee1f7c38a9077e706b009d42f50c92",
+    "reports/sign-readouts.json.gz": "c3dcbf59208964ea5014e6c65493ef32b5a07cfefca4406e79f96697ce2c7358"
+  },
+  "transfer_sources": {
+    "reports/restored-paths-choices.json": "85ff27db4fc57d110922a03556e14f9ea55fb4c76681429df541ce70eb6510eb",
+    "reports/paired-supports.json": "82b7d17c238722d136f00fac19061462735bfb06c67eee86c567bc287d4e7c99",
+    "reports/restored-paths-list.json": "e024185faa112c43e61d6af23de5f88391e6f2a480a3032bff50a13fa278b5a0",
+    "reports/restored-paths-list.json.gz": "1793987d01907fc83ff87e7b6b99e86f977468b1aba73789447362c805b7f887",
+    "configs/two-bridges.json": "52487a5e0acfa4296f8029affe2bd96bcd06d1b725c10914d207cd0867f8d410"
+  }
+}

@@ -294,6 +294,8 @@ In [Paired Supports](docs/paired-supports.md) we give two wheels the same four p
 
 In [Two Bridges](docs/two-bridges.md), let GPT-OSS score pairs of edits once, then compose its corrections into proposals for more than two million possible wheels. Train on one restoration per wheel and test on two. Compare against direct elastic estimates and a fitted coefficient for every pair. Report the costs of obtaining the interactions, rejecting invalid drawings, solving shortlisted candidates and evaluating the selected designs separately.
 
+In [First Miss](docs/first-miss.md), give a designer a different way to reduce cost. Can it tell us which direction to test first on each candidate? Freeze the orders, then replay them on the complete set of signed loads. Compare against the weakest spring margin, record every invalid attempt and keep all eight tests mandatory for a pass.
+
 ### How to compare current LLMs
 
 Run the [nine public tasks](docs/direct-events.md) through a common set of answer markers. Test whether the same starting text and legal choices bring out different decisions when we swap the attention adapter. Preserve the original task-specific scores separately. Compare the self-play vote with the frozen checkpoint on the very same drafts.

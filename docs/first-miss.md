@@ -1,0 +1,56 @@
+# First Miss
+
+You need a wheel that passes eight tests. If it fails the first one, you can move on to another design. **Which load should you try first?**
+
+This study measures how many signed tests a screening team would need to reach the same binary decision as a complete scan. Every drawing actually gets every test. This lets us replay a different order for each player without guessing what would have happened next.
+
+## One primary comparison
+
+Apply 1,070 pN nm along a diameter in one direction and then release. Count this as one attempted test. Start each direction independently from the reference state. Credit requires a valid response in the 20–40 millidegree band, including the endpoints, and recovery on release. A complete pass costs eight attempts. The first zero ends the search on that drawing. A zero on the last attempt still counts as a rejection.
+
+Take exactly the **196 fresh wheels** from [All Cuts](all-cuts.md). Keep all 5 one-cut, 35 two-cut, 77 three-cut and 79 four-cut cases. The other 11 have previously published labels and serve as training examples. Score the sum over the 196 drawings.
+
+| Policy | Which sign comes first? |
+| --- | --- |
+| GPT-OSS-120B after self-play | Lowest pass probability in the [Eight Signs](eight-signs.md) three-seed forecast |
+| Spring margin | Smallest signed distance to the nearer limit. For an estimate of `x` microdegrees, take the smaller of `x − 20000` and `40000 − x`. An estimate outside the band gets a negative value. |
+
+Subtract the model's total from the spring total. A positive difference favors self-play. Use the same integer input estimates the model sees, without clipping the spring margins. Use the 11-decimal probabilities in the public prediction record. Break ties in the physical order `04+ 04- 15+ 15- 26+ 26- 37+ 37-`. An order specifies all eight choices in advance. As long as the policy learns only whether the last test passed, every answer before it stops is the same.
+
+**An inconclusive solve can prevent certification.** That alone does not demonstrate a mechanical failure. The primary comparison uses the original pass rule with no credit for invalid attempts. In a second replay, pay for each invalid test and keep going. If no valid test fails and any attempt was invalid, the wheel remains undecided after eight. Report the counts of invalid stops, failures to return, and angles below or above the band. Among valid responses a failure to return takes priority over a missed angle.
+
+## How much can a schedule buy?
+
+For each method, count rejections within one, two, four and eight tests. Preserve the cost, deciding sign and reason on each drawing. Report ties, wins and losses against the margin rule. Show the whole panel and each cut count. Resample **drawings** with replacement within each cut count 20,000 times, keeping the model and control paired. The 2.5th and 97.5th percentiles describe sensitivity to which drawings occur in this family. They cannot establish independence between wheels that share a parent or generalization to other materials.
+
+Three references give the scale of the problem.
+
+- A full panel costs 1,568 signed tests. If the answer were already known, each rejectable wheel would cost one and each remaining wheel eight.
+- For a uniformly random order and `f` possible stops, the expected first stop costs `9 / (f + 1)` when `f > 0`. With no stop the cost is eight.
+- The best common order **in hindsight** uses the new answers. Show its cost separately. A schedule specialized to a drawing may do better.
+
+The other competitors use only earlier evidence. We include every trained seed, each ensemble, the base model and all statistical controls. The inspectors try the largest weight first. Their training objective rewards exposing forecast error, which can be a surprising pass.
+
+Four more controls learn a common order on the 88 historical wheel and torque combinations or just the 11 earlier Four Cuts drawings. Learn either an order of physical signs or an order of ranks after sorting the signs by spring margin on each wheel. For any prefix, the number of rows still active equals the number that passed every sign in that prefix. Add this number to the best future cost after the next test and minimize over unused tests. This takes 256 subsets. Ties favor the lexicographically first order. The test suite checks the answer against all 40,320 permutations on a small example.
+
+## A separate test on repaired wheels
+
+Repeat the same schedule comparison on the 12 [Restored Paths](restored-paths.md) nominations, the 16 [Paired Supports](paired-supports.md) force cases and all distinct [Two Bridges](two-bridges.md) force nominations. Keep every source membership and count identical carbon drawings only once in the combined view. Preserve the same Eight Signs weights, shifts, prediction rule, historical controls and torque. Lock those orders separately before reading these force records. These small panels depend on previous selection policies. They do not enlarge the primary 196.
+
+## Reproduce the comparison
+
+The [protocol](../configs/first-miss.json) pins the original forecast files. The [scheduler](../src/atompile/first_miss.py) replays those files and fits the four historical controls. It never opens the new force reports. The [scorer](../src/atompile/miss_results.py) first reproduces the orders and the Eight Signs evaluation.
+
+```sh
+run=scripts/workshop/first_miss.py
+python "$run" orders check
+first_miss_digest() { python -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest())' "$1"; }
+python "$run" grade check \
+  --schedule "$(first_miss_digest reports/miss-orders.json)" \
+  --forces "$(first_miss_digest reports/all-cuts.json)" \
+  --scores "$(first_miss_digest reports/eight-signs.json)"
+```
+
+Use `record` for a new output and `check` to reproduce an existing one. For independent work, take the hashes from a trusted checkout before running the checks. Grading needs both force and forecast results. An absent sign blocks the entire grade.
+
+These are simulated load and release attempts. Setup, training, inference, solver retries and parallel execution affect elapsed time. We make no claim about a reduction in actual runtime or fabrication cost.

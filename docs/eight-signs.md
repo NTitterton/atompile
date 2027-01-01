@@ -12,6 +12,8 @@ The [rules](../configs/eight-signs.json) fix one primary comparison. Compute the
 
 [All Cuts](all-cuts.md) tests the rankings fixed by an earlier experiment. Eight Signs uses the same new physical results to judge a different task. It cannot change that ranking experiment. We will publish all predictions before reading the force results on these 196 wheels.
 
+[First Miss](first-miss.md) reuses these probabilities for a second decision. How many loads would it take to decide which wheels qualify if we stopped at the first zero?
+
 ## What is available before a force test?
 
 | Training source | Wheel and torque combinations | Signed answers |
