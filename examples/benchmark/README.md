@@ -75,6 +75,10 @@ The exercise selects one sign at random from each of [24 heated starts](../../do
 
 Run [`predict_signs.py`](predict_signs.py) with the [checkout instructions](../../docs/eight-signs.md#try-eight-signs) to try a probability forecast or challenge a model on a signed load. Keep the four presentations of each wheel together. Each wheel contributes one observation to the final score.
 
+## First Miss
+
+Pick which signed load to test first on each gear. [Export 196 prompts and 88 historical examples](../../docs/first-miss.md#try-your-own-test-order) or [validate a schedule](first_miss.py) with the 1.0 AtomBench tools. Keep the orders separate from the nine-task comparison.
+
 ## Cut Walk
 
 [Open the exercise](cut-walk.html) or [save an offline copy](https://raw.githubusercontent.com/NTitterton/atompile/main/examples/benchmark/cut-walk.html). Starting from `02·05·10·19`, try to get six of the eight twists into the target range in three swaps. See [a worked route](../../docs/cut-walk.md#play-on-one-wheel). Practice uses spring estimates only.

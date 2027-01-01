@@ -85,3 +85,26 @@ python "$transfer" replay --plan "$QUESTIONS" --picks "$ORDERS" \
 ```
 
 Use SHA-256 digests of `miss-questions.json` and `miss-transfer.json` for the first two arguments. The remaining three identify `restored-paths.json`, `support-forces.json` and `two-bridges.json` in `reports/`. The [reader](../src/atompile/miss_transfer.py) verifies membership, sign, mass, carbon identity and angle estimates before charging for any tests. It also reports the Brier score of the rounded probabilities on each repair panel. There is no bootstrap or primary claim on these selected drawings.
+
+## Try your own test order
+
+Use [the portable AtomBench example](../examples/benchmark/first_miss.py) from a source checkout with Python 3.11 or later. The released 1.0 wheel and ZIP application also supply its Python helpers. Neither prompts nor practice examples include the outcomes of the new cases.
+
+```sh
+export PYTHONPATH=src
+exercise=examples/benchmark/first_miss.py
+python "$exercise" show 0
+python "$exercise" export my-load-questions
+python "$exercise" baseline > margin.jsonl
+python "$exercise" validate margin.jsonl
+```
+
+Give the competitor only `questions.jsonl` and optionally `practice.jsonl`. Respond once to each of the 196 identifiers. The order below tries direction `26+` first and `37+` second.
+
+```json
+{"id":"miss-000","order":[4,6,0,1,2,3,5,7]}
+```
+
+Use all eight indices once per line. Duplicate, missing or extra answers invalidate the submission. The validator checks format without opening the force data. Keep the printed SHA-256 digest with the submission. The example baseline uses only the spring margins.
+
+After publication of the observations, run `score my-orders.jsonl`, `replay league` or `verify` in place of `validate margin.jsonl`. Check `study.all.tests` for the total number of attempts and `study.all.against_margin.saved` for the primary comparison. `saved` directly under `all` means the difference from always using all eight tests. The `valid_only` results require a valid failure to stop.
