@@ -6385,6 +6385,64 @@ def preserve_repairs(folder, reports, record, receipt):
         raise ValueError("Different protected-start grades")
 
 
+def event_prompts(folder, reports, record, receipt):
+    files = ["extension-questions.json"]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {k: digest(reports / k) for k in []}
+    scripts = rebuild_digests("""
+        atombench.files
+        atombench.launch
+        atombench.transfer
+        atompile.event_prompts
+        atompile.guide
+        atompile.practice
+        atompile.practice_tables
+        atompile.snapshot
+        atompile.tables
+    """)
+    proof = read(reports / "event-prompts-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/event_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/event-prompts.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong event-prompts sources or run identity")
+
+    from atompile import event_prompts as api
+
+    if (
+        sources["extension-questions.json"] != api.PIN
+        or proof["counts"] != api.COUNTS
+        or proof["prompts"] != 9024
+        or proof["packets"] != 9
+        or proof["bytes_by_split"] != {k: v.size for k, v in api.EVENTS.items()}
+        or sum(proof["bytes_by_split"].values()) != 8810988
+    ):
+        raise ValueError("Different event packets or reply schemas")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -6401,6 +6459,7 @@ def index(root, reports):
         "screens": read(reports / "screens.json"),
         "governor": read(reports / "governor.json"),
         "preserve-repairs": read(reports / "preserve-repairs-dataset.json"),
+        "event-prompts": read(reports / "event-prompts-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -6571,6 +6630,7 @@ def index(root, reports):
     preserve_repairs(
         root / "preserve-repairs", reports, records["preserve-repairs"], out["preserve-repairs"]
     )
+    event_prompts(root / "event-prompts", reports, records["event-prompts"], out["event-prompts"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

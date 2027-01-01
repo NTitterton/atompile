@@ -65,7 +65,7 @@ The [original machine designs](../third_party/Diamond_Machine_Parts.LICENSE) are
 
 ## Nine more tasks
 
-The prompt tables are staged for publication. You can already create the identical question files with the event runner.
+[Download Event Prompts](https://huggingface.co/datasets/nicktitterton/atompile/tree/event-prompts) or use the event runner to create the identical question files. The checked archive manifest SHA-256 is `6a83db33361cd6a832b8a03913442feeacf554d617316aef96ca29597583ccbc`.
 
 The [event runner](../examples/benchmark/README.md#run-the-nine-additional-tasks) takes one submission at a time. **Give the model one prompt and its reply format.** Keep the IDs, grouping columns and timing in the evaluation host. These questions include estimated twists and initial observations that competitors are allowed to use. There are no test answers, player predictions or training targets in these tables.
 

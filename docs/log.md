@@ -6159,3 +6159,7 @@ The independent reader matches the initial states and recovers the five observed
 ## 2027-01-01 · Rebuild the nine event packets from Parquet
 
 An allowlist test rebuilt and audited the prompt tables on the Spark using ten input reports. All nine split hashes match the runner. The 15-file archive occupies 1,457,891 bytes and recreates 8,810,988 bytes of JSON Lines. All 34 targeted checks passed. The release contains no player selections, test labels or training targets.
+
+## 2027-01-01 · Separate the questions from the graders
+
+Event Prompts is a public work in progress. We downloaded all 15 files anonymously on the Spark and replayed 9,024 presentations across nine tasks. The documented torque example also worked with just one split and its provenance, 702,922 bytes. Its four prompts matched the event runner byte for byte. Another 63 tests passed. The research index now covers 74 supplemental datasets and 26 experimental model releases. All 5,995 indexed archive files total 21,077,651,791 bytes. These counts exclude the original 1.0 snapshots and upstream scientific source files.

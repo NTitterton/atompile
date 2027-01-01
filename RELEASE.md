@@ -225,6 +225,7 @@ The [supplements](docs/data.md#what-came-after-v1) have separate WIP branches an
 | [repair-paths](https://huggingface.co/datasets/nicktitterton/atompile/tree/repair-paths) | [Read a proposal in context](docs/three-repairs.md#follow-a-repair-path) and replay the installed drawings |
 | [prepared-contacts](https://huggingface.co/datasets/nicktitterton/atompile/tree/prepared-contacts) | [Track atoms through two preparations](docs/contact-preparation.md#follow-the-same-sites-on-both-paths) at identical shaft angles |
 | [preserve-repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/preserve-repairs) | [Keep every working start on 2,048 drafts](docs/protected-starts.md#keep-the-good-starts) |
+| [event-prompts](https://huggingface.co/datasets/nicktitterton/atompile/tree/event-prompts) | [Try nine AtomBench events without answer keys](docs/atombench-data.md#nine-more-tasks) |
 | [startup-readings](https://huggingface.co/datasets/nicktitterton/atompile/tree/startup-readings) | [Try six speed readings](docs/sparse-feedback.md#follow-a-command-from-speed-to-work) and check the next torque |
 | [screens](https://huggingface.co/datasets/nicktitterton/atompile/tree/screens) | Inspect contact fields and approximate motions for ten gear pairs, 7.56 MB |
 | [cold-starts](https://huggingface.co/datasets/nicktitterton/atompile/tree/cold-starts) | Compare [4:1 drives](docs/bidirectional.md#could-the-same-drive-start-in-either-direction) on paired launches from rest, 4.84 MB |
