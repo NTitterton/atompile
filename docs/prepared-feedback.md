@@ -40,3 +40,22 @@ prepared_motor verify --choice "$PICK" --reference "$REFERENCE"
 ```
 
 Use `record` in place of `verify` only when producing fresh reports. Run `check` with the same hashes to regrade the published records alone. A full traversal comprises **768 attempts**, including unavailable releases, and at most 774,144,000 integration steps in the continuous drives. The separate startup calculation, assembly scans and historical controls are additional work. The second traversal reverses both case and controller order on the same host.
+
+## Did feedback keep a prepared gear running?
+
+**No. At 79.5 Å, Move 42 passed zero of the 16 reserved starts** with six pairs of speed readings, exactly as with constant torque. Every start ran for 2.016 ns at each step size. A completed trajectory can exceed a limit at any time. We have no common successful launches on which to compare delivery efficiency.
+
+The table counts each of the 16 starts only once. A first interval must clear both integration steps. Each fault column counts starts with at least one occurrence across all three intervals and both steps. A start can have several faults.
+
+| Command at the selected placement | Clear first interval | Clear all three | Late speed | Shaft reaction | Clearance | Phase | Mean speed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Constant | 1 | 0 | 16 | 16 | 15 | 9 | 0 |
+| Six speed readings per shaft | 1 | 0 | 16 | 16 | 9 | 9 | 1 |
+| Read every 0.5 ps | 2 | 0 | 16 | 15 | 12 | 9 | 0 |
+| Replay a fixed clock | 0 | 0 | 15 | 14 | 12 | 9 | 1 |
+
+**The one early success changed identity.** Under constant torque only position 3 forward cleared the first 672 ps at both steps. Feedback lost that start and gained position 11 in reverse. In interval two of that new start, both trajectories exceeded the phase limit. The coarser one also fell to 84.30% of target speed over the last half of the interval and reached 9.53 nN against an 8 nN limit.
+
+**One fast controller passed a single numerical test.** At position 9 forward, reading every 0.5 ps gave late speeds of 91.01%, 90.88% and 90.42% of target at 1.25 fs. At 5 fs, the corresponding speeds were 91.01%, **89.38%** and 91.59%. A pass requires at least 90% in each interval. We retain the disagreement as a failure. A start that recovers later cannot erase an earlier miss.
+
+Across both gears, six controller and mounting combinations and all openings, there was no start that passed both steps. The [score report](../reports/prepared-feedback.json) and [768 recorded attempts](../reports/prepared-feedback.json.gz) reproduced in reverse order on the Spark, with 734,722,191 continuous-drive steps per traversal. The [axial search](axial-search.md) tests whether changing how much of the teeth overlap can help. These rigid simulations leave open what happens to a moving tooth that can deform.

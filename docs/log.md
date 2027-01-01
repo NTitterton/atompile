@@ -6147,3 +6147,7 @@ Both indexed and standalone calls reproduced all 80 token boundaries for the fir
 ## 2027-01-01 · Use one adapter for nine separate scores
 
 Fixed question digests cover 9,024 calls. The checkout, published 1.0 wheel and zipapp produced identical saved answers and the same available grade using fixed demonstration actions. The bid driver passed a four-request pipe test. The Spark passed 90 focused tests and skipped four grades awaiting measurements. The adapter can save answers now and grade later. No external model call was made.
+
+## 2027-01-01 · Count the starts that survive the handoff
+
+On the 16 reserved Move 42 starts neither six speed readings nor constant torque qualified. The only first-interval pass changed from position 3 forward to position 11 reverse. Faster control gave one three-interval pass at 1.25 fs that missed the speed limit at 5 fs. Both traversals on the Spark matched across 768 attempts. The independent count confirmed the first and final grades for all arms. All 61 focused tests passed.
