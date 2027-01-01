@@ -92,6 +92,25 @@ These are counts and **local estimates** before solving any new child. Read the 
 
 Balance ruled out 111 of the 391 exchanges that reached a new site. Of the 128 field proposals, 56 also appear in the shuffled batches on the same starting wheel. One drawing recurs across starts. The 256 first-round tickets describe **199 distinct carbon sets**. Two enumerations and recalculations of these initial menus gave identical files.
 
+## Did the evolving cuts reach the target?
+
+**One drawing did in the spring calculation.** The guided search found it from three different starting wheels. The shuffled search found none. Both passes of the [search](../reports/evolving-search.json) agree on all 3,072 evaluations. There were 2,447 distinct carbon drawings, 1,536 successful solves per method and no failed solves.
+
+Each entry is the worst signed margin in millidegrees. Positive means all eight predicted twists lie strictly inside 20–40 millidegrees. All four starting wheels have the same mass. Run 384 new trials per method and start.
+
+| Starting cuts | Initial | Best guided | Best shuffled | Guided advantage |
+| --- | ---: | ---: | ---: | ---: |
+| 04, 07, 14, 15 | −3.322 | **+0.013** | −0.448 | 0.462 |
+| 04, 10, 13, 15 | −1.238 | **+0.013** | −0.746 | 0.760 |
+| 04, 10, 15, 16 | −1.856 | **+0.013** | −0.871 | 0.884 |
+| 09, 10, 15, 19 | −1.551 | −0.720 | −1.513 | 0.794 |
+
+The first three paths reached carbon hash `754685e6b489` in generations 7, 6 and 6. These are three routes to one result. The occupancy changed at 66, 60 and 60 sites respectively relative to the starting wheels. The final drawing differs from Move 42 at **13 sites outside** every original path. The shift of the center is 0.0274 Å.
+
+The largest estimated twist is **39.9866 millidegrees** on 2–6 +. Even a small estimation error could push that past the upper limit. No earlier simulation of a shared ancestor can certify this drawing. The 56 finalist positions contain 43 different wheels for the forecast step. The eight signed force tests and recovery checks come after nominations.
+
+The [compressed action history](../reports/evolving-search.json.gz) includes every parent reference and exchange. A separate reconstruction applied the changes to each starting carbon list, hashed the resulting sorted lists as little-endian 64-bit integers, recomputed all margins from the stiffnesses and recovered all eight sets of seven finalists.
+
 ## Reproduce the nominations
 
 Use the [Eight Signs](eight-signs.md) tokenizer and eighteen trained adapters. The [runner](../scripts/workshop/evolved_players.py) first registers the distinct inputs and their membership in every finalist pool. For the two GPU traversals, fill unused positions in a batch of 64 with historical queries from the original evaluation. Each supplies 1,216 binary32 scores. The [First Miss control experiment](first-miss.md#why-preserve-the-groups) found differences when old queries acquired new neighbors in the final batch. We registered the following procedure before the Evolving Paths model runs. Keep all finalist scores from the registered 64. Also run the first 96 historical wheels in their original order. Check the repeated inputs and activations byte for byte and require exact agreement on all 116,736 historical scores. Archive both sets of scores. Use only the controls from the second pass when checking against the old archive. The controls never enter the nominations.

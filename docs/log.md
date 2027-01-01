@@ -6363,3 +6363,7 @@ Neighbor counts plus ridge found 55,308 regressions against 52,781 without the n
 ## 2027-01-01 · When the neighboring prompts change
 
 The First Miss transfer pilot agreed across passes, then failed its historical comparison on 4,015 of 27,968 binary32 scores. All 575 first decisions agreed. Eight full orders changed. We kept the blind pilot and registered a second pass over the original 96-wheel block before opening any repair results. Both First Miss and Evolving Paths must preserve all new scores and reproduce the historical group exactly. The controls never vote. The Spark verified the pilot and all 23 shared prompt sets. The focused suite passed 149 checks with 14 awaiting later records.
+
+## 2027-01-01 · Three starting wheels find one carbon pattern
+
+All 3,072 spring solves reproduced on the reverse traversal. Strain-guided edits beat the shuffled margins at all four starts. Three branches reached the same wheel, the only one of 2,447 distinct drawings inside all eight estimated ranges. Its tightest margin is 0.0134 millidegrees. A separate replay recovered all carbon hashes and finalist lists. The Spark passed 62 search checks. Nomination and physical testing are separate.
