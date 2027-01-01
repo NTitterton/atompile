@@ -1,0 +1,222 @@
+{
+  "dataset": "2b61a5f8cf3a8ff12860ee2556aa3b61ff53e3669bc1b9dedd2f845c8ccce598",
+  "counts": {
+    "plans": {
+      "settings": 4
+    },
+    "rotors": {
+      "geometry": 3
+    },
+    "starts": {
+      "confirmation": 512
+    },
+    "trials": {
+      "confirmation": 512
+    },
+    "signals": {
+      "confirmation": 512
+    },
+    "intervals": {
+      "confirmation": 1536
+    },
+    "matched": {
+      "confirmation": 256
+    },
+    "tolerance": {
+      "confirmation": 64
+    }
+  },
+  "package": "e0d368c3612b7a920901982bc5dc1b033f8ceb364c452aa310ad83e000d2a5dc",
+  "sources": {
+    "rules-split-mount.json": "d355e34164cc611e460cd255f1b5d8dec82e5751edc5d8453cd055887a86bf7e",
+    "light-drive-evolved.json": "09fe0dd1ccfecdd8cdc163d3399beca07c75fa7357f6c633696c038d17dca80c",
+    "split-drive.json": "5a768e13af1a00bdf08626dac6db5ca571251a9ebc299b06b4051c265f75f182",
+    "split-mount.json": "e1e46d7c3ea16dc0936363f9a56cde6eac223a3c04b641587f34f1394c403c69",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.split_tolerance": "9012e47aaabd9f4bd311f3b1e2f5417b49df1544ea288641db1e4e8416505d0c",
+    "atompile.split_mount": "9eb69d6372b2a468fa1ffabd9a1a2cdd19632ef13afc873a5e5a253f168c8212",
+    "atompile.split_drive": "8f8bb02335cd5ca44a52e0bbd816a5950f6754a4873ada37ea9d569e5f4620a2",
+    "atompile.light_drive": "47dc21875c28b5a3bddf9c152db7d2cbbc2c18a96d00c8104657ca8545f77ac0",
+    "nanollm.workshop.light_archive": "6161206d936f46a3a7a6f7c88935eb358ce1741fe9104e86833ab0448e1c3dc6",
+    "nanollm.workshop.limit_rows": "9c381999ec5398c18ae0224949def2afa19f7e3dcfe39a1ad473a60f2d4ba831",
+    "nanollm.workshop.shaft_archive": "3f1a55fb98891fe53dfa536d36bca0e9de300f47a9bc2591babb8442d23c981a",
+    "atompile.shaft_trials": "efec5b270cebbb4856c039fe281f23d1ffa151dcf8fad6b45da8afd9818d979f",
+    "atompile.common_drive": "b4525ea1aac9e781e746a114c12d50c53c9bb46233da2ad2e393d77d3eb73209",
+    "atompile.drive_balance": "33931402ff81bacc9286ccbc710132e9ae34833322c7f0e799543e24b58cf5ec",
+    "atompile.prepared_feedback": "30e6e71eb7b24840f0ad22651e48c3342e3f3d2222018e68362e552d1159855a",
+    "atompile.angle_tolerance": "5c591bab6552788b62d055d12fe9040de8814f37aa90df19881a22e236ffe07b",
+    "atompile.start_angle": "df121ee3c8e284d1b232bf3a41b451ea8fe6fadba672170f8a8b123bf701f7b1",
+    "atompile.shaft_spacing": "954658aed6dfb0ed2f621b1cc398b36cb2abb8f0d67f497bd773a9a45bef3dd3",
+    "atompile.brake": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+    "atompile.startup_readings": "4aa04b484c7cf2ffbf46fa3ecab3d607b2fb342a3573fe1cdccfbdb6f349af8f",
+    "atompile.tooth_launches": "f8ffcfeec105758e86388046a745f016ea31d28f0a11904a149df42408fe9276",
+    "atompile.loaded_gears": "a9f81001f450f3bc8f2c0dbd4032f2389aabf760e86b51a43260bd74093b8359",
+    "atompile.load_tables": "04fa083cc8ce41459402b1adc192628011d5d82b99b06e040a8301f0ea6f4028",
+    "nanollm.workshop.common_drive": "0b7890cfa6052255d42a83fec70375ea756e737d26460d0e574515e9a03d6dc8",
+    "nanollm.workshop.prepared_feedback": "e03d8bf670b8d3115af682abd56ec8febaa2a5fd33d7b1a6de1c09d21a18f3e7",
+    "nanollm.workshop.reading_archive": "ade2ffb4faf66f09088f94d98518960650738bd515cb3da292483026f2d8be4f",
+    "nanollm.workshop.indexed_archive": "dc9b320c22ab87d009a2fee27e99fbf20fa4258015dbf9c1ccb85ad0149e1103",
+    "nanollm.workshop.elastic_archive": "b2ad895ad4be0c0f8d4c1398f98d5bf8dfce4542e7cd13bc6e6c66fca4dd6c6b",
+    "nanollm.gears.beam": "567349cd49c6d1245c7eb19dc032a3f5c7c1e650e8869ab73d538c26f25e4bee",
+    "nanollm.gears.dynamics": "720126fe0347661da42ae84b5ba62f3fc8c81b155115fa33a3ad2cc90b931a81",
+    "nanollm.gears.parts": "507aa4a64a356f23eebd72da16e82fa21d5b14b0a34bc418b24836518e107750"
+  },
+  "raw": {
+    "light-drive-evolved.json.gz": "3ea20b9f79de05df18afdb99f3d591e8d8ca6869975d201d0bd512c8c8daa066",
+    "split-drive.json.gz": "875e8f6a82fa03f99f49d3b822ab9d1fbc2af5bb7e177849aab005d721bccdb9",
+    "split-mount.json.gz": "3e868061ab64809a6bdb90da40acaffded62d912d4b22260e80f8f9e47b153b2"
+  },
+  "launches": 512,
+  "poses": 96,
+  "measured_intervals": 1536,
+  "passed": 217,
+  "disagreed": 3,
+  "kept": {
+    "split-e5fe5d9e31f1": 30,
+    "grown-032": 28
+  },
+  "decision": {
+    "primary": true,
+    "strict": false,
+    "complete_change": 2,
+    "common": [
+      [
+        0,
+        "cold_forward"
+      ],
+      [
+        2,
+        "cold_forward"
+      ],
+      [
+        2,
+        "cold_reverse"
+      ],
+      [
+        3,
+        "cold_forward"
+      ],
+      [
+        4,
+        "cold_forward"
+      ],
+      [
+        5,
+        "cold_forward"
+      ],
+      [
+        5,
+        "cold_reverse"
+      ],
+      [
+        6,
+        "cold_forward"
+      ],
+      [
+        6,
+        "cold_reverse"
+      ],
+      [
+        7,
+        "cold_forward"
+      ],
+      [
+        7,
+        "cold_reverse"
+      ],
+      [
+        8,
+        "cold_forward"
+      ],
+      [
+        8,
+        "cold_reverse"
+      ],
+      [
+        9,
+        "cold_forward"
+      ],
+      [
+        9,
+        "cold_reverse"
+      ],
+      [
+        10,
+        "cold_forward"
+      ],
+      [
+        10,
+        "cold_reverse"
+      ],
+      [
+        11,
+        "cold_forward"
+      ],
+      [
+        11,
+        "cold_reverse"
+      ],
+      [
+        12,
+        "cold_forward"
+      ],
+      [
+        12,
+        "cold_reverse"
+      ],
+      [
+        13,
+        "cold_forward"
+      ],
+      [
+        13,
+        "cold_reverse"
+      ],
+      [
+        14,
+        "cold_forward"
+      ],
+      [
+        14,
+        "cold_reverse"
+      ],
+      [
+        15,
+        "cold_forward"
+      ]
+    ],
+    "gained": [
+      [
+        1,
+        "cold_forward"
+      ],
+      [
+        1,
+        "cold_reverse"
+      ],
+      [
+        4,
+        "cold_reverse"
+      ],
+      [
+        15,
+        "cold_reverse"
+      ]
+    ],
+    "lost": [
+      [
+        0,
+        "cold_reverse"
+      ],
+      [
+        3,
+        "cold_reverse"
+      ]
+    ],
+    "work_change_eV_per_kDa": 0.0098568946354739
+  }
+}

@@ -6911,3 +6911,7 @@ Added the [Contact Checks reader](contact-checks.md) and archive writer for Oppo
 ## 2027-01-01 · The split wheel keeps two more starts with feedback
 
 [Split Mount](split-mount.md#two-additional-starts-across-all-three-spacings) repeated 384 new launches in reverse order and reused 128 nominal records. On all three spacings and both grids the split wheel passed 30 of 32 starts, the parent 28. It passed the primary comparison and missed the stricter one. Mean credited work per kDa rose 3.32%. At 5 fs alone the two wheels tied. With immediate torque both passed the same 16 starts. An independent recount from 1,536 intervals agreed on successes, work and late speeds. All 53 focused tests passed on the Spark.
+
+## 2027-01-01 · Rebuild startup decisions from 1,536 measured intervals
+
+The Split Tolerance archive passed two full checks from the original records and public tables on the Spark. The reader recovered 96 starting poses, 512 launches and 217 passes across 256 pairs of grids, including three grid disagreements. It matched the registered 30 and 28 starts. Corrected the draft card’s table placeholder before the build. All 41 focused tests passed.
