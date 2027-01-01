@@ -41,6 +41,10 @@ ASSETS = (
     "site/lineage.js",
     "site/lineage.css",
     "site/lineages.js",
+    "site/split.css",
+    "site/split.js",
+    "site/splits.js",
+    "site/split-results.js",
     "site/restore.js",
     "site/restore.css",
     "site/supports.js",
@@ -69,6 +73,7 @@ PAGES = (
     "site/repairs.html",
     "site/bridges.html",
     "site/lineages.html",
+    "site/splits.html",
     "examples/assembly/carbon-map.html",
     "examples/assembly/drives.html",
     "examples/assembly/learned.html",
@@ -124,6 +129,8 @@ XYZ coordinates or the JSON with bonds and measurements.
 A wheel evolves opens lineages.html. Trace an exchange history from the
 starting wheel. Pick a carbon layout to download its bonds and coordinates,
 or compare the spring estimates to the available force measurements.
+Two cuts, one bridge opens splits.html. Explore 4,760 routes, select a
+load or launch test where available and export the exact atoms.
 Follow one tooth after release opens returns.html. Switch between Loaded and Released.
 Choose Patch to see the same 169 atoms on five paths, or select Site to follow bonds.
 The CSV records the whole wheel in the state you see, including bare forces.

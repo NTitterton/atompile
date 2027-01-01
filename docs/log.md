@@ -6795,3 +6795,7 @@ The [Split Gears tables](split-paths.md#rebuild-a-split-wheel) trace 4,760 visit
 ## 2027-01-01 · Split Gears is available for reuse
 
 Verified [Split Gears](https://huggingface.co/datasets/nicktitterton/atompile/tree/split-gears) from a fresh public download. The first registration check caught a misplaced geometry helper. We corrected the index before publication. The 21 table splits recovered all 12 audited fields. The Spark passed 126 tests with one deferred until the new spacing trials finish.
+
+## 2027-01-01 · Trace the split wheel from the parent to a measured start
+
+[Two cuts, one bridge](../site/README.md#two-cuts-one-bridge) links 4,760 proposals to 3,864 different carbon layouts. The offline viewer reconstructs the exact atoms, bonds and cap positions from each branch. It displays the spring estimates separately from the 232 signed loads and the measured cold starts. The browser checks cover all visits, each nominee and all 384 late speed values in both rendering modes. Two [image exports](../examples/assembly/split-e5fe5d9e31f1.png) at the initial view matched byte for byte.

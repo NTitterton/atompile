@@ -133,6 +133,27 @@ python scripts/workshop/gallery_pairs.py verify \
 python scripts/check_repair_pairs.py
 ```
 
+## Two cuts, one bridge
+
+[Open the split paths](splits.html) to follow a gear from its first pair of cuts. Try [the first split of 032](splits.html#032-0-1) and move the camera between **Cut A**, **Cut B** and **Fill**. One extra carbon bond permits two fewer hydrogens. Other branches remove an additional carbon or two.
+
+- Select a starting wheel and mass change. The **Parent** and **Reference** spring estimates use different calibration measurements for the same drawing. G0 is the first split. Each later dot represents another exchange.
+- Select a nomination below the drawing. Its route shows every edit that led to the submitted wheel. The [search record](../reports/gallery-splits.json) covers all 4,760 visits and 3,864 distinct descendants. The twelve searches produced 36 nominations for 17 wheels.
+- Compare the two loads on diameter 2–6. Where measured, change the requested torque by five pN nm or inspect the two directions across 16 openings. The [measurement file](../reports/gallery-split-results.json) contains 232 signed loads and 64 paired starts. Untested designs keep their spring estimates.
+- Compare opening 1 forward under **Can it turn?** In the third interval the parent fell to 89.919% of target at 1.25 fs. The [split wheel](../examples/assembly/split-e5fe5d9e31f1.png) reached 92.618%. Switch to 5 fs to see why both calculations give the same decision. Select a different opening, direction or step to compare late speeds and brake work on either wheel.
+- Save the image, the coordinates in XYZ, or the H16 edits, original site indices, S8 and H16 atoms and bonds, and available measurements in JSON. See the [protocol](../docs/split-paths.md) for the control simulations.
+
+To rebuild the two files from the checkout, use the [research environment](../AGENTS.md#checks).
+
+```sh
+python scripts/workshop/gallery_splits.py --verify
+python scripts/workshop/gallery_split_results.py --verify \
+  --forces d20a90036237cb383aa0559ba47fcca4940a27aba820813ef1e7381053373303 \
+  --window 34070afee7d7a3d1b6f9ee9105c0624da11541bcf774dae33cb97d50fe81b1ed \
+  --motion 5a768e13af1a00bdf08626dac6db5ca571251a9ebc299b06b4051c265f75f182
+python scripts/check_gallery_splits.py
+```
+
 ## A wheel evolves
 
 [Open a lineage](lineages.html). The wheel starts from a Four Cuts design. See where the carbon moved, how the predicted twist changed and whether any of the selected designs passed every force test.
@@ -214,7 +235,7 @@ For the contact gallery, compare the ZIP to its [published checksum](https://git
 
 To verify the original alignment preview, use the [published checksum](https://github.com/NTitterton/atompile/releases/download/gallery-20261231/SHA256SUMS). To reproduce it from source, use the [exact checkout](https://github.com/NTitterton/atompile/tree/3e62e47c40ef517032b363c55b2df6c59d341eb4) and pass `--revision 3e62e47c40ef517032b363c55b2df6c59d341eb4` to both commands.
 
-The [packager](../scripts/build_gallery.py) includes the main gallery, Two Cuts, the alignment, displacement, chain, release, shaft, repair, two-bridge and carbon lineage comparisons, 20 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py`, `python scripts/check_deflection.py`, `python scripts/check_cut_gallery.py`, `python scripts/check_returns.py` and `python scripts/check_mounts.py`. Run `python scripts/check_repair_pairs.py` to check the eight-carbon menus. For the Two Bridges nominees run `python scripts/check_gallery_bridges.py`. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
+The [packager](../scripts/build_gallery.py) includes the main gallery, Two Cuts, the alignment, displacement, chain, release, shaft, repair, two-bridge, carbon lineage and split path comparisons, 20 local examples, data, renderer, reader and notices. It rewrites links to research documents to point to GitHub. Set `--revision` to a version tag or a full public commit ID for a fixed release. For local development, install Playwright with Chromium in a separate environment and run `python scripts/check_gallery.py`, `python scripts/check_alignment.py`, `python scripts/check_deflection.py`, `python scripts/check_cut_gallery.py`, `python scripts/check_returns.py` and `python scripts/check_mounts.py`. Run `python scripts/check_repair_pairs.py` to check the eight-carbon menus. For the Two Bridges nominees run `python scripts/check_gallery_bridges.py`. Each check uses an offline browser and a temporary copy of the ZIP. It exercises the 3D view and the canvas fallback and compares downloaded coordinates and edges with the original binary arrays.
 
 ## Rebuild the drawings
 
@@ -227,7 +248,7 @@ python scripts/gallery_returns.py verify
 python scripts/gallery_mounts.py verify
 python -m pytest -q tests/test_gallery.py tests/test_build_gallery.py \
     tests/test_gallery_sweep.py tests/test_gallery_two_cuts.py tests/test_gallery_motion.py tests/test_gallery_repairs.py tests/test_gallery_alignment.py tests/test_gallery_deflection.py tests/test_gallery_cuts.py \
-    tests/test_gallery_returns.py tests/test_gallery_mounts.py tests/test_gallery_pairs.py tests/test_gallery_bridges.py tests/test_gallery_lineages.py
+    tests/test_gallery_returns.py tests/test_gallery_mounts.py tests/test_gallery_pairs.py tests/test_gallery_bridges.py tests/test_gallery_lineages.py tests/test_gallery_splits.py
 ```
 
 The drawings derive from [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3) by Tom Moore. Retain the [MIT notice](../third_party/Diamond_Machine_Parts.LICENSE). New measurements and annotations © 2026 Nick Titterton, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code under [MIT](../LICENSE). Keep the [source terms](../NOTICE.md) with any copy.

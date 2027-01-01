@@ -164,6 +164,10 @@ For an independent run, keep the two new output paths empty and set `DRIVE` to t
 
 ### The repaired start
 
+[![The 16-tooth carbon wheel with uneven openings. White circles mark removed carbons and blue circles mark restored ones.](../examples/assembly/split-e5fe5d9e31f1.png)](../site/README.md#two-cuts-one-bridge)
+
+*The final wheel after seven edits to 032. The markers show all 41 changed sites. The mass shown includes the driver. The [offline view](../site/README.md#two-cuts-one-bridge) can rotate the wheel or isolate either cut.*
+
 **All 32 starts passed on both grids.** The [selected split wheel](../reports/split-drive.json) also passed all eight static tests at 1,070 pN nm. Its only parent, 032, passed six static directions and 31 starts. The split pair is 14.027 Da lighter. The two tests observe different things. A flexible wheel was loaded and released at rest. A rigid wheel with the new moment of inertia then drove the brake.
 
 | Measurement | Parent 032 | Split wheel |
@@ -233,6 +237,8 @@ Each cell gives passes out of eight, then the largest measured twist in millideg
 The lightest drawing, `split-362d5adb0920`, cleared both signs at 2–6 at the lower load, lost the positive sign in the middle and lost both at the higher load. Chain 2 lost both signs at the upper load. Its mass also exceeds the 122,000 Da budget. The wheel with the original carbon count, `split-2a89b829f5c1`, missed the same positive 3–7 test each time.
 
 The [two new levels](../reports/split-window.json.gz) agreed across two traversals on the Spark. They add ten zero states, 80 loads and 80 releases. A separate count from the residual forces, shifts and release records reproduced the added scores. The middle column reuses the 40 original attempts.
+
+[Inspect a wheel in the offline gallery](../site/README.md#two-cuts-one-bridge). Choose a starting drawing and mass budget. Select a force score to follow the proposed edits and download the exact atoms.
 
 ## Rebuild a split wheel
 

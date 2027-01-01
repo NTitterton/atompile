@@ -50,6 +50,22 @@ window.nanoCarbon = function(data, scene, extraCaps=[]) {
       throw Error("Unexpected exchange");
     return assemble(gone, removed, restored, data.atoms);
   }
+  // First move trades two exposed chains for one fill. Later exchanges
+  // preserve that wheel's composition. All ids refer to the unedited H16.
+  function split(absent, cuts, restored, loss) {
+    if (!Array.isArray(absent) || !Array.isArray(cuts) || !Array.isArray(restored) ||
+        ![0,1,2].includes(loss) || ![1,2].includes(cuts.length) ||
+        [...cuts,restored].some(p=>!Array.isArray(p)||p.length<2||p.length>10))
+      throw Error("Unexpected split paths");
+    const gone=new Set(absent), removed=cuts.flat(), gap=cuts.length===2?loss:0;
+    if (gone.size!==absent.length || gone.size!==data.old.length+24+loss ||
+        removed.length-restored.length!==gap ||
+        new Set(removed).size!==removed.length || new Set(restored).size!==restored.length ||
+        [...absent,...restored].some(k=>!Number.isInteger(k)||stock.z[k]!==6) ||
+        removed.some(k=>!Number.isInteger(k)||!gone.has(k)) || restored.some(k=>gone.has(k)))
+      throw Error("Changed split composition");
+    return assemble(gone, removed, restored, data.atoms-2-loss);
+  }
   function assemble(gone, removed, restored, count) {
     const remap = new Int32Array(stock.z.length).fill(-1);
     const e = stock.bonds, open=[], edges=[];
@@ -120,5 +136,5 @@ window.nanoCarbon = function(data, scene, extraCaps=[]) {
   const stock={z:unpack(data.stock.z,Uint8Array), xyz:unpack(data.stock.xyz,Float64Array), bonds:unpack(data.stock.bonds,Uint16Array)};
   const caps=new Map([...data.caps,...extraCaps].map(([a,b,x])=>[a*65536+b,x]));
   const driver=original();
-  return {position, centre, reconstruct, lineage, save, driver};
+  return {position, centre, reconstruct, lineage, split, save, driver};
 };

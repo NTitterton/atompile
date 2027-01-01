@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Split paths · nanoLLM</title>
+  <meta name="description" content="Trade two cuts for a bridge in a carbon gear. Follow each candidate from its starting wheel and compare spring estimates with simulated loads.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="alignment.css">
+  <link rel="stylesheet" href="span.css">
+  <link rel="stylesheet" href="lineage.css">
+  <link rel="stylesheet" href="split.css">
+  <script defer src="machines.js"></script>
+  <script defer src="repairs.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="supports.js"></script>
+  <script defer src="carbon.js"></script>
+  <script defer src="splits.js"></script>
+  <script defer src="split-results.js"></script>
+  <script defer src="split.js"></script>
+</head>
+<body>
+  <a class="skip" href="#experiment">Skip to the experiment</a>
+  <div hidden>
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="m8 10-5 0V5m.3 5A9 9 0 1 1 4 16"/></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 16c-4-.7-6-2-6-4 0-2.6 4.5-5 10-5s10 2.4 10 5-4.5 5-10 5m3-3-3 3 3 3"/><circle cx="12" cy="7" r="2.4" fill="currentColor"/></symbol>
+      <symbol id="mark" viewBox="0 0 36 36">
+        <g fill="currentColor" stroke="none">
+          <circle cx="18" cy="18" r="5.6"/>
+          <circle cx="18" cy="4.8" r="4.1"/><circle cx="18" cy="31.2" r="4.1"/>
+          <circle cx="6.57" cy="11.4" r="4.1"/><circle cx="29.43" cy="11.4" r="4.1"/>
+          <circle cx="6.57" cy="24.6" r="4.1"/><circle cx="29.43" cy="24.6" r="4.1"/>
+        </g>
+        <path d="M18 5v26M6.57 11.4l22.86 13.2M6.57 24.6l22.86-13.2" stroke-width="2.6"/>
+      </symbol>
+    </svg>
+  </div>
+  <header class="page cap">
+    <a href="index.html" class="brand" aria-label="nanoLLM home"><svg aria-hidden="true"><use href="#mark"/></svg>nanoLLM</a>
+    <a href="index.html#splits" class="return"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg>Gallery</a>
+  </header>
+  <main class="page" id="experiment">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><i></i>Machine studies · Split Paths</p>
+        <h1>Two cuts, <em>one bridge.</em></h1>
+      </div>
+      <p>Four gears twist too far along one diameter. Can two short cuts and a new bridge stiffen it while making the wheel lighter?</p>
+    </div>
+    <noscript>Enable JavaScript to explore the gears or <a href="https://github.com/NTitterton/atompile/blob/main/docs/split-paths.md">read the study</a>.</noscript>
+    <p role="alert" id="problem" hidden></p>
+    <div id="lab" hidden>
+      <div class="choose">
+        <label>Start <select id="root"></select></label>
+        <label>Mass <select id="arm" aria-label="Mass change from start">
+          <option value="0">−2 H</option>
+          <option value="1">−1 C, −2 H</option>
+          <option value="2">−2 C, −2 H</option>
+        </select></label>
+        <label>Estimate <select id="source"><option value="parent">Parent</option><option value="reference">Reference</option></select></label>
+        <label>Route <select id="target" aria-label="Choose an endpoint"></select></label>
+      </div>
+      <div class="assembly">
+        <figure>
+          <div class="scene">
+            <div class="frame" tabindex="0" role="group" aria-label="Rotate the carbon wheel" aria-describedby="help" id="wheel"></div>
+            <canvas id="projection" aria-hidden="true"></canvas>
+            <span id="wheelName"></span>
+            <div class="optics">
+              <button id="out" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+              <button id="in" aria-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              <button id="home" aria-label="Reset camera"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+            </div>
+            <span class="meter" id="scale"></span>
+            <select id="marks" aria-label="Carbon markers"><option value="since">Since start</option><option value="one">Last move</option><option value="none">No marks</option></select>
+          </div>
+          <figcaption>
+            <div class="key">
+              <span class="cuts">Removed</span><span class="adds">Restored</span>
+            </div>
+            <div class="aim" role="group" aria-label="View">
+              <button id="whole" aria-pressed="true">Wheel</button>
+              <button id="first" aria-pressed="false">Cut A</button>
+              <button id="second" aria-pressed="false">Cut B</button>
+              <button id="last" aria-pressed="false">Fill</button>
+            </div>
+          </figcaption>
+          <p id="help">Drag or use arrow keys to rotate. Press + or − to zoom, Home to reset. Markers show changes through the wheel. Select a cut or fill to zoom in on the latest move. Cut B is available on the first step.</p>
+        </figure>
+
+
+        <section class="trail" aria-labelledby="step">
+          <div class="reads">
+            <h2 id="step">The route</h2>
+            <p id="where"></p>
+          </div>
+          <div class="walk">
+            <button id="back" aria-label="Previous step"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <input id="seek" type="range" min="0" value="0" step="1" aria-label="Exchange number">
+            <button id="next" aria-label="Next step"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <p id="edit" role="status"></p>
+          <div class="chartTitle"><strong>Spring margin</strong><span>millidegrees</span></div>
+          <canvas id="graph" role="img" aria-describedby="reading"></canvas>
+          <p id="reading" class="context"></p>
+          <p class="context">The line traces one route. Select a dot to try another. ★ marks the winner for the selected estimate. G0 is the first split, followed by ten rounds of refinement.</p>
+          <div class="feedback"><span id="delta"></span><a href="#service" id="pass"></a></div>
+        </section>
+      </div>
+      <section id="nominations" aria-labelledby="compare">
+        <div class="picks">
+          <div>
+            <p class="smallcap">Twelve searches · Three nominations each</p>
+            <h2 id="compare">Pick a <em>route.</em></h2>
+            <p>Compare the best first split with the two winners after refinement. Each column follows the same mass budget. Select a score to inspect the wheel.</p>
+            <p id="tally"></p>
+          </div>
+          <div>
+            <label>Nomination <select id="method">
+              <option value="initial">First split</option>
+              <option value="parent" selected>Parent</option>
+              <option value="reference">Reference</option>
+            </select></label>
+            <table class="map">
+              <caption>Passed loads out of eight at 1,070 pN nm</caption>
+              <thead><tr><th scope="col">Start</th><th scope="col">−2 H</th><th scope="col">−1 C<br>−2 H</th><th scope="col">−2 C<br>−2 H</th></tr></thead>
+              <tbody id="players"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="insight" id="service" aria-labelledby="loads">
+        <div>
+          <p class="smallcap" id="identified">Force tests</p>
+          <h2 id="loads">Did it <em>hold?</em></h2>
+          <p id="observation"></p>
+          <p>The twist must reach 20–40 millidegrees on each load. The gear also has to stay intact and return when released. The two highlighted rows test opposite directions across the weak diameter.</p>
+          <p class="context" id="controls"></p>
+        </div>
+        <div>
+          <div class="loadSelector" role="group" aria-label="Torque in piconewton nanometers">
+            <button id="low" aria-pressed="false">1,065</button>
+            <button id="middle" aria-pressed="true">1,070</button>
+            <button id="high" aria-pressed="false">1,075</button>
+            <span>pN nm</span>
+          </div>
+          <table class="signed">
+            <caption>Twist in millidegrees</caption>
+            <thead><tr><th scope="col">Load</th><th scope="col" id="estimator">Parent</th><th scope="col">Force test</th><th scope="col">Result</th></tr></thead>
+            <tbody id="directions"></tbody>
+          </table>
+          <p class="context" id="limits"></p>
+        </div>
+      </section>
+      <section class="motion" id="dynamic" hidden aria-labelledby="launch">
+        <div>
+          <p class="smallcap">Cold starts · Three intervals</p>
+          <h2 id="launch">Can it <em>turn?</em></h2>
+          <p id="running"></p>
+          <p>At opening 1 forward, the parent misses the late speed threshold in the third interval. The split wheel clears it. This one start accounts for 99.07% of the increase in credited work.</p>
+          <p>A pass requires all three intervals at both 5 and 1.25 fs from rest. Each column is one of sixteen opening positions. The mean speed in the second half of every interval must fall between 90% and 110% of target. A cross marks a miss.</p>
+        </div>
+        <div>
+          <table class="launchMatrix">
+            <caption>Passes by opening · + pass, × miss</caption>
+            <tbody id="runs"></tbody>
+          </table>
+          <p class="context" id="work"></p>
+          <div class="rangeTools">
+            <label>Opening <select id="launchPosition"></select></label>
+            <label>Direction <select id="launchSign"><option value="0">Forward</option><option value="1">Reverse</option></select></label>
+            <label>Step <select id="launchGrid"><option value="1">1.25 fs</option><option value="0">5 fs</option></select></label>
+          </div>
+          <table class="compareTime">
+            <caption>Late speed · % of target for each 672 ps interval</caption>
+            <thead><tr><th scope="col">Wheel</th><th scope="col">First</th><th scope="col">Second</th><th scope="col">Third</th></tr></thead>
+            <tbody id="velocities"></tbody>
+          </table>
+          <p class="context" id="workReadout" aria-live="polite"></p>
+          <button class="jumpCase" id="recovered" type="button">Show the recovered start</button>
+        </div>
+      </section>
+      <section class="recreate" aria-labelledby="file">
+        <div>
+          <h2 id="file">Take the drawing</h2>
+          <p id="recipe"></p>
+          <p id="body"></p>
+        </div>
+        <div>
+          <div class="save">
+            <button id="png"><svg aria-hidden="true"><use href="#save"/></svg>Image</button>
+            <button id="xyz">XYZ</button><button id="json">JSON</button>
+          </div>
+          <p id="exported" role="status"></p>
+          <p>The image uses your current view. XYZ includes both gears at the reference pose. JSON adds the complete edit history, bonds, spring results and any force tests.</p>
+        </div>
+      </section>
+
+
+      <details>
+        <summary>How to read the search</summary>
+        <p>Start numbers correspond to the four tested wheels that missed only one diameter in <a href="lineages.html">Evolving Paths</a>. The first split takes out two short carbon chains and fills one gap. It saves two hydrogens and up to two carbons. Later steps each swap one chain for another of the same length. Each option keeps the same hub and teeth.</p>
+        <p>The route selector lists the generation, visit within that generation and predicted margin in millidegrees. Above zero, all eight spring estimates fit the target. Below zero, the absolute value gives the worst miss. The first point on the line is the starting wheel. Each dot in G0 or later represents a visit.</p>
+        <p>Parent calibrates the spring model on the starting wheel. Reference uses the earlier reference gear. First split uses Parent before refinement. All three draw from the same search, so a design can win multiple times. Each row of direct force results comes from a separate load and release. These calculations do not establish thermal stability or manufacturability.</p>
+        <p><a href="https://github.com/NTitterton/atompile/blob/main/docs/split-paths.md">Read the protocol and results</a> · <a href="https://github.com/NTitterton/atompile/blob/main/docs/light-drive.md">Launch conditions</a></p>
+      </details>
+    </div>
+  </main>
+  <footer class="page">
+    <a href="index.html">nanoLLM</a>
+    <a href="lineages.html">A wheel evolves <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <p>Adapted from Tom Moore’s <a href="../NOTICE.md">Diamond Machine Parts</a>. Edits and results © Nick Titterton, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </footer>
+</body>
+</html>
