@@ -78,6 +78,8 @@ Two simple estimates chose move 42. The trained designers chose 123. The spring 
 
 **Only [13 of the 152 self-play wins](docs/protected-starts.md#which-repairs-survived-both-finer-tests) passed a stricter check.** At 5 and 1.25 fs the same edits had to keep every pass at each timestep and recover a common start. Another 39 edits newly qualified. That gives 52 wins for self-play and 57 for the estimate, a gap of −0.24 percentage points (paired 95% interval −0.88 to +0.39).
 
+**Two repairs survived direct contact.** On both [preselected gears](docs/common-gains.md#did-the-two-repairs-work), changing tooth 9 recovered the reverse speed start at opening zero without losing a working start at either timestep. The closest approach moved from about 0.67746 to 0.68046 against a 0.68 cutoff. Two of eight candidate repairs broke a different start on one grid.
+
 **The solver changed the repair grade.** Of [229 initially successful edits](docs/repair-sensitivity.md#which-setting-changed-the-verdict), 169 lost their win after changing just the grid and 181 after changing just the timestep. On 138 edits either change alone overturned the win. Recomputing inertia changed no pass decisions. All the changes in launch grade were under the torque motor.
 
 On [two drafts checked with direct contact forces](docs/protected-starts.md#what-changed-with-direct-contact-forces), none of the four designers kept every pass and recovered a new one. On one edit, the 5 fs estimate showed seven gains and no losses. The direct calculation showed five gains and two losses. One loss persisted at 1.25 fs.

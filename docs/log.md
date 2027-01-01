@@ -6667,3 +6667,7 @@ Added the 196 fresh wheels as a separate measurement file. Check any of 1,656 si
 ## 2027-01-01 · A five unit change above and below the nominal torque
 
 Selected the three Split Paths winners descended from 032 using the registered spring results while force trials were running, before reading their measurements. Included the shared parent and the single-cut pass. Recovered 16 signed tests from the controls and verified all five geometries. The two new magnitudes add 80 attempts in each order on the Spark.
+
+## 2027-01-01 · Both tooth 9 edits recovered the reverse start
+
+Two direct traversals on the Spark agreed on 4,096 starts each. Both primary edits recovered start 3 by clearing the 0.68 threshold with about 0.00046 to spare. Six of eight recovered some start without losing a pass on either grid. Recomputed pass sets and paired torque changes from the raw launches. The focused suite passed all 51 tests.

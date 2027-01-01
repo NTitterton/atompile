@@ -45,3 +45,37 @@ done
 ```
 
 To write fresh measurements run `direct record` before `verify`. Each traversal has 4,096 launches grouped by drawing, timestep and opening. Repeat the 512 groups in reverse order on the same host. With published measurements, `direct check` runs the [scorer](../src/atompile/common_gains.py) without another integration.
+
+## Did the two repairs work?
+
+**Both recovered start 3 without losing a single working start.** The [direct measurements](../reports/common-gains.json) confirm the predicted gain on both integration grids. Both edits change tooth 9 from pattern 1 to pattern 0. The wheel pairs each weigh **115,570.736 Da** before and after. The self-play ensemble and the statistical estimate proposed the same edits.
+
+The original starts completed the motion, but the teeth came too close. At opening zero with a reverse speed ramp from rest, the minimum distance divided by the atom pair’s contact length σ must be at least 0.68. Read `min_r_over_sigma` on the fourth record of the opening-zero group in the [direct archive](../reports/common-gains.json.gz). The threshold applies to the closest encounter during the launch.
+
+| Draft | Drawing before → after | At 5 fs | At 1.25 fs |
+| ---: | --- | ---: | ---: |
+| 244 | `2223200001111130` → `2223200000111130` | 0.677465 → 0.680462 | 0.677464 → 0.680462 |
+| 1,739 | `2202011101102211` → `2202011100102211` | 0.677465 → 0.680462 | 0.677464 → 0.680462 |
+
+Both clear the cutoff by about **0.00046**. The grid change moves the closest approach by less than one millionth on each drawing. A change in brake setting or installation could still reverse the result.
+
+## Did another start pay for the repair?
+
+**Six of eight** edits gained at least one common start without losing a pass at either step. All eight recovered a start on both grids. Two broke an existing pass on just one grid. In particular, draft 1,790 improves its total by three and still fails the preservation rule.
+
+| Draft | Passed at both steps, before → after | Gains on both steps | Loss on either step | Matched | Torque change in pN nm |
+| ---: | ---: | --- | --- | ---: | ---: |
+| 244 | 110 → 112 | 3 | None | 110 | +0.59221 |
+| 257 | 112 → 112 | 115 | 21 at 5 fs | 111 | +0.01984 |
+| 415 | 111 → 113 | 4 | None | 111 | +0.01670 |
+| 928 | 111 → 112 | 123 | None | 111 | −0.23308 |
+| 1,257 | 112 → 114 | 125 | None | 112 | −0.26344 |
+| 1,539 | 114 → 115 | 13 | None | 114 | +0.02419 |
+| 1,739 | 111 → 114 | 3 and 13 | None | 111 | +0.33062 |
+| 1,790 | 110 → 113 | 115 | 29 at 1.25 fs | 110 | +0.18108 |
+
+The first column of results counts starts that pass on both grids. A common gain requires **two previous failures**. For example, draft 244 also gains start 29 at 1.25 fs. It already passed at 5 fs, so it raises the total without qualifying as another common gain. Each loss in the table was a late-speed failure. Both had a start on the other grid with the same grade before and after the edit.
+
+Torque uses each drawing’s lower mean reading across the two grids per matched start. Subtract the original average from the edited average. The two primary edits both raised this quantity. Two other edits recovered a common launch while reducing it.
+
+The Spark produced 4,096 launches in each order, **1,387,008,000 integration steps per traversal**. An independent calculation read the raw outcomes, applied the 80 eV supply cap, recovered all pass sets and recomputed the matched torque differences from the drag update. Its largest discrepancy was below 5 × 10⁻¹⁰ pN nm. The field estimates gave seven false passes and thirteen false rejections across the 4,096 decisions. This panel was deliberately enriched for repairs that survived earlier screens.
