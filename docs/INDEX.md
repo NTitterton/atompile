@@ -51,6 +51,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | [Evolving Paths](evolving-paths.md) | Look for new sites to move with every generation. Compare strain-guided and shuffled exchanges at fixed mass, then let the model nominate a wheel. |
 | [Split Paths](split-paths.md) | Remove two chains and fill one gap. Compare design rankings based on the original gear and the nearest measured wheel. [Try the adjacent loads](split-paths.md#what-if-the-load-changes-by-five). |
 | [Split Mount](split-mount.md) | Test the same starts at three shaft spacings. Try the two related wheels with full torque from rest. |
+| [Finer Mount](finer-mount.md) | Halve the shorter time step to 0.625 fs. Count starts that work at every spacing on all three grids. |
 | [Two Bridges](two-bridges.md) | Choose six cuts and two restorations across three mass limits. Estimate how any two edits affect each other before solving a complete wheel. |
 | [Paired Supports](paired-supports.md) | Give the same four restoration sites to two damaged wheels. Can the designer adapt the repair to the cuts? |
 | [Restoring one carbon path](restored-paths.md) | Take out five chains and put one back. Which placements keep all eight loads working below 122,000 Da? |

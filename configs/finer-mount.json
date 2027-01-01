@@ -1,0 +1,81 @@
+{
+  "version": "finer-mount-1",
+  "dataset": "split-tolerance",
+  "manifest": "2b61a5f8cf3a8ff12860ee2556aa3b61ff53e3669bc1b9dedd2f845c8ccce598",
+  "parent_report": "e1e46d7c3ea16dc0936363f9a56cde6eac223a3c04b641587f34f1394c403c69",
+  "profile": "every2",
+  "wheels": [
+    "split-e5fe5d9e31f1",
+    "grown-032"
+  ],
+  "arms": [
+    "minus",
+    "chosen",
+    "plus"
+  ],
+  "spans_A": [
+    80.25,
+    80.5,
+    80.75
+  ],
+  "axial_A": -5.75,
+  "brake_pN_nm": 1070,
+  "motor_pN_nm": 535,
+  "positions": 16,
+  "directions": [
+    "cold_forward",
+    "cold_reverse"
+  ],
+  "windows": 3,
+  "window_ps": 672,
+  "update_ps": 2,
+  "cutoff_ps": 84,
+  "previous_fs": [
+    5,
+    1.25
+  ],
+  "additional_fs": 0.625,
+  "controls": [
+    [
+      "split-e5fe5d9e31f1",
+      "plus",
+      0,
+      "cold_reverse"
+    ],
+    [
+      "grown-032",
+      "chosen",
+      1,
+      "cold_forward"
+    ]
+  ],
+  "attempts": 192,
+  "passes": 2,
+  "limit_steps": 619315200,
+  "controller_steps": 25804800,
+  "limits": {
+    "ratio": [
+      0.95,
+      1.05
+    ],
+    "throughput": [
+      0.8,
+      1.2
+    ],
+    "late": [
+      0.9,
+      1.1
+    ],
+    "max_support_nN": 8,
+    "min_clearance": 0.68,
+    "max_phase_teeth": 0.3,
+    "max_energy_error": 0.005,
+    "max_supply_eV": 80
+  },
+  "primary": "The split wheel keeps strictly more signed starts across all three spacings and all three time steps. Count a tie as a miss.",
+  "secondary": [
+    "All 32 signed starts and higher mean work per mass with unsuccessful starts counted as zero",
+    "Three-spacing count at each grid alone and on the finest two grids",
+    "At each spacing and step record grades, lost and gained starts, first failures, late speed and changes at each refinement."
+  ]
+}

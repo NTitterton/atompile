@@ -6915,3 +6915,7 @@ Added the [Contact Checks reader](contact-checks.md) and archive writer for Oppo
 ## 2027-01-01 · Rebuild startup decisions from 1,536 measured intervals
 
 The Split Tolerance archive passed two full checks from the original records and public tables on the Spark. The reader recovered 96 starting poses, 512 launches and 217 passes across 256 pairs of grids, including three grid disagreements. It matched the registered 30 and 28 starts. Corrected the draft card’s table placeholder before the build. All 41 focused tests passed.
+
+## 2027-01-01 · Follow the split wheel to 0.625 fs
+
+[Finer Mount](finer-mount.md) keeps every feedback start from Split Tolerance and adds one grid at half the shorter step. The primary measure is the lead in signed starts over all nine step and spacing combinations. The new scorer recovered all 384 earlier grades and credits. On the Spark the runner matched four old motor records exactly, including the reverse opening that changed grade. Focused checks passed 37 with one awaiting the new run. These controls used the earlier 5 and 1.25 fs steps.
