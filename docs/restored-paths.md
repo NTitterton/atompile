@@ -81,3 +81,21 @@ done
 Use `record` before `verify` to create the reports in a fresh checkout. Use `check` to grade a published archive without LAMMPS. [Paired Supports](paired-supports.md) uses the same placements for a separate question about choosing a repair given the damage to a wheel.
 
 [Two Bridges](two-bridges.md) expands the search to six removals and two restorations. At the same mass, 1,772,033 plans satisfy the carbon path constraints before the balance and clearance checks.
+
+## What did the spring search find?
+
+After [publishing the menu choices](https://github.com/NTitterton/atompile/commit/8acba6b2bacdcbcbe20b11fe82028a36c1078b6f), we opened the [full scan](../reports/restored-paths-list.json). Its two file hashes match the ones recorded before making the menus. Both traversals on the Spark gave the same results. The balance check rejected 23,460 of 34,319 edit programs. Every one of the remaining 10,859 distinct drawings had a spring solution.
+
+**No eligible drawing kept all eight estimated twists inside 20–40 millidegrees.** The median worst margin was −3.38343 millidegrees. Even the best estimate missed by about 1.00224 millidegrees. A spring forecast outside the range can still pass an independent [AIREBO test](#check-the-physical-test). We keep the original nominations and test budgets.
+
+| Restored carbons | Balanced drawings | Best estimated margin, millidegrees |
+| ---: | ---: | ---: |
+| 2 | 954 | −1.91001 |
+| 4 | 22 | −2.10625 |
+| 5 | 104 | −1.64342 |
+| 6 | 1,048 | −1.00224 |
+| 7 | 200 | −1.55499 |
+| 8 | 8,196 | −1.16752 |
+| 10 | 335 | −1.75654 |
+
+The [compressed records](../reports/restored-paths-list.json.gz) keep every failed balance check. All rows use the same driver and the same pair mass. Restoring a longer path requires a correspondingly larger cut.

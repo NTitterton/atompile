@@ -6215,3 +6215,7 @@ Fitted the two roles with supervision and both game branches for each of three G
 ## 2027-01-01 · All three ensembles chose the local repair
 
 Self-play, supervision and fixed opponents made the same selections as the local gain rule on 160 wheels. The challengers disagreed on 35 of 640 directions. Checked all 243,200 GPU scores twice, recovered 10,400 votes independently, ran 69 tests and reproduced all 31 submissions in the source, wheel and portable benchmark. Test margins and independent force outcomes remain closed.
+
+## 2027-01-01 · The spring estimate misses the target on every balanced restoration
+
+The 10,859 balanced wheels all solved. The best predicted margin was −1.00223883 millidegrees. A separate calculation matched each score. The two published file hashes matched the pair recorded before the support game. All 37 focused tests passed. Keep the atomic force test separate.
