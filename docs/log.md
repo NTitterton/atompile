@@ -6563,3 +6563,7 @@ The [Split Paths grader](split-paths.md#recheck-the-signed-loads) reproduced all
 ## 2027-01-01 · Replay the support decisions from exported weights
 
 The Spark loaded the [Support Players](paired-supports.md#try-the-support-players) from the model package and reproduced all 243,200 archived logits on two GPU runs. The 640 queries use the public held-out wheels with four presentation orders. The model and data have separate manifests.
+
+## 2027-01-01 · Keep the 120th start under direct contact
+
+[Cold Ring](cold-ring.md#does-the-120th-start-survive-direct-contacts) passed 120 at both time steps and gained 1.94 pN nm over 118 common passes with the earlier winner. The second finalist passed 118. The Spark repeated all 512 new trajectories and an independent check recovered every paired gain and loss.

@@ -108,3 +108,21 @@ On a checkout without the two final reports, use `record` before `verify`. Use `
 The unweighted winner appeared on trial 2,732 and ranked third at the first resolution. Refinement changed the order. Equal had the better average across the 4,096 first estimates, 116.223 starts against 115.705. Cold found more candidates at the top end. These counts describe two particular searches that also differed in parent choice and mutation strategy. They cannot isolate the effect of a single weight.
 
 Of 8,192 slots, 1,591 drawings appeared in both lists, leaving **6,601 distinct drawings**. Every shared observation agreed. Both orders of all 1,081,344 launches agreed on the Spark. An independent pass over the [saved masks](../reports/cold-ring-screen.json.gz) recovered both complete shortlists and the same tie breaks. The two drawings in the table are the only entrants for the direct check. A field prediction has no standing in the direct record.
+
+## Does the 120th start survive direct contacts?
+
+**Yes.** `3222010133011131` passed 120 of 128 starts at the 925 pN nm brake setting. Its 5 fs and 1.25 fs passes agree start by start. In the [direct comparison](../reports/cold-ring.json) the pattern gained two reverse starts from rest and gave up one forward start. All three changes were under torque control. The driver, follower mass, mounting and drive schedules stayed fixed.
+
+| Tooth pattern | Torque from rest, forward | Torque from rest, reverse | Other starts | Required both steps |
+| --- | ---: | ---: | ---: | ---: |
+| Earlier `3322010133222233` | 16 | 7 | 96 | 119 |
+| Equal `3300101033222033` | 15 | 8 | 95 | 118 |
+| Cold `3222010133011131` | 15 | 9 | 96 | **120** |
+
+At opening **3** the new gear trades a forward start for a reverse start. The new forward trial completed the requested interval at 1.25 fs but violated the support and clearance limits. At opening **7** the new gear picked up reverse and kept forward. Eight openings now work from rest in both directions under torque control, up from seven.
+
+The mean delivered torque over the **118 starts shared with the earlier winner** rose from 881.071 to 883.014 pN nm. These figures use the lower of the two time-step readings at each start. Restricting the comparison to the 54 shared torque-controlled starts gives 850.268 and 854.301 pN nm. This experiment used one mounting and one nominal load. The earlier winner [passed only 71 starts across five brakes](cut-loads.md#which-gear-kept-working-at-every-load).
+
+The field estimates recovered every pass and failure for Cold. On Equal, the moving forward launch at opening 1 under torque passed at 1.25 fs, but the 5 fs trial missed settling and clearance. That made the direct score one lower than the estimate. Both searches used fitted scores and physical trials. A language model did not propose these two patterns.
+
+The Spark reproduced [all 512 trajectories](../reports/cold-ring.json.gz) in reverse order, 173,376,000 integration steps per traversal. A separate pass over the records reconstructed the two masks from the failure lists and the 80 eV supply limit and reproduced all gains and losses. The two orders are repeat measurements on the same host.
