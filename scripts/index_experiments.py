@@ -7033,6 +7033,201 @@ def balanced_cuts(folder, reports, record, receipt):
         raise ValueError("Different Balanced Cuts replay")
 
 
+def gear_inspections(folder, reports, record, receipt):
+    files = [
+        "inspection-alternatives.json",
+        "inspection-choices.json",
+        "inspection-direct.json",
+        "inspection-drawings.json",
+        "inspection-fit.json",
+        "inspection-initial.json",
+        "inspection-steps.json",
+        "inspection-tokens.json",
+        "inspection-training.json",
+        "one-inspection.json",
+        "rules-five-loads.json",
+        "rules-one-inspection.json",
+        "tooth-recipe.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k: digest(reports / k)
+        for k in [
+            "inspection-alternatives.json.gz",
+            "inspection-choices.json.gz",
+            "inspection-direct.json.gz",
+            "inspection-initial.json.gz",
+            "inspection-steps.json.gz",
+            "one-inspection.json.gz",
+        ]
+    }
+    scripts = rebuild_digests("""
+        atombench.launch
+        atompile.brake
+        atompile.cut_candidates
+        atompile.five_loads
+        atompile.gear_inspections
+        atompile.gear_states
+        atompile.inspection_checks
+        atompile.inspection_choices
+        atompile.inspection_fit
+        atompile.inspection_history
+        atompile.inspection_panels
+        atompile.inspection_replay
+        atompile.inspection_results
+        atompile.inspection_rules
+        atompile.inspection_training
+        atompile.launch_choices
+        atompile.launch_contact
+        atompile.launch_refinement
+        atompile.launch_repair
+        atompile.launch_results
+        atompile.limit_states
+        atompile.load_tables
+        atompile.motion_search
+        atompile.motion_trials
+        atompile.neighbor_actions
+        atompile.neighbor_contacts
+        atompile.neighbor_games
+        atompile.neighbor_panels
+        atompile.neighbor_results
+        atompile.neighbor_steps
+        atompile.one_challenge
+        atompile.one_inspection
+        atompile.pattern_choices
+        atompile.pattern_strategy
+        atompile.preserve_repairs
+        atompile.preserve_replay
+        atompile.protected_checks
+        atompile.protected_choices
+        atompile.protected_panels
+        atompile.protected_results
+        atompile.protected_starts
+        atompile.repair_centering
+        atompile.repair_checks
+        atompile.repair_instruction
+        atompile.repair_order
+        atompile.repair_paths
+        atompile.repair_rounds
+        atompile.repair_series
+        atompile.start_repairs
+        atompile.tooth_launches
+        atompile.tooth_motion
+        atompile.tooth_neighbors
+        atompile.tooth_recipe
+        nanollm.workshop.body_archive
+        nanollm.workshop.body_cuts
+        nanollm.workshop.elastic_archive
+        nanollm.workshop.five_loads
+        nanollm.workshop.indexed_archive
+        nanollm.workshop.indexed_candidates
+        nanollm.workshop.indexed_fields
+        nanollm.workshop.inspection_checks
+        nanollm.workshop.inspection_trials
+        nanollm.workshop.launch_audit
+        nanollm.workshop.launch_contact
+        nanollm.workshop.launch_fit
+        nanollm.workshop.launch_players
+        nanollm.workshop.launch_prefix
+        nanollm.workshop.launch_refinement
+        nanollm.workshop.launch_screen
+        nanollm.workshop.limit_rows
+        nanollm.workshop.mixed_teeth
+        nanollm.workshop.motion_search
+        nanollm.workshop.motion_trials
+        nanollm.workshop.neighbor_archive
+        nanollm.workshop.neighbor_contacts
+        nanollm.workshop.neighbor_fit
+        nanollm.workshop.neighbor_loss
+        nanollm.workshop.neighbor_players
+        nanollm.workshop.neighbor_steps
+        nanollm.workshop.neighbor_trials
+        nanollm.workshop.path_archive
+        nanollm.workshop.preserve_archive
+        nanollm.workshop.protected_checks
+        nanollm.workshop.protected_trials
+        nanollm.workshop.repair_checks
+        nanollm.workshop.repair_rounds
+        nanollm.workshop.repair_series
+        nanollm.workshop.signal_rows
+        nanollm.workshop.small_rim_drive
+        nanollm.workshop.start_archive
+        nanollm.workshop.tooth_motion
+        nanollm.workshop.tooth_patterns
+    """)
+    proof = read(reports / "gear-inspections-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/inspection_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt,
+            **base,
+            counts=proof["counts"],
+            card=digest(Path("cards/gear-inspections.md")),
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong gear-inspections sources or run identity")
+
+    from atompile import inspection_replay as study
+
+    plans = study.m.PLANS
+    d = {k: read(paths[v + ".json"]) for k, v in plans.items()}
+    pins = {k: sources[v + ".json"] for k, v in plans.items()}
+    study.require(d, pins)
+    direct = d["direct"]
+    import gzip
+
+    path = reports / "one-inspection.json.gz"
+    if path.is_symlink() or digest(path) != d["result"]["archive"]:
+        raise ValueError("Mismatched per-draft outcomes")
+    with gzip.open(path, "rb") as stream:
+        details = stream.read(study.m.grade.LIMIT + 1)
+    if len(details) > study.m.grade.LIMIT:
+        raise ValueError("Excess inspection evidence")
+    expected = dict(
+        dataset=receipt["sha256"],
+        counts=study.m.sizes(direct["recorded"]),
+        references=len(d["recipe"]["references"]),
+        drafts=study.m.N,
+        launches=d["initial"]["measurements"] + d["alternatives"]["measurements"],
+        scores=study.c.TOTAL,
+        checks=d["choices"]["inspections"],
+        edits=d["choices"]["edits"],
+        primary=d["result"]["primary"],
+        details=study.g.stamp(json.loads(details)),
+        fine=d["fine"]["recorded"],
+        direct=direct["recorded"],
+        passed=direct["results"]["launched"],
+        disagreements=direct["results"]["disagreements"],
+    )
+    if (
+        proof != dict(**base, **expected)
+        or expected["launches"] != 12845056
+        or expected["scores"] != 7208960
+    ):
+        raise ValueError("Different inspection replay")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -7054,6 +7249,7 @@ def index(root, reports):
         "bridge-search": read(reports / "bridge-search-dataset.json"),
         "carbon-lineages": read(reports / "carbon-lineages-dataset.json"),
         "balanced-cuts": read(reports / "balanced-cuts-dataset.json"),
+        "gear-inspections": read(reports / "gear-inspections-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -7233,6 +7429,9 @@ def index(root, reports):
         root / "carbon-lineages", reports, records["carbon-lineages"], out["carbon-lineages"]
     )
     balanced_cuts(root / "balanced-cuts", reports, records["balanced-cuts"], out["balanced-cuts"])
+    gear_inspections(
+        root / "gear-inspections", reports, records["gear-inspections"], out["gear-inspections"]
+    )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

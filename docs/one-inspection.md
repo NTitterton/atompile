@@ -383,11 +383,11 @@ This comparison uses the same rigid gears and a different way of calculating con
 
 ## Inspect a gear from tables
 
-The [table builder](../src/nanollm/workshop/inspection_archive.py) and [reader](../src/atompile/gear_inspections.py) are available. A complete archive needs the model submissions and both follow-up measurements. The prompt tables can be built and tested now using only original starts.
+The [table builder](../src/nanollm/workshop/inspection_archive.py) and [reader](../src/atompile/gear_inspections.py) are available. Download the [Gear Inspections archive](https://huggingface.co/datasets/nicktitterton/atompile/tree/gear-inspections) with `python scripts/download_experiments.py gear-inspections`. Set `folder` to `artifacts/experiments/gear-inspections` and `manifest` to [`e1f622756b56ae773f9fc425fb6d9c0c1a651d929f9648cdacef317706b88cc1`](https://huggingface.co/datasets/nicktitterton/atompile/blob/b53b19f5363cfc8b922bde781e3b92c784913453/manifest.json).
 
 The two question splits contain only the question ID and text. The suffix is the zero-based draft index in `requests` and `trials`. The `training` split keeps the 512 earlier launch drafts and 2,048 Preserve drafts separate from these 2,048 evaluation drafts. No rotation of any evaluation draft or its 48 edits occurs in those training neighborhoods. An entry in `teacher` can be a fallback with one loss and at least two gains when there are no strict wins. Use `strict` if losses are unacceptable.
 
-Once a complete archive is available, set `folder` to its local directory and `manifest` to the verified digest. The default question in the example is the inspector's. A designer sees the same drawing and observations but receives a different instruction.
+The default question in the example is the inspector's. A designer sees the same drawing and observations but receives a different instruction.
 
 ```python
 from atompile import gear_inspections as game

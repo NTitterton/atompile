@@ -6735,3 +6735,7 @@ The registered follow-up takes all six strict improvements, including two that g
 ## 2027-01-01 · Four perfect motion tests and no joint winner
 
 At 121,998.151 Da, none of 126 entries passed every signed static test. Four nominees cleared all 32 motion starts and gained 0.126 to 0.157 percent in work per kDa over Move 42 at the same placement. The fifth failed one launch. The final comparison replayed all five studies and the intact and Move 42 controls on the Spark.
+
+## 2027-01-01 · One Inspection now has a downloadable release
+
+Published [Gear Inspections](https://huggingface.co/datasets/nicktitterton/atompile/tree/gear-inspections) as a supplemental revision. An anonymous download on the Spark replayed all twelve tables. The index now covers 79 supplemental datasets and 29 adapter releases. One test awaits the separate adapter replay.
