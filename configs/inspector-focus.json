@@ -1,0 +1,18 @@
+{
+  "version": "inspector-focus-1",
+  "question": "Does the self-play inspector direct its weight toward the forecaster’s errors on that particular drawing?",
+  "reason": "After freezing all forecasts, before opening force measurements. The largest self-play inspection weight was on 37+ for 195 of the 196 new wheels. This is a diagnostic alongside Eight Signs. Do not change any rankings, benchmarks or scores.",
+  "plan": "705a140eecdd44e1d5dad58e95ebebbbfa6808b1f6e25165f0d86865f2a8fa33",
+  "picks": "c926c6e1cfcf9a0754d6760310472eb1bcee1f7c38a9077e706b009d42f50c92",
+  "quantities": "Use unrounded probabilities recovered from the published scores. Use the squared self-play forecast error as the payoff for all inspectors. Higher payoff is better for the inspector. The panel of 196 related wheels is fixed.",
+  "reference": "Compare with always inspecting the positive 3–7 load and with using the single most heavily weighted sign per wheel, breaking ties by the original physical sign order. Also show uniform and the global mean inspection vector.",
+  "primary": "For the self-play inspector, subtract the expected payoff when every wheel uses the mean vector for its mass from the expected payoff with its own vector. This is the difference from randomly reassigning complete vectors within each mass, averaged over every reassignment including fixed points. Positive favors wheel-specific inspection.",
+  "checks": "Verify the within-mass mean by independently pairing each wheel with every vector at its mass. Decompose the payoff above uniform into differences from the global distribution, mass and individual drawing. Show all four mass groups, all sign contributions and the corresponding figures for supervised and fixed-opponent ensembles. Show per-seed results as diagnostics.",
+  "fixed": "37+",
+  "scope": "Results describe this finite set of related wheels only. Reassigning weights adds no independent drawings.",
+  "sources": {
+    "src/atompile/sign_choices.py": "bb789f2ce6f36a5ca2931da44d4f38c84949759375bbf69c24caacf5734c5a62",
+    "src/atompile/sign_results.py": "478f3b2a3cf337d908c0ba2994fd2aca0f22d82ecc98facf8609a5b62bfb0835",
+    "reports/sign-readouts.json.gz": "c3dcbf59208964ea5014e6c65493ef32b5a07cfefca4406e79f96697ce2c7358"
+  }
+}

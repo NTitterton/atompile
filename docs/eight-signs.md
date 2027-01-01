@@ -135,6 +135,27 @@ The self-play inspector assigns the largest weight to **3–7 positive on 195 of
 
 SHA-256 of the forecast file is `c926c6e1cfcf9a0754d6760310472eb1bcee1f7c38a9077e706b009d42f50c92`.
 
+### Does each wheel need a different inspector?
+
+The favorite barely changes. But an inspector makes a distribution over all eight loads, so it can respond to a drawing while keeping the same favorite. In the [frozen weights](../reports/inspector-focus-plan.json), the mean share on 3–7 positive is 17.80% after supervision, 32.51% with fixed opponents and 35.19% after self-play.
+
+This [diagnostic](../configs/inspector-focus.json) came after the forecasts and before opening the measurements. Hold the self-play forecaster fixed. Give the inspector the squared error it finds. A larger number means it found more error. Compare five ways to distribute a single check.
+
+- **Always 3–7 positive** and **always take the favorite** differ on one wheel. Their average payoffs must be within 1/196 because the squared error is between zero and one.
+- **Use one distribution everywhere.** Average all 196 vectors before choosing a load.
+- **Share weights at equal mass.** Average only over wheels in the same mass group. This has the same expected payoff as randomly reassigning complete inspector vectors within each group, including assignments to the original wheel.
+- **Use each wheel’s own weights.** Subtract the equal-mass average payoff from this one. This is the diagnostic of interest. It measures how well a wheel’s particular weights line up with its errors.
+
+On average, 6.93% of the probability would have to move to match the mean vector at the same mass. This is half the sum of absolute changes, averaged over wheels. It also bounds the absolute payoff difference, even if the inspector shifted every bit of that weight from an error of zero to one. The [reader](../scripts/workshop/inspector_focus.py) checks the comparison by pairing each wheel with every inspector at its mass.
+
+```sh
+python scripts/workshop/inspector_focus.py plan
+focus=36b02872ae83230195e7bb0db6bb3f826e8ef6edb004821aac84396e1ee57cd2
+python scripts/workshop/inspector_focus.py grade --plan "$focus" --results "$EIGHT_SIGNS"
+```
+
+Use the SHA-256 of the completed `reports/eight-signs.json` for `EIGHT_SIGNS`. Add `--write` only to create a missing report.
+
 ## Check the probability scores
 
 Once both the [predictions](../src/atompile/sign_choices.py) and [new measurements](all-cuts.md) are fixed, the [scorer](../src/atompile/sign_results.py) verifies all nominations, digests, torque signs, masses and input estimates. Set `PICKS` and `FORCES` to the SHA-256 digests of `reports/sign-predictions.json` and `reports/all-cuts.json`. Leave `sign_plan` at the earlier digest.

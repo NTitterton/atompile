@@ -6039,3 +6039,7 @@ The reverse traversal matched 238,336 raw scores. All 29 submissions round-tripp
 ## 2027-01-01 · When could a measurement change the first move?
 
 Published six probability tables and three rankings before reading the new force measurements. On 26 of the lightest 79 starting wheels, changing the hypothetical first report could change the first exchange. The other 53 take a fixed first step across all 256 reports. All 16 exercise and policy tests passed. [Try two examples](cut-walk.md#can-the-first-report-change-the-first-move).
+
+## 2027-01-01 · How much attention varies across gears?
+
+The self-play inspector puts an average 35.19% of its weight on the positive 3–7 load. A [secondary check](eight-signs.md#does-each-wheel-need-a-different-inspector) will compare with always picking that sign, averaging weights within mass and pairing every wheel with every inspector of that mass. Only earlier predictions enter the plan. The Spark passed 14 checks with two awaiting later outcomes.
