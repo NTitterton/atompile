@@ -67,3 +67,24 @@ The `verify` step checks an existing receipt against its own files and timings. 
 The [trainer](../src/nanollm/workshop/brake_fit.py) stores 331,776 trainable parameters per player. Each seed has three pairs of adapters, giving 18 adapters in total. At 120 paired updates per epoch there are 5,040 paired updates over all seeds and stages. Each update changes both players once. The supervised stage sees 1,920 distinct prompts regardless of how many epochs it runs.
 
 The [CPU audit](../src/nanollm/workshop/brake_audit.py) checks the two branches started at the same scores, verifies model and raw-output digests and reconstructs all 80,640 training decisions per role. It compares objective values and digit derivatives with automatic differentiation. It checks parameter gradient norms for validity. Recreating the parameter gradients themselves requires the language model.
+
+## Commit the proposed machines before testing
+
+The [inference runner](../src/nanollm/workshop/brake_players.py) first replays the original five training groups, checking the frozen activations, unmodified scores and each adapter's final logits. It then scores both evaluation panels. The second evaluation visits the repeating wheels first, reverses the test groups and reverses the player order. Both traversals preserve membership within groups. These checks compare 1,167,360 digit scores with the saved training tensors and 364,800 between the two evaluations.
+
+The [CPU reader](../src/atompile/brake_choices.py) recovers probabilities at 50 decimal digits of precision and records them in trillionths, using nearest-even rounding. Average the seeds before rounding. In a tie choose the earliest marker. The inspector returns an opening from 0 through 15. The designer returns the two cut digits.
+
+To choose one design for direct evaluation, look only at the self-play ensemble's winning answers on the 120 repeating drawings. Discard 00 answers. Take the remaining answer with highest recorded probability. Break ties by lexicographically smallest completed drawing and then earliest pair. If no answer remains, keep the original wheel. A high probability means this player prefers the change. Only the separate motion test can establish whether it helps.
+
+```sh
+vote=scripts/workshop/brake_players.py
+for phase in predict repeat verify
+do
+    python "$vote" "$phase" --tasks "$TASKS" --fit "$FIT" \
+        --models runs/brake-players --checkpoints "$CHECKPOINTS" \
+        --output runs/brake-predictions
+done
+python "$vote" check --tasks "$TASKS" --picks "$CHOICES"
+```
+
+Use the digests of `reports/brake-fit.json` and `reports/brake-players.json` for `FIT` and `CHOICES`. For fresh outputs, run `record` before `verify`. The last command reads the released scores without loading the model. Files ending in `.json.gz` contain gzip-compressed JSON. Each value under a group and player in the predictions archive is a base64 array of little-endian binary32 values in drawing, marker and digit order.

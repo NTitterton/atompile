@@ -6411,3 +6411,7 @@ Seven methods on four starting wheels select [ten distinct drawings](evolving-pa
 ## 2027-01-01 · Five Brake Design · training and audit software
 
 A CPU run on synthetic rewards exercised the [two-player training loop](brake-players.md#train-the-two-roles), saved all three phases, resumed them and verified the losses and gradients. Altering a digit score or a recorded derivative failed verification. The Spark passed 70 checks with four awaiting data. The registered model run will follow the new training measurements.
+
+## 2027-01-01 · Five Brake Design · precommitment
+
+The [response reader](brake-players.md#commit-the-proposed-machines-before-testing) requires a full replay of training-group logits and two opposite traversals of the test questions. Synthetic scores exercised all 2,520 prompts, both policies and the nomination tie breaks. The Spark reproduced the original single-tensor file digests from the raw scores. There were 77 passing checks and five awaiting published records. No new design outcomes or choices entered this check.
