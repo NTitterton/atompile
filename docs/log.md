@@ -6447,3 +6447,7 @@ The forward and reverse tokenizer passes produced identical groups. At every mar
 ## 2027-01-01 · Reconstruct the reference gear and the two-cut payoff tables
 
 The CPU reader rebuilt the reference driver and follower with the same atom and bond digests as Cut Loads. Recovered all 1,280 original contact records through Parquet. The 1,082 passing launches leave 81 starts that passed at all five loads on both grids. The Spark passed 141 checks. Ten depend on further experiments. The data release awaits the new measurements and model submissions.
+
+## 2027-01-01 · Every restored wheel failed in both directions across sectors 2 and 6
+
+The two traversals agreed on all 204 states. AIREBO resolved all 96 loads. Of those, 67 passed, 28 twisted too far but returned and one also failed to return. Self-play achieved six of eight, tying the local rule. Of the eight wheels with six passes, the supervised choice had the smallest maximum twist. All 96 focused tests passed on the Spark.

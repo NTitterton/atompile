@@ -86,6 +86,8 @@ On the [first four repair questions](docs/neighbor-repairs.md#did-direct-forces-
 
 ## Weight, size and springback
 
+**One weak direction ruled out all 12 restored wheels.** At 121,998.151 Da, [every wheel bent too far](docs/restored-paths.md#where-did-every-restored-gear-bend-too-far) when tested across sectors 2 and 6 in either direction. The supervised model came closest at 40.45347 millidegrees against a limit of 40. Self-play and the two local rules also managed six passes out of eight.
+
 **How light can we make a compliant gear pair?** [CD](examples/assembly/compact-cd.png) kept two carbon chains inside a smaller rim. It was the [lightest static pass among 68 tested drawings](docs/balanced-rim.md#one-repair-clears-both-limits). The pair weighed **112,412.754 Da**, 17.55% less than the solid reference with trimmed teeth. It had just 0.0855 millidegrees of twist to spare. Against a 925 pN nm brake it passed [21 of 64 starts at its better spacing](docs/compact-drive.md#what-happened-on-the-brake), all under speed control. [Compare the static and moving records](docs/balanced-gears.md#does-a-gear-that-bends-also-turn) or [find a gear that meets your limits](examples/assembly/limits.html).
 
 **Does the gear always come back?** A free-form cut under a 96% mass cap passed 23 of 24 static tests. In the one failure, [952 atoms stayed displaced](examples/assembly/settling.png). An extra push established a new reference. From there [the same gear passed 24 of 24](docs/prepared-gears.md#what-changed-after-preparation) with only 0.232 millidegrees of headroom. We chose the preparation after seeing the failure. [Compare both references](examples/assembly/settling.html).

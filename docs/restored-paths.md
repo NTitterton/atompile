@@ -115,3 +115,29 @@ The [16 selectors](../reports/restored-paths-choices.json) named eight distinct 
 | Full spring search | 0, 4, 10, 15, 18 | 13 | −1.00224 |
 
 The restoration column uses a separate numbering scheme from the cuts. The spring model prefers the second self-play nomination to the first. That second proposal is the local rule’s first choice. Within a budget of 32, the local and unrounded rules both recovered the full spring search winner, at ranks 25 and 12 respectively. The independent tests will include the cut sets that the spring comparison disfavored.
+
+## Where did every restored gear bend too far?
+
+**At opposed sectors 2 and 6, in both directions.** The smallest twists on `26+` and `26−` were 40.45347 and 40.43865 millidegrees. The limit is 40. These failures alone ruled out every one of the 12 [nominated gears](../reports/restored-paths.json) at **121,998.151 Da**. The self-play choice passed six checks out of eight and failed the primary test.
+
+| Opposed sectors | Positive passes of 12 | Negative passes of 12 |
+| --- | ---: | ---: |
+| 0 and 4 | 12 | 12 |
+| 1 and 5 | 12 | 12 |
+| 2 and 6 | 0 | 0 |
+| 3 and 7 | 8 | 11 |
+
+All 96 load cases resolved. Of these, 67 passed and 28 bent too far but returned. One more bent to 56.70254 millidegrees under `37+` and did not return. A second equilibrium was found on unloading, with a maximum positional change of 0.17317 Å and an energy change of −0.01786 eV. Both traversals on the Spark agreed on all 204 [states](../reports/restored-paths.json.gz), including unloaded and released configurations.
+
+| First choice | Passing directions | Largest twist in millidegrees |
+| --- | ---: | ---: |
+| Self-play and fixed opponent | 6 | 40.67348 |
+| Supervised | 6 | **40.45347** |
+| Unmodified model | 5 | 41.21819 |
+| Local rule | 6 | 40.62136 |
+| Unrounded local rule | 6 | 41.01777 |
+| Best spring estimate | 4 | 41.26195 |
+
+The supervised proposal cut paths 9, 10, 15, 17 and 19 and restored path 44. Eight wheels tied on six passes. The supervised proposal had the smallest maximum twist. All three four-choice searches also topped out at six. Rescoring the first 32 nominations by the spring model kept self-play at six but reduced both local rules from six to four. The spring estimate by itself did not rank the measured wheels well.
+
+Only 12 of the 10,859 balanced drawings received the force test. [Light Drive](light-drive.md) takes the strongest available candidate from this panel to a separate drive test. No drawing from this panel is eligible for a joint pass.
