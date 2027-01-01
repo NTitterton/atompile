@@ -160,6 +160,53 @@ The first command verifies the run and reports latency including adapter overhea
 * A missing or malformed response receives the task’s penalty. For an inspection, the grader can still count other valid checks on that line. The final score includes illegal choices and the effects of incomplete rotations. An interrupted connection produces no receipt. No failed round gets a free retry.
 * Costs and model settings are supplied by the operator. The host has no provider client and does not send a prompt anywhere by itself. A public score is a reproducibility result on exposed problems.
 
+## One more start
+
+Try an agent in the [128-call repair game](../../docs/repair-budget.md). You need Python 3.11–3.13 and two files, [one_sweep.py](one_sweep.py) and [sweeps.js](../../site/sweeps.js). Run from the checkout, or put `--data /path/to/sweeps.js` before the command. The program reads the pinned data as JSON. It never executes the script. These 2,048 drafts and their outcomes are public. This exercise gives an agent feedback from saved 20 fs contact fields. Use fresh drawings for a blind comparison.
+
+```sh
+game=examples/benchmark/one_sweep.py
+python "$game" show 421
+python "$game" replay 421 league --stop 47
+python "$game" replay 421 league --save league-421.json
+python "$game" check league-421.json
+python "$game" verify
+```
+
+On draft 421, call 47 recovers start 125. Stop there and the original gear stays in place. The last remaining pass needs call 128. Only then does the score climb from 0 to 1. The [browser](../../site/README.md#one-more-start) exports the same format. A partial log is valid evidence of progress. `done` is null until the run finishes. The checker replays payments and answers, the named team’s order if applicable and the final decision. `verify` reconstructs all 11 teams’ packed records and compares their hashes.
+
+### Give a player one answer at a time
+
+Run `python examples/benchmark/one_sweep.py play 421 --save my-421.json`. Read the first line of JSON. The 128 original grades are free. `working` lists the passes. `reserve` is the subset with [more margin](../../docs/one-inspection.md#which-starts-were-vulnerable). `starts` gives the opening, motor and initial state for each start number. All indices start at zero.
+
+1. Send one line such as `{"edit":30,"start":125}`. Each tooth has three edits, ordered by the replacement digit after skipping the original value. Edit 30 sets tooth 10 to 0.
+2. Read a single reply. `passed` is the new bit. A loss or an unsuccessful check of **all** original failures rejects the edit. Only then may you choose a fresh edit. A start may be tested once per edit. Once a failed start passes, test only original passes on that edit.
+3. Stop when `done` has a value. A confirmed gain with all old passes gives reward 1 on that last call. Budget exhaustion, no alternatives left or an already perfect wheel scores 0. Illegal requests and unfinished input exit with an error. The judge creates a new log only after a complete run.
+
+For a Python callback, try this simple policy. It takes the first edit and checks for losses first, starting with the passes that have less margin. Then it looks for a gain. If the edit fails, it moves to the next one.
+
+```python
+from examples.benchmark import one_sweep
+
+def choose(initial, reply):
+    working = set(initial["working"])
+    reserve = set(initial["reserve"])
+    order = sorted(working - reserve) + sorted(reserve) + sorted(set(range(128)) - working)
+    if reply is None:
+        return 0, order[0]
+    if reply["rejected"]:
+        return reply["edit"] + 1, order[0]
+    return reply["edit"], order[order.index(reply["start"]) + 1]
+
+data = one_sweep.load()
+match = one_sweep.play(data, 421, choose)
+print(match.status())
+```
+
+On draft 421 this example spent all 128 calls on four attempts without proving a repair. Running it on every draft gave 88 verified repairs in 260,998 calls.
+
+For drafts 0–31, `match.comparison()` after a successful proof reports gains and losses at 20, 5 and 1.25 fs. `same_witness` asks whether the *paid* gain still works with no losses. On draft 2, `league` finds 109. At both shorter steps 101 is the only gain. The later checks never feed back into the match.
+
 ## Two Cuts
 
 Try an [open gear design problem](../../docs/five-brake-design.md). The gear has a fixed mass, size and set of four tooth shapes. An example is `21X1011122020Y31`. Returning `"21"` puts cut 2 at X and cut 1 at Y. The inspector plays independently and names a starting position where a different answer would have made the biggest improvement. Both players get the same drawing.

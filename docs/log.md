@@ -6803,3 +6803,7 @@ Verified [Split Gears](https://huggingface.co/datasets/nicktitterton/atompile/tr
 ## 2027-01-01 · See how the choice of wheel changes with the load
 
 [Under load](../site/README.md#under-load) follows the same 128 starts under five brakes on four wheels. The new page pairs each view of the teeth with the 5 and 1.25 fs measurements at that opening. You can inspect a missed start, save the nominal geometry and export all 5,120 readings. The offline browser checks read back the values and exports with and without WebGL.
+
+## 2027-01-01 · Give a repair agent one paid launch at a time
+
+The [Python judge](../examples/benchmark/README.md#one-more-start) accepts a callback, a line of JSON per turn or an exported browser log. It rebuilt every recorded team’s result and the hashes of all 2,734,624 calls. The offline browser exported matching full, partial and manual records in both rendering modes. On the Spark, 77 tests passed and one awaits the Shared Gains measurements.

@@ -101,6 +101,8 @@ The complete screen shows a second gain at start 14. The player never queried it
 
 ### Recount the calls
 
+The [standalone judge](../examples/benchmark/one_sweep.py) also accepts [online moves or a saved game](../examples/benchmark/README.md#one-more-start). Try an agent with just the two public files and the Python standard library.
+
 Both processing orders agreed. A separate bit-by-bit reader checked all **2,734,624** billed calls across the eleven teams against the original 12,582,912 outcomes for the alternative drawings. Reproduce this check with the variables above.
 
 ```sh

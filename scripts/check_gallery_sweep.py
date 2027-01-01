@@ -15,6 +15,7 @@ import numpy as np
 from playwright.sync_api import sync_playwright
 
 from atompile import tooth_recipe as recipe
+from examples.benchmark import one_sweep
 
 if __package__:
     from . import build_gallery
@@ -132,6 +133,9 @@ def pose(page, lab, driver, word, opening):
 def check_log(page, data, bidder, length, edit=None, gain=None):
     filename, payload = cuts.download(page, "log")
     item = json.loads(payload)
+    recovered = one_sweep.validate(data, payload)
+    expected = None if edit is None else (edit, gain)
+    assert (len(recovered.calls), recovered.proof) == (length, expected)
     draft = item["draft"]
     word, before, reserve, after = data["drafts"][draft]
     assert filename == f"repair-{draft}-{bidder}-{length}.json"

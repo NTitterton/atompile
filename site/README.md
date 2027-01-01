@@ -38,8 +38,10 @@ To reproduce the saved calls and browser tests, run these commands in the projec
 ```sh
 export PYTHONPATH=src
 python scripts/workshop/gallery_sweep.py --verify
-python scripts/check_gallery_sweep.py
+python -m scripts.check_gallery_sweep
 ```
+
+Use the [Python judge](../examples/benchmark/README.md#one-more-start) to verify a downloaded game or let a model play. For example, run `python examples/benchmark/one_sweep.py check repair-421-league-128.json` with your saved file.
 
 ## Under load
 
