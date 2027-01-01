@@ -184,7 +184,7 @@ Try **position 1, forward**. At the end of interval three the test asks for a me
 
 Each traversal took 64,512,000 integration steps on the Spark. The [raw trajectories](../reports/split-drive.json.gz) agreed in reversed order. We also counted all 384 intervals, including both time steps and the earlier [parent trials](../reports/light-drive-evolved.json.gz), directly from the stored values. This comparison reuses the parent and the geometry search uses an observed weak spot. We have no estimate of the success rate on fresh shapes.
 
-The [shaft spacing experiment](split-mount.md) asks whether this advantage survives at two nearby spacings. A separate control starts with full torque.
+The [shaft spacing experiment](split-mount.md) asks whether this advantage survives at two nearby spacings. A separate control starts with full torque. [Replay either wheel from the atom and start tables](split-mount.md#replay-a-drive-at-three-spacings). The nominal launches are shared between the two studies.
 
 ## What if the load changes by five?
 

@@ -37,3 +37,58 @@ done
 ```
 
 With the two output files already present, use `python "$job" check --sha256 "$SHA"` where `SHA` is the digest of `reports/split-mount.json`. This checks every trajectory and score without integrating new ones.
+
+## Replay a drive at three spacings
+
+The motion tables will follow the repeated comparison. The [reader](../src/atompile/split_tolerance.py) and tests are in this checkout.
+
+Each of the two followers starts at 16 positions in each direction. The first three settings use the same controller with three different shaft spacings. The fourth uses the central spacing with full torque from the beginning. **Each test starts from rest.** A paired start must work at both time steps. The small table keeps full torque separate from the three controlled starts.
+
+| Table | Split | Rows | What you can recover |
+| --- | --- | ---: | --- |
+| `tolerance` | confirmation | 64 | Each wheel’s signed openings at all four settings, the three-spacing intersection and the minimum credited work under feedback |
+| `matched` | confirmation | 256 | One start at one setting. `panel` identifies the setting. `coarse_id` and `fine_id` index its two trials |
+| `starts` | confirmation | 512 | Original requested position, spacing, motor, load and integration inputs |
+| `trials` and `signals` | confirmation | 512 each | Seated state, grades, full trajectory summaries, boundary states and observations made by the motor controller |
+| `intervals` | confirmation | 1,536 | Three consecutive intervals per launch. Look at `measured` before using an observation |
+| `rotors` | geometry | 3 | Local atomic coordinates and zero-based bonds for the driver and two followers |
+| `plans` | settings | 4 | Protocol, two previous reports and the new comparison, including its answers |
+
+To compare just the start counts, run these commands from the repository root in the [CPU environment](../AGENTS.md#checks).
+
+```sh
+python scripts/download_tables.py split-tolerance --table tolerance confirmation --limit-mb 2
+```
+
+```python
+from atompile import split_tolerance as t
+
+db = t.evidence()
+for wheel, signed_starts in t.coverage(db).items():
+    print(wheel, len(signed_starts), signed_starts)
+```
+
+Download the complete set with `python scripts/download_tables.py split-tolerance --limit-mb 40`. Read both local atom arrays and the seated pose without a GPU or simulator.
+
+```python
+from atompile import split_tolerance as t
+
+db = t.evidence()
+parts = t.library(db)
+print(t.replay(db)["decision"])
+start, trial, signals, windows = next(t.shaft.records(db, "confirmation"))
+release, observed = t.shaft.recover(trial, signals)
+pair = t.shaft.assembly(parts, start, release)
+print(start["drawing"], start["span_A"], start["step"], len(pair.z))
+```
+
+The [native contact build](../AGENTS.md#which-native-code-do-i-need) lets you recompute that launch from only the atom tables and the selected start. On the original toolchain the following check compares the full record including the commands. On another platform, small floating-point differences can accumulate during contact.
+
+```python
+from nanollm.workshop import mount_archive
+
+predicted = mount_archive.simulate(parts, start)
+print(t.encode(predicted) == t.encode((release, observed)))
+```
+
+These are related drawings. The nominal launches also appear in [Split Gears](split-paths.md#rebuild-a-split-wheel) and the parent’s in [Light Machines](light-drive.md#rebuild-all-126-gears). Count those once and keep related measurements together when splitting data.

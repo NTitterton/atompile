@@ -6879,3 +6879,7 @@ Two fresh replays on the Spark restored every adapter on GPT-OSS-120B and reprod
 ## 2027-01-01 · Forecast a load failure with the released adapters
 
 [Sign Players](https://huggingface.co/nicktitterton/nanollm/tree/sign-players) is public with the original saved forecasts, inspectors, prompts and signed grades in the linked data. The Spark reconstructed the full 47-file bundle of 25,642,054 bytes without authentication. Model and delivery checks passed 126 tests. The additional research index now includes 30 model snapshots.
+
+## 2027-01-01 · Recover an assembly and rerun its commanded start
+
+The [Split Tolerance reader](split-mount.md#replay-a-drive-at-three-spacings) and archive builder recovered the signed grades of all 128 nominal launches. On the Spark we reassembled both wheels and the S8 driver, then independently integrated six starts from the archived inputs. Both step sizes reproduced the split wheel’s recovered opening and the parent’s two failures exactly. Tests passed 39 checks. Two wait for the new motion data and archive receipt.
