@@ -6871,3 +6871,7 @@ The [edit comparison](edit-readout.md) uses the public scores and the original O
 ## 2027-01-01 · Which part of the model system helps the gear?
 
 [Five ways of choosing edits](edit-readout.md#what-accounts-for-the-extra-wins) reproduced both published endpoints. The historical term raised repairs from 25 to 199 on the public self-play scores and from 48 to 193 on the specialized inputs. It made 203 alone. The Spark reproduced the 33 sets of decisions and six series of 2,048 shifts in reverse order. An independent recount matched all 67,584 actions against the launch masks. All 51 tests passed.
+
+## 2027-01-01 · Reload the sign predictors and inspectors
+
+Two fresh replays on the Spark restored every adapter on GPT-OSS-120B and reproduced both feature and score hashes. The [Sign Players](eight-signs.md#try-the-sign-players) bundle contains 18 adapters for two roles, three training conditions and three seeds. The check covers 784 inputs, 119,168 predictions and 238,336 token scores.
