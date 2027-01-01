@@ -92,6 +92,23 @@ A successful start must pass at both integration steps. The first column of moti
 
 **One launch only failed after 1,344 ps.** Look at [grown-032](../reports/light-drive-evolved.json.gz), opening 1, forward. Its follower averaged 92.82% of target speed over the third interval. Over the last half of that interval it managed 89.9185% at 5 fs and 89.9190% at 1.25 fs. Both fall just below the 90% minimum. Neither the average over that interval nor the first two intervals would have caught this. The full trajectory earns zero work under the scoring rule.
 
+## Did any wheel meet both requirements?
+
+**None of the five.** All 126 entries failed at least one signed static test. Four of the five selected wheels drove through every opening and direction despite the static misses. The [combined report](../reports/light-drive.json) therefore has no qualified torque floor and no winner. The [panel index](../reports/light-drive-panels.json) fixes every choice and trajectory along with the two full-mass controls.
+
+Here is the comparison with Move 42, which passed all 32 launches and averaged 38.209 eV of brake work per interval, or 0.312431 eV per kDa. Each row shares its shaft placement and speed control. The minimum torque covers **successful starts only**. The first two numeric columns include every failure at zero credit.
+
+| Nominee | Work per interval in eV | Change in work per kDa | Lowest passing torque in pN nm |
+| --- | ---: | ---: | ---: |
+| All Cuts | 38.164 | +0.126% | 965.39 |
+| Restored Paths | 38.166 | +0.131% | 965.15 |
+| Paired Supports | 38.176 | +0.156% | 966.93 |
+| Two Bridges | 38.176 | +0.157% | 966.33 |
+| Evolving Paths | 36.992 | −2.950% | 967.88 |
+| Move 42 | 38.209 | 0% | 973.19 |
+
+The four wheels that kept all 32 starts delivered slightly less brake work than Move 42, yet saved enough mass to improve work per kDa. One missed start outweighed that small advantage for `grown-032`. The follow-up [Split Paths](split-paths.md#which-wheel-bent-and-recovered-in-every-direction) changes the composition and uses a separate drive comparison.
+
 ## Rebuild all 126 gears
 
 **Light Machines** combines the equal-mass static comparisons with the drives. The [reader](../src/atompile/light_machines.py) can reproduce each carbon selection and its hydrogen caps from three stored parts. The [replay](../src/atompile/light_replay.py) recalculates load classifications, joins each 5 fs trial to its 1.25 fs partner and recovers the final comparison with both controls.

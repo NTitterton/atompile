@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**Four of the five equal-mass Light Drive candidates passed all 32 launches, and none qualified.** Across [126 panel entries](docs/light-drive.md#did-any-wheel-meet-both-requirements), no wheel passed every signed static test. The four perfect motion scores improved brake work per kDa by 0.126–0.157% against Move 42 at the same mount.
+
 **Only two of 13 distinct repairs retained the demonstrated gain.** On the [first 32 gears](docs/repair-budget.md#were-these-the-same-gains-on-the-fine-grid), eleven teams made 59 overlapping choices. A third edit still improved both shorter-step simulations, but recovered a different start.
 
 **Including both neighboring teeth improved inspection at two finer steps.** On [1,536 proposals](docs/tooth-context.md#do-the-same-detections-survive-at-shorter-steps), self-play gained 76 detections and ridge gained 35. The resulting scores of 692 and 689 were close, with 622 detections in common.
