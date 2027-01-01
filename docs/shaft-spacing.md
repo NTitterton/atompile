@@ -74,3 +74,23 @@ At 81.5 Å the results followed the geometry. On the eight even positions, repla
 **None of the 30 settings restored a complete start** with both parts prepared. Only 15 of 480 starts passed their first interval. The [published ranking](../reports/shaft-spacing-choice.json) selects **79.5 Å and the nominal angle** by its first-interval tiebreak. Five starts passed one interval there and all five failed the second. All 16 completed the prescribed motion, but completion alone earns no pass. Peak support reached 10.78 nN against an 8 nN limit.
 
 We keep this choice for the odd positions and for the [separate feedback experiment](prepared-feedback.md). The [recorded trajectories](../reports/shaft-spacing-choice.json.gz) cover 560 attempts and 202,640,012 integration steps per traversal. The reference case with both parts prepared is part of the 30-setting grid. Both traversals on the Spark matched, including the stops.
+
+## Did moving the shafts help?
+
+Moving the shafts 2 Å closer helped the teeth stay aligned. **It restored zero of the 16 held-out starts.** At the [old spacing](prepared-launch.md#did-the-launches-survive), the phase error exceeded 0.30 pitch in the first interval of every start. At 79.5 Å, seven stayed within that limit through all three intervals at both step sizes. All 16 still broke the 8 nN shaft limit and missed the required speed at least once.
+
+The table follows the same 16 starts at the odd positions of Move 42, at the nominal angle. The middle columns count passes. The last four count starts that broke that limit in **any** interval. A start can appear in several columns. The report’s `failures` field has a narrower purpose. It records the causes at the first failed interval of each run, so a later force spike can be absent from its counts. In the last row a pass requires both runs to pass and a fault in either run counts once.
+
+| Step | Passed first interval | Passed all three | Late speed | Shaft force | Clearance | Phase |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 fs | 1 | 0 | 15 | 15 | 14 | 9 |
+| 1.25 fs | 2 | 0 | 15 | 14 | 9 | 9 |
+| Both steps together | 1 | 0 | 16 | 16 | 15 | 9 |
+
+Only **position 3, forward** passed the first interval at both steps. The average speed over the second half of each interval must stay between 90% and 110% of target. At 5 fs it fell from 90.43% to 90.15% to **89.96%**. At 1.25 fs the sequence was 90.43%, **89.74%**, **88.38%**. The finer run also reached 8.42 nN in interval three. A short test would have missed both problems. Position 11 in reverse cleared the first interval at 1.25 fs alone.
+
+No run of either gear, including the ±0.5° cases, passed all three intervals even at a single step size. At the odd nominal starts the largest reactions at 5 and 1.25 fs were 10.98 and 10.34 nN for Move 42, and 14.07 and 13.17 nN for Ring 94. Each of the 384 launches still reached 2.016 ns. Both traversals on the Spark matched over 387,072,000 integration steps apiece, including the 16 calibration starts repeated at the chosen setting.
+
+[Check these counts with Python](../examples/assembly/README.md#did-the-launch-last) · [Scores](../reports/shaft-spacing.json) · [All 1,152 intervals](../reports/shaft-spacing.json.gz) · [Try speed feedback](prepared-feedback.md)
+
+These are rigid trajectories of the prepared shapes. They do not establish what a gear that continues to flex would do.

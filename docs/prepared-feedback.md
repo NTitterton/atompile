@@ -24,10 +24,12 @@ As a check, we disabled the controller and ran six launches with the full motor.
 
 ## Repeat the experiment
 
-Build the [native kernels](../AGENTS.md#checks). Use the original [Peak Contacts](peak-contacts.md) directory as `PEAKS` and a fresh `RUNS` directory. Use the published SHA-256 of the [spacing choice](shaft-spacing.md) as `PICK` and the hash of its constant-drive confirmation as `REFERENCE` when those become available. Measurements require the choice alone. Only scoring needs the second hash.
+Build the [native kernels](../AGENTS.md#checks). Use the original [Peak Contacts](peak-contacts.md) directory as `PEAKS` and a fresh `RUNS` directory. The two hashes identify the [79.5 Å setting](shaft-spacing.md#what-changed-when-the-parts-settled) and its [constant-drive results](shaft-spacing.md#did-moving-the-shafts-help). Measurements require the choice alone. Only scoring needs the second hash.
 
 ```sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+PICK=4d6b48ca11b538ef418586ed69d8a29fa7eec62f92a089e1fd59011a41a0bd3e
+REFERENCE=cbd08b8e801980118a49ad8974c5743329ef5be6f070e8ce3b17026815dccf01
 prepared_motor() {
     python scripts/workshop/prepared_feedback.py "$@" --folder "$PEAKS" --root "$RUNS" --workers 2
 }

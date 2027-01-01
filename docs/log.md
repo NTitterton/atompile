@@ -5979,3 +5979,7 @@ Before any new solve, the scorer matched the four earlier two-step releases agai
 The new [size report](../RELEASE.md#how-much-space-do-i-need) distinguishes the 2,404 source objects from the 36,028,913 selected frames, the 42.85 GB main edition, seven tagged adapters and later branches. The optional live check matched all 111 registered branches and 13 tags on the Spark through two anonymous requests. It checks references only. The sizes and saved receipts of all 2,404 local inputs matched the selected 2,268,438,651,571 bytes. We did not rehash those payloads this time. Of the original files, 2,357 have upstream Hugging Face links. The other sources account for 47 files.
 
 The Spark passed 25 tests. The optional experiment download test needs all editions under the selected local roots and was skipped in this checkout.
+
+## 2027-01-01 · Closer shafts recovered alignment on seven starts
+
+At 79.5 Å seven of the 16 held-out Move 42 starts satisfied the phase limit at both resolutions. None passed the entire 2.016 ns run at either resolution. Each missed late speed and exceeded 8 nN at least once over the pair of runs. Two Spark traversals agreed on 384 launches apiece. The standard-library example reproduces the four motion fault counts from all 1,152 intervals, including faults after an earlier failure. The full comparison and example passed 60 tests.

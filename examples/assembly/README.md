@@ -82,6 +82,19 @@ Three more tests separate the choice of shape from the choice of mounting and mo
 | [Change the drive](drives.html) | On that 15,792-atom transmission choose Reverse from rest, then Closest atoms. The steady motor reaches 92% of target speed. The closest approach and support force both break their limits. | [Repeat the start](../../docs/two-drives.md#run-one-transmission-on-cpu) |
 | [Change the mounting](shims.html) | Correction E raises the number of installations passing all eight starts from 10 to 23. The learned tester repeatedly found a weakness on reverse starts. | [Shims](../../docs/shims.md) · [Measurements](https://huggingface.co/datasets/nicktitterton/atompile/tree/shims) · [GPT-OSS adapters](https://huggingface.co/nicktitterton/nanollm/tree/shim-players) |
 
+## Did the launch last?
+
+Move the axes of [two prepared gears](../../docs/shaft-spacing.md#did-moving-the-shafts-help) 2 Å closer. At position 3, turning forward, the first interval passes at both step sizes. When does the follower drop below 90% of the target speed?
+
+Run from a checkout with Python 3.11 or later. The [reader](spacing.py) checks both report hashes, then reconstructs the four kinds of motion fault seen in these records. It needs only the standard library.
+
+```sh
+python examples/assembly/spacing.py
+python examples/assembly/spacing.py --all > spacing.csv
+```
+
+The summary covers 16 held-out starts on Move 42. In the `either` row a fault counts if either step saw it, while `first_clear` and `all_clear` require success at both steps. The full CSV includes both drawings, all positions and three setup angles. Filter for `both-34-042`, `3`, `cold_forward` and `nominal`. The first miss in `late_speed_ratio` moves from interval three to two when the step decreases from 5 to 1.25 fs.
+
 ## Which teeth matter?
 
 ![The locations of five changed teeth on a gear with a close view of each tip profile.](five-teeth.png)
