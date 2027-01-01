@@ -114,6 +114,31 @@ done
 
 Run `check` alone to replay the published measurements. The [grader](../src/atompile/split_loads.py) tracks every ticket and every distinct structure. As a calibration diagnostic it compares absolute angular errors on the same valid loaded states. That calculation counts repeated nominations, includes a valid load even when the gear fails to return, and omits invalid angles. The performance scores continue to count all attempts.
 
+## Which wheel bent and recovered in every direction?
+
+**One of 17 wheels passed all eight tests.** The pair with `split-e5fe5d9e31f1` weighs 121,984.124 Da. Its follower has one fewer carbon and two fewer hydrogens than `grown-032`. This saves 14.027 Da while bringing the worst twist down from 40.452 to 39.748 millidegrees. The upper limit is 40. Both wheels returned after every release.
+
+These are the [measured twists](../reports/split-paths.json) of the winning wheel in millidegrees, with positive values following the applied load. The nominal torque was 1,070 pN nm. The magnitudes about the axle ranged from 1,038.48 to 1,080.40 pN nm.
+
+| Rim points | Positive load | Negative load |
+| --- | ---: | ---: |
+| 0 and 4 | 36.439 | 36.422 |
+| 1 and 5 | 36.795 | 36.778 |
+| 2 and 6 | 39.748 | 39.710 |
+| 3 and 7 | 38.819 | 38.134 |
+
+The other two finalists descended from 032 each passed seven directions. With the original carbon count, `split-2a89b829f5c1` passed both signs at 2–6 but failed to return at 3–7 under positive torque. With two fewer carbons, `split-362d5adb0920` recovered every time but missed the positive 2–6 limit by **0.0144 millidegrees**. It weighs another 12.011 Da less. That near miss makes the exact load and angle limits important.
+
+| Rule | Distinct wheels | Signed passes out of 96 | Both signs on 2–6 out of 12 | All eight out of 12 |
+| --- | ---: | ---: | ---: | ---: |
+| Initial | 10 | 69 | 0 | 0 |
+| Parent | 8 | 71 | 2 | 1 |
+| Reference | 8 | 71 | 2 | 1 |
+
+Refinement gained signed passes in four searches, lost some in four and tied in four. It found the only complete success. Both final rules chose the same drawings. The mean absolute error across the 287 valid ticket angles was 1.307 millidegrees for Parent and 1.270 for Reference. These predictions share both wheels and measurements.
+
+The [raw trials](../reports/split-paths.json.gz) agree across two traversals on the Spark, including the 17 unloaded states, 136 loads and 136 releases. A separate calculation used the carbon indices, residual forces, shaft angles, atom displacements and energy changes. It recovered the same 101 passes, 30 excessive twists, four failed returns and one unresolved load. None of the other outcomes can override a failed direction.
+
 ## Does the split wheel still turn under feedback?
 
 The [motion trial](../configs/split-drive.json) takes the single wheel selected by the signed tests above. It follows **every distinct starting wheel** whose search nominated that drawing. Compare it with those parents and with `grown-032`, the [Light Drive nominee](light-drive.md) with the smallest overshoot among the four. Reuse the Light Drive launches for `grown-032` even if it is also a parent. Keep the earlier five-panel comparison unchanged. We specified this extension during the Split Paths search, with the earlier static results and the Light Drive selections visible.

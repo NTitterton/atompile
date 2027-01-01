@@ -6687,3 +6687,7 @@ The [selected All Cuts wheel](../reports/light-drive-cuts.json) passed 6 of eigh
 ## 2027-01-01 · Freeze complete move and inspection orders
 
 [Repair Budget](repair-budget.md) asks how often 128 launches can prove that one edit adds a pass and loses none. Six designer rankings and seven inspection rankings reproduced in reverse order, including all earlier first votes. The published One Inspection outcomes make this a retrospective test. No later answers enter the order. A separate caller, cost calculation and transcript reader agreed on synthetic examples, including success on the final paid call.
+
+## 2027-01-01 · One split wheel cleared the weak diameter and every return
+
+Both Spark traversals agreed on 289 states for 17 wheels. A separate calculation from the raw trials recovered all 101 passes out of 136 and the sole complete success, `split-e5fe5d9e31f1` at 121,984.124 Da. The selections improved from 69 to 71 signed passes across twelve searches, with gains and losses in four each. The next tests ask how a small change in load affects that margin and how the wheel launches under feedback.
