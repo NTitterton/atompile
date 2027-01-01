@@ -6391,3 +6391,7 @@ Rebuilt the 119 and 111 control runs and passed older measured trajectories thro
 ## 2027-01-01 · First Miss · 41 repair drawings
 
 Both GPT-OSS-120B player orders reproduced 116,736 historical scores in their original group and all 49,856 scores on new wheels from the pilot. Every full order passed independent permutation and probability checks. The self-play ensemble and the margin rule differ on the first test on two Two Bridges wheels and on the full order on 26 drawings. These predictions precede inspection of the signed repair trials. The [control report](../reports/sign-controls-miss.json) retains the mixed pilot discrepancies.
+
+## 2027-01-01 · Five Brake Design · 23,040 control launches
+
+The [two-tooth protocol](five-brake-design.md) requires efficient motion on the same start at all five brake settings. Across six prior drawings the coarse fields disagreed with direct calculations on 64 of 768 starts and the fine fields on 41. The fine estimate counted 431 passes against 430 direct. Opposite orders reproduced all binary64 measurements on the same Spark. These controls precede any new design panels. All 35 checks passed.

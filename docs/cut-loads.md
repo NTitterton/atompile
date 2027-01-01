@@ -70,3 +70,5 @@ done
 ```
 
 Use `record` before `verify` to create new outputs, or just `check` with the published launch summaries. The second traversal reverses group order. Both runs use the same Spark. The experiment concerns initial performance of rigid gears. It does not test deformation in motion or survival over many cycles.
+
+[Five Brake Design](five-brake-design.md) uses these six direct results as controls and gives the designer all five brake settings during training. Its repeating-wheel challenge asks whether changing at most two teeth can improve both coverage and work.

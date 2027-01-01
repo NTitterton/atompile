@@ -1,0 +1,117 @@
+{
+  "version": "five-brake-design-1",
+  "question": "Can a designer choose two tooth cuts that keep starts working efficiently at all five brakes?",
+  "sources": {
+    "configs/cold-ring.json": "bf3bb21f90d1e03d733ace930785dcccb7ac9650e1f2fbf6c3fbbc553fa7f5e1",
+    "reports/cold-ring-choices.json": "f85b5f4a74f883d1de5a99d22a3a4449d64f101a5f72424e022d6c8963ee8a50",
+    "reports/ring-fit.json": "13bffb69b16fe9e2242bfe2ceee023867e359616d5ee6681dfad352d2e9c4f63",
+    "configs/cut-loads.json": "27f7225b2f3b30504bf4b575692a5f533ec477ab06c2159ca595da02d8181f55",
+    "reports/cut-loads.json": "6b663267c927019f574429c6e4e3c7cce6d680012733a4cf0343688fe97a9094",
+    "reports/cut-loads.json.gz": "d8cdbfc7c5af6ddcd9023c035d12c16507282c42924508c32f207f1635a11bb0",
+    "reports/cut-finals.json": "a3233acda6f99dc9d5ee262e5a043568225ef0b8ce2c06c8c81e685f6f4cc8e6",
+    "reports/cut-finals.json.gz": "d0fd7025bd2541524eba5abfd14b79f28d16564622227161884209c6c12daf5f",
+    "reports/indexed-fields.json": "10153a86b400e3c025bde6b9b823ef7c2828fc22084337e5f4c2be1d9b8edb51",
+    "reports/motion-trials.json": "5b1bb339b6f2e11aa3f458129328814f7bb9d31dee066c8664e421475ccf8a9c",
+    "reports/tooth-motion.json": "8743ee007f2768696f2f1f7386367be680f76a664072063df3f435377c75540f",
+    "configs/motion-search.json": "3165e17182a8b73082483b1c1deecd4f5b518fe950c82c0eed22b7f5cf5b63cf",
+    "configs/indexed-motion.json": "da5dde9b6afc7446d79909cd2ba114f872fd87a7789e5d4229a36db088fe298f",
+    "src/atompile/brake.py": "c731106ffd219342d64537f13daa84f476d489e2d5b16de2cc29775b6a445aa2",
+    "src/atompile/cut_loads.py": "50e9a7acfc12e2c9c1bc0ea738cd9f6cdd34b59ef4bf955da47c390070c4985c",
+    "src/atompile/five_loads.py": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "src/atompile/cut_finals.py": "b72d0810b0c79c424ed7cf398d71c03a382122af620e90d0f817499b63914bbd",
+    "src/atompile/motion_search.py": "ff80087a127a5fe3847a914aa5814aaa8ae15875e8f5741256f771e80dbfbc45",
+    "src/atompile/cold_ring.py": "b4adcdbce9c5c858a94c90d355dcdef2bf0246d6560baed8ed3d532a9c32ff59",
+    "src/atompile/ring_fit.py": "8cdb98a66c917b04502cdff25592053481ec22e781056279afd1d2c1bba50de3",
+    "src/atompile/indexed_motion.py": "ab9e908748981d78ad241c1f0f4e0f89722be4fb9498fafe5bf1d23c663f4a70",
+    "src/atompile/tooth_motion.py": "81696ec712a61eb201ffeffbad591c3d3c74f1eba27915556f2a3a85783fbd44",
+    "src/atompile/motion_trials.py": "4fbaa39ba3e124e47b3e564e2b10fd17732e88a592046f190f29c6baf13bea09",
+    "src/atompile/launch_repair.py": "33b6c2062a5dce33587305cb5db21753f0f103d983f664b336b5e7c001d11d9d",
+    "src/nanollm/workshop/cut_loads.py": "60a17d4ec7f1af6a3eb0f82f6fb79597de8e68741f2bf4a2cafe91052a98c4c9",
+    "src/nanollm/workshop/motion_search.py": "ba06218d53e27c16d9b6d1b5f5da6e1a628d14a48457101690809908c19d1bb8",
+    "src/nanollm/workshop/indexed_motion.py": "43cfd2a6e469aecf6f9ad803661ff43930b923c2c944aca161e5267519fd2be2",
+    "src/nanollm/workshop/indexed_fields.py": "5379c9bd9670b71878d9c3dbe8e94cf4194750108b56b23ff942745f8fd5dac9",
+    "src/nanollm/workshop/indexed_candidates.py": "df118e444d865ab124af378e17ca00b42b1132bc378a06539b2de4b699afc3f1",
+    "src/nanollm/workshop/indexed_refinement.py": "47d74ba82025d1884195c704eb9d9da78b90902a6c3978b8ff8a638a253c21c6",
+    "src/nanollm/workshop/tooth_motion.py": "38b44d8b1e27c682ff876fad204cc744e94157e3ef2b7753e43d9594e1de2cc2",
+    "src/nanollm/workshop/cold_ring.py": "5ca95f204207c06c381803a1d984b7a250e2890d687c3938e6fb9eca21373f65",
+    "src/nanollm/workshop/indexed_motion.c": "bd120433e2efc87cc1039d17f1e38bf54dd9a032afbb0e7df6db559c61578a72"
+  },
+  "drawing": {
+    "sites": 16,
+    "free": 2,
+    "values": "0123",
+    "choices": 16,
+    "pairs": 120,
+    "mass_mDa": 115570736,
+    "span_A": 81.5,
+    "axial_A": -5.75
+  },
+  "panels": {
+    "seed": 270101107,
+    "train": 1920,
+    "test": 480,
+    "repeat": 120,
+    "per_pair": [
+      16,
+      4,
+      1
+    ],
+    "block": 8,
+    "methods": [
+      "train",
+      "test",
+      "repeat"
+    ],
+    "regular": "0000000000000000",
+    "drawings": [
+      30720,
+      7680,
+      1129
+    ],
+    "random": "Two unspecified sites in each pair. Uniform 32-bit word with those sites masked. Reject the family if any completion fails balance or shares a rotation class with another, with the earlier motion history or with any Cold Ring screening candidate. Reserve all words with at most two nonzero digits for the repeating rim diagnostic.",
+    "repeat_rule": "Keep the other fourteen cuts at 0. Enumerate all 120 site pairs. Keep multiple appearances of the same word on the ballots and run each oriented word once per traversal."
+  },
+  "measure": {
+    "brakes_pN_nm": [
+      650,
+      787.5,
+      925,
+      1062.5,
+      1200
+    ],
+    "openings": 16,
+    "starts": 128,
+    "fields": [
+      2,
+      2
+    ],
+    "screen_fs": 20,
+    "fine_fs": [
+      5,
+      1.25
+    ],
+    "repetitions": 2,
+    "baseline": "The six published Cut Loads gears at every setting. Compare every pass flag and both torque and work ratios on shared successes.",
+    "mask": "Apply the existing indexed launch checks independently at each brake setting. Keep a start only if it passes all five.",
+    "score": "At each robust start divide total work at uniform speed by total charged supply across the five brakes, with each sum rounded to one millionth of an eV. Clip at 1 and round the fraction to a millionth. All other starts earn zero. Average over 128 starts.",
+    "scale": 1000000,
+    "receipt": "Store pass masks, a SHA-256 of all raw binary64 outputs, and three five-load sums per robust start in ascending index order. Reverse both launch and brake order on the second traversal."
+  },
+  "study": {
+    "primary": "Difference in mean score of the self-play ensemble and supervised ensemble on 480 unseen random patterns. Pair by pattern. Resample within each pair of hole positions.",
+    "controls": [
+      "unmodified GPT-OSS",
+      "frozen opponents",
+      "constant 00",
+      "best constant on training data",
+      "position means",
+      "fitted local rule",
+      "uniform expected",
+      "best possible"
+    ],
+    "restricted": "Commit the full model protocol before training. Lock all new model responses and baselines before collecting any test or repeating-rim outcomes.",
+    "transfer": "Without seeing any results on the 120 repeating-rim questions, take the highest self-play probability assigned to a nonzero code among its top choices. Ties use smaller completed word, then earlier site pair. If there is no such choice record abstention and the unaltered reference.",
+    "selection": "As a separate engineering search, refine 24 distinct new double changes from the repeating-rim family with the most estimated robust starts, then highest score, then smaller word. Assess each at 5 and 1.25 fs. Select by robust intersection count, then average utility on that intersection, then smaller word.",
+    "contacts": "File both nominees before direct integration. Compare with the repeating gear at each brake and both timesteps. Report mean torque and work on common robust starts. Count simultaneous improvement only if robust coverage and the matched ratio of uniform work to charged supply both rise at both step sizes. Keep the learned choice separate from the result of exhaustive screening."
+  }
+}

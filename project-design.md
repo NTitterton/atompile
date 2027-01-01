@@ -294,6 +294,8 @@ In [Paired Supports](docs/paired-supports.md) we give two wheels the same four p
 
 In [Two Bridges](docs/two-bridges.md), let GPT-OSS score pairs of edits once, then compose its corrections into proposals for more than two million possible wheels. Train on one restoration per wheel and test on two. Compare against direct elastic estimates and a fitted coefficient for every pair. Report the costs of obtaining the interactions, rejecting invalid drawings, solving shortlisted candidates and evaluating the selected designs separately.
 
+In [Five Brake Design](docs/five-brake-design.md), require the same start to work at all five brakes. Ask the designer to choose two tooth shapes on a fixed-mass rim. Hold out all completions of a question together, including rotations. Compare a single learned choice with exhaustive search in a separate repeating-wheel challenge and verify both with direct measurements.
+
 In [Cold Ring](docs/cold-ring.md), treat a completed and published evaluation as training history for a new design search. Exclude all previous orientations, preserve every resulting decision and verify the selected drawings in direct contact calculations. Never score that fit as a new blind entry on its own source panels.
 
 In [Evolving Paths](docs/evolving-paths.md), recompute the editable surface after each chain exchange and insist on changing at least one carbon beyond every original edit. Test whether this freedom improves the worst load at fixed composition. Separate the search that creates the candidates from the GPT-OSS forecasts that choose a finalist. Give every ticket a full load test.

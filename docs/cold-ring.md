@@ -93,3 +93,5 @@ done
 ```
 
 On a checkout without the two final reports, use `record` before `verify`. Use `check` on its own to replay the decisions, the earlier torque references and the saved trajectories.
+
+[Five Brake Design](five-brake-design.md) excludes the rotation classes in this entire screen from both random panels. It asks which two tooth changes to make when every start must survive five load settings.
