@@ -1,0 +1,157 @@
+{
+  "version": "brake-players-1",
+  "question": "Can a GPT-OSS-120B policy learn to choose two cuts that improve useful work over the five-brake grid?",
+  "sources": {
+    "configs/five-brake-design.json": "88e38c32909588462cb477232395b84e634227105076731ef29aa8575a393a27",
+    "src/atompile/brake_design.py": "c451446024d4fd4c6acb532fc01e72f29cb040e6cd8c8f3b83d85c2ed2998976",
+    "src/atompile/brake_scores.py": "0a1a0ce6aa9d4abb413fd6e4c02f3f05917a352cdaf90c8e28a19e3b5a2f5ab2",
+    "reports/brake-controls.json": "c4edb795d9f3fe1cae18224a96552e5f0e81873b2189280c541db7658cae0936",
+    "reports/brake-controls.json.gz": "186bc9c7090096505f5541ffbeb445c3ee3747ed5422c10031c3d4c6768d059d",
+    "src/nanollm/workshop/brake_trials.py": "f40fd83b39e6baf184ca9e87d4ec814bdde6a1acb33f336a2bccde701c51f143",
+    "scripts/workshop/brake_trials.py": "29279a09ee12ec0e81ae747d33c07e173a19d941b637ac8e83258ddcbdeddaac",
+    "configs/models.json": "14db95c0dc7a8b51d010f8601834f6312de1b5b4d639cef9a1dc8b85dfc9080d",
+    "configs/shims.json": "2f7f87a321a5e917a87ce7e88967a383e695eef37df66ba8ebefff3eebafeb15",
+    "src/atompile/inspection_training.py": "bc5d3826721b53e5e9644c439651eadd96766d8e079a40fcbdc45a1f9017b971",
+    "src/nanollm/workshop/shim_prefix.py": "75d8ad834fa88aaa4042a96d7393af26e6acecd538643560c22537ba9fee70dd",
+    "src/nanollm/workshop/shim_fit.py": "72490dcf18a7b2803eac03f9edbbe686954a49fc939686cdc4abba2c56bfee83",
+    "src/nanollm/workshop/inspection_fit.py": "869d1249f2fb8388e3f2802f6bdc00f276880d8ad50249310c9b7ef610570e3f",
+    "src/nanollm/workshop/rebuild_fit.py": "ead2fcdc082ac83fda2e6d85450173701cd27fcffbeddaa43368d6c377b967ef",
+    "src/nanollm/workshop/drive_fit.py": "d0911ca80e169e2e7490c5b6f67d294956609fe6be3dfc9e9163523d74f9db03",
+    "src/nanollm/workshop/blocks.py": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+    "src/nanollm/workshop/cache.py": "7690e6085c6ced9921dbc5046588c5aeb670aea4191f40f915e938e3ab83b3a9",
+    "src/nanollm/posttrain/backbone.py": "6bb791bb06ba2880eaeb5543a7b4a08d9093f344e8595bf73c3a5ec66d0394f6",
+    "src/nanollm/posttrain/text.py": "23a69816a72ab487438647e07a48c5d82860d57dd40dce6e121406c05b5dd4a4",
+    "src/nanollm/rival/league.py": "6808fa6dff31fb1a376def8da2b3478e25116f13867f331269d003186a87835f"
+  },
+  "model": "openai/gpt-oss-120b",
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "protocol": "88e38c32909588462cb477232395b84e634227105076731ef29aa8575a393a27",
+  "tasks": {
+    "train": 1920,
+    "test": 480,
+    "repeat": 120,
+    "choices": 16,
+    "openings": 16,
+    "score_denominator": 8000000
+  },
+  "encoding": {
+    "question": "Design a 16-tooth carbon gear. Given rim {rim}, fill X at site {x:02d} and Y at site {y:02d}. Each cut is 0 to 3. Maximize uniform work per input over 128 starts. Score zero for any start that fails one of five brake settings.\nEach option shows XY and both new triples. The rival tests the opening after @, with 4 and 5 marking X and Y in that triple. Rate 1 to select, 0 to skip.",
+    "marker": " {code}:{left}/{right}@{j:02d}:{open}=",
+    "codes": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "10",
+      "11",
+      "12",
+      "13",
+      "20",
+      "21",
+      "22",
+      "23",
+      "30",
+      "31",
+      "32",
+      "33"
+    ],
+    "order": "Assign the 16 ordered pairs to successive markers. The same markers index physical openings 0 through 15 for the rival. Triples are cyclic left, center, right. Use completed triples for X and Y. The rival's triple uses 4 at X and 5 at Y.",
+    "words": "ABCDEF01234567",
+    "used": 376,
+    "width": 384,
+    "micro": 4,
+    "prefix": 200,
+    "stride": 11,
+    "parts": {
+      "train": [
+        384,
+        384,
+        384,
+        384,
+        384
+      ],
+      "test": [
+        240,
+        240
+      ],
+      "repeat": [
+        120
+      ]
+    },
+    "final_batch": 16,
+    "last_repeat": 8
+  },
+  "adapter": {
+    "layer": 35,
+    "targets": [
+      "q",
+      "k",
+      "v",
+      "o"
+    ],
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0
+  },
+  "optimizer": {
+    "seeds": [
+      27010171,
+      27010172,
+      27010173
+    ],
+    "batch": 16,
+    "clip": 1,
+    "supervised_epochs": 6,
+    "game_epochs": 4,
+    "supervised_lr": 0.00015,
+    "game_lr": 0.00005,
+    "tester_lr": 0.00005,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-8,
+    "weight_decay": 0.01,
+    "designer_kl": 0.004,
+    "tester_kl": 0.008
+  },
+  "stages": [
+    "supervised",
+    "fixed",
+    "league"
+  ],
+  "roles": [
+    "designer",
+    "inspector"
+  ],
+  "policies": "Evaluate logits of the next digits 0 and 1. Subtract the base margin in the identical group for either adapter. Use softmax over 16 resulting log odds differences. For the unmodified model compare its raw margins across markers. For ensembles take the arithmetic mean of probabilities across the three seeds. Round to 12 decimal places with ties to even before choosing. Break ties by the earliest marker.",
+  "game": {
+    "designer_temperature": 0.008,
+    "inspector_temperature": 0.045,
+    "designer_live": 0.25,
+    "inspector_live": 0.75,
+    "multiplier": 20,
+    "teacher": "At each action and opening let U be the sum of the eight integer rewards divided by 8000000. Let R be the maximum U for that opening minus U. Fit the designer to softmax of mean U over openings divided by its temperature. Fit the inspector to softmax of mean R over designs divided by its temperature.",
+    "play": "Branch twice from each supervised pair with fresh optimizers and identical batches. The designer maximizes expected U against 75 percent uniform and 25 percent opponent. The inspector maximizes expected R against 25 percent uniform and 75 percent opponent. Subtract the KL from each policy to its own supervised policy times its penalty. Maximize with exact categorical policy gradients, multiplying the regularized returns by 20. Stop gradients through the opponent.",
+    "opponents": "Fixed uses the frozen supervised opponents. League uses both current players before either optimizer step. Both branches use the same frozen supervised reference calculated in the original full groups for the KL."
+  },
+  "controls": {
+    "ridge": 16,
+    "constant": "Maximize total training credit per code, with smaller code winning ties.",
+    "position": "Use the training totals for that specific pair of holes.",
+    "local": "Regress training credit on counts of the 64 ordered cyclic triples. Center both features and responses within each group of 16 actions. Use ridge penalty 16 on squared coefficients and round coefficients to one millionth of a credit unit. Smaller codes win ties. Also compare 00, uniform expectation and the best possible choice."
+  },
+  "metrics": {
+    "primary": "Mean score of the greedy self-play ensemble minus the greedy supervised ensemble on 480 random drawings. Retain all drawings including ties. Resample the four drawings with replacement within each of the 120 site pairs, keeping all methods paired. Report percentile sensitivity bounds and wins, ties and losses.",
+    "draws": 20000,
+    "seed": 27010174,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "secondary": "For each actor report mean score, robust starts, oracle gap, rank and ties for best. For inspectors report the regret they find against each ensemble. Report the repeating-rim panel descriptively and never pool it with the primary test.",
+    "branch": "Choose a learned nonzero repeating-wheel entry by the registered probability rule before seeing the grades for either evaluation panel. Keep the exhaustive search separate."
+  },
+  "repeat": "Two traversals of all evaluation groups in opposite group and model order. Keep rows within production groups fixed and require identical unrounded scores, hidden state digests and ballots. Re-read training digests in the original groups and check every saved adapter against its recorded logits.",
+  "limit": "All training choices use training data alone. Keep the three seeds, final epochs, original groups and marker inputs. Run new test simulations only after the ballots are public. Record any numerical failure or protocol correction before reuse."
+}

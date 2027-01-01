@@ -1,0 +1,50 @@
+# A designer and an inspector for a gear under five loads
+
+The [designer](five-brake-design.md) completes a drawing with two missing teeth. A second player chooses which of 16 openings to challenge. Both are adapters on GPT-OSS-120B. The [protocol](../configs/brake-players.json) keeps the questions, inputs, amount of training and endpoints fixed across three seeds. The test compares designs chosen from the drawing alone.
+
+## What does the model see?
+
+For a wheel with missing cuts at sites 0 and 1, the rendered question starts with this text. The numbers are zero-based.
+
+```text
+Design a 16-tooth carbon gear. Given rim X Y 0 0 0 0 0 0 0 0 0 0 0 0 0 0, fill X at site 00 and Y at site 01. Each cut is 0 to 3. Maximize uniform work per input over 128 starts. Score zero for any start that fails one of five brake settings.
+Each option shows XY and both new triples. The rival tests the opening after @, with 4 and 5 marking X and Y in that triple. Rate 1 to select, 0 to skip.
+```
+
+Then come 16 markers. The first two are ` 00:000/000@00:045=` and ` 01:001/010@01:450=`. If the designer chooses the second answer, the new rim is `0100000000000000`. If the inspector chooses that marker, it tests opening 1, whichever design the first player chooses. The three digits after each site show its left neighbor, itself and its right neighbor. For a proposed action, update both cuts before reading the triples. The opening sees the original blanks.
+
+The [encoder](../src/nanollm/workshop/brake_tokens.py) checks the digit boundary after every marker. Each context has 376 tokens plus eight padding positions. Read the next-token logits for 0 and 1 at each equals sign. No answer or score enters the prompt. Each player gets a different set of low-rank updates to the attention projections in the last decoder block. All earlier layers and the vocabulary projection stay fixed.
+
+For each marker compute the logit for 1 minus the logit for 0. Subtract the same difference from the unmodified model **on exactly the same batch**. Apply softmax to the resulting 16 values. A zero adapter therefore starts uniform. Separately, the unmodified model competes using its raw logit differences. The three-seed policy averages probabilities before choosing its highest-rated marker.
+
+## What is the inspector trying to find?
+
+An impossible opening gives the designer zero regardless of its choice. Pointing at it teaches the designer nothing. Instead the inspector earns the difference between the best feasible result at its opening and the result of the actual proposal.
+
+For each question, [recover](../src/atompile/brake_tasks.py) a 16 by 16 table from the training launches. Each row is one possible answer, each column one opening. A cell is the mean reward over eight starts. One start earns credit only after passing all five brakes. In a second table subtract each cell from the maximum in that column. This gives avoidable loss, also called regret.
+
+1. **Supervised learning.** Use six passes through the 1,920 drawings. The designer learns a distribution favoring high mean scores over openings. The inspector learns one favoring high mean regret over actions. The two target distributions use softmax temperatures of 0.008 and 0.045, respectively.
+2. **Fixed opponents.** Restore both supervised players. Give each four more passes against the other player's frozen supervised distribution. Both policies can train, but neither sees the other's updates.
+3. **Self-play.** Restore the same supervised players and use the same four passes in the same order. Now both face their current opponent before either updates. Both branches start fresh AdamW optimizers.
+
+In both branches the designer faces uniform openings 75% of the time and the opponent's distribution 25%. The inspector faces uniform actions 25% of the time and the opponent's distribution 75%. The [training code](../src/nanollm/workshop/brake_game.py) computes the exact expected rewards under those mixtures, with a separate policy gradient for each player. This is a finite game with a precomputed simulation table. Each branch penalizes movement from the supervised distribution with a KL penalty of 0.004 for the designer and 0.008 for the inspector. Multiply each regularized objective by 20 before calculating gradients. The [independent reader](../src/atompile/brake_review.py) calculates the derivative with respect to every digit logit directly.
+
+## What would self-play add?
+
+Use each designer's highest-probability answer on 480 new random questions and compute its mean score over **uniform** openings. The primary result is the difference between the self-play and supervised ensembles. The fixed-opponent branch tests whether additional updates alone could explain an improvement. Report wins, ties and losses. For a sensitivity interval resample the four questions within each pair of tooth positions 20,000 times, keeping each question's methods together. Shared physics and shared parent geometry limit extrapolation.
+
+Additional controls choose 00, the best training answer overall, the best answer for the two positions or an answer from a fitted local rule. For that rule count occurrences of each of the 64 three-tooth sequences around the rim. Subtract the within-question means of the counts and the credits, then fit a least-squares model with ridge penalty 16. The last two references average the 16 actions uniformly or pick the best answer with hindsight. Report the 120 questions around the repeating gear separately.
+
+## Reproducibility
+
+The prefix sees groups of four. Five groups of 384 training contexts, two of 240 test contexts and one of 120 repeating contexts fix the outer order. The final layer sees batches of 16. The final repeating batch has eight. Reverse group order and player order for the second evaluation, keeping the examples together inside every group. Require identical unrounded logits. [First Miss](first-miss.md#why-preserve-the-groups) illustrates why changing group membership would test something different.
+
+The [training matrix](../src/atompile/brake_tasks.py) uses little-endian unsigned 32-bit integers in question, action and opening order. Divide each value by 8,000,000 to obtain a payoff. The base64 data cover training only. Set `DESIGN` and `TRAINING` to the SHA-256 digests of `reports/brake-drawings.json` and `reports/brake-training.json`. The tokenizer is from the pinned checkpoint. Verify the tokens and controls separately.
+
+```sh
+prepare=scripts/workshop/brake_tokens.py
+python "$prepare" retokenize --design "$DESIGN"
+python "$prepare" rebuild --design "$DESIGN" --training "$TRAINING"
+```
+
+On fresh output paths use `tokens` and `tasks` before the two verification steps. All three panels use the same grammar. The [data contract](../src/atompile/brake_players.py) identifies each source, the step counts and the deterministic schedule.

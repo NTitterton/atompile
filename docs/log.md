@@ -6399,3 +6399,7 @@ The [two-tooth protocol](five-brake-design.md) requires efficient motion on the 
 ## 2027-01-01 · Five Brake Design · batch and response checks
 
 On the Spark, three and six workers each reproduced the six control wheels in both directions. Every pass matched the reference digest for all 3,840 launches. The [batch runner](five-brake-design.md#make-the-three-panels) requires both evaluation ballots before starting either evaluation panel. There were 44 passing checks and two pending the Cold Ring results or new drawings.
+
+## 2027-01-01 · Five Brake Design · two-player protocol
+
+The [training design](brake-players.md) fixes three seeds, two branches from each supervised checkpoint and a paired test against the supervised ensemble. The opening inspector earns avoidable loss. The Spark checked all 16 markers against the pinned GPT-OSS tokenizer on synthetic questions. All 56 available checks passed, including independent gradients for the two roles and all training stages. Three checks await the drawings, tokens or training table. No new training or evaluation labels were used.
