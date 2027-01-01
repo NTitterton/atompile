@@ -6451,3 +6451,7 @@ The CPU reader rebuilt the reference driver and follower with the same atom and 
 ## 2027-01-01 · Every restored wheel failed in both directions across sectors 2 and 6
 
 The two traversals agreed on all 204 states. AIREBO resolved all 96 loads. Of those, 67 passed, 28 twisted too far but returned and one also failed to return. Self-play achieved six of eight, tying the local rule. Of the eight wheels with six passes, the supervised choice had the smallest maximum twist. All 96 focused tests passed on the Spark.
+
+## 2027-01-01 · Register the Restored Paths entry before the drive test
+
+Among 12 candidates at 121,998.151 Da, `restore-09-10-15-17-19-44` led the signed test ranking with 6 of eight directions passing. It returned on release in all eight cases. Two twists exceeded the upper limit. It remains in the motion comparison but cannot earn a joint pass.

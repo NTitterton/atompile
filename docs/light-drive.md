@@ -65,3 +65,11 @@ Use the same procedure for `restored`, `paired`, `bridges` and `evolved`. To aud
 ```sh
 python "$run" replay --baseline "$COMMON" --reports "$CUTS" "$RESTORED" "$PAIRED" "$BRIDGES" "$EVOLVED" --sha256 "$FINAL"
 ```
+
+## Selected gears
+
+Each row links to the ranked drawings and the selected gear’s carbon sites. A negative margin means that at least one signed twist exceeded the allowed band. The results for motion follow the selection.
+
+| Source | Candidates | Selected gear | Static passes | Smallest margin in millidegrees |
+| --- | ---: | --- | ---: | ---: |
+| [Restored Paths](../reports/light-drive-restored-choice.json) | 12 | `restore-09-10-15-17-19-44` | 6/8 | −0.45347 |
