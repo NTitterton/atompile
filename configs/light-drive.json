@@ -1,0 +1,98 @@
+{
+  "version": "light-drive-1",
+  "panels": [
+    "cuts",
+    "restored",
+    "paired",
+    "bridges",
+    "evolved"
+  ],
+  "limits": {
+    "mass_mDa": 121998151,
+    "torque_pN_nm": 1070,
+    "range_mdeg": [
+      20,
+      40
+    ],
+    "signs": [
+      "04+",
+      "04-",
+      "15+",
+      "15-",
+      "26+",
+      "26-",
+      "37+",
+      "37-"
+    ]
+  },
+  "entries": {
+    "cuts": 83,
+    "restored": 12,
+    "paired": 16,
+    "bridges": [
+      1,
+      10
+    ],
+    "evolved": [
+      1,
+      24
+    ]
+  },
+  "priority": [
+    "most_passes",
+    "most_returns",
+    "most_valid",
+    "largest_min_margin_if_all_valid",
+    "lowest_carbon_sha256"
+  ],
+  "launch": {
+    "parent": "both-34-042",
+    "arm": "chosen",
+    "mount": 9,
+    "span_A": 80.5,
+    "axial_A": -5.75,
+    "drive": "every2",
+    "windows": 3,
+    "ps": 672,
+    "steps_fs": [
+      5,
+      1.25
+    ],
+    "positions": 16,
+    "signs": 2
+  },
+  "primary": "any_of_five_with_eight_static_and_32_paired_launch_passes",
+  "rank": "greatest_lower_mean_torque_on_worst_start_among_joint_passes",
+  "sources": {
+    "configs/all-cuts.json": "0758b2cfe4a2089c50137323eeda98af48c2ffae0aa3bf3356256d4a7d75bb70",
+    "configs/restored-paths.json": "709b4997fc610247b0fb1779b2b0433fb26cb2b093146dfbbc783f2d46be1688",
+    "configs/paired-supports.json": "2333f92f12b1dd532c0b087cd5a8b53dd08d0712b7d3cbf977541c5a4fe98a54",
+    "configs/two-bridges.json": "52487a5e0acfa4296f8029affe2bd96bcd06d1b725c10914d207cd0867f8d410",
+    "configs/evolving-paths.json": "fce9e40cb4af876092e769c20dc2f41151ab815f3736d5ff15a426f035d256bc",
+    "configs/common-drive.json": "559a5d95c638b7039147ed65c728d21f32e7abed31c3e0964d7ed8c1945b4726",
+    "scripts/workshop/all_cuts.py": "c1e1c58a68cf5c48e0aaec331e888cfe079fb66033a5ce3388c4ec5e50c03c04",
+    "reports/all-cuts-ranks.json": "7fcbc2d3bfda79000a6e20131112d291591b395b5712df09d58a0cc12f5f27b4",
+    "scripts/workshop/restore_loads.py": "040c5424196fc09ce842ffd66e285e5c28df7eea60166d2a64f436ba92dfe4ed",
+    "reports/restored-paths-choices.json": "85ff27db4fc57d110922a03556e14f9ea55fb4c76681429df541ce70eb6510eb",
+    "scripts/workshop/support_forces.py": "63fb3586588ca40072c63d2851628fcc1bffc43da4d1525248988e4d858f3a20",
+    "reports/support-choices.json": "eacb2974fbcc29f771734aecd6cd7a69e418060f22c4db00b8ade0ea2fd24c29",
+    "scripts/workshop/bridge_forces.py": "c7b2592ff9f37051d3763ce7115b3b7d1d6a9e488f830b0eab49a834a727bedb",
+    "reports/bridge-choices.json": "3c2ccc051acf8475b3af12e373f889be4c85c92d7d208aecde13e003c4d284e2",
+    "scripts/workshop/evolved_loads.py": "687b8833f4e4c128385460d2078f481a35780100e6e02c03089f5344ec8a53a6",
+    "reports/evolving-roots.json": "9a150307c5d9850c7283d58e3854fb49a8280c5acc3f1456a060a298eb592af0",
+    "reports/common-drive-mounts.json": "ae0df81acdfdbf331b2f38bbdae7c53dd8479af8dd4500d9a53385a7ca3a1197",
+    "reports/four-cuts.json": "467247d0fab2779095a635b64e25e5b7790c8af34e4163d93c2cd47a2e5cb918",
+    "reports/four-cuts-list.json": "868fd94e286ace94004283196531c07b7baaca5e5d4b70a340da84c4cda3595f",
+    "reports/trim-exchange.json": "e38387a55dc30857dc37c1edd7a01cd469f2289c80e181134f2c0b1f9e1a9f91",
+    "reports/drive-prefixes.json": "8e260ff1f3e53f97b1b74c38f83b549ad839e06c6dfa5bf2b845e6f1e8bfd6b6",
+    "scripts/workshop/common_drive.py": "734fc675182b3dcef233a5c6a3e1ce1b3567c046fffe75b597e5892d1f9441dd",
+    "scripts/workshop/drive_verified.py": "84f449f2c7de64dce180ec58321a21fcf296ab4816f52fa2b578ee917eb57cc2",
+    "scripts/workshop/drive_confirmation.py": "3a2245c933437bb832a4ac01819fff19c853f2856fe4bd6cc58b3089251c49d5",
+    "src/atompile/common_drive.py": "b4525ea1aac9e781e746a114c12d50c53c9bb46233da2ad2e393d77d3eb73209",
+    "src/atompile/drive_balance.py": "33931402ff81bacc9286ccbc710132e9ae34833322c7f0e799543e24b58cf5ec",
+    "src/atompile/miss_results.py": "b39731cf82f9dc913dc7d8a159fe240408284e215a2dc5531e01783002f9c45e",
+    "src/atompile/eight_signs.py": "f887c3b32b0ce0253e2924d99606fe05359aa7ead3455d1b80255e8e2dc92e1d",
+    "src/nanollm/workshop/common_drive.py": "0b7890cfa6052255d42a83fec70375ea756e737d26460d0e574515e9a03d6dc8",
+    "src/nanollm/workshop/four_cuts.py": "86fd13f9845b3de18e6d4684c094e3fc8aad384140fde7dd0153f6f377355d9f"
+  }
+}

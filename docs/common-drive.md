@@ -143,3 +143,7 @@ for start, trial, signals, slots in shafts.records(db, "calibration"):
 ### Checks before publication
 
 The first export test caught a 16-bit limit on step counts. Both step columns now use 32 bits and have a test covering 1,612,800 steps. On the Spark the table conversion preserved all 48,397 atoms across five distinct parts and all 256 combinations of drawing, position, step and sign at the original placement. Rebuilding the rotor pairs from those columns reproduced the published startup records on Move 42 forward at position 2 with feedback and Ring 94 in reverse at position 7 with full torque. Both controls ran at 5 fs. The second continued through three intervals. These are development checks using earlier measured starts.
+
+## Can we take more mass out?
+
+[Light Drive](light-drive.md) keeps the Move 42 mount, the brake, both integration grids and all 32 signed starts. Each of five search methods supplies a 121,998.151 Da pair. For this comparison we also require each design to pass a separate flexible twist and unloading test.

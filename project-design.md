@@ -296,6 +296,8 @@ In [Two Bridges](docs/two-bridges.md), let GPT-OSS score pairs of edits once, th
 
 In [Evolving Paths](docs/evolving-paths.md), recompute the editable surface after each chain exchange and insist on changing at least one carbon beyond every original edit. Test whether this freedom improves the worst load at fixed composition. Separate the search that creates the candidates from the GPT-OSS forecasts that choose a finalist. Give every ticket a full load test.
 
+In [Light Drive](docs/light-drive.md), give the same brake to one 121,998.151 Da drawing from each search. Freeze each nominee after its static tests and before its first drive. Compare the lower delivered torque over both numerical grids and every signed start. Require both compliance and sustained motion from the same design. Keep the empirical results of the two simulations separate.
+
 In [First Miss](docs/first-miss.md), give a designer a different way to reduce cost. Can it tell us which direction to test first on each candidate? Freeze the orders, then replay them on the complete set of signed loads. Compare against the weakest spring margin, record every invalid attempt and keep all eight tests mandatory for a pass.
 
 ### How to compare current LLMs

@@ -6331,3 +6331,7 @@ All 17 rankings replayed across the 2,424,022 candidate programs. An independent
 ## 2027-01-01 · Two Bridges opens its independent sample
 
 The 768 equal-mass design questions and 3,072 single-wheel challenge questions use the same set of geometries. Neither prompt file includes the simultaneous response. The exports, saved player choices and tests on synthetic responses matched under the checkout, the released wheel and the AtomBench archive. The focused suite passed 60 cases with four outcome checks pending.
+
+## 2027-01-01 · Light Drive specifies when a wheel can qualify
+
+Five searches can supply one 121,998.151 Da design each. Freeze each choice after its static comparison but before running it on the brake. A qualifying drawing must pass all eight signed loads and all 32 matching starts at both steps. We rebuilt four earlier drawings, replayed four historical start traces, regraded all 1,248 calibration groups and checked 64 physical inputs on one known wheel. The Spark passed 181 tests with seven outcome checks pending. The new static panels were still running when we registered this rule.

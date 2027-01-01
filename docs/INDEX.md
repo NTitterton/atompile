@@ -43,6 +43,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | [First Miss](first-miss.md) | Which direction should you test first if a single failed load rules out the gear? Compare 35 schedules against complete scans. |
 | [Ranking all the cuts](all-cuts.md) | Test all 207 balanced wheels, including 196 that the first nominations missed. How much does a budget of four tests buy? |
 | [Taking four chains off the wheel](four-cuts.md) · [Try a cut](gallery-cuts.md) | Can the GPT-OSS designer keep all eight loads and releases below 122,000 Da? Compare four mass budgets and a spring solve of each proposed shape. |
+| [Light Drive](light-drive.md) | Compare five interiors with the same mass, teeth and mount. Ask which clear all eight bends and drive the brake from every start. |
 | [Evolving Paths](evolving-paths.md) | Look for new sites to move with every generation. Compare strain-guided and shuffled exchanges at fixed mass, then let the model nominate a wheel. |
 | [Two Bridges](two-bridges.md) | Choose six cuts and two restorations across three mass limits. Estimate how any two edits affect each other before solving a complete wheel. |
 | [Paired Supports](paired-supports.md) | Give the same four restoration sites to two damaged wheels. Can the designer adapt the repair to the cuts? |
