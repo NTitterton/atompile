@@ -79,6 +79,8 @@ Run [`predict_signs.py`](predict_signs.py) with the [checkout instructions](../.
 
 [Try the offline exercise](first-miss.html) or [save the file](https://raw.githubusercontent.com/NTitterton/atompile/main/examples/benchmark/first-miss.html). On miss-001 try moving 3–7 + ahead of 2–6 +. [The walkthrough](../../docs/first-miss.md#pick-the-first-test-on-a-wheel) explains how to edit and export a complete submission. This version contains no measured grades.
 
+[Replay the recorded tests](first-miss-measured.html) or [save the measured edition](https://raw.githubusercontent.com/NTitterton/atompile/main/examples/benchmark/first-miss-measured.html). Try [wheels 195, 112 and 139](../../docs/first-miss.md#check-a-test-order-against-the-actual-runs) to see where self-play costs an extra test, saves one, or cannot decide whether the gear works.
+
 Pick which signed load to test first on each gear. [Export 196 prompts and 88 historical examples](../../docs/first-miss.md#try-your-own-test-order) or [validate a schedule](first_miss.py) with the 1.0 AtomBench tools. Keep the orders separate from the nine-task comparison.
 
 ## Cut Walk

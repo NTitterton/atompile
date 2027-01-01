@@ -219,3 +219,21 @@ python scripts/check_miss_desk.py
 ```
 
 The [builder](../scripts/workshop/miss_desk.py) verifies the frozen orders, the carbon cuts, the local atom arrays, the applied fields and the [page receipt](../reports/miss-desk.json). The [browser test](../scripts/check_miss_desk.py) requires Playwright and Chromium. It compares every preset with the portable scorer. On the blind page it exercises a separate synthetic set of outcomes in memory, including a miss at the eighth attempt.
+
+## Check a test order against the actual runs
+
+Open the [measured exercise](../examples/benchmark/first-miss-measured.html) or [download the file](https://raw.githubusercontent.com/NTitterton/atompile/main/examples/benchmark/first-miss-measured.html). The drawings, prompts and 35 initial orders match the blind version. This copy also includes the outcomes. Keep it separate from the inputs for any player you want to evaluate.
+
+1. Choose **miss-195** with the spring margin. Press **Replay tests**. The first direction, 2–6 +, twists too far. Self-play spends one extra test here.
+2. Try **miss-112**. The first test passes for both schedules. Self-play now gets to the same decisive sign on its second test, ahead of the spring rule. Compare costs across all 196 wheels.
+3. On **miss-139**, turn on **Keep testing after an invalid result**. The unloaded reference did not converge. After all eight tests the correct status is **Open**. The switch changes how the measurements count and never changes the measurements.
+
+To verify the [recorded page](../reports/miss-desk-measured.json) and exercise both stopping rules, run the following from a source checkout.
+
+```sh
+export PYTHONPATH=.:src
+page=examples/benchmark/first-miss-measured.html
+python scripts/workshop/miss_desk.py --grade 51348ad212aeaec2be88577250c8725d4df6db7ae7c23e654d62bba2f1780b7f \
+    --page "$page" --receipt reports/miss-desk-measured.json
+python scripts/check_miss_desk.py --page "$page" --sha256 61b066e3cae89bbf5699d22e8247a32db65df33f8d590dd6656a8f59edbd83e0
+```

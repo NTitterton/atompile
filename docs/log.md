@@ -6651,3 +6651,7 @@ The [portable grader](first-miss.md#try-your-own-test-order) reproduces the same
 ## 2027-01-01 · Open the 207 balanced drawings and their load records
 
 An anonymous read of [Balanced Cuts](https://huggingface.co/datasets/nicktitterton/atompile/tree/balanced-cuts) recovered all drawings before opening the measurements. The 40-file package is 7,562,624 bytes. The source tables and signed choices replayed on the Spark. The separate GPU replay of the sign adapter archive is pending.
+
+## 2027-01-01 · Compare the two screening rules on every wheel
+
+The [measured First Miss exercise](first-miss.md#check-a-test-order-against-the-actual-runs) now includes every signed result. The Spark browser reproduced exports for all 35 schedules, checked both stopping rules across all 196 drawings for four policies and covered 23 widths. The focused suite passed 96 tests.
