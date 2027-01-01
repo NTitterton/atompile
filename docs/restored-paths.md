@@ -60,3 +60,22 @@ done
 ```
 
 The 20 removal markers must reproduce every original logit pair. The 77 restoration markers occupy a separate range. Restoration number 4 and removal number 4 refer to different paths and have separate scores. The [CPU scorer](../src/atompile/restore_players.py) restores the original numbering, adds six endpoint scores per design, and rounds the total times 100,000,000 with ties to even. The learned corrections have the same sign convention, scaling and rounding as [Four Cuts](four-cuts.md#ask-the-same-model-a-new-question). We retain the top 32 and a digest of the entire ordering for each method.
+
+## Check the physical test
+
+The [force runner](../scripts/workshop/restore_loads.py) first rebuilt the 11 earlier wheels and checked the 185 available states against their original measurements. It then relaxed drawing `four-09-10-15-19` again and repeated its eight signed tests and eight releases. All 17 states matched on the Spark. This checks the implementation on known geometry. Each new placement still has to earn its own result.
+
+For the new drawings, require the recorded carbon sites, hydrogen count and center shift. Check the driver, tooth surface, mass and dimensions before starting. Build the bodies again for the second pass. The [scorer](../src/atompile/restore_loads.py) keeps shared nominations together and counts one result at each distinct drawing, with the full voting record.
+
+```sh
+loads=scripts/workshop/restore_loads.py
+python "$loads" reference
+python "$loads" control --root runs/restore-loads
+# Set CHOICES to the SHA-256 of the recorded nominations
+for phase in inputs measure repeat verify
+do
+    python "$loads" "$phase" --root runs/restore-loads --choices "$CHOICES" --workers 2
+done
+```
+
+Use `record` before `verify` to create the reports in a fresh checkout. Use `check` to grade a published archive without LAMMPS. [Paired Supports](paired-supports.md) uses the same placements for a separate question about choosing a repair given the damage to a wheel.

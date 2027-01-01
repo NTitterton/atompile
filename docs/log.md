@@ -6063,3 +6063,7 @@ The self-play inspector puts an average 35.19% of its weight on the positive 3�
 ## 2027-01-01 · Can the tokenizer read every support choice?
 
 [Paired Supports](paired-supports.md#what-does-gpt-oss-read) uses a newline at the design marker after an equals sign merged with the response letter in preflight. All 16,000 legal continuations on 800 synthetic contexts matched, with the same token and position digests in reversed group order. The Spark tests passed 32 checks and skipped three awaiting real inputs.
+
+## 2027-01-01 · Check the test on a known wheel
+
+The restored gear runner recovered all 185 available states in the Four Cuts reference and repeated 17 of them from geometry through release on the Spark. All 17 matched. The simulator, audit and selection tests passed with 93 checks and three skips. The new load measurements wait for public choices.
