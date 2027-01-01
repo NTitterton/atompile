@@ -6135,3 +6135,7 @@ Two scans in opposite order on the Spark produced the sealed inventory. The ques
 ## 2027-01-01 · Make the repair and challenge tasks portable
 
 The checkout, the 1.0 wheel and the single-file AtomBench build produced identical question packets and mock scores on the Spark after locking 160 drawings. Each track offers 640 presentations. The public example needs no model runtime or spring labels. The focused tests passed 57 cases with three grades pending.
+
+## 2027-01-01 · Record all support prompt boundaries
+
+The Spark encoded 758,160 unpadded GPT-OSS tokens across both splits and reproduced all six groups in reverse order. Every answer extended its prompt by exactly one token. Thirty-five focused checks passed. Keep these counts separate from optimization steps and model decisions.

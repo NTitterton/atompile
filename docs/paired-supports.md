@@ -72,6 +72,8 @@ python scripts/workshop/support_tokens.py verify --questions "$QUESTIONS" \
     --training "$TRAINING" --checkpoints "$CHECKPOINTS"
 ```
 
+The [token receipt](../reports/support-tokens.json) holds six groups in total. Training contains 1,520 contexts in batches of 384, 384, 384 and 368. They use 533,520 unpadded tokens. Testing uses 640 contexts in two batches of 384 and 256 with 224,640 unpadded tokens. Every legal continuation at all five blanks kept its exact boundary on each pass. The 43,200 continuation checks per pass are tokenizer checks. There are 540 distinct menu IDs arranged in 270 matched pairs.
+
 ## Verify the game
 
 We can afford to score all 16 repair and load combinations on each menu. The [training code](../src/nanollm/workshop/support_game.py) adds the designer’s change in scores for A through D to `asinh(gain / 2000)`, where gain is in parts per million. For each repair the challenger starts with equal probabilities for all four diameters. The change in its digit scores adjusts that distribution. Both players use softmax.
