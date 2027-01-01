@@ -6487,3 +6487,7 @@ Of 128 signed tests, 60 passed. That includes all 25 inside the estimated band a
 ## 2027-01-01 · Register the Paired Supports entry before the drive test
 
 Among 16 candidates at 121,998.151 Da, `restore-00-03-04-10-15-41` led the signed test ranking with 4 of eight directions passing. This was the only candidate to recover safely on all eight tests. Four twists exceeded 40 millidegrees. The drive test still counts every start and this gear cannot earn a joint pass.
+
+## 2027-01-01 · Reconstruct the Support Repairs dataset before release
+
+The Spark rebuilt 34,319 programs, including 10,859 eligible wheels. It checked 1,280 rotated questions, 243,200 model readouts, 4,960 decisions and 224 signed force tests on 28 distinct wheels. Both archive audits matched. The 42 files occupy 5,970,988 bytes. The focused tests passed 178 checks with one awaiting the model replay.
