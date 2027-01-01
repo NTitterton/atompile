@@ -6123,3 +6123,7 @@ Registered the bridge spring screen, replay checks, independent set of 768 four-
 ## 2027-01-01 · Keep first proposals separate from refined ones
 
 The new runner checks fixture identity and assigns shared drawings to all nominating methods. A rehearsal compared both vacancy orders and fixture compatibility on six capped geometries spanning the three mass budgets, substituting the known parent stiffness for every eight-path response. Neither a new stiffness nor an AIREBO response was requested.
+
+## 2027-01-01 · Package geometry separately from spring outcomes
+
+The Support Repairs reader reconstructs eligible wheels from the two reference parts and records rejection reasons for other proposals. One rehearsal checked all 34,319 slots with synthetic verdicts and model scores through Parquet. A separate test matched the 97 registered edit paths to the base gear. The actual test labels remain sealed until the paired repair proposals are public.

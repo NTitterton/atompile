@@ -138,3 +138,43 @@ Use `record` before `verify` when creating the reports. Use `check` with the pub
 The [research design](../project-design.md#does-the-machine-change-the-models-choice) asks for a comparison with the best common repair. For a pair of wheels, sum their two margins at each of the four common sites and keep the highest sum. Compare this with the sum if each drawing could choose its own best site. Divide by two to express the difference per wheel. This gives the most that matching could buy if we knew all the answers. It is a hindsight comparison, separate from the submitted policies.
 
 Also count how often we could have brought both wheels within the twist limits and how often we could have done it at one common site. A tiny improvement in margin may make no difference to either pass.
+
+## Rebuild the repaired gears
+
+The table builder and reader are ready. The release needs both signed load studies and the graded model choices.
+
+**Use the smallest set that answers the question.** The [reader](../src/atompile/support_repairs.py) uses NumPy and PyArrow. The checks below need neither a simulator nor a model checkpoint. They use the current checkout.
+
+| Files | Use |
+| --- | --- |
+| `questions/repair` and `questions/challenge` | Four rotations per test layout for the two external tasks. No answers or carbon indices. |
+| `inputs/train` and `targets/train` | Join a training layout to its four restorations and four margins per choice by ID. |
+| `rotors`, `cuts`, `paths` and `programs`, all under `geometry` | Two indexed reference parts, the Move 42 cut recipe, 97 path definitions and 34,319 proposed edits. Only eligible edits have a final carbon digest. |
+| `springs/train` and `springs/test` | Join an eligible program to its four simultaneous spring responses by integer ID. A null stiffness differs from a rejected geometry. |
+| `nominations/search` | The 32 choices per method from [Restored Paths](restored-paths.md). The search may involve wheels in the holdout for this study. |
+| `readouts/test` and `decisions` | Reassemble 20 binary32 scores per physical presentation and player. Keep the site indices for repair distinct from the four possible diameter indices. |
+| `trials` and `loads` | Recheck the eight signed tests per wheel in each study. Identify an overlap by the same gear name and carbon digest. |
+| `plans/settings` | Original study reports, including answers. Keep these away from participants. |
+
+The training and test split for the repair task is by the presence of path 15 among the five cuts. **The full search includes held-out drawings.** Use only training inputs and training targets to learn on the matched task. Keep both sides and all rotations of a pair together. Within a program the first five indices address the 20 possible cuts. The last index addresses the separate list of 77 restorations.
+
+After publication, request the four geometry tables.
+
+```sh
+export PYTHONPATH=src
+python scripts/download_tables.py support-repairs --table rotors geometry \
+    --table cuts geometry --table paths geometry --table programs geometry
+```
+
+```python
+from atompile import support_repairs
+
+db = support_repairs.evidence()
+wheels = support_repairs.library(db)
+name = min(wheels.proposals)
+driver, follower = wheels.build(name)
+print(name, len(follower.numbers), follower.signature())
+print("Pair mass in Da", (driver.mass_mDa + follower.mass_mDa) / 1000)
+```
+
+Each part has `numbers`, `xyz` in ångströms and indexed `bonds`. They are separate parts in local coordinates. To reproduce results from a full copy, run `python scripts/download_experiments.py support-repairs` and then `support_repairs.replay(support_repairs.evidence("artifacts/experiments/support-repairs"))` in Python. This decodes the model scores, repeats both rankings, rebuilds the force-tested wheels and checks the recorded signed-load decisions.
