@@ -6059,3 +6059,7 @@ The self-play inspector puts an average 35.19% of its weight on the positive 3�
 ## 2027-01-01 · The same repairs on different bodies
 
 [Paired Supports](paired-supports.md) assigns 710 layouts to the training pool and all 192 with removal 15 to a separate pool. Geometry and a hash rule determine which pairs have enough repairs in common. We fixed a three-seed supervised and self-play comparison, controls, a within-pair decision swap and a later 16-wheel force check. Synthetic pairing on the full unfiltered set and 25 tests passed. Two tests await the real inventory. Neither forecasts nor test margins are available yet.
+
+## 2027-01-01 · Can the tokenizer read every support choice?
+
+[Paired Supports](paired-supports.md#what-does-gpt-oss-read) uses a newline at the design marker after an equals sign merged with the response letter in preflight. All 16,000 legal continuations on 800 synthetic contexts matched, with the same token and position digests in reversed group order. The Spark tests passed 32 checks and skipped three awaiting real inputs.

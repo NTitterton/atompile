@@ -45,3 +45,16 @@ Use the [Restored Paths inventory](restored-paths.md#reproduce-the-scan) from th
 export PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python scripts/workshop/paired_supports.py verify --inventory "$INVENTORY"
 ```
+
+## What does GPT-OSS read?
+
+The [encoder](../src/nanollm/workshop/support_prompts.py) gives mass in thousandths of a dalton, parent twists in millionths of a degree and an angle, radius, height, carbon count and estimated energy change for each path. Each path occupies ten tokens before the option label or newline. The original four diameters have codes 0–3. A single context has 351 used tokens and 33 padding tokens.
+
+A design query is followed by one blank direction query for each repair. No answer gets inserted between queries. We ask for the probabilities of A through D and of each digit 0 through 3 on the corresponding marker. For the letter query the final separator is a newline. An equals sign there merged with the answer letter during preflight. We require the token sequence with each answer appended to match the prefix plus that one token.
+
+In a fresh checkout with the question and training files, set `QUESTIONS` and `TRAINING` to their hashes. Use the original GPT-OSS checkpoint for tokenization. Run `record` once if creating a new receipt. Verification repeats the checks in reverse partition order.
+
+```sh
+python scripts/workshop/support_tokens.py verify --questions "$QUESTIONS" \
+    --training "$TRAINING" --checkpoints "$CHECKPOINTS"
+```
