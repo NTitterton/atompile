@@ -5933,3 +5933,7 @@ Move 42 kept eight passes, chain 15 still lacked a resolved positive 3–7 load 
 ## 2027-01-01 · Only thirteen protected wins survived with a common gain
 
 The Spark repeated 1,893,376 launches at 5 and 1.25 fs. Of the 152 self-play wins at 20 fs, thirteen kept all passes and recovered a common start at both finer steps. Another 39 edits qualified. The combined estimate scored 57 against 52. A second recount with sets agreed on all four methods. The two-draft direct comparison comes next.
+
+## 2027-01-01 · Check the inspector and designer before testing new edits
+
+The Spark trained three pairs per seed with supervision, fixed opponents and self-play. It spent 4,623 seconds in the training run. Two CPU passes reconstructed the objectives and score gradients over 122,880 training examples and 7,680 paired updates. The largest absolute discrepancies were below 7.2 × 10⁻¹⁵ and 7 × 10⁻¹⁸. Sixty-five tests passed. Seven await choices and new measurements.

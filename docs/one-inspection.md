@@ -154,6 +154,14 @@ inspect_audit verify
 
 Use separate empty directories for the weights and scores. The CPU preflight checks every token group. For a new fit, use `inspect_audit record` before `verify` in a checkout with no existing fit receipt. Training duration and hardware readings are part of each run's receipt. Verify a receipt against the run it describes. Keep new drawing measurements out of the training directories.
 
+### Did training follow the rules?
+
+The [training audit](../reports/inspection-fit.json) covers **7,680 paired updates** on the Spark. Each update used 16 of the 2,560 historical drafts. We visited those drafts 122,880 times across three seeds and three training stages. The run produced 18 distinct adapters, one per role, stage and seed.
+
+The CPU calculation reconstructed the objective terms to within 7.2 × 10⁻¹⁵ and the derivatives with respect to the output scores to within 7.0 × 10⁻¹⁸. It also checked that each fixed and self-play branch began with the same scores and used the same original references.
+
+In the last epoch, the self-play inspectors assigned a mean **26.56%** probability to catching a failure in their training mixture. For supervised training the corresponding mean was **21.91%**. The designer contributing half the proposals changes during training. Only a comparison on the same unseen proposals can tell us whether the inspectors improved.
+
 ## Seal the nominations
 
 The [CPU reader](../src/atompile/inspection_choices.py) masks out the 128-start report's original failures. It restricts the designer to the three alternatives at each of 16 teeth. A tester nominates a start separately for each proposal. When we combine the three training seeds, we average log probabilities for the same physical choice and break ties by the lowest legal index.
