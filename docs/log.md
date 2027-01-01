@@ -6035,3 +6035,7 @@ Four original nominations have the same 121,998.151 Da mass. [Compare](tested-to
 ## 2027-01-01 · Forecasts for the 196 remaining balanced gears
 
 The reverse traversal matched 238,336 raw scores. All 29 submissions round-tripped on the checkout, wheel and standalone AtomBench. The self-play and logistic forecasts cross 50% on opposite sides in 239 cases. The learned inspector puts its highest weight on 3–7 positive for 195 gears. These observations predate examination of any new force outcomes. The Spark passed 61 checks with two awaiting outcomes. [See the predictions](eight-signs.md#what-do-the-players-expect).
+
+## 2027-01-01 · When could a measurement change the first move?
+
+Published six probability tables and three rankings before reading the new force measurements. On 26 of the lightest 79 starting wheels, changing the hypothetical first report could change the first exchange. The other 53 take a fixed first step across all 256 reports. All 16 exercise and policy tests passed. [Try two examples](cut-walk.md#can-the-first-report-change-the-first-move).

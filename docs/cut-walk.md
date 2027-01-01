@@ -72,6 +72,39 @@ This heuristic can go wrong. The springs approximate angular response and cannot
 
 Four more strategies follow the original geometry prior, the original self-play ranking, the original spring ranking or the smallest estimated peak deflection. The exact uniform control chooses each available move with equal probability. This gives different probabilities to paths with different numbers of choices. For an upper bound we also find the best wheel reachable from each start if all the outcomes were known.
 
+### Can the first report change the first move?
+
+With the [forecasts frozen](../reports/cut-walk-forecasts.json), give the self-play policy every possible sequence of eight pass bits at the starting wheel. There are 256 sequences. We can do this exercise before reading any new measurements. A single possible response here means the player picks the same neighbor for every possible report.
+
+| Cuts | Starting wheels | Same first move for all reports | Two possible moves | Three | Four |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 5 | 2 | 2 | 1 | 0 |
+| 2 | 35 | 18 | 11 | 3 | 3 |
+| 3 | 77 | 43 | 26 | 8 | 0 |
+| 4 | 79 | 53 | 24 | 2 | 0 |
+
+On the lightest wheels the first choice can change on **26 of 79 starts**. The static and updating versions choose differently on 2,654 of the 20,224 hypothetical reports. These reports need not be equally likely or even physically possible. Later measurements can still change the second and third moves.
+
+Try one starting position with `PYTHONPATH=.:src` from the repository root.
+
+```python
+from collections import Counter
+from itertools import product
+from examples.benchmark import cut_walk
+from atompile import cut_policies
+
+board = cut_walk.catalog()
+tables = cut_walk.read("cut-walk-forecasts", "1cbedd264d8f1529e3c4e29094f8f5cad6e5f473dece849e9fa7d2cf4330a1e4")
+name = "four-02-05-10-19"
+counts = Counter()
+for report in product("01", repeat=8):
+    turn = cut_walk.turn(board, [name], ["".join(report)])
+    counts[cut_policies.choose(tables, "league-feedback", turn)] += 1
+print(counts)
+```
+
+The example chooses `four-02-10-18-19` for all 256 reports. Set `name` to `"four-04-08-10-15"` to see three possible next wheels. The player replaces path 8 with path 3 on 191 reports, 15 with 16 on 52, and 8 with 12 on 13.
+
 ## Give another model a turn
 
 From the checkout, use Python 3.11 or later and the standard library. The [exercise](../examples/benchmark/cut_walk.py) works with the released wheel or zipapp on `PYTHONPATH`. It needs the reports in the source tree.
@@ -108,7 +141,7 @@ The grader rejects repeated starts, unavailable moves, early stopping with moves
 
 ## Reproduce the registered comparison
 
-Use the project environment. The graph and code were fixed before reading any of the new force results. The next step is to fix the probability table before scoring.
+Use the project environment. The graph and code were fixed before reading any of the new force results. The six probability tables and three rankings were also published before scoring.
 
 ```sh
 export PYTHONPATH=.:src
