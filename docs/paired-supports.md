@@ -281,8 +281,29 @@ Ridge picked the best option as often as self-play but lost less margin on its m
 
 The self-play challenger found the weakest diameter on 493 of 640 repairs, up from 458 after supervision. Its choices matched the fixed-opponent challenger on every repair. Ridge found 535, a constant choice based on the training set found 412 and the original checkpoint found zero. The original checkpoint always selected 0–4. **Finding the limiting direction is distinct from making a better repair.**
 
-An independent calculation reproduced every signed minimum from the stiffness ratios, all player scores, the shared-site limits and the 10,000-resample interval. We still need the force-field check to interpret the predicted failures.
+An independent calculation reproduced every signed minimum from the stiffness ratios, all player scores, the shared-site limits and the 10,000-resample interval. The [force-field check](#did-any-repaired-wheel-pass-the-eight-force-tests) compares those predictions to individual signed loads.
 
 ### Replay the published choices
 
 The [portable reader](../examples/benchmark/restore_support.py) pins the questions, decisions and grades. On the Spark the checked-out source, 1.0.0 wheel and 1.0.0 standalone benchmark reproduced all 31 decision lists and their scores. The two paired-support events are now available for grading in the [nine-event runner](../examples/benchmark/README.md#run-the-nine-additional-tasks). A new model can use the identical prompts.
+
+## Did any repaired wheel pass the eight force tests?
+
+**None of the 16 did.** The four drawings each had at least one repair that passed four directions. No repair did better. In [the force-field results](../reports/support-forces.json), twelve repairs passed four of eight tests and four repairs passed three. These are all the options on the first two pairs. The other 78 pairs have spring estimates only.
+
+| Drawing | Path restored by self-play | Signed passes | Paths with the most passes |
+| --- | ---: | ---: | --- |
+| `test-000-0` | 69 | 3/8 | 0, 2, 41 |
+| `test-000-1` | 69 | 4/8 | All four |
+| `test-001-0` | 12 | 3/8 | 41 |
+| `test-001-1` | 12 | 4/8 | All four |
+
+Fifteen of 16 design rules, including the original checkpoint, ridge regression and all the trained designers, chose the sites shown here. The training mean chose 45 on both wheels of the second pair. Every rule therefore got the same totals of **14 passes, 26 safe returns and 31 valid loads out of 32**. Picking with hindsight would have given 16 passes. Site 41 alone would have done that on all four drawings.
+
+All the trained challengers exposed a failed sign on 16 of 16 repairs. A single diameter chosen by frequency in training and the ridge rule did as well. The original checkpoint exposed four. This is an easier question than finding the *weakest* diameter.
+
+### Where did the spring estimate miss?
+
+The spring estimate put 25 of the 128 signed directions inside the twist band. All 25 passed. A further **35 passed despite an out-of-band estimate**. There were 123 valid loads. Of those, 60 passed, 50 returned safely but twisted past 40 millidegrees and 13 missed the return test as well. Three unresolved and two stopped loads also counted as failures.
+
+The [raw record](../reports/support-forces.json.gz) has 268 measured states per traversal. Measurements repeated in reverse order on the same Spark. A separate calculation matched all 128 grades, the 16 designers’ results and the 15 challengers’ results from the public choices. This panel cannot distinguish training strategies for repair quality or establish how the gears would move. The [Light Drive comparison](light-drive.md) tests motion separately.

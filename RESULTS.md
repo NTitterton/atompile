@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**Changing the load model changed 35 individual answers.** On [16 repaired wheels](docs/paired-supports.md#did-any-repaired-wheel-pass-the-eight-force-tests), 25 of 128 signed tests fell inside the estimated twist band. The force-field calculation passed all 25 and another 35. No wheel passed all eight. Every design rule scored 14/32 on its own four choices.
+
 **Knowing where to restore carbon helped on 26 of 80 matched pairs.** The [self-play designers](docs/paired-supports.md#did-the-cuts-change-the-best-repair) and the mechanical rule picked exactly the same repairs. Both picked the best of four on 113 of 160 wheels. Ridge regression got the same number right and lost less margin on its mistakes. None of the 640 options met every estimated twist limit.
 
 **Which machine would you pick?** Try the [seven practice events](examples/benchmark/README.md#try-it-yourself) before you [review the answers](examples/benchmark/README.md#review-after-an-attempt). On the 48 questions about moving material inside a gear, self-play lifted the GPT-OSS score from 0.333 to **0.488**. A rule estimating the net gain scored **0.780**. On 96 launch forecasts, every GPT-OSS player always predicted failure and Inkling always predicted success. [Check the scores by event](docs/machine-practice.md#what-did-the-models-get-right) or [see what changed when the options moved](docs/practice-pairs.md#which-machines-did-the-models-prefer). These public questions include familiar machines.

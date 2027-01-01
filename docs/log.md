@@ -6479,3 +6479,7 @@ At 80.25 Å with a −5 Å axial offset, six of the 16 even starts passed every 
 ## 2027-01-01 · Check placement sensitivity without a solver
 
 The [reader](../examples/assembly/README.md#do-the-same-starts-work-nearby) checks 153 placements from the calibration report. Of 119 groups with center distance varied by ±0.25 Å, only three shared even one passing start. None of 96 complete rectangles shared one. The Spark reproduced the map, a single placement and all 2,448 rows with site packages disabled. The focused tests passed 86 checks with one awaiting the confirmation data.
+
+## 2027-01-01 · Compare the spring and force-field results on 16 repairs
+
+Of 128 signed tests, 60 passed. That includes all 25 inside the estimated band and 35 outside. [No gear passed more than four](paired-supports.md#did-any-repaired-wheel-pass-the-eight-force-tests). All 16 design policies scored 14 of 32 signed choices. The Spark reproduced 268 states in reverse order and passed all 177 checks. A separate grader matched the signed tests and both roles for all 31 policies.
