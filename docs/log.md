@@ -6715,3 +6715,7 @@ The Spark reproduced 1,024 continuous trajectories across two traversals. An ind
 ## 2027-01-01 · Nearby teeth improved both inspection rules
 
 Reused 401,408 launches from the first 32 drafts. Counting a regression only when it held at both shorter steps, ridge went from 654 to 689 detections with adjacent teeth and self-play from 616 to 692. Across all three settings their scores were 645 and 644 respectively.
+
+## 2027-01-01 · Moving one shaft recovered three reserved starts
+
+Move 42 passed three of 16 odd starts after calibration, all forward. Only three of the original six even successes held at both steps. No opening passed at every alignment. On the Spark, both confirmation traversals reproduced all 384 trajectories including the 16 earlier calibration controls.

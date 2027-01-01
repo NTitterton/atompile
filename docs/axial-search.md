@@ -100,3 +100,22 @@ Across the entire grid, only three placements passed in both directions at even 
 | Four corners of a 0.25 Å by 1 Å rectangle | 96 | 0 | 0 |
 
 [Check the map or export the 2,448 starts](../examples/assembly/README.md#do-the-same-starts-work-nearby). These comparisons use the existing calibration measurements. A group counts only where all the required settings were sampled. Neighboring groups overlap. The result describes the sampled placements, with no interpolation or inference about an actual manufacturing tolerance. It does not change the choice for confirmation.
+
+## Did it work at the odd positions?
+
+**Move 42 passed three of the 16 reserved starts.** At 80.25 Å and −5 Å, forward motion from openings 3, 11 and 15 passed all three intervals at both timesteps. The earlier placement at 79.5 Å and −5.75 Å passed none. The change helped, but the target was all 16.
+
+Each step alone counted four successes at these odd openings, with three in common. The table includes the even openings as well. Each count is out of 32 launches in the [confirmation](../reports/axial-launch.json).
+
+| Gear | Setup error | 5 fs | 1.25 fs | Both steps | Openings passing at both steps |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Move 42 | 0° | 10 | 7 | 6 | 0, 2, 3, 11, 14, 15 |
+| Move 42 | −0.5° | 4 | 6 | 1 | 0 |
+| Move 42 | +0.5° | 4 | 6 | 3 | 1, 2, 13 |
+| Ring 94 | 0° | 0 | 0 | 0 | — |
+| Ring 94 | −0.5° | 2 | 0 | 0 | — |
+| Ring 94 | +0.5° | 1 | 1 | 0 | — |
+
+Every common pass was forward. **No start survived both timesteps at all three alignments.** Of the six even starts that guided selection, only 0, 2 and 14 remained at the shorter step. This placement cannot reliably launch the prepared pair under the tested changes. The [feedback experiment](common-drive.md#how-much-work-did-the-lighter-pairs-deliver) uses different seating and motor control.
+
+Both Spark traversals agreed on [384 launch records](../reports/axial-launch.json.gz), 387,072,000 integration steps per pass. Sixteen previous nominal trajectories matched. A second calculation applied the interval limits and recovered the passes, disagreements, and gains over the earlier spacing.
