@@ -48,3 +48,7 @@ In the report, `views.shuffled.crossed.rows` lists each inspector family first a
 For each presentation, read `matrix` by **designer** first and **inspector** second. There are 13 designers and 11 inspectors. Nine in each role are trained, two use the frozen model under ordinary or isolated attention, and two designer controls use the local rule or fill both holes with zero. The uniform reference here averages openings against **one chosen wheel**. The uniform regret column in [the original score](marker-order.md) averages candidate wheels at one chosen opening. They answer different questions.
 
 The `impossible` count comes from pass masks. An opening is impossible if all 16 choices miss all eight starts at that opening. A successful start with zero credited work is still a pass. `optimal_positive` counts only cases where the inspector finds the largest possible regret for the submitted design and this regret exceeds zero.
+
+## Try either role
+
+[Export the evaluation prompts](../examples/benchmark/README.md#try-cross-inspection) and submit one challenge or one design per question. You can validate the 480 answers before using any outcomes. The inspector submits a single physical opening for each drawing. That choice faces three separately trained designers. The registered comparison above excludes each inspector’s own family. A new player has no such pairing, so all three opponents count.

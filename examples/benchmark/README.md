@@ -401,3 +401,30 @@ python "$tool" check stated-rule/answers.jsonl
 ```
 
 The check validates all 1,536 responses per file. The primary comparison covers the 1,152 cases whose triples were absent from the examples. There are 384 further cases with triples seen in the examples.
+
+## Try cross-inspection
+
+Can you find a weakness in three designers with one challenge per drawing? The [cross-inspection exercise](cross_inspection.py) gives you 480 incomplete wheels. As inspector, choose an opening with a large gap between the proposed answer and the best possible repair at that opening. The designer chooses the repair privately. As designer, fill two missing teeth to maximize average credit over all 128 starts, including the failures.
+
+From the repository root, export one question file per role. These commands use the Python standard library and read only the incomplete drawings. The two example submissions always fill both holes with zero or challenge at the position of X.
+
+```sh
+export PYTHONPATH=src
+task=examples/benchmark/cross_inspection.py
+python "$task" export cross-questions
+python "$task" example inspector > challenges.jsonl
+python "$task" example designer > repairs.jsonl
+python "$task" validate inspector challenges.jsonl
+python "$task" validate designer repairs.jsonl
+```
+
+To create your own submission, send the `prompt` from each question to the player or give your program the 16-character `drawing`. Keep the ID and replace the example answer on each line. Supply exactly 480 answers per role you play. Keep the returned hashes before opening any results.
+
+| Role | Question file | Example answer line |
+| --- | --- | --- |
+| Inspector | `cross-questions/inspector.jsonl` | `{"id":"cross-inspector-0000","answer":9}` |
+| Designer | `cross-questions/designer.jsonl` | `{"id":"cross-designer-0000","answer":"02"}` |
+
+The inspector chooses one integer from 0 through 15. Its opening is the same against all three model families. The designer supplies a string with the digit for X first, then Y. The [comparison](../../docs/cross-inspection.md) uses previously unseen completions for these training runs. Anyone training on this public material should treat it as an exposed exercise.
+
+The score commands will open once the measured outcomes and all three teams are available.

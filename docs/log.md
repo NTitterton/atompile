@@ -7567,3 +7567,7 @@ The [Shaft Windows reader](mount-window.md#inspect-an-opening-across-spacings) k
 ## 2027-01-02 · Keep all six challenges on each drawing paired
 
 The [scorer](cross-inspection.md#reproduce-the-comparison) crosses 13 designers with 11 inspectors on each of three presentations. A synthetic test gave every inspector a perfect gain against its own designer and zero against the others. The pooled transfer score stayed at zero. A separate test cancelled two opposing effects before resampling. The Spark passed 64 tests with seven checks awaiting fitted players or measurements.
+
+## 2027-01-02 · Release the open drawings for both roles
+
+The [question exporter](../examples/benchmark/README.md#try-cross-inspection) reads only incomplete wheels. Standard Python on the Spark produced 480 inspector prompts and 480 designer prompts and validated both example files independently. It rejects swapped roles and duplicate or missing IDs. Scoring waits for the complete measurements and policies.
