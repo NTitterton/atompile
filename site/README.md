@@ -388,3 +388,18 @@ The drawings derive from [Diamond Machine Parts](https://github.com/mooreth/Diam
 ## Inspect a shaft tolerance
 
 Open [Split Paths](splits.html) at the winning wheel, then find **Which starts survive?** Each numbered cell compares the same start on its parent and on the split wheel across three shaft spacings. Choose the two original steps, the two finer steps, all three, or a single step. Choose a numbered cell to see the late speed, support force, closest contact or brake work in every interval. Full torque is an earlier control at two steps. The CSV contains one row per interval. The start verdict and mean credited work repeat on those rows. Count them once per launch.
+
+## Which teeth matter?
+
+Open [Six Teeth](six-teeth.html) in the checkout. The first wheel is the self-play finalist from [Eight Moves](eight-moves.html). Six of the 16 tip pairs differ from the repeating wheel.
+
+1. Turn off one site. **X** marks the last site you selected. **Y** marks the next site in the list. The camera looks inward at either tip. Switch between your wheel and the finalist without changing the opening. **Uniform** restores all six teeth to cut 0.
+2. Check the pattern of wins and losses. Each of the 16 columns is an opening. Read down the column in this order. First use a speed motor, then a torque motor. For each motor try rolling forward, rolling backward, starting forward from rest and starting in reverse from rest. Blue marks a pass by both wheels. Green adds a start, red loses one and gray means both failed.
+3. Choose an opening and select **Inspect**. Compare the ten underlying launches. A failed launch at either time step costs all credit for that start.
+4. Compare the average value of the edits across all 720 orders. Select a site to see its impact when added first or last. Choose an order and select a row to inspect the wheel at that point.
+
+Try the other three finalists. They have two changes each, so there are only two orders to compare. The four families together use [69 distinct wheels](../docs/restore-symmetry.md). Views and exports show atomic coordinates before seating. The selected opening sets the starting angle. Turning the camera leaves the exports alone.
+
+**All wheels** exports one row for each of the 76 family memberships. **Starts CSV** records the two wheels, both steps and all five pass bits. Blank energies indicate that the five loads did not all pass at that step. **Orders CSV** gives every transition in the selected family. A `rim-` prefix keeps the leading zeros in spreadsheets. Divide summed joint credit by 256,000,000 for the score.
+
+To rebuild, pass the SHA-256 of [the report](../reports/restore-symmetry.json) to `python -m scripts.workshop.gallery_six_teeth --verify --result "$SHA"` with the package installed. Run `python -m scripts.check_gallery_six_teeth` with Playwright and Chromium available to test the gallery archive with both renderers.

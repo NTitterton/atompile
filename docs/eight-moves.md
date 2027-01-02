@@ -217,3 +217,7 @@ These scores use interpolated fields. The direct contact test recomputes forces 
 ## Do the six cuts work together?
 
 We [tested every subset](restore-symmetry.md#which-changes-can-we-undo) of the self-play wheel. The five-edit alternative gained eight starts and gave up six. No strict subset matched the original work credit while retaining every previously successful start.
+
+## What did each tooth buy?
+
+[Restore one tooth at a time](../site/README.md#which-teeth-matter) on the selected wheel. [The study](restore-symmetry.md) checks all 64 combinations against the same 128 starting states.

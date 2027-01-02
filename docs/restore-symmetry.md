@@ -129,3 +129,7 @@ Adding the six edits separately to Uniform would suggest a total loss of 13 star
 | 15 | +2 | +2 | +1.317 |
 
 There was **no order** from Uniform to this finalist that avoided a drop in work or count at some step. A designer that only accepts a single change when both measures hold or improve would miss this particular path to a better gear. A search that can make two changes together has different options. The five-edit alternative `1010000000010101` is a discovery on these fields and still needs direct tests. We keep the original nominations.
+
+## Explore each combination
+
+The [Six Teeth viewer](../site/README.md#which-teeth-matter) replays the integer credit and pass masks from the 69 drawings. Compare a particular start, examine how the value of a site depends on earlier edits and export the geometry. The offline browser checks cover all 726 orders across the four finalists.

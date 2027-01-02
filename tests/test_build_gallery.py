@@ -58,7 +58,7 @@ def test_release(tmp_path, monkeypatch):
         assert z.read("repairs.js") == site.source("site/repairs.js")
         assert b'src="repairs.js"' in z.read("index.html")
         assert b"blob/v1.0.0/docs/trim-exchange.md" in z.read("index.html")
-        assert len(site.PAGES) == 41
+        assert len(site.PAGES) == 42
         assert b'href="returns.html"' in landing and b"released.js" not in landing
         assert b'href="mounts.html"' in landing and b"fixtures.js" not in landing
         assert b"mounts.html" in z.read("START.txt")
@@ -208,6 +208,26 @@ def test_release(tmp_path, monkeypatch):
         )
         assert b"teeth.js" not in whole and b"cut-trials.js" not in whole
         assert b"blob/v1.0.0/docs/eight-moves.md" in whole
+        assert b'href="six-teeth.html"' in landing
+        assert b'href="six-teeth.html"' in whole
+        assert b"six-teeth.html" in z.read("START.txt")
+        subsets = z.read("six-teeth.html")
+        assert b'href="eight-moves.html"' in subsets
+        assert b"blob/v1.0.0/docs/restore-symmetry.md" in subsets
+        assert b'src="teeth.js"' not in subsets and b"cut-trials.js" not in subsets
+        assert (
+            subsets.index(b"blanks.js")
+            < subsets.index(b"carve.js")
+            < subsets.index(b"tooth-camera.js")
+            < subsets.index(b"cut-credit.js")
+            < subsets.index(b"brake-record.js")
+            < subsets.index(b"tooth-records.js")
+            < subsets.index(b"tooth-effects.js")
+            < subsets.index(b"six-teeth.js")
+        )
+        for component in ("six-teeth.js", "six-teeth.css", "tooth-records.js", "tooth-effects.js"):
+            assert component.encode() not in landing + exercise + scored + whole
+            assert z.read(component) == site.source("site/" + component)
         for component in (
             "eight-records.js",
             "eight-frames.js",

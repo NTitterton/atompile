@@ -1,0 +1,186 @@
+/* Six Teeth. The gear view shares its camera and interaction styles with Two Cuts. */
+:root {--gain:#00694d;--loss:#ae3618;--mute:#657174;--pass:#3754c9;--dim:#d7dcd7;}
+#workshop {font-variant-numeric:tabular-nums;}
+#workshop a,.link {color:var(--blue-deep);text-decoration:underline;text-underline-offset:.2em;}
+#workshop button:disabled {opacity:.62;color:#636a6b;}
+#experiment .intro>p {max-width:42ch;}
+.intro h1 {font-size:clamp(3.5rem,6vw,6.35rem);line-height:.96;}
+#workshop .bar {border-bottom:1px solid var(--rule);justify-content:flex-start;}
+.record {margin-left:auto;}
+#coverage,.guideText,.caption,#cases,.startMenu,.link,#orderLabel,#open {font-size:.91rem;}
+#coverage,.small,.caption,.description,.grade span,#orderLabel,#key,#help,#caption {color:var(--soft);}
+#family {max-width:100%;}
+#family,.startMenu select,.orderMenu select {min-width:0;}
+.editArea,.twins {display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(1.8rem,4vw,4.5rem);}
+.editArea>*,.twins>* {min-width:0;}
+.editArea {margin:1.3rem 0 2.7rem;align-items:start;}
+.physical .studio {height:clamp(458px,39.8vw,645px);}
+.toolLine,.picks,.save,.link,.rowtop,.heading,.grade,.description,#key,#key span,#cases>div,
+.startMenu,.orderMenu,.startMenu label {display:flex;align-items:center;gap:.56rem;}
+.toolLine,.rowtop,.heading,.grade,.description,#cases>div,.startMenu {justify-content:space-between;}
+.link[hidden] {display:none;}
+.link svg,#inspect svg,#without svg {width:1.16em;height:1.16em;}
+#inspect svg,#without svg {transform:rotate(-90deg);}
+.toolLine,.rowtop,.startMenu,.orderMenu,.description,#key {flex-wrap:wrap;}
+.toolLine {font-size:.86rem;margin:.86rem 0 .67rem;}
+.picks button,.downloads button,.save {justify-content:center;padding:0 .73rem;border-radius:5px;
+  border:1px solid #afb9b7;line-height:1.16;font-size:.84rem;font-weight:550;}
+.save svg,.downloads svg {width:18px;height:18px;}
+.save:hover,.downloads button:hover,.picks button:hover:not(:disabled),.stepRow:hover:not(div),#bars button:hover {background:var(--wash);}
+.description,#help,#caption {font-size:.81rem;}
+#notice {color:var(--soft);padding-top:0;min-height:0;font: .77rem/1.6 var(--mono);overflow-wrap:anywhere;}
+#permalink {white-space:nowrap;}
+.heading h2 {font-size:clamp(1.92rem,3.22vw,3.6rem);}
+.heading h3 {font-size:1.15rem;}
+.guideText {margin:.4rem 0 .9rem;max-width:55ch;line-height:1.48;}
+#teeth {display:grid;grid-template-columns:repeat(var(--steps,6),minmax(0,1fr));gap:clamp(.28rem,.55vw,.63rem);}
+#teeth button {display:grid;place-content:center;justify-items:center;gap:4px;border:1px solid #b3bfbd;
+  border-radius:6px;min-height:70px;background:var(--paper2);}
+#teeth strong {color:inherit;font:550 1.16rem/1 var(--mono);}
+#teeth span {font-size:.76rem;color:var(--soft);}
+#teeth button[aria-pressed=true] {background:var(--blue);border-color:var(--blue);color:white;}
+#teeth button[aria-pressed=true] span {color:#f1f3ff;}
+#teeth button:hover {border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);}
+#teeth .current strong {text-decoration:underline;text-underline-offset:.14em;}
+.picks {margin-top:.55rem;flex-wrap:wrap;}
+.picks button {min-height:37px;font-weight:500;padding-inline:.6rem;}
+.picks button[aria-pressed=true] {border-color:var(--ink);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);}
+#status {margin:1.1rem 0 .75rem;border-block:1px solid var(--rule);padding:1rem 0 .8rem;}
+.grade {align-items:start;font-size:.875rem;}
+.grade>div {width:50%;display:grid;gap:.12rem;min-width:0;}
+.grade strong {font-size:clamp(1.85rem,2.75vw,3rem);font-weight:500;line-height:1.12;letter-spacing:-.049em;}
+.grade>div+div {border-left:1px solid var(--rule);padding-left:clamp(.85rem,1.6vw,2rem);}
+.grade span:last-child {font-size:.79rem;}
+#reason {margin-top:.7rem;font-size:.88rem;line-height:1.4;color:var(--ink);}
+.grade .up,#reason.up {color:var(--gain);}
+.grade .down,#reason.down,.down {color:var(--loss);}
+#map {display:grid;grid-template-columns:repeat(16,minmax(0,1fr));margin:.7rem 0 .5rem;gap:2px;}
+#map button {display:grid;gap:2px;font:500 .72rem/1 var(--mono);text-align:center;
+  padding:3px 2px 5px;border-radius:3px;border:1px solid transparent;color:var(--soft);}
+#map button[aria-pressed=true],#map button:hover {border-color:var(--ink);color:var(--ink);}
+#map button[aria-pressed=true] {box-shadow:0 0 0 .6px var(--ink);}
+#map button span:last-child {margin-top:.2rem;}
+.flag {display:grid;place-content:center;background:var(--dim);height:12px;border-radius:1.7px;
+  color:white;font:700 12px/12px var(--mono);}
+.flag.kept {background:var(--pass);}
+.flag.gain {background:var(--gain);}
+.flag.loss {background:var(--loss);}
+#key {font-size:.8rem;gap:6px 17px;margin-bottom:.36rem;}
+#key span {gap:.33rem;}
+#key i {width:12px;}
+.studyBlock {border-top:1px solid var(--rule);padding:2.3rem 0 2.8rem;}
+.rowtop {margin-bottom:1.5rem;}
+.rowtop h2 {margin-top:.58rem;}
+.prose h3 {margin-bottom:1rem;}
+.prose p {font-size:1rem;line-height:1.56;}
+.prose .small {font-size:.84rem;}
+.prose p+p,.prose .link,#loads,#cases,#trail,#bars,#cases+p,#trail+p,#bars+p {margin-top:.9rem;}
+.startMenu label {min-width:0;}
+#motor {min-width:12.85rem;}
+.caption {margin-top:1.1rem;}
+#loads>div,#cases>div,.stepRow,#bars button {min-height:46px;border-top:1px solid var(--rule);}
+#loads>div,.stepRow,#bars button {display:grid;align-items:center;width:100%;column-gap:4px;}
+#loads>div {grid-template-columns:minmax(128px,1.9fr) repeat(5,minmax(0,1fr));text-align:center;font-size:.85rem;}
+#loads>div>span:first-child,.stepRow span:first-child {text-align:left;}
+#loads .top,.stepRow:first-child {font-size:.77rem;min-height:35px;color:var(--soft);}
+#loads .ok,#loads .miss {font-size:1.15rem;font-weight:600;}
+#loads .ok {color:var(--gain);}
+#loads .miss {color:var(--loss);}
+#loads>div:nth-child(4) {border-top-color:var(--mute);}
+#bars button {grid-template-columns:minmax(62px,1fr) minmax(0,5fr) minmax(85px,1fr);text-align:left;padding:0 .45rem;
+  font-size:.88rem;min-height:53px;}
+#bars button span:last-child {text-align:right;font:.8rem var(--mono);}
+#bars button[aria-pressed=true],.stepRow[aria-pressed=true] {background:#e7ebfb;color:var(--blue-deep);}
+#bars .effectLine {position:relative;height:30px;display:block;}
+#bars .effectLine:before,.bounds,.pos,.neg,.bounds::before,.bounds::after {position:absolute;display:block;}
+#bars .effectLine:before {content:"";height:100%;width:1px;background:#49555b;left:50%;}
+.bounds {top:49%;height:2px;background:#788385;}
+.bounds::before,.bounds::after {content:"";height:11px;width:1px;top:-5px;background:#49555b;}
+.bounds::before {left:0;}
+.bounds::after {right:0;}
+.pos,.neg {top:25%;height:52%;background:var(--gain);}
+.neg {background:var(--loss);}
+#cases strong {font:500 .9rem var(--mono);text-align:right;}
+#cases>div {min-height:38px;}
+.orderMenu .drawing-jump {max-width:100%;}
+.orderMenu .drawing-jump select {min-width:0;min-height:44px;font-size:.9rem;max-width:100%;}
+.orderMenu button svg {width:18px;height:18px;}
+.stepRow {grid-template-columns:1.45fr .75fr .8fr 1.4fr;font-size:.9rem;text-align:right;padding-inline:.5rem;}
+#method h2 {margin:0;}
+@media(max-width:1160px){
+ .physical .studio {height:440px;}
+ .grade>div+div {padding-left:.8rem;}
+ #teeth button {min-height:65px;}
+ .toolLine button {font-size:.81rem;padding-inline:.59rem;}
+}
+@media(max-width:940px){
+ .editArea,.twins {grid-template-columns:minmax(0,1fr);gap:1.4rem;}
+ .editArea .controls {display:contents;}
+ .editArea {grid-template-areas:"title" "how" "teeth" "picks" "grades" "model" "title2" "chart" "key" "note";gap:0;}
+ .controls>.heading:first-child {grid-area:title;}
+ .controls>.heading:not(:first-child) {grid-area:title2;margin-top:1.5rem;}
+ .guideText {grid-area:how;max-width:58ch;}
+ #teeth {grid-area:teeth;}
+ .picks {grid-area:picks;}
+ #status {grid-area:grades;}
+ .physical {grid-area:model;}
+ #map {grid-area:chart;}
+ #key {grid-area:key;}
+ .controls>.small {grid-area:note;}
+ .physical .studio {height:clamp(380px,70vw,550px);}
+ .record {margin-left:0;}
+ .prose p {max-width:65ch;}
+}
+@media(max-width:620px){
+ .studyBlock {padding:1.7rem 0 2rem;}
+ .rowtop {margin-bottom:1.2rem;}
+ .record {margin-left:auto;}
+ #coverage {font-size:.8rem;}
+ .startMenu {gap:.6rem;}
+ .editArea {margin-top:.9rem;}
+ .toolLine {margin:.68rem 0;}
+ .heading h3 {font-size:1.04rem;}
+ #map {gap:1px;}
+ #map button {padding-inline:1px;}
+ .flag {height:11px;}
+ #bars button {padding-inline:.26rem;grid-template-columns:54px minmax(0,1fr) 75px;}
+ .grade strong {font-size:clamp(1.48rem,6vw,1.9rem);}
+ #key {gap:.35rem .72rem;}
+ #key span {gap:.28rem;}
+ #teeth button {min-height:58px;}
+ .toolLine button {font-size:.8rem;padding-inline:.52rem;}
+ .prose p {font-size:.94rem;}
+ .prose .small {font-size:.82rem;}
+ #loads>div {grid-template-columns:114px repeat(5,minmax(0,1fr));font-size:.76rem;column-gap:2px;}
+ #loads .top {font-size:.71rem;}
+}
+@media(max-width:432px){
+ #workshop .bar {gap:.47rem .72rem;}
+ #family {flex:1;}
+ .guideText {font-size:.87rem;}
+ .downloads {gap:.29rem;}
+ .toolLine button {font-size:.78rem;padding-inline:.43rem;}
+ .picks {gap:.36rem;}
+ .picks button {font-size:.785rem;padding-inline:.51rem;}
+ #teeth {gap:3px;}
+ #teeth span {font-size:.71rem;}
+ #reason {font-size:.82rem;}
+ .grade>div+div {padding-left:.64rem;}
+ .grade span:last-child {font-size:.74rem;}
+ #key i {width:10px;height:10px;}
+ #key {font-size:.735rem;gap:.36rem .5rem;}
+ #notice,#caption,#help {font-size:.705rem;}
+ .editArea {margin-bottom:1.7rem;}
+ #cases strong {font-size:.8rem;}
+}
+@media(max-width:370px){
+ #loads>div {grid-template-columns:78px repeat(5,minmax(0,1fr));font-size:.72rem;column-gap:1px;}
+ #loads .top {font-size:.65rem;}
+ #teeth button {min-height:54px;}
+ .downloads svg {display:none;}
+ .toolLine button {font-size:.735rem;padding-inline:.37rem;}
+ .picks button {padding-inline:.4rem;font-size:.75rem;}
+ #map button {font-size:.63rem;}
+ .grade span:last-child {font-size:.68rem;}
+ #key {gap:.3rem .75rem;}
+}

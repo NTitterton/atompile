@@ -71,6 +71,10 @@ ASSETS = (
     "site/eight-moves.js",
     "site/eight-frames.js",
     "site/eight-records.js",
+    "site/six-teeth.css",
+    "site/six-teeth.js",
+    "site/tooth-effects.js",
+    "site/tooth-records.js",
     "site/cut-steps.js",
     "site/fine-trials.js",
     "site/rim-order.css",
@@ -98,6 +102,7 @@ PAGES = (
     "site/two-cuts.html",
     "site/cut-results.html",
     "site/eight-moves.html",
+    "site/six-teeth.html",
     "site/brake-example.html",
     "site/cold-loads.html",
     "site/one-sweep.html",
@@ -192,6 +197,7 @@ or open a local JSON file from play_brakes.py. Compare all openings and
 check any start. The work credit always includes zeros for failures.
 Open the finer steps comparison to see where the winner switches on a drawing.
 Check both motors together or each on its own. Export all 480 comparisons.
+Open six-teeth.html to toggle edits and compare exactly which starts survive.
 Open eight-moves.html to compare eight designers across whole gears.
 Replay the edits, inspect each tooth and save CSV scores or XYZ atoms.
 Open the other AtomBench exercises under examples/benchmark/.

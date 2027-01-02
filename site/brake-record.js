@@ -111,5 +111,6 @@ window.brakeRecord=(()=>{
     }
     return {proposal,choices,panels};
   }
-  return {read};
+  // Six Teeth uses these same per-step records and joint-start rule.
+  return {read,decode,combine};
 })();

@@ -7643,3 +7643,7 @@ The best [Two Atoms repair](two-atoms.md#did-a-two-carbon-repair-work) reached 4
 ## 2027-01-02 · Release the complete set of 243 repair drawings
 
 [Gap Repairs](two-atoms.md#inspect-a-repaired-gear) covers 243 spring estimates and all 296 signed tests. The 37 measured designs missed the eight-load requirement. The archive records this outcome without a motor run. The Spark passed 69 checks with the conditional motion test skipped.
+
+## 2027-01-02 · Rebuild the finalist one site at a time
+
+The [Six Teeth viewer](../site/README.md#which-teeth-matter) derives the joint work score from the five brake masks and energy sums at each step. Both browser renderers reproduced 69 drawings, 726 orders and four independent geometry exports. Select any opening to see which start was gained or lost.
