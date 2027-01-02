@@ -7291,3 +7291,7 @@ Both offline renderers verified all 4,760 Split Paths visits, 3,072 Evolving Pat
 ## 2027-01-02 · Where a second split helped the spring estimate
 
 [The elastic calculation](second-split.md#which-springs-looked-promising) put all 16 finalists in the seven-carbon group inside the angular band. Both lighter groups remained above the ceiling. All 3,395 proposals and spring solves repeated on the Spark. Independently rebuilt the carbon sets, ancestry, rankings and margins. All 78 focused tests passed. The atomic force calculations have yet to run.
+
+## 2027-01-02 · The 48 finalists stay distinct
+
+[The 48 finalist inputs](second-split.md#check-the-model-choices) remained distinct after rounding to integer microdegrees. Reconstructed each input from the four stiffness ratios. The mixed batch contains 16 historical inputs as well, giving 256 contexts in four orders. The focused tests passed 172 cases with one waiting for model output.

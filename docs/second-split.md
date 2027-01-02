@@ -97,6 +97,8 @@ python "$tool" check --plan "$PLAN" --picks "$PICKS"
 
 The last command uses the public reports alone. It recomputes the signed forecasts, the nomination order at each mass and the comparison between the two control groups.
 
+The [prompt record](../reports/second-ballot-prompts.json) retains 48 distinct rounded inputs and adds 16 historical controls. All 256 contexts and 65,280 nonpadding tokens repeated on the Spark. Use `PLAN=4e3cd279ebd294500ff33513bbd02bee9220266f0e3c0e4b69e5a573fb28a221`. The historical batch of 96 is a separate replay.
+
 ## Test each signed load and release
 
 The [static runner](../scripts/workshop/second_loads.py) replays the shortlist and ballots, rebuilds every nominated specimen and checks its atom counts, exterior, surface, spring constants and center. For each distinct wheel it starts from a state with no load. Apply each signed torque separately, then release it. A complete traversal has 17 states per wheel. Repeat in reverse order. Repeated nominations count in the method comparisons. The prediction error counts each resolved angle once.
