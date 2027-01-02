@@ -1,0 +1,87 @@
+{
+  "version": "partners-v1",
+  "question": "Should a designer change its cut because of the opening printed beside it? Does pooling all partners improve mean work credit?",
+  "sources": {
+    "configs/compact-cuts.json": "2d0b18c454c435d57f1d808a9e24e143bd5f385059897743160982bde9ca91ae",
+    "src/atompile/compact_choices.py": "df9e67d3e73607f4af63261a0d25e1750db88378f0ce039c1dbaaab5ec10c894",
+    "src/nanollm/workshop/compact_choices.py": "19416a3a4cfe6501c2bef16c57bbc2534994566d9c1825770decf53d255614e5",
+    "scripts/workshop/compact_choices.py": "94fddd673879d109cf7b4c263d451a38786c5ac5105e1f1d1df25fefb4d0f196",
+    "src/atompile/compact_scores.py": "78c56b38b1af2720ffbb5a8189d134c0935b6117018d9fd6403ddb38cf34e1c9",
+    "scripts/workshop/compact_scores.py": "b3b3585e9a45200e5d530145640fe08ab40b6e3306404f5524185702b230cab1",
+    "src/atompile/shuffled_cuts.py": "d884dc72e2c6d79456bcbd88c2378c7ca4f1766b7f7cbfeae8f48e7e77993ccd",
+    "src/nanollm/workshop/shuffled_cuts.py": "8dc53c4ea08719e008068b1a23a7245f7ff80beb313c868826ee8a604a26e865",
+    "src/atompile/brake_choices.py": "122d4b9c01001fcf73f7f05d899f884dea05ed61543a7c7333dede07e9e69649",
+    "src/atompile/paired_queries.py": "ea8dfbbc952d83a6a7e628e6167fa05021e9ed81ca771742630e59a8cb34d818",
+    "src/nanollm/workshop/paired_queries.py": "a9232ceb45d512450a83d5964a4b999a7bb873e45deb3c460ee6c5766d99e396",
+    "reports/separate-fit.json": "e2dbd9a8ae3c7657751981aa927352fedc99cf86e8d51bd86282e0fd274ab29c",
+    "reports/separate-tokens.json": "a6a2cd92aa5827f60b78613c95a9665e8aae8e7d8fa1962f3a9fe54cf9516317",
+    "reports/marker-arithmetic.json": "8944c6cda28feaa58584650a602fc2688f7b801ab66fb6117fd42ea0c9d639e3"
+  },
+  "gate": "Run this readout only if the full Compact Cuts check reproduces both aligned prefix hashes and every shuffled versus reversed digit bit. Reuse its two already measured cut-opening assignments. Freeze adapters and compact inference throughout.",
+  "drawings": 480,
+  "alternatives": 16,
+  "assignments": 16,
+  "groups": [
+    [
+      1,
+      2,
+      3,
+      4
+    ],
+    [
+      5,
+      6,
+      7,
+      8
+    ],
+    [
+      9,
+      10,
+      11,
+      12
+    ],
+    [
+      13,
+      14
+    ]
+  ],
+  "anchors": {
+    "0": "shuffled",
+    "15": "mirrored"
+  },
+  "actions": "Use the frozen shuffled order of inspector openings. At slot j show the cut from shuffled slot j XOR a, for a from 0 through 15. Each physical pair appears once per drawing. No reordering inside the network. Tokens, microbatches, activation precision, three seeds and all 18 adapters stay as in Compact Cuts.",
+  "replays": "Retain both digit scores for all 19 sets of parameters. Repeat all 14 new assignments with the group, final batch and player order reversed. Keep all 4,085,760 additional raw digit scores. Use both earlier assignments only from the locked Compact Cuts report and its raw score archive.",
+  "roles": [
+    "designer",
+    "inspector"
+  ],
+  "players": [
+    "base",
+    "supervised",
+    "fixed",
+    "league"
+  ],
+  "sizes": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "vote": "For each assignment, recover the baseline-corrected probabilities with the existing decimal softmax, ensemble and half-even rounding to units of 1e-12. For one assignment, preserve the original first displayed maximum. For each contiguous block of 2, 4, 8 or 16 assignments starting at multiples of the block size, sum the rounded probabilities in physical order, then choose the first physical maximum. Count ties.",
+  "dependence": "For each role count distinct physical choices across all 16 individual assignments. Measure disagreement over the 120 distinct unordered pairs of assignments per drawing. Count changes from assignment zero when all assignments are pooled.",
+  "primary": {
+    "role": "designer",
+    "team": "league",
+    "comparison": "Mean 20 fs work credit of the pooled choice minus the exact mean over 16 single-assignment choices on each drawing. Preserve all starts and failures. The pooled designer spends sixteen prompt evaluations for each single-prompt evaluation.",
+    "draws": 20000,
+    "seed": 270102907,
+    "ranks": [
+      500,
+      19501
+    ],
+    "success": "Resample four drawings with replacement within each site pair together for the two methods. Require positive mean and lower endpoint."
+  },
+  "secondary": "Report the intermediate budgets, frozen, supervised and fixed-opponent policies and the same local control. For inspection use the pooled self-play designer's decision as a common target and measure regret at the chosen opening.",
+  "scope": "This diagnoses inference on a known panel of 480 drawings. It is a finite comparison of 16 assignments out of many possible lists. It cannot establish a fair-cost policy improvement, a benefit of training, finer-step performance or generalization."
+}

@@ -7859,3 +7859,7 @@ None of the seven starting drawings had an extra carbon pair closer than 2 Å. T
 ## 2027-01-02 · The paired atom reader recovers all 127 earlier links
 
 The [Close Carbons reader](close-carbons.md#reproduce-the-comparison) checked the two public releases, found the same drawing order and resolved the first loaded array from each source. All 140 focused tests passed on the Spark. The control on each rotor removes the other wheel and applies zero torque.
+
+## 2027-01-02 · Two offers share one line of the prompt
+
+We will [change the opening beside each cut](partners.md) if Compact Cuts reproduces every score and both hidden state digests under reversal. The sixteen assignments cover every cut and opening pairing. Pooling the decisions spends sixteen prompts for each one used by the single-list designer. No training is planned for this comparison.
