@@ -1,0 +1,29 @@
+{
+  "version": "close-carbons-v1",
+  "question": "Which non-edge carbon pairs are closer than 2 Å under load, and which of them also come that close in a rotor relaxed on its own?",
+  "held_shapes": "75c52f848b295c2a92479a4174ea517906f1f18550aa65082af2c03de5d13f60",
+  "loaded_mesh": "34d92852eb9807d501ab2a2e15678b02826c90288bf0dab4f4764933b8c57a3e",
+  "report": "46cb4a122b3d89e8bef8a0deee69cca2fbf2bca6e586e71d1eb2bb74f0366a94",
+  "poses": 384,
+  "states": 382,
+  "rotors": 7,
+  "strict_A": [
+    1.7,
+    1.9,
+    1.99,
+    1.995,
+    1.999,
+    2
+  ],
+  "comparison": "Use drawing-local zero-based atom indices. Exclude listed edges and pairs across components. Count common carbon neighbors, anchors, distances, and exact pair overlap with each isolated control separately for each rotor and status.",
+  "isolated": "Use all seven unrotated drawings with the same 10 Å hub fixed. Remove the other gear and the load. Keep the same AIREBO model, open boundaries and zero temperature. Repeat in the opposite order and recompute forces and energy in a fresh engine.",
+  "limits": {
+    "target_eV_A": 0.000001,
+    "residual_eV_A": 0.0000011,
+    "fresh_eV": 0.000002,
+    "fresh_eV_A": 0.000002,
+    "net_eV_A": 0.000001,
+    "moment_eV": 0.00001
+  },
+  "interpretation": "Describe geometric proximity and sensitivity only. Retain every original verdict and missing endpoint. Do not infer bond formation, a path through time, a load effect in isolation, or performance at a new cutoff."
+}

@@ -230,6 +230,10 @@ For [one tooth edit](docs/launch-repair.md#did-self-play-beat-the-table), the ta
 
 **1 January update.** [Eight Moves](docs/eight-moves.md) lets each GPT-OSS designer choose the cuts at all 16 teeth, two at a time, before any feedback from the simulator. Use the same eight moves for a local rule. Compare completion quality with and without showing the designer the result of its previous choices. Keep a later engineering search, which can see measurements, separate from the test of a single complete proposal.
 
+**2 January update.** [Two Cuts](docs/brake-players.md) gained 103 successful starts over supervision at 20 fs. That lead [fell to nine when both 5 fs and 1.25 fs had to pass](docs/fine-cuts.md#does-the-advantage-survive). Keep the same choices when testing [separate attention for each action](docs/marker-refinement.md) at finer steps. Test whether [the arithmetic depends on option order](docs/marker-arithmetic.md) before treating reversal as a different opinion. Expose the score uncertainty alongside the winning proposal.
+
+For the same five loads, measure the [five-edit gear](docs/five-edits.md) and its parent across the three direct integration steps. Keep the flexible tests separate. Check whether [one less cut helps a loaded tooth](docs/loaded-edit.md) and whether the [close carbon pairs](docs/close-carbons.md) appear with no mating gear at all. A result that depends on one time step or one distance threshold needs a sensitivity check before it becomes a target for training.
+
 ## A public site for AtomPile and the machines
 
 The [offline site](site/README.md) brings the model, data, benchmark and 28 atomic drawings together. Visitors can inspect the two gears, zoom in on one tooth, look through the middle of a wheel and download a drawing with its measurements. Each export credits the original CAD. [The illustrated studies](examples/assembly/README.md) show why the designs differ. A hosted version remains on the roadmap.

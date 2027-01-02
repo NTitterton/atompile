@@ -7851,3 +7851,7 @@ The anonymous [Shuffled Players](https://huggingface.co/nicktitterton/nanollm/tr
 ## 2027-01-02 · All 64 five-edit poses have an initial rigid seat
 
 Both seating orders produced the same [plan](../reports/loaded-edit-plan.json). They reproduced the original 128 control seats. An independent count confirmed 19 unresolved requests on each control. The 64 new rigid seats provide starting coordinates for the LAMMPS calculation.
+
+## 2027-01-02 · The extra carbon pairs occur on the larger wheel
+
+None of the seven starting drawings had an extra carbon pair closer than 2 Å. The existing endpoint counts show six to nine on each follower and zero on each driver. [Close Carbons](close-carbons.md) will match site identities to isolated controls. Keep the original grades, even when the distance is close to the cutoff.
