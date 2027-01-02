@@ -7127,3 +7127,7 @@ The paired replay can account for every credit on all 61,440 starts per method. 
 ## 2027-01-02 · When the option moves, does the designer move with it?
 
 We registered a secondary test during the second traversal of the original random wheels. It keeps the two halves of the prompt marker movable independently. The self-play designer gets credit for retaining the physical choice when only the cuts reverse and loses credit for staying at the same marker. Original labels and endpoints stay fixed.
+
+## 2027-01-02 · All four presentations use the same questions and token positions
+
+The Spark checked the eight groups on the CPU. Only three token fields moved with the cuts and two moved with the opening. The archive control reproduced the original random choices for all designers and trained inspectors. The reordered decisions are pending.

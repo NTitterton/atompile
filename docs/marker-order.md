@@ -34,3 +34,27 @@ Report all three counts. Average the signed value over 480 drawings. Resample fo
 Report both players on all four orders. For an additional four-request choice, average the rounded probabilities after mapping each list back to physical order. Break ties by the smaller physical index. Score designers at the original 20 fs setting across all 128 starts with all five brakes. For each inspector measure the regret at its chosen opening, both for a uniformly sampled answer and for its own team's designer. Regret is the difference from the best answer at that opening.
 
 The four-request choice costs four times as much as one presentation. The simulation scores use the original test archive. They describe sensitivity to presentation within this experiment. Changing the wording cannot establish efficiency or reliability with direct forces.
+
+## Reproduce the inputs and choices
+
+Use the [training environment](../AGENTS.md#checks) and the original adapters in `runs/brake-players`. For each order we keep two groups of 240. The [input check](../src/nanollm/workshop/marker_order.py) reconstructs every token from the rendered text and checks each marker against a permutation of the original token IDs. In an 11-token marker, only the cut fields at offsets 1, 3 and 5 move when the cuts reverse. The opening fields are at 7 and 9. Each number here starts at zero.
+
+```sh
+export PYTHONPATH=src
+script=scripts/workshop/marker_order.py
+for phase in tokens rebuild
+do
+    python "$script" "$phase" --checkpoints "$CHECKPOINTS" || exit 1
+done
+```
+
+Use `TOKENS` for the digest of `reports/marker-inputs.json`. Complete both traversals before recording their common scores.
+
+```sh
+for phase in predict repeat record verify
+do
+    python "$script" "$phase" --checkpoints "$CHECKPOINTS" --tokens "$TOKENS" || exit 1
+done
+```
+
+The [choice reader](../src/atompile/marker_order.py) recovers both players’ decisions from the stored logits. To replay a published set without inference use `python "$script" check --sha256 "$CHOICES"` with the digest of `reports/marker-choices.json`.
