@@ -1282,6 +1282,10 @@ def adapter(folder, name, reports, machines, robust):
         from atompile import inspection_release
 
         return inspection_release.adapter(folder, reports)
+    if name == "brake-players":
+        from atompile import brake_release
+
+        return brake_release.adapter(folder, reports)
     if name == "centered-players":
         from atompile import centered_release
 

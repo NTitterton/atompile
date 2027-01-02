@@ -199,7 +199,11 @@ The training split has five groups of 384 drawings, the test split two of 240, a
 
 ## Ask the players about a wheel
 
-These examples need the Brake Players archive. Publication follows the simulation, training and replay checks.
+Download [Brake Players](https://huggingface.co/nicktitterton/nanollm/tree/brake-players) to replay filed choices or ask the model about another wheel. The verified manifest SHA-256 is [`82810802d0033bf156c696d5ad0c55ae8c61b0b0071e2c9956d7e1038894aa19`](https://huggingface.co/nicktitterton/nanollm/blob/505bf7852e73ea901b3186c2dfe9d05c02c22c1f/manifest.json).
+
+```sh
+python scripts/download_experiments.py brake-players
+```
 
 In a project checkout the [command](../scripts/workshop/try_brakes.py) can read the recorded decision for any drawing. This path works on CPU using the raw model logits in the archive. Try the last repeating-wheel question, which has X and Y at positions 14 and 15.
 

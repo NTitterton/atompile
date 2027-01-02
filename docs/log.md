@@ -7439,3 +7439,7 @@ The new comparison recovers the original Split Drive control, uses the same spac
 ## 2027-01-02 · Brake Players release checks
 
 Loaded 18 adapters and the original frozen GPT-OSS-120B on the Spark. Replayed all 47,880 readouts and 1,532,160 digit scores twice from the model bundle. All eight groups of hidden states and scores matched. Checked 173 tests ahead of the public download.
+
+## 2027-01-02 · Brake Players on Hugging Face
+
+Published [Brake Players](https://huggingface.co/nicktitterton/nanollm/tree/brake-players) as work in progress. Verified the public revision, read back the complete 35,863,536 byte reproducibility snapshot without credentials and ran 203 tests. The live supervised example reproduced both roles for `00000000000000XY`. A new drawing `X00Y002311200000` returned `1001002311200000` and opening 11. We did not score that example as a physics result.

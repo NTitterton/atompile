@@ -675,6 +675,7 @@ HEADS = {
     "bridge-players": BRIDGE_PLAYERS,
     "sign-players": SIGN_PLAYERS,
     "inspection-players": INSPECTION_PLAYERS,
+    "brake-players": BRAKE_PLAYERS,
     "centered-players": CENTERED_PLAYERS,
     "neighbor-players": NEIGHBOR_PLAYERS,
     "start-players": START_PLAYERS,

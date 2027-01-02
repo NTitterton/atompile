@@ -286,6 +286,8 @@ The [rival-policies branch](https://huggingface.co/nicktitterton/nanollm/tree/ri
 
 [Inspection Players](https://huggingface.co/nicktitterton/nanollm/tree/inspection-players) contains 18 GPT-OSS-120B adapters that [choose a single edit or inspect one previous pass](docs/one-inspection.md#try-the-inspection-players) to find regressions.
 
+[Brake Players](https://huggingface.co/nicktitterton/nanollm/tree/brake-players) contains eighteen GPT-OSS-120B adapters to [fill two teeth on a wheel and look for a better pair at one opening](docs/brake-players.md#ask-the-players-about-a-wheel).
+
 [Centered Players](https://huggingface.co/nicktitterton/nanollm/tree/centered-players) contains 12 adapters to [choose among the remaining edits](docs/three-repairs.md#try-a-centered-designer) or challenge the designer on a type of launch.
 
 [Combination Players](https://huggingface.co/nicktitterton/nanollm/tree/combination-players) includes 24 GPT-OSS-120B adapters to [choose all 16 cuts or a load](docs/tooth-combinations.md#recover-one-designers-move). The two prompts name each cut by physical shape or by its rank in individual tests.
@@ -342,6 +344,7 @@ python scripts/download_experiments.py support-players
 python scripts/download_experiments.py bridge-players
 python scripts/download_experiments.py sign-players
 python scripts/download_experiments.py inspection-players
+python scripts/download_experiments.py brake-players
 python scripts/download_experiments.py centered-players
 python scripts/download_experiments.py tooth-combinations combination-players
 python scripts/download_experiments.py one-tooth tooth-repairers
