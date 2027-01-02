@@ -58,3 +58,5 @@ done
 ```
 
 The [choice reader](../src/atompile/marker_order.py) recovers both players’ decisions from the stored logits. To replay a published set without inference use `python "$script" check --sha256 "$CHOICES"` with the digest of `reports/marker-choices.json`.
+
+The [input receipt](../reports/marker-inputs.json) counts 1,920 contexts, 721,920 nonpadding tokens and 30,720 markers. It repeated exactly when the Spark rebuilt the groups in reverse order, checking both answer digits at every marker. Use `TOKENS=5435866501e9029bb4b82903f5979719da9d74e92bb3a812c23b4976791cb656`.

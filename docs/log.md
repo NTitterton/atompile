@@ -7131,3 +7131,7 @@ We registered a secondary test during the second traversal of the original rando
 ## 2027-01-02 · All four presentations use the same questions and token positions
 
 The Spark checked the eight groups on the CPU. Only three token fields moved with the cuts and two moved with the opening. The archive control reproduced the original random choices for all designers and trained inspectors. The reordered decisions are pending.
+
+## 2027-01-02 · Matching positions for 30,720 markers
+
+The Spark checked each answer digit on every marker twice. The two unchanged groups have the original token hashes. In each of the six altered groups, the input IDs matched the corresponding permutation of those original tokens.
