@@ -50,3 +50,17 @@ done
 ```
 
 Use `record` only with new output paths. To check an existing release use `python "$script" check --plan "$PLAN"`. The [implementation](../src/nanollm/workshop/three_neighbors.py) verifies all six records per wheel and reconstructs the location and atom identities at each closest approach. The [rule scorer](../src/atompile/three_neighbors.py) records every disagreement and its background. A false pass means the rule predicted success and the launch failed.
+
+## The proposed pass pattern
+
+The [registered drawings](../reports/three-neighbors-plan.json) use 16 backgrounds and all 32 allowed triples within each background. For example, `01232202XYZ00301` keeps the 13 outer cuts fixed. The proposed rule predicts that inserting `001` works at the lightest brake only, while `201` also works at the middle brake. Each prediction covers both step sizes.
+
+All 512 wheels are distinct up to rotation. A separate draw recovered the same 16 backgrounds and checked each wheel against 345,126 prior rotation classes and the balance filter. The first 16 draws all qualified.
+
+| Brake (pN nm) | Predicted successes out of 512 wheels | Predicted failures |
+| --- | ---: | ---: |
+| 925 | 320 | 192 |
+| 925.925 | 272 | 240 |
+| 929.625 | 256 | 256 |
+
+These are forecasts. The 1,536 wheel and brake combinations require 3,072 launches per traversal. Use `PLAN=c5b1aaf1c7504b42abcade89e64a846ffd8824204703f799a2958ab5349f3517`.

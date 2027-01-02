@@ -7191,3 +7191,7 @@ The [paths and scores](eight-moves.md#what-did-the-players-build) fix all 7,680 
 ## 2027-01-02 · A fresh test panel for two training comparisons
 
 The [new questions](reward-steps.md#which-drawings-are-new) exclude 337,446 prior rotation classes. Nine candidates collided with earlier wheels. A second calculation verified all 7,680 completions and the balance exclusions. The Spark passed 47 checks with two awaiting measurements. We have not simulated these test choices.
+
+## 2027-01-02 · A prediction for every launch before measuring the neighboring teeth
+
+We [registered 512 new gears](three-neighbors.md#the-proposed-pass-pattern) and 1,696 predicted passes across 3,072 launches per traversal. An independent draw reproduced all 16 backgrounds. The Spark passed 72 tests with two pending measurements. The ten language model forecasts still need to be recorded.
