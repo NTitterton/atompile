@@ -7807,3 +7807,7 @@ The screening calculation gained eight starts and lost six after restoring site 
 ## 2027-01-02 · Two Uniform starts reproduced in the five-edit runner
 
 The [direct test](five-edits.md#reproduce-the-comparison) reproduced earlier prescribed-speed and torque launches. Tests checked the edit, the original screen and the decision rule, including a synthetic case that gains two starts and loses one. The completed comparison still needs both the proposed wheel and the full 1 fs archive.
+
+## 2027-01-02 · Five Edits has a complete schedule
+
+Two builds produced the same [plan](../reports/five-edits-plan.json). An independent check recovered 2,981 earlier control launches and all 1,920 new launch keys. The remaining 859 control launches belong to the ongoing Third Grid measurements.
