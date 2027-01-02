@@ -7639,3 +7639,7 @@ The best [Two Atoms repair](two-atoms.md#did-a-two-carbon-repair-work) reached 4
 ## 2027-01-02 · Fine Brakes is public
 
 [Fine Brakes](https://huggingface.co/datasets/nicktitterton/atompile/tree/fine-brakes) covers the test choices and an exhaustive two-edit search with direct checks on five drawings. We verified both revisions without credentials and replayed the tables. The Spark passed 141 checks.
+
+## 2027-01-02 · Release the complete set of 243 repair drawings
+
+[Gap Repairs](two-atoms.md#inspect-a-repaired-gear) covers 243 spring estimates and all 296 signed tests. The 37 measured designs missed the eight-load requirement. The archive records this outcome without a motor run. The Spark passed 69 checks with the conditional motion test skipped.
