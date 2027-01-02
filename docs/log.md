@@ -7899,3 +7899,7 @@ On the Spark the [18 releases](released-rims.md#which-gears-came-back) and rever
 ## 2027-01-02 · Follow a gear through four configurations
 
 The Spark built and reread all 18 files of Released Shapes, 15,140,139 bytes. The reader recovered 384 signed pair records, the 18 aligned starting configurations, all seven isolated controls and 18 release endpoints. Both site lookup examples reproduced the published measurements.
+
+## 2027-01-02 · Prepare to load the released wheels again
+
+[Reloaded Rims](reloaded-rims.md) keeps all 18 previously measured poses and uses the same isolated S8 driver for two preparations of each follower. We examined starting gaps, chose the original seating angles and fixed the coverage and torque measures before doing new load calculations. Every case clears the initial geometric limits. The two preparations differ only in follower coordinates.

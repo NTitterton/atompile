@@ -1,0 +1,30 @@
+{
+  "version": "reloaded-rims-v1",
+  "question": "For a given drawing at the same angle, shaft spacing and applied torque, does the flexible response depend on which isolated state the follower starts from?",
+  "sample": "Use all six followers at 000-m, 029-m and 157-m from Released Rims. Keep the selection conditional on those earlier measurements. Include every pair, including unresolved and failed cases, and retain the classification of the earlier release.",
+  "screening": "We inspected initial clearances before choosing the fixture. Reusing the unrelaxed driver or placing independently relaxed rotors at the final loaded angle led to overlaps or reactive contacts. Use the same independently relaxed S8 and the original seating angle in both arms. Reject any initial reactive contact or scaled gap below the Loaded Mesh limit. No torque balancing or adjustment of this starting angle.",
+  "arms": [
+    "isolated",
+    "released"
+  ],
+  "load_pN_nm": -925,
+  "setup": "Use follower coordinates relaxed in isolation starting from the drawing, or relaxed after removing the driver and load at the specified signed pose. Apply the same two rigid rotations and shaft offsets. Anchor exactly the same carbon sites from the drawing. Use the original drawing for both sparse preconditioners.",
+  "solve": "Minimize full AIREBO energy less output work with the original Loaded Mesh limits. Repeat all calculations in reverse order. Keep solver stops and all available endpoints. Audit each complete endpoint in another force engine with centered energy derivatives at both original step sizes. Compare identical observations before scoring.",
+  "primary": "Count usable in both, isolated only, released only and neither under the Loaded Mesh criteria. Within the usable intersection, count changes in signed driver reaction whose absolute value exceeds 0.30 pN nm, twice the endpoint derivative tolerance. This is a reporting threshold, not an uncertainty bound.",
+  "reaction_threshold_pN_nm": 0.3,
+  "secondary": "Record signed driver reaction and its change (released minus isolated), both departures from -462.5 pN nm, support and phase, RMS error over identical pairs, and coverage when additional close carbon pairs are disallowed. Also show absolute differences and the largest difference by original release outcome and each of the three poses.",
+  "scope": "A difference shows sensitivity of the local minimization result to preparation at a fixed pose. These endpoints cannot demonstrate dynamical memory, finite-temperature operation or a probability over new poses. Shared geometries preclude treating these as independent samples.",
+  "sources": {
+    "configs/loaded-mesh.json": "d976678757db5f8cd77002b846b2019ce512297ba4b960d3e312e49c8096b794",
+    "configs/released-rims.json": "c53ba882ea97cb9de7bb394443c25104f670096d36f7d04e48d3fdd6b3c4f30b",
+    "reports/released-rims.json": "fd8e3cbf9a78be20d6a147a32650d32fd8d8fc295cfaad7b66554d82da82199f",
+    "src/atompile/mesh_results.py": "91e16a71f97a87582065cfea7e2d9f85b13762734c0c2d040c373f4b3fb239fc",
+    "src/atompile/mesh_state.py": "5715c199d16743f7cc30147d17792e2555cf9d2ba415bcbc52804307f07c236c",
+    "src/atompile/released_shapes.py": "170df9c32017cf2617b3f5de1ebc1af29616b7ce92840f1eb0a7971851f1c19a",
+    "src/atompile/held_shapes.py": "bd21721e61e2f14f8b440c6240bdff407dda3429be4b2da314497aa1f1ebc0f8",
+    "src/nanollm/workshop/loaded_mesh.py": "63b6f16f0bed36857b44f5daead366590f0c739a2eb7d6f12603ce16bf8622f4",
+    "src/nanollm/workshop/loaded_pair.py": "846c1843e7a8c4ce65f25dd1a8ee6ec00a49994891cd05b0804a7b19b5ae71a9"
+  },
+  "released_shapes": "0d27939c2f2965b67be6f09779e725caf796e7cd8d69c555e4ef70fc099baba1",
+  "held_shapes": "75c52f848b295c2a92479a4174ea517906f1f18550aa65082af2c03de5d13f60"
+}
