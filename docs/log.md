@@ -7491,3 +7491,7 @@ The [closest Second Split miss](second-split.md#did-it-keep-the-32-starts) kept 
 ## 2027-01-02 · Open both split gears from Hugging Face
 
 [Second Gears](https://huggingface.co/datasets/nicktitterton/atompile/tree/second-gears) is public as a work in progress. We downloaded the tables anonymously, checked both public revisions and replayed the nominations, load tests and drive grades. The Spark suite passed 133 checks. The [table guide](../examples/data/tables.html) and the experiment index now include 89 datasets and 32 experimental model releases.
+
+## 2027-01-02 · Shuffled training reduced dependence on the cut list
+
+On [reversing the 16 cuts](shuffled-cuts.md#did-the-design-survive-a-reversal), the designer trained with shuffled lists kept 71 physical answers after self-play. The original self-play designer kept five. Their inspectors kept 115 and 192 openings. We recovered all 20,160 decisions without a tie from the repeated GPT-OSS-120B digit scores. The 41 tests passed. No test launch entered this comparison.

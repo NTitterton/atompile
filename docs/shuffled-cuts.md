@@ -93,6 +93,24 @@ done
 
 The [choice reader](../src/atompile/shuffled_choices.py) also works from the portable reports, without the weights. Use `python "$tool" check --sha256 "$PICKS"` with the SHA-256 of `reports/shuffled-choices.json`. It checks all 1,704,960 scores and reconstructs both roles' decisions on every presentation.
 
+### Did the design survive a reversal?
+
+**The self-play designer trained with shuffled lists kept the same physical answer on 71 of 480 drawings.** The one trained on ordered lists kept just five. Both saw the very same test permutations. Reversing the 16 cut pairs leaves none in its original position, so a designer cannot keep both the pair and its place on the list.
+
+| Training | Stopping point | Same cut pair | Same list position | Neither | Same inspector opening |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Frozen GPT-OSS | Base | 36 | 89 | 355 | 89 |
+| Ordered | Supervised | 7 | 120 | 353 | 116 |
+| Ordered | Fixed opponent | 9 | 142 | 329 | 198 |
+| Ordered | Self-play | 5 | 155 | 320 | 192 |
+| Shuffled | Supervised | 75 | 58 | 347 | 124 |
+| Shuffled | Fixed opponent | 75 | 59 | 346 | 108 |
+| Shuffled | Self-play | 71 | 55 | 354 | 115 |
+
+Changing the cut order moved the inspector’s choice too, even though we left every opening in place. The two roles read the same markers. For the shuffled self-play team the inspector changed openings 365 times. [Separate Cuts](separate-cuts.md) tests how much of the sensitivity comes from reading other markers on the list.
+
+These counts describe consistency. A repeated choice can still perform poorly. We fixed the [20,160 answers](../reports/shuffled-choices.json) before testing these gears. The Spark repeated all 1,704,960 [digit scores](../reports/shuffled-choices.json.gz) in reverse evaluation order. An independent calculation reproduced every decision, with no ties after rounding. Use `caed1f91b341a22a9618121a62b19bb3df9b97371f4d6cdfe5b51e2d5d37d350` as `FIT` and `565b99f548840def055ea71bb8cb2a40e9d531bef2259c47c39ac7c38764eec1` as `PICKS`.
+
 ## Measure and score the test drawings
 
 After recording all decisions, use the [indexed contact field](five-brake-design.md) in `FIELDS` and a new directory `TRIALS`. Set `PICKS` as above. The [motion runner](../src/nanollm/workshop/shuffled_gears.py) includes a separate Uniform control. The reported test totals exclude it. The main panel contains 983,040 starts, each with five loads, per traversal. The indexed field uses the same 20 fs step for all starts.
