@@ -7395,3 +7395,7 @@ The [Two Cuts review](../site/README.md#how-far-down-the-shortlist) now plots ev
 ## 2027-01-02 · Check the same starts at three field settings
 
 The [Fine Brakes reader](fine-cuts.md#compare-an-individual-start) joins all 1,920 random choices to 1,092 measured wheels and ranks all 1,128 edits of Uniform. The Spark replayed the 2,221 orientations through Parquet, including 20,000 paired draws, the two drive modes and 64-bit shared energy sums. A 32-bit trial export stopped before publication at the first large sum. The corrected reader recovered the exact integer values. The first 3,840 direct launches replayed. The learned wheel passed 73 starts under each method with just 69 in common. The focused suite passed 117 tests and skipped two pending final contact and release files.
+
+## 2027-01-02 · Does the first position have an advantage?
+
+[Separate Cuts](separate-cuts.md) will repeat the shuffled self-play fit with one change. Each marker can read the question and its own tokens, at the same positions as the first marker. The primary comparison uses the same 480 shuffled questions. Reversing intact options provides a second check. The original shuffled fit has finished. No test readouts or launches on these 480 drawings have been collected.

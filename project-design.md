@@ -300,6 +300,8 @@ In [Five Brake Design](docs/five-brake-design.md), require the same start to wor
 
 In [Shuffled Cuts](docs/shuffled-cuts.md), test whether training on independently permuted design choices and openings makes self-play work on an unfamiliar list. Keep the simulation and training budget fixed. Use new drawings and check for a tradeoff on the original presentation.
 
+In [Separate Cuts](docs/separate-cuts.md), keep those shuffles and read each option as if it were first. Test the same physical choices, then distinguish reversal of complete options from a reversal that also changes the opening paired with each proposed cut.
+
 In [Outer Pairs](docs/outer-pairs.md), ask whether displaying the complete neighborhood around each edit improves a learned designer. Check the original advantage on both finer grids first. If it changes by as much as the gain itself, pause this training comparison. Otherwise keep the rewards, optimizer, action set and input lengths matched while changing which neighboring teeth are explicit.
 
 [Decision on the original models](docs/outer-pairs.md#decision-before-training) · The original mean advantage over supervision was 0.001661985. With the same answers at both finer settings it was 0.000255084. This meets the predeclared condition for training both views.

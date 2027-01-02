@@ -1,0 +1,96 @@
+{
+  "version": "separate-cuts-1",
+  "model": "openai/gpt-oss-120b",
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "sources": {
+    "configs/shuffled-cuts.json": "e94b8f463399cf517c65348b344670a750a15851b6d625667eb1ee56dfb57b78",
+    "reports/shuffled-cuts.json": "841de8a1ce2e580d13ada02ae0b9c481eb6578ec2d5135170d5f200323d7620a",
+    "reports/shuffled-inputs.json": "c3654164d763169ea6f62e168db72f4b84c0eb1b0f3a0f6cafdca2990e5c51cc",
+    "reports/shuffled-fit.json": "caed1f91b341a22a9618121a62b19bb3df9b97371f4d6cdfe5b51e2d5d37d350",
+    "src/atompile/shuffled_cuts.py": "d884dc72e2c6d79456bcbd88c2378c7ca4f1766b7f7cbfeae8f48e7e77993ccd",
+    "src/nanollm/workshop/shuffled_cuts.py": "8dc53c4ea08719e008068b1a23a7245f7ff80beb313c868826ee8a604a26e865",
+    "src/nanollm/workshop/shuffled_fit.py": "fd20b98de2bd631c8a3c134942c5365fda58999d8f52a4296ae5adbd0530ef5b",
+    "src/atompile/shuffled_choices.py": "eb8ae2a7b49140ce90b13abd3b248913be0a300c0f0b74ce4d2c263f51127199",
+    "src/nanollm/workshop/shuffled_choices.py": "948c627bff7e007852207f8ac898a0c9cbb95f5ac6b40d34286060ee44f462fa",
+    "src/atompile/shuffled_scores.py": "e82955bb96c118f5c2bdd9a24c2a1e5c8c55b0146085f1a67a5a8527801595df",
+    "src/nanollm/workshop/stream.py": "5d26c3a2dc6fe3533a84c86720629dcd7870fcdc9b285d4226400331643aa1dd",
+    "src/nanollm/workshop/cache.py": "7690e6085c6ced9921dbc5046588c5aeb670aea4191f40f915e938e3ab83b3a9",
+    "src/nanollm/workshop/head.py": "09fac57c4246deb91c8e453bb484a55298fa2dc1d343b7cfc2d437ce65e703f4",
+    "src/nanollm/workshop/blocks.py": "7870bec87a7b8d45ba60054725b929b1098dc44548dd6c3e054aaeadef31a02e",
+    "src/nanollm/workshop/rebuild_fit.py": "ead2fcdc082ac83fda2e6d85450173701cd27fcffbeddaa43368d6c377b967ef",
+    "src/nanollm/workshop/brake_fit.py": "970398e84e69703d8f6d463639cb1bb45c2ef74e14d6eefb9ddc6355f4ee5774",
+    "src/nanollm/workshop/brake_game.py": "e416e3b3056922fb22b16d81b2649bf4dec34b9dedf1bba69e992e58bc8d0fd4",
+    "src/nanollm/workshop/brake_tokens.py": "05c54927818db2f11b317b3a1ee1dc1cb6ffe97c1915fb313ceec130090ec25f",
+    "src/nanollm/workshop/brake_audit.py": "b8a8075c4d88cc9f2aae18376dedde0369d43c30578e2b075aa4cb87fa969591",
+    "src/atompile/brake_players.py": "6acbf7cb61d4d96c0066344ea51b1b585fa0f193aeb486ac7cf7803aa82ae3c3",
+    "src/atompile/brake_tasks.py": "fcca08b77aed477217cf32c95ca80f20e28c58827b47af64a576dc3227dbeeae",
+    "src/atompile/brake_choices.py": "122d4b9c01001fcf73f7f05d899f884dea05ed61543a7c7333dede07e9e69649",
+    "src/atompile/cut_prompt.py": "24d1ca902389d0a30df2a344332b10807fefa1ff393c510de4f43efce4566e05"
+  },
+  "motivation": "The first Two Cuts designer lost 403 starts when the cut list was reversed. Exclude information about preceding options while preserving the task, examples and all marker tokens.",
+  "comparison": "The ordinary causal model is the mixed arm in Shuffled Cuts. Reuse its exact 1,920 practice questions, paired shuffles, observations, rewards, tokenizer, model revision, seeds and schedule. Keep the 480 Shuffled Cuts test drawings out of training. No tuning or selection on those answers.",
+  "attention": "The shared 200-token prefix remains causal. Each of the sixteen markers attends causally to itself and the prefix only, using the same logical positions 200 through 210. In sliding layers use distance in that logical sequence. No real query sees padding. Retain the original BF16 MoE computation, attention sinks and readout for each player.",
+  "layout": {
+    "prefix": 200,
+    "markers": 16,
+    "length": 11,
+    "padding": 8,
+    "width": 384,
+    "query": 210,
+    "layers": 36,
+    "microbatch": 4,
+    "batch": 16
+  },
+  "controls": "Test the mask and logical positions against independent sequences in local and full attention. Verify the final projection and its gradients on synthetic inputs. On the Spark use training rows only to check token boundaries and all 36 layers with a complete-marker permutation, before training. Record numerical drift. Never sort by the ground truth or use a new checkpoint.",
+  "players": [
+    "designer",
+    "inspector"
+  ],
+  "phases": [
+    "supervised",
+    "fixed",
+    "league"
+  ],
+  "seeds": [
+    27010171,
+    27010172,
+    27010173
+  ],
+  "fit": {
+    "training": 1920,
+    "epochs": [
+      6,
+      4
+    ],
+    "paired_steps": 5040,
+    "examples_per_role": 80640,
+    "adapters": 18,
+    "parameters_per_adapter": 331776
+  },
+  "presentations": [
+    "standard",
+    "shuffled",
+    "mirrored",
+    "reversed"
+  ],
+  "readout": "As in Shuffled Cuts, correct digit margins by the frozen model on the same batch. Use the mean of three seed probabilities, round to one part in a trillion and break ties by earliest displayed marker. Repeat all choices in reverse traversal order. A reference to an option always uses its physical cut or opening after mapping.",
+  "reversed": "Reverse all 16 intact markers of the shuffled presentation, moving each cut and opening together. Report the maximum absolute logit change, exact equality and any changed physical choices after restoring the order. Separate exact rounded ties. The earlier mirrored presentation reverses only cut halves and changes their associated openings.",
+  "primary": {
+    "role": "designer",
+    "phase": "league",
+    "view": "shuffled",
+    "control": "mixed",
+    "step": "20fs",
+    "questions": 480,
+    "divisor": 61440000000,
+    "seed": 270102601,
+    "draws": 20000,
+    "ranks": [
+      500,
+      19501
+    ],
+    "criterion": "Separate minus ordinary shuffled self-play. Require a positive work gap and a positive lower endpoint. Sample four paired questions with replacement in each of 120 lexicographic site pairs using NumPy default_rng, in draw, site pair and question order."
+  },
+  "secondary": "On the three shared views compare work, five-brake passes, inspector regret and agreement across views with the ordinary shuffled team. On the shuffled presentation compare with the original team, the local and constant controls, and the best measured choice. Keep the mirrored and intact reversal checks separate. Report a difference between self-play and a fixed opponent within the isolated group.",
+  "scope": "The earlier two-cut reversal motivated this protocol. Register before collecting Shuffled Cuts test choices or simulations. Reuse all 7,680 measured wheels on that panel. These results share test cases. The claim applies only to the 20 fs screen at one mounting."
+}
