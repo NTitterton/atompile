@@ -158,6 +158,8 @@ On the [first four repair questions](docs/neighbor-repairs.md#did-direct-forces-
 
 ## Weight, size and springback
 
+**A 121,886.020 Da gear pair missed one load by 0.03235 millidegrees.** [Adding two carbons](docs/two-atoms.md#did-a-two-carbon-repair-work) in a chain exchange yielded seven passes out of eight. All 31 direct restorations passed six. None earned a motor run.
+
 **All 13 lighter [Second Split](docs/second-split.md#what-stopped-the-lighter-gears) nominees missed the same pair of loads.** The closest one weighed 121,861.998 Da and bent 0.087 and 0.063 millidegrees too far across contacts 2 and 6. Both the evolved spring rankings and the self-play model earned 15 signed passes out of 24. Supervision and the best initial spring estimates earned 18.
 
 **Splitting a support path repaired one weak diameter and one launch.** The new pair weighs 121,984.124 Da. It passed [24 static tests at three torques](docs/split-paths.md#which-wheels-kept-their-margin) and [all 32 rigid starts](docs/split-paths.md#the-repaired-start) on two time steps. A single forward start explains 99.07% of the increase in credited work over parent 032. The average change on their 31 shared successes was only 0.01161 eV per interval.

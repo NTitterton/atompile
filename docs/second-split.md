@@ -254,3 +254,7 @@ The [offline replay](../src/atompile/second_replay.py) restores the search, the 
 ## Inspect the lighter wheels
 
 [The gallery](../site/README.md#how-light-can-it-go) opens at the single driving candidate. Follow a route through the changing carbon supports. The download includes all 3,395 proposals, 48 model candidates and 13 distinct nominated wheels. You can save each drawing as an image, XYZ coordinates or JSON with bond indices, its history and available measurements.
+
+## Put two atoms back
+
+Filling a single gap on the lightest selected parent left all 31 repairs above the twist limit in both directions on diameter 2–6. [Moving a chain and adding two carbons](two-atoms.md#did-a-two-carbon-repair-work) came within 0.03235 millidegrees of the limit on the last failed load.

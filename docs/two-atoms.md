@@ -184,3 +184,20 @@ print(gears.replay(db))
 ```
 
 The [replay](../src/atompile/gap_replay.py) checks all four rankings, the model forecasts from the digit scores and every grade against the recorded force states. The drive tables only exist if a repair passed all eight signed tests. A missing trial gives no evidence about its outcome.
+
+## Did a two-carbon repair work?
+
+**All 31 single-gap restorations still twisted too far in both directions across contacts 2 and 6.** Each returned after unloading and passed the six other tests. This answers the primary question for the exposed gaps of this one parent.
+
+Moving a chain helped one of the six exchange nominees. The 121,886.020 Da pair `refill-5a9399720afc` passed seven of eight tests and returned on all eight. Under the positive load across contacts 2 and 6, it twisted **40.03235 millidegrees** against a limit of 40. We kept that result as a failure. No gear qualified for the motor test.
+
+| Repair | Distinct wheels tested | Signed tests passed | Returned after release | All eight passed |
+| --- | ---: | ---: | ---: | ---: |
+| Restore a gap | 31 | 186 / 248 | 248 | 0 |
+| Exchange and add one carbon | 2 | 12 / 16 | 16 | 0 |
+| Exchange and add two carbons | 2 | 13 / 16 | 16 | 0 |
+| Exchange and add three carbons | 2 | 11 / 16 | 15 | 0 |
+
+Of 296 loading trials, 73 failed at the upper twist limit and one failed the return test. The mean absolute error in the spring predictions was 0.1223 millidegrees. Both signed traversals of 629 states agreed. The [load report](../reports/two-atoms.json) counts each wheel once in these totals. We also checked the [compressed observations](../reports/two-atoms.json.gz) separately.
+
+The spring rule and all three trained designers selected the seven-pass drawing. Counting one nomination per group, self-play earned 25 signed passes out of 32. The other methods earned 24 each. This one-test gap came from a three-carbon exchange that failed to return under one load. These choices share wheels. The results on six exchange nominees leave 206 other exchanges open.

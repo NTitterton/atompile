@@ -7627,3 +7627,7 @@ The two entries [missed different requirements](rim-survey.md#does-either-search
 ## 2027-01-02 · Both self-play teams preferred the same edit on 160 drawings
 
 [The two views](outer-pairs.md#were-the-test-choices-different) disagreed on the remaining 320 of 480. Both evaluation orders gave identical digit scores. A second calculation checked all submitted votes. The Spark passed 177 checks with three reward training and measurement tests pending.
+
+## 2027-01-02 · Exchanging a chain recovered one of the two missing passes
+
+The best [Two Atoms repair](two-atoms.md#did-a-two-carbon-repair-work) reached 40.03235 millidegrees across contacts 2 and 6. All 37 wheels missed at least one requirement. No motor run qualified. Both passes through 629 states agreed and 226 tests passed on the Spark.
