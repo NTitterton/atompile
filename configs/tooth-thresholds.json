@@ -1,0 +1,42 @@
+{
+  "version": "tooth-thresholds-1",
+  "sources": {
+    "configs/tooth-grades.json": "3a99b73b99883386752ed3c61611ee6a836951724d9e578d97dce62f941acbac",
+    "configs/three-neighbors.json": "c9d77b6c5acb11193f8b65a1b5c5a5e57555f732ae3d0edd65a9702121ff3205",
+    "reports/three-neighbors-plan.json": "c5b1aaf1c7504b42abcade89e64a846ffd8824204703f799a2958ab5349f3517",
+    "reports/tooth-forecasts.json": "ffedf6208848c99c9e7b7163c8b89bc4df34a59d05f84e9302569971e16d3796",
+    "reports/tooth-forecasts.json.gz": "b1523330e4741769242ce5c3d1a16241c94edc132886275dd44ae4d26f30109d",
+    "reports/opposite-teeth.json": "0d587266d1baa04e52a7d29bd943f7c5c77cc0da13c13cb83c6cb2ddcaa20af5",
+    "reports/opposite-teeth.json.gz": "5570e0c3b3953af5106a567f93cb4689e4255b57a5cd14721ee654d551b2fa27"
+  },
+  "modes": [
+    "examples",
+    "rule"
+  ],
+  "players": [
+    "base",
+    "supervised",
+    "fixed",
+    "league"
+  ],
+  "support": [
+    "000",
+    "011",
+    "101",
+    "112",
+    "201",
+    "210",
+    "303",
+    "313"
+  ],
+  "groups": 96,
+  "options": 16,
+  "examples": 4,
+  "held": 1152,
+  "comparison": "Secondary interpretation of the original forecasts. File the new answers after observing model margins but before consulting the new launches. Keep the original test and scoring unchanged.",
+  "offset": "Within background, center cut, brake and instruction mode, compute the midpoint between mean pooled scores on known passes and known failures from the four applicable earlier examples. Require strictly greater score to predict pass.",
+  "signed": "As a separate diagnostic, point the score toward the known pass mean. Predict failure when the means coincide or when an option is equally close to both. The primary offset does not use this sign.",
+  "control": "Predict the majority historical label among the four same-center examples. Ties predict failure.",
+  "rank": "Within each 12-option held group compare each possible pass and failure pair. Sum correct orderings across groups and count ties as one half. Omit groups with only one outcome from the ranking denominator and count them separately.",
+  "primary": "Compare correct self-play predictions after the offset with the unadjusted examples-only vote on the same 1152 held cases. Also compare both with the constant controls, historical majority and stated rule."
+}

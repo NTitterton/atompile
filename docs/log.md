@@ -7227,3 +7227,7 @@ The Spark reproduced 245,760 GPT-OSS digit scores in reverse order. A separate c
 ## 2027-01-02 · Link each type of forecast to the launch evidence
 
 The [Triple Starts reader](three-neighbors.md#read-the-forecast-tables) recovered the full set of 245,760 filed scores from Parquet and replayed every forecast on the Spark. We also reconstructed the 512 proposed wheels and tested the launch columns on 1,560 prior controls. The reader and related tests passed 108 checks before filing, then 58 on the smaller set after filing. Three checks await direct outcomes.
+
+## 2027-01-02 · Fix an adjustment using the examples from earlier gears
+
+We have seen the pooled model scores and their response to changing the digits. The new direct runs are in progress and we have not read their outcomes. A secondary analysis will compare the fixed zero threshold with a threshold estimated from the four same-center examples in each prompt. The original forecast metric remains unchanged.

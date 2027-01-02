@@ -82,3 +82,15 @@ The first count includes all 1,536 cases per row. The two change counts compare 
 The self-play designers show a strong preference for the digit 0. With examples alone they predict 1,493 passes when 0 means pass and 28 passes when 1 means pass. Even though adding the explicit rule leaves their pooled count at 793, it changes 592 individual decisions. The accuracy comparison will use the 1,152 held cases in each row.
 
 Use `VOTES=ffedf6208848c99c9e7b7163c8b89bc4df34a59d05f84e9302569971e16d3796` to check the forecasts.
+
+## Can four examples set a better threshold?
+
+The [locked scores](#forecasts-before-the-new-launches) showed that switching the digits changed many answers. We decided on this [secondary analysis](../configs/tooth-thresholds.json) after seeing those forecasts, while simulations were running and before consulting the new outcomes. It leaves the original comparison intact. It requires no training and no additional model calls.
+
+Take one set of 16 options with the same background, center cut and brake. Exactly four of those triples occur in the historical examples. Average the model's **pooled margin** separately on the earlier passes and the earlier failures among those four. Put the decision threshold halfway between the two means. Predict a pass only if the margin exceeds that threshold.
+
+For example, if the mean on earlier passes is −4 and the mean on failures is −10, the new threshold is −7. A score of −5 changes from a predicted failure to a predicted pass. The labels come from earlier machines. We never use the actual outcomes on the new background to set the threshold.
+
+Compare the self-play team's new answers with its original answers using only the examples prompt and the 12 remaining options per group. Also test what happens if the higher mean itself belongs to the failures. In a separate column choose the nearer mean, calling exact ties failures. A simple control predicts the majority result of the four examples, with failures winning ties.
+
+Finally ask whether passes generally receive a higher score than failures in their own group. Compare each measured pass with each measured failure among the 12 held options. Count a tie as half a correct ordering, pool the counts and report how many groups have no such pair. This checks the ranking even if the decision threshold is poor.
