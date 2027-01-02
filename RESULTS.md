@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**Self-play kept 103 more starts working than supervision on 480 unseen drawings in the coarse screen.** It [scored 0.339223](docs/brake-players.md#did-the-players-improve-on-new-wheels) against 0.337561. Fixed opponents reached 0.339211. A local rule using triples of teeth led with 0.341050 and 127 more working starts than self-play. Each start must pass all five brakes.
+
 [One edit out of 1,536](docs/shared-gains.md#which-gains-held-up) preserved every working launch and added at least one at each of five settings. **None repaired the same launch everywhere** while keeping that guarantee. On draft 1 the count rose from 106 to 113 at the finer direct step, yet launch 116 stopped working.
 
 **The three-seed GPT-OSS designer scored 0.342446 in practice after self-play and 0.342577 against fixed opponents.** [Training both roles](docs/brake-players.md#what-training-changed) took 50.5 minutes on a DGX Spark. The comparison covers 1,920 familiar drawings. Both branches started from the same supervised checkpoints.

@@ -156,6 +156,33 @@ python scripts/workshop/brake_results.py verify --tasks "$TASKS" --votes "$CHOIC
 
 For `TEST` and `RIMS` use the SHA-256 digests of `reports/brake-test.json` and `reports/brake-rims.json`. On fresh outputs use `record` before `verify`. These scores concern the [coarse screen](five-brake-design.md#does-the-screen-get-the-right-starts). The engineering comparison uses separately measured direct motion.
 
+## Did the players improve on new wheels?
+
+**Self-play gained 0.001662 over supervision on the 480 random questions at 20 fs.** It won 130, tied 246 and lost 104. The paired 95% sensitivity interval was +0.000360 to +0.002995. This comparison holds the parent weights and inputs fixed. It includes the effect of doing four additional passes.
+
+Training against a **fixed** opponent yielded almost the same result. The difference between the two game branches was +0.000011 for self-play. They agreed on 429 answers. Of the 51 remaining questions, self-play won 24 and lost 27. The extra passes helped relative to stopping at supervision. These data give little reason to attribute that gain to changing the opponent.
+
+| Designer | Score | Robust starts out of 61,440 | Best of 16, out of 480 |
+| --- | ---: | ---: | ---: |
+| Frozen GPT-OSS-120B | 0.336025 | 34,645 | 29 |
+| Supervised | 0.337561 | 34,734 | 37 |
+| Fixed opponent | 0.339211 | 34,835 | 37 |
+| Self-play | 0.339223 | 34,837 | 39 |
+| Always 00 | 0.339049 | 34,821 | 41 |
+| Pair of positions | 0.339066 | 34,852 | 39 |
+| Local triples | **0.341050** | **34,964** | **46** |
+| Best answer in hindsight | 0.368643 | 36,832 | 480 |
+
+The local rule, fitted using only the training questions, beat self-play on 214 drawings and lost on 159. Both chose the same cuts on the other 107. A uniform draw over the 16 choices has mean 0.333988. The best answer in hindsight uses all 16 outcomes on each question and represents the ceiling for this game.
+
+An inspector can also learn something useful. Against the self-play designs, the self-play inspector exposed 0.145181 mean avoidable loss. Uniformly chosen openings would expose 0.129063. The fixed-opponent inspector found 0.145849. With access to every measurement an inspector could find 0.276713.
+
+On the separate **120 repeating-wheel questions** the order changed. Supervision scored 0.401247, fixed opponents 0.400002, self-play 0.399902, local triples 0.390435 and frozen GPT-OSS 0.382656. Those 120 questions count possible sites around a single gear. They reuse physical designs, so we keep them out of the interval.
+
+The [full report](../reports/brake-results.json) includes all seeds, ranks, inspectors and control policies. A separate calculation on the Spark rebuilt the outcomes from the five bit masks and the energy sums, then reproduced the 20,000 paired draws. Use `TEST=debe4d9a2edfbacc4c4a3efbf95cc2d8cbd6c70ca46fd75c1f8217f5561ba004` and `RIMS=91806afdd368a3e5bba3ab821509654ebc3c5169e9de48161e4bd898d3adeab0` to [verify the report](#read-the-test-result).
+
+These measurements use the 20 fs field. The [finer test](fine-cuts.md) keeps the submitted answers and changes the simulation settings. Passing more starts can increase the score even if the work fraction on shared starts stays the same.
+
 ## Enter either role without a model
 
 The [Two Cuts example](../examples/benchmark/README.md#two-cuts) exports both sets of questions and checks responses with standard Python. Give the designer only the incomplete drawing and ask for two digits. Give the inspector the same incomplete drawing, independently, and ask for one opening. Save submissions before reviewing the motion results.

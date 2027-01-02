@@ -7147,3 +7147,7 @@ Two trial entries reconstructed all 960 decisions each from public prompts witho
 ## 2027-01-02 · All 480 questions have a unique best completion
 
 The two Spark runs agreed over 4,915,200 launches each. The test archive has 552,146 robust starts among 983,040 possibilities. On 114,829 starts the lightest brake was the only failure. All model decisions were already public.
+
+## 2027-01-02 · A gain over supervision and a near tie between opponents
+
+At 20 fs the 120B self-play ensemble gains 0.001662 over supervision, with a paired range +0.000360 to +0.002995. The fixed-opponent control trails by just 0.000011. Local triples lead the submitted ensembles. A separate Spark calculation recovered each score, inspector matchup and all 20,000 resamples. All 88 checks passed.
