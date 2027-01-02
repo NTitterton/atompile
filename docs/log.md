@@ -7783,3 +7783,7 @@ We registered two attention layouts and a second permutation after observing the
 ## 2027-01-02 · Held Shapes is public
 
 [Held Shapes](https://huggingface.co/datasets/nicktitterton/atompile/tree/held-shapes) has 384 signed measurements. We checked the forces on the new atom arrays and reproduced all grades from the anonymous download. The verification script initially called the wrong reader method after checking the endpoints. Repeating with `grade` recovered the full comparison. All 126 checks passed.
+
+## 2027-01-02 · A portable record of the full shaft sweep
+
+The Shaft Windows reader recovered all 1,344 launches from the two assemblies, including the earlier launch records. It independently reproduced each coverage count and mean work per unit of moving mass across the three proposed settings.
