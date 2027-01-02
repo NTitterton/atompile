@@ -48,6 +48,7 @@ SUPPLEMENTS = (
     "gap-repairs",
     "cut-permutations",
     "triple-starts",
+    "tooth-subsets",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",

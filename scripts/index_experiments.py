@@ -9083,6 +9083,105 @@ def triple_starts(folder, reports, record, receipt):
         raise ValueError("Different triple forecast results")
 
 
+def tooth_subsets(folder, reports, record, receipt):
+    files = [
+        "brake-refined.json",
+        "eight-results.json",
+        "flexible-finals-plan.json",
+        "restore-symmetry-plan.json",
+        "restore-symmetry.json",
+        "rules-cut-loads.json",
+        "rules-five-brake-design.json",
+        "rules-five-loads.json",
+        "rules-restore-symmetry.json",
+        "tooth-recipe.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {k: digest(reports / k) for k in ["restore-symmetry.json.gz"]}
+    scripts = rebuild_digests("""
+        atompile.brake_choices
+        atompile.brake_design
+        atompile.brake_finals
+        atompile.brake_players
+        atompile.brake_replay
+        atompile.brake_results
+        atompile.brake_scores
+        atompile.brake_tasks
+        atompile.brake_transfer
+        atompile.cut_loads
+        atompile.cut_prompt
+        atompile.eight_fields
+        atompile.eight_results
+        atompile.fine_brakes
+        atompile.five_brakes
+        atompile.five_loads
+        atompile.flexible_finals
+        atompile.load_tables
+        atompile.restore_symmetry
+        atompile.rim_survey
+        atompile.tooth_recipe
+        atompile.tooth_subsets
+        nanollm.rival.package
+        nanollm.workshop.body_archive
+        nanollm.workshop.brake_archive
+        nanollm.workshop.indexed_archive
+        nanollm.workshop.inspection_archive
+        nanollm.workshop.limit_rows
+    """)
+    proof = read(reports / "tooth-subsets-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/tooth_subset_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/tooth-subsets.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong tooth-subsets sources or run identity")
+
+    from atompile import tooth_subsets as study
+
+    docs = {k: read(paths[v + ".json"]) for k, v in study.PLANS.items()}
+    pins = {k: sources[v + ".json"] for k, v in study.PLANS.items()}
+    plan = study.require(docs, pins)
+    result = docs["result"]
+    totals = study.summary(docs)
+    if (
+        raw != {"restore-symmetry.json.gz": result["archive"]}
+        or proof != dict(**base, dataset=receipt["sha256"], counts=study.sizes(), **totals)
+        or totals["orientations"] != len(plan["words"])
+        or totals["orientations"] != 69
+        or totals["launches"] != 88320
+        or totals["measured_per_order"] != 53760
+        or totals["orders"] != 726
+        or totals["paths"]["orders"] != 720
+        or not 0 <= totals["matched"] <= totals["count_test"] < 64
+        or totals["decision"] != bool(totals["matched"])
+        or result["results"]["scores"][study.s.REF]["robust"] != 78
+        or result["results"]["scores"][plan["groups"]["league"]["final"]]["robust"] != 80
+    ):
+        raise ValueError("Changed Tooth Subsets results or schedules")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -9119,6 +9218,7 @@ def index(root, reports):
         "gap-repairs": read(reports / "gap-repairs-dataset.json"),
         "cut-permutations": read(reports / "cut-permutations-dataset.json"),
         "triple-starts": read(reports / "triple-starts-dataset.json"),
+        "tooth-subsets": read(reports / "tooth-subsets-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -9325,6 +9425,7 @@ def index(root, reports):
         root / "cut-permutations", reports, records["cut-permutations"], out["cut-permutations"]
     )
     triple_starts(root / "triple-starts", reports, records["triple-starts"], out["triple-starts"])
+    tooth_subsets(root / "tooth-subsets", reports, records["tooth-subsets"], out["tooth-subsets"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

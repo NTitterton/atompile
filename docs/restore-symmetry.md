@@ -52,7 +52,7 @@ done
 
 For new results use `plan` before `confirm` and `record` before `verify`. Each writes to fresh paths only. The first two phases in the loop can take `--limit` to restrict how many new complete wheels to measure before stopping. Complete the first traversal before starting the second.
 
-After publication the [reader](../src/atompile/restore_symmetry.py) can recompute the scores, contributions and path counts on CPU from the public records. Set `RESULT` to the SHA-256 of `reports/restore-symmetry.json`. No measurement directory or force fields are needed for that step.
+The [reader](../src/atompile/restore_symmetry.py) can recompute the scores, contributions and path counts on CPU from the public records. Set `RESULT` to the SHA-256 of `reports/restore-symmetry.json`. No measurement directory or force fields are needed for that step.
 
 ```sh
 python "$tool" check --plan "$PLAN" --result "$RESULT"
@@ -66,7 +66,7 @@ The [sealed list](../reports/restore-symmetry-plan.json) contains 76 entries acr
 
 ## Trace an edit in AtomPile
 
-The Tooth Subsets tables will follow the two simulation traversals. The [reader](../src/atompile/tooth_subsets.py) and [builder](../src/nanollm/workshop/tooth_subset_archive.py) are available now.
+[Download Tooth Subsets on Hugging Face](https://huggingface.co/datasets/nicktitterton/atompile/tree/tooth-subsets) to inspect individual starts, the 204 possible additions and all 726 paths. The verified manifest SHA-256 is [`c486e141c41a1835d51e38abc9c12ea1c6c297d108025deea9a31493040c6815`](https://huggingface.co/datasets/nicktitterton/atompile/blob/fdee6cf07b7160c6767a0ab651ba7dc5a2d548cb/manifest.json).
 
 Use the [data tools](data.md) from a checkout with the hub dependencies installed. Download all tables once with `python scripts/download_experiments.py tooth-subsets`. Then these examples run on a CPU without a model or simulator.
 
