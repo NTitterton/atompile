@@ -7635,3 +7635,7 @@ The best [Two Atoms repair](two-atoms.md#did-a-two-carbon-repair-work) reached 4
 ## 2027-01-02 · Shuffled practice changed choices more than work
 
 [The shuffled team](shuffled-cuts.md#did-training-on-shuffled-lists-help) retained more edits across a reversal and gained 53 starts on new shuffles. Its interval still crossed zero. The Spark passed all 50 scoring tests and an independent reconstruction verified the 20,000 paired differences.
+
+## 2027-01-02 · Fine Brakes is public
+
+[Fine Brakes](https://huggingface.co/datasets/nicktitterton/atompile/tree/fine-brakes) covers the test choices and an exhaustive two-edit search with direct checks on five drawings. We verified both revisions without credentials and replayed the tables. The Spark passed 141 checks.

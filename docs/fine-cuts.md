@@ -107,7 +107,7 @@ Open [Which cuts hold up?](../site/cut-results.html) from a checkout or a galler
 
 ## Compare an individual start
 
-The Fine Brakes archive needs the final direct contact tests. The Python reader and survey code are available separately.
+[Fine Brakes on Hugging Face](https://huggingface.co/datasets/nicktitterton/atompile/tree/fine-brakes) contains the selected wheels, three field settings, all shortlist rankings and the direct launch records for five designs. Its manifest SHA-256 is [`0e1c2f1e0ee31fd567998dd35b57711a1c1a1d1adf727c58621c08c31e5c9704`](https://huggingface.co/datasets/nicktitterton/atompile/blob/17406888ff1077fbdc24eca8bb548fd684630551/manifest.json).
 
 From a checkout with the [data tools](data.md) installed, run `python scripts/download_experiments.py fine-brakes`. The first exercise selects the same physical start on one wheel under all three field settings.
 

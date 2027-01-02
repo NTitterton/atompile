@@ -8533,6 +8533,146 @@ def second_gears(folder, reports, record, receipt):
         raise ValueError("Different Second Gears choices or motion results")
 
 
+def fine_brakes(folder, reports, record, receipt):
+    files = [
+        "brake-controls.json",
+        "brake-drawings.json",
+        "brake-finals.json",
+        "brake-fit.json",
+        "brake-players.json",
+        "brake-refined.json",
+        "brake-results.json",
+        "brake-rims.json",
+        "brake-selection.json",
+        "brake-tasks.json",
+        "brake-test.json",
+        "brake-tokens.json",
+        "brake-training.json",
+        "cold-ring-screen.json",
+        "cut-finals.json",
+        "cut-loads.json",
+        "drive-modes.json",
+        "fine-cuts-choices.json",
+        "fine-cuts.json",
+        "rim-survey-plan.json",
+        "rim-survey.json",
+        "rules-brake-players.json",
+        "rules-cut-loads.json",
+        "rules-drive-modes.json",
+        "rules-fine-cuts.json",
+        "rules-five-brake-design.json",
+        "rules-five-loads.json",
+        "rules-rim-survey.json",
+        "survey-contact.json",
+        "tooth-motion.json",
+        "tooth-recipe.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k: digest(reports / k)
+        for k in [
+            "brake-finals.json.gz",
+            "brake-refined.json.gz",
+            "brake-rims.json.gz",
+            "brake-test.json.gz",
+            "cut-loads.json.gz",
+            "fine-cuts.json.gz",
+            "rim-survey.json.gz",
+            "survey-contact.json.gz",
+            "tooth-motion.json.gz",
+        ]
+    }
+    scripts = rebuild_digests("""
+        atompile.brake_choices
+        atompile.brake_design
+        atompile.brake_finals
+        atompile.brake_players
+        atompile.brake_replay
+        atompile.brake_results
+        atompile.brake_scores
+        atompile.brake_tasks
+        atompile.brake_transfer
+        atompile.cut_loads
+        atompile.cut_prompt
+        atompile.drive_modes
+        atompile.eight_finals
+        atompile.fine_brake_replay
+        atompile.fine_brakes
+        atompile.fine_cuts
+        atompile.five_brakes
+        atompile.five_loads
+        atompile.load_tables
+        atompile.rim_survey
+        atompile.survey_contact
+        atompile.tooth_recipe
+        nanollm.rival.package
+        nanollm.workshop.body_archive
+        nanollm.workshop.brake_archive
+        nanollm.workshop.indexed_archive
+        nanollm.workshop.inspection_archive
+        nanollm.workshop.limit_rows
+    """)
+    proof = read(reports / "fine-brakes-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/fine_brake_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/fine-brakes.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong fine-brakes sources or run identity")
+
+    from atompile import fine_brake_replay as study
+
+    d = {k: read(paths[v + ".json"]) for k, v in study.m.PLANS.items()}
+    pins = {k: sources[v + ".json"] for k, v in study.m.PLANS.items()}
+    study.require(d, pins)
+    for k in (
+        "history",
+        "original",
+        "test",
+        "repeat",
+        "fine",
+        "direct",
+        "random",
+        "survey",
+        "finals",
+    ):
+        if raw[study.m.PLANS[k] + ".json.gz"] != d[k]["archive"]:
+            raise ValueError("Changed Fine Brakes measurements")
+    totals = study.summary(d)
+    if (
+        proof != dict(**base, dataset=receipt["sha256"], counts=study.m.sizes(), **totals)
+        or totals["designs"] != sum(study.m.COUNTS.values())
+        or totals["launches"] != totals["designs"] * 1920
+        or totals["direct"] != 5 * 1280
+        or totals["overlap"] != 2
+        or totals["outside"] != 4
+        or totals["transitions"]["uniform"]["direct"] != 81
+    ):
+        raise ValueError("Different Fine Brakes results")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -8565,6 +8705,7 @@ def index(root, reports):
         "contact-checks": read(reports / "contact-checks-dataset.json"),
         "five-brakes": read(reports / "five-brakes-dataset.json"),
         "second-gears": read(reports / "second-gears-dataset.json"),
+        "fine-brakes": read(reports / "fine-brakes-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -8765,6 +8906,7 @@ def index(root, reports):
     )
     five_brakes(root / "five-brakes", reports, records["five-brakes"], out["five-brakes"])
     second_gears(root / "second-gears", reports, records["second-gears"], out["second-gears"])
+    fine_brakes(root / "fine-brakes", reports, records["fine-brakes"], out["fine-brakes"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

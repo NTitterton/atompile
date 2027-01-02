@@ -44,6 +44,7 @@ SUPPLEMENTS = (
     "contact-checks",
     "five-brakes",
     "second-gears",
+    "fine-brakes",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",
