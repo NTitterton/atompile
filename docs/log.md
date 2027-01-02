@@ -7199,3 +7199,7 @@ We [registered 512 new gears](three-neighbors.md#the-proposed-pass-pattern) and 
 ## 2027-01-02 · The new two-cut input groups are fixed
 
 The [paired test](reward-steps.md#which-drawings-are-new) uses 180,480 input tokens and 7,680 query positions for each player. An independent encoding of all 480 complete prompts reproduced both batches. The Spark passed 34 checks with three awaiting further runs.
+
+## 2027-01-02 · Lock the 768 pass or fail prompts
+
+The [neighborhood inputs](tooth-grades.md#which-questions-went-to-the-model) contain 12,288 query positions per model. Both token traversals agreed and a separate calculation checked their mapping to the 512 wheels and three brakes. The Spark passed 38 checks with two pending forecast or launch results.
