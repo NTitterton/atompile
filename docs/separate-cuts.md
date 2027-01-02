@@ -68,3 +68,23 @@ done
 ```
 
 When recording new results in a fresh checkout, run `record` before `verify` with an unused report path. Verification checks that local training run against its own receipt, including its measured times.
+
+## Count changes after reversing the whole list
+
+The [reader](../src/atompile/separate_choices.py) compares 291,840 individual digit scores after restoring the intact options to the same order. It records the largest absolute shift, the count of unequal values and the count of different bit patterns. The last two can differ for positive and negative zero.
+
+For each role it also counts changed decisions. A change is due to a rounded tie only when the entire vector of 16 probabilities matches after reversal and the first displayed maximum changes. A tie with any other change in the probability vector stays in the other changes column. The base model supplies just one score per marker. As in Shuffled Cuts, its opening is the opening at its preferred marker.
+
+Use the fit’s SHA-256 as `FIT`, keep the same `OUTPUT` and point `VOTES` at an unused working directory. Prediction and repeat require the model. The final check recovers both player decisions from archived digits without loading the backbone.
+
+```sh
+vote=scripts/workshop/separate_choices.py
+for phase in preflight predict repeat verify
+do
+    python "$vote" "$phase" --fit "$FIT" --checkpoints "$CHECKPOINTS" \
+      --models "$OUTPUT/players" --output "$VOTES" || exit 1
+done
+python "$vote" check --sha256 "$CHOICES"
+```
+
+For a fresh example insert `record` before `verify` and set `CHOICES` to the digest of `reports/separate-choices.json`. The [prediction runner](../src/nanollm/workshop/separate_choices.py) reads no test rewards. Each of 19 weight sets must produce the same scores in two traversal orders.

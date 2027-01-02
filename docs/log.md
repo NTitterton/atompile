@@ -7463,3 +7463,7 @@ Added a CPU command for model responses and hand-entered designs. It checks the 
 ## 2027-01-02 · Separate Cuts training checks
 
 Rebuilt the same 491,520 shuffled payoffs from the original games. Checked both branch resets, the three seeds, unchanged training examples and physical ordering in a suite with 194 passes. The full-model probe is still required before training.
+
+## 2027-01-02 · Separate Cuts decision checks
+
+Recovered 15,360 decisions from a synthetic four-view ledger in memory. Tests distinguish exact rounded ties, genuine score changes and signed zero. The full-model predictions are still ahead.
