@@ -7539,3 +7539,7 @@ The [symmetry comparison](restore-symmetry.md) will test whether a simpler patte
 ## 2027-01-02 · An interactive view of each Second Split route
 
 [How light can it go?](../site/README.md#how-light-can-it-go) traces 3,395 drawings, 48 input cases and 18 nominations to 13 distinct candidates. Follow the carbon changes, look up the model predictions, compare eight load checks and step through the three intervals on each motor start. Both offline renderers checked the exports and scores.
+
+## 2027-01-02 · Keep the same starting conditions when restoring each tooth
+
+A separate enumeration recovered all four subsets, including 29 existing measurements. No rotation overlaps the 15,872 held-out completions in the other three panels. The two control histories must match before we score the 40 new combinations.

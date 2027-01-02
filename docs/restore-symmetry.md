@@ -59,3 +59,7 @@ python "$tool" check --plan "$PLAN" --result "$RESULT"
 ```
 
 Within a family the first nonzero site corresponds to the lowest bit of the subset index. A set bit keeps its change. Index zero always represents Uniform. Each recorded mask has 128 bits, with the lowest bit for start zero. For each site divide `sums.robust` by `orders` for its average contribution in starts. Divide `sums.credit` by `orders` and by 256,000,000 for the contribution to the mean work score.
+
+## Which drawings are new?
+
+The [sealed list](../reports/restore-symmetry-plan.json) contains 76 entries across the four families and 69 distinct oriented wheels. All six shared measurements agreed byte for byte. The two controls go first in the 42-wheel queue on the first traversal. We also recreated the 69 drawings by expanding the nonzero digits of the four finalists independently. No drawing or rotation of it appeared among the 7,680 [Reward Steps](reward-steps.md) answers, 7,680 [Shuffled Cuts](shuffled-cuts.md) answers or 512 [Three Neighbors](three-neighbors.md) drawings.
