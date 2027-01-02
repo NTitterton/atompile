@@ -1,0 +1,52 @@
+{
+  "version": "three-neighbors-1",
+  "sources": {
+    "configs/opposite-teeth.json": "8fd140d5332039a47ca36a6f62e66fac0f8ba070546b784684a9334de241dc7f",
+    "reports/opposite-teeth-plan.json": "fead97fba7fbd8884e2ec6da6e147c87d054c90eecbcbdb8c9230d58db88079c",
+    "reports/opposite-teeth.json": "0d587266d1baa04e52a7d29bd943f7c5c77cc0da13c13cb83c6cb2ddcaa20af5",
+    "reports/opposite-teeth.json.gz": "5570e0c3b3953af5106a567f93cb4689e4255b57a5cd14721ee654d551b2fa27",
+    "configs/reward-steps.json": "e81483c9faa3f4ae75437efafb43b7eb1353d94f4ba1645cc05d91607a542195"
+  },
+  "seed": 270102201,
+  "backgrounds": 16,
+  "sites": [
+    8,
+    9,
+    10
+  ],
+  "options": [
+    "0123",
+    "01",
+    "0123"
+  ],
+  "exclude": "Reward Steps fresh test, Eight Moves paths, and all earlier exclusions and balance cases",
+  "opening": 0,
+  "drive": "speed",
+  "start": "cold_reverse",
+  "ratings": [
+    2,
+    3,
+    4
+  ],
+  "loads_pN_nm": [
+    925,
+    925.925,
+    929.625
+  ],
+  "steps_fs": [
+    5,
+    1.25
+  ],
+  "supply_cap_eV": 80,
+  "clearance_floor": 0.68,
+  "table": "Pass if site 10 has cut 2 or 3. Also pass for 10=1 and 9=0 when the rating is 925, or when it is 925.925 and 8=2. Otherwise fail.",
+  "primary": "Require all 16 panels of 192 outcomes each to match, including both steps. Any change of grade across steps counts against the rule.",
+  "check_backgrounds": [
+    0,
+    14,
+    15,
+    30
+  ],
+  "interventions": 512,
+  "new": 3072
+}

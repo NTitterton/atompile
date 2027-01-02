@@ -7087,3 +7087,7 @@ Verified the original training recipe, 18 adapter files, 1,920 tokenized questio
 ## 2027-01-02 · The predicted switch failed on all 64 drawings
 
 Editing tooth 9 worked on 14 new drawings at opening 0. Every variant passed at opening 8. The Spark replayed all 5,200 direct launches and matched the 16 historical controls. A second calculation checked clearance and individual grades. All 59 tests passed. Three neighboring cuts accounted for every new grade after seeing the outcomes.
+
+## 2027-01-02 · Vary every neighboring cut while the rest of the drawing stays fixed
+
+Registered all 32 variants of sites 8, 9 and 10 for each of 16 fresh backgrounds. The prediction covers three brakes at each of two time steps. Any wrong grade in the 3,072 measurements rejects the proposed rule. Historical controls are separate.

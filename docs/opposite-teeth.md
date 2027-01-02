@@ -78,3 +78,5 @@ python "$tool" check --plan "$plan"
 Use `draw` to create the initial plan in an empty destination. Use `record` in place of `verify` when the result files are absent. The [portable scorer](../src/atompile/opposite_teeth.py) takes one Boolean per drawing, brake index, opening and integration step. The [simulator](../src/nanollm/workshop/opposite_teeth.py) also checks the source and native code identities, installation, launch histories and closest pairs.
 
 The [Contact Checks reader](contact-checks.md) groups measurements for the same wheel, start and brake across time steps. It preserves the selection rules for all three studies.
+
+[Three Neighbors](three-neighbors.md) crosses the three suspected sites in a new panel to test the pattern directly.
