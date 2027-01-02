@@ -129,3 +129,7 @@ python "$tool" --live --checkpoints "$CHECKPOINTS" --drawing X00Y002311200000
 ```
 
 [Replay the whole panel](../scripts/workshop/replay_separate_players.py) to check all 1,167,360 digit scores in eight groups of 240. This compares frozen states and all 19 sets of scores with the original run. The archived [physics results](shuffled-cuts.md) are shared with Shuffled Cuts. New drawings still need simulation.
+
+## Challenge the other designers
+
+[Cross-inspection](cross-inspection.md) pairs each inspector with designers from both other families on the shared test set. It compares the openings they chose using the best available repair at each opening.

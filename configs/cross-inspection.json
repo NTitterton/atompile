@@ -1,0 +1,89 @@
+{
+  "version": "cross-inspection-1",
+  "question": "Does a self-play inspector expose more avoidable loss than a matched fixed-opponent inspector against designers from other training runs?",
+  "scope": "Registered after inspecting ordinary marker choices and while coarse trials were running. The earlier choices and reversal tests informed the question. No scores on these 480 questions or separate-marker votes have been used to choose the test. The same GPT-OSS-120B backbone, seeds and practice drawings are shared.",
+  "sources": {
+    "configs/shuffled-cuts.json": "e94b8f463399cf517c65348b344670a750a15851b6d625667eb1ee56dfb57b78",
+    "configs/separate-cuts.json": "2f43180844b4af89b25c6455109e2e01b6c1b2abab5f24e54bb3ab4880205f19",
+    "reports/shuffled-cuts.json": "841de8a1ce2e580d13ada02ae0b9c481eb6578ec2d5135170d5f200323d7620a",
+    "reports/shuffled-choices.json": "565b99f548840def055ea71bb8cb2a40e9d531bef2259c47c39ac7c38764eec1"
+  },
+  "families": [
+    "original",
+    "mixed",
+    "separate"
+  ],
+  "roles": [
+    "designer",
+    "inspector"
+  ],
+  "stages": [
+    "supervised",
+    "fixed",
+    "league"
+  ],
+  "views": [
+    "standard",
+    "shuffled",
+    "mirrored"
+  ],
+  "questions": 480,
+  "actions": 16,
+  "openings": 16,
+  "starts_per_opening": 8,
+  "brakes": 5,
+  "step_fs": 20,
+  "divisor": 8000000,
+  "cell": "Sum the eight integer credits for a physical choice and opening. Each start scores zero unless it passes all five brakes. The inspector receives the best cell in this column minus the selected cell. Zero credit for every choice at a hard opening means zero avoidable loss.",
+  "primary": {
+    "view": "shuffled",
+    "designer": "league",
+    "before": "fixed",
+    "after": "league",
+    "crossed": [
+      [
+        "original",
+        "mixed"
+      ],
+      [
+        "original",
+        "separate"
+      ],
+      [
+        "mixed",
+        "original"
+      ],
+      [
+        "mixed",
+        "separate"
+      ],
+      [
+        "separate",
+        "original"
+      ],
+      [
+        "separate",
+        "mixed"
+      ]
+    ],
+    "order": [
+      "inspector",
+      "designer"
+    ],
+    "paired": "For each question take each ordered crossing once. Hold the designer fixed and subtract regret at the fixed-opponent inspector opening from regret at the self-play inspector opening. Sum the six signed changes. Divide the pooled integer total by 6 times 480 times 8000000.",
+    "seed": 270102701,
+    "draws": 20000,
+    "ranks": [
+      500,
+      19501
+    ],
+    "interval": "Use numpy default_rng(seed) and 80 successive arrays of shape (250,120,4) of int64 draws from 0 through 3. For each draw resample the four questions with replacement within each tooth pair. Keep every comparison on a given question together. Sort pooled sums and take the specified one-based ranks before division.",
+    "success": "The mean difference and the lower endpoint must both be strictly positive. No crossing, role or alternate view can replace the pooled test."
+  },
+  "secondary": [
+    "Show all six pairs separately and compare with the three same-family pairs.",
+    "Calculate the full matrix of avoidable loss for nine trained inspectors and nine designers. Include frozen players and the local and all-zero designers. Compare each inspector with uniform openings and a best response that sees the completed design and the whole table.",
+    "Give results on the standard and mirrored lists, plus comparisons against supervised inspectors. Report identical openings and signed wins, ties and losses. Retain question-level paired changes and deterministic resampling digests.",
+    "Count impossible challenges with no passing action and challenges with a strictly positive loss. A low loss may reflect a strong designer or a weak inspector."
+  ]
+}

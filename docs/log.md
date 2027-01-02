@@ -7555,3 +7555,7 @@ The [Tooth Subsets reader](restore-symmetry.md#trace-an-edit-in-atompile) lets a
 ## 2027-01-02 · Match the three integration steps by physical start
 
 The [Finalist Starts reader](third-grid.md#inspect-a-finalist-in-atompile) keeps earlier and additional launches in separate tables. A Spark rehearsal recovered all 1,280 reference measurements, 2,560 Two Cuts measurements and 421 earlier refinements through Parquet. Those 421 entries all belong to Uniform. The 1 fs panel needs 2,779 more launches. The full archive waits for the Eight Moves and Third Grid studies.
+
+## 2027-01-02 · Test the other side of self-play
+
+The [cross-inspection study](cross-inspection.md) fixes six opponent pairings and a single decision rule. Compare self-play with fixed-opponent inspectors on 480 common drawings. We saw the ordinary order choices, including reversal counts, before registration. The simulations were running. We had yet to score these drawings or collect the separate-attention decisions.
