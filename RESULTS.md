@@ -68,6 +68,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Two ways to improve a gear
 
+**Uniform kept 81 of 128 starts in the [direct five-brake test](docs/five-brake-design.md#did-either-finalist-beat-uniform).** The search winner managed 80 and the first learned choice managed 73. Both used slightly more input per unit of uniform work on starts shared with the reference. The search winner had led by four starts in the finer interpolated field.
+
 **The best gear at one load lost to a uniform pattern across five.** Cold passed 120 starts at 925 pN nm and kept [78 of the same 128 starts across all five loads](docs/cold-loads.md#which-starts-survived-all-five-loads). Previous kept 71. Uniform started at only 111 of the middle-load settings but kept 81 across all five. The extra four starts under torque control more than covered one missing speed start.
 
 **120 of 128 starts passed direct contact tests at 925 pN nm.** [Cold Ring](docs/cold-ring.md#does-the-120th-start-survive-direct-contacts) recovered reverse starts from rest at openings 3 and 7 and lost the forward one at 3. That improves the prior 119 by one at the same 115,570.736 Da. Over 118 shared passes, mean torque rose 1.94 pN nm using the lower measurement per start. The equal-weight search reached 118.

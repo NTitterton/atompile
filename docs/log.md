@@ -7343,3 +7343,7 @@ The original mean advantage over supervision was 0.001661985. With the same answ
 ## 2027-01-02 · Separate forward and reverse motion
 
 For the [same 480 drawings](drive-modes.md#which-drive-accounted-for-the-change), self-play gained 96 torque starts at 20 fs and two under the joint test. The prescribed-speed lead held at seven. Rebuilt all 22 groups of matched starts and their work contributions from the underlying masks. All 44 tests passed.
+
+## 2027-01-02 · The search lead reversed with direct contact
+
+[Neither finalist beat Uniform](five-brake-design.md#did-either-finalist-beat-uniform). Both direct traversals matched across 2,560 launches and 866,880,000 integration steps each. The original 1,280 reference launches were reused. A separate reconstruction checked all 128 starts and the unrounded work ratios in both comparisons. The Spark passed 119 tests.

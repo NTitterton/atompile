@@ -319,3 +319,26 @@ Each question has 16 possible answers. We ran the [7,680 wheels](../reports/brak
 Every drawing had a unique highest-scoring answer. Choosing with hindsight gave a mean of 0.368643. Choosing uniformly gave 0.333988. The best single wheel in this screen was `1201020113000013` with 89 starts and score 0.456178. It was found by looking over the entire test set. The [filed engineering comparison](#test-motion-directly) keeps its original nominees.
 
 Use `TEST=debe4d9a2edfbacc4c4a3efbf95cc2d8cbd6c70ca46fd75c1f8217f5561ba004` with the player scoring commands.
+
+## Did either finalist beat Uniform?
+
+**Neither finalist did.** At 5 fs, the search entry led by four starts. At 1.25 fs, it trailed by four. Requiring each start to pass all five loads at both steps put the search entry one behind Uniform. The learned entry trailed by eight. Both delivered slightly less uniform work per unit of charged input on the starts they shared with Uniform.
+
+| Entry | Cuts at zero-based sites | 5 fs | 1.25 fs | Both steps | Gained | Lost | Joint work score |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Uniform | Unchanged | 82 | 89 | 81 | — | — | 0.404660 |
+| Learned | 1 at sites 0 and 11 | 81 | 77 | 73 | 7 | 15 | 0.347888 |
+| Search | 1 at site 7, 3 at site 9 | 86 | 85 | 80 | 10 | 11 | 0.395223 |
+
+Gains and losses compare the same 128 starts against Uniform. On the fine field the search entry had kept 82 starts and Uniform 78. Moving to direct contact reversed that ranking. For the search gear, the field and direct simulations agreed on 76 successful starts. Six more passed only in the field and four passed only under direct contact. For the learned gear both simulations gave 73, but eight individual grades changed.
+
+The joint work score counts all starts and gives failures zero. To compare efficiency separately, pool the energy on the **same successful starts** for the candidate and reference. Require the same set across both steps.
+
+| Pair | Shared starts | Time step | Uniform work per input, reference | Candidate | Change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Learned vs Uniform | 66 | 5 fs | 0.568048 | 0.567955 | −0.000093 |
+| Learned vs Uniform | 66 | 1.25 fs | 0.568012 | 0.567985 | −0.000027 |
+| Search vs Uniform | 70 | 5 fs | 0.579483 | 0.579403 | −0.000080 |
+| Search vs Uniform | 70 | 1.25 fs | 0.579425 | 0.579345 | −0.000080 |
+
+The [direct report](../reports/brake-finals.json) includes the individual misses and all five brake settings. The [trajectory records](../reports/brake-finals.json.gz) cover 2,560 new launches per traversal, or 866,880,000 integration steps, with 1,280 archived launches for Uniform. The Spark repeated all 2,560. A separate reconstruction recovered both pass counts and each shared-start ratio from the records. This comparison uses rigid bodies, a fixed mount and finite trials. A one-start difference here gives little reason to expect a reliable advantage at other settings.
