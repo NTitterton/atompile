@@ -7355,3 +7355,7 @@ The [Cut Permutations reader](shuffled-cuts.md#play-a-shuffled-game) recovered a
 ## 2027-01-02 · Rebuild Five Brakes from portable rows
 
 The 64,476,169 byte archive [covers 2,520 drawings](five-brake-design.md#try-a-two-cut-game), 39,529 completed wheels, 25,298,560 launches at 20 fs and both direct finalists. The CPU replay verified all 1,532,160 digit scores and 17,400 decisions. PettingZoo recovered the 1,920 practice games. The Spark passed 173 tests with one waiting for the separate model bundle.
+
+## 2027-01-02 · Play Five Brakes from the public tables
+
+Published [Five Brakes](https://huggingface.co/datasets/nicktitterton/atompile/tree/five-brakes) as a separate work in progress. An anonymous download verified the prompt-only sample, full tables and CPU replay. The practice games alone used 2,519,069 bytes with metadata. PettingZoo reproduced the first and last games. The updated table guide covers 1,236 tables. The Spark passed 202 checks, with one waiting for the adapters.

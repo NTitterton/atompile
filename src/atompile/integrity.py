@@ -42,6 +42,7 @@ SUPPLEMENTS = (
     "event-results",
     "split-tolerance",
     "contact-checks",
+    "five-brakes",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",

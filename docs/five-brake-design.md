@@ -242,7 +242,7 @@ We checked all 38,400 completions of the random drawings against each other and 
 
 ## Try a two-cut game
 
-The new tables need both evaluation panels, the submissions and the follow-up contact trials. The reader and reference tests run in the checkout now.
+[Five Brakes on Hugging Face](https://huggingface.co/datasets/nicktitterton/atompile/tree/five-brakes) includes the complete drawing sets, simulated outcomes, player readouts and direct launch records. The manifest SHA-256 is [`9a9d23725502ce4b5b6b4bbffd3e652912423e4f15436ded88204d507e5e78fa`](https://huggingface.co/datasets/nicktitterton/atompile/blob/39856b3f571ca192e18adbcddb41996fd957277f/manifest.json).
 
 The [portable reader](../src/atompile/five_brakes.py) exposes two different views of the game. Give an external model the questions table alone. Open the training games to build a player or to compare two actions. For example, put cut 2 at X and cut 1 at Y. How much could a different pair improve the score at opening 5?
 
