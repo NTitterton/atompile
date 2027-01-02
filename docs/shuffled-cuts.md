@@ -213,7 +213,7 @@ Use `GEARS=158db4860d9bcc9b2a1b40b416861d815ca166751aceea0cacb612b5e38caaf6` for
 | Ordered training, fixed | 0.337311 | 0.335395 | 0.333560 | 34,568 |
 | Ordered training, self-play | 0.337151 | 0.335171 | 0.333861 | 34,552 |
 | Shuffled training, supervised | 0.337760 | 0.335754 | 0.337426 | 34,591 |
-| Shuffled training, fixed | 0.337718 | 0.336129 | 0.337534 | 34,612 |
+| Shuffled training, fixed | 0.337717 | 0.336129 | 0.337534 | 34,612 |
 | Shuffled training, self-play | 0.337262 | 0.336005 | 0.337655 | 34,605 |
 
 The constant `00` action scored 0.337271. The local triples rule scored 0.339387 and passed 34,833 starts. Choosing the best measured answer after the fact would have earned 0.367485. On shuffled lists the self-play designers found a maximum on 35 and 37 of the 480 drawings, respectively.
