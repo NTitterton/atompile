@@ -7279,3 +7279,7 @@ Both offline renderers verified all 4,760 Split Paths visits, 3,072 Evolving Pat
 ## 2027-01-02 · When the answer moves
 
 [All 1,167,360 values](marker-order.md#the-predictions) repeated exactly on the Spark. Reversing just the cuts on the 480 previous drawings, the self-play designer kept 3 physical answers and returned to its old marker 152 times. The remaining 325 answers changed both. These are new prompts about the same machines.
+
+## 2027-01-02 · Did the same cuts still win?
+
+[The self-play designer](marker-order.md#does-it-follow-the-cut) scored 0.332441 with the cuts reversed. It lost 403 successful starts relative to the original list, larger than its original advantage of 103 over supervision. The paired interval for keeping the cuts minus keeping the marker was −0.3479 to −0.2750. Independently reconstructed all 40 sets of decisions and 20,000 resamples. All 39 focused tests passed on the Spark.

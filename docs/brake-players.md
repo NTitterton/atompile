@@ -247,3 +247,5 @@ On the 1,920 practice drawings, changing the cuts could change pass or fail on 7
 [Exchange answers between drawings](matched-cuts.md#how-much-did-the-right-drawing-help) with the same two missing positions. The gain for keeping the intended assignment was 0.001414 for self-play and 0.003258 for the local rule. They used different answers on the same number of site pairs.
 
 [Compare your own choices](../site/README.md#compare-your-cuts) with the frozen model, trained teams and rules. The viewer uses the same measured outcomes and lets you check each opening.
+
+[Reversing the cuts](marker-order.md#does-it-follow-the-cut) cost self-play 403 successful starts with all five loads. Only 3 of the 480 physical answers stayed the same. This uses the original drawings and changes just the order of part of the input.

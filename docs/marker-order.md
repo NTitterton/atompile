@@ -75,3 +75,26 @@ done
 ## The predictions
 
 [Replay the choices](../reports/marker-choices.json) with `CHOICES=abda99ed587809d1f9b45b40e8f3913251be6bcbf62962817f4d29d2a7e80c19`. The [compressed scores](../reports/marker-choices.json.gz) have SHA-256 `2c5a4db955ba7e32e8ff20b41d842da7d6c516277337095326db5bede5c8d13e`. The second traversal on the same Spark reproduced all 1,167,360 values. The two original groups agree with the [earlier run](brake-players.md) at every digit. Separately recomputing the probabilities from the stored logits, applying the two permutations and checking all 19,200 answers recovered the same winners, including the four-request choices.
+
+## Does it follow the cut?
+
+**Reversing the cuts changed 477 of the self-play designer's 480 answers.** It kept the physical cuts on 3 drawings and selected the same marker on 152. On the other 325 it changed both. The paired contrast was (3 − 152) / 480 = −0.3104. The registered interval of −0.3479 to −0.2750 favors the position. It would overstate the result to say the model simply picked the same position every time.
+
+Take the first drawing, `331122120X103Y13`. In the original order the designer chose `01` from the second marker. After reversing just the cuts it chose `33` from the first marker. Neither the position nor the pair stayed the same. Reversing just the openings gave `00`, and reversing both gave `03`. The four-request choice was `00`.
+
+### How much work did it cost?
+
+Each column below gives mean credit over the same 480 drawings and 128 starts per drawing. The designer receives zero on a start that fails any of the five brakes. We replayed every decision from the [20 fs measurements](../reports/brake-test.json).
+
+| Designer | Original | Reverse cuts | Reverse openings | Reverse both | Four requests |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GPT-OSS-120B | 0.336025 | 0.333734 | 0.335060 | 0.333968 | 0.335593 |
+| Supervised | 0.337561 | 0.332036 | 0.338460 | 0.332789 | 0.338172 |
+| Fixed | 0.339211 | 0.332321 | 0.339798 | 0.330607 | 0.337575 |
+| Self-play | 0.339223 | 0.332441 | 0.339906 | 0.330920 | 0.337865 |
+
+Reversing just the cuts cost self-play **403 successful starts** in total, from 34,837 down to 34,434. For scale, the [original gain over supervision](brake-players.md#did-the-players-improve-on-new-wheels) was 103. Moving just the openings also changed 337 designs, yet the number of successful starts rose by 38. A change of answer need not be a loss.
+
+The self-play inspector kept the same physical opening 28 times and the same marker 79 times when just the openings moved. Measured against uniformly sampled answers, the mean avoidable loss it found fell from 0.146008 to 0.137000. Against its team's chosen designs the loss fell from 0.145181 to 0.130511. The team's designs also changed. The [score report](../reports/marker-scores.json) includes both checks for every method and the full distribution of answers.
+
+These results demonstrate a dependence on how we present the choices. We trained on a fixed list in which each cut was always next to the same opening index. Reversals change the pairing of those fields and the text visible before a marker. This study cannot isolate which feature of the text the players learned.
