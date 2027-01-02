@@ -196,3 +196,15 @@ Both groups completed [all 10,080 paired updates](../reports/outer-training.json
 | Self-play | 0.343246 | 0.343273 | 670 |
 
 The self-play ensembles chose different edits on 1,250 of the practice wheels while earning nearly identical mean credit. The registered comparison uses fresh drawings and a finer simulation. None of these training figures enter the decision.
+
+## Were the test choices different?
+
+Yes. Each group saw the same 480 test wheels. We checked all [307,200 raw digit scores](../reports/outer-choices.json.gz) in reverse order and independently rebuilt the [six submissions](../reports/outer-choices.json) from the frozen and adapted margins. A unanimous vote means all three seeds independently preferred the same edit within one view. The last column compares the two ensembles.
+
+| Stage | Unanimous masked | Unanimous visible | Same submitted edit |
+| --- | ---: | ---: | ---: |
+| Supervised | 127 | 71 | 126 |
+| Fixed opponents | 205 | 224 | 159 |
+| Self-play | 200 | 215 | 160 |
+
+The self-play teams differed on 320 drawings. Their most frequent choice was `10` in both views. The measurements for these questions must wait for the independent [reward comparison](reward-steps.md) submissions. No launch grade enters these decisions.
