@@ -144,3 +144,23 @@ The [complete paths](../reports/eight-moves.json) and [raw model scores](../repo
 | Constant | 1,448 | 1 | 1 |
 
 The fixed and self-play players agreed on 14 terminal wheels. Across players there were 716 distinct oriented outputs and 6,227 distinct wheels including the initial and intermediate steps. The two GPU traversals matched on all 1,382,400 digit scores for 4,320 inputs. That includes 3,825 distinct prompts. A separate calculation recovered all 7,680 choices and every intermediate wheel.
+
+## Did the changes help along the way?
+
+From each starting wheel to the last, the self-play score improved on **114 of 120 wheels** in the 20 fs screen. A single move could still make a design worse. Of 960 self-play decisions, 555 increased credit, 59 left it unchanged and 346 reduced it. These are comparisons with the drawing just before the change. The player never saw the scores.
+
+| Player | After 2 moves | After 4 | After 6 | After 8 | Successful starts at finish | Wheels improved |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Starting wheels | 0.329552 | 0.329552 | 0.329552 | 0.329552 | 8,540 | — |
+| Self-play | 0.343974 | 0.357691 | 0.370910 | 0.388901 | 9,460 | 114 |
+| Local | 0.345570 | 0.359141 | 0.377625 | 0.390649 | 9,504 | 116 |
+| Supervised | 0.341579 | 0.351793 | 0.371290 | 0.382646 | 9,371 | 113 |
+| Fixed | 0.344367 | 0.354373 | 0.374904 | 0.387893 | 9,443 | 115 |
+| Frozen GPT-OSS | 0.334926 | 0.339361 | 0.345622 | 0.345406 | 8,808 | 82 |
+| Simultaneous | 0.343288 | 0.356397 | 0.367352 | 0.380508 | 9,336 | 109 |
+| Position | 0.345930 | 0.352469 | 0.372187 | 0.390776 | 9,576 | 114 |
+| Constant | 0.345305 | 0.360430 | 0.377555 | 0.390435 | 9,480 | 120 |
+
+Credit averages over 15,360 starts, with failures worth zero. Each successful start must pass five loads. Seeing previous edits gave self-play 124 more successful starts than choosing on the original drawing each time. Always writing `00` improved all 120 wheels and ended 20 starts ahead of self-play. That method produces just one wheel, counted once for each starting drawing. The separate comparison of the finished designs uses two finer simulations.
+
+The [screen](../reports/eight-coarse.json) covers 7,800 requests. All 6,227 distinct oriented wheels were balanced. They represent 6,123 shapes up to rotation. For 141 oriented wheels, including two self-play finishes, a rotation had already occurred in the earlier inventory. We kept them all. Both traversals repeated 3,985,280 launches each. Of 797,056 starts on distinct wheels, 467,634 passed every load. The [compressed records](../reports/eight-coarse.json.gz) contain the five masks and work measurements for each wheel.

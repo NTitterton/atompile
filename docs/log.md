@@ -7327,3 +7327,7 @@ The Spark reproduced [1,263,360 tokens](shuffled-cuts.md#recover-the-questions-a
 ## 2027-01-02 · Thirteen wheels for eight signed tests
 
 [Self-play and fixed opponents chose the same drawing](second-split.md#what-did-the-model-choose) at every mass. They selected the spring leader at one of three masses. The 77,824 mixed scores and 116,736 historical scores repeated on the Spark. None of the 19,456 shared control values changed. Independently recovered all 15 complete rankings. All 173 focused checks passed.
+
+## 2027-01-02 · Watch all eight changes on each wheel
+
+[Self-play improved 114 of 120 wheels](eight-moves.md#did-the-changes-help-along-the-way) in the screen. Choosing in sequence gained 124 starts over choosing on the original drawing. Always writing `00` beat self-play by 20 starts. The two traversals matched on 3,985,280 launches each. Independently recovered the masks and credits from the compressed work records. All 52 checks passed.
