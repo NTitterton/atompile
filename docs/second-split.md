@@ -1,0 +1,41 @@
+# Can a second split take the pair below 121,900 Da?
+
+One wheel in [Split Paths](split-paths.md#which-wheel-bent-and-recovered-in-every-direction) passed eight signed tests at 1,070 pN nm and kept all 32 starts on the [chosen shafts](split-paths.md#the-repaired-start). It weighs 121,984.124 Da with the driving gear. Under one of the loads, a further twist of 0.253 millidegrees would put it outside the permitted range.
+
+Can we change the load paths inside that part, shave off another 86 to 170 Da and keep both properties? This is a small target, **0.071% to 0.140%** of the starting mass. The [new comparison](../configs/second-split.json) tests a design selected by the [Eight Signs](eight-signs.md) self-play models against the best prediction from an elastic calculation. Every competitor has access to the same proposed drawings within each mass.
+
+## What can change?
+
+Start with `split-e5fe5d9e31f1`. Leave the teeth, hub and driver alone. Remove two separate chains of carbon from the exposed surface of the supports and restore one connection in a gap. A gap shorter than the two deleted chains saves carbon. The new structure takes two fewer hydrogens to cap the open bonds. Rebuild the geometry and require that the three moves can be undone on the new surface.
+
+| Fewer carbons than the parent | Pair mass in Da | Proposed edits | Passed geometry |
+| ---: | ---: | ---: | ---: |
+| 7 | 121,898.031 | 726 | 404 |
+| 10 | 121,861.998 | 1,443 | 899 |
+| 14 | 121,813.954 | 1,395 | 940 |
+
+We counted these proposals before registering the comparison. The geometry check rejected 1,321 for shifting the center by more than 0.05 Å. It found 2,243 reversible drawings. The counts use no angular predictions, model answers or measurements on the new shapes. All surviving wheels have 3,502 hydrogen atoms on the follower. Their parent had 3,504.
+
+## Evolve the supports at fixed mass
+
+Solve a spring network on each admissible wheel. For each of four diameters divide the parent's stiffness by the new stiffness. Multiply each measured parental angle at that diameter by the ratio. Rank designs by the smallest predicted distance from either limit of the 20–40 millidegree band, over both signs on all four diameters. A value outside the band gives a negative margin. Round to 10⁻⁸ millidegrees and break ties by the carbon hash in ascending order.
+
+Continue for up to 16 generations per mass. In each generation, take four parents from the preceding round. Prefer four distinct first-round ancestors to avoid filling every slot with siblings. Take one more by rank if the distinct families run out, until four are chosen or there are no more solved drawings. Recompute the exposed surface and exchange one chain for another of the same length. This keeps the new mass.
+
+Within each family rank the available moves by a [local relaxation out to ten bonds](evolving-paths.md#why-relax-the-neighboring-atoms). Take one valid new child per parent in turn until 24 have been tried. Exclude previously visited geometries and keep failed solves in the count. Across three budgets the limit is 3,395 full spring solves per traversal. Run a second traversal in reverse order.
+
+## How to nominate a drawing
+
+At each mass keep up to 16 distinct finalists with the best predicted margins across all generations. Their estimates must fit the signed-angle prompts. GPT-OSS sees the mass, nominal torque and eight predicted twists. It has no measurements on their elastic response under the atomic force field.
+
+- **Initial** takes the best spring estimate before the equal-mass exchanges.
+- **Spring** takes the highest-ranked finalist.
+- **Original GPT-OSS, supervised, fixed opponent and self-play** each choose a finalist by its lowest predicted probability of passing across the eight signed loads. Prefer higher values, then the greater sum of the eight probabilities, then the spring ranking.
+
+Use the published probability precision of eleven decimal places. Freeze the choices before loading any candidate. Give repeated nominations separate credit, and use one force calculation per distinct drawing and sign in each traversal. Keep all failed releases and unresolved loads in the denominator.
+
+## What qualifies?
+
+The primary question asks whether **any self-play choice** passes all eight signed loads at 1,070 pN nm, including recovery after unloading. Compare each method at the same mass. These methods select among structurally optimized designs. Three mass levels derived from a single wheel cannot measure general performance on arbitrary structures.
+
+A separate test takes the lightest complete static pass from the six methods, breaking ties by best measured worst angular margin and then carbon hash. If none passes, the [selection rule](../configs/second-split.json) takes a diagnostic candidate. Try only this one wheel in motion. Keep the original [Split Drive](split-paths.md#does-the-split-wheel-still-turn-under-feedback) geometry, motor, supply and three intervals. To meet both requirements the **same drawing** must keep all eight static passes and all 32 starts at both integration steps. Static tests allow atomic relaxation. Motion assumes rigid gears.

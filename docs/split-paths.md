@@ -300,3 +300,5 @@ print(start["drawing"], start["position"], start["direction"], pose is not None)
 With the native [drive kernel](../AGENTS.md#checks) installed, `nanollm.workshop.light_archive.simulate(pairs, start)` runs the physical trajectory from that start. A single trial tests one timestep and one direction. Use `matched` for the two-grid score.
 
 [Explore the signed starts offline](../site/README.md#inspect-a-shaft-tolerance). Choose a position on the Split Paths start map, compare the interval readings at each spacing or download the measurements as CSV.
+
+[Second Split](second-split.md) takes the only eight-pass wheel below 121,900 Da in three different ways. Can the same descendant preserve its static response and keep all 32 starts?

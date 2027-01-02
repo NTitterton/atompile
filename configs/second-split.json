@@ -1,0 +1,102 @@
+{
+  "version": "second-split-1",
+  "sources": {
+    "reports/split-paths.json": "d20a90036237cb383aa0559ba47fcca4940a27aba820813ef1e7381053373303",
+    "reports/split-search.json": "8e0fd46b5975ade2ae225203af2272d10a0da50d127f38f468160ce004ea15f8",
+    "reports/split-drive.json": "5a768e13af1a00bdf08626dac6db5ca571251a9ebc299b06b4051c265f75f182",
+    "configs/split-paths.json": "ffe74ec0954bbde4fcd1ad1d5fc702d44f4aa6995e5d22e4df6a620791faeb2a",
+    "configs/split-drive.json": "3b27eb819c2781b28028325a269e4d77fef7c1782e4803fa7e9d002ae83ce334",
+    "reports/split-menus.json": "7042ec4d6f3fa5732a0ce3f5b4ec59d4769e4968d70c57b99f12629bd87eafeb",
+    "reports/sign-fit.json": "a0257e5d1542c9238f28079f2cd4071783e90d79377935f55405cb4e438fcdb4",
+    "reports/miss-orders.json": "986c9edf2277e6564e143c49fddad9ea7d957b3e645237e55952a703ed91b594",
+    "reports/split-paths.json.gz": "15a5b4069edf323803ad9daf06637bfb02babb1a8e1d2d9c5332c6627c8c801d",
+    "reports/split-drive.json.gz": "875e8f6a82fa03f99f49d3b822ab9d1fbc2af5bb7e177849aab005d721bccdb9",
+    "reports/split-search.json.gz": "ce17e4e76f015302bd333b8d6b06cbe316ab4987f08941ec2255aeddd80d1a6d",
+    "configs/eight-signs.json": "c4ac78e2e6f4171b8dcc1005a708bdc19f505bee29eadb7e368ffb3ed526781d",
+    "src/atompile/split_loads.py": "92358096ecfe603188880d9c3f5230b96470ead6f8293aa64ab7c13f163dbfe3",
+    "src/atompile/split_drive.py": "8f8bb02335cd5ca44a52e0bbd816a5950f6754a4873ada37ea9d569e5f4620a2",
+    "src/nanollm/workshop/split_paths.py": "20a105fe93502274e8479030b1063cec49413ab9e7035bb77e7c33c8ee3a2771",
+    "src/nanollm/workshop/patches.py": "ea3978f18f921b1e66dc0d93903e603a415716753cf8e503f00201751d2c44a6",
+    "src/nanollm/workshop/response_field.py": "ecfd53ef8e7d5356086ed6122a11e42f05de846a5b118c9c25901fb0858fa778",
+    "src/nanollm/workshop/four_cuts.py": "86fd13f9845b3de18e6d4684c094e3fc8aad384140fde7dd0153f6f377355d9f",
+    "src/atompile/evolved_players.py": "7656308302928b5a742529433701c9c6c612b8ff81adc89c9c3634630ccfc3d0",
+    "scripts/workshop/split_loads.py": "98257f2d906718725d41be5bb7ee1e78612417c6628435178e7be001f11e481d",
+    "scripts/workshop/split_drive.py": "da27dcf685128601ed4334ca7c105037d147f7c1cf04159563a4f4357fe2c2db"
+  },
+  "start": {
+    "name": "split-e5fe5d9e31f1",
+    "carbon_sha256": "e5fe5d9e31f1404074d1e6fd6ed840b2b0c1722d2f31f57ab5af90d3f73769a1",
+    "mass_mDa": 121984124,
+    "center_change_A": 0.039153357610486605,
+    "driver": "8dda0809d3ba7930da08205a4c0b26ef0898ab212f22cf4f033f421a90fe8954",
+    "follower": "537b1f223008f40b95314e52a4c1c4362790b0174b4796b5235b06ff1011889f"
+  },
+  "limit_mDa": 121900000,
+  "menus": [
+    {
+      "loss": 7,
+      "mass_mDa": 121898031,
+      "carbon": 6581,
+      "hydrogen": 3502,
+      "bonds": 11411,
+      "proposals": 726,
+      "eligible": 404
+    },
+    {
+      "loss": 10,
+      "mass_mDa": 121861998,
+      "carbon": 6578,
+      "hydrogen": 3502,
+      "bonds": 11405,
+      "proposals": 1443,
+      "eligible": 899
+    },
+    {
+      "loss": 14,
+      "mass_mDa": 121813954,
+      "carbon": 6574,
+      "hydrogen": 3502,
+      "bonds": 11397,
+      "proposals": 1395,
+      "eligible": 940
+    }
+  ],
+  "scope": "Split a second time from the one Split Paths gear that passed all nominal signed loads and launches. The earlier results and the geometry-only counts are known. No child stiffness, player readout, force or motion result was used to set this protocol.",
+  "edit": "Remove two disjoint nonadjacent carbon paths and restore one compatible gap. Subsequent generations remove and restore one chain each with equal length. Preserve the exterior and hub, the 0.05 angstrom center limit, coordination, clearance, connection and reversibility. Require an edit outside the original 97-path menu.",
+  "search": {
+    "depth": 16,
+    "width": 4,
+    "per_generation": 24,
+    "radius": 10,
+    "scale": 100000000,
+    "keep": 16,
+    "calibration": "For every signed angle, multiply the measured 1070 pN nm twist on the starting gear by its stiffness divided by the new stiffness. Use these same estimates for model inputs.",
+    "order": "Rank initial and later solved proposals by descending worst signed angular margin then ascending carbon hash. Use up to four parents from each preceding generation, taking the best from each distinct first-round ancestor before filling empty slots by rank. Each parent offers previously unseen reversible exchanges by estimated margin, then ascending path lists. Cycle through parents in order until 24 distinct children are solved or attempted, or no options remain. A failed solve is ineligible. An empty or failed generation ends its line of search.",
+    "finalists": "Take up to 16 distinct eligible carbon layouts from every mass in rank order across all generations. Require all eight angles in the Eight Signs prompt range. Keep the best first-round solved layout as the Initial engineering reference, even if outside the shortlist."
+  },
+  "choice": {
+    "models": [
+      "base",
+      "supervised",
+      "fixed",
+      "league"
+    ],
+    "controls": [
+      "spring",
+      "initial"
+    ],
+    "policy": "Apply the same four prompts and published Eight Signs players as Evolving Paths. At each mass rank by descending minimum pass probability, then sum, on the eleven-decimal probabilities, followed by spring rank. Share duplicate inputs and issue one vote per distinct drawing. Spring selects the top finalist. Report repeated tickets separately.",
+    "max_drawings": 18
+  },
+  "service": {
+    "torque_pN_nm": 1070,
+    "static_signs": 8,
+    "angle_mdeg": [
+      20,
+      40
+    ],
+    "primary": "Can a self-play nomination below 121900 Da pass all eight signed static tests, including release? Count the number of successes and each individual signed grade, also on the other methods. Compare the self-play nominations with the spring choice at matched mass.",
+    "drive": "Use the lightest complete static pass among filed nominations. Break ties by largest measured worst angular margin, then smallest carbon hash. If no complete pass, select one diagnostic entry by most passes, successful returns, valid loads and then largest available full angular margin, least mass and smallest hash. Reuse the exact Split Drive setup and its original measurements for the direct parent. No retries with other drawings.",
+    "joint": "Require all eight static passes and all 32 signed starts at both 5 and 1.25 fs on the same drawing. Compare delivered work per unit mass to the parent with misses at zero. Static checks use flexible atoms and motion uses rigid rotors."
+  }
+}

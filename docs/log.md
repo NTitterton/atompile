@@ -7243,3 +7243,7 @@ The first command could not find the configuration in its isolated checkout. Aft
 ## 2027-01-02 · Recalculate the thresholds from earlier measurements
 
 The Spark recovered every adjusted prediction independently with exact fractions. Among the 1,152 held questions the examples-only self-play vote changed 394 answers, including 298 changes from pass to fail. All 768 example groups gave a larger mean score for the disclosed passes. The two threshold rules agree on every case. Direct outcomes remain pending.
+
+## 2027-01-02 · Take a working wheel back into the design search
+
+A geometry-only check on the Spark found 2,243 reversible changes to the internal carbon paths at three lower masses. The other 1,321 exceeded the balance limit. These counts informed [Second Split](second-split.md). We fixed how to refine and nominate designs before computing stiffness or observing any new loads. The same wheel has to deflect, recover and turn under feedback to meet both requirements.
