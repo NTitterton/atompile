@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**Inspectors found repair opportunities against unfamiliar opponents.** Across [six pairings](docs/cross-inspection.md#what-carried-over-to-a-new-opponent) the fixed-opponent inspector earned 0.138184, self-play 0.137123 and a uniformly sampled opening 0.129861. Both trained variants chose the same challenge in 2,564 of 2,880 matches.
+
 **Separate answer markers helped the shuffled model on 480 drawings.** In [the 20 fs screen](docs/separate-cuts.md#does-separating-the-answers-help) the self-play team gained 158 starts and 0.002263 credit over ordinary attention with the same shuffling. The paired interval ran from +0.000407 to +0.004123. It finished six starts behind its fixed opponent and 70 behind the local triples rule.
 
 **The best whole-rim self-play entry passed 80 of 128 starts under direct contact.** That put it [five ahead of the local entry and one behind Uniform](docs/eight-moves.md#which-finalist-worked-under-direct-contact). It improved matched work by 0.021 and 0.012 percentage points at the two steps, falling short on reliability.

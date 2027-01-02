@@ -7723,3 +7723,7 @@ The six submissions require 1,888 distinct outcomes. We matched 1,340 to the rew
 ## 2027-01-02 · Check the positive result against the integrator
 
 After seeing the lead at 20 fs, we registered the six existing submissions for the same drawings at 5 and 1.25 fs. The comparison can measure sensitivity to integration and coverage. It reuses the original test set.
+
+## 2027-01-02 · Changing the opponent gave no clear inspector advantage
+
+We recovered all 429 pairings across three presentations and repeated 20,000 grouped draws. Self-play inspectors earned 0.001061 less than their fixed-opponent peers on six crosses, with an interval spanning zero. All 71 checks passed.

@@ -52,3 +52,17 @@ The `impossible` count comes from pass masks. An opening is impossible if all 16
 ## Try either role
 
 [Export the evaluation prompts](../examples/benchmark/README.md#try-cross-inspection) and submit one challenge or one design per question. You can validate the 480 answers before using any outcomes. The inspector submits a single physical opening for each drawing. That choice faces three separately trained designers. The registered comparison above excludes each inspector’s own family. A new player has no such pairing, so all three opponents count.
+
+## What carried over to a new opponent?
+
+On the six [registered pairings](../reports/cross-inspection.json), self-play inspectors earned **0.001061 less regret** per match than inspectors trained against a fixed designer. The interval across drawings ran from −0.002534 to +0.000396. Only the Mixed inspector facing the Original designer had a positive difference. The data leave little evidence for an advantage from changing the designer during training.
+
+| Challenge on the shuffled drawings | Mean repair opportunity exposed |
+| --- | ---: |
+| Average across openings | 0.129861 |
+| Supervised inspector | 0.136115 |
+| Trained against a fixed designer | 0.138184 |
+| Trained against a changing designer | 0.137123 |
+| Best opening with the design and outcomes known | 0.274233 |
+
+The two trained inspector variants picked the same opening in 2,564 of 2,880 matches. Averaging all six pairings for each drawing, the self-play inspector earned more on 67, the same on 337 and less on 76. No opening ruled out every design across all eight starts. This test measures how well an inspector can find a **repairable** weakness. The fixed and changing inspectors both found larger opportunities than an opening drawn uniformly on average. Both missed much of what an inspector could find with the submitted design and simulator results in hand.

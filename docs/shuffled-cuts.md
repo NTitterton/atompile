@@ -225,3 +225,5 @@ On the shuffled view, self-play inspectors trained with shuffling earned 0.14033
 The [full results](../reports/shuffled-scores.json) include all three presentations. A separate calculation from the launch records verified the physical rewards and all 20,000 resampled differences. The scores apply to the 20 fs contact fields.
 
 The [separate attention comparison](separate-cuts.md#does-separating-the-answers-help) uses the same training permutations, questions and simulated answers. Separating the markers gained 158 passing starts for the self-play designer on the shuffled view.
+
+In [cross-inspection](cross-inspection.md#what-carried-over-to-a-new-opponent), the changing opponent gave no clear improvement over a frozen designer when challenging players from another training run.

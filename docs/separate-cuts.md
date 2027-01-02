@@ -190,3 +190,5 @@ All counts are out of 480. Each marker has a separate attention history, yet mov
 This interval concerns variation across drawings on the one panel. It leaves open the effect of choosing other training seeds, the dependence on marker layout and whether the lead survives shorter integration steps.
 
 We chose a [follow-up with finer steps](marker-refinement.md) after seeing this result. It reuses the same held-out decisions and measures their sensitivity to the simulation.
+
+In [cross-inspection](cross-inspection.md#what-carried-over-to-a-new-opponent), the changing opponent gave no clear improvement over a frozen designer when challenging players from another training run.
