@@ -7895,3 +7895,7 @@ The [reader and packer](released-shapes.md) preserve the isolated states, aligne
 ## 2027-01-02 · A wheel can settle into another shape after release
 
 On the Spark the [18 releases](released-rims.md#which-gears-came-back) and reverse-order repeat matched exactly. Six returned within both tolerances. At 157-m all six relaxed by at least 0.103 eV below the isolated control. Five of twelve different shapes had identical close-carbon lists. A separate endpoint check in drawing order recovered all energies within 4.3 × 10⁻¹⁰ eV and forces within 1.2 × 10⁻¹⁴ eV/Å. The focused tests passed 153 cases. These are local AIREBO calculations. No new service or cloud charges.
+
+## 2027-01-02 · Follow a gear through four configurations
+
+The Spark built and reread all 18 files of Released Shapes, 15,140,139 bytes. The reader recovered 384 signed pair records, the 18 aligned starting configurations, all seven isolated controls and 18 release endpoints. Both site lookup examples reproduced the published measurements.

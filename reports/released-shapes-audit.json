@@ -1,0 +1,79 @@
+{
+  "dataset": "0d27939c2f2965b67be6f09779e725caf796e7cd8d69c555e4ef70fc099baba1",
+  "counts": {
+    "pairs": {
+      "signed": 384
+    },
+    "rotors": {
+      "geometry": 7
+    },
+    "starts": {
+      "loaded": 18
+    },
+    "states": {
+      "isolated": 7,
+      "released": 18
+    },
+    "trials": {
+      "release": 18
+    }
+  },
+  "package": "d37102f6acd5ccfcab7e8c47f2f0b9f2e1ed8784a6f4da630a8c1a699ac98098",
+  "sources": {
+    "rules-close-carbons.json": "c8a79e526681638a75240c46bd3ec69c848aa9dfb19e74b12b7b10759e7d8493",
+    "rules-released-rims.json": "c53ba882ea97cb9de7bb394443c25104f670096d36f7d04e48d3fdd6b3c4f30b",
+    "close-carbons.json": "7e85452d8c38c3728496bf5ecd11e94d0f9f848af165cc43374557cb0700f7a8",
+    "released-rims.json": "fd8e3cbf9a78be20d6a147a32650d32fd8d8fc295cfaad7b66554d82da82199f",
+    "flexible-finals-plan.json": "c4893ad08ffd6c0989ad0602cdccb03cbd9d5ca617001f8a1586388ea039668c",
+    "flexible-finals.json": "46cb4a122b3d89e8bef8a0deee69cca2fbf2bca6e586e71d1eb2bb74f0366a94",
+    "held-shapes-dataset.json": "b516f8fd649bfdde0a1a1ed61ecd5b8076973637134b578b57a53ef9c1c67de1",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "raw": {
+    "close-carbons.json.gz": "f81ea63154c3c647bb9f9f8b3690e203ed4de8e29b2a1db7cd831ffb281d327d",
+    "released-rims.json.gz": "0f2404a62cfabfd5bd396136bd71697eaff45ff6419f8eee9fa506d1cb3c6d7a"
+  },
+  "scripts": {
+    "atompile.released_shapes": "170df9c32017cf2617b3f5de1ebc1af29616b7ce92840f1eb0a7971851f1c19a",
+    "atompile.released_rims": "acea468d6ba88f8b71caf3eb9083856a80ba9554879635a58c7f945218f1d427",
+    "atompile.close_carbons": "fbd757f58095e826e602fbe53055e4ebc9c66173c388c8a1c84478d9246d1fad",
+    "atompile.held_shapes": "bd21721e61e2f14f8b440c6240bdff407dda3429be4b2da314497aa1f1ebc0f8",
+    "atompile.loaded_gears": "a9f81001f450f3bc8f2c0dbd4032f2389aabf760e86b51a43260bd74093b8359",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "atompile.mesh_state": "5715c199d16743f7cc30147d17792e2555cf9d2ba415bcbc52804307f07c236c",
+    "nanollm.workshop.released_rims": "d325259e66f9e72075e70f92e91615808465f15057a89ef2c4edb41a393488f8",
+    "nanollm.workshop.close_carbons": "62959faf3ac4a70444d014692b14b4691b076a472cc25f4e444e8e14e09aee22",
+    "nanollm.workshop.sector_forces": "7147368c61277630f3c6aa63cfdc4d801a2f55b9230785bd3c3a48f7ed417262",
+    "nanollm.workshop.loaded_mesh": "63b6f16f0bed36857b44f5daead366590f0c739a2eb7d6f12603ce16bf8622f4",
+    "nanollm.workshop.loaded_pair": "846c1843e7a8c4ce65f25dd1a8ee6ec00a49994891cd05b0804a7b19b5ae71a9",
+    "nanollm.gears.stationary": "96e8df99f54af58503b1c5e079bb45f7766935a927f97cbb6354ecd50d387ff7",
+    "nanollm.workshop.held_shapes_archive": "06125dbca22f214ec89361e7da149b13024f93d823e1e51bba03814b1ad77265",
+    "nanollm.workshop.mesh_archive": "7127a20faf26572efd58938d605a02930e536f4d6108ec396e672ac567b7bcaa",
+    "nanollm.workshop.rim_archive": "2707a19760f310e28e7f9400e64eec4318c75f5f01ef8df7bf9c5a5f07992d7e",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834"
+  },
+  "usable": 194,
+  "paired": "fb8234e92c3e365a1e717fb54905f5276cbb03cc858c46cd9116418cbbba616b",
+  "linked": "75c52f848b295c2a92479a4174ea517906f1f18550aa65082af2c03de5d13f60",
+  "source": "2116a4243e1182d4c8a7a9d9af92babab684ff1a3a3f208d47e9a0a3cc3396b1",
+  "positions": "bed227cb582ac3360df62894ff107ffdbfdf0d399a371b3b6bd76c07d9eafc7a",
+  "outcomes": {
+    "000-m": {
+      "different": 5,
+      "returned": 1
+    },
+    "029-m": {
+      "returned": 5,
+      "different": 1
+    },
+    "157-m": {
+      "different": 6
+    }
+  },
+  "released": 18,
+  "cases": "03c2e4ba5f03bf0c81201fe336bf1d6526cd49858aa61364a899f86d32d56bfa"
+}
