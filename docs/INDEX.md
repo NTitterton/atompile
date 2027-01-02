@@ -121,6 +121,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | [Adding back material](reinforce.md) | Can local changes save mass against the lightest passing pair by filling one or two short carbon chains per step? |
 | [From an edit to a force measurement](elastic-gears.md) | Follow the carbon IDs through each change, check the stored force on each atom and distinguish the two definitions of applied torque. |
 | [Flexible teeth in contact](loaded-mesh.md#did-independent-tooth-cuts-still-help) | The indexed gear worked at 34 more poses. The repeated gear had lower RMS torque error on the 275 common poses. |
+| [Held Shapes](held-shapes.md) | Compare signed torque changes and read positions and forces for a 13,880-atom pair. |
 | [Five carbon chains](five-chains.md#how-many-chains-were-necessary) | Keeping just C and D gave a passing pair 16.63% lighter than the original. [Inspect all 32 drawings](../examples/assembly/chains.html). |
 | [A smaller rim on a lighter gear](balanced-rim.md#one-repair-clears-both-limits) | Of 36 drawings within the mass and shaft limits, CD alone passed the static test. [Inspect its two chains](../examples/assembly/compact-cd.png). |
 | [Two chains at equal mass](paired-chains.md#did-the-lightest-repair-survive-the-second-test) | One of six repairs passed AIREBO. All six reached the angle limit before loading under AIREBO-M. |

@@ -148,3 +148,5 @@ Every usable result on either drawing had at least one additional carbon pair in
 The [measurement report](../reports/mesh-contact.json) and [case records](../reports/mesh-contact.json.gz) cover both traversals of all 1,024 requests on one Spark. Seven stopped without a final state. The [endpoint audit](../reports/mesh-audit.json) covered the other 1,017, including unresolved results, with 14,115,960 atomic positions and forces. Fresh force and energy calculations reproduced those stored values. The largest discrepancy between a force moment and its independent energy derivative was 0.00283 pN nm. Agreement on an endpoint does not mean the solver reached equilibrium there.
 
 The [scores](../reports/loaded-mesh.json) keep each unusable case, including overlapping flags, and provide the common-pose comparison by direction, pitch and position within a pitch. The raw records preserve the original rigid seats even where relaxation failed.
+
+The [finalist study](flexible-finals.md) reuses a balanced subset of 128 requests. [Held Shapes](held-shapes.md#follow-an-older-pose) shows how to match each measurement back to its original state in this archive.

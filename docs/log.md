@@ -7031,3 +7031,7 @@ The model proposal retained 78 of the 128 starts across five loads at 20 fs agai
 ## 2027-01-02 · The shortlist boundary was a tie on start count
 
 Positions 24 and 25 kept 86 starts each. The score broke the tie. The model proposal ranked 508th out of 1,080 double changes and remains an independent entry. A separate calculation recovered all 24 promoted drawings, the boundary and the complete ranking digest. The Spark passed 92 focused tests, with two awaiting later results.
+
+## 2027-01-02 · Held Shapes links each reference to its original atoms
+
+The reader reconstructs paired torque scores from small records and resolves atom arrays through a separate table. The 128 reference requests link to the existing Loaded Mesh archive. In a Spark trial using two historical endpoints, both arrays restored all 13,880 sites, reaction torques, energies and forces through ASE. The 95 focused tests passed and two await the new finalists.

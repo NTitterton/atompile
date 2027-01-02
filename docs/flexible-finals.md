@@ -48,3 +48,5 @@ done
 To regrade a published set of records, use `python "$test_script" check --plan "$PLAN"`. This rebuilds the [comparison](../src/atompile/flexible_finals.py), including the selection and seats, from the archived numerical evidence. It needs the rigid kernels and no new minimizations. The per-atom checks require the original endpoint states or a new run.
 
 The first three digits of a pose key give the input index. `p` and `m` indicate positive and negative load. The drawing follows in its original orientation. Historical states keep their original keys in `source_key`. The new compressed file contains only newly measured requests. Each endpoint hash covers six little-endian 64-bit floats per atom, with position in Å followed by force in eV/Å. An endpoint can exist even if the pose did not qualify for the torque comparison.
+
+[Held Shapes](held-shapes.md) describes the reusable tables of poses, forces, failed attempts and linked reference states. Its small measurement table supports scoring without an optimizer.
