@@ -28,3 +28,28 @@ Keep the original rule of choosing the first maximum after rounding probabilitie
 Publish the decisions first. Then score them with the [existing 20 fs simulations](shuffled-cuts.md) of all sixteen choices per question. Compare the self-play designer with its earlier masked version on the shuffled view, pairing work differences by drawing with the same 20,000 resamples within site pairs as Separate Cuts. Keep the fixed opponent, supervision and local rule visible.
 
 The physical comparisons describe what happens to existing choices when we change the calculation during inference. These drawings have already been studied. This test does not estimate performance on new gears or resolve the [sensitivity to integration step](marker-refinement.md).
+
+## Reproduce the inference comparison
+
+The [choice reader](../src/atompile/compact_choices.py) checks the [arithmetic result](marker-arithmetic.md) against its recorded layer trace and the version of the compact calculation. It refuses an unsuccessful probe. The [GPU runner](../src/nanollm/workshop/compact_choices.py) opens the original adapters read-only. Before applying the final layer it computes one extra fingerprint after restoring the complete options to the shuffled order. The model itself receives the supplied order.
+
+Follow the [Separate Cuts setup](separate-cuts.md#train-from-the-same-examples) to recover the checkpoint and original player directory. Set `CHECKPOINTS` to the parent of the GPT-OSS checkpoint, `PLAYERS` to that training run’s `players` directory and `NEW` to an unused output directory. Use `record` once before `verify` for a new recording with unused report paths.
+
+```sh
+export PYTHONPATH=src
+tool=scripts/workshop/compact_choices.py
+probe=$(sha256sum reports/marker-arithmetic.json | cut -d' ' -f1)
+fit=$(sha256sum reports/separate-fit.json | cut -d' ' -f1)
+for phase in preflight predict repeat verify
+do
+    python "$tool" "$phase" --arithmetic "$probe" --fit "$fit" \
+        --checkpoints "$CHECKPOINTS" --models "$PLAYERS" --output "$NEW" || exit 1
+done
+```
+
+Once recorded, the compact decisions can be verified on a CPU with the checkout and its training dependencies. Both digests of the frozen features and the 1,167,360 raw digit scores must agree between traversals. The raw bytes use little-endian float32. For example, changing only the sign of an exact zero counts as a bit change even though subtracting the two gives zero.
+
+```sh
+answers=$(sha256sum reports/compact-choices.json | cut -d' ' -f1)
+python scripts/workshop/compact_choices.py check --sha256 "$answers"
+```

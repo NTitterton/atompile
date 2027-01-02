@@ -7819,3 +7819,7 @@ Following the [quick start](../README.md#try-it) in the public gallery ZIP repro
 ## 2027-01-02 · Which order effects carry into the trained designers?
 
 [Compact Cuts](compact-cuts.md) specifies an inference check only if the eight practice examples pass the arithmetic probe. It compares 291,840 pairs of scores under intact reversal with weights held fixed. The later physical comparison uses the same 480 drawings that motivated this check.
+
+## 2027-01-02 · The trained-player test checks exact reversals
+
+The [runner](compact-cuts.md#reproduce-the-inference-comparison) keeps the input order intact and compares restored states before the final layer. Tests include a reversed score with a sign change on a zero, exact ties and a failed probe. New predictions still require a successful practice check.
