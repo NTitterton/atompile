@@ -129,3 +129,33 @@ Nine candidates had a historical match. A separate reconstruction checked all 7,
 Use `QUESTIONS=35dbe35c93fd9bf56f1c0a31a447c4be7d028d17ce13cc362025bb996e6a9fee`.
 
 The [token record](../reports/reward-tokens.json) contains two groups of 240 drawings with 90,240 nonpadding tokens each. An independent implementation built the complete text of each question, including all 16 ordered markers, and recovered the same prompt, input and query-position digests for both groups. Use `TOKENS=94dd7820dbb48dab2d8ed658714dbf362f82833a5dcee1a9c26becf3f6c5ae69`.
+
+## Play the same question with two rewards
+
+The archive requires both training rewards, the submitted choices and the new motion results. The game reader and tests can be used separately.
+
+The [reader](../src/atompile/reward_pairs.py) lets you give the same action and opening to both versions of a game. For example, install cut 2 at X and cut 1 at Y. Inspect opening 3. How does the decision fare with each training signal?
+
+```python
+from atompile import reward_pairs as study
+
+db = study.evidence("artifacts/experiments/reward-pairs")
+example = next(study.games(db))
+print(example.id, example.drawing)
+play = example.play("21", 3)
+for method in ("coarse", "fine"):
+    row = play[method]
+    print(method, row["rank"], row["score"], row["robust"])
+    print("At opening 3", row["payoff"], row["regret"])
+```
+
+`score` includes failed starts. `payoff` is the mean for the selected opening alone. `regret` is the gap to the best pair of cuts at that opening. Both raw tables use a denominator of 16,000,000 per opening. This leaves room for a half unit on the average of the two fine grids. Divide the total `credit` by 256,000,000 to get the full score.
+
+Use `study.questions(db, "test")` to read just the fresh prompts. Each drawing has eight filed decisions. We simulate their **distinct** completions. An untested completion has no known outcome. Keep the whole drawing together when sampling or splitting. The training questions also appear in the [original training set](brake-players.md).
+
+The [CPU audit](../src/atompile/reward_replay.py) reconstructs both practice tables from energy sums, checks the raw digit scores against both traversal receipts and reproduces the score differences and resampling limits from the public tables.
+
+```sh
+python scripts/download_experiments.py reward-pairs
+OPENBLAS_NUM_THREADS=1 python -c 'from atompile import reward_pairs as r; print(r.replay(r.evidence("artifacts/experiments/reward-pairs")))'
+```

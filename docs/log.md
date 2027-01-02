@@ -7211,3 +7211,7 @@ The [standard-library example](../examples/benchmark/README.md#three-neighbors) 
 ## 2027-01-02 · The two presentations differ only at the outer pairs
 
 The Spark prepared both views in both orders. Another implementation recovered all 4,800 [text and token digests](outer-pairs.md#did-the-prompts-match) and the same 32 changed positions for every pair. The Spark passed 150 checks with two awaiting measurements. The training decision still depends on the original numerical check.
+
+## 2027-01-02 · Replay 61,440 practice payoffs after a Parquet round trip
+
+The [Reward Pairs reader](reward-steps.md#play-the-same-question-with-two-rewards) preserves half units in the fine reward and retrieves question rows independently of answers. A boundary test caught a 32-bit field that was too small for probabilities in trillionths. The corrected schema uses 64 bits. The Spark passed 59 checks with six pending exports or measurements. We recovered all 61,440 actual coarse payoffs and their regrets, supplying the same coarse records in both slots as a control. The fine practice trajectories are still in progress.
