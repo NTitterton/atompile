@@ -19,9 +19,10 @@ Use `--simultaneous` on `submit` if your policy saw the original wheel at every 
 
 ## Estimate the cost first
 
-Use `REFERENCE` for the SHA-256 of `reports/eight-fields.json` from the public study. The submission step can run before this archive is available. The later steps need the reference and the launch records it identifies.
+For the [public set](../reports/eight-fields.json), set `REFERENCE` to the SHA-256 below. Submission works without the launch records. The remaining steps need them.
 
 ```sh
+REFERENCE=457f7637d2919095760fed3e9db270470f3457c53f3e978f17746b5f45681f9f
 python "$script" plan --root "$run" --entry "$ENTRY" --reference "$REFERENCE"
 ```
 
@@ -63,3 +64,16 @@ python "$script" check --root "$run" --entry "$ENTRY" --reference "$REFERENCE" -
 Each row under `comparisons` gives your score minus one reference, then the paired interval and wins, ties and losses across starting wheels. Compare with `initial` to see how much you improved the wheels, with `constant` to compare with the repeating gear, and with `local` and `league` to compare with the local rule and the self-play ensemble. The terms under `starts` separate changes in coverage and work at shared starts. The nomination selects the wheel with the most robust starts, then highest score, then lowest drawing code.
 
 These are estimates for a single gear family with rigid atoms and interpolated contacts. The tool cannot establish performance at another mounting. Anyone can reuse these public drawings and inspect the answers. Record simulator access and repeated attempts separately from a blind first proposal.
+
+## Check against two known submissions
+
+To check the full path without running new motion trials, use the [constant example](../examples/benchmark/README.md#submit-all-120-drawings-together). Its eight batches answer `00` for every question. This gives the same wheel in every row. All 960 decisions stay in the submission, and the plan has no new launches.
+
+For a small run with new measurements, change just the first answer in each batch. In order, use `21`, `01`, `03`, `32`, `10`, `01`, `13` and `20`. Generate each next question batch with your changed answers. This gives wheel `2003101203102311` at index zero. The other 119 wheels still repeat cut zero. The new wheel passed 68 of 128 starts on both grids. The repeated reference passed 78.
+
+| Example | Launches per traversal | Passing starts out of 15,360 | Mean work credit |
+| --- | ---: | ---: | ---: |
+| Constant | 0 | 9,360 | 0.383058719 |
+| One replacement | 2,560 | 9,350 | 0.382422640 |
+
+The two entries have SHA-256 digests `e2732d2e6e74f62097f4077e8ed672741c60095976c70b901f7f3bed229cd0b2` and `f7d11a05f651aab1166452579192aa1495e5419b64a24186f34ad75499f0ce77` respectively. We verified both on the Spark using only the three handoff files per entry and the shared checkout. The checker rejected a copy with one changed bit in the compressed measurements. We also recovered the per-start grades and all 18 paired intervals independently from the launch records.
