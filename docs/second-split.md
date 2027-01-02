@@ -119,3 +119,63 @@ python "$drive" check --source "$FORCES" --reference "$REFERENCE" --sha256 "$DRI
 ```
 
 On published data run the last command alone with the SHA-256 of `reports/second-drive.json` as `DRIVE`. To record a fresh result, use empty output paths and run `record` before `verify`.
+
+## Recover a second split
+
+The [reader](../src/atompile/second_gears.py) is available now. The download examples below depend on the forthcoming Second Gears tables.
+
+The first five geometry tables recover all the atoms and bonds. The wheels index gives a fingerprint for each rebuilt follower. You can use these tables without reading any load results.
+
+Read the geometry tables with NumPy and PyArrow. Use the project environment in a source checkout.
+
+```sh
+export PYTHONPATH=src
+python scripts/download_tables.py second-gears --limit-mb 16 \
+  --table rotors geometry --table cuts geometry --table paths geometry \
+  --table parents geometry --table edits geometry --table wheels geometry
+```
+
+```python
+from atompile import second_gears as gears
+
+db = gears.evidence("artifacts/tables/second-gears")
+lab = gears.library(db)
+row = max(gears.joined.rows(db, "wheels", "geometry"),
+          key=lambda r: (r["loss"], r["generation"], r["carbon_sha256"]))
+key = row["root"], row["loss"], row["carbon_sha256"]
+path = lab.trace(*key)
+print(len(path), path[0]["remove"], path[0]["fill"])
+driver, wheel = lab.build(*key)
+assert wheel.signature() == row["follower_sha256"]
+print(len(wheel.numbers), len(wheel.bonds), wheel.xyz[0])
+```
+
+This example takes a late descendant at the lightest mass. Every path starts from `split-e5fe5d9e31f1`. The first entry contains two cuts and one replacement. Each later entry removes and restores one chain. All indices refer to the same stock follower. Use `wheel.numbers` for atomic numbers, `wheel.xyz` for coordinates in Å and `wheel.bonds` for pairs of zero-based atom indices.
+
+The [package script](../scripts/workshop/pack_second_gears.py) also compares both reconstructions directly. After the geometry report is available, run `python scripts/workshop/pack_second_gears.py geometry --search "$SEARCH" --verify` to check every atom and bond against the original builder.
+
+### Follow a nomination
+
+Each published case carries eight rounded angles in microdegrees. The forecast table gives the predicted probability of passing at each sign. These are estimates from GPT-OSS-120B and its adapters. Several wheels can produce the same rounded input, and several methods can select the same wheel. Only the selected wheels have load tests. Gaps in that coverage cannot be counted as failures or successes.
+
+```sh
+python scripts/download_experiments.py second-gears
+```
+
+```python
+from atompile import second_gears as gears
+
+db = gears.evidence()
+rows = gears.joined.rows
+tickets = list(rows(db, "tickets", "search"))
+for vote in tickets:
+    if vote["method"] != "league":
+        continue
+    name = vote["drawing"]
+    trials = [x for x in rows(db, "loads", "middle") if x["gear"] == name]
+    print(vote["loss"], name, sum(x["passed"] for x in trials), len(trials))
+
+print(gears.replay(db))
+```
+
+The [offline replay](../src/atompile/second_replay.py) restores the search, the model predictions from the saved digit scores, the six nominations per mass, the load tests and the two drives. It runs without model weights or new force calculations. The full download includes outcomes. Keep this entire family together if you split a corpus for evaluation.

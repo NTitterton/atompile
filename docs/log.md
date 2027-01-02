@@ -7267,3 +7267,7 @@ The Second Split grader follows the public spring choices and frozen sign foreca
 ## 2027-01-02 · Freeze the single follow-up to Second Split
 
 The original split gear reproduced its 32 successful starts from both archived step sizes. Its replacement will have to pass the same motion test and all eight static checks. The Spark passed 54 tests and skipped six awaiting results. Keep the winner rule fixed if no wheel passes the static tests.
+
+## 2027-01-02 · Read the proposals without reading their grades
+
+The Second Gears reader applied all 2,243 first moves without opening the new force panel. Six sampled wheels matched the original builder. Its score calculation recovered published Evolving Paths predictions for all 43 proposals from 19 player readouts and four prompt orders. A Parquet test covers angles wider than a signed 16-bit field and eleven-place probabilities. The Spark passed 112 tests with ten checks pending new reports.
