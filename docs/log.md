@@ -7427,3 +7427,7 @@ Added the original control comparison and the five nominations per mass. The reh
 ## 2027-01-02 · Two Atoms prompt resolution
 
 Twelve restoration drawings give seven prompts at the registered resolution. All 36 exchanges have distinct inputs. Confirmed the 65,280 tokens, control indices, finalist assignments and exact rounded estimates before scoring.
+
+## 2027-01-02 · Two Atoms signed test
+
+The grader counts all 31 restorations exactly once, including the 19 outside the ballot. Synthetic cases cover a winner outside the nominations, an exchange-only success, a failed release, unresolved loads and a panel with no eligible motion test.

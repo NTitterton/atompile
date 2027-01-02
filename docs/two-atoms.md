@@ -77,3 +77,20 @@ The last command uses the public reports alone. It recomputes the signed forecas
 The [recorded prompts](../reports/refill-ballot-prompts.json) give the players seven distinct inputs for the 12 direct restoration finalists. Three pairs and one group of three become identical after rounding the predicted twists to microdegrees. These drawings share all model scores. In a tie we use the original spring ranking, which retains additional precision. The 36 exchange finalists have distinct inputs. Two of the 48 finalists were screened in Second Split, without a signed test.
 
 There are 43 new inputs, 21 old controls, four orders per input and 65,280 tokens before padding. We checked the mass and all eight estimates on every drawing against the spring report and recovered the 43 distinct inputs separately.
+
+## Test each signed load and release
+
+The [static runner](../scripts/workshop/refill_loads.py) replays the shortlist and ballots, rebuilds every nomination plus every direct restoration and checks its atom counts, exterior, surface, spring constants and center. For each distinct wheel it starts from a state with no load. Apply each signed torque separately, then release it. A complete traversal has 17 states per wheel. Repeat in reverse order. Repeated nominations count in the method comparisons. The prediction error counts each resolved angle once. The sign of a residual is measured twist minus predicted twist. We give every distinct restoration equal weight for the primary question, even when none of the players selects it.
+
+Use the [Split Paths force environment](split-paths.md), the same shared LAMMPS library and an empty `TRIALS` folder. The final `check` reconstructs all static grades from the published records without running the force calculations again.
+
+```sh
+tool=scripts/workshop/refill_loads.py
+for phase in inputs measure repeat verify
+do
+    python "$tool" "$phase" --root "$TRIALS" --questions "$PLAN" --picks "$PICKS" --library "$LIBRARY" --workers 4 || exit 1
+done
+python "$tool" check --questions "$PLAN" --picks "$PICKS"
+```
+
+For a new study, run `record` before `verify` in a checkout without the two output files. Keep the original reports for comparison. The static digest is the SHA-256 of `reports/two-atoms.json`. The [grader](../src/atompile/refill_loads.py) records a separate pass count per method and mass, including any nominations that coincide.
