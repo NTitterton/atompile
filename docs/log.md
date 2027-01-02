@@ -7595,3 +7595,7 @@ Both traversals of 4,915,200 loaded launches finished on the Spark, plus Uniform
 ## 2027-01-02 · The three-tooth rule got all 3,072 launches right
 
 We predicted [all switches and outcomes](three-neighbors.md#how-often-did-the-rule-miss) in this one reverse launch across 16 new backgrounds and both grids. Clearance accounted for every failure. The Spark repeated both traversals and passed 73 tests with one unrelated trial pending.
+
+## 2027-01-02 · Reversing intact markers still changed the frozen scores
+
+[The full checkpoint](separate-cuts.md#how-close-was-the-full-model-probe) reproduced its two runs exactly. On the same eight training drawings in a different layout, three top markers changed. We recorded both digit scores, the independent continuations and the discrepancy before training.

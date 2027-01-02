@@ -133,3 +133,14 @@ python "$tool" --live --checkpoints "$CHECKPOINTS" --drawing X00Y002311200000
 ## Challenge the other designers
 
 [Cross-inspection](cross-inspection.md) pairs each inspector with designers from both other families on the shared test set. It compares the openings they chose using the best available repair at each opening.
+
+## How close was the full-model probe?
+
+On the first eight training drawings, the [frozen GPT-OSS run](../reports/separate-probe.json) reproduced every recorded logit on a second pass through the same layout. **Changing the layout changed the numbers.** We restored the original order before taking differences.
+
+| Comparison with the packed run | Digit scores | Mean absolute difference | Maximum | Same top marker by logit gap |
+| --- | ---: | ---: | ---: | ---: |
+| Reverse 16 intact markers | 256 | 0.181727 | 1.145062 | 5 / 8 |
+| Run 16 continuations individually on the first drawing | 32 | 0.439516 | 1.547176 | 1 / 1 |
+
+All single digit scores changed. Subtracting the 0 logit from the 1 logit reduced the mean absolute change to 0.084957 under reversal and 0.116793 in the individual runs. The comparisons above use the original frozen scores before correction. The eight practice drawings are a diagnostic. We preserve the registered calculation and will report the measured sensitivity of the trained models. An attention mask alone does not establish numerical invariance for this implementation.
