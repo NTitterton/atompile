@@ -1,0 +1,529 @@
+{
+  "model": {
+    "kind": "adapter",
+    "sha256": "82810802d0033bf156c696d5ad0c55ae8c61b0b0071e2c9956d7e1038894aa19",
+    "files": 56,
+    "bytes": 35863536,
+    "experiment": "gpt-oss-brake-players-v1"
+  },
+  "package": "5b548e7a93593ad3005e322e777fc3965ee157f64aba23e7aae56ed145f99665",
+  "recovery": {
+    "inputs": 2520,
+    "predictions": 47880,
+    "logits": 1532160,
+    "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+    "tokenizer": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+    "prefixes": {
+      "train-0": "48648d5d5555d47d3725ba1d3f0b2feefebf1a597fe6ab07c751a02574fb574f",
+      "train-1": "a8beeea0b9c3dcb3203267ebd2c58eeb8dbbe5d59cf137cd2f0ca922fb71fe7e",
+      "train-2": "cff85865b8017c2f580a05f0fe4a8ca5e33b6192b25c55849c037a6a05e47aa3",
+      "train-3": "5be11e0067668419e781f8a25edf5ce193e1925c8ba68700c5e297a0fbf3f490",
+      "train-4": "4608c7afcfa6f402d4b5ff22467e78131888d1da83c049d2e0485e41afec526b",
+      "test-0": "f4eb0c8b27090a7e5bc8cdf14dbbb3d8f6c336bebd5358c2c3da63e4e0c010c5",
+      "test-1": "d1a9b55606dacf0d01eb52f0eeb97c1ae812070ce848e283189b5fed04f5b008",
+      "repeat-0": "84ac86afefe18eb6c4c488592a0750e0d0f98b77a056df7198e2ac6835a6f222"
+    },
+    "scores": {
+      "train-0": "63f61d6417ee53a1cde818ba5eae388b8d442cc318eed81bb7c1ef526bd3d892",
+      "train-1": "9909c6507927d0addfd353658df80812d172807da9a97720bb175fa765c44517",
+      "train-2": "b3af2bb027584071479175232a15dae02b862eccdb49e50576bc1f503b3f973e",
+      "train-3": "4d14fcc78ea141523f12cf78b24bf3efc6f68030a13fd3d4b8a5b56afb0bfb5e",
+      "train-4": "73c6b7055617925c1901d694de6cf2ed7b2b8d4d9888ea80eb49e86bd4d9efc3",
+      "test-0": "0b7126f0089f8245df5cb01b5499791b8a466f53a3dbe14ae24039a25c2e0ead",
+      "test-1": "147d48caf8f44afe3fd7df06277b14810ff36a8f5a1f760bc116268d25d84c2f",
+      "repeat-0": "dcc555740b07dafbe591c04f0b46a3fb47c89a16f3e09a8fd69b8aaecac9b4ca"
+    }
+  },
+  "markers": {
+    "tokenizer": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+    "panels": {
+      "train": {
+        "inputs": "7c24ce8038feaf09a71aed7a48b1bbcad05f0d2abaf52bfc950172541551def8",
+        "checks": 512
+      },
+      "test": {
+        "inputs": "1e7f11987e9b7575f7be25f289074c62c4d41c850ce48c599f2fdef3d6e0edb7",
+        "checks": 512
+      },
+      "repeat": {
+        "inputs": "82b73915cd43327dbb32be14f9cb4273689bc20336ce8482c11f10ef67af00b6",
+        "checks": 256
+      }
+    }
+  },
+  "peft": "0.22.0",
+  "transformers": "5.27.1",
+  "operators": {
+    "designer-supervised-27010171": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-supervised-27010171": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-fixed-27010171": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-fixed-27010171": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-league-27010171": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-league-27010171": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-supervised-27010172": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-supervised-27010172": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-fixed-27010172": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-fixed-27010172": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-league-27010172": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-league-27010172": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-supervised-27010173": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-supervised-27010173": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-fixed-27010173": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-fixed-27010173": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-league-27010173": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-league-27010173": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    }
+  },
+  "targets": "957df36c788f4384fad87a91def8b963b66c21286b07b76131725001456ee3ed",
+  "script": "7e0b719491e169b4022bcac7b9f5a95f35dd61415a2c918ac03e3aa8307a6cd6",
+  "probe": "0e2900256e3e312dd8e329631050faff5591b59d2f4473430aeba677b62a7c52"
+}

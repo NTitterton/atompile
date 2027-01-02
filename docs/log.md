@@ -7435,3 +7435,7 @@ The grader counts all 31 restorations exactly once, including the 19 outside the
 ## 2027-01-02 · Conditional transmission trial
 
 The new comparison recovers the original Split Drive control, uses the same spacing and accepts only a static success. A restoration without a nomination can still win. Checked the control and 77 tests on the Spark before any repair ballots or loads.
+
+## 2027-01-02 · Brake Players release checks
+
+Loaded 18 adapters and the original frozen GPT-OSS-120B on the Spark. Replayed all 47,880 readouts and 1,532,160 digit scores twice from the model bundle. All eight groups of hidden states and scores matched. Checked 173 tests ahead of the public download.
