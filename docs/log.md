@@ -7299,3 +7299,7 @@ Both offline renderers verified all 4,760 Split Paths visits, 3,072 Evolving Pat
 ## 2027-01-02 · Read back 3,395 wheels
 
 The first full geometry check called a loader missing from the motion module. Switched to the locked spring report reader and added a regression test at all three masses. [Both traversals](second-split.md#recover-a-second-split) matched all 34,218,668 follower atoms and 50,603,401 bonds. Verified the totals separately from the carbon and hydrogen counts. The reader tests passed 17 cases with four waiting for later measurements.
+
+## 2027-01-02 · Move both axes of the training game
+
+The [prompt builder](shuffled-cuts.md#recover-the-questions-and-tokens) moves each label with its neighbors. Check that each payoff returns to the right physical cut and opening. All 43 available focused checks passed on the Spark. Four require input or motion reports.

@@ -27,3 +27,16 @@ Generate test permutations once with seed 270102503 in test row order. Repeat al
 The primary comparison is the **shuffled training group's self-play score minus the original group's self-play score on the shuffled view**. Divide the difference in integer credit by 61,440,000,000. Use NumPy `default_rng(270102504)` to sample four paired questions with replacement inside each of the 120 site pairs. Generate 20,000 draws in draw, site pair and question order. Use lexicographic pair order. Report sorted ranks 500 and 19,501 counting from one. Require a positive mean and a positive lower endpoint to claim a benefit under these conditions.
 
 Also report what happens on the standard list. Check whether the designer keeps the same cuts, the same position or neither when going from shuffled to mirrored. Compare all three phases with the base checkpoint, local triples, the constant `00` and the best measured answer per question. Check each inspector's regret against both uniform answers and its own designer. These are secondary comparisons. An improvement on shuffled choices would still leave the question of performance under finer or direct contact forces open.
+
+## Recover the questions and tokens
+
+Use the [source checkout](../AGENTS.md#checks) and the original tokenizer. Starting from scratch, use `draw` once to make `reports/shuffled-cuts.json` and set `PLAN` to its SHA-256. Then use `tokens` once with the same arguments as `rebuild`. To verify a published set run just these commands.
+
+```sh
+export PYTHONPATH=src
+script=scripts/workshop/shuffled_cuts.py
+python "$script" redraw
+python "$script" rebuild --plan "$PLAN" --checkpoints "$CHECKPOINTS"
+```
+
+The [input check](../src/nanollm/workshop/shuffled_cuts.py) sets aside complete rotations, then matches every rendered token to its position on the original list. Within the 11 tokens of each marker, offsets 1, 3 and 5 move with the cuts. Offsets 7 and 9 move with the openings. The question, separators, rating positions and padding are unchanged. Rebuilding checks the boundaries for both possible next digits on every marker.
