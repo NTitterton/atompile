@@ -7215,3 +7215,7 @@ The Spark prepared both views in both orders. Another implementation recovered a
 ## 2027-01-02 · Replay 61,440 practice payoffs after a Parquet round trip
 
 The [Reward Pairs reader](reward-steps.md#play-the-same-question-with-two-rewards) preserves half units in the fine reward and retrieves question rows independently of answers. A boundary test caught a 32-bit field that was too small for probabilities in trillionths. The corrected schema uses 64 bits. The Spark passed 59 checks with six pending exports or measurements. We recovered all 61,440 actual coarse payoffs and their regrets, supplying the same coarse records in both slots as a control. The fine practice trajectories are still in progress.
+
+## 2027-01-02 · Verify the reward player reader before fitting
+
+A Spark rehearsal used the six parent designers, test doubles for the 24 planned continuations and the actual GPT-OSS tokenizer. The reader recovered all 291,840 synthetic digit scores, checked 512 prompt boundaries and built a batch for a fresh drawing. The package suite passed 98 tests with ten deferred until the real checkpoints or outcomes exist. These checks establish the release format. The two teams still need their training rewards, fits and blind test.

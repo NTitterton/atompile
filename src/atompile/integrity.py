@@ -123,6 +123,7 @@ NEIGHBOR_PLAYERS = "gpt-oss-neighbor-players-v1"
 CENTERED_PLAYERS = "gpt-oss-centered-players-v1"
 PRESERVE_PLAYERS = "gpt-oss-preserve-players-v1"
 INSPECTION_PLAYERS = "gpt-oss-inspection-players-v1"
+REWARD_PLAYERS = "gpt-oss-reward-players-v1"
 BRAKE_PLAYERS = "gpt-oss-brake-players-v1"
 BRIDGE_PLAYERS = "gpt-oss-bridge-players-v1"
 SUPPORT_PLAYERS = "gpt-oss-support-players-v1"
@@ -369,6 +370,39 @@ MODEL_LAYOUTS[PRESERVE_PLAYERS] = (MODEL_LAYOUTS[START_PLAYERS] - {"logits/score
         f"fixed/{seed}/{name}"
         for seed in (2731503, 2731504, 2731505)
         for name in ("adapter_config.json", "adapter_model.safetensors")
+    ),
+}
+MODEL_LAYOUTS[REWARD_PLAYERS] = {
+    "README.md",
+    "architecture.json",
+    "rules-five-brake-design.json",
+    "rules-brake-players.json",
+    "rules-reward-steps.json",
+    "Diamond_Machine_Parts.LICENSE",
+    "brake-drawings.json",
+    "brake-fit.json",
+    "reward-questions.json",
+    "reward-tokens.json",
+    "reward-fit.json",
+    "reward-choices.json",
+    "example.json",
+    "logits/test-0.safetensors",
+    "logits/test-1.safetensors",
+    *(
+        f"{role}/{branch}/{seed}/{name}"
+        for branch in (
+            "supervised",
+            "league",
+            "coarse_fixed",
+            "coarse_league",
+            "fine_fixed",
+            "fine_league",
+        )
+        for role in (
+            ("designer",) if branch in ("supervised", "league") else ("designer", "inspector")
+        )
+        for seed in (27010171, 27010172, 27010173)
+        for name in ("adapter_model.safetensors", "adapter_config.json")
     ),
 }
 MODEL_LAYOUTS[BRAKE_PLAYERS] = {

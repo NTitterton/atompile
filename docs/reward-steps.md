@@ -159,3 +159,39 @@ The [CPU audit](../src/atompile/reward_replay.py) reconstructs both practice tab
 python scripts/download_experiments.py reward-pairs
 OPENBLAS_NUM_THREADS=1 python -c 'from atompile import reward_pairs as r; print(r.replay(r.evidence("artifacts/experiments/reward-pairs")))'
 ```
+
+## Use the paired designers
+
+This reader requires the Reward Players archive, which will follow the training, test and replay checks.
+
+Try one drawing with both self-play teams. The [reader](../scripts/workshop/try_reward_players.py) uses saved digit scores on CPU. The 480 indices match the [new questions](#which-drawings-are-new) in order. The two parent policies come from the first Brake Players study.
+
+```sh
+export PYTHONPATH=src
+tool=scripts/workshop/try_reward_players.py
+python "$tool" --index 0 --policy fine_league
+python "$tool" --index 0 --policy coarse_league
+python "$tool" --index 0 --policy fine_fixed --seed 27010172
+python "$tool" --index 0 --policy supervised
+```
+
+| Name | Training after the common supervised fit |
+| --- | --- |
+| `fine_league` | Joint fine credit, adapting rival |
+| `coarse_league` | Original 20 fs credit, adapting rival |
+| `fine_fixed` | Joint fine credit, frozen rival |
+| `coarse_fixed` | Original 20 fs credit, frozen rival |
+| `supervised` | No further updates |
+| `league` | Original four self-play epochs on all 1,920 training games |
+
+Choose `base` for an unmodified GPT-OSS readout. Only the six three-seed design teams above submitted model decisions in this evaluation. A single seed and the base option are for diagnosis. Divide the output probabilities by `scale` to recover the preference for each action.
+
+For a fresh 16-site drawing, give the 14 known cuts and one X before one Y. Use the same GPU and GPT-OSS checkpoint environment as during training. The four continued policies can each supply an independent inspector. It recommends the opening with the greatest opportunity for improvement.
+
+```sh
+python "$tool" --live --checkpoints "$CHECKPOINTS" --drawing X00Y002311200000
+python "$tool" --live --checkpoints "$CHECKPOINTS" --drawing X00Y002311200000 --role inspector
+python "$tool" --live --checkpoints "$CHECKPOINTS" --index 479
+```
+
+The last command replays the original batch against the saved scores. Fresh drawings and inspector suggestions have no filed test verdict. The [full replay](../scripts/workshop/replay_reward_players.py) checks 291,840 digit scores from the unmodified checkpoint and the 18 designers. The [adapter audit](../scripts/workshop/export_reward_players.py) also checks the projections for all 12 inspectors.
