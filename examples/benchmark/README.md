@@ -377,6 +377,8 @@ python scripts/workshop/play_brakes.py --check reports/brake-example.json --tabl
 
 To [run your own wheel](../../docs/brake-players.md#try-your-own-two-missing-teeth), supply a drawing and answer or the response from the [public players](https://huggingface.co/nicktitterton/nanollm/tree/brake-players). Keep custom results separate from the two benchmark panels.
 
+[Inspect the saved result in a browser](../../site/README.md#which-cut-wins). The interactive viewer can read an exported run, compare every choice and produce a CSV of the individual launches.
+
 ## Three Neighbors
 
 Predict whether a gear will start without a clearance failure. [The study](../../docs/tooth-grades.md) uses three brake ratings, 16 different backgrounds and 32 adjacent triples. The [example](three_neighbors.py) works with the Python standard library in a research checkout.

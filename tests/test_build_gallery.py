@@ -58,7 +58,7 @@ def test_release(tmp_path, monkeypatch):
         assert z.read("repairs.js") == site.source("site/repairs.js")
         assert b'src="repairs.js"' in z.read("index.html")
         assert b"blob/v1.0.0/docs/trim-exchange.md" in z.read("index.html")
-        assert len(site.PAGES) == 38
+        assert len(site.PAGES) == 39
         assert b'href="returns.html"' in landing and b"released.js" not in landing
         assert b'href="mounts.html"' in landing and b"fixtures.js" not in landing
         assert b"mounts.html" in z.read("START.txt")
@@ -176,6 +176,29 @@ def test_release(tmp_path, monkeypatch):
             < scored.index(b"cut-results.js")
         )
         assert b"teeth.js" not in scored
+        assert b'href="brake-example.html"' in landing
+        assert b'href="brake-example.html"' in scored
+        assert b"brake-example.html" in z.read("START.txt")
+        story = z.read("brake-example.html")
+        assert b'href="cut-results.html"' in story
+        assert (
+            story.index(b"tooth-camera.js")
+            < story.index(b"cut-credit.js")
+            < story.index(b"brake-record.js")
+            < story.index(b"brake-example-data.js")
+            < story.index(b"brake-example.js")
+        )
+        assert b"cut-trials.js" not in story and b"teeth.js" not in story
+        assert b"blob/v1.0.0/reports/brake-example.json" in story
+        assert b"blob/v1.0.0/scripts/workshop/play_brakes.py" in story
+        for component in (
+            "brake-example-data.js",
+            "brake-record.js",
+            "brake-example.css",
+            "brake-example.js",
+        ):
+            assert component.encode() not in landing + exercise + scored
+            assert z.read(component) == site.source("site/" + component)
         assert b"blob/v1.0.0/docs/rim-survey.md#what-did-the-shortlist-miss" in scored
         assert b"blob/v1.0.0/docs/brake-players.md" in scored
         assert b"blob/v1.0.0/docs/fine-cuts.md#does-the-advantage-survive" in scored

@@ -59,6 +59,10 @@ ASSETS = (
     "site/cut-results.css",
     "site/cut-results.js",
     "site/cut-credit.js",
+    "site/brake-record.js",
+    "site/brake-example-data.js",
+    "site/brake-example.js",
+    "site/brake-example.css",
     "site/cut-trials.js",
     "site/cut-steps.js",
     "site/fine-trials.js",
@@ -86,6 +90,7 @@ PAGES = (
     "site/mounts.html",
     "site/two-cuts.html",
     "site/cut-results.html",
+    "site/brake-example.html",
     "site/cold-loads.html",
     "site/one-sweep.html",
     "site/repairs.html",
@@ -171,6 +176,9 @@ teeth or choose an opening to inspect. Save answers before closing. The
 command-line scorer takes full JSONL submissions for one role at a time.
 Once you have played, cut-results.html compares your answer sheet against
 GPT-OSS. Inspect five passes or failures for each start and export the panel.
+Which cut wins? opens brake-example.html. Explore one complete simulation
+or open a local JSON file from play_brakes.py. Compare all openings and
+check any start. The work credit always includes zeros for failures.
 Open the finer steps comparison to see where the winner switches on a drawing.
 Check both motors together or each on its own. Export all 480 comparisons.
 Open the other AtomBench exercises under examples/benchmark/.

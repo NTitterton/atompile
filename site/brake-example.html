@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Which cut wins? · nanoLLM</title>
+  <meta name="description" content="Compare one GPT-OSS gear with all 15 alternatives across five brakes, or open a local simulation to explore your own design.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="alignment.css">
+  <link rel="stylesheet" href="teeth.css">
+  <link rel="stylesheet" href="brake-example.css">
+  <script defer src="machines.js"></script>
+  <script defer src="repairs.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="blanks.js"></script>
+  <script defer src="carve.js"></script>
+  <script defer src="tooth-camera.js"></script>
+  <script defer src="cut-credit.js"></script>
+  <script defer src="brake-record.js"></script>
+  <script defer src="brake-example-data.js"></script>
+  <script defer src="brake-example.js"></script>
+</head>
+<body>
+  <a class="skip" href="#experiment">Skip to the experiment</a>
+  <div hidden>
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="resetIcon" viewBox="0 0 24 24"><path d="m8 10-5 0V5m.3 5A9 9 0 1 1 4 16"/></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 16c-4-.7-6-2-6-4 0-2.6 4.5-5 10-5s10 2.4 10 5-4.5 5-10 5m3-3-3 3 3 3"/><circle cx="12" cy="7" r="2.4" fill="currentColor"/></symbol>
+      <symbol id="mark" viewBox="0 0 36 36">
+        <g fill="currentColor" stroke="none">
+          <circle cx="18" cy="18" r="5.6"/>
+          <circle cx="18" cy="4.8" r="4.1"/><circle cx="18" cy="31.2" r="4.1"/>
+          <circle cx="6.57" cy="11.4" r="4.1"/><circle cx="29.43" cy="11.4" r="4.1"/>
+          <circle cx="6.57" cy="24.6" r="4.1"/><circle cx="29.43" cy="24.6" r="4.1"/>
+        </g>
+        <path d="M18 5v26M6.57 11.4l22.86 13.2M6.57 24.6l22.86-13.2" stroke-width="2.6"/>
+      </symbol>
+    </svg>
+  </div>
+  <header class="page cap">
+    <a href="index.html" class="brand" aria-label="nanoLLM home"><svg aria-hidden="true"><use href="#mark"/></svg>nanoLLM</a>
+    <a href="cut-results.html" class="return"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg>Two Cuts results</a>
+  </header>
+  <main class="page" id="experiment">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><i></i>Two Cuts · Worked example</p>
+        <h1>Which cut <em>wins?</em></h1>
+      </div>
+      <p>Take one gear from the model’s first choice through every opening. Try all 16 pairs of cuts or <a href="#your-run">bring your own run</a>.</p>
+    </div>
+    <noscript>Enable JavaScript to inspect a gear or <a href="../docs/brake-players.md#how-the-two-players-did">read the measurements</a>.</noscript>
+    <p id="problem" role="alert" hidden></p>
+    <div id="lab" hidden>
+      <div class="bar">
+        <div class="switch" role="group" aria-label="Grading rule">
+          <button aria-pressed="false" id="screen">20 fs</button>
+          <button aria-pressed="true" id="fine">5 + 1.25 fs</button>
+        </div>
+        <p id="source"></p>
+        <a class="record" href="#start-map">Inspect a start <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="workspace">
+        <figure>
+          <div class="studio">
+            <div id="wheel" class="frame" tabindex="0" role="group" aria-label="3D carbon gear" aria-describedby="help"></div>
+            <div id="sight" aria-hidden="true"><span class="pin x">X</span><span class="pin y">Y</span></div>
+            <div class="row presets">
+              <div class="switch" role="group" aria-label="Camera preset">
+                <button id="face" aria-pressed="true">Wheel</button>
+                <button id="focusX" aria-pressed="false">Tip X</button>
+                <button id="focusY" aria-pressed="false">Tip Y</button>
+                <button id="both" aria-pressed="false">Pair</button>
+                <button id="mesh" aria-pressed="false">Mesh</button>
+              </div>
+            </div>
+            <div class="metric" id="toothScale"></div>
+            <div class="zoomControls row">
+              <button id="out" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+              <button id="in" aria-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              <button id="reset" aria-label="Reset camera"><svg aria-hidden="true"><use href="#resetIcon"/></svg></button>
+            </div>
+          </div>
+          <figcaption>
+            <span id="help"><svg aria-hidden="true"><use href="#orbit"/></svg> Drag or use arrow keys to turn</span>
+            <span id="caption">Nominal mesh before seating</span>
+          </figcaption>
+        </figure>
+        <section class="pairs" aria-labelledby="prompt">
+          <div id="strip" aria-label="Incomplete drawing"></div>
+          <p id="tipSites" class="mono"></p>
+          <div class="pairHeader">
+            <h2 id="prompt">Try a pair</h2>
+            <label for="value" class="srLabel">Value on each cut</label>
+            <select id="value">
+              <option value="score">Work credit</option>
+              <option value="robust">Passes</option>
+              <option value="prob">Model probability</option>
+              <option value="opening">At this opening</option>
+            </select>
+          </div>
+          <div id="matrix" role="group" aria-label="Cut pair, X in rows and Y in columns"></div>
+          <div class="shortcuts">
+            <button id="original"></button>
+            <button id="winner"></button>
+          </div>
+          <p id="decision" role="status"></p>
+          <p id="difference" class="note"></p>
+        </section>
+      </div>
+      <div class="under">
+        <div>
+          <p id="word"></p>
+          <p class="note" id="mount"></p>
+        </div>
+        <div class="downloads row">
+          <button id="png"><svg aria-hidden="true"><use href="#save"/></svg> Image</button>
+          <button id="xyz">XYZ</button>
+          <button id="json">JSON</button>
+        </div>
+      </div>
+      <section id="start-map" aria-labelledby="where">
+        <div class="lead">
+          <div>
+            <p class="eyebrow">The inspector</p>
+            <h2 id="where">Where can this gear improve?</h2>
+          </div>
+          <div>
+            <p>The bars show how much extra work credit another pair could gain at each opening. Pick a bar to move the gears and inspect the eight starts there.</p>
+            <p id="challenge"></p>
+          </div>
+        </div>
+        <div id="opportunities" role="group" aria-label="Opening and possible gain"></div>
+        <div class="openingJumps">
+          <button id="reply"></button>
+          <button id="room"></button>
+        </div>
+        <div class="readings">
+          <div class="examine">
+            <h3 id="at"></h3>
+            <p id="gain"></p>
+            <button id="better" class="solid"></button>
+            <p id="tradeoff" class="note"></p>
+          </div>
+          <div>
+            <div id="measurements"></div>
+            <p class="note" id="method"></p>
+            <p id="energy" role="status"></p>
+          </div>
+        </div>
+        <div class="under">
+          <p class="note">Select a row for energy sums. The work credit includes a zero for each failed start.</p>
+          <div class="downloads row">
+            <button id="csv">All starts · CSV</button>
+            <button id="evidence">Run · JSON</button>
+          </div>
+        </div>
+        <p id="notice" role="status"></p>
+      </section>
+      <section id="your-run" class="explain">
+        <div>
+          <p class="eyebrow">Local results</p>
+          <h2>Inspect your run.</h2>
+          <p>Use a JSON record from <a href="../docs/brake-players.md#try-your-own-two-missing-teeth">play_brakes.py</a>. Both the 20 fs screen and the full comparison work here.</p>
+          <div class="row files">
+            <button id="open" class="solid">Open run</button>
+            <button id="restore">Reset example</button>
+            <input type="file" accept=".json,application/json" id="local" aria-label="Local measurement file" hidden>
+          </div>
+          <p id="fileStatus" role="status">Up to 300,000 bytes. The file stays in this tab.</p>
+          <a href="#experiment" class="record">Back to the cuts <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div>
+          <p><b>What changes?</b> X and Y mark two sites on a 16-tooth gear. Each cut keeps two of eight tip carbons. Every pair has 13,880 atoms and weighs 115,570.736 Da. The viewer shows nominal geometry before the gears settle. Drag to rotate. Try Tip X or Tip Y to see the kept atoms.</p>
+          <p><b>How do we score a cut?</b> Each of 128 starts must pass five loads. We divide uniform work by input over those loads, capped at one. At the finer settings a start earns the average of its two credits only if it passes at both steps. Each mean includes all failures.</p>
+          <p><b>How reliable is one choice?</b> The model probabilities describe which cut or opening the players prefer. They say nothing directly about the chance of passing. This is one example outside the benchmark. <a href="cut-results.html">Compare the full teams</a> or <a href="../docs/brake-players.md#how-the-two-players-did">read the study</a>.</p>
+          <details>
+            <summary>Data and limits</summary>
+            <p>The page rebuilds the grades from the pass flags and energy sums. It cannot verify the provenance of a local file. To check it independently, use the <a href="https://github.com/NTitterton/atompile/blob/main/scripts/workshop/play_brakes.py">command line reader</a>. These are rigid simulations on indexed force fields. They cannot establish manufacturability or the lifetime of a real gear.</p>
+            <p>Source files for the built-in example include the <a href="../reports/brake-example-answer.json">GPT-OSS response</a> and <a href="../reports/brake-example.json">launch records</a>. Download the selected wheel as XYZ or a geometry JSON file from below the drawing. Run JSON preserves the whole experiment.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="page">
+    <a href="index.html">nanoLLM</a>
+    <a href="two-cuts.html">Enter Two Cuts <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <p>Adapted from Tom Moore’s <a href="../NOTICE.md">Diamond Machine Parts</a>. Edits © Nick Titterton, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </footer>
+</body>
+</html>

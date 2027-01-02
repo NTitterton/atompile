@@ -266,6 +266,8 @@ For this worked example, compare all 16 completions. Test each on the same 128 s
 
 ### How the two players did
 
+[Try every pair in the gallery](../site/README.md#which-cut-wins). Open your own simulation in the same viewer, or download the data for an individual start.
+
 **Pair 00 won at both resolutions.** The team's pair, 11, moved from tenth to third out of 16 even though its own work credit fell. Five of its previous successes dropped out and three other starts came in. A competitor like 32 lost 13 and gained two. A higher rank can reflect what happened to the other gears.
 
 | Grading rule | Starts for 11 out of 128 | Credit for 11 | Rank | Starts for 00 | Credit for 00 |

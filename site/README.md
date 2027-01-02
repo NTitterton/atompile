@@ -91,6 +91,22 @@ python scripts/check_two_cuts_geometry.py --verify
 python scripts/check_gallery_two_cuts.py
 ```
 
+## Which cut wins?
+
+[Inspect a complete run](brake-example.html). The two missing tips are at sites 0 and 3. GPT-OSS gave pair 11 about 36% of its probability and selected opening 11 for inspection. The first 11 is a pair of cuts, one per tooth. The second is a starting position out of 16. The two players see the same unfinished drawing and answer separately.
+
+- Switch between **20 fs** and **5 + 1.25 fs**. The selected pair rises from tenth to third, even as it passes two fewer starts. Try **Best 00** at either setting. The table can also show the model probabilities, the numbers of successful starts and work credit at one opening.
+- At **opening 11** under the finer settings, try **20**. It does better at that opening but worse on average. Return to **GPT-OSS 11** and choose the largest opportunity at **9**. Compare any of the eight starts with the other settings. A cross identifies the failing brake.
+- Save the nominal geometry with **XYZ** or **JSON**. Use **Run · JSON** for all the measurements. **All starts · CSV** exports the selected grading rule for all 16 alternatives. Each row is a single start at one step size. Under the two-step rule both rows for a start carry the same combined numerator and denominator. Keep one of them when summing across starts. Blank energy fields mark launches that failed at least one brake.
+- Use **Open run** for [your own simulation](../docs/brake-players.md#try-your-own-two-missing-teeth). It stays in the browser. The viewer recalculates the scores, checks them against the report and leaves your previous valid file open if the comparison fails. It cannot authenticate the source. Only the built-in example has model probabilities.
+
+To verify the included data and test the browser from a checkout, run the following with `PYTHONPATH=src`, NumPy, Playwright and Chromium.
+
+```sh
+python scripts/workshop/gallery_brake_example.py --verify
+python -m scripts.check_gallery_brake_example
+```
+
 ## Compare your cuts
 
 After saving your JSONL, open [Which cuts hold up?](cut-results.html) in a checkout or new gallery build. **This reveals the scores.** Pick the same panel and choose **My cuts** or **My openings**. Files stay in the tab. The results page has no server, and the [blind editor](two-cuts.html) has no access to the scores.

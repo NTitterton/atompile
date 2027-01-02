@@ -1,0 +1,135 @@
+/* Five-brake worked example. Camera and export buttons share the blind editor's controls. */
+:root { --pass:#016249; --fail:#a52a13; --signal:#dbe8fa; }
+.intro a, .intro h1 em {color:var(--blue);}
+.pairs,.readings>div,.lead>div {min-width:0;}
+.srLabel {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;}
+#lab {font-variant-numeric:tabular-nums;}
+#tipSites {margin:.3rem 0 1.05rem;}
+.pairHeader,.shortcuts,.under,.openingJumps {display:flex;align-items:center;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap;}
+#prompt {font-size:clamp(1.5rem,2.16vw,2.3rem);}
+#value {font-size:.85rem;max-width:100%;}
+#matrix {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:.76rem 0 .22rem;}
+#matrix button {
+  display:grid;align-content:center;justify-items:center;gap:.1rem;
+  font:500 clamp(.78rem,.97vw,1rem)/1.25 var(--mono);
+  background:rgba(51,95,231,calc(.045 + .19 * var(--heat)));
+  min-height:clamp(58px,4.75vw,82px);border:1px solid #5866863b;border-radius:5px;
+}
+#matrix strong {font-size:1.18em;color:inherit;}
+#matrix [aria-pressed=true] {background:var(--blue);color:white;border-color:var(--blue);}
+#matrix button:hover,#opportunities button:hover {border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);}
+#matrix button:focus-visible,#opportunities button:focus-visible {outline-offset:1px;}
+.shortcuts button,.openingJumps button {font-size:.88rem;color:var(--blue-deep);font-weight:600;text-underline-offset:4px;}
+.shortcuts button:hover,.openingJumps button:not(:disabled):hover {text-decoration:underline;}
+#decision {margin:.36rem 0 .44rem;font-size:.97rem;line-height:1.32;font-weight:550;}
+#difference {min-height:3em;}
+.under {padding:1rem 0;gap:.9rem;border-top:1px solid var(--rule);margin:.65rem 0;}
+#word {font-size:1.04rem;}
+.downloads {flex-wrap:wrap;}
+#start-map {padding-top:clamp(1.5rem,3vw,4rem);border-top:1px solid var(--rule);}
+.lead,.readings {display:grid;grid-template-columns:1fr 1.22fr;gap:clamp(1.1rem,4vw,6rem);align-items:start;}
+.lead h2 {max-width:18ch;}
+.lead .eyebrow {color:var(--blue-deep);margin-bottom:.72rem;}
+#challenge {margin-top:.72rem;}
+#opportunities {margin:1.6rem 0 .3rem;display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:5px;}
+#opportunities button {background:var(--wash);padding:5px;display:grid;grid-template-rows:100px 1rem 1.7rem;gap:.35rem;align-items:end;
+  color:var(--ink);font:500 .93rem/1.5rem var(--mono);border:1px solid var(--rule);border-radius:5px;position:relative;}
+#opportunities button span:first-child {background:#829fae;height:calc(100% * var(--gain));}
+#opportunities button.picked span:first-child {background:var(--pass);}
+#opportunities button.picked span:last-child {font-weight:bold;text-decoration:underline;text-underline-offset:4px;}
+#opportunities button[aria-pressed=true] {border-color:var(--blue);color:var(--blue-deep);background:var(--signal);box-shadow:inset 0 0 0 1px var(--blue);}
+#opportunities button[aria-pressed=true] span:first-child {background:var(--blue);}
+.openingJumps {margin:0 0 1.6rem;}
+.readings {grid-template-columns:minmax(220px,.76fr) minmax(550px,1.6fr);margin-bottom:1rem;}
+.examine h3 {font-size:clamp(1.3rem,1.84vw,1.9rem);letter-spacing:-.045em;line-height:1.18;}
+.examine p,.examine button {margin-top:.9rem;max-width:42ch;}
+#better {font-size:.92rem;}
+.reading {display:grid;gap:0;align-items:center;text-align:center;width:100%;font-size:.85rem;
+  grid-template-columns:5rem 2.7rem repeat(5,minmax(0,1fr)) 4.6rem;}
+.headerRow {color:var(--soft);line-height:1.2;font-size:.79rem;border-bottom:1px solid var(--rule);padding-bottom:.45rem;}
+.trial {border-bottom:1px solid var(--rule);padding-block:.37rem;font-family:var(--mono);}
+.trial:hover {background:var(--wash);}
+.trial[aria-pressed=true] {background:var(--signal);box-shadow:inset 3px 0 var(--blue);}
+.kind {text-align:left;padding-left:.64rem;line-height:1.22;display:grid;gap:.17em;font-family:Helvetica,Arial,sans-serif;}
+.levels {grid-column:2/8;display:grid;line-height:1.38;}
+.level {display:grid;grid-template-columns:2.7rem repeat(5,minmax(0,1fr));align-items:center;}
+.level span:first-child,.kind span {font-size:.79rem;color:var(--soft);}
+.level .yes,.level .no {font:bold 1.03rem/1.09 system-ui,sans-serif;}
+.level .yes {color:var(--pass);}
+.level .no {color:var(--fail);}
+.short {display:none;}
+#method {margin:.68rem 0;}
+#energy {font-size:.91rem;line-height:1.45;min-height:3em;}
+#notice:empty {display:none;}
+#fileStatus {color:var(--soft);font-size:.88rem;}
+#your-run .files {margin-top:1.1rem;}
+#your-run .record {margin-top:.88rem;}
+#your-run .record svg {transform:rotate(-90deg);}
+#problem {margin:1rem 0;color:var(--fail);}
+@media(max-width:1040px){
+  .readings {grid-template-columns:minmax(207px,.7fr) minmax(490px,1.8fr);gap:1.6rem;}
+}
+@media(max-width:895px){
+  .lead,.readings {grid-template-columns:minmax(0,1fr);gap:1rem;}
+  .lead h2 {max-width:26ch;}
+  #opportunities {gap:4px;}
+  #opportunities button {padding:3px;grid-template-rows:82px 1rem 1.72rem;}
+  .bar #source {order:3;width:100%;}
+  #matrix button {font-size:.91rem;min-height:62px;}
+  #difference,#energy {min-height:0;}
+  .examine p {max-width:58ch;}
+  .readings {gap:1.7rem;}
+  .examine p,.examine button {margin-top:.57rem;}
+}
+@media(max-width:1000px){
+  #opportunities {grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;}
+  #opportunities button {grid-template-rows:61px 1rem 1.5rem;font-size:.86rem;}
+  #opportunities button span:first-child {margin-inline:1px;}
+  .openingJumps {gap:.35rem;}
+}
+@media(max-width:560px){
+  .short {display:inline;}
+  .long {display:none;}
+  .reading {grid-template-columns:4.2rem 2.35rem repeat(5,minmax(0,1fr)) 3.9rem;font-size:.77rem;}
+  .level {grid-template-columns:2.35rem repeat(5,minmax(0,1fr));}
+  .level span:first-child,.kind span {font-size:.73rem;}
+  .kind {padding-left:.45rem;}
+  .level .yes,.level .no {font-size:.95rem;}
+  .openingJumps button,.shortcuts button {font-size:.8rem;}
+  #matrix {gap:4px;}
+  #matrix button {font-size:clamp(.75rem,3.37vw,.89rem);min-height:56px;}
+  .pairHeader {gap:.5rem;}
+  #value {font-size:.8rem;}
+  .under {gap:.65rem;}
+  #word {font-size:.93rem;}
+  .bar {gap:.46rem;}
+  #decision {font-size:.92rem;}
+}
+@media(max-width:375px){
+  .reading {grid-template-columns:3.62rem 2.1rem repeat(5,minmax(0,1fr)) 3.66rem;font-size:.73rem;}
+  .level {grid-template-columns:2.1rem repeat(5,minmax(0,1fr));}
+  .level span:first-child,.kind span {font-size:.68rem;}
+  .level .yes,.level .no {font-size:.82rem;}
+  .pairHeader {gap:.32rem;}
+  #value {font-size:.76rem;max-width:56%;}
+  #prompt {font-size:1.28rem;}
+  .openingJumps button {font-size:.76rem;}
+  .openingJumps {gap:.2rem;}
+  #opportunities {gap:3px;}
+  .bar .record {font-size:.75rem;}
+  .downloads button {padding-inline:.6rem;}
+}
+
+#opportunities small {font:500 clamp(.68rem,.96vw,.84rem)/1 var(--mono);}
+#method,#energy {max-width:78ch;}
+#lab .under p+p {margin-top:.37rem;}
+@media(max-width:895px){#opportunities small {font-size:.68rem;}}
+@media(max-width:430px){#opportunities {grid-template-columns:repeat(4,minmax(0,1fr));}#opportunities small {font-size:.78rem;}#opportunities button {grid-template-rows:48px 1rem 1.38rem;gap:.2rem;}}
+@media(max-width:560px){
+  .studio {height:clamp(351px,99vw,494px);}
+  .openingJumps {gap:.1rem .3rem;}
+  .openingJumps button {font-size:.78rem;}
+}
+@media(max-width:375px){
+  .openingJumps button {font-size:.69rem;}
+}

@@ -7483,3 +7483,7 @@ The [closest Second Split miss](second-split.md#did-it-keep-the-32-starts) kept 
 ## 2027-01-02 · Replay two full drives from AtomPile tables
 
 [Second Gears](second-split.md#recover-a-second-split) packs 3,395 reversible edits, 1,536 model forecasts, 18 nominations, 104 individual load tests and 384 drive intervals. We checked the rebuilt geometries in both orders. On the Spark, eight complete motor reruns from the tables matched the pose and trace records. They cover both gears, step sizes and directions from the first position. The local package checks passed 104 tests.
+
+## 2027-01-02 · Inspect all alternatives to a live prediction
+
+[Which cut wins?](../site/README.md#which-cut-wins) compares a complete GPT-OSS example and reads custom records from the Python simulator. The browser reconstructed the work grades from pass flags and five-load energy sums. Both renderers checked 6,144 exported measurements across the two grading rules, the two gear exports, an image and a file with only the coarse simulation. Invalid inputs left the previous example available.
