@@ -7479,3 +7479,7 @@ The [worked example](brake-players.md#how-the-two-players-did) has one winner at
 ## 2027-01-02 · A lighter gear kept the starts but lost static margin
 
 The [closest Second Split miss](second-split.md#did-it-keep-the-32-starts) kept all 32 starts on both grids, with a minimum late speed of 90.5121% of target. It passed six of eight static checks. A 122.126 Da saving left work per unit mass down 0.0066%. The Spark reran 64,512,000 steps and the independent calculation agreed with all 384 intervals across the two wheels. All 60 targeted tests passed. The separate [two-carbon study](two-atoms.md) keeps its original acceptance rule.
+
+## 2027-01-02 · Replay two full drives from AtomPile tables
+
+[Second Gears](second-split.md#recover-a-second-split) packs 3,395 reversible edits, 1,536 model forecasts, 18 nominations, 104 individual load tests and 384 drive intervals. We checked the rebuilt geometries in both orders. On the Spark, eight complete motor reruns from the tables matched the pose and trace records. They cover both gears, step sizes and directions from the first position. The local package checks passed 104 tests.
