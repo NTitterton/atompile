@@ -7263,3 +7263,7 @@ On the Spark we used 48 familiar queries and 16 historical controls to rehearse 
 ## 2027-01-02 · Separate a self-play pass from a success by a different method
 
 The Second Split grader follows the public spring choices and frozen sign forecasts into the same force field. It counts reused drawings separately for each method and holds invalid loads and failed recoveries against the score. The motion selector uses all nominations. The Spark passed 206 checks and skipped five awaiting measurements or earlier reports.
+
+## 2027-01-02 · Freeze the single follow-up to Second Split
+
+The original split gear reproduced its 32 successful starts from both archived step sizes. Its replacement will have to pass the same motion test and all eight static checks. The Spark passed 54 tests and skipped six awaiting results. Keep the winner rule fixed if no wheel passes the static tests.
