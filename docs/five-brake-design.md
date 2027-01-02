@@ -170,6 +170,20 @@ The [20 fs run](../reports/brake-rims.json) covered 1,129 distinct wheels. Of 14
 
 The [model’s filed answer](../reports/brake-players.json) saved eight starts relative to Uniform and lost nine. It kept **78 against 79**. The screen's strongest answer, `0000010100000000`, changed sites 5 and 7. It saved 16 starts, lost four and kept 91. Both will be measured again. Numerical resolution has changed the order of prior designs, so we keep the selection rules and the direct test intact.
 
+### Which changes went forward?
+
+The model ranked 508th among 1,080 double changes. Of these, 363 retained more starts than the reference and 118 tied its count. The [selection record](../reports/brake-selection.json) carries the 24 promoted drawings, the first excluded drawing and the independently chosen model proposal. The score breaks the tie at the boundary.
+
+| Role | Rim | 20 fs passes | Score |
+| --- | --- | ---: | ---: |
+| Uniform | `0000000000000000` | 79 | 0.390435 |
+| Learned | `1000000000010000` | 78 | 0.383296 |
+| First double change | `0000010100000000` | 91 | 0.477321 |
+| Last promoted | `0000001000001000` | 86 | 0.439859 |
+| First excluded | `0300000000000003` | 86 | 0.439522 |
+
+We bring **26 wheels** to the finer screen. The model and reference each have their own place outside the 24. Each traversal uses 33,280 launches across the two time steps.
+
 ## Test motion directly
 
 A direct entry uses the original [speed and torque kernels](indexed-motion.md#test-the-six-drawings-in-motion). Recompute contact from atomic positions instead of looking it up in the interpolated field. Keep the same masses, moments from the full assemblies, mount, launch schedules and motion limits.
