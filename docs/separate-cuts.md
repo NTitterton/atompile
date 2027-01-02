@@ -104,7 +104,11 @@ The report separates how often the design passes all five brakes from how much w
 
 ## Try the separate players
 
-The Separate Players download depends on the completed model and replay checks.
+Download [Separate Players](https://huggingface.co/nicktitterton/nanollm/tree/separate-players) to try a designer or an inspector. The manifest SHA-256 is [`325de08ad9b47d4dabe09676a416d5d3ae3968420593ab5adbac545e3dee61ee`](https://huggingface.co/nicktitterton/nanollm/blob/fb7a71fe02cf969a912a8424db823f317687d7d5/manifest.json).
+
+```sh
+python scripts/download_experiments.py separate-players
+```
 
 Keep the drawing and weights fixed. Put the 16 choices in one order, reverse them intact, then move just the cuts. These commands use the saved digit scores, so the [reader](../scripts/workshop/try_separate_players.py) works on CPU.
 

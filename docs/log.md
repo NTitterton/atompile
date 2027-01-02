@@ -7919,3 +7919,7 @@ The public [Released Shapes archive](https://huggingface.co/datasets/nicktittert
 ## 2027-01-02 · Reproduce all four orderings for Separate Players
 
 The Spark loaded the exported [18 GPT-OSS adapters](separate-cuts.md#try-the-separate-players) in two fresh replays. Each recovered the same 36,480 predictions and 1,167,360 raw scores across 1,920 inputs. Recorded and live examples agreed on the checked question. The live runner also accepted an extra drawing outside the archive.
+
+## 2027-01-02 · Compare two cuts in four orders
+
+[Separate Players](https://huggingface.co/nicktitterton/nanollm/tree/separate-players) is public as a work in progress with 18 adapters, links to the four presentations and the two matching replays. The Spark retrieved the public files without credentials. The interim gain over ordinary attention at 20 fs still needs the finer comparison.

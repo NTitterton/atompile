@@ -1290,6 +1290,10 @@ def adapter(folder, name, reports, machines, robust):
         from atompile import permutation_release
 
         return permutation_release.adapter(folder, reports)
+    if name == "separate-players":
+        from atompile import separate_release
+
+        return separate_release.adapter(folder, reports)
     if name == "centered-players":
         from atompile import centered_release
 

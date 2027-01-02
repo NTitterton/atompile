@@ -510,7 +510,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 98 additional datasets and 33 experimental model releases. The Spark verified all 7,256 files, 21,869,051,452 bytes. These folders live under `artifacts/experiments`. The datasets occupy 19,361,882,433 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 98 additional datasets and 34 experimental model releases. The Spark verified all 7,318 files, 21,898,040,905 bytes. These folders live under `artifacts/experiments`. The datasets occupy 19,361,882,433 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
