@@ -78,3 +78,26 @@ done
 ```
 
 The [choice reader](../src/atompile/shuffled_choices.py) also works from the portable reports, without the weights. Use `python "$tool" check --sha256 "$PICKS"` with the SHA-256 of `reports/shuffled-choices.json`. It checks all 1,704,960 scores and reconstructs both roles' decisions on every presentation.
+
+## Measure and score the test drawings
+
+After recording all decisions, use the [indexed contact field](five-brake-design.md) in `FIELDS` and a new directory `TRIALS`. Set `PICKS` as above. The [motion runner](../src/nanollm/workshop/shuffled_gears.py) includes a separate Uniform control. The reported test totals exclude it. The main panel contains 983,040 starts, each with five loads, per traversal. The indexed field uses the same 20 fs step for all starts.
+
+```sh
+motion=scripts/workshop/shuffled_gears.py
+python "$motion" control --fields "$FIELDS" --workers 2
+for phase in measure repeat record verify
+do
+    python "$motion" "$phase" --fields "$FIELDS" --picks "$PICKS" \
+        --root "$TRIALS" --workers 6 || exit 1
+done
+```
+
+To verify published results use the SHA-256 of `reports/shuffled-gears.json` as `GEARS`. When starting a fresh analysis use `record` once before `verify` in the last command.
+
+```sh
+python "$motion" check --picks "$PICKS"
+python scripts/workshop/shuffled_scores.py verify --picks "$PICKS" --gears "$GEARS"
+```
+
+The [scorer](../src/atompile/shuffled_scores.py) checks both the displayed position and the physical index. The inspector's opening never moves between the shuffled and mirrored lists, so it cannot distinguish the two kinds of retention. The designer’s cut always moves.

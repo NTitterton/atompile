@@ -7319,3 +7319,7 @@ The Spark reproduced [1,263,360 tokens](shuffled-cuts.md#recover-the-questions-a
 ## 2027-01-02 · Keep the evaluation batches paired
 
 [The readout check](shuffled-cuts.md#compare-both-sets-of-adapters) used the actual token receipts and synthetic scores in memory. Independently recovered 20,160 answers after applying each role’s mapping. No evaluation scores were generated with the model. The Spark suite passed 39 tests and skipped two pending training or predictions.
+
+## 2027-01-02 · Replay the scoring rule on earlier data
+
+[The new scorer](shuffled-cuts.md#measure-and-score-the-test-drawings) reproduced the earlier 7,680 wheels’ total of 552,146 successful starts. Independently recovered the scores, inspector regrets, retention and paired draws from test choices on that old panel. Six controls repeated 3,840 launches in both orders. The focused suite passed 47 cases with three waiting on predictions and simulations.
