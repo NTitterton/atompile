@@ -7407,3 +7407,7 @@ The [Fine Brakes reader](fine-cuts.md#compare-an-individual-start) joins all 1,9
 ## 2027-01-02 · Thirty-one ways to fill a gap
 
 The closest [Second Split](second-split.md#what-stopped-the-lighter-gears) failure can gain 26.038 Da and remain under the mass target. The [repair study](two-atoms.md) will test all 31 two-carbon restorations and nominees from three groups of uneven exchanges. We know the geometry counts, balance and mass. The original diagnostic drive is in progress. No new stiffness or signed test was used to choose a repair.
+
+## 2027-01-02 · Two Atoms search
+
+Added the reversible geometry and matched spring runners. The first 87 checks passed on the Spark. The release tests for geometry and measured results await their ledgers.

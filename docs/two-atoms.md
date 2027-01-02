@@ -28,3 +28,9 @@ Freeze all 20 tickets before signed tests. Measure every nominated drawing and t
 ## What would count as a lighter working pair?
 
 The lightest eight-pass drawing gets one chance at the [Split Drive trial](second-split.md#drive-one-candidate). Break mass ties by largest measured worst margin, then smaller carbon hash. Keep all 32 original starts, three intervals per start, both step sizes and the 80.5 Å spacing. With no eight-pass drawing, there is no motor trial. A working candidate has to pass both tests. The static assay permits atomic relaxation. The separate transmission test uses rigid parts.
+
+## Rebuild the search
+
+Use the [Second Split environment](second-split.md) and run from the root with `PYTHONPATH=src`. Work in a new checkout for the first write of each report. For the geometry pass use `python scripts/workshop/two_atoms.py menus`. On a checkout containing the menu file `reports/two-atoms-menus.json`, recover its digest with `sha256sum` and run `confirm --menus "$MENU"` on the same script. This rebuilds the gaps and exchanges in reverse order, including all skipped proposals.
+
+Run `measure` then `repeat` with that menu digest and an empty working directory passed as `--root`. A completed group may be resumed while the same pass is in progress. Both traversals must agree before `record` can publish a new archive. Use `verify` with both sets of working files or `check --menus "$MENU" --search "$SEARCH"` with the published ledgers alone. The final check recomputes forecasts and shortlists from the saved stiffnesses.
