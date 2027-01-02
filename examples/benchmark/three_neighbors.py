@@ -15,7 +15,11 @@ INPUTS = {
     "opposite-teeth-plan.json": "fead97fba7fbd8884e2ec6da6e147c87d054c90eecbcbdb8c9230d58db88079c",
     "opposite-teeth.json.gz": "5570e0c3b3953af5106a567f93cb4689e4255b57a5cd14721ee654d551b2fa27",
 }
-SCORES = {}
+SCORES = {
+    "tooth-forecasts.json": "ffedf6208848c99c9e7b7163c8b89bc4df34a59d05f84e9302569971e16d3796",
+    "three-neighbors.json.gz": "e27dde215784cb584a9d31ea419c7a1e7ab454aeff17a785aab6b3f10c9bd9d6",
+    "tooth-grades.json": "cc5f3b9c1b085ea69a1e12b4568df9d3ba099437452566fbcb84d1f7ae53b873",
+}
 INSTRUCTIONS = (
     "Each panel starts an 8:16 carbon gear pair in reverse from rest under prescribed speed at opening 0. "
     "Replace X and Y in the wheel with the first and third characters of each listed cut. "

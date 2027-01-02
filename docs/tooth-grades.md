@@ -152,3 +152,7 @@ The benchmark reads the next digits for 16 options at a time. It tests transfer 
 | Self-play | 592 | 602 | 620 | 614 |
 
 All four adjustments helped with examples alone, and all four hurt when given the rule. The self-play scores ranked a measured pass above a measured failure in 1,805 of 3,280 within-group comparisons (55.0%) with examples alone. Adding the rule raised that to 1,811 (55.2%). A threshold can move the boundary, but it cannot fix incorrectly ordered pairs. There were no empty groups or ties. The [full breakdown](../reports/tooth-threshold-grades.json) keeps the original scores for comparison.
+
+## Score a submission
+
+The [standard-library exercise](../examples/benchmark/README.md#three-neighbors) reads the original forecasts and direct-launch archive. It checks a submission before scoring it, separates the shown cases and reconstructs all seven reference entries for both prompts. No checkpoint or simulator is needed to play back the experiments.

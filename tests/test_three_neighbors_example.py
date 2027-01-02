@@ -51,6 +51,23 @@ def test_offline_files(tmp_path, capsys):
 
 def test_offline_verified():
     api = script()
-    if not api["SCORES"]:
-        pytest.skip("Awaiting published direct runs")
     assert api["verify"]()["verified"]
+
+
+def test_score_submission_and_replay(tmp_path, capsys):
+    tool = script()["main"]
+    predictions = tmp_path / "all_pass.jsonl"
+    predictions.write_bytes(f.encode("1" * 1536))
+    for mode in f.MODES:
+        tool(["score", str(predictions), "--mode", mode])
+        graded = json.loads(capsys.readouterr().out)
+        assert graded["held"]["correct"] == 656
+        assert graded["all"]["correct"] == 848
+        assert graded["mode"] == mode
+        tool(["replay", "always-pass", "--mode", mode])
+        assert graded == json.loads(capsys.readouterr().out)
+        tool(["replay", "neighbor", "--mode", mode])
+        oracle = json.loads(capsys.readouterr().out)
+        assert oracle["held"]["correct"] == 1152
+        assert oracle["shown"]["correct"] == 384
+        assert oracle["step_disagreements"] == 0

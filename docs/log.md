@@ -7615,3 +7615,7 @@ The [Fine Brakes reader](fine-cuts.md#compare-an-individual-start) recovers all 
 ## 2027-01-02 · Changing the decision threshold fixed ten more answers than it broke
 
 Using the [four examples](tooth-grades.md#can-a-new-threshold-fix-the-forecasts) changed 394 self-play calls. It gained ten correct answers under the primary comparison. In pairs from the same question the model ranked passes above failures 55% of the time. A second count recovered all 3,280 pairs.
+
+## 2027-01-02 · Try your own three-tooth predictions
+
+The [Three Neighbors exercise](../examples/benchmark/README.md#three-neighbors) accepts 96 panels and separates the 1,152 unseen combinations from the 384 shown cases. Both modes verified using Python without third-party dependencies. The Spark passed 57 tests, including a scored submission compared with stored predictions.

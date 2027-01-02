@@ -402,6 +402,20 @@ python "$tool" check stated-rule/answers.jsonl
 
 The check validates all 1,536 responses per file. The primary comparison covers the 1,152 cases whose triples were absent from the examples. There are 384 further cases with triples seen in the examples.
 
+Score the same files against both direct runs. Select the matching prompt mode for each submission. Start from the repository root with the environment above.
+
+```sh
+python "$tool" score forecasts/answers.jsonl
+python "$tool" score stated-rule/answers.jsonl --mode rule
+python "$tool" replay base
+python "$tool" replay league --mode rule
+python "$tool" replay always-pass
+python "$tool" replay neighbor
+python "$tool" verify
+```
+
+The [forecast results](../../docs/tooth-grades.md#did-the-designer-recognize-a-working-launch) distinguish unshown combinations from examples repeated in the prompt. The stored players are `base`, `supervised`, `fixed`, `league`, `always-pass`, `always-fail` and `neighbor`. The last applies the three-site rule directly. The verifier checks the complete record against the reference hashes. These answers are now public, so use the exercise for practice and reproduction.
+
 ## Try cross-inspection
 
 Can you find a weakness in three designers with one challenge per drawing? The [cross-inspection exercise](cross_inspection.py) gives you 480 incomplete wheels. As inspector, choose an opening with a large gap between the proposed answer and the best possible repair at that opening. The designer chooses the repair privately. As designer, fill two missing teeth to maximize average credit over all 128 starts, including the failures.
