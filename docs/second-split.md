@@ -39,3 +39,19 @@ Use the published probability precision of eleven decimal places. Freeze the cho
 The primary question asks whether **any self-play choice** passes all eight signed loads at 1,070 pN nm, including recovery after unloading. Compare each method at the same mass. These methods select among structurally optimized designs. Three mass levels derived from a single wheel cannot measure general performance on arbitrary structures.
 
 A separate test takes the lightest complete static pass from the six methods, breaking ties by best measured worst angular margin and then carbon hash. If none passes, the [selection rule](../configs/second-split.json) takes a diagnostic candidate. Try only this one wheel in motion. Keep the original [Split Drive](split-paths.md#does-the-split-wheel-still-turn-under-feedback) geometry, motor, supply and three intervals. To meet both requirements the **same drawing** must keep all eight static passes and all 32 starts at both integration steps. Static tests allow atomic relaxation. Motion assumes rigid gears.
+
+## Check the design search
+
+In the research checkout, run the [search](../scripts/workshop/second_split.py) with the [single-thread settings](split-paths.md#rebuild-the-search). To start from scratch create the menus with `menus`, then use the printed SHA-256 for `MENUS`. Each completed generation can be resumed. Use fresh output paths for `record`.
+
+```sh
+export PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+run=scripts/workshop/second_split.py
+python "$run" confirm --menus "$MENUS"
+for mode in measure repeat record verify
+do
+    python "$run" "$mode" --menus "$MENUS" || exit 1
+done
+```
+
+Use `check --menus "$MENUS" --search "$SEARCH"` on the published search report, with its SHA-256 as `SEARCH`. The [reader](../src/atompile/second_split.py) recovers the carbon sets, ancestry, spring rankings and finalist nominations without repeating the full spring calculations.

@@ -7247,3 +7247,7 @@ The Spark recovered every adjusted prediction independently with exact fractions
 ## 2027-01-02 · Take a working wheel back into the design search
 
 A geometry-only check on the Spark found 2,243 reversible changes to the internal carbon paths at three lower masses. The other 1,321 exceeded the balance limit. These counts informed [Second Split](second-split.md). We fixed how to refine and nominate designs before computing stiffness or observing any new loads. The same wheel has to deflect, recover and turn under feedback to meet both requirements.
+
+## 2027-01-02 · Reconstruct the parent before changing the supports
+
+The Spark reproduced all four spring stiffnesses and the eight signed reference angles of the registered parent. The second search preserves the first-round source of every descendant. The focused suite passed 76 tests. The two pending checks require a published menu and completed search.
