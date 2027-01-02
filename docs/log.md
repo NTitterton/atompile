@@ -7787,3 +7787,7 @@ We registered two attention layouts and a second permutation after observing the
 ## 2027-01-02 · A portable record of the full shaft sweep
 
 The Shaft Windows reader recovered all 1,344 launches from the two assemblies, including the earlier launch records. It independently reproduced each coverage count and mean work per unit of moving mass across the three proposed settings.
+
+## 2027-01-02 · Trace a complete option through each decoder layer
+
+The compact attention calculation matched individual continuations in the CPU decoder, including gradients. We also tested the observer on reordered inputs and checked that it does not alter the outputs. Thirty-two tests passed and one awaits the GPU record.

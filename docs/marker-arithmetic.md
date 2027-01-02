@@ -15,3 +15,20 @@ Record the outputs of the query, key and value projections, the mixture entering
 As a controlled change, give each marker its own attention calculation over the question and that marker alone. Compute the projections once. Keep all 200 question tokens, 11 tokens per branch, the same causal rule, rotary positions, window, attention sink and decoder weights. The key for a given token in a branch is now at the same index in every branch. Each token still goes to the original expert bank. The model sees the submitted order. We restore the order only for comparison.
 
 Repeat this check with a separate random permutation for each drawing. Require exact equality of all restored hidden outputs and final logits for both compact layouts, including the eight unchanged examples across the two batches. Repeat the measurement in a second process. Agreement here would concern these examples and this implementation on the Spark. It would leave open the effect on training, the trained designers and their physical performance.
+
+## Reproduce the trace
+
+The [compact implementation](../src/nanollm/workshop/branch_attention.py) projects each input once. It reuses the projected question for all 16 branches. The [observer](../src/nanollm/workshop/marker_arithmetic.py) takes the input to the output projection as the weighted mixture of values. It compares selected expert sets after sorting their IDs, regardless of their routing weights. Each group has four examples through the first 35 layers and sixteen for the final readout.
+
+On CPU, the values and all four projection gradients in a small double-precision GPT-OSS decoder matched individually expanded examples. The tests also check for gradients reaching a different branch. The frozen 120B calculation is a separate test on CUDA.
+
+Use the [Spark environment](../AGENTS.md#checks) with the existing GPT-OSS checkout. Provide `CHECKPOINTS` as the checkpoint directory and `DIGEST` as the SHA-256 of `reports/marker-arithmetic.json`. For a new file, use `record` with the same checkpoint argument and leave out `--sha256`. The second process compares all fields and raw logits.
+
+```sh
+export PYTHONPATH=src
+tool=scripts/workshop/marker_arithmetic.py
+python "$tool" repeat --checkpoints "$CHECKPOINTS" --sha256 "$DIGEST"
+python "$tool" check --sha256 "$DIGEST"
+```
+
+The [reader](../src/atompile/marker_arithmetic.py) rechecks the controls, restores the physical order and compares the two layouts without a GPU. It needs Python and NumPy to inspect the recorded arrays. The command above additionally checks the versions and files used by the Spark.
