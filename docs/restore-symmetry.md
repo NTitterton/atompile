@@ -34,3 +34,28 @@ Also compare the full change with the sum of the six edits made separately. Coun
 Every wheel faces the [original five brakes](five-brake-design.md) at 5 and 1.25 fs. A start has to pass all ten launches to count. Use the mean credit at both steps on joint passes and zero on the rest. Divide the integer total by 256,000,000 for the score. We preserve the shaft positions and the orientation of each drawing, even when two drawings are rotations of each other.
 
 The fields interpolate rigid contact forces. An improvement here still needs independent direct contact and flexibility checks.
+
+## Reproduce the comparison
+
+Start from a checkout with the [contact kernels](../AGENTS.md#checks) and [fine contact fields](indexed-motion.md#rebuild-the-fields). Set `FIELDS` to the field directory and `WORK` to a different, unused folder. The [runner](../scripts/workshop/restore_symmetry.py) checks the six shared histories before it can begin a traversal.
+
+```sh
+export PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+tool=scripts/workshop/restore_symmetry.py
+python "$tool" confirm
+PLAN=$(shasum -a 256 reports/restore-symmetry-plan.json | cut -d' ' -f1)
+for phase in measure repeat verify
+do
+    python "$tool" "$phase" --root "$WORK" --fields "$FIELDS" --workers 3 --plan "$PLAN" || exit 1
+done
+```
+
+For new results use `plan` before `confirm` and `record` before `verify`. Each writes to fresh paths only. The first two phases in the loop can take `--limit` to restrict how many new complete wheels to measure before stopping. Complete the first traversal before starting the second.
+
+After publication the [reader](../src/atompile/restore_symmetry.py) can recompute the scores, contributions and path counts on CPU from the public records. Set `RESULT` to the SHA-256 of `reports/restore-symmetry.json`. No measurement directory or force fields are needed for that step.
+
+```sh
+python "$tool" check --plan "$PLAN" --result "$RESULT"
+```
+
+Within a family the first nonzero site corresponds to the lowest bit of the subset index. A set bit keeps its change. Index zero always represents Uniform. Each recorded mask has 128 bits, with the lowest bit for start zero. For each site divide `sums.robust` by `orders` for its average contribution in starts. Divide `sums.credit` by `orders` and by 256,000,000 for the contribution to the mean work score.

@@ -7531,3 +7531,7 @@ We fixed [all 384 poses](flexible-finals.md#which-teeth-enter-this-test) before 
 ## 2027-01-02 · Which of the six changes are necessary?
 
 The [symmetry comparison](restore-symmetry.md) will test whether a simpler pattern can keep every working start of the model's finalist. The four published drawings lead to 69 distinct wheels, all balanced. The inventory has 29 known wheels and 40 new combinations. We fixed the tests and edit accounting before running any new combinations.
+
+## 2027-01-02 · Replay both earlier sets before comparing subsets
+
+[The reader](restore-symmetry.md#reproduce-the-comparison) recovered the same field masks, energy sums and trace digests on all six overlaps. The tests checked the weighted edge sums against 720 explicit paths on synthetic scores, including a case where a trade of starting states would hide a loss. The Spark passed 95 checks and skipped two awaiting measurements.
