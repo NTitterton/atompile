@@ -263,3 +263,18 @@ On the 1,920 practice drawings, changing the cuts could change pass or fail on 7
 We ran the public example above on the Spark and [saved the response](../reports/brake-example-answer.json) before looking at the physics for this example. The self-play ensemble filled both blanks with 1, giving `1001002311200000`. The inspector selected opening 11 out of the 16 possible openings, numbered 0 to 15. The model assigned the chosen pair 36.01% of its design probability. This is a preference over the 16 alternatives. It does not estimate the chance the gear works.
 
 For this worked example, compare all 16 completions. Test each on the same 128 starts and all five brakes. Rank them twice, first with 20 fs steps, then by mean work credit at 5 fs and 1.25 fs on the intersection of their successful starts. Keep the zero scores for failures. At opening 11 check how much extra credit a different pair could have earned. Show the largest such opportunity over all openings as well. We chose the prompt to demonstrate the reader. This single drawing does not enter the held-out comparison.
+
+### Try your own two missing teeth
+
+Run the [CPU comparison](../scripts/workshop/play_brakes.py) in the checkout with `PYTHONPATH=src`. For a new simulation, prepare the [indexed fields](indexed-motion.md) once in `runs/indexed-motion` or supply `--fields`. Use `--prediction` for a saved result from `try_brakes.py`. A dash accepts a single JSON response on standard input. Without a model, enter your own cut pair and, optionally, an opening. Each example below is independent.
+
+```sh
+game=scripts/workshop/play_brakes.py
+python "$game" --drawing X00Y002311200000 --answer 11 --opening 11
+python "$game" --prediction reports/brake-example-answer.json --fine --output scores.json
+python "$game" --check scores.json --table
+```
+
+The default screen runs all 16 alternatives with a 20 fs integration step. The `--fine` flag also runs the full fields at 5 fs and 1.25 fs. Both commands rerun the Uniform control and check every mask, energy sum and trajectory digest in reverse order. The output file preserves enough detail to [rescore the options](../src/atompile/play_brakes.py) without launching the simulator. The `--check` command needs the checkout and NumPy. Use a fresh filename when recording a new result.
+
+The rank is one plus the number of better scores. Exact ties share a rank. The opening gain is the best alternative’s credit at the specified opening minus the proposed pair’s credit there. Each of the 16 openings has two motors and four initial conditions. For the fine comparison, a start earns the average of both credits only when it passes all five brakes at **both** time steps. Failed starts keep their zero in both denominators.

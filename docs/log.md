@@ -7455,3 +7455,7 @@ The published custom prompt returned cuts 11 and opening 11. Bound the exact dra
 ## 2027-01-02 · Separate Cuts contexts
 
 Both traversals reproduced the first eleven groups and the 1,920 unchanged practice payoffs. Each of the 61,440 options forms an independent continuation of its own question in the same tokenizer. The two new groups move both halves of each option together.
+
+## 2027-01-02 · Connect live decisions to physical scores
+
+Added a CPU command for model responses and hand-entered designs. It checks the Uniform control, repeats all launches and recomputes options, ties and opening gains from saved masks and energy sums. The first 173 tests passed.
