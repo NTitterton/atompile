@@ -7043,3 +7043,7 @@ At both finer field resolutions the search entry retained 82 starts, Uniform 78 
 ## 2027-01-02 · Check the cost of selecting just 24 double changes
 
 The first and eighteenth coarse drawings changed order under the finer tests. Survey the 1,103 remaining orientations with an exact Uniform replay. File the full double-change leader and a second selection that requires better delivery on shared starts. This retrospective optimization gets a separate budget and can never replace the original model choice or search comparison.
+
+## 2027-01-02 · Three controls for the two-resolution survey
+
+Rebuilt all 3,840 control launches in both orders on the Spark. The earlier search entry improved coverage but the matched delivery change had opposite signs at 5 and 1.25 fs in the field estimates. Neither earlier nomination clears the new matched-work rule on those estimates. The 65 focused tests passed, three await motion results.

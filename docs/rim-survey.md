@@ -18,3 +18,29 @@ For each wheel, count starts that pass all five brakes at both fine settings. Ke
 - **Matched work** allows either one or two changes. Beat Uniform on both separate counts and on the joint count. For each time step, sum work at uniform speed over the joint starts shared with Uniform and divide by the corresponding sum of charged input. Require at least one shared start and improve that ratio on both grids. Compare the stored integer energy sums by cross multiplication. Among eligible wheels, first minimize the number of Uniform’s joint starts lost. Then follow the joint count and tie rules above. Keep this nomination empty if there is no such wheel.
 
 Freeze these nominations before scoring with direct contact. Reuse original results for any earlier finalist. Each other distinct entry faces all 1,280 [direct launches](five-brake-design.md#test-motion-directly) twice, with the same tests on the unrounded work and the starts shared with the original gear. Report each nomination separately. Even agreement at both settings leaves questions about smaller steps, deformation, temperature and sustained operation.
+
+## Reproduce the field comparison
+
+The [runner](../scripts/workshop/rim_survey.py) reads the original [indexed fields](indexed-motion.md). Set `FIELDS` to their directory. Before preparing a new shortlist the Spark replayed all 1,280 earlier launches per control in both orders for Uniform, the learned entry and the original search entry. Every result matched.
+
+The search gear passed the three count tests on the fine fields. Its matched work fraction increased by 0.0100 percentage points at 5 fs and fell by 0.0081 percentage points at 1.25 fs. The learned gear had seven gains and twelve losses in the joint count. Neither qualifies under the matched work rule. We know this before surveying the other wheels. These observations come from the fields. The direct checks remain separate.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src
+survey=scripts/workshop/rim_survey.py
+python "$survey" control --fields "$FIELDS"
+python "$survey" plan
+python "$survey" review
+```
+
+Use `plan` only in a new run. Set `PLAN` to the SHA-256 of `reports/rim-survey-plan.json`. Supply an unused working directory for `WORK`. Each block belongs to the exact drawing, methods and study. A repeat checks the first observation before accepting any saved result.
+
+```sh
+for phase in measure repeat record verify
+do
+    python "$survey" "$phase" --plan "$PLAN" --fields "$FIELDS" \
+        --root "$WORK" --workers 6 || exit 1
+done
+```
+
+With the published reports, use `python "$survey" review` and `python "$survey" check --plan "$PLAN"` to repeat the selection and [grading](../src/atompile/rim_survey.py) without integrating again.
