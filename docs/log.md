@@ -7219,3 +7219,7 @@ The [Reward Pairs reader](reward-steps.md#play-the-same-question-with-two-reward
 ## 2027-01-02 · Verify the reward player reader before fitting
 
 A Spark rehearsal used the six parent designers, test doubles for the 24 planned continuations and the actual GPT-OSS tokenizer. The reader recovered all 291,840 synthetic digit scores, checked 512 prompt boundaries and built a batch for a fresh drawing. The package suite passed 98 tests with ten deferred until the real checkpoints or outcomes exist. These checks establish the release format. The two teams still need their training rewards, fits and blind test.
+
+## 2027-01-02 · Lock the forecasts and check both label mappings
+
+The Spark reproduced 245,760 GPT-OSS digit scores in reverse order. A separate calculation checked 122,880 pairs of scores, all 12,288 pooled decisions and the changes under label and order reversal. With historical examples the self-play team forecast 1,493 passes if digit 0 meant pass and 28 if digit 1 meant pass. The registered four-presentation vote predicted 793 passes out of 1,536. The direct test can now begin.

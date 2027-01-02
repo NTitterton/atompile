@@ -61,3 +61,24 @@ The [input receipt](../reports/tooth-prompts.json) contains 230,272 nonpadding t
 Use `TOKENS=7c0504ed83970efa072c8d48aedaed0b029ef0d0d82996c1a412220859bd83ac` with the [published drawings](three-neighbors.md#the-proposed-pass-pattern).
 
 [Try both forecast tasks](../examples/benchmark/README.md#three-neighbors) with a standard-library script. Its 96 human-readable panels each contain 16 cuts in a single order. The model comparison above uses four presentations of each panel. Keep the number of requests in mind when comparing methods.
+
+## Forecasts before the new launches
+
+[All answers](../reports/tooth-forecasts.json) and [digit scores](../reports/tooth-forecasts.json.gz) are fixed. The Spark reproduced every one of the 245,760 scores when we reversed the order of batches, prompt groups and players. A separate calculation recovered all 12,288 binary answers from those scores.
+
+The first count includes all 1,536 cases per row. The two change counts compare decisions made from half the presentations. For example, one half uses 1 for pass and the other half uses 0. Each half still includes both orders of the options. The last column counts ties in the full vote, which count as predictions of failure.
+
+| Prompt | Player | Predicted passes | Changes when labels swap | Changes when order reverses | Ties |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Examples | GPT-OSS | 734 | 1212 | 709 | 0 |
+| Examples | Supervised | 729 | 1243 | 708 | 0 |
+| Examples | Fixed | 788 | 1471 | 716 | 0 |
+| Examples | Self-play | 793 | 1465 | 708 | 0 |
+| With rule | GPT-OSS | 940 | 1105 | 787 | 0 |
+| With rule | Supervised | 911 | 1199 | 808 | 0 |
+| With rule | Fixed | 799 | 1394 | 769 | 0 |
+| With rule | Self-play | 793 | 1392 | 773 | 0 |
+
+The self-play designers show a strong preference for the digit 0. With examples alone they predict 1,493 passes when 0 means pass and 28 passes when 1 means pass. Even though adding the explicit rule leaves their pooled count at 793, it changes 592 individual decisions. The accuracy comparison will use the 1,152 held cases in each row.
+
+Use `VOTES=ffedf6208848c99c9e7b7163c8b89bc4df34a59d05f84e9302569971e16d3796` to check the forecasts.
