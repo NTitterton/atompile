@@ -7771,3 +7771,7 @@ The six methods shared the same answer on 11 drawings. We reconstructed every ph
 ## 2027-01-02 · A portable record of the signed load test
 
 The Held Shapes reader joins four new finalists to historical states on two reference wheels. We verified 255 new sets of atom positions and forces and accounted for every failed and unresolved attempt. All 97 checks passed on the Spark.
+
+## 2027-01-02 · A numerical check on the eight original practice drawings
+
+We registered two attention layouts and a second permutation after observing the order effect. The test must reproduce the original frozen readouts, then trace all 36 layers. The choice lists, trained players and physical grades stay fixed.

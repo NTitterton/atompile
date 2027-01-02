@@ -1,0 +1,46 @@
+{
+  "version": "marker-arithmetic-1",
+  "sources": {
+    "reports/separate-tokens.json": "a6a2cd92aa5827f60b78613c95a9665e8aae8e7d8fa1962f3a9fe54cf9516317",
+    "reports/separate-probe.json": "5ebd2df168cc4f1ae1509ab85ede6c53fa1a23e5b31545de9964506561798529",
+    "configs/separate-cuts.json": "2f43180844b4af89b25c6455109e2e01b6c1b2abab5f24e54bb3ab4880205f19",
+    "reports/separate-choices.json": "d519b594698feafa6b1b0e6dde1d294283e8ac727ca8d2ad15225040b8705c53"
+  },
+  "model": "openai/gpt-oss-120b",
+  "training": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "layout": [
+    200,
+    16,
+    11,
+    8
+  ],
+  "layers": 36,
+  "seed": 270102821,
+  "comparison": [
+    "masked",
+    "compact",
+    "permuted"
+  ],
+  "observations": [
+    "query",
+    "key",
+    "value",
+    "mixture",
+    "attention",
+    "experts",
+    "output"
+  ],
+  "reference": "Recover the original frozen packed prefix fingerprint and all 512 logits on the first 8 practice drawings paired with their intact reversals.",
+  "treatment": "Use the same logical positions, window, sink, projection, normalization and experts. Each marker query attends to the 200-token prefix followed by just its own 11 tokens. Keep the batch in supplied order. Separately compare a reversal and eight nonidentity permutations.",
+  "decision": "Report the first difference by layer and stage. Require exact agreement of all aligned hidden outputs and scores on both compact layouts, including across the two unchanged halves, for this diagnostic to pass. Repeat in a separate process on the same host. Preserve any differences.",
+  "scope": "After observing the order effect on Separate Cuts. Frozen base only. Uses training prompts. No claim of invariance for arbitrary batches, adapters, hardware or numerical backends."
+}

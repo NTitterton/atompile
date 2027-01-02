@@ -149,6 +149,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | [Does the useful cut move with the contact?](opposite-teeth.md) | Swap a repair between opposite teeth on 64 fresh drawings. Turn each wheel halfway and score both openings. |
 | [Forecast a failed start](tooth-grades.md) | Can the designer predict which neighboring cuts will pass, with eight examples or with a stated rule? |
 | [Cross-inspection](cross-inspection.md) | Can the self-play inspector expose a weakness in a designer from another training run? |
+| [Marker arithmetic](marker-arithmetic.md) | Where does the first difference appear when we move intact choices, and what happens if we put every visible key in the same place? |
 | [Recheck the lead](marker-refinement.md) | Does the result for independent attention survive a smaller simulation step? |
 | [Separate Cuts](separate-cuts.md) | Can a designer compare 16 isolated options without using their positions in the list? |
 | [Shuffled Cuts](shuffled-cuts.md) | What does independent shuffling during self-play do to performance on 480 fresh drawings? |

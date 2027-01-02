@@ -192,3 +192,5 @@ This interval concerns variation across drawings on the one panel. It leaves ope
 We chose a [follow-up with finer steps](marker-refinement.md) after seeing this result. It reuses the same held-out decisions and measures their sensitivity to the simulation.
 
 In [cross-inspection](cross-inspection.md#what-carried-over-to-a-new-opponent), the changing opponent gave no clear improvement over a frozen designer when challenging players from another training run.
+
+A [layer-by-layer check](marker-arithmetic.md) traces the discrepancy in the frozen checkpoint on the original eight practice examples. It also tests a change in how the visible keys are laid out in memory.
