@@ -71,3 +71,7 @@ do
     python scripts/workshop/marker_scores.py "$phase" --choices "$CHOICES" --scores "$SCORES" || exit 1
 done
 ```
+
+## The predictions
+
+[Replay the choices](../reports/marker-choices.json) with `CHOICES=abda99ed587809d1f9b45b40e8f3913251be6bcbf62962817f4d29d2a7e80c19`. The [compressed scores](../reports/marker-choices.json.gz) have SHA-256 `2c5a4db955ba7e32e8ff20b41d842da7d6c516277337095326db5bede5c8d13e`. The second traversal on the same Spark reproduced all 1,167,360 values. The two original groups agree with the [earlier run](brake-players.md) at every digit. Separately recomputing the probabilities from the stored logits, applying the two permutations and checking all 19,200 answers recovered the same winners, including the four-request choices.

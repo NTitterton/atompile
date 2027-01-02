@@ -7275,3 +7275,7 @@ The Second Gears reader applied all 2,243 first moves without opening the new fo
 ## 2027-01-02 · Check the shared viewer before adding the lighter gears
 
 Both offline renderers verified all 4,760 Split Paths visits, 3,072 Evolving Paths visits and 704 shaft launches after the change. A separate layout test exercised 48 real first-round shapes with synthetic scores, 18 nominations, mobile widths and downloads. The lighter wheels will join the gallery after their measurements are complete.
+
+## 2027-01-02 · When the answer moves
+
+[All 1,167,360 values](marker-order.md#the-predictions) repeated exactly on the Spark. Reversing just the cuts on the 480 previous drawings, the self-play designer kept 3 physical answers and returned to its old marker 152 times. The remaining 325 answers changed both. These are new prompts about the same machines.
