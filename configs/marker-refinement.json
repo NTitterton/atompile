@@ -1,0 +1,70 @@
+{
+  "version": "marker-refinement-1",
+  "earlier": {
+    "reports/shuffled-cuts.json": "841de8a1ce2e580d13ada02ae0b9c481eb6578ec2d5135170d5f200323d7620a",
+    "reports/shuffled-choices.json": "565b99f548840def055ea71bb8cb2a40e9d531bef2259c47c39ac7c38764eec1",
+    "reports/shuffled-gears.json": "158db4860d9bcc9b2a1b40b416861d815ca166751aceea0cacb612b5e38caaf6",
+    "reports/separate-choices.json": "d519b594698feafa6b1b0e6dde1d294283e8ac727ca8d2ad15225040b8705c53",
+    "reports/separate-scores.json": "14e2f23828118accd3c7cdc942c71dae34dace5d4c965a845ed5f0562c369432"
+  },
+  "methods": {
+    "separate": [
+      "separate",
+      "shuffled",
+      "league"
+    ],
+    "ordinary": [
+      "ordinary",
+      "shuffled",
+      "mixed-league"
+    ],
+    "fixed": [
+      "separate",
+      "shuffled",
+      "fixed"
+    ],
+    "supervised": [
+      "separate",
+      "shuffled",
+      "supervised"
+    ],
+    "reversed": [
+      "separate",
+      "reversed",
+      "league"
+    ],
+    "local": [
+      "rule",
+      "local"
+    ]
+  },
+  "primary": [
+    "separate",
+    "ordinary"
+  ],
+  "questions": 480,
+  "starts": 128,
+  "loads_pN_nm": [
+    650,
+    787.5,
+    925,
+    1062.5,
+    1200
+  ],
+  "steps": [
+    "5fs",
+    "1.25fs"
+  ],
+  "repeats": 2,
+  "resample": {
+    "seed": 270102811,
+    "draws": 20000,
+    "block": 4,
+    "ranks": [
+      500,
+      19501
+    ]
+  },
+  "decision": "The signed paired mean credit and the lower endpoint must both be positive. Secondary contrasts are descriptive. Do not retrain or replace choices.",
+  "selection": "Conditional follow-up after observing a positive effect on these same 480 drawings at 20 fs. No new test set."
+}

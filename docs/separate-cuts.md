@@ -188,3 +188,5 @@ All counts are out of 480. Each marker has a separate attention history, yet mov
 **The result supports separating the markers in this implementation.** Self-play itself finished six passing starts behind the fixed opponent, with a difference of −0.000080 in credit. The local model still led both. The independent self-play designer picked the best possible answer more often than the local model, but its other answers were costly.
 
 This interval concerns variation across drawings on the one panel. It leaves open the effect of choosing other training seeds, the dependence on marker layout and whether the lead survives shorter integration steps.
+
+We chose a [follow-up with finer steps](marker-refinement.md) after seeing this result. It reuses the same held-out decisions and measures their sensitivity to the simulation.

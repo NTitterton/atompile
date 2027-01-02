@@ -7719,3 +7719,7 @@ On 480 shuffled questions, self-play with separate markers gained 0.002263 mean 
 ## 2027-01-02 · Shared launches for the outer pairs test
 
 The six submissions require 1,888 distinct outcomes. We matched 1,340 to the reward study before simulation. The other 548 wheels and Uniform will run in both orders. The completed control must agree with its earlier copy.
+
+## 2027-01-02 · Check the positive result against the integrator
+
+After seeing the lead at 20 fs, we registered the six existing submissions for the same drawings at 5 and 1.25 fs. The comparison can measure sensitivity to integration and coverage. It reuses the original test set.
