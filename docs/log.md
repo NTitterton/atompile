@@ -7903,3 +7903,7 @@ The Spark built and reread all 18 files of Released Shapes, 15,140,139 bytes. Th
 ## 2027-01-02 · Prepare to load the released wheels again
 
 [Reloaded Rims](reloaded-rims.md) keeps all 18 previously measured poses and uses the same isolated S8 driver for two preparations of each follower. We examined starting gaps, chose the original seating angles and fixed the coverage and torque measures before doing new load calculations. Every case clears the initial geometric limits. The two preparations differ only in follower coordinates.
+
+## 2027-01-02 · Keep the two preparations in the same fixture
+
+[Reloaded Rims](reloaded-rims.md) uses the original load solver, service checks and drawing-based preconditioner. Each recorded reaction gets an energy derivative check after reinitializing LAMMPS. The initial Spark suite passed 176 tests with two result-dependent checks pending.
