@@ -7575,3 +7575,7 @@ The [question exporter](../examples/benchmark/README.md#try-cross-inspection) re
 ## 2027-01-02 · Require a direct win before the next refinement
 
 Both [search nominations](rim-survey.md#which-search-results-earn-a-third-time-step) have to beat Uniform on the two direct grids before we add a third. We froze the rules for each nomination separately during the second traversal, before reviewing either result. Every miss still counts in the two-entry comparison.
+
+## 2027-01-02 · Require each candidate to earn its own retest
+
+The [selection check](rim-survey.md#which-search-results-earn-a-third-time-step) can advance either, both or neither of the two nominations. All four possibilities passed synthetic tests on the Spark. The suite passed 64 checks and skipped two requiring the direct report. No 1 fs follow-up launches have been added yet.

@@ -105,3 +105,11 @@ A [third 1 fs calculation](third-grid.md) can change the verdict on a start that
 A nomination must first pass the original joint comparison against Uniform using direct contact at 5 and 1.25 fs. This includes the matched efficiency check. A wheel that misses has already failed the three-step rule. Publish both decisions. For each wheel that passes, repeat the 640 launches at 1 fs twice, reversing their order. Reuse Uniform’s 640 launches from Brake Steps and Third Grid.
 
 To qualify, a wheel must also keep more starts than Uniform at 1 fs, keep more starts across all fifteen settings together and improve efficiency on the shared fifteen-setting passes at every time step. The same start must work at **all five brakes**. An empty intersection or a tie fails. The question is whether at least one of these two previously selected search results qualifies. There are no replacement nominations. This test of the search leaves the model comparisons separate.
+
+Use the [selection check](../scripts/workshop/survey_grid.py) with `CONTACT` set to the SHA-256 of `reports/survey-contact.json`. Run `plan` first in a checkout without the follow-up plan. A checkout with a recorded plan only needs `review`.
+
+```sh
+PYTHONPATH=src python scripts/workshop/survey_grid.py review --survey "$CONTACT"
+```
+
+The check recalculates the earlier fine field selection and the two-step direct verdicts. The plan preserves the two count changes, the change in their intersection and the two changes in matched work for **each** entry. In `qualified`, false means the earlier test ruled the candidate out. A null means the 1 fs result is needed.
