@@ -114,3 +114,58 @@ python "$drive" check --source "$FORCES" --reference "$REFERENCE" --sha256 "$DRI
 ```
 
 On published data run the last command alone with the SHA-256 of `reports/refill-drive.json` as `DRIVE`. To record a fresh result, use empty output paths and run `record` before `verify`.
+
+## Inspect a repaired gear
+
+The [reader](../src/atompile/gap_repairs.py) and the geometry check are available now. The examples below need the forthcoming Gap Repairs tables.
+
+The [geometry check](../reports/gap-repairs-geometry.json) compared two ways to rebuild all 243 repairs. The stock indices and the full simulator gave the same elements, coordinates, bonds and number of new hydrogens. We counted 2,449,995 atoms and 3,623,418 bonds over the 243 followers. The common driver is separate. A second pass in reverse order reproduced the fingerprints.
+
+With NumPy and PyArrow in the checkout, read the geometry separately from any force grades.
+
+```sh
+export PYTHONPATH=src
+python scripts/download_tables.py gap-repairs --limit-mb 16 \
+    --table rotors geometry --table cuts geometry --table paths geometry \
+    --table parents geometry --table earlier geometry \
+    --table edits geometry --table wheels geometry
+```
+
+```python
+from atompile import gap_repairs as gears
+
+db = gears.evidence("artifacts/tables/gap-repairs")
+lab = gears.library(db)
+wheels = gears.joined.rows(db, "wheels", "geometry")
+row = next(r for r in wheels if r["group"] == "restore")
+name = row["drawing"]
+driver, follower = lab.named(name)
+before = set(lab.removed(gears.s.START))
+print(name, sorted(before - set(lab.removed(name))))
+print(driver.mass_mDa + follower.mass_mDa, follower.signature())
+```
+
+The two indices identify the carbons restored to the stock drawing. The names, coordinates and bonds use the same convention as [Second Gears](second-split.md#recover-a-second-split). The `earlier` table marks prior coverage. A repeated spring estimate and a previous atomistic load trial are separate facts.
+
+### Compare the 31 restorations
+
+Download the entire study, including outcomes, to find out which gaps helped.
+
+```sh
+python scripts/download_experiments.py gap-repairs
+```
+
+```python
+from collections import Counter
+from atompile import gap_repairs as gears
+
+db = gears.evidence()
+loads = list(gears.joined.rows(db, "loads", "middle"))
+names = [v["drawing"] for v in gears.joined.rows(db, "wheels", "geometry")
+         if v["group"] == "restore"]
+passed = Counter(r["gear"] for r in loads if r["passed"])
+print(Counter(passed[k] for k in names))
+print(gears.replay(db))
+```
+
+The [replay](../src/atompile/gap_replay.py) checks all four rankings, the model forecasts from the digit scores and every grade against the recorded force states. The drive tables only exist if a repair passed all eight signed tests. A missing trial gives no evidence about its outcome.

@@ -7495,3 +7495,7 @@ The [closest Second Split miss](second-split.md#did-it-keep-the-32-starts) kept 
 ## 2027-01-02 · Shuffled training reduced dependence on the cut list
 
 On [reversing the 16 cuts](shuffled-cuts.md#did-the-design-survive-a-reversal), the designer trained with shuffled lists kept 71 physical answers after self-play. The original self-play designer kept five. Their inspectors kept 115 and 192 openings. We recovered all 20,160 decisions without a tie from the repeated GPT-OSS-120B digit scores. The 41 tests passed. No test launch entered this comparison.
+
+## 2027-01-02 · Every two-carbon restoration can be rebuilt without load labels
+
+The [Gap Repairs reader](two-atoms.md#inspect-a-repaired-gear) reproduced all 2,449,995 atoms and 3,623,418 bonds across 243 followers in both orders on the Spark. A separate check matched the earlier 3,395 carbon hashes and 13 flags for measured wheels. The Parquet tests used a mock ballot pending new results. The wider suite passed 64 tests and skipped six dependent on later measurements or packages. All 17 available new tests passed again after adding an ordering check.
