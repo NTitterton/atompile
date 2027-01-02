@@ -7775,3 +7775,7 @@ The Held Shapes reader joins four new finalists to historical states on two refe
 ## 2027-01-02 · A numerical check on the eight original practice drawings
 
 We registered two attention layouts and a second permutation after observing the order effect. The test must reproduce the original frozen readouts, then trace all 36 layers. The choice lists, trained players and physical grades stay fixed.
+
+## 2027-01-02 · Search the offline gallery and try all six edits
+
+[Download the complete gallery](https://github.com/NTitterton/atompile/releases/download/gallery-guide-20270102/gallery.zip) from the [checked revision](https://github.com/NTitterton/atompile/tree/3d22d0a7bf6bc5f5b7824f9a77a7e2f4c8431a5d). Both builds matched. The Spark opened the same bytes in an offline browser and checked both renderers before publication. The anonymous downloads matched the ZIP SHA-256 `54b099e5ca176ae51b979c9e62a2b4fad413850d55119c93f839bd8367c00c4a` and checksum file. Version 1.0.0 remains the stable release.
