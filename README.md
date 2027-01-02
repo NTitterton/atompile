@@ -33,7 +33,7 @@ python atombench.pyz replay base
 python atombench.pyz verify
 ```
 
-[Two cuts, one bridge](site/README.md#two-cuts-one-bridge) follows 4,760 carbon edits in four gears. Try an edit, inspect both cuts and see which proposals survived the loads. You can save the complete route, atoms and measurements in one file.
+[Two cuts, one bridge](site/README.md#two-cuts-one-bridge) follows 4,760 carbon edits in four gears. Try an edit, inspect both cuts and see which proposals survived the loads. You can save the complete route, atoms and measurements in one file. [How light can it go?](site/README.md#how-light-can-it-go) follows another 3,395 proposals at three lower masses and compares the model choices with the measurements.
 
 [A wheel evolves](site/README.md#a-wheel-evolves) traces 3,072 carbon exchanges. Select a route to see how the supports changed through successive generations. Each visit has an image and coordinate export in `site/lineages.html`.
 

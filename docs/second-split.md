@@ -250,3 +250,7 @@ print(gears.replay(db))
 ```
 
 The [offline replay](../src/atompile/second_replay.py) restores the search, the model predictions from the saved digit scores, the six nominations per mass, the load tests and the two drives. It runs without model weights or new force calculations. The full download includes outcomes. Keep this entire family together if you split a corpus for evaluation.
+
+## Inspect the lighter wheels
+
+[The gallery](../site/README.md#how-light-can-it-go) opens at the single driving candidate. Follow a route through the changing carbon supports. The download includes all 3,395 proposals, 48 model candidates and 13 distinct nominated wheels. You can save each drawing as an image, XYZ coordinates or JSON with bond indices, its history and available measurements.

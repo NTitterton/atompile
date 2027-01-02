@@ -265,6 +265,27 @@ python scripts/workshop/gallery_split_results.py --verify \
 python scripts/check_gallery_splits.py
 ```
 
+## How light can it go?
+
+[Open the second split](second-split.html). Start with the single wheel selected for the motion test. Choose **Self-play** or **Spring** under **Nomination** and compare them at the same pair mass. Use the slider to see how the cuts and fills evolved. Each of the 3,395 points after the starting wheel represents a distinct physical proposal. The starting point uses the measured static angles from the first split.
+
+- Select any score in the table to recover the route. The same drawing can earn credit for several methods.
+- Inspect a finalist to see what the four models thought of all eight loads. Even drawings without a force test have forecasts if they reached the shortlist. The table shows percentages rounded for display. The JSON contains all published decimal places.
+- **Inspect the motion candidate** opens the one follow-up. Use the first step of its slider to compare the same start on its parent. A passing drive must complete all three intervals from rest at both step sizes.
+- Use [the 14-carbon self-play choice](second-split.html#14-league) or [visit one in the 7-carbon group](second-split.html#7-spring-1) as examples. A link ending in `-0` shows the parent on the chosen route.
+
+The [study](../docs/second-split.md) explains where the drawings and measurements come from. Rebuild and test the page from a checkout with the reference parts installed.
+
+```sh
+python scripts/workshop/gallery_second_split.py --verify \
+    --search df71cd577b0d2472dbcfa4c582c076f7e983d828c53b6a4ac98781329d3619ed \
+    --votes 232754698d955ba68325d775363414ed7957c30d06cc85f72698715d26b2138d \
+    --forces 0a8fc7a87b74c0c1d29ee1b1a43854056795bb0439a0df4c116973241e49576c \
+    --motion 0e9c816d43eaf76d5c798225ec6b2b4852baebd2683599a057f60a49025d1662 \
+    --geometry 1314ec8962a5abf6bcb8f54456d26d6ac69ae7544397002e64e2863e6f50e3db
+python -m scripts.check_gallery_second_split
+```
+
 ## A wheel evolves
 
 [Open a lineage](lineages.html). The wheel starts from a Four Cuts design. See where the carbon moved, how the predicted twist changed and whether any of the selected designs passed every force test.

@@ -7535,3 +7535,7 @@ The [symmetry comparison](restore-symmetry.md) will test whether a simpler patte
 ## 2027-01-02 · Replay both earlier sets before comparing subsets
 
 [The reader](restore-symmetry.md#reproduce-the-comparison) recovered the same field masks, energy sums and trace digests on all six overlaps. The tests checked the weighted edge sums against 720 explicit paths on synthetic scores, including a case where a trade of starting states would hide a loss. The Spark passed 95 checks and skipped two awaiting measurements.
+
+## 2027-01-02 · An interactive view of each Second Split route
+
+[How light can it go?](../site/README.md#how-light-can-it-go) traces 3,395 drawings, 48 input cases and 18 nominations to 13 distinct candidates. Follow the carbon changes, look up the model predictions, compare eight load checks and step through the three intervals on each motor start. Both offline renderers checked the exports and scores.

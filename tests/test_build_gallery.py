@@ -58,7 +58,7 @@ def test_release(tmp_path, monkeypatch):
         assert z.read("repairs.js") == site.source("site/repairs.js")
         assert b'src="repairs.js"' in z.read("index.html")
         assert b"blob/v1.0.0/docs/trim-exchange.md" in z.read("index.html")
-        assert len(site.PAGES) == 40
+        assert len(site.PAGES) == 41
         assert b'href="returns.html"' in landing and b"released.js" not in landing
         assert b'href="mounts.html"' in landing and b"fixtures.js" not in landing
         assert b"mounts.html" in z.read("START.txt")
@@ -129,6 +129,23 @@ def test_release(tmp_path, monkeypatch):
         assert z.read("splits.js") == site.source("site/splits.js")
         assert z.read("split-results.js") == site.source("site/split-results.js")
         assert b"split-results.js" not in z.read("lineages.html")
+        assert b'href="second-split.html"' in landing
+        assert b'href="second-split.html"' in turns
+        assert b"second-split.html" in z.read("START.txt")
+        revisit = z.read("second-split.html")
+        assert b'href="splits.html"' in revisit
+        assert (
+            revisit.index(b"supports.js")
+            < revisit.index(b"carbon.js")
+            < revisit.index(b"second-records.js")
+            < revisit.index(b"second-design.js")
+            < revisit.index(b"split.js")
+        )
+        assert b"split-results.js" not in revisit and b"splits.js" not in revisit
+        assert b"blob/v1.0.0/docs/second-split.md" in revisit
+        for component in ("second-design.js", "second-records.js", "second-split.css"):
+            assert component.encode() not in landing + turns
+            assert z.read(component) == site.source("site/" + component)
         for name in ("shaft-samples.js", "shaft-map.js", "shaft-map.css"):
             assert name.encode() in turns and name.encode() not in landing
             assert z.read(name) == site.source("site/" + name)

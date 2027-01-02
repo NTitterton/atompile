@@ -1,0 +1,30 @@
+/* Shared mechanics with Split Paths, with a second comparison of the players. */
+.choose{justify-content:space-between}
+.choose label{flex:1 1 auto}
+.choose select,#target{flex:1;min-width:7rem}
+.map th:first-child{width:33%}
+.map button[data-focus="true"]{box-shadow:inset 0 0 0 2px var(--blue-deep),inset 0 0 0 4px var(--paper)}
+#short{min-width:0;width:min(70%,19rem);background:var(--paper);color:var(--ink);font-size:.93rem;border-radius:5px;border:1px solid var(--rule);padding:.6rem .5rem;min-height:44px}
+.forecasts{margin-top:0}
+.forecasts label{margin-top:1.2rem}
+#proceed{display:inline-flex;align-items:center;gap:.8rem;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:.65rem .9rem;border-radius:6px;min-height:44px}
+#proceed:hover{background:var(--blue-deep)}
+#proceed svg{width:1rem;height:1rem;stroke:currentColor;fill:none;stroke-width:1.6}
+#modelNote,#tally{font-variant-numeric:tabular-nums}
+#beliefs{font-variant-numeric:tabular-nums}
+#beliefs td{background:linear-gradient(to right,var(--tint) var(--chance,0%),transparent 0) left bottom / 100% 58% no-repeat}
+#beliefs tr:last-child>*{border-top:1px solid var(--ink);font-weight:650;background:none}
+#beliefs .lowest{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1.6px}
+#legend,#driveDetail{margin-top:1rem}
+#modelNote{color:var(--ink)}
+@media(min-width:961px) and (max-width:1120px){.choose label,.choose label:last-child{flex-basis:29%}.choose label:nth-child(2){flex-basis:32%}}
+@media(max-width:660px){.choose select,#target{max-width:68%}.map th:first-child{width:34%}#beliefs tr>*{padding-inline:.17rem;font-size:.8rem}}
+@media(max-width:380px){.map tr>*{font-size:.75rem}.map button{font-size:.86rem}#short{font-size:.81rem}#beliefs tr>*{font-size:.72rem;letter-spacing:-.015em}}
+#players button{display:flex;align-items:center;justify-content:center;gap:.23rem;color:var(--ink);padding:.2rem}
+#players button:is([aria-pressed=true],:hover){color:var(--paper)}
+#players button[aria-pressed=true]{background:var(--blue-deep)}
+#players button[data-focus=true]{background:var(--ink)}
+#beliefs{table-layout:fixed;width:100%}
+#beliefs th:first-child{width:17%}
+#beliefs th,#beliefs td{padding-inline:.22rem}
+@media(max-width:420px){#beliefs th,#beliefs td{font-size:.74rem;padding-inline:.12rem}}

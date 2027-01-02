@@ -45,6 +45,9 @@ ASSETS = (
     "site/split.js",
     "site/splits.js",
     "site/split-results.js",
+    "site/second-split.css",
+    "site/second-records.js",
+    "site/second-design.js",
     "site/shaft-map.css",
     "site/shaft-map.js",
     "site/shaft-samples.js",
@@ -102,6 +105,7 @@ PAGES = (
     "site/bridges.html",
     "site/lineages.html",
     "site/splits.html",
+    "site/second-split.html",
     "examples/assembly/carbon-map.html",
     "examples/assembly/drives.html",
     "examples/assembly/learned.html",
@@ -163,6 +167,8 @@ starting wheel. Pick a carbon layout to download its bonds and coordinates,
 or compare the spring estimates to the available force measurements.
 Two cuts, one bridge opens splits.html. Explore 4,760 routes, select a
 load or launch test where available and export the exact atoms.
+How light can it go? opens second-split.html. Compare 18 nominations at
+three masses, follow each route and inspect all eight signed loads.
 Follow one tooth after release opens returns.html. Switch between Loaded and Released.
 Choose Patch to see the same 169 atoms on five paths, or select Site to follow bonds.
 The CSV records the whole wheel in the state you see, including bare forces.
