@@ -61,3 +61,24 @@ Use `check --menus "$MENUS" --search "$SEARCH"` on the published search report, 
 Both traversals reproduced the [same menus](../reports/second-split-menus.json). A separate reconstruction of all 2,243 accepted layouts found 2,243 distinct sets of retained carbons. Undoing each edit recovered the original gear exactly. At the lightest mass every surviving edit removes two chains of eight carbons each and fills a two-carbon gap. There are 940 ways to make that change.
 
 Use `MENUS=a1314d64539f944c2052bdf7d4846abad4cd13f4a61b5acd682d3ffce18f32b0` for this set.
+
+## Check the model choices
+
+The [voting code](../src/atompile/second_ballot.py) reuses the GPT-OSS-120B sign forecaster and all 18 frozen adapters. Each mass level contributes at most 16 candidates. Record which distinct drawings produce identical prompt inputs after rounding. Show the four sign orders once per distinct input. Historical controls complete a batch of 64 inputs, or 256 contexts after changing the order.
+
+To check [sensitivity to grouping](first-miss.md#why-preserve-the-groups), also run the complete original group of 96 historical inputs. Require the same token IDs and activations for every repeated control. Save both sets of scores and report any differences. Every new prediction has to agree with its second traversal. The comparison uses exactly the new scores from the mixed batch and requires a perfect replay of the 96 controls in their original groups.
+
+Use the [CUDA environment](../AGENTS.md#checks), the published Eight Signs weights arranged as for [Evolving Paths](evolving-paths.md#reproduce-the-nominations) and an unused folder for `READOUTS`. On a new run, register the prompts with `questions` and `--search "$SEARCH"` before requesting predictions. Use the printed digest as `PLAN`. Run `record` once before `verify` for fresh results. Use the SHA-256 of `second-ballot.json` as `PICKS`.
+
+```sh
+tool=scripts/workshop/second_ballot.py
+python "$tool" confirm --search "$SEARCH" --checkpoints "$CHECKPOINTS" --plan "$PLAN"
+for phase in predict repeat
+do
+    python "$tool" "$phase" --checkpoints "$CHECKPOINTS" --models "$MODELS" --output "$READOUTS" --plan "$PLAN" || exit 1
+done
+python "$tool" verify --plan "$PLAN" --output "$READOUTS"
+python "$tool" check --plan "$PLAN" --picks "$PICKS"
+```
+
+The last command uses the public reports alone. It recomputes the signed forecasts, the nomination order at each mass and the comparison between the two control groups.

@@ -7255,3 +7255,7 @@ The Spark reproduced all four spring stiffnesses and the eight signed reference 
 ## 2027-01-02 · Keep the starting carbon identities before elastic ranking
 
 Both enumeration orders on the Spark agreed. An independent reconstruction checked every carbon identity and reversal. All 940 designs at 121,813.954 Da remove two eight-carbon chains and fill one two-carbon gap. The menus are public before the search for the strongest individual layout.
+
+## 2027-01-02 · Exercise the sign ballot on prior gears
+
+On the Spark we used 48 familiar queries and 16 historical controls to rehearse all three mass groups. The test checked 65,280 unpadded tokens with the GPT-OSS tokenizer, 18 weight identities, 77,824 stored digit scores and the complete 96-input control group. These are earlier wheels with artificial group assignments. The new finalists are still being sought. The focused suite passed 169 tests and deferred four.
