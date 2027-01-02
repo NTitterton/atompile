@@ -7419,3 +7419,7 @@ Independent reconstruction confirmed 31 direct restorations, 212 reversible exch
 ## 2027-01-02 · Two Atoms estimates
 
 All 243 spring solutions matched under reverse traversal. Independent recovery found two predicted passes, both exchanges with net two carbons added. All 31 direct restorations remain in the registered test.
+
+## 2027-01-02 · Two Atoms model inputs
+
+Added the original control comparison and the five nominations per mass. The rehearsal with existing scores passed, including ties on the worst predicted sign and the total.
