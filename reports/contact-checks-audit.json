@@ -1,0 +1,157 @@
+{
+  "dataset": "e030644a75c21db65698d22be256972fca2e4c2606775cf56ade1d2606506db8",
+  "counts": {
+    "plans": {
+      "settings": 18
+    },
+    "rotors": {
+      "geometry": 2
+    },
+    "cuts": {
+      "geometry": 1
+    },
+    "starts": {
+      "settings": 128
+    },
+    "wheels": {
+      "geometry": 279
+    },
+    "coverage": {
+      "reference": 1024
+    },
+    "launches": {
+      "opposite": 5200,
+      "shared": 2816,
+      "steps": 1185,
+      "reference": 1980
+    },
+    "matched": {
+      "opposite": 2600,
+      "shared": 1408,
+      "disputed": 195,
+      "complete": 795
+    }
+  },
+  "package": "41d8e8b6677f477423f15ba5f271ab601439c19351a794eba2b1d34dac74597a",
+  "sources": {
+    "rules-cut-loads.json": "27f7225b2f3b30504bf4b575692a5f533ec477ab06c2159ca595da02d8181f55",
+    "rules-cold-loads.json": "bb075f29e79d341fca742e7d939d7adc408eff80895b3e97243b34f3dfc27206",
+    "rules-five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "rules-opposite-teeth.json": "8fd140d5332039a47ca36a6f62e66fac0f8ba070546b784684a9334de241dc7f",
+    "rules-shared-gains.json": "842c8a1f039b62abf9d981ff677b94e2d67e3bc96fe7cad5ebe39eca4db77a14",
+    "rules-brake-steps.json": "77866850ab28e7f0c07b8cd4be7e19d47afdf5316695c2c9c8fdd4309b289f4f",
+    "tooth-recipe.json": "459ea1f4ce91238e63c66e24e1d3de9f46efc355d7fee7361b5bb1740169f395",
+    "tooth-motion.json": "8743ee007f2768696f2f1f7386367be680f76a664072063df3f435377c75540f",
+    "motion-trials.json": "5b1bb339b6f2e11aa3f458129328814f7bb9d31dee066c8664e421475ccf8a9c",
+    "cut-finals.json": "a3233acda6f99dc9d5ee262e5a043568225ef0b8ce2c06c8c81e685f6f4cc8e6",
+    "cold-ring.json": "e019ed5724b5422143aa63cffdc74da824110cfa5f3f3ab5fbdb66003e29354c",
+    "cut-loads.json": "6b663267c927019f574429c6e4e3c7cce6d680012733a4cf0343688fe97a9094",
+    "cold-loads.json": "27bc2871c81803af0228690db42b66cfee1cdef728b65aa63d735a60494b3286",
+    "opposite-teeth-plan.json": "fead97fba7fbd8884e2ec6da6e147c87d054c90eecbcbdb8c9230d58db88079c",
+    "opposite-teeth.json": "0d587266d1baa04e52a7d29bd943f7c5c77cc0da13c13cb83c6cb2ddcaa20af5",
+    "shared-gains-plan.json": "3bb3561200990499ba3581ea9a7cc3520d5aeb5b32626aed737fc9feefa79743",
+    "shared-gains.json": "726a5eaa7d90a5eb26e15fa73e4d45d944d6f8cda2bb4350b36f31f6a0cfa70c",
+    "brake-steps.json": "8b3698c0f338b1cf5fa433010f81593580b0df421122d9a5edc80090a3648fb2",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.brake_tolerance": "319e0497cef31aa041283e3a5a76feaff9b40e8ac105d4ae1533abdbdfc0fbcd",
+    "atompile.brake_design": "c451446024d4fd4c6acb532fc01e72f29cb040e6cd8c8f3b83d85c2ed2998976",
+    "atompile.five_brakes": "e22fa82e8bb06a09aa994189624ad459feacafd49e2955545c5831054d1ec9f9",
+    "atompile.brake_replay": "0827ef92612efb6a0c1b2a7eec2548c77b9a3da203667f1332e28e0ce5bfc34e",
+    "atompile.load_tables": "04fa083cc8ce41459402b1adc192628011d5d82b99b06e040a8301f0ea6f4028",
+    "atompile.cut_loads": "50e9a7acfc12e2c9c1bc0ea738cd9f6cdd34b59ef4bf955da47c390070c4985c",
+    "atompile.five_loads": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "atompile.cold_loads": "736d06b5ae2f6e68e4bf25cf3e216de3bda45f39d89dd49f05d5a407021bd2aa",
+    "atompile.tooth_recipe": "e5a918bf41cf6d9118b5295f8c65db0f9a95a88ad7b077ea8f930fe863168064",
+    "nanollm.workshop.brake_archive": "04b1831d9466ec71245a5a374360f37f50223a5285fbd22b6c611bef02f87936",
+    "nanollm.workshop.cut_loads": "60a17d4ec7f1af6a3eb0f82f6fb79597de8e68741f2bf4a2cafe91052a98c4c9",
+    "nanollm.workshop.inspection_archive": "6a31ea5148a8e9258bdcba05bfa30a585ff47d4a958238d82ce8bfa5ade560c1",
+    "nanollm.workshop.indexed_archive": "dc9b320c22ab87d009a2fee27e99fbf20fa4258015dbf9c1ccb85ad0149e1103",
+    "nanollm.workshop.limit_rows": "9c381999ec5398c18ae0224949def2afa19f7e3dcfe39a1ad473a60f2d4ba831",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.workshop.tolerance_archive": "2dfc280af9a5bad8c01572ad3913cf021f67adba8a6f53e4101737deb1f36de2",
+    "atompile.contact_checks": "db8ab5b11eba54881cc5703f19ac4860abee75a4ce2b35efa1dc673a9fdc9000",
+    "atompile.opposite_teeth": "a8bc7ca63e2db39d4d9a56573886a94c8e3b4b0c67e56113c9891f89bbce1323",
+    "atompile.shared_gains": "35e532d674a2113f221d68ef8f4e363e32f927e6e4029afda0ebc0d158d7274f",
+    "atompile.brake_steps": "320119ce30b311076654e1f0bf8a7e7af0ab73824aa95a0b1a0269bd62d0538b",
+    "nanollm.workshop.opposite_teeth": "235a34eae3cfcf0daa7ac168ffd760e12bc6b3f7a484c1edfbc33af69f62fb19"
+  },
+  "raw": {
+    "tooth-motion.json.gz": "c5b4a72eb0207a00c360c32ec9d8ab0c6128c84363cd0f5c5247a80f8a54dd93",
+    "motion-trials.json.gz": "dbe7b343ad5dfbb3fc9c25fef814c71bdb0a7b668ef4c921823e29780acaa376",
+    "cut-finals.json.gz": "d0fd7025bd2541524eba5abfd14b79f28d16564622227161884209c6c12daf5f",
+    "cold-ring.json.gz": "ff086efbc0baade78f8b7ac53f44c96a5ff34d2bba682b84630fcfe39a0cca40",
+    "cut-loads.json.gz": "d8cdbfc7c5af6ddcd9023c035d12c16507282c42924508c32f207f1635a11bb0",
+    "cold-loads.json.gz": "52ae332cce034a542fad45cc90c6a21d016d30c0b00aeb4eee467f3b50d7b37e",
+    "opposite-teeth.json.gz": "5570e0c3b3953af5106a567f93cb4689e4255b57a5cd14721ee654d551b2fa27",
+    "shared-gains.json.gz": "cf93fae39d8eaef3ee6fcb469933b3dbb1e81c838b78ad20f4a86977506251cd",
+    "brake-steps.json.gz": "0f4f4005c1127f10ecc05860ccfb585bc886b418d5249ba013b113f3316c7696"
+  },
+  "wheels": 279,
+  "launches": 11181,
+  "new": 9201,
+  "nearest_by_tooth": {
+    "9": 1432,
+    "shared": 2230,
+    "10": 1290,
+    "7": 188,
+    "11": 4,
+    "8": 36,
+    "14": 20
+  },
+  "passed": {
+    "opposite": 4156,
+    "shared": 2440,
+    "steps": 1001,
+    "reference": 1785
+  },
+  "patterns_by_group": {
+    "opposite": {
+      "00": 522,
+      "11": 2078
+    },
+    "shared": {
+      "11": 1213,
+      "00": 181,
+      "10": 7,
+      "01": 7
+    },
+    "disputed": {
+      "0111": 57,
+      "1101": 12,
+      "1000": 36,
+      "0011": 25,
+      "1001": 12,
+      "0110": 11,
+      "1100": 24,
+      "0010": 18
+    },
+    "complete": {
+      "111": 791,
+      "110": 4
+    }
+  },
+  "results": {
+    "switches": 0,
+    "five": [],
+    "repairs": [],
+    "survivors": {
+      "uniform": 79,
+      "cold": 76
+    },
+    "patterns": {
+      "0111": 57,
+      "1101": 12,
+      "1000": 36,
+      "0011": 25,
+      "1001": 12,
+      "0110": 11,
+      "1100": 24,
+      "0010": 18
+    }
+  }
+}
