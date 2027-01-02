@@ -7019,3 +7019,7 @@ Of 1,536 edits on the 32 measured drafts, one preserved all working starts and g
 ## 2027-01-02 · A flexibility test for the model proposal
 
 Specified two angles per pitch and both load signs before relaxing any newly nominated drawing. Check retention of the historical Uniform cases and the RMS input torque error after relaxation. Reproduced the known positive-load Uniform solution at index 0 including positions and forces with the original LAMMPS setup. A separate control at index 2 reproduced the recorded solver stop. This is independent of the five-brake motion score.
+
+## 2027-01-02 · Checked the new force and scoring paths against Loaded Mesh
+
+Both orders reproduced every field in all 128 signed reference seats. The solver and audit recovered the known Uniform endpoint including the state hash, and also reproduced the failed solve at index 2. The Spark passed 106 focused tests including LAMMPS dynamics and a synthetic archive round trip. Two tests await the new selection and measurements. A test originally treated an absent optional nomination as invalid. It now checks a required role instead.
