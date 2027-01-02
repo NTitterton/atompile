@@ -7499,3 +7499,7 @@ On [reversing the 16 cuts](shuffled-cuts.md#did-the-design-survive-a-reversal), 
 ## 2027-01-02 · Every two-carbon restoration can be rebuilt without load labels
 
 The [Gap Repairs reader](two-atoms.md#inspect-a-repaired-gear) reproduced all 2,449,995 atoms and 3,623,418 bonds across 243 followers in both orders on the Spark. A separate check matched the earlier 3,395 carbon hashes and 13 flags for measured wheels. The Parquet tests used a mock ballot pending new results. The wider suite passed 64 tests and skipped six dependent on later measurements or packages. All 17 available new tests passed again after adding an ordering check.
+
+## 2027-01-02 · Check the attention layout before training
+
+The [Separate Players reader](separate-cuts.md#try-the-separate-players) rebuilt batches from both ends of all eight prompt groups and checked 2,048 digit boundaries on the Spark. A temporary package with synthetic projections and scores recovered 36,480 player readouts and a custom drawing. The CPU suite passed 95 tests and skipped nine waiting for training or publication. Those checks leave the question of measured performance open.

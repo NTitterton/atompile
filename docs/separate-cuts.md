@@ -101,3 +101,31 @@ python scripts/workshop/separate_scores.py verify \
 ```
 
 The report separates how often the design passes all five brakes from how much work it delivers. It measures the inspector’s gains against its own designer and against a uniform distribution over the 16 possible answers. The latter holds the distribution of completed designs fixed across inspectors.
+
+## Try the separate players
+
+The Separate Players download depends on the completed model and replay checks.
+
+Keep the drawing and weights fixed. Put the 16 choices in one order, reverse them intact, then move just the cuts. These commands use the saved digit scores, so the [reader](../scripts/workshop/try_separate_players.py) works on CPU.
+
+```sh
+export PYTHONPATH=src
+tool=scripts/workshop/try_separate_players.py
+python "$tool" --index 479 --view shuffled
+python "$tool" --index 479 --view reversed
+python "$tool" --index 479 --view mirrored
+python "$tool" --index 479 --role inspector --view reversed
+```
+
+`order` lists the physical options in display order. Compare `physical` to see whether the model kept the same option. Compare `physical_probabilities` for changes in the full distribution. Each integer counts trillionths. An exact tie goes to the earliest marker. That can change the chosen option when the list moves. `mirrored` changes which opening shares a marker with each cut, while `reversed` preserves those pairings.
+
+Choose `--policy supervised`, `fixed` or `league` for a trained player. The default averages the three self-play policies. Use `--seed` to try one. `--policy base` reads the original model with the same attention mask. The `standard` view shows each role's options in their original order. The question identifiers also appear in [Cut Permutations](shuffled-cuts.md#play-a-shuffled-game).
+
+For live inference, use the CUDA environment, the pinned local base checkpoint and the repository's [attention implementation](../src/nanollm/workshop/separate_cuts.py). Loading a PEFT adapter alone leaves later choices free to see earlier ones. The live reader checks the entire saved batch when given an index. For a new drawing it takes the option maps from test row zero and fills the remaining 15 batch positions with practice drawings.
+
+```sh
+python "$tool" --live --checkpoints "$CHECKPOINTS" --index 479 --role inspector --view reversed
+python "$tool" --live --checkpoints "$CHECKPOINTS" --drawing X00Y002311200000
+```
+
+[Replay the whole panel](../scripts/workshop/replay_separate_players.py) to check all 1,167,360 digit scores in eight groups of 240. This compares frozen states and all 19 sets of scores with the original run. The archived [physics results](shuffled-cuts.md) are shared with Shuffled Cuts. New drawings still need simulation.
