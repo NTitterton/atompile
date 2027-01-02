@@ -216,6 +216,8 @@ On the [first four repair questions](docs/neighbor-repairs.md#did-direct-forces-
 
 ## Motion, mounting and load
 
+**A gear that passed every start at its chosen shaft spacing passed 17 of 32 once we included tolerance.** The split wheel retained 29 at the original setting over the [five sampled points around each center](docs/mount-window.md#the-near-edge-costs-more-than-the-far-edge). Moving inward lost more starts at the near edge than it gained at the far edge.
+
 **The learned two-cut gear held 30 of Uniform’s 32 usable stationary poses.** [Allowing the atoms to move](docs/flexible-finals.md#could-the-flexible-model-hold-the-same-poses) reduced its matched RMS torque error to 133.18 pN nm against Uniform’s 134.53. The search wheel retained all 32 and gained two. No candidate covered all 64 signed poses.
 
 **On torque starts, self-play’s lead over supervision fell from 96 to two.** Under prescribed speed it held at seven. The [eight starting conditions](docs/drive-modes.md#which-drive-accounted-for-the-change) show how a gain of 26 torque starts going forward and a loss of 24 in reverse nearly canceled at the finer steps.

@@ -7743,3 +7743,7 @@ The learned two-cut wheel lost two positions and lowered its matched error by 1.
 ## 2027-01-02 · Reproduce every self-play matchup with standard Python
 
 The [cross-inspection exercise](../examples/benchmark/README.md#try-cross-inspection) now scores either role using the archived energy and pass records. A test under Python without site packages checked both example submissions, all 7,680 wheels and the 27 public matchups against the independent report.
+
+## 2027-01-02 · The near edge determines the mounting choice
+
+The proposed center passed all 32 starts on the split wheel but only 17 survived the tolerance sweep. The original center kept 29 and delivered more work per moving mass. Both traversals and the independent recount agreed, and 49 checks passed.

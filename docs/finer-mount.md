@@ -69,3 +69,5 @@ At most 619,315,200 integration steps and 25,804,800 controller steps are requir
 The [next test](mount-window.md) chooses a new center from the two original grids. Its five spacings include both edges and two new intermediate positions. We fixed the decision before grading the 0.625 fs runs.
 
 [Explore the signed starts offline](../site/README.md#inspect-a-shaft-tolerance). Choose a position on the Split Paths start map, compare the interval readings at each spacing or download the measurements as CSV.
+
+The [five-point windows](mount-window.md#the-near-edge-costs-more-than-the-far-edge) support keeping the original 80.50 Å nominal spacing among the three tested centers. The proposed center passed all 32 starts by itself, then lost 15 of them when its tolerance was included.

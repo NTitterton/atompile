@@ -93,3 +93,22 @@ print(sw.replay(db))
 ```
 
 For a fresh simulation use the original launch commands above. The controller settings, earlier trials, atom geometry and measurement history travel with the archive. Each of the 576 earlier launches appears once in this comparison. The 384 starts from [Split Tolerance](split-mount.md) also appear in that earlier archive.
+
+## The near edge costs more than the far edge
+
+**Keep 80.50 Å among these three choices.** At the proposed center of 80.25 Å, only 17 of the 32 starts on the split wheel worked across the five spacings and all three time steps. The [original window](../reports/mount-window.json) kept 29. Neither window worked for every start.
+
+| Center, Å | Parent starts / 32 | Split starts / 32 | Parent work, eV/kDa | Split work, eV/kDa |
+| ---: | ---: | ---: | ---: | ---: |
+| 80.500 | 25 | 29 | 0.297261 | 0.307183 |
+| 80.375 | 25 | 26 | 0.291151 | 0.301168 |
+| 80.250 | 18 | 17 | 0.271166 | 0.273378 |
+
+A center can look excellent in isolation. At exactly 80.25 Å and 80.50 Å the split wheel passed **32 of 32** on all three grids. At 80.00 Å it passed just 18, against 30 at the opposite outer edge of 80.75 Å. Comparing the same opening, direction and relative shift across 160 cases, moving the center inward gained three passes and lost 20 on the split wheel. The original center also did better when we required only the two shortest time steps, 30 starts to 17.
+
+| Shaft spacing, Å | 80.000 | 80.125 | 80.250 | 80.375 | 80.500 | 80.625 | 80.750 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Parent | 19 | 26 | 31 | 32 | 31 | 29 | 29 |
+| Split | 18 | 27 | 32 | 31 | 32 | 32 | 30 |
+
+All 128 new seats were available. Both traversals reproduced the 768 new launches, covering 1,341,849,600 integration steps per traversal in addition to the controller steps. Reconstructing the seven spacings independently recovered the same pass sets and work comparisons.
