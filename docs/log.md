@@ -7075,3 +7075,7 @@ The new view in Split Paths covers 704 launches and 2,112 intervals. Checked eve
 ## 2027-01-02 · Verified both steps on six reference gears before rescoring practice
 
 Reproduced all 7,680 reference launches in each direction of traversal on the Spark. Checked exact integer credit on intersecting starts, disjoint practice drawings and partial recovery with reversed order. The 45 checks passed, four await new tables.
+
+## 2027-01-02 · Matched every opening reward to the original launch masks
+
+An independent reconstruction on the Spark selected the same 240 games, counted 275,545 successful starts and recovered all 61,440 coarse rewards in integer units. The 46 focused checks passed and three await further measurements.

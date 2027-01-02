@@ -44,3 +44,9 @@ done
 ```
 
 Use `--limit` to pause after a fixed number of newly computed wheels in a traversal. Restart the same phase against its existing output folder. The [reader](../src/atompile/reward_steps.py) gives each opening an integer numerator over 16,000,000 for both rewards. The coarse table doubles the original eight-start sum. The fine table keeps the sum over both grids on their intersection. This avoids rounding away half units.
+
+## Selected practice questions
+
+The [240 games](../reports/reward-practice.json) contain exactly two examples for each of the 120 pairs of missing teeth. Across their 3,840 answers, 275,545 of 491,520 starts passed all five loads at the original 20 fs setting. A second calculation read the individual brake masks, decoded the energy measurements and reproduced all 61,440 opening rewards. The SHA-256 of the doubled coarse opening sums as little-endian unsigned 32-bit integers is `d0806e6570f8594dcb385327c1689e27232b6c8b649d425aa1fc99d739386146`.
+
+For the commands above, use `PRACTICE=2a4b031d9beeb9dbcb1445b047ef75c56a2b8951725cde98782364a38b37deea`.
