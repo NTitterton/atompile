@@ -94,3 +94,23 @@ python "$tool" check --questions "$PLAN" --picks "$PICKS"
 ```
 
 For a new study, run `record` before `verify` in a checkout without the two output files. Keep the original reports for comparison. The static digest is the SHA-256 of `reports/two-atoms.json`. The [grader](../src/atompile/refill_loads.py) records a separate pass count per method and mass, including any nominations that coincide.
+
+## Drive one candidate
+
+Only run this step if the static report identifies an eight-pass design. The [drive test](../scripts/workshop/refill_drive.py) checks the force archive, reconstructs the last qualified reference pair’s measurements from [Split Drive](../reports/split-drive.json.gz) and changes only the follower. It keeps the shaft spacing of 80.5 Å, axial offset of −5.75 Å and the same 535 pN nm motor and 1,070 pN nm brake. Feedback acts every 2 ps during the first 84 ps, with a supply limit of 80 eV per interval. It tests 16 positions in both directions. At each start it runs three 672 ps intervals, with 5 fs steps and separately with 1.25 fs steps. Repeat the simulations in reverse order.
+
+Count zero work for a start that misses any requirement on either grid. Otherwise take the lower of the two average brake work measurements. Average those scores across 32 starts, then divide each pair’s score by its own mass in kDa. A smaller gear can improve this number even if the work delivered to the brake stays flat. Show both quantities.
+
+Set `FORCES` to the new static digest, `MOTION` to an unused folder and `REFERENCE` to `5a768e13af1a00bdf08626dac6db5ca571251a9ebc299b06b4051c265f75f182`. The [grading code](../src/atompile/refill_drive.py) requires that the control still passes the eight load and 32 motion checks.
+
+```sh
+drive=scripts/workshop/refill_drive.py
+python scripts/workshop/light_drive.py control --root "$MOTION" --workers 2
+for phase in inputs measure repeat verify
+do
+    python "$drive" "$phase" --root "$MOTION" --workers 2 --source "$FORCES" --reference "$REFERENCE" || exit 1
+done
+python "$drive" check --source "$FORCES" --reference "$REFERENCE" --sha256 "$DRIVE"
+```
+
+On published data run the last command alone with the SHA-256 of `reports/refill-drive.json` as `DRIVE`. To record a fresh result, use empty output paths and run `record` before `verify`.

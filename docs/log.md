@@ -7431,3 +7431,7 @@ Twelve restoration drawings give seven prompts at the registered resolution. All
 ## 2027-01-02 · Two Atoms signed test
 
 The grader counts all 31 restorations exactly once, including the 19 outside the ballot. Synthetic cases cover a winner outside the nominations, an exchange-only success, a failed release, unresolved loads and a panel with no eligible motion test.
+
+## 2027-01-02 · Conditional transmission trial
+
+The new comparison recovers the original Split Drive control, uses the same spacing and accepts only a static success. A restoration without a nomination can still win. Checked the control and 77 tests on the Spark before any repair ballots or loads.
