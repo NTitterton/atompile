@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**The self-play advantage fell from 103 successful starts to nine on the same designs.** Requiring success at [both finer steps](docs/fine-cuts.md#does-the-advantage-survive) left a gap of +0.000255 in work credit over supervision. Its 95% paired range ran from −0.000686 to +0.001179. The winner changed on 107 of the 234 drawings where they chose different cuts.
+
 **Self-play lost 403 successful starts when the same cuts appeared in reverse order.** On 480 [redrawn lists](docs/marker-order.md#does-it-follow-the-cut), it chose the same cuts 3 times and the same marker 152 times. Its mean credit fell from 0.339223 to 0.332441 in the same 20 fs simulation.
 
 **The local rule and self-play both changed their answers on 118 of 120 pairs of tooth positions.** [Matching those answers to the right wheel](docs/matched-cuts.md#how-much-did-the-right-drawing-help) improved credit by 0.003258 for local triples and 0.001414 for self-play, relative to exchanging responses within each pair.

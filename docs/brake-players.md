@@ -160,6 +160,8 @@ For `TEST` and `RIMS` use the SHA-256 digests of `reports/brake-test.json` and `
 
 **Self-play gained 0.001662 over supervision on the 480 random questions at 20 fs.** It won 130, tied 246 and lost 104. The paired 95% sensitivity interval was +0.000360 to +0.002995. This comparison holds the parent weights and inputs fixed. It includes the effect of doing four additional passes.
 
+**The lead shrank at finer settings.** On the [same choices at 5 and 1.25 fs](fine-cuts.md#does-the-advantage-survive), self-play earned 0.306770 and supervision 0.306515. The paired range for the difference included zero. Of 234 decisions where the designs differed, 107 switched winners.
+
 Training against a **fixed** opponent yielded almost the same result. The difference between the two game branches was +0.000011 for self-play. They agreed on 429 answers. Of the 51 remaining questions, self-play won 24 and lost 27. The extra passes helped relative to stopping at supervision. These data give little reason to attribute that gain to changing the opponent.
 
 | Designer | Score | Robust starts out of 61,440 | Best of 16, out of 480 |

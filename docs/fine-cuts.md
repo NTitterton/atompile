@@ -70,3 +70,31 @@ The paired difference is an exact integer numerator over 128,000,000 per drawing
 The four methods submitted 1,920 answers. The [locked list](../reports/fine-cuts-choices.json) has **1,092 distinct submitted wheels** and the separate Uniform control. All four designers chose the same answer on 52 drawings. On 257 drawings they chose two different answers between them. They chose three on 158 drawings and four on 13. Each gear is measured once per traversal at each step. This gives 1,399,040 launches per traversal including the control.
 
 The decisions come from the [public vote file](../reports/brake-players.json). We reconstructed every completed drawing and checked the order before starting either the main test or this finer comparison.
+
+## Does the advantage survive?
+
+**The lead over supervision fell from 103 successful starts to nine.** In the [joint evaluation](../reports/fine-cuts.json) self-play kept 32,668 of 61,440 starts working and supervision kept 32,659. The gap in work credit was +0.000255. The paired 95% interval crossed zero. These tests leave open which policy will do better on another draw of wheels.
+
+| Test | Self-play | Supervised | Fixed | Local | Self-play minus supervised | Paired 95% range |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original 20 fs | 0.339223 | 0.337561 | 0.339211 | 0.341050 | +0.001662 | +0.000360 to +0.002995 |
+| 5 fs | 0.338181 | 0.337543 | 0.338234 | 0.339732 | +0.000638 | −0.000661 to +0.001944 |
+| 1.25 fs | 0.338712 | 0.338117 | 0.339439 | 0.339181 | +0.000595 | −0.000762 to +0.001955 |
+| Pass at both fine steps | 0.306770 | 0.306515 | 0.307227 | 0.307045 | +0.000255 | −0.000686 to +0.001179 |
+
+Each cell averages all 128 starts on each of 480 drawings. The last row is stricter than either of the two rows above it. For self-play, 2,103 starts passed only at 5 fs and 2,139 passed only at 1.25 fs. All 4,242 earn zero in the joint score. The estimated change in the gap from the original to the joint evaluation was −0.001407, with a paired range from −0.002900 to +0.000067.
+
+### What changed on individual drawings?
+
+Self-play and supervision submitted identical cuts on 246 drawings. Of the other 234, **107 switched winners** when we moved from the screen to both fine steps. Of the original 130 wins for self-play, 71 held and 59 became losses. Of its 104 losses, 48 became wins and 56 stayed losses. This left 119 wins and 115 losses. In both tests the only ties came from identical choices.
+
+| Player | Successful starts at both steps | Retained from screen | Newly passed | Lost from screen |
+| --- | ---: | ---: | ---: | ---: |
+| Self-play | 32,668 | 31,307 | 1,361 | 3,530 |
+| Supervised | 32,659 | 31,277 | 1,382 | 3,457 |
+| Fixed | 32,697 | 31,313 | 1,384 | 3,522 |
+| Local | 32,690 | 31,342 | 1,348 | 3,622 |
+
+On the same drawings the two learned methods shared 31,818 successful starts. Self-play passed an additional 850 while supervision passed a different 841. Holding the choices fixed exposes how sensitive a small advantage is to the dynamics used to judge it.
+
+Each of the two traversals ran 1,399,040 launches including the control. A separate implementation recovered all scores, start transitions and 20,000 paired draws from the [two sets of masks and work records](../reports/fine-cuts.json.gz). All four methods saw the same starting conditions. The intervals describe variation with the sampled drawings under this simulation protocol. They do not estimate the uncertainty of a physical experiment.

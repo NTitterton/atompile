@@ -7331,3 +7331,7 @@ The Spark reproduced [1,263,360 tokens](shuffled-cuts.md#recover-the-questions-a
 ## 2027-01-02 · Watch all eight changes on each wheel
 
 [Self-play improved 114 of 120 wheels](eight-moves.md#did-the-changes-help-along-the-way) in the screen. Choosing in sequence gained 124 starts over choosing on the original drawing. Always writing `00` beat self-play by 20 starts. The two traversals matched on 3,985,280 launches each. Independently recovered the masks and credits from the compressed work records. All 52 checks passed.
+
+## 2027-01-02 · Most of the original advantage disappeared on the same answers
+
+The [joint test](fine-cuts.md#does-the-advantage-survive) found a difference of nine successful starts and +0.000255 in work credit. Of 234 different answers, 107 switched winners. Both 1,399,040-launch traversals matched. Independently verified scores, start changes and all 20,000 draws for each comparison. All 60 tests passed.
