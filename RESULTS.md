@@ -182,6 +182,8 @@ On the [first four repair questions](docs/neighbor-repairs.md#did-direct-forces-
 
 ## Motion, mounting and load
 
+[Requiring 15 passes per start](docs/brake-steps.md#uniform-kept-its-three-start-lead) left Uniform at 79 and Cold at 76. All four additional losses were under torque at the lightest brake. Among 195 earlier disagreements on eight wheels, 53 changed grade twice over four time steps.
+
 [Three steps at three shaft spacings](docs/finer-mount.md#two-more-starts-across-all-nine-settings) gave the split wheel 30 of 32 starts and its parent 28, with 3.29% more credited work per mass. At 0.625 fs alone it led 31 to 30. Two reverse starts on the parent passed, failed and passed again as the step decreased.
 
 **Checking both end loads would miss 286,709 failures in between.** [Five Brakes](docs/five-brake-design.md#what-the-training-wheels-survived) repeated 19,660,800 simulated trajectories across 30,720 training wheels. Of 3,932,160 wheel and start combinations, 56.11% worked at every load in the 20 fs screen.

@@ -12,6 +12,25 @@ The [protocol](../configs/brake-steps.json) sets two questions before the additi
 
 Both questions use the [same motor, brake and mounting](cut-loads.md#keep-the-starts-matched), the original 80 eV energy ceiling and the direct pair-contact kernel. The smallest step is the lower end of the existing duty interface. The primary comparison only uses 1 fs as its extra step. We never add a 2.5 fs requirement for the leading two wheels. These checks measure sensitivity to the numerical settings. A smaller time step alone cannot prove convergence. The additional trials cannot rank all eight wheels separately at 1 fs.
 
+## Uniform kept its three-start lead
+
+**Uniform kept 79 starts and Cold kept 76.** Of the 128 starts on each gear, 67 still worked on both gears, 12 on Uniform alone and nine on Cold alone. Adding the 1 fs requirement cost two starts per wheel. Uniform lost starts 20 and 30. Cold lost 92 and 125. All four losses came at the **lightest** brake, 650 pN nm, on the late speed check under torque. None came at the heaviest load.
+
+For 142 of 195 disputed cases (72.8%) the two finest steps agreed. The other 53 changed grade twice. These cases were selected because 5 and 1.25 fs disagreed. This fraction applies to that subset only.
+
+| Grades at 5, 2.5, 1.25 and 1 fs | Cases | Changes of grade |
+| --- | ---: | ---: |
+| 0111 | 57 | 1 |
+| 1000 | 36 | 1 |
+| 0011 | 25 | 1 |
+| 1100 | 24 | 1 |
+| 0010 | 18 | 2 |
+| 1001 | 12 | 2 |
+| 1101 | 12 | 2 |
+| 0110 | 11 | 2 |
+
+All 1,185 new launches completed. Each traversal took 724,311,000 integration steps. The two orders matched on the Spark. An independent count from the earlier 10,240 launches and the [new records](../reports/brake-steps.json.gz) recovered the selections and every pattern in the [decision report](../reports/brake-steps.json). A complete integration can still fail a mechanical limit.
+
 ## Reproduce the selection
 
 The [selector](../src/atompile/brake_steps.py) uses the original pass masks. The [driver](../src/nanollm/workshop/brake_steps.py) reconstructs the 10,240 source launches, compares the drawing and native kernel identities and runs two traversals of the fixed 1,185 trials in opposite order. Each recording must match its repeat. The control first checks two original starts at both historical step sizes, including Cold at opening 0 under reverse torque while moving.

@@ -7059,3 +7059,7 @@ Filed the direct comparison for the two survey routes. It includes empty nominat
 ## 2027-01-02 · The split wheel kept its advantage across nine settings
 
 The new grid at 0.625 fs leaves the joint score at 30 to 28. On its own it gives 31 to 30. Two reverse starts on the parent changed grade twice. The Spark reproduced 192 new feedback launches in reverse order. An independent calculation from all 576 traces matched the work and the coverage sets. All 38 checks passed.
+
+## 2027-01-02 · The extra 1 fs launches removed two starts per wheel
+
+Uniform kept 79 starts and Cold 76. The lightest brake accounted for all four new misses. Reconstructed the selection from 10,240 earlier launches, repeated all 1,185 new launches on the Spark, and independently recovered every score and grade change. The focused checks gave 45 passes and two skips for separate releases.
