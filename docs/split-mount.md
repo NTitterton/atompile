@@ -116,3 +116,5 @@ print(t.encode(predicted) == t.encode((release, observed)))
 ```
 
 These are related drawings. The nominal launches also appear in [Split Gears](split-paths.md#rebuild-a-split-wheel) and the parent’s in [Light Machines](light-drive.md#rebuild-all-126-gears). Count those once and keep related measurements together when splitting data.
+
+[A third time step](finer-mount.md#two-more-starts-across-all-nine-settings) preserved the two-start lead under the joint rule. At 0.625 fs alone two reverse starts on the parent recovered and the lead was one.

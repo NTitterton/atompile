@@ -48,6 +48,22 @@ done
 
 At most 619,315,200 integration steps and 25,804,800 controller steps are required per traversal. The second traversal reverses the launch order. Exact replay on this hardware checks reproducibility. Even full agreement on all three steps would leave uncertainty about finer steps, other placements and the behavior of a flexible machine.
 
+## Two more starts across all nine settings
+
+**The split wheel kept 30 of 32 starts and its parent kept 28.** Requiring all nine launches per start kept exactly the earlier set of successes for each wheel. The split wheel gained opening 1 in both directions plus 4 and 15 in reverse. It lost 0 and 3 in reverse. It met the primary target and missed the stricter one. Across the 96 cases per wheel, credited work rose from 0.296612 to 0.306370 eV per interval per kDa, a 3.29% increase. That advantage comes from which starts succeed. Over the 89 cases both wheels passed, the sum of mean interval work for the split wheel was 0.076 eV lower before dividing by mass.
+
+| Time steps required at all three spacings | Parent | Split |
+| --- | ---: | ---: |
+| 5 fs | 30 | 30 |
+| 1.25 fs | 28 | 31 |
+| 0.625 fs | 30 | 31 |
+| Both finer steps | 28 | 31 |
+| All three | 28 | 30 |
+
+**At the finest step alone the lead shrinks to one.** At 80.75 Å two of the parent's reverse starts passed at 5 fs, failed at 1.25 fs and passed again at 0.625 fs. At opening 1 the late speed in interval three went from 88.18% to 93.88% of target on the last two grids. At opening 15 in interval two it went from 87.42% to 94.38%. The lower limit was 90%. The split wheel at opening 0 in reverse passed both finer grids after missing at 5 fs. Those are the only three changes of grade in 192 cases. The intersection answers the registered question, but the parent still shows sensitivity to the time step.
+
+[Read the counts and speed histories](../reports/finer-mount.json) or [download the new motor records](../reports/finer-mount.json.gz). The two traversals matched exactly on the Spark. Each used 619,315,200 integration steps plus 25,804,800 controller steps. An independent calculation from the traces recovered all pass sets, gains, losses and credited work. These are rigid gear simulations at discrete shaft positions.
+
 ## Can a different mounting recover the losses?
 
 The [next test](mount-window.md) chooses a new center from the two original grids. Its five spacings include both edges and two new intermediate positions. We fixed the decision before grading the 0.625 fs runs.

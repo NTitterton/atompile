@@ -182,6 +182,8 @@ On the [first four repair questions](docs/neighbor-repairs.md#did-direct-forces-
 
 ## Motion, mounting and load
 
+[Three steps at three shaft spacings](docs/finer-mount.md#two-more-starts-across-all-nine-settings) gave the split wheel 30 of 32 starts and its parent 28, with 3.29% more credited work per mass. At 0.625 fs alone it led 31 to 30. Two reverse starts on the parent passed, failed and passed again as the step decreased.
+
 **Checking both end loads would miss 286,709 failures in between.** [Five Brakes](docs/five-brake-design.md#what-the-training-wheels-survived) repeated 19,660,800 simulated trajectories across 30,720 training wheels. Of 3,932,160 wheel and start combinations, 56.11% worked at every load in the 20 fs screen.
 
 **The split wheel kept 30 of 32 starts at three spacings.** Its parent kept 28. [Split Mount](docs/split-mount.md#two-additional-starts-across-all-three-spacings) found four gains and two losses. The advantage depends on time resolution. The wheels tied at 5 fs. With full torque applied immediately, each kept the same 16 starts at the chosen spacing.

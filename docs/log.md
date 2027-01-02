@@ -7055,3 +7055,7 @@ A second calculation on the Spark recovered both coarse orders, all 73 rotation 
 ## 2027-01-02 · Keep shared nominations tied to the same physical measurements
 
 Filed the direct comparison for the two survey routes. It includes empty nominations, exact reuse of earlier responses and distinct new entries. On the Spark 92 tests passed, including a replay with previously measured bands. Four checks still require new measurements.
+
+## 2027-01-02 · The split wheel kept its advantage across nine settings
+
+The new grid at 0.625 fs leaves the joint score at 30 to 28. On its own it gives 31 to 30. Two reverse starts on the parent changed grade twice. The Spark reproduced 192 new feedback launches in reverse order. An independent calculation from all 576 traces matched the work and the coverage sets. All 38 checks passed.
