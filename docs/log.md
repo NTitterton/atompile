@@ -7079,3 +7079,7 @@ Reproduced all 7,680 reference launches in each direction of traversal on the Sp
 ## 2027-01-02 · Matched every opening reward to the original launch masks
 
 An independent reconstruction on the Spark selected the same 240 games, counted 275,545 successful starts and recovered all 61,440 coarse rewards in integer units. The 46 focused checks passed and three await further measurements.
+
+## 2027-01-02 · Checked the teaching signal down to half a unit of credit
+
+Verified the original training recipe, 18 adapter files, 1,920 tokenized questions and the 240 selected practice rows on the Spark. The synthetic controls reproduced both role gradients, all four branches and saved model reloads. The 44 focused tests passed and three await the measurements. No new fit results yet.

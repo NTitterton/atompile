@@ -50,3 +50,22 @@ Use `--limit` to pause after a fixed number of newly computed wheels in a traver
 The [240 games](../reports/reward-practice.json) contain exactly two examples for each of the 120 pairs of missing teeth. Across their 3,840 answers, 275,545 of 491,520 starts passed all five loads at the original 20 fs setting. A second calculation read the individual brake masks, decoded the energy measurements and reproduced all 61,440 opening rewards. The SHA-256 of the doubled coarse opening sums as little-endian unsigned 32-bit integers is `d0806e6570f8594dcb385327c1689e27232b6c8b649d425aa1fc99d739386146`.
 
 For the commands above, use `PRACTICE=2a4b031d9beeb9dbcb1445b047ef75c56a2b8951725cde98782364a38b37deea`.
+
+## Continue a supervised pair
+
+Keep the [original training outputs](brake-players.md#train-the-two-roles), including the base and supervised readouts. The [trainer](../src/nanollm/workshop/reward_fit.py) regenerates the full 1,920 original contexts in the original groups before extracting 240 rows for optimization. It compares each hidden block digest, original model readout and supervised readout with the recorded training run. Rebuilding the prefix with different neighbors can affect routing. Both branches use the same recorded supervised distribution as the reference for the KL penalty.
+
+There are 15 paired updates per pass, 120 per branch and seed, and 1,440 across the 12 pairs. The matched schedule presents 23,040 questions to each role in total, with 240 unique practice questions. The model sees only the drawing and options. The reward enters through the policy gradient. For the fixed opponent only, the other player is the original supervised policy throughout.
+
+Use the pinned [GPU training environment](../AGENTS.md#checks). Set `FIELDS` to the SHA-256 of `reports/reward-fields.json`. Keep the continuation and parent in separate folders. A completed branch can be checked on restart. A fresh run writes a receipt with its own timings, so use `record` only when the fit report is absent.
+
+```sh
+for phase in preflight train record verify
+do
+    python scripts/workshop/reward_fit.py "$phase" --fields "$FIELDS" \
+        --parent runs/brake-players --output runs/reward-players \
+        --checkpoints "$CHECKPOINTS" || exit 1
+done
+```
+
+The [CPU calculation](../src/atompile/reward_audit.py) starts with the stored digit logits and integer rewards. It reconstructs both policies, their opponents, the losses and each derivative with respect to each digit. It also checks that all four training branches started with identical readouts and saw the same batches.
