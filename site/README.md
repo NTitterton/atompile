@@ -278,3 +278,7 @@ python -m pytest -q tests/test_gallery.py tests/test_build_gallery.py \
 ```
 
 The drawings derive from [Diamond Machine Parts](https://github.com/mooreth/Diamond_Machine_Parts/tree/31d160c0a70598eb1a60697d1df93352579ee3c3) by Tom Moore. Retain the [MIT notice](../third_party/Diamond_Machine_Parts.LICENSE). New measurements and annotations © 2026 Nick Titterton, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code under [MIT](../LICENSE). Keep the [source terms](../NOTICE.md) with any copy.
+
+## Inspect a shaft tolerance
+
+Open [Split Paths](splits.html) at the winning wheel, then find **Which starts survive?** Each numbered cell compares the same start on its parent and on the split wheel across three shaft spacings. Choose the two original steps, the two finer steps, all three, or a single step. Choose a numbered cell to see the late speed, support force, closest contact or brake work in every interval. Full torque is an earlier control at two steps. The CSV contains one row per interval. The start verdict and mean credited work repeat on those rows. Count them once per launch.

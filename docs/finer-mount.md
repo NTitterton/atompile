@@ -67,3 +67,5 @@ At most 619,315,200 integration steps and 25,804,800 controller steps are requir
 ## Can a different mounting recover the losses?
 
 The [next test](mount-window.md) chooses a new center from the two original grids. Its five spacings include both edges and two new intermediate positions. We fixed the decision before grading the 0.625 fs runs.
+
+[Explore the signed starts offline](../site/README.md#inspect-a-shaft-tolerance). Choose a position on the Split Paths start map, compare the interval readings at each spacing or download the measurements as CSV.

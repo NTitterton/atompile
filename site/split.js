@@ -236,6 +236,7 @@
       " The buttons show the requested load. Grades use unrounded values. The export includes actual torques.");
     const m=measured?.motion;
     $("dynamic").hidden=!m;
+    $("shaftMap").hidden=!m;
     if(!m)return;
     tell("running",m.passing+" of 32 starts passed every interval on both grids. "+m.two_way+" of 16 openings passed in both directions.");
     tell("work","Brake work averaged "+fmt(m.mean_eV_per_kDa,6)+" eV per kDa per interval, counting zero for a failed start.");

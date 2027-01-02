@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="span.css">
   <link rel="stylesheet" href="lineage.css">
   <link rel="stylesheet" href="split.css">
+  <link rel="stylesheet" href="shaft-map.css">
   <script defer src="machines.js"></script>
   <script defer src="repairs.js"></script>
   <script defer src="renderer.js"></script>
@@ -19,6 +20,8 @@
   <script defer src="splits.js"></script>
   <script defer src="split-results.js"></script>
   <script defer src="split.js"></script>
+  <script defer src="shaft-samples.js"></script>
+  <script defer src="shaft-map.js"></script>
 </head>
 <body>
   <a class="skip" href="#experiment">Skip to the experiment</a>
@@ -185,6 +188,43 @@
           </table>
           <p class="context" id="workReadout" aria-live="polite"></p>
           <button class="jumpCase" id="recovered" type="button">Show the recovered start</button>
+        </div>
+      </section>
+      <section class="motion" id="shaftMap" hidden aria-labelledby="mountTitle">
+        <div>
+          <p class="smallcap">Shaft spacing · The same 32 starts</p>
+          <h2 id="mountTitle">Which starts <em>survive?</em></h2>
+          <p>Move the shafts 0.25 Å closer together or farther apart. A start counts only if it works at all three spacings with feedback, in the same direction.</p>
+          <label class="shaftRule">Count a start when it passes on
+            <select id="mountRule"></select>
+          </label>
+          <p id="mountTally" aria-live="polite"></p>
+          <div class="shaftKey" id="mountLegend"></div>
+          <div id="mountKeys" aria-label="Choose a starting position"></div>
+          <p class="context" id="mountDiff"></p>
+          <div class="shaftShortcuts">
+            <button type="button" id="mountNext" class="jumpCase">Next change of grade</button>
+            <button type="button" id="mountSave" class="jumpCase">All intervals · CSV</button>
+          </div>
+        </div>
+        <div class="shaftDetail">
+          <h3 id="mountCase"></h3>
+          <p id="mountHint" class="context">Select a spacing below. The last option applies full torque immediately at the center spacing. It is a separate control.</p>
+          <div role="group" aria-label="Motor and spacing" id="mountArms"></div>
+          <p id="mountLabel" aria-live="polite"></p>
+          <div class="shaftTools">
+            <label>Measurement
+              <select id="mountMetric">
+                <option value="0">Late speed</option><option value="1">Support force</option>
+                <option value="2">Closest contact</option><option value="3">Brake work</option>
+              </select>
+            </label>
+            <p class="context" id="mountScale"></p>
+          </div>
+          <div id="mountChart"></div>
+          <p class="context" id="mountInfo" aria-live="polite"></p>
+          <p class="context" id="mountSource">Rigid gears under a 1,070 pN nm brake. These settings sample a tolerance range. A successful start here cannot establish a continuous range of reliable operation.</p>
+          <span class="sr-mount" role="status" id="mountStatus"></span>
         </div>
       </section>
       <section class="recreate" aria-labelledby="file">

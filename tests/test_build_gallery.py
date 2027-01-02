@@ -129,6 +129,9 @@ def test_release(tmp_path, monkeypatch):
         assert z.read("splits.js") == site.source("site/splits.js")
         assert z.read("split-results.js") == site.source("site/split-results.js")
         assert b"split-results.js" not in z.read("lineages.html")
+        for name in ("shaft-samples.js", "shaft-map.js", "shaft-map.css"):
+            assert name.encode() in turns and name.encode() not in landing
+            assert z.read(name) == site.source("site/" + name)
         assert b"span.js" not in trail
         assert b'href="bridges.html"' in landing and b"bridges.js" not in landing
         assert b"bridges.html" in z.read("START.txt")

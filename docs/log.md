@@ -7067,3 +7067,7 @@ Uniform kept 79 starts and Cold 76. The lightest brake accounted for all four ne
 ## 2027-01-02 · Vary the simulation reward while holding the players and schedule fixed
 
 Select 240 practice games and remeasure all 3,840 answers at both finer settings. Compare four matched training branches on 480 fresh questions. The preregistered comparison uses the same joint score for both self-play branches and seals their answers before starting test simulations.
+
+## 2027-01-02 · Compare both wheels and export every interval
+
+The new view in Split Paths covers 704 launches and 2,112 intervals. Checked every measurement in WebGL and Canvas on the Spark. Both paths also replayed all 4,760 visits and the offline gallery passed its browser checks. All 36 focused tests passed.

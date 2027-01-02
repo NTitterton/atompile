@@ -1,0 +1,60 @@
+/* Each numbered button compares a parent and its split wheel at one signed start. */
+#shaftMap {font-variant-numeric:tabular-nums;}
+#shaftMap h3 {font:500 clamp(1.3rem,2.3vw,1.66rem)/1.15 Georgia,serif;margin:0;}
+.shaftRule,.shaftTools label {font-size:.84rem;color:var(--soft);display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;}
+#shaftMap select {font:inherit;font-size:.88rem;color:var(--ink);background:var(--paper);border:1px solid var(--rule);padding:.5rem .26rem;border-radius:4px;max-width:100%;min-height:40px;}
+#shaftMap .context {font-size:.86rem;line-height:1.5;margin:.85rem 0 0;}
+#mountTally {font-size:1.15rem;line-height:1.37;margin:1rem 0;}
+#mountTally strong {color:var(--blue-deep);}
+.shaftKey {display:flex;gap:.45rem .85rem;flex-wrap:wrap;margin:.6rem 0;}
+.shaftKey span {display:inline-flex;align-items:center;gap:.3rem;color:var(--soft);font-size:.84rem;}
+.shaftKey b {border-radius:4px;width:1.5em;height:1.5em;display:grid;place-items:center;}
+#shaftMap [data-hit="both"] {background:#e5ebe8;color:#274a42;}
+#shaftMap [data-hit="gain"] {background:#b2e3ce;color:#07452d;}
+#shaftMap [data-hit="loss"] {background:#ffd4bb;color:#782a05;}
+#shaftMap [data-hit="none"] {background:#d7d5e3;color:#43335b;}
+.shaftDirection {font-weight:550;font-size:.9rem;margin:.95rem 0 .42rem;}
+.shaftCells {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.28rem;}
+.shaftCells button,#mountArms button {border:1px solid transparent;border-radius:4px;font-family:inherit;}
+.shaftCells button {display:grid;justify-items:center;align-content:center;gap:.08rem;min-height:47px;line-height:1.16;position:relative;padding:.2rem 0;font-size:.94rem;}
+.shaftCells button span {font-weight:650;font-size:.86rem;}
+.shaftCells button[aria-pressed="true"],.shaftCells button:hover {box-shadow:inset 0 0 0 1.5px currentColor;border-color:currentColor;}
+.shaftShortcuts {display:flex;flex-wrap:wrap;gap:0 .65rem;}
+#mountArms {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;margin:1rem 0 .38rem;}
+#mountArms button {min-height:48px;display:grid;align-content:center;gap:.18rem;font-size:.91rem;border-color:var(--rule);color:var(--ink);background:transparent;padding:.4rem 0;}
+#mountArms button span {font-size:.76rem;}
+#mountArms button[aria-pressed="true"] {color:white;background:var(--ink);}
+#mountArms button:hover {border-color:var(--ink);}
+#mountLabel {margin:.4rem 0 .93rem;font-size:.91rem;line-height:1.4;}
+.shaftTools {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.44rem;}
+#shaftMap #mountScale {margin:0;font-size:.82rem;}
+#shaftMap #mountChart table {border-collapse:collapse;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums;}
+#mountChart caption {font-size:.82rem;padding:.75rem 0 .5rem;text-align:left;}
+#mountChart th,#mountChart td {font-size:.82rem;font-weight:440;text-align:center;padding:.6rem .24rem;line-height:1.12;border-bottom:1px solid var(--rule);}
+#mountChart thead th {padding-block:.37rem;color:var(--soft);}
+#mountChart th:first-child {text-align:left;width:22%;}
+#mountChart th:last-child {width:16%;}
+#mountChart tr[data-new] th,#mountChart tr[data-new] td {border-top:1px solid var(--ink);}
+#mountChart .shaftName {display:block;font-weight:580;color:var(--ink);}
+#mountChart .shaftStep {display:block;margin-top:.1rem;color:var(--soft);font-size:.78rem;}
+#mountChart [data-pass="false"] {background:#fff0e8;color:#85380f;font-weight:600;}
+#mountChart [data-pass="true"] {color:var(--good);}
+.shaftNumber {display:block;}
+.shaftRail {position:relative;display:block;height:6px;background:#d9e0de;border-radius:4px;margin:.5rem .18rem 0;}
+.shaftRail i,.shaftRail em {position:absolute;width:2px;top:-2px;bottom:-2px;left:var(--mark);background:var(--soft);}
+.shaftRail i {width:9px;height:9px;top:-1.5px;background:var(--blue-deep);border:1px solid var(--paper);border-radius:50%;transform:translateX(-50%);}
+#mountChart [data-pass="false"] .shaftRail i {background:#a73b0a;}
+#shaftMap .shaftFault {color:#82340b;}
+#shaftMap #mountSource {font-size:.78rem;}
+.sr-mount {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+@media (max-width:550px) {
+  #mountArms {grid-template-columns:repeat(2,minmax(0,1fr));}
+  #mountChart th,#mountChart td {font-size:.78rem;padding-inline:.07rem;}
+  #mountChart .shaftStep {font-size:.7rem;}
+  .shaftCells {gap:.2rem;}
+  .shaftCells button {font-size:.86rem;}
+}
+@media (max-width:375px) {
+  #mountChart th,#mountChart td {font-size:.71rem;letter-spacing:-.04em;}
+  #mountChart .shaftStep {font-size:.66rem;}
+}
