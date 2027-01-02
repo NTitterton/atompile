@@ -7143,3 +7143,7 @@ The scoring code separates the marker chosen, the underlying physical alternativ
 ## 2027-01-02 · From a completed drawing to a score for a new policy
 
 Two trial entries reconstructed all 960 decisions each from public prompts without reading the held-out scores. The scorer checks eligible terminal wheels against the public roster and reuses only exact orientations. It still needs the official fine measurements to grade an entry. The Spark passed 53 checks, with two downstream results pending.
+
+## 2027-01-02 · All 480 questions have a unique best completion
+
+The two Spark runs agreed over 4,915,200 launches each. The test archive has 552,146 robust starts among 983,040 possibilities. On 114,829 starts the lightest brake was the only failure. All model decisions were already public.

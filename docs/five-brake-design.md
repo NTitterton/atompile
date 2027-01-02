@@ -301,3 +301,21 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -c 'from atompile import five_br
 The [CPU audit](../src/atompile/brake_replay.py) reconstructs the games from the masks and energy sums, refits the controls and replays both roles from the original model scores. It rechecks the selection decisions and the contact outcomes on the new wheels and the repeating reference. That reference joins 256 earlier launches at the middle load to 1,024 at the four others. Replaying these records does not perform new dynamics.
 
 The [third grid](third-grid.md) will cover all 128 starts on every nominated rim at 1 fs. It keeps the original comparison intact and asks if the conclusions survive a stricter acceptance rule.
+
+## What the 480 unseen drawings allowed
+
+Each question has 16 possible answers. We ran the [7,680 wheels](../reports/brake-test.json) at 20 fs after [publishing the choices](brake-players.md#which-answers-changed). The two traversals agreed on all 60 blocks of [individual scores and traces](../reports/brake-test.json.gz). Each traversal covered 4,915,200 launches. An independent calculation recovered the 122,880 opening rewards, including zeroes for failed starts.
+
+**552,146 of 983,040 starts passed all five loads** (56.17%). A wheel retained between 61 and 89 starts, with a median of 72. Among starts that missed exactly one brake, two thirds missed the lightest.
+
+| Brake in pN nm | Passes | Only miss among the five |
+| ---: | ---: | ---: |
+| 650 | 657,461 | 114,829 |
+| 787.5 | 743,598 | 39,934 |
+| 925 | 811,249 | 14,008 |
+| 1,062.5 | 852,082 | 2,428 |
+| 1,200 | 858,396 | 1,105 |
+
+Every drawing had a unique highest-scoring answer. Choosing with hindsight gave a mean of 0.368643. Choosing uniformly gave 0.333988. The best single wheel in this screen was `1201020113000013` with 89 starts and score 0.456178. It was found by looking over the entire test set. The [filed engineering comparison](#test-motion-directly) keeps its original nominees.
+
+Use `TEST=debe4d9a2edfbacc4c4a3efbf95cc2d8cbd6c70ca46fd75c1f8217f5561ba004` with the player scoring commands.
