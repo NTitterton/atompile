@@ -7283,3 +7283,7 @@ Both offline renderers verified all 4,760 Split Paths visits, 3,072 Evolving Pat
 ## 2027-01-02 · Did the same cuts still win?
 
 [The self-play designer](marker-order.md#does-it-follow-the-cut) scored 0.332441 with the cuts reversed. It lost 403 successful starts relative to the original list, larger than its original advantage of 103 over supervision. The paired interval for keeping the cuts minus keeping the marker was −0.3479 to −0.2750. Independently reconstructed all 40 sets of decisions and 20,000 resamples. All 39 focused tests passed on the Spark.
+
+## 2027-01-02 · Can we train away a list effect?
+
+[Shuffled Cuts](shuffled-cuts.md) will compare a fresh set of adapters trained on independently shuffled cut and opening lists with the original ones. Each group sees the same number of games. Set aside a new set of 480 drawings, beyond all the rotations through Three Neighbors. Use mean credit on its shuffled prompts as the primary comparison.

@@ -1,0 +1,29 @@
+# Can a designer work with an unfamiliar list?
+
+The [first self-play designer](marker-order.md#does-it-follow-the-cut) lost 403 successful starts when we reversed the cuts. It had always seen the same pairing of cuts, openings and positions during training. Can we remove that shortcut without giving it any more examples?
+
+This [comparison](../configs/shuffled-cuts.json) uses **480 new drawings**. We leave the earlier reversal test closed. It supplies the motivation for this experiment. None of its evaluation drawings or scores enters the training game.
+
+## Move both halves independently
+
+Keep the same 1,920 practice games, GPT-OSS-120B checkpoint, batches, seeds and training schedule as [Brake Players](brake-players.md). The original 18 adapters supply the control. In the new group, give each drawing its own shuffled list. Read a marker such as `23:121/230@04:103=` as two independent offers. The designer can cut `23`, while the inspector can challenge opening 4. Move everything on each side of `@` together.
+
+Use a single Python `random.Random(270102502)`. For each practice row in its original order, shuffle a fresh list of 0 through 15 for the cuts, then another for the openings. Keep these mappings across all epochs, seeds and branches. The reward at displayed positions `i,j` must equal the original reward for the cut at position `i` and the opening at position `j`. Check both players' losses and gradients in physical order.
+
+Train both roles for six supervised epochs. From each supervised pair train for four epochs with a fixed opponent and separately for four epochs with a live opponent. Both groups have 5,040 paired steps, 80,640 presentations per role and 376 unpadded tokens per presentation. At test time recompute the base logits in each batch. Average the three seeds' probabilities and take the earliest maximum after the original rounding. Translate both roles' answers into physical indices before scoring.
+
+## Measure the effect on new drawings
+
+With drawing seed 270102501 take four new questions for each pair of missing teeth. Exclude every rotation in the [previous inventory](three-neighbors.md), the 512 interventions themselves, and any repeated completion among the new questions. Use the original regularity and balance filters. Both groups see three versions.
+
+| View | Cuts | Openings |
+| --- | --- | --- |
+| Standard | In order | In order |
+| Shuffled | Fresh permutation | Independent fresh permutation |
+| Mirrored | Shuffled cuts in reverse | Identical to shuffled |
+
+Generate test permutations once with seed 270102503 in test row order. Repeat all model scores in reverse group, batch and model order and publish decisions **before simulating the test drawings**. Measure all 7,680 completions with the 20 fs contact grid. Repeat each measurement in reverse traversal order. A start earns work credit only if all five brakes pass. Compare the same 128 starts for every answer.
+
+The primary comparison is the **shuffled training group's self-play score minus the original group's self-play score on the shuffled view**. Divide the difference in integer credit by 61,440,000,000. Use NumPy `default_rng(270102504)` to sample four paired questions with replacement inside each of the 120 site pairs. Generate 20,000 draws in draw, site pair and question order. Use lexicographic pair order. Report sorted ranks 500 and 19,501 counting from one. Require a positive mean and a positive lower endpoint to claim a benefit under these conditions.
+
+Also report what happens on the standard list. Check whether the designer keeps the same cuts, the same position or neither when going from shuffled to mirrored. Compare all three phases with the base checkpoint, local triples, the constant `00` and the best measured answer per question. Check each inspector's regret against both uniform answers and its own designer. These are secondary comparisons. An improvement on shuffled choices would still leave the question of performance under finer or direct contact forces open.

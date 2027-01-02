@@ -98,3 +98,5 @@ Reversing just the cuts cost self-play **403 successful starts** in total, from 
 The self-play inspector kept the same physical opening 28 times and the same marker 79 times when just the openings moved. Measured against uniformly sampled answers, the mean avoidable loss it found fell from 0.146008 to 0.137000. Against its team's chosen designs the loss fell from 0.145181 to 0.130511. The team's designs also changed. The [score report](../reports/marker-scores.json) includes both checks for every method and the full distribution of answers.
 
 These results demonstrate a dependence on how we present the choices. We trained on a fixed list in which each cut was always next to the same opening index. Reversals change the pairing of those fields and the text visible before a marker. This study cannot isolate which feature of the text the players learned.
+
+[Shuffled Cuts](shuffled-cuts.md) changes the practice lists for both roles, then tests the resulting models on separate drawings.

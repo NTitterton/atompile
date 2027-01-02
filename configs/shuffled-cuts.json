@@ -1,0 +1,65 @@
+{
+  "version": "shuffled-cuts-1",
+  "sources": {
+    "reports/brake-drawings.json": "61abe7ecb644efef9c8f6e20e9394f69a83baaeb1a47bfbc1ad191f671ee479d",
+    "reports/brake-training.json": "3b6e8597d2339e006ec1104253ed0cd4243d638f2ba065ba2f5d5100f32b1cfa",
+    "reports/brake-tasks.json": "9bcfc7ed62c7d9a0a2623472c4d3366e166bf4cb1ccb2a4fbf8b1a312a91aaa2",
+    "reports/brake-fit.json": "ac22eb27b355a307169628a169f46e6661bba2da02b1f35b9ba5d9ff72fd2020",
+    "reports/brake-tokens.json": "442c53ef8c808aadc10b3b1de63ded66dd03b9ff20b535bc312fb375780d3b0d",
+    "configs/brake-players.json": "6ecd36b4a764da495a3e9661b96f4df727051590e43d3d14d4b6e9eb058886c1",
+    "configs/reward-steps.json": "e81483c9faa3f4ae75437efafb43b7eb1353d94f4ba1645cc05d91607a542195",
+    "reports/reward-questions.json": "35dbe35c93fd9bf56f1c0a31a447c4be7d028d17ce13cc362025bb996e6a9fee",
+    "configs/three-neighbors.json": "c9d77b6c5acb11193f8b65a1b5c5a5e57555f732ae3d0edd65a9702121ff3205",
+    "reports/three-neighbors-plan.json": "c5b1aaf1c7504b42abcade89e64a846ffd8824204703f799a2958ab5349f3517"
+  },
+  "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+  "groups": {
+    "train": [
+      384,
+      384,
+      384,
+      384,
+      384
+    ],
+    "test": [
+      240,
+      240
+    ]
+  },
+  "history": "Exclude through Three Neighbors, all earlier rotations and balance checks. Use the same proposal function and four drawings per site pair in ascending pair order.",
+  "drawing_seed": 270102501,
+  "ordering": "Two independent shuffles per drawing in original row order. Use one random.Random per split. Call shuffle on a fresh list 0..15 for the cut half then the opening half. Reuse those permutations across seeds, phases and epochs.",
+  "train_seed": 270102502,
+  "test_seed": 270102503,
+  "original": "Reuse the original 18 Brake Players adapters on new prompts only.",
+  "treatment": "Fit 18 shuffled adapters from the same initial checkpoint, seeds and schedule. Independently permute both axes of the payoff table with their corresponding markers. Audit all logits, losses and gradients against physical action order.",
+  "seeds": [
+    27010171,
+    27010172,
+    27010173
+  ],
+  "presentations": [
+    "standard",
+    "shuffled",
+    "mirrored"
+  ],
+  "mirror": "Reverse only the cut half of the shuffled list. Its physical options all move. Keep its shuffled openings fixed.",
+  "readout": "Average probabilities over seeds as in Brake Players and break rounded ties by earliest displayed marker. Save both traversals and map every winner back to its physical index before grading.",
+  "evaluation": "Freeze choices before the first test simulation. Replay all 7680 completions at 20 fs under all five loads in both orders. Use the original per-launch integer credit. Keep every failure at zero.",
+  "primary": {
+    "role": "designer",
+    "phase": "league",
+    "view": "shuffled",
+    "statistic": "mean work credit of the shuffled training arm minus original training arm",
+    "questions": 480,
+    "divisor": 61440000000,
+    "seed": 270102504,
+    "draws": 20000,
+    "ranks": [
+      500,
+      19501
+    ],
+    "criterion": "Require a positive mean and lower endpoint above zero for a benefit. Resample four paired questions within each of 120 sorted site pairs."
+  },
+  "additional": "Measure in-order cost, mirrored performance and preference for same physical answer over same marker between the two shuffled presentations. Include both roles, all phases, original checkpoint, local, constant and oracle controls. Report inspector regret vs uniform actions and own designer on each view. No selection or tuning on these outcomes."
+}

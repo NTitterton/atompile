@@ -145,6 +145,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | [Will a consistent gain survive direct contact?](common-gains.md) | Check eight repairs at both direct integration steps. Two must repeat the same recovery without sacrificing any other pass. |
 | [Does the useful cut move with the contact?](opposite-teeth.md) | Swap a repair between opposite teeth on 64 fresh drawings. Turn each wheel halfway and score both openings. |
 | [Forecast a failed start](tooth-grades.md) | Can the designer predict which neighboring cuts will pass, with eight examples or with a stated rule? |
+| [Shuffled Cuts](shuffled-cuts.md) | What does independent shuffling during self-play do to performance on 480 fresh drawings? |
 | [Reverse the list](marker-order.md) | When the cuts and openings move separately, which part of the prompt does each player follow? |
 | [Three Neighbors](three-neighbors.md) | Change all three cuts independently in 16 new backgrounds. Can one local rule predict all 3,072 direct launches? |
 | [Why did an accepted repair lose?](repair-sensitivity.md) | Vary contact grid, inertia calculation and timestep separately on the same 229 edits. |
