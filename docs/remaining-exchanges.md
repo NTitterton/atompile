@@ -23,3 +23,28 @@ Also rerun `refill-5a9399720afc`, which passed seven loads, and `refill-f7e359f0
 A new eight-pass wheel earns consideration for one motor trial. Prefer the lightest pair, then the largest minimum twist margin, then the carbon hash. Compare the winner and [the original reference](split-paths.md#the-repaired-start) on the same 32 starts at both 5 and 1.25 fs. No candidate gets a second attempt. If none passes all eight static tests, stop there.
 
 The population consists of the accepted exchanges on one parent. This comparison cannot rule out other ways to move atoms, another interior or a different starting wheel.
+
+## How to reproduce the measurements
+
+Use the [Two Atoms environment](two-atoms.md#rebuild-the-search) and the same LAMMPS library. The [population check](../src/atompile/remaining_exchanges.py) repeats the edits, verifies the source hashes and spring estimates, and removes the earlier six. The [runner](../scripts/workshop/remaining_exchanges.py) passes the remaining drawings and both controls to the earlier force solver. Use `plan` for the first recording and `confirm` for the same inputs in an existing checkout.
+
+```sh
+export PYTHONPATH=src
+tool=scripts/workshop/remaining_exchanges.py
+old=$(sha256sum reports/two-atoms.json | cut -d' ' -f1)
+python "$tool" confirm --previous "$old"
+plan=$(sha256sum reports/remaining-exchanges-plan.json | cut -d' ' -f1)
+python "$tool" inputs --previous "$old" --plan "$plan"
+```
+
+Choose an empty work folder for `TRIALS`. Use `record` once before `verify` for a new measurement with unused result paths. To verify published results without calling LAMMPS, use just `check` after setting the variables above.
+
+```sh
+for stage in measure repeat verify
+do
+    python "$tool" "$stage" --previous "$old" --plan "$plan" --root "$TRIALS" --workers 8 || exit 1
+done
+python "$tool" check --previous "$old" --plan "$plan"
+```
+
+Each trial begins with an unloaded reference and runs every load before releasing it. We preserve the same state hashes and compare the signed responses against both original controls. The analysis puts 26+ and 26− first to calculate the cost of stopping on a first miss. We collect every load regardless.

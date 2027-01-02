@@ -7671,3 +7671,7 @@ The [independent-marker fit](separate-cuts.md#training-on-independent-markers) c
 ## 2027-01-02 · The whole-rim finalist gained on work but missed the reliability target
 
 The [direct test](eight-moves.md#which-finalist-worked-under-direct-contact) gave 80 starts to self-play, 75 to the local rule and 81 to Uniform. We verified all 2,560 new trajectories in both orders and the matched fractions. The Spark passed 47 checks.
+
+## 2027-01-02 · Check both earlier control wheels and all remaining geometries
+
+The [runner](remaining-exchanges.md#how-to-reproduce-the-measurements) rebuilt 208 assemblies and their force fixtures on the Spark before launching any new signed loads. A recorded test log recovered after an SSH disconnect showed 27 checks passed and two conditional checks skipped.
