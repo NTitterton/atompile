@@ -7287,3 +7287,7 @@ Both offline renderers verified all 4,760 Split Paths visits, 3,072 Evolving Pat
 ## 2027-01-02 · Can we train away a list effect?
 
 [Shuffled Cuts](shuffled-cuts.md) will compare a fresh set of adapters trained on independently shuffled cut and opening lists with the original ones. Each group sees the same number of games. Set aside a new set of 480 drawings, beyond all the rotations through Three Neighbors. Use mean credit on its shuffled prompts as the primary comparison.
+
+## 2027-01-02 · Where a second split helped the spring estimate
+
+[The elastic calculation](second-split.md#which-springs-looked-promising) put all 16 finalists in the seven-carbon group inside the angular band. Both lighter groups remained above the ceiling. All 3,395 proposals and spring solves repeated on the Spark. Independently rebuilt the carbon sets, ancestry, rankings and margins. All 78 focused tests passed. The atomic force calculations have yet to run.

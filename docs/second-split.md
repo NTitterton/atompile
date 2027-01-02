@@ -62,6 +62,20 @@ Both traversals reproduced the [same menus](../reports/second-split-menus.json).
 
 Use `MENUS=a1314d64539f944c2052bdf7d4846abad4cd13f4a61b5acd682d3ffce18f32b0` for this set.
 
+### Which springs looked promising?
+
+Both traversal orders reproduced all 3,395 distinct proposals and spring solutions. The best initial proposal at each mass was outside the allowed band. After the equal-mass exchanges, only the **seven-carbon reduction** had a positive spring margin. Here a positive value estimates how much room we have to the nearest angular limit in millidegrees. A negative value measures the predicted miss.
+
+| Fewer carbons | Solves | Best initial margin | Best final margin | Generation of best | Finalists’ distinct ancestors |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 7 | 788 | −0.198206 | +0.285595 | 1 | 2 |
+| 10 | 1,283 | −0.133927 | −0.087748 | 16 | 4 |
+| 14 | 1,324 | −0.657691 | −0.520235 | 2 | 2 |
+
+All 16 finalists in the first group had positive spring margins. In each group, the best drawing's limiting direction was `26+`. The best predicted twists there were 39.714405, 40.087748 and 40.520235 millidegrees respectively, with a 40 millidegree ceiling. These estimates use the parent's angles. They leave open whether the new structures can sustain the load and recover.
+
+The [search report](../reports/second-split-search.json) contains 48 finalists plus one distinct initial nominee. Use `SEARCH=df71cd577b0d2472dbcfa4c582c076f7e983d828c53b6a4ac98781329d3619ed` with the [complete search](../reports/second-split-search.json.gz).
+
 ## Check the model choices
 
 The [voting code](../src/atompile/second_ballot.py) reuses the GPT-OSS-120B sign forecaster and all 18 frozen adapters. Each mass level contributes at most 16 candidates. Record which distinct drawings produce identical prompt inputs after rounding. Show the four sign orders once per distinct input. Historical controls complete a batch of 64 inputs, or 256 contexts after changing the order.
