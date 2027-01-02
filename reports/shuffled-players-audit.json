@@ -1,0 +1,993 @@
+{
+  "model": {
+    "kind": "adapter",
+    "sha256": "4e145d2c0446ca69e7d089fab70d7ec89897944a11cc2fe8eacfb8fbd5e15592",
+    "files": 92,
+    "bytes": 54979820,
+    "experiment": "gpt-oss-shuffled-players-v1"
+  },
+  "package": "6f2657c87b795115759a0de5573002c5facb6933aa334de59422218bea385dc7",
+  "recovery": {
+    "inputs": 1440,
+    "predictions": 53280,
+    "logits": 1704960,
+    "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+    "tokenizer": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+    "prefixes": {
+      "0": "7c36e2c3b814b391ab46d720f2193f67201a58212ccfc31b754f3f082316cfb8",
+      "1": "a2f34847306b1e7e2399b6910486abe14835a0555df73b0805c407508d019791",
+      "2": "094ece8528f9b82158e42d5a0d65350796a13a7fe58ce71a29e07f3c38967085",
+      "3": "11cefe14e55a54e4a1b944395a460d4129576c5768fff0192f089d40f1bcb428",
+      "4": "1e80721e7ed542501f732584412932dfce636591f5d2ee71be5323cbefd5eacd",
+      "5": "dcf7f950f923b9d59e7641cd2e417542b39649a55741c11f2347ee60b70439c8"
+    },
+    "scores": {
+      "0": "90718b770a86ea7ef7d8e44de034501bb767f6e14befc3db65610e3f17bafb17",
+      "1": "4d4ba43540d979e32593903c17d17547f40bfb24a80de094b471a9a6f3eecb08",
+      "2": "8c1cced435213055edc4eb818fe95a14105de57d70d27c48fa54d899efb3a702",
+      "3": "d094fec1cdca15f5e4395bfefc4d01d1ab7e2b6a0152bbd81b050b294944b520",
+      "4": "226b68d9c60b7e03ad0a8aed42eba5367d616bfbe7167bc4f88d249cb73ef94d",
+      "5": "c72a916f59b42bec7f49c6bcdec8541608943ecd58c169386cb70ce394616885"
+    }
+  },
+  "markers": {
+    "tokenizer": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3",
+    "panels": {
+      "standard": {
+        "inputs": "2954d9d1430319bd49cb7a501d09ed07e371d6327f7f1f407e6d8caf2196f873",
+        "checks": 512
+      },
+      "shuffled": {
+        "inputs": "cb273ab4a4d5b30b777fb574b550e131b122cddd2d6c2c12da95ee637e6f3c0d",
+        "checks": 512
+      },
+      "mirrored": {
+        "inputs": "36a982b0b016071393c27421570a3aa7456b19e18efe8723c2f8456bb813b6c9",
+        "checks": 512
+      }
+    }
+  },
+  "peft": "0.22.0",
+  "transformers": "5.27.1",
+  "operators": {
+    "designer-supervised-27010171-original": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-supervised-27010171-mixed": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-supervised-27010171-original": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-supervised-27010171-mixed": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-fixed-27010171-original": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-fixed-27010171-mixed": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-fixed-27010171-original": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-fixed-27010171-mixed": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-league-27010171-original": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-league-27010171-mixed": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-league-27010171-original": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-league-27010171-mixed": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-supervised-27010172-original": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-supervised-27010172-mixed": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-supervised-27010172-original": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-supervised-27010172-mixed": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-fixed-27010172-original": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-fixed-27010172-mixed": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-fixed-27010172-original": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-fixed-27010172-mixed": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-league-27010172-original": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-league-27010172-mixed": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-league-27010172-original": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-league-27010172-mixed": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-supervised-27010173-original": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-supervised-27010173-mixed": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-supervised-27010173-original": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-supervised-27010173-mixed": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-fixed-27010173-original": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-fixed-27010173-mixed": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-fixed-27010173-original": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-fixed-27010173-mixed": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-league-27010173-original": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "designer-league-27010173-mixed": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-league-27010173-original": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    },
+    "inspector-league-27010173-mixed": {
+      "model.layers.35.self_attn.q_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 4096,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.k_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.v_proj": {
+        "rows": 6,
+        "inputs": 2880,
+        "outputs": 512,
+        "max_error": 0.0
+      },
+      "model.layers.35.self_attn.o_proj": {
+        "rows": 6,
+        "inputs": 4096,
+        "outputs": 2880,
+        "max_error": 0.0
+      }
+    }
+  },
+  "targets": "957df36c788f4384fad87a91def8b963b66c21286b07b76131725001456ee3ed",
+  "script": "61658ef8c20b6d87177553cf6fccc18c7d298006bff57ddc87169b46daa3e88f",
+  "probe": "0e2900256e3e312dd8e329631050faff5591b59d2f4473430aeba677b62a7c52"
+}

@@ -7831,3 +7831,7 @@ Running the [paired calculation](compact-cuts.md#recount-the-existing-launches) 
 ## 2027-01-02 · The simpler wheel also faces 64 flexible load cases
 
 The [loaded edit](loaded-edit.md) uses exactly the same three gears as [Five Edits](five-edits.md). We will compare the signed poses held after relaxation and the torque errors on shared poses. We set these comparisons before running the new wheel under direct motion or flexible loading.
+
+## 2027-01-02 · Shuffled Players recovered both training conditions
+
+The Spark loaded the export of 36 adapters twice with the base GPT-OSS-120B checkpoint. Both traversals reproduced all 1,704,960 raw digit scores across 53,280 predictions. The live example selected the same opening as the stored inspector, and the designer filled a new pair of missing teeth.
