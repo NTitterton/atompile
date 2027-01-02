@@ -7579,3 +7579,7 @@ Both [search nominations](rim-survey.md#which-search-results-earn-a-third-time-s
 ## 2027-01-02 · Require each candidate to earn its own retest
 
 The [selection check](rim-survey.md#which-search-results-earn-a-third-time-step) can advance either, both or neither of the two nominations. All four possibilities passed synthetic tests on the Spark. The suite passed 64 checks and skipped two requiring the direct report. No 1 fs follow-up launches have been added yet.
+
+## 2027-01-02 · Showing both neighbors changed most training decisions
+
+The masked and visible self-play ensembles agreed on 670 of the 1,920 practice wheels. Both fits finished on the Spark. We verified 36 separate adapter tensor sets and recovered the practice choices. The test requires all six sets of decisions and the independent reward runs before any simulation.

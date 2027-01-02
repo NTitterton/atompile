@@ -184,3 +184,15 @@ python "$tool" --live --checkpoints "$CHECKPOINTS" --drawing X00Y002311200000 --
 ```
 
 For a new question the tool builds one batch of 16 with 15 other drawings from practice. On a test question it keeps the original batch intact. The [full replay](../scripts/workshop/replay_context_players.py) recomputes both sets of test prompts and all 307,200 filed digit scores. Each view uses its own base scores. Inspectors choose an opening from 0 through 15. A proposal still needs a separate simulation to measure its performance.
+
+## Matched fits
+
+Both groups completed [all 10,080 paired updates](../reports/outer-training.json) on the Spark. The masked run took 3,184 seconds and the visible run took 3,157. We checked the hashes and tensor shapes of all 36 distinct adapters, then independently reconstructed the practice ensembles from their recorded logits. This table uses the 1,920 **training** drawings. The last column counts cases where both views picked the same edit.
+
+| Stage | Masked work | Visible work | Same choice |
+| --- | ---: | ---: | ---: |
+| Supervised | 0.340800 | 0.341957 | 528 |
+| Fixed opponents | 0.343390 | 0.343572 | 659 |
+| Self-play | 0.343246 | 0.343273 | 670 |
+
+The self-play ensembles chose different edits on 1,250 of the practice wheels while earning nearly identical mean credit. The registered comparison uses fresh drawings and a finer simulation. None of these training figures enter the decision.
