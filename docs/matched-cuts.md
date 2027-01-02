@@ -33,7 +33,7 @@ The middle 95% of those shuffled scores describes the sensitivity to reassigning
 
 ## Check your own submission
 
-The [comparison script](../examples/benchmark/matched_cuts.py) takes the same 480 designer responses as [Two Cuts](../examples/benchmark/README.md#two-cuts), optionally with one opening from your inspector on each drawing. Use only the random `test` split. The script needs the test outcomes and their published digests to assign scores. Those are pending.
+The [comparison script](../examples/benchmark/matched_cuts.py) takes the same 480 designer responses as [Two Cuts](../examples/benchmark/README.md#two-cuts), optionally with one opening from your inspector on each drawing. Use only the random `test` split. It checks the original [test archive](../reports/brake-test.json) and its published digest before grading.
 
 ```sh
 PYTHONPATH=src python examples/benchmark/matched_cuts.py designs.jsonl --inspector checks.jsonl
@@ -45,3 +45,25 @@ PYTHONPATH=src python examples/benchmark/matched_cuts.py designs.jsonl --inspect
 * `shuffled` gives the random reference for the designer, including fixed points. We record the exact expectation and the counts relative to the original score. The interval uses the 500th and 19,500th smallest sums among 20,000 draws.
 
 The script runs with standard Python. A [second implementation](../scripts/workshop/matched_cuts.py) checks the individual scores, links them to the primary result and sums the random assignments by column in both orders. In the synthetic test, a constant player gives exactly zero difference. A player given the correct one of four disjoint good actions earns 105 more robust starts per wheel than its three alternatives. These checks use invented payoffs for testing only.
+
+## How much did the right drawing help?
+
+The self-play designer scored **0.339223 on its own drawings and 0.337808 with the other three responses**. The gain of 0.001414 corresponds to 0.201 additional robust starts per wheel and changes in the work credit. The designer varied its answer on 118 site pairs. Its own assignment scored higher on 67 pairs, lower on 51 and the same on two.
+
+| Policy | Varied pairs out of 120 | Own | Other three | Difference | Change in robust starts per wheel |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Frozen GPT-OSS | 118 | 0.336025 | 0.334727 | +0.001298 | +0.183 |
+| Supervised | 120 | 0.337561 | 0.337399 | +0.000162 | +0.031 |
+| Fixed opponent | 117 | 0.339211 | 0.337652 | +0.001560 | +0.220 |
+| Self-play | 118 | 0.339223 | 0.337808 | +0.001414 | +0.201 |
+| Local triples | 118 | 0.341050 | 0.337791 | +0.003258 | +0.462 |
+| Pair of positions | 0 | 0.339066 | 0.339066 | 0 | 0 |
+| Always 00 | 0 | 0.339049 | 0.339049 | 0 | 0 |
+
+The local rule and self-play earned nearly identical scores with the other three responses. On the intended drawing, the local rule led by 0.001827. Its advantage here came from assigning cuts to particular wheels. Both policies varied their answers equally often by the site-pair count. Supervision varied on every pair and gained the least among these five adaptive choices.
+
+In **19,165 of 20,000** random assignments the self-play responses scored worse than in the actual assignment. The other 835 scored better. The actual score is inside the middle 95% range of 0.336948 to 0.339351. This check allows a response to stay on its original drawing. The reference mean of 0.338162 includes those matches.
+
+The self-play inspector exposed 0.145181 avoidable loss on the intended drawings against its own designer and 0.137865 after exchanging openings. The gain was 0.007317. The fixed inspector gained 0.009137 and supervision gained 0.003463 against the same self-play designs.
+
+A second calculation checked all 88,320 entries in the [pairwise tables](../reports/matched-cuts.json.gz) and the shuffled sums in the [full results](../reports/matched-cuts.json). These are the same 20 fs launches used in the [original test](brake-players.md#did-the-players-improve-on-new-wheels).

@@ -241,3 +241,7 @@ On the 1,920 practice drawings, changing the cuts could change pass or fail on 7
 [Compare self-play at two resolutions](reward-steps.md) by starting at the same supervised checkpoints. The paired study will change how 240 practice games are scored and take the resulting policies to 480 new drawings.
 
 [Replay or grade a submission](../examples/benchmark/README.md#score-a-pair-and-check-the-built-in-competitors) with standard Python. The scorer works from the masks and energy records on both panels. Use the random questions for the primary comparison.
+
+## Does each choice suit its own drawing?
+
+[Exchange answers between drawings](matched-cuts.md#how-much-did-the-right-drawing-help) with the same two missing positions. The gain for keeping the intended assignment was 0.001414 for self-play and 0.003258 for the local rule. They used different answers on the same number of site pairs.

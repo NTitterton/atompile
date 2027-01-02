@@ -353,3 +353,13 @@ You should get `3230313002X11Y21`, answer `21` and the completed wheel `32303130
 * Pass `mode="opening"` to the constructor for an unmodified challenge. Rewards then equal `local` and `regret`. Both players can earn positive credit. To compare independent designers, keep using `score`, which gives every opening equal weight.
 
 The practice file is 4,308,480 bytes. On the Spark we checked all 491,520 combinations of drawing, answer and opening in each reward mode. Both roles agreed with the training equations to within 2 × 10⁻¹⁶. With a verified [Five Brakes snapshot](../../docs/five-brake-design.md), `TwoCuts.from_archive(db)` reads the training games and reconstructs the same file in memory.
+
+### Hold the two positions fixed
+
+Check whether your designer's answers suit the other 14 cuts on each wheel. Use the same response files as above with the 480 random test drawings.
+
+```sh
+PYTHONPATH=src python examples/benchmark/matched_cuts.py designer.jsonl --inspector inspector.jsonl
+```
+
+Read the [exchange tests](../../docs/matched-cuts.md#check-your-own-submission) for the difference between the other three responses and a random assignment. Leave off `--inspector` to check only the design choices.

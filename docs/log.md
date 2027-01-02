@@ -7155,3 +7155,7 @@ At 20 fs the 120B self-play ensemble gains 0.001662 over supervision, with a pai
 ## 2027-01-02 · The Two Cuts scorer can read a new answer sheet
 
 The Spark replayed the published designer and inspector matchups and scored example answers on both panels with site packages disabled. All 37 related tests passed. The blind exporter and validator still run without the outcomes.
+
+## 2027-01-02 · Two policies varied on 118 site pairs and used that context differently
+
+On the 480 random drawings the self-play assignment gained 0.001414 over the other three assignments and stayed within the middle 95% of shuffles. Local triples gained 0.003258. A separate calculation confirmed all 88,320 matrix entries and the 20,000 shuffled totals. The Spark passed 41 checks.
