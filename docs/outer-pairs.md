@@ -208,3 +208,7 @@ Yes. Each group saw the same 480 test wheels. We checked all [307,200 raw digit 
 | Self-play | 200 | 215 | 160 |
 
 The self-play teams differed on 320 drawings. Their most frequent choice was `10` in both views. The measurements for these questions must wait for the independent [reward comparison](reward-steps.md) submissions. No launch grade enters these decisions.
+
+## Reusing identical wheels
+
+We checked the [complete launch list](../reports/outer-trials.json) twice against both sets of filed decisions. Of the 1,888 distinct completions here, 1,340 are already in [Reward Steps](reward-steps.md). We will take their recorded trajectories from that comparison. The other 548 wheels and a separate Uniform control need 702,720 launches on each traversal. Repeating the control checks that the two panels can be joined.
