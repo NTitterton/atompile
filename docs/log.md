@@ -7239,3 +7239,7 @@ The Spark passed 25 checks including rational midpoint comparisons, ties, unequa
 ## 2027-01-02 · Check the threshold command with the filed protocol
 
 The first command could not find the configuration in its isolated checkout. After copying it there the report reader rejected the indented JSON. The runner now verifies the same configuration digest and reads the human-readable file. A new command test covers the original predictions. Neither failed attempt wrote any adjusted answers.
+
+## 2027-01-02 · Recalculate the thresholds from earlier measurements
+
+The Spark recovered every adjusted prediction independently with exact fractions. Among the 1,152 held questions the examples-only self-play vote changed 394 answers, including 298 changes from pass to fail. All 768 example groups gave a larger mean score for the disclosed passes. The two threshold rules agree on every case. Direct outcomes remain pending.

@@ -102,3 +102,22 @@ To repeat the calculation on published forecasts, run the following in the resea
 ```sh
 python scripts/workshop/tooth_thresholds.py verify
 ```
+
+### How far did the answers move?
+
+The [adjusted votes](../reports/tooth-thresholds.json) use the same model calls. Across all 768 groups of four historical examples, the known passes had a strictly higher mean score than the known failures. The nearest-mean and midpoint rules therefore always give the same answers. This observation concerns examples whose labels the prompt disclosed.
+
+| Examples only, held triples | Original passes called | After adjustment | Answers changed |
+| --- | ---: | ---: | ---: |
+| GPT-OSS | 511 | 362 | 379 |
+| Supervised | 507 | 336 | 389 |
+| Fixed | 563 | 363 | 392 |
+| Self-play | 566 | 364 | 394 |
+
+The self-play team moved from failure to pass on 96 of the 1,152 options and from pass to failure on 298. The four-example majority predicts 192 passes. None of these counts measures accuracy.
+
+Use `THRESHOLDS=36839b8e0610b435a762729110493d2efda28c4976f32e66fc08c73ab0f298a0` and the digest of the original `reports/tooth-grades.json` as `REFERENCE` when checking the subsequent comparison.
+
+```sh
+python scripts/workshop/tooth_thresholds.py check --choices "$THRESHOLDS" --reference "$REFERENCE"
+```
