@@ -69,3 +69,24 @@ done
 ```
 
 The [CPU calculation](../src/atompile/reward_audit.py) starts with the stored digit logits and integer rewards. It reconstructs both policies, their opponents, the losses and each derivative with respect to each digit. It also checks that all four training branches started with identical readouts and saw the same batches.
+
+## Freeze the eight answers
+
+Two groups of 240 drawings use the same prompt and boundaries as [the original game](brake-players.md#reproducibility). First tokenize the new set twice without loading any of the new weights. As a control the same code reconstructed all 7,680 markers and 180,480 tokens on the old questions, in both group orders.
+
+For each drawing, score the base model and 18 designers. Each model returns two logits at each of 16 markers. Subtract the original model's preference for digit 1 over digit 0 from the adapter's preference. Apply softmax across the 16 corrected margins for each seed. Average those probabilities across seeds, round once and pick the first maximum in action order. This yields four new policies and two original ones. Add the local rule and constant answer. Save every answer and the union of chosen wheels, with one separate repeating control. The [reader](../src/atompile/reward_choices.py) checks both traversal receipts against all 291,840 raw scores.
+
+Use the question digest for `QUESTIONS`. After the first loop, set `TOKENS` and `FIT` to the digests of `reports/reward-tokens.json` and `reports/reward-fit.json`. Keep the training folders from the previous section.
+
+```sh
+script=scripts/workshop/reward_choices.py
+for phase in tokens rebuild
+do
+    python "$script" "$phase" --questions "$QUESTIONS" --checkpoints "$CHECKPOINTS" || exit 1
+done
+for phase in predict repeat record verify
+do
+    python "$script" "$phase" --questions "$QUESTIONS" --checkpoints "$CHECKPOINTS" \
+        --tokens "$TOKENS" --fit "$FIT" || exit 1
+done
+```

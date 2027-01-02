@@ -7115,3 +7115,7 @@ The evaluator keeps 384 example cases and 1,152 unseen combinations separate. It
 ## 2027-01-02 · Reproduced all 96 earlier control launches before choosing new backgrounds
 
 All 44 passes and 52 failures in the control replay matched the earlier contact records. Verified individual step failures, ordered predictions and selection exclusions on the Spark. The focused tests passed 70 checks and skipped four awaiting new drawings or trajectories.
+
+## 2027-01-02 · One answer per designer before any new launch
+
+The readout checks both evaluation orders and keeps all 291,840 scores from the base model and 18 designers. A control recovered the two original prompt groups byte for byte and a replay recovered all original designer probabilities. The new 480 questions remain pending.
