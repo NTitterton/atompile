@@ -32,3 +32,5 @@ python "$tool" check --sha256 "$DIGEST"
 ```
 
 The [reader](../src/atompile/marker_arithmetic.py) rechecks the controls, restores the physical order and compares the two layouts without a GPU. It needs Python and NumPy to inspect the recorded arrays. The command above additionally checks the versions and files used by the Spark.
+
+If the compact treatment passes on the eight practice drawings, the [trained-player check](compact-cuts.md) will repeat the original evaluation on 480 gear drawings with all 18 adapters held fixed.

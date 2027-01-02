@@ -7815,3 +7815,7 @@ Two builds produced the same [plan](../reports/five-edits-plan.json). An indepen
 ## 2027-01-02 · Two openings tell different stories
 
 Following the [quick start](../README.md#try-it) in the public gallery ZIP reproduced the loss at opening 4 and the gain at opening 7 under the same forward rolling torque drive. All fourteen trades in the original site 4 screen occurred under torque. The three AtomBench commands ran in an isolated interpreter against the tagged archive and verified all 33 files.
+
+## 2027-01-02 · Which order effects carry into the trained designers?
+
+[Compact Cuts](compact-cuts.md) specifies an inference check only if the eight practice examples pass the arithmetic probe. It compares 291,840 pairs of scores under intact reversal with weights held fixed. The later physical comparison uses the same 480 drawings that motivated this check.

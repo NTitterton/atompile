@@ -1,0 +1,54 @@
+{
+  "version": "compact-choices-1",
+  "sources": {
+    "configs/separate-cuts.json": "2f43180844b4af89b25c6455109e2e01b6c1b2abab5f24e54bb3ab4880205f19",
+    "src/atompile/separate_cuts.py": "ac0b02a86fa6541b453425b99cc2420af5284ce8c6522aa87df7617db279f60e",
+    "reports/separate-tokens.json": "a6a2cd92aa5827f60b78613c95a9665e8aae8e7d8fa1962f3a9fe54cf9516317",
+    "reports/separate-fit.json": "e2dbd9a8ae3c7657751981aa927352fedc99cf86e8d51bd86282e0fd274ab29c",
+    "src/atompile/separate_choices.py": "658215c3a7406a949b9857469045e15ced106451126358f54bf910dec878a323",
+    "src/nanollm/workshop/separate_choices.py": "62391980880d40de5449cc7e06baa1d1fb2b9763c9b3bf713541c69d0278b129",
+    "configs/marker-arithmetic.json": "4bb9303508d2b44e70182e9990576ef3863f037bf8c0c93d3827c54809754f47",
+    "src/atompile/marker_arithmetic.py": "10fe3e97b80261a53398a2d6991a6607c4f2f7e542e73e4872f855a6ef506a9d",
+    "src/nanollm/workshop/branch_attention.py": "89366a048329741a17e0deff9de1dcd6b45101fe8dfdbbd8df32f46f6a17ac96",
+    "src/nanollm/workshop/marker_arithmetic.py": "ddb658f81816372862d8fea0321313bf098865c6f6661de7839641184a5a967a",
+    "src/atompile/paired_queries.py": "ea8dfbbc952d83a6a7e628e6167fa05021e9ed81ca771742630e59a8cb34d818",
+    "src/nanollm/workshop/paired_queries.py": "a9232ceb45d512450a83d5964a4b999a7bb873e45deb3c460ee6c5766d99e396",
+    "src/atompile/brake_choices.py": "122d4b9c01001fcf73f7f05d899f884dea05ed61543a7c7333dede07e9e69649"
+  },
+  "grading": {
+    "reports/separate-choices.json": "d519b594698feafa6b1b0e6dde1d294283e8ac727ca8d2ad15225040b8705c53",
+    "reports/separate-choices.json.gz": "ffa0af3628e4b91104e3ee68e19136b026250fcf348e13d77365f9eb940e94dc",
+    "reports/separate-scores.json": "14e2f23828118accd3c7cdc942c71dae34dace5d4c965a845ed5f0562c369432",
+    "src/atompile/separate_scores.py": "c3d53abccdd3847dcbe723f1ec0b496fc9345a8b061b579fd8e19f6e8d064125",
+    "reports/shuffled-choices.json": "565b99f548840def055ea71bb8cb2a40e9d531bef2259c47c39ac7c38764eec1",
+    "reports/shuffled-gears.json": "158db4860d9bcc9b2a1b40b416861d815ca166751aceea0cacb612b5e38caaf6"
+  },
+  "model": "openai/gpt-oss-120b",
+  "stages": [
+    "supervised",
+    "fixed",
+    "league"
+  ],
+  "roles": [
+    "designer",
+    "inspector"
+  ],
+  "views": [
+    "standard",
+    "shuffled",
+    "mirrored",
+    "reversed"
+  ],
+  "questions": 480,
+  "alternatives": 16,
+  "adapters": 18,
+  "roles_per_question": 2,
+  "logits_per_marker": 2,
+  "readouts_per_traversal": 1167360,
+  "reversal_pairs": 291840,
+  "entry": "Use only if the published Marker Arithmetic record passes its compact reversal and random permutation checks. Otherwise report why this comparison was not attempted.",
+  "change": "Read the same four physical presentations with the old Separate Cuts adapters and the compact kernel in all 36 layers. Keep the frozen scores for each view as the corresponding reference for the learned correction. No fitting, sorting or canonicalization of model inputs. Record a second process reversing groups, final batches and player order.",
+  "primary": "On the shuffled prompts and the same prompts with intact markers reversed, compare both float32 digits bit for bit for the base plus 18 adapters at all 480 times 16 markers. Require zero differences. Count changed physical choices for both roles and all ensembles and isolate ties under the original rule.",
+  "secondary": "After publishing decisions, reuse the complete 20 fs field on the original held-out drawings. Compare shuffled compact self-play with shuffled masked self-play using the earlier paired 20000 resamples within site pairs and unchanged seed. Separate the fixed opponent, supervision, local rule, intact reversal and opening substitutions. Report all comparisons descriptively. No new generalization or stability claim at finer timesteps.",
+  "inference": "A gain in order consistency does not imply better physical scores. All weights were trained in the earlier masked layout. Mirrored openings deliberately change tokens in each branch."
+}
