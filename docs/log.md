@@ -7915,3 +7915,7 @@ The Spark reproduced [every start](reloaded-rims.md#reproduce-the-comparison) fr
 ## 2027-01-02 · Compare the same carbon sites before and after contact
 
 The public [Released Shapes archive](https://huggingface.co/datasets/nicktitterton/atompile/tree/released-shapes) contains every aligned start, all seven isolated controls and all 18 releases. An anonymous download on the Spark replayed the decisions and distances. All six gears at 157-m stayed within the extra carbon pair cutoff after release. These tables describe AIREBO stationary endpoints only.
+
+## 2027-01-02 · Reproduce all four orderings for Separate Players
+
+The Spark loaded the exported [18 GPT-OSS adapters](separate-cuts.md#try-the-separate-players) in two fresh replays. Each recovered the same 36,480 predictions and 1,167,360 raw scores across 1,920 inputs. Recorded and live examples agreed on the checked question. The live runner also accepted an extra drawing outside the archive.
