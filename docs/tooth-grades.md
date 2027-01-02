@@ -20,3 +20,25 @@ This is a transfer test. The adapters learned to **choose** from different two-s
 ## What to count
 
 Compare the number of correct forecasts from the self-play designers against original GPT-OSS on 16 backgrounds × 24 unseen triples × three brake settings, with only the historical examples provided. Report gains and losses on identical questions. Include the supervised and fixed-opponent designers, the stated rule and both constant answers. Report both classes, the eight shown triples, the rule prompts and the full set separately. Each background has many related measurements. Repeating one triple across 16 wheels does not create 16 independent laws of contact.
+
+## Replay the readout
+
+Use the [pinned GPU environment](../AGENTS.md#checks), the original GPT-OSS checkpoint and [Two Cuts adapters](brake-players.md#train-the-two-roles). Export `PLAN` as the SHA-256 of `reports/three-neighbors-plan.json`. Use `tokens` on a fresh output path, then `rebuild` to check the token order. The [encoder](../src/nanollm/workshop/tooth_grades.py) tests both possible digits after every marker against the complete text. The marker itself has no answer appended.
+
+```sh
+tool=scripts/workshop/tooth_grades.py
+python "$tool" rebuild --plan "$PLAN" --checkpoints "$CHECKPOINTS"
+```
+
+Set `TOKENS` to the SHA-256 of `reports/tooth-prompts.json`. Keep group membership fixed. Each prefix group has 192 contexts. Each context has 16 markers, with two logits per marker. The second traversal reverses the order of groups, adapters and batches of 16. Both traversals must yield identical unrounded scores and the same frozen features. Use `record` on new output paths. Use `verify` for the same completed job with its own execution times.
+
+```sh
+for phase in predict repeat record verify
+do
+    python "$tool" "$phase" --plan "$PLAN" --tokens "$TOKENS" \
+        --models runs/brake-players --output runs/tooth-forecasts \
+        --checkpoints "$CHECKPOINTS" || exit 1
+done
+```
+
+[The CPU reader](../src/atompile/tooth_grades.py) restores 245,760 raw logits. In each answer string the outer index is background, then three-site code in digit order, then brake in increasing order. Under the eight examples there are 1,152 scored cases and 384 diagnostic cases for repeated example codes.

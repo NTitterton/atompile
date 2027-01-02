@@ -7103,3 +7103,7 @@ Contact Checks contains 9,201 new measurements and 1,980 earlier references. Aud
 ## 2027-01-02 · Test the original model and nine frozen designers before new interventions
 
 Use eight historical triples and keep the other 24 for the main pass or fail comparison. Swap digit labels and reverse option order. The declared secondary comparison gives the same models the proposed local rule. All scores will be frozen before the direct launches on the new panels.
+
+## 2027-01-02 · Verify the meaning of every digit when response labels change places
+
+Checked the historical examples and exercised all 24,576 response boundaries twice on synthetic questions with the pinned tokenizer. Both orders reproduced 230,272 input tokens. The Spark passed 37 tests covering label swaps, reversal, checkpoint identities and replay. Three checks await the new drawings and readouts.
