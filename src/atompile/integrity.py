@@ -52,6 +52,7 @@ SUPPLEMENTS = (
     "rim-replays",
     "held-shapes",
     "shaft-windows",
+    "released-shapes",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",

@@ -2,7 +2,7 @@
 
 Select any of six 16-tooth gears. Inspect it as drawn, relaxed in isolation, loaded in contact and relaxed again after removing the load. The [starting poses](released-rims.md#choose-three-positions) are separate equilibrium attempts. The point of comparison is the state reached from the same drawing with no driver present.
 
-The [reader](../src/atompile/released_shapes.py) is ready. Download commands apply once the release calculations and validation are complete.
+[Download Released Shapes](https://huggingface.co/datasets/nicktitterton/atompile/tree/released-shapes) for all signed pair counts, isolated controls and release comparisons. The verified manifest SHA-256 is [`0d27939c2f2965b67be6f09779e725caf796e7cd8d69c555e4ef70fc099baba1`](https://huggingface.co/datasets/nicktitterton/atompile/blob/22d96fc8f6fb5caa75aeded587b3c80bac17ac6a/manifest.json).
 
 ## Compare a release
 

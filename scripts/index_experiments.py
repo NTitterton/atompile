@@ -9523,6 +9523,108 @@ def shaft_windows(folder, reports, record, receipt):
         raise ValueError("Different shaft spacing measurements or windows")
 
 
+def released_shapes(folder, reports, record, receipt):
+    files = [
+        "close-carbons.json",
+        "flexible-finals-plan.json",
+        "flexible-finals.json",
+        "held-shapes-dataset.json",
+        "released-rims.json",
+        "rules-close-carbons.json",
+        "rules-released-rims.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {k: digest(reports / k) for k in ["close-carbons.json.gz", "released-rims.json.gz"]}
+    scripts = rebuild_digests("""
+        atompile.close_carbons
+        atompile.gear_states
+        atompile.held_shapes
+        atompile.loaded_gears
+        atompile.mesh_state
+        atompile.released_rims
+        atompile.released_shapes
+        nanollm.gears.stationary
+        nanollm.gears.turn_live
+        nanollm.rival.package
+        nanollm.workshop.body_archive
+        nanollm.workshop.close_carbons
+        nanollm.workshop.held_shapes_archive
+        nanollm.workshop.loaded_mesh
+        nanollm.workshop.loaded_pair
+        nanollm.workshop.mesh_archive
+        nanollm.workshop.released_rims
+        nanollm.workshop.rim_archive
+        nanollm.workshop.sector_forces
+    """)
+    proof = read(reports / "released-shapes-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/released_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/released-shapes.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong released-shapes sources or run identity")
+
+    from atompile import released_shapes as study
+
+    c, r = study.c, study.r
+    close = read(paths[c.REPORT.name])
+    release = read(paths[r.REPORT.name])
+    linked = read(paths["held-shapes-dataset.json"])
+    initial = read(paths["flexible-finals.json"])
+    posted = read(paths["rules-released-rims.json"])
+    if (
+        linked["sha256"] != study.PRIOR
+        or close["held_shapes"] != study.PRIOR
+        or close["loaded_mesh"] != study.h.PRIOR
+        or close["protocol"] != c.PIN
+        or release["protocol"] != r.PIN
+        or sources["rules-close-carbons.json"] != c.PIN
+        or sources["rules-released-rims.json"] != r.PIN
+        or raw[c.RAW.name] != close["archive_sha256"]
+        or raw[r.RAW.name] != release["archive_sha256"]
+        or posted["sources"][str(c.REPORT)] != sources[c.REPORT.name]
+        or initial["inputs"]["plan"] != sources[study.h.q.PLAN.name]
+        or initial["requests"] != close["poses"]
+    ):
+        raise ValueError("Changed isolated or loaded measurements")
+    first = study.d.stamp({k: v["isolated"]["state_sha256"] for k, v in close["rotors"].items()})
+    recovered = study.signatures(first, close, release)
+    if (
+        proof
+        != dict(
+            **base,
+            dataset=receipt["sha256"],
+            counts=study.counts(recovered["released"]),
+            **recovered,
+        )
+        or len(release["results"]) != 18
+        or recovered["usable"] != 194
+    ):
+        raise ValueError("Inconsistent release archive")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -9563,6 +9665,7 @@ def index(root, reports):
         "rim-replays": read(reports / "rim-replays-dataset.json"),
         "held-shapes": read(reports / "held-shapes-dataset.json"),
         "shaft-windows": read(reports / "shaft-windows-dataset.json"),
+        "released-shapes": read(reports / "released-shapes-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -9773,6 +9876,9 @@ def index(root, reports):
     rim_replays(root / "rim-replays", reports, records["rim-replays"], out["rim-replays"])
     held_shapes(root / "held-shapes", reports, records["held-shapes"], out["held-shapes"])
     shaft_windows(root / "shaft-windows", reports, records["shaft-windows"], out["shaft-windows"])
+    released_shapes(
+        root / "released-shapes", reports, records["released-shapes"], out["released-shapes"]
+    )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

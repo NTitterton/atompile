@@ -7911,3 +7911,7 @@ The Spark built and reread all 18 files of Released Shapes, 15,140,139 bytes. Th
 ## 2027-01-02 · Check both preparations and their applied moments
 
 The Spark reproduced [every start](reloaded-rims.md#reproduce-the-comparison) from the two tables and independently from the earlier coordinate logs. Scaled gaps range from 0.68925 to 1.06775. Energy differences on the two isolated rotors brought together recovered both initial moments to within 0.000007 pN nm. These initial poses are deliberately unbalanced. The focused suite passed 177 tests with one pending.
+
+## 2027-01-02 · Compare the same carbon sites before and after contact
+
+The public [Released Shapes archive](https://huggingface.co/datasets/nicktitterton/atompile/tree/released-shapes) contains every aligned start, all seven isolated controls and all 18 releases. An anonymous download on the Spark replayed the decisions and distances. All six gears at 157-m stayed within the extra carbon pair cutoff after release. These tables describe AIREBO stationary endpoints only.
