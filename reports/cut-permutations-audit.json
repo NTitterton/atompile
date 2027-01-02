@@ -1,0 +1,110 @@
+{
+  "dataset": "45da5e1493c21a11314edb584e7bd5e818b2ff8835e357450b01fc6a50cfad68",
+  "counts": {
+    "rotors": {
+      "geometry": 2
+    },
+    "cuts": {
+      "geometry": 1
+    },
+    "starts": {
+      "settings": 128
+    },
+    "plans": {
+      "settings": 22
+    },
+    "questions": {
+      "train": 3840,
+      "test": 1440
+    },
+    "games": {
+      "train": 1920,
+      "test": 480
+    },
+    "trials": {
+      "test": 7681
+    },
+    "readouts": {
+      "test": 53280
+    },
+    "moves": {
+      "test": 20160
+    }
+  },
+  "package": "74ee776987f2a538d6863488620ae7db1cc142ff796284c047f19e273a150bfc",
+  "sources": {
+    "rules-five-brake-design.json": "88e38c32909588462cb477232395b84e634227105076731ef29aa8575a393a27",
+    "rules-brake-players.json": "6ecd36b4a764da495a3e9661b96f4df727051590e43d3d14d4b6e9eb058886c1",
+    "rules-five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "rules-cut-loads.json": "27f7225b2f3b30504bf4b575692a5f533ec477ab06c2159ca595da02d8181f55",
+    "rules-shuffled-cuts.json": "e94b8f463399cf517c65348b344670a750a15851b6d625667eb1ee56dfb57b78",
+    "rules-three-neighbors.json": "c9d77b6c5acb11193f8b65a1b5c5a5e57555f732ae3d0edd65a9702121ff3205",
+    "rules-reward-steps.json": "e81483c9faa3f4ae75437efafb43b7eb1353d94f4ba1645cc05d91607a542195",
+    "tooth-recipe.json": "459ea1f4ce91238e63c66e24e1d3de9f46efc355d7fee7361b5bb1740169f395",
+    "brake-controls.json": "c4edb795d9f3fe1cae18224a96552e5f0e81873b2189280c541db7658cae0936",
+    "brake-drawings.json": "61abe7ecb644efef9c8f6e20e9394f69a83baaeb1a47bfbc1ad191f671ee479d",
+    "brake-training.json": "3b6e8597d2339e006ec1104253ed0cd4243d638f2ba065ba2f5d5100f32b1cfa",
+    "brake-tasks.json": "9bcfc7ed62c7d9a0a2623472c4d3366e166bf4cb1ccb2a4fbf8b1a312a91aaa2",
+    "brake-fit.json": "ac22eb27b355a307169628a169f46e6661bba2da02b1f35b9ba5d9ff72fd2020",
+    "brake-tokens.json": "442c53ef8c808aadc10b3b1de63ded66dd03b9ff20b535bc312fb375780d3b0d",
+    "three-neighbors-plan.json": "c5b1aaf1c7504b42abcade89e64a846ffd8824204703f799a2958ab5349f3517",
+    "reward-questions.json": "35dbe35c93fd9bf56f1c0a31a447c4be7d028d17ce13cc362025bb996e6a9fee",
+    "shuffled-cuts.json": "841de8a1ce2e580d13ada02ae0b9c481eb6578ec2d5135170d5f200323d7620a",
+    "shuffled-inputs.json": "c3654164d763169ea6f62e168db72f4b84c0eb1b0f3a0f6cafdca2990e5c51cc",
+    "shuffled-fit.json": "caed1f91b341a22a9618121a62b19bb3df9b97371f4d6cdfe5b51e2d5d37d350",
+    "shuffled-choices.json": "565b99f548840def055ea71bb8cb2a40e9d531bef2259c47c39ac7c38764eec1",
+    "shuffled-gears.json": "158db4860d9bcc9b2a1b40b416861d815ca166751aceea0cacb612b5e38caaf6",
+    "shuffled-scores.json": "fc0f1b792f58dbf44e1f04ed524e86254e7b9a07b044b03949792e74a86b95ca",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.five_brakes": "e22fa82e8bb06a09aa994189624ad459feacafd49e2955545c5831054d1ec9f9",
+    "atompile.brake_replay": "0827ef92612efb6a0c1b2a7eec2548c77b9a3da203667f1332e28e0ce5bfc34e",
+    "atompile.brake_design": "c451446024d4fd4c6acb532fc01e72f29cb040e6cd8c8f3b83d85c2ed2998976",
+    "atompile.brake_players": "6acbf7cb61d4d96c0066344ea51b1b585fa0f193aeb486ac7cf7803aa82ae3c3",
+    "atompile.cut_prompt": "24d1ca902389d0a30df2a344332b10807fefa1ff393c510de4f43efce4566e05",
+    "atompile.brake_scores": "0a1a0ce6aa9d4abb413fd6e4c02f3f05917a352cdaf90c8e28a19e3b5a2f5ab2",
+    "atompile.brake_choices": "122d4b9c01001fcf73f7f05d899f884dea05ed61543a7c7333dede07e9e69649",
+    "atompile.brake_results": "9ed9980eabf06407b3e0c612806668990183aff11e02c5e24f8affddcd1ccfdc",
+    "atompile.brake_finals": "ab4edb3696728c9917fa6de587beb53d333355189c0da3ce8404cab507d71f4d",
+    "atompile.brake_transfer": "f04eb701be241daede725300a3fea78212e4389f5734b0ab939e950d251c23fc",
+    "atompile.brake_tasks": "fcca08b77aed477217cf32c95ca80f20e28c58827b47af64a576dc3227dbeeae",
+    "atompile.cut_loads": "50e9a7acfc12e2c9c1bc0ea738cd9f6cdd34b59ef4bf955da47c390070c4985c",
+    "atompile.five_loads": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "atompile.tooth_recipe": "e5a918bf41cf6d9118b5295f8c65db0f9a95a88ad7b077ea8f930fe863168064",
+    "atompile.load_tables": "04fa083cc8ce41459402b1adc192628011d5d82b99b06e040a8301f0ea6f4028",
+    "nanollm.workshop.inspection_archive": "6a31ea5148a8e9258bdcba05bfa30a585ff47d4a958238d82ce8bfa5ade560c1",
+    "nanollm.workshop.indexed_archive": "dc9b320c22ab87d009a2fee27e99fbf20fa4258015dbf9c1ccb85ad0149e1103",
+    "nanollm.workshop.limit_rows": "9c381999ec5398c18ae0224949def2afa19f7e3dcfe39a1ad473a60f2d4ba831",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.workshop.brake_archive": "04b1831d9466ec71245a5a374360f37f50223a5285fbd22b6c611bef02f87936",
+    "atompile.cut_permutations": "b2cbbec7b6171bcfa4077dbaa78d425346dba68abb6413c4b1ead65f447aeb26",
+    "atompile.permutation_replay": "9e2c20f90848fcf4f945b5233ab64496412f89496c4483d232e6b7ac98f39871",
+    "atompile.shuffled_cuts": "d884dc72e2c6d79456bcbd88c2378c7ca4f1766b7f7cbfeae8f48e7e77993ccd",
+    "atompile.shuffled_choices": "eb8ae2a7b49140ce90b13abd3b248913be0a300c0f0b74ce4d2c263f51127199",
+    "atompile.paired_queries": "ea8dfbbc952d83a6a7e628e6167fa05021e9ed81ca771742630e59a8cb34d818",
+    "atompile.shuffled_scores": "e82955bb96c118f5c2bdd9a24c2a1e5c8c55b0146085f1a67a5a8527801595df",
+    "atompile.eight_fields": "b6bbfa697a38d710e4f80f0b8ad60d8fefe597f9fd5b417d7981813aa2a66825",
+    "atompile.marker_scores": "31637a40a494c6a561b09b02949be5ba1e66906590415dc65ead12c0b684b06a",
+    "atompile.reward_steps": "dbc479a5d8192416b64d9f26a0bfddc13b7b7b6591e9ee9aff81e0f24369dd4d"
+  },
+  "raw": {
+    "brake-training.json.gz": "ccc3d661fe29a40f8c051b454963a8ddb6995a024af3e4ff1a3217ece754c722",
+    "shuffled-gears.json.gz": "f918e1990070c3bd4ea30eee3091d8c0702096df8e76b09d686bc889f4a20720",
+    "shuffled-choices.json.gz": "37a000f51136416cf0db69718af57fa3f11f0100457b01fc6e1651a9d9c41c20"
+  },
+  "questions": 2400,
+  "tests": 480,
+  "training": 1920,
+  "prompts": 5280,
+  "games": 614400,
+  "readouts": 1704960,
+  "ballots": 20160,
+  "launches": 4915200,
+  "gap": 0.0008335299641927084,
+  "benefit": false,
+  "draws": "194c3b2d2fd7244bce39268b2a4792036ad998e9dcb61cc68465e9a60233dd61"
+}

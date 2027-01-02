@@ -7655,3 +7655,7 @@ The [remaining exchanges](remaining-exchanges.md) complete a population of 212 o
 ## 2027-01-02 · Gap Repairs is public
 
 [Gap Repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/gap-repairs) includes all 243 drawings and the repeated solver results for the 37 tested wheels. We checked both anonymous revisions, reconstructed the two-carbon change and recovered all 31 restoration scores. The suite passed 98 checks and skipped the conditional motor comparison.
+
+## 2027-01-02 · Keep the physical answers with the reordered choices
+
+[Cut Permutations](shuffled-cuts.md#play-a-shuffled-game) stores the marker maps, 1,920 practice games, 480 held-out drawings and repeated work credits. We verified the sealed decisions and recovered all 20,000 resampled differences. The Spark passed 93 checks with one model release pending.
