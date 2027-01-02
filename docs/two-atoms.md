@@ -132,7 +132,7 @@ On published data run the last command alone with the SHA-256 of `reports/refill
 
 ## Inspect a repaired gear
 
-The [reader](../src/atompile/gap_repairs.py) and the geometry check are available now. The examples below need the forthcoming Gap Repairs tables.
+Use [Gap Repairs on Hugging Face](https://huggingface.co/datasets/nicktitterton/atompile/tree/gap-repairs) with the [reader](../src/atompile/gap_repairs.py). The checked manifest SHA-256 is [`7b721819cdeb5718b8c0461b5358c596d8afcb638cb69da7bcc779cb09b4a441`](https://huggingface.co/datasets/nicktitterton/atompile/blob/28d0995ef1a5f4a56e45efbd2a7086330f5fbaef/manifest.json).
 
 The [geometry check](../reports/gap-repairs-geometry.json) compared two ways to rebuild all 243 repairs. The stock indices and the full simulator gave the same elements, coordinates, bonds and number of new hydrogens. We counted 2,449,995 atoms and 3,623,418 bonds over the 243 followers. The common driver is separate. A second pass in reverse order reproduced the fingerprints.
 

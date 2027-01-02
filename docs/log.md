@@ -7651,3 +7651,7 @@ The [Six Teeth viewer](../site/README.md#which-teeth-matter) derives the joint w
 ## 2027-01-02 · Give every exchange the full eight-test comparison
 
 The [remaining exchanges](remaining-exchanges.md) complete a population of 212 on the same parent. The original six were picked before their static tests and all failed at least one load. We freeze all remaining entries, two exact controls and a single possible motor selection separately.
+
+## 2027-01-02 · Gap Repairs is public
+
+[Gap Repairs](https://huggingface.co/datasets/nicktitterton/atompile/tree/gap-repairs) includes all 243 drawings and the repeated solver results for the 37 tested wheels. We checked both anonymous revisions, reconstructed the two-carbon change and recovered all 31 restoration scores. The suite passed 98 checks and skipped the conditional motor comparison.

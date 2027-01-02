@@ -8673,6 +8673,201 @@ def fine_brakes(folder, reports, record, receipt):
         raise ValueError("Different Fine Brakes results")
 
 
+def gap_repairs(folder, reports, record, receipt):
+    files = [
+        "cut-recipe.json",
+        "four-cuts-list.json",
+        "refill-ballot-controls.json",
+        "refill-ballot-prompts.json",
+        "refill-ballot.json",
+        "restored-paths-list.json",
+        "rules-evolving-paths.json",
+        "rules-split-drive.json",
+        "rules-two-atoms.json",
+        "second-split-search.json",
+        "second-split.json",
+        "split-paths.json",
+        "trim-service-plan.json",
+        "two-atoms-menus.json",
+        "two-atoms-search.json",
+        "two-atoms.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k: digest(reports / k)
+        for k in ["second-split-search.json.gz", "two-atoms-search.json.gz", "two-atoms.json.gz"]
+    }
+    scripts = rebuild_digests("""
+        atompile.all_cuts
+        atompile.angle_tolerance
+        atompile.balanced_cuts
+        atompile.brake
+        atompile.carbon_lineages
+        atompile.common_drive
+        atompile.cut_deletions
+        atompile.cut_load_test
+        atompile.cut_recipe
+        atompile.cut_replay
+        atompile.drive_balance
+        atompile.edge_trimming
+        atompile.eight_signs
+        atompile.evolved_loads
+        atompile.evolved_players
+        atompile.evolving_paths
+        atompile.first_miss
+        atompile.five_loads
+        atompile.four_cuts
+        atompile.gap_repairs
+        atompile.gap_replay
+        atompile.gear_states
+        atompile.indexed_motion
+        atompile.light_drive
+        atompile.light_machines
+        atompile.light_replay
+        atompile.limit_states
+        atompile.lineage_replay
+        atompile.load_tables
+        atompile.loaded_gears
+        atompile.miss_inputs
+        atompile.miss_results
+        atompile.miss_transfer
+        atompile.motion_search
+        atompile.motion_trials
+        atompile.prepared_feedback
+        atompile.refill_ballot
+        atompile.refill_drive
+        atompile.refill_loads
+        atompile.restored_paths
+        atompile.second_ballot
+        atompile.second_drive
+        atompile.second_gears
+        atompile.second_loads
+        atompile.second_replay
+        atompile.second_split
+        atompile.service_loads
+        atompile.shaft_spacing
+        atompile.shaft_trials
+        atompile.sign_choices
+        atompile.sign_models
+        atompile.sign_results
+        atompile.sign_review
+        atompile.split_drive
+        atompile.split_gears
+        atompile.split_replay
+        atompile.start_angle
+        atompile.startup_readings
+        atompile.support_repairs
+        atompile.tooth_launches
+        atompile.tooth_motion
+        atompile.tooth_patterns
+        atompile.tooth_recipe
+        atompile.two_atoms
+        atompile.two_bridges
+        atompile.whole_pattern
+        nanollm.gears.beam
+        nanollm.gears.dynamics
+        nanollm.gears.parts
+        nanollm.workshop.body_archive
+        nanollm.workshop.body_cuts
+        nanollm.workshop.common_drive
+        nanollm.workshop.cut_archive
+        nanollm.workshop.elastic_archive
+        nanollm.workshop.five_loads
+        nanollm.workshop.four_cuts
+        nanollm.workshop.indexed_archive
+        nanollm.workshop.indexed_candidates
+        nanollm.workshop.indexed_fields
+        nanollm.workshop.indexed_motion
+        nanollm.workshop.indexed_refinement
+        nanollm.workshop.light_archive
+        nanollm.workshop.light_drive
+        nanollm.workshop.limit_rows
+        nanollm.workshop.lineage_archive
+        nanollm.workshop.mixed_teeth
+        nanollm.workshop.motion_search
+        nanollm.workshop.motion_trials
+        nanollm.workshop.pattern_teacher
+        nanollm.workshop.prepared_feedback
+        nanollm.workshop.reading_archive
+        nanollm.workshop.second_archive
+        nanollm.workshop.shaft_archive
+        nanollm.workshop.signal_rows
+        nanollm.workshop.small_rim_drive
+        nanollm.workshop.support_archive
+        nanollm.workshop.tooth_motion
+        nanollm.workshop.tooth_patterns
+    """)
+    proof = read(reports / "gap-repairs-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/gap_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/gap-repairs.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong gap-repairs sources or run identity")
+
+    from atompile import gap_replay as study
+
+    running = "refill-drive.json" in paths
+    layout = {**study.m.PLANS, **(study.m.DRIVE if running else {})}
+    d = {k: read(paths[v + ".json"]) for k, v in layout.items()}
+    pins = {k: sources[v + ".json"] for k, v in layout.items()}
+    study.require(d, pins)
+    study.election(d)
+    study.ballots(d["questions"], pins["questions"], d["votes"], d["controls"])
+    counts = study.dimensions(d)
+    for k in ("previous", "search", "forces", *(("earlier", "drive") if running else ())):
+        if raw[layout[k] + ".json.gz"] != d[k].get("archive", d[k].get("raw")):
+            raise ValueError("Different Gap Repairs history")
+    panel = d["search"]
+    decision = d["forces"]["decision"]
+    if (
+        proof
+        != dict(
+            **base,
+            dataset=receipt["sha256"],
+            counts=counts,
+            launches=128 * running,
+            paired=64 * running,
+            intervals=384 * running,
+            visits=panel["trials"],
+            solved=panel["solved"],
+            finalists=d["votes"]["cases"],
+            signed=counts["loads"]["middle"],
+            all_eight=decision["all_eight"],
+            nominee=decision["selected"],
+            joint=d["drive"]["success"] if running else None,
+            restoration=decision["primary"],
+            tested=decision["distinct"],
+        )
+        or running != bool(decision["all_eight"])
+        or (running and decision["selected"] != d["drive"]["panel"]["selected"])
+        or decision["totals"]["restore"]["tested"] != 31
+    ):
+        raise ValueError("Different repair outcomes or incomplete gap tests")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -8706,6 +8901,7 @@ def index(root, reports):
         "five-brakes": read(reports / "five-brakes-dataset.json"),
         "second-gears": read(reports / "second-gears-dataset.json"),
         "fine-brakes": read(reports / "fine-brakes-dataset.json"),
+        "gap-repairs": read(reports / "gap-repairs-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -8907,6 +9103,7 @@ def index(root, reports):
     five_brakes(root / "five-brakes", reports, records["five-brakes"], out["five-brakes"])
     second_gears(root / "second-gears", reports, records["second-gears"], out["second-gears"])
     fine_brakes(root / "fine-brakes", reports, records["fine-brakes"], out["fine-brakes"])
+    gap_repairs(root / "gap-repairs", reports, records["gap-repairs"], out["gap-repairs"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}
