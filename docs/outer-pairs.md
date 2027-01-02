@@ -118,3 +118,44 @@ Use `TOKENS=c8ac5d2b82d528ae0aa228bdce508506d38bf4b26d9a469cf753511b663fac15` wi
 The original mean advantage over supervision was 0.001661985. With the same answers at both finer settings it was 0.000255084. This meets the predeclared condition for training both views.
 
 Use the [published secondary test](../reports/fine-cuts.json) with SHA-256 `7adb738c3a446ab77e0ebe1247c85bc720976392865b7ee600e5c53777dff930`. On a shared denominator of 122,880,000,000, the original numerator is 2 × 102,112,363 and the new numerator is 31,344,691. The absolute movement is 172,880,035. The allowed range for the new numerator is strictly between zero and 408,449,452. This rule controls which experiment to run. It cannot establish a gain for either new presentation.
+
+## Try both views
+
+The archive needs the paired training runs and the motions of all submitted test gears. The reader and game code are available separately.
+
+A row in `questions` describes the proposed cuts in one of two ways. Each pair shares the same ID and physical wheel. The first of the 480 test drawings gives `00:00099/00399@00:045=` when masked and `00:00033/00300@00:045=` when visible. Cut 00 has the same effect either way. Start from the [prompt table](../src/atompile/cut_contexts.py) alone to compare predictions without exposing answers.
+
+```sh
+python scripts/download_tables.py cut-contexts --table questions test --limit-mb 5
+python -c 'from atompile import cut_contexts as c; print(next(c.paired_questions(c.evidence("artifacts/tables/cut-contexts"))))'
+```
+
+The 1,920 training drawings share one game per pair of descriptions. To play, download these two tables.
+
+```sh
+python scripts/download_tables.py cut-contexts --table games train --table questions train --limit-mb 14
+```
+
+Choose cuts 2 and 1 and challenge opening 3.
+
+```python
+from atompile import cut_contexts as study
+
+db = study.evidence("artifacts/tables/cut-contexts")
+pair = next(study.paired_questions(db, "train"))
+game = next(study.games(db))
+assert pair["visible"]["id"] == pair["masked"]["id"] == game.id
+for prompt in pair.values():
+    print(prompt["drawing"], prompt["markers"][9])
+row = game.play("21", 3)
+print(row["word"], row["score"], row["regret"])
+```
+
+`score` averages credit over all 128 starts. `regret` compares this choice with the best of all 16 edits at the selected opening, averaging its eight starts. Both values use the original 20 fs training measurements.
+
+```sh
+python scripts/download_experiments.py cut-contexts
+OPENBLAS_NUM_THREADS=1 python -c 'from atompile import cut_contexts as c; print(c.replay(c.evidence("artifacts/experiments/cut-contexts")))'
+```
+
+The [standalone replay](../src/atompile/context_replay.py) reconstructs both descriptions, checks every practice payoff and recomputes the held-out choices and scores. Each test gear has two fine trials per start and load. Some gears also appear in [Reward Pairs](reward-steps.md) and use those exact measurements. There is no test score for an untried completion. The six new ensembles submit one design each, and the remaining three entries are shared controls. Group by drawing ID across views and releases before splitting.

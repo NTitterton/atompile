@@ -7379,3 +7379,7 @@ The second set of 18 GPT-OSS-120B adapters completed 5,040 paired steps in 53.3 
 ## 2027-01-02 · Check the whole schedule before the new fits
 
 The portable replay rehearsal found that the schedule builder tried to name both its source digest and its answer table choices. The digest now lives under votes. The test constructs and checks the complete schedule, then changes an answer to verify rejection. Selection, scoring, inputs and budgets stay fixed. The Spark passed 160 tests, with six waiting for real trials.
+
+## 2027-01-02 · One physical game for both descriptions
+
+The Spark recovered all 491,520 practice payoffs and both descriptions of all 2,400 drawings from Parquet. A separate in-memory rehearsal used artificial logits and previous launches to test complete scoring before observing the new answers. It round-tripped 307,200 scores and 4,320 decisions. It contributes no measurements. The focused suite passed 208 tests with eight awaiting outputs. The archive will require both real training and test records.
