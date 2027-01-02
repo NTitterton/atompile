@@ -441,4 +441,12 @@ To create your own submission, send the `prompt` from each question to the playe
 
 The inspector chooses one integer from 0 through 15. Its opening is the same against all three model families. The designer supplies a string with the digit for X first, then Y. The [comparison](../../docs/cross-inspection.md) uses previously unseen completions for these training runs. Anyone training on this public material should treat it as an exposed exercise.
 
-The score commands will open once the measured outcomes and all three teams are available.
+After saving your submissions, check the built-in matchups and score either role.
+
+```sh
+python "$task" verify
+python "$task" score inspector challenges.jsonl
+python "$task" score designer repairs.jsonl
+```
+
+The default model presentation is shuffled. Use `--view standard` or `--view mirrored` for the other two. Your answers always specify physical choices. `mean` is the average regret found by your inspector across the three designers or the average credit earned by your design under uniform openings. In `against`, larger regret favors the inspector. Compare the matched challenges to a random opening averaged over all 16 (`uniform`) and the largest available regret after seeing the repair (`best`). `optimal_positive` counts drawings where a challenge found the greatest avoidable loss and that loss was positive.

@@ -26,7 +26,12 @@ ROOT = Path(__file__).resolve().parents[2] / "reports"
 N = 480
 DRAWINGS = "shuffled-cuts.json"
 PLAN = "841de8a1ce2e580d13ada02ae0b9c481eb6578ec2d5135170d5f200323d7620a"
-SCORES = {}
+SCORES = {
+    "shuffled-gears.json.gz": "f918e1990070c3bd4ea30eee3091d8c0702096df8e76b09d686bc889f4a20720",
+    "shuffled-choices.json": "565b99f548840def055ea71bb8cb2a40e9d531bef2259c47c39ac7c38764eec1",
+    "separate-choices.json": "d519b594698feafa6b1b0e6dde1d294283e8ac727ca8d2ad15225040b8705c53",
+    "cross-inspection.json": "0d5eb6b94f6fc37b20af12613ddc8b6c55bf65b6d2fad30a3df0fa5e72a0f168",
+}
 ROLES = ("designer", "inspector")
 TEAMS = ("original-league", "mixed-league", "separate-league")
 VIEWS = ("standard", "shuffled", "mirrored")

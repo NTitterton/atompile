@@ -66,3 +66,5 @@ On the six [registered pairings](../reports/cross-inspection.json), self-play in
 | Best opening with the design and outcomes known | 0.274233 |
 
 The two trained inspector variants picked the same opening in 2,564 of 2,880 matches. Averaging all six pairings for each drawing, the self-play inspector earned more on 67, the same on 337 and less on 76. No opening ruled out every design across all eight starts. This test measures how well an inspector can find a **repairable** weakness. The fixed and changing inspectors both found larger opportunities than an opening drawn uniformly on average. Both missed much of what an inspector could find with the submitted design and simulator results in hand.
+
+Run `python examples/benchmark/cross_inspection.py verify` with `PYTHONPATH=src` to reconstruct all 27 self-play matchups in the three shared presentations from the raw masks and energy records. You can [score a submission](../examples/benchmark/README.md#try-cross-inspection) without installing the training environment.

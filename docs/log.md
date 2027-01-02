@@ -7739,3 +7739,7 @@ The reader replays every order for the four finalists across both fine fields. I
 ## 2027-01-02 · A small torque gain cost two usable poses
 
 The learned two-cut wheel lost two positions and lowered its matched error by 1.35 pN nm. The four new LAMMPS comparisons replayed exactly, including the one missing endpoint. The tests and independent reconstruction kept failed and unresolved cases visible.
+
+## 2027-01-02 · Reproduce every self-play matchup with standard Python
+
+The [cross-inspection exercise](../examples/benchmark/README.md#try-cross-inspection) now scores either role using the archived energy and pass records. A test under Python without site packages checked both example submissions, all 7,680 wheels and the 27 public matchups against the independent report.
