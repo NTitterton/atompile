@@ -195,3 +195,9 @@ python "$tool" --live --checkpoints "$CHECKPOINTS" --drawing X00Y002311200000
 ```
 
 [Replaying all six groups](../scripts/workshop/replay_shuffled_players.py) uses the original 480 drawings in each of the three presentations. It checks 1,704,960 digit scores across the original checkpoint and all 36 adapters. The [table reader](#play-a-shuffled-game) checks the corresponding physical outcomes.
+
+## What did the complete panel measure?
+
+At 20 fs, 550,277 of 983,040 starting states passed all five brakes. The 7,680 wheels averaged 0.332536 work credit. Uniform passed its usual 79 of 128 starts. Both orders agreed on every observation, including the control. The monitoring connection dropped, but both traversals had completed on the Spark. We checked all saved batches and separately recovered the pass totals and scores from the [compressed measurements](../reports/shuffled-gears.json.gz).
+
+Use `GEARS=158db4860d9bcc9b2a1b40b416861d815ca166751aceea0cacb612b5e38caaf6` for the [panel](../reports/shuffled-gears.json). We will reuse it for the [independent markers](separate-cuts.md) because every possible completion was tested, irrespective of any policy’s choices.

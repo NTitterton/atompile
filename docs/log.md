@@ -7583,3 +7583,7 @@ The [selection check](rim-survey.md#which-search-results-earn-a-third-time-step)
 ## 2027-01-02 · Showing both neighbors changed most training decisions
 
 The masked and visible self-play ensembles agreed on 670 of the 1,920 practice wheels. Both fits finished on the Spark. We verified 36 separate adapter tensor sets and recovered the practice choices. The test requires all six sets of decisions and the independent reward runs before any simulation.
+
+## 2027-01-02 · Score every edit before comparing the players
+
+Both traversals of 4,915,200 loaded launches finished on the Spark, plus Uniform. A separate recount recovered 550,277 passing starts. The archive covers every choice for each of 480 questions, so the independent-marker comparison can reuse it without further simulations.
