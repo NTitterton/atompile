@@ -127,3 +127,7 @@ The check recalculates the earlier fine field selection and the two-step direct 
 The second gear is interesting for a specific reason. It increased the fraction of input converted to uniform work on the shared starts at **both** steps. Its intersection grew by three starts. Yet it only tied Uniform at 1.25 fs. It gained 12 starts there and lost 12, so equal counts hide 24 changed outcomes. The original comparison requires a strict count increase at each step as well as in their intersection. Neither nomination passed.
 
 The [direct report](../reports/survey-contact.json) checks both traversals of 2,560 new launches, or 866,880,000 integration steps per traversal, against the original 1,280 Uniform launches. We separately recomputed both comparisons from the [recorded trajectories](../reports/survey-contact.json.gz). The changes in the last two columns use 73 and 71 shared starts respectively. They are percentage points.
+
+## How much does another edit depend on the first?
+
+We used the earlier measurements to [reconstruct all orders of six edits](restore-symmetry.md#do-the-edits-help-one-at-a-time). Adding the change at site 11 first cost three starts. Adding it last gained seven.

@@ -101,3 +101,31 @@ print(p.replay(db))
 ```
 
 Use `edges/recorded` and `orders/recorded` together for `follow`. Every order begins at zero changes. The first count or score drop and first lost start or score drop are reported as one-based move numbers. A missing value means there was no such move. For each site, multiply each edge's contribution by its `orders` entry, the number of paths through that edge. Sum these products and divide by the number of paths in the family to get the site's Shapley value. Use 64-bit integers for sums over paths.
+
+## Which changes can we undo?
+
+**No smaller subset kept all 80 starts and at least as much work.** But one five-edit design passed *more* starts. Undoing the change at site 4 raised the total to 82 and mean credit from 0.398148 to 0.412378. It gained eight starts and lost six. For a gearbox that must work from a particular orientation, the trade matters.
+
+| Design family | Full design | Subsets matching or beating the total and work | Also keep every passing start |
+| --- | ---: | ---: | ---: |
+| Two-cut designer | 73 | 3 | 0 |
+| Two-cut search | 82 | 0 | 0 |
+| Eight-move self-play | 80 | 1 | 0 |
+| Eight-move local rule | 83 | 0 | 0 |
+
+Across the [69 wheels](../reports/restore-symmetry.json), 5,248 of 8,832 starts passed all ten launches. We repeated 53,760 launches in the opposite order and checked the two recomputed controls against earlier [measurements](../reports/restore-symmetry.json.gz). A second calculation enumerated all 726 orders in the four families.
+
+### Do the edits help one at a time?
+
+Adding the six edits separately to Uniform would suggest a total loss of 13 starts. Together they **gained two**. The table gives the change in passing starts caused by adding each edit. A site’s contribution in the middle of the sequence depends on which other sites have already changed.
+
+| Site | Added first | Added last | Average over all 720 orders |
+| ---: | ---: | ---: | ---: |
+| 0 | −2 | +6 | +0.283 |
+| 2 | −1 | +4 | +1.133 |
+| 4 | −7 | −2 | −2.933 |
+| 11 | −3 | +7 | +1.033 |
+| 13 | −2 | +3 | +1.167 |
+| 15 | +2 | +2 | +1.317 |
+
+There was **no order** from Uniform to this finalist that avoided a drop in work or count at some step. A designer that only accepts a single change when both measures hold or improve would miss this particular path to a better gear. A search that can make two changes together has different options. The five-edit alternative `1010000000010101` is a discovery on these fields and still needs direct tests. We keep the original nominations.

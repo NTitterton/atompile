@@ -213,3 +213,7 @@ These scores use interpolated fields. The direct contact test recomputes forces 
 [Replay the full paths](../site/README.md#replay-eight-moves) side by side, inspect the atoms and export the choices and scores for every drawing.
 
 [Does the self-play finalist need all six changes?](restore-symmetry.md) We will compare it with every way of restoring one or more sites to cut zero.
+
+## Do the six cuts work together?
+
+We [tested every subset](restore-symmetry.md#which-changes-can-we-undo) of the self-play wheel. The five-edit alternative gained eight starts and gave up six. No strict subset matched the original work credit while retaining every previously successful start.

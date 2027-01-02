@@ -7603,3 +7603,7 @@ We predicted [all switches and outcomes](three-neighbors.md#how-often-did-the-ru
 ## 2027-01-02 · The local rule transferred to the new wheels more reliably
 
 Across [1,152 unshown cases](tooth-grades.md#did-the-designer-recognize-a-working-launch), self-play got 592 right, the original model 599 and a constant pass guess 656. We replayed the sealed forecasts and both direct traversals. The scoring suite passed 53 tests on the Spark.
+
+## 2027-01-02 · The six cuts work differently together
+
+[Removing one cut](restore-symmetry.md#which-changes-can-we-undo) raised the pass count to 82 but cost six starts that worked before. All 720 orders dropped in work or passes somewhere on the way to the full design. A separate recount on the Spark recovered every path and score.

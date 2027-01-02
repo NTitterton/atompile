@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**Six edits that looked like a loss of 13 starts in isolation gained two together.** None of the [720 orders](docs/restore-symmetry.md#do-the-edits-help-one-at-a-time) kept work and passes from falling at some point. Removing the edit at site 4 took the model’s wheel from 80 to 82 passing starts, but traded away six of the original successes.
+
 **The self-play designers missed 560 of 1,152 pass/fail questions about unseen combinations.** [Scoring the sealed forecasts](docs/tooth-grades.md#did-the-designer-recognize-a-working-launch) gave 592 correct after self-play, 599 for the original GPT-OSS and 656 for always answering pass. Adding the explicit rule helped both model entries, though neither reached the constant baseline.
 
 **Three neighboring teeth predicted all 3,072 launch grades in a controlled test.** On [16 fresh backgrounds](docs/three-neighbors.md#how-often-did-the-rule-miss), switching just one tooth from 0 to 2 in the triple `001` restored clearance at 925.925 pN nm. The same edit did nothing to the grade at the lighter or heavier setting. This result applies to a single opening and drive.
