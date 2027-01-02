@@ -7235,3 +7235,7 @@ We have seen the pooled model scores and their response to changing the digits. 
 ## 2027-01-02 · Use only the familiar triples when setting each threshold
 
 The Spark passed 25 checks including rational midpoint comparisons, ties, unequal class sizes and isolation across panels. Five checks await forecast or launch records. The threshold calculation takes the four earlier example labels and the already published scores. It cannot read the new measurements.
+
+## 2027-01-02 · Check the threshold command with the filed protocol
+
+The first command could not find the configuration in its isolated checkout. After copying it there the report reader rejected the indented JSON. The runner now verifies the same configuration digest and reads the human-readable file. A new command test covers the original predictions. Neither failed attempt wrote any adjusted answers.

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 from atompile import tooth_grades as t
@@ -17,7 +18,9 @@ RESULT = Path("reports/tooth-threshold-grades.json")
 
 
 def setup():
-    cfg = t.d.read(CFG, PIN)
+    if CFG.is_symlink() or digest(CFG) != PIN:
+        raise ValueError("Different threshold protocol")
+    cfg = json.loads(CFG.read_bytes())
     src = cfg["sources"]
     if (
         cfg["version"] != "tooth-thresholds-1"

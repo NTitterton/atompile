@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import runpy
 from fractions import Fraction
 from itertools import product
 from pathlib import Path
@@ -139,3 +140,13 @@ def test_filed_outcome():
                         == z["held"][k]["correct"] - z["held"][j]["correct"]
                     )
                     assert sum(pair["by_background"]) == pair["net"]
+
+
+def test_cli_setup():
+    if not q.READOUT.exists():
+        pytest.skip("Awaiting the first forecast pass")
+    setup = runpy.run_path("scripts/workshop/tooth_thresholds.py")["setup"]
+    record, forecasts = setup()
+    assert record["history"] == q.examples()
+    assert forecasts["panels"]["base"]["examples"]["answers"]
+    assert len(record["answers"]["examples"]["league"]["groups"]) == 96
