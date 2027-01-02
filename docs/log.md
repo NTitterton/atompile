@@ -7195,3 +7195,7 @@ The [new questions](reward-steps.md#which-drawings-are-new) exclude 337,446 prio
 ## 2027-01-02 · A prediction for every launch before measuring the neighboring teeth
 
 We [registered 512 new gears](three-neighbors.md#the-proposed-pass-pattern) and 1,696 predicted passes across 3,072 launches per traversal. An independent draw reproduced all 16 backgrounds. The Spark passed 72 tests with two pending measurements. The ten language model forecasts still need to be recorded.
+
+## 2027-01-02 · The new two-cut input groups are fixed
+
+The [paired test](reward-steps.md#which-drawings-are-new) uses 180,480 input tokens and 7,680 query positions for each player. An independent encoding of all 480 complete prompts reproduced both batches. The Spark passed 34 checks with three awaiting further runs.

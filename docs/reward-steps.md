@@ -127,3 +127,5 @@ The [480 test questions](../reports/reward-questions.json) cover all 120 pairs o
 Nine candidates had a historical match. A separate reconstruction checked all 7,680 accepted completions against the exclusion set and the balance filter. The [neighborhood comparison](outer-pairs.md) uses the same questions if its training condition holds. Both studies freeze their answers before any new test simulations.
 
 Use `QUESTIONS=35dbe35c93fd9bf56f1c0a31a447c4be7d028d17ce13cc362025bb996e6a9fee`.
+
+The [token record](../reports/reward-tokens.json) contains two groups of 240 drawings with 90,240 nonpadding tokens each. An independent implementation built the complete text of each question, including all 16 ordered markers, and recovered the same prompt, input and query-position digests for both groups. Use `TOKENS=94dd7820dbb48dab2d8ed658714dbf362f82833a5dcee1a9c26becf3f6c5ae69`.
