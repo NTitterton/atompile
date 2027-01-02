@@ -1,0 +1,68 @@
+{
+  "version": "tooth-grades-1",
+  "sources": {
+    "configs/three-neighbors.json": "c9d77b6c5acb11193f8b65a1b5c5a5e57555f732ae3d0edd65a9702121ff3205",
+    "reports/brake-fit.json": "ac22eb27b355a307169628a169f46e6661bba2da02b1f35b9ba5d9ff72fd2020",
+    "reports/brake-tasks.json": "9bcfc7ed62c7d9a0a2623472c4d3366e166bf4cb1ccb2a4fbf8b1a312a91aaa2",
+    "configs/brake-players.json": "6ecd36b4a764da495a3e9661b96f4df727051590e43d3d14d4b6e9eb058886c1",
+    "reports/opposite-teeth.json": "0d587266d1baa04e52a7d29bd943f7c5c77cc0da13c13cb83c6cb2ddcaa20af5"
+  },
+  "backgrounds": 16,
+  "middle": "01",
+  "brakes": [
+    925,
+    925.925,
+    929.625
+  ],
+  "support": [
+    "000",
+    "011",
+    "101",
+    "112",
+    "201",
+    "210",
+    "303",
+    "313"
+  ],
+  "modes": [
+    "examples",
+    "rule"
+  ],
+  "answer": [
+    1,
+    0
+  ],
+  "orders": [
+    "forward",
+    "backward"
+  ],
+  "context_count": 768,
+  "group_size": 192,
+  "questions": 1536,
+  "primary_count": 1152,
+  "models": [
+    "base",
+    "supervised",
+    "fixed",
+    "league"
+  ],
+  "seeds": [
+    27010171,
+    27010172,
+    27010173
+  ],
+  "positions": [
+    8,
+    9,
+    10
+  ],
+  "digits": [
+    "0",
+    "1"
+  ],
+  "scale": 1000000,
+  "decision": "Sum signed pass-minus-fail margins rounded to the nearest millionth over both orders, both digit assignments and all member seeds. Require positive total for pass.",
+  "primary": "Difference in correct cases between the self-play designers and the original GPT-OSS-120B on the 24 unshown triples with examples only.",
+  "target": "Pass only if both step sizes pass. Score 3 brakes, 16 backgrounds, 32 triples each. Hold disagreements as fails and count them separately.",
+  "deadline": "Freeze every model readout before any of the new direct launches. No results enter a prompt."
+}

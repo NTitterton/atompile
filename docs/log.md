@@ -7099,3 +7099,7 @@ Contact Checks contains 9,201 new measurements and 1,980 earlier references. Aud
 ## 2027-01-02 · Published paired contacts and the times at which the gears came closest
 
 [Contact Checks](https://huggingface.co/datasets/nicktitterton/atompile/tree/contact-checks) is public. Verified access without credentials at both revisions and reconstructed the complete table of 11,181 launches, including 1,980 references to earlier measurements. The 81 integration checks passed on the Spark.
+
+## 2027-01-02 · Test the original model and nine frozen designers before new interventions
+
+Use eight historical triples and keep the other 24 for the main pass or fail comparison. Swap digit labels and reverse option order. The declared secondary comparison gives the same models the proposed local rule. All scores will be frozen before the direct launches on the new panels.
