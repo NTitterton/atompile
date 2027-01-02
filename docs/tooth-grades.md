@@ -42,3 +42,14 @@ done
 ```
 
 [The CPU reader](../src/atompile/tooth_grades.py) restores 245,760 raw logits. In each answer string the outer index is background, then three-site code in digit order, then brake in increasing order. Under the eight examples there are 1,152 scored cases and 384 diagnostic cases for repeated example codes.
+
+## Score the measured launches
+
+[The scorer](../src/atompile/tooth_forecasts.py) keeps an answer only once for each wheel and brake, even when the two integration steps disagree. A predicted pass requires two measured passes for credit. A predicted failure gets credit when one or both fail. Each player has a separate count of missed passes and false passes. A positive paired gain counts a correct self-play answer on a case where its opponent was wrong.
+
+To verify an existing comparison in the research checkout, set `VOTES` and `MEASURED` to the SHA-256 values of `reports/tooth-forecasts.json` and `reports/three-neighbors.json`. The command replays the original forecasts and checks the paired simulation records. Use `record` for a new output file.
+
+```sh
+python scripts/workshop/score_teeth.py verify \
+    --forecasts "$VOTES" --result "$MEASURED"
+```

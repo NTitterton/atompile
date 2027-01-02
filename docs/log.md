@@ -7107,3 +7107,7 @@ Use eight historical triples and keep the other 24 for the main pass or fail com
 ## 2027-01-02 · Verify the meaning of every digit when response labels change places
 
 Checked the historical examples and exercised all 24,576 response boundaries twice on synthetic questions with the pinned tokenizer. Both orders reproduced 230,272 input tokens. The Spark passed 37 tests covering label swaps, reversal, checkpoint identities and replay. Three checks await the new drawings and readouts.
+
+## 2027-01-02 · Checked joint pass criteria on all 1536 forecast cases
+
+The evaluator keeps 384 example cases and 1,152 unseen combinations separate. It reports gains and losses on the same backgrounds and checks both fixed answers. All 49 focused tests passed on the Spark. Four checks await real predictions or direct motion.
