@@ -316,6 +316,8 @@ In [Second Split](docs/second-split.md), take a measured static and motion succe
 
 In [Two Atoms](docs/two-atoms.md), try a repair inside the mass allowance on the closest static failure. Test every two-carbon restoration. Keep that exhaustive result separate from the smaller test of nominated chain exchanges.
 
+After those nominations, check the [remaining 206 exchanges](docs/remaining-exchanges.md). Compare how many twists and returns a shorter spring ranking would have missed. Record all eight loads for each candidate so a later benchmark can replay any ordering of the tests without simulating again.
+
 In [Split Paths](docs/split-paths.md), try to repair the common failure across rim points 2 and 6. Cut two paths for each restoration. Compare the old calibration with the measured response of the nearest parent on exactly the same proposals, then repeat the signed test on every nominee.
 
 In [Light Drive](docs/light-drive.md), give the same brake to one 121,998.151 Da drawing from each search. Freeze each nominee after its static tests and before its first drive. Compare the lower delivered torque over both numerical grids and every signed start. Require both compliance and sustained motion from the same design. Keep the empirical results of the two simulations separate.

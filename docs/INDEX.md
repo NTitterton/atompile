@@ -56,6 +56,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | [Light Drive](light-drive.md) | Compare five interiors with the same mass, teeth and mount. Ask which clear all eight bends and drive the brake from every start. |
 | [Evolving Paths](evolving-paths.md) | Look for new sites to move with every generation. Compare strain-guided and shuffled exchanges at fixed mass, then let the model nominate a wheel. |
 | [Two Atoms](two-atoms.md) | Can two carbons restore stiffness where every lighter finalist bent too far? |
+| [Remaining Exchanges](remaining-exchanges.md) | Did the two-carbon repair shortlist leave an eight-pass gear behind? |
 | [Second Split](second-split.md) | Evolve the supports inside a working wheel. Compare the trained model and an elastic ranking below 121,900 Da. |
 | [Split Paths](split-paths.md) | Remove two chains and fill one gap. Compare design rankings based on the original gear and the nearest measured wheel. [Try the adjacent loads](split-paths.md#what-if-the-load-changes-by-five). |
 | [Split Mount](split-mount.md) | Test the same starts at three shaft spacings. Try the two related wheels with full torque from rest. |

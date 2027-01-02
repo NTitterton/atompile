@@ -1,0 +1,69 @@
+{
+  "version": "remaining-exchanges-1",
+  "sources": {
+    "configs/two-atoms.json": "211a5509a6a819e73486becc7a70f607def8f3e18837760c9e47bc0a20a8dded",
+    "reports/two-atoms-menus.json": "0e6e098dd4c935ecac2d94f12914527060621acaeab9d0313ef6f0862d4419dc",
+    "reports/two-atoms-search.json": "3b06ec6da3b85157be8c649a6e868ab2664f9996f48117bd3db812264709a658",
+    "reports/two-atoms-search.json.gz": "d6377651a1c27bfcb8cd7ba698e7081e35a03119785da5d26129464f7f050a01",
+    "reports/refill-ballot-prompts.json": "196000e236246c994529858a3afaf16194449ccddc835e5a3824923fb6ea9961",
+    "reports/refill-ballot.json": "c5e616aaddf9f4eb3f78f064545f471fb0fcbaac049f41247fb4f2d43ab3de50",
+    "reports/two-atoms.json": "a5f285a5d4170e20382406a989b48c5c38306fb9ba0612ef3c32a6c73ab2af66",
+    "reports/two-atoms.json.gz": "6aa585fd80cd68569e1fe38b0fd6bfe5a971cc7862a71a2280a271eb40a8b091",
+    "src/atompile/two_atoms.py": "c9e607f5611227b8f31ef55b13853aba3d1f821b8bc68b596eea9289b6eb2ebd",
+    "src/nanollm/workshop/two_atoms.py": "025f2aae8111c15d92efcb3b86d41a55d179d90b4187ebdc46d1ea9993ef51c8",
+    "src/atompile/refill_loads.py": "ca1fd8dfde08498f4a4abe42b8445eb8c1dd6e29c8c7218aa874092350009f02",
+    "scripts/workshop/refill_loads.py": "11f8aff8cdaa5a38dabd9bade4b51eea58f81555e55403088f5f59a4a3d9a671",
+    "src/atompile/refill_drive.py": "46039b2eb0848f9d298b0da90c9383d9500468e1922db1af81a31c25958d30b5",
+    "scripts/workshop/refill_drive.py": "2990b33d1b084d68477c4ff8590c5a7c7a96c043d03871f6a57cd432d14f36b5",
+    "scripts/workshop/cut_load_test.py": "cac6d8e5f435f92420f5a0763906f071dbbfa0ea8afa798c83253864e12af38b",
+    "scripts/workshop/restore_loads.py": "040c5424196fc09ce842ffd66e285e5c28df7eea60166d2a64f436ba92dfe4ed",
+    "src/atompile/split_loads.py": "92358096ecfe603188880d9c3f5230b96470ead6f8293aa64ab7c13f163dbfe3",
+    "reports/split-drive.json": "5a768e13af1a00bdf08626dac6db5ca571251a9ebc299b06b4051c265f75f182"
+  },
+  "question": "Does any of the 206 exchanges omitted from the original force trials satisfy all eight signed twist and return conditions?",
+  "scope": "Follow-up on a closed population of 243 geometries from one parent. All earlier spring estimates and 37 static outcomes are known. Keep all original player tickets and scores fixed. No new training or adaptation.",
+  "groups": {
+    "add-1": {
+      "pop": 41,
+      "old": 2,
+      "new": 39
+    },
+    "add-2": {
+      "pop": 123,
+      "old": 2,
+      "new": 121
+    },
+    "add-3": {
+      "pop": 48,
+      "old": 2,
+      "new": 46
+    }
+  },
+  "enrollment": "Rebuild all 212 accepted exchanges from the Two Atoms menu. Remove exactly the six exchanges with published static trials from the primary count. No further ranking cutoff.",
+  "controls": [
+    "refill-5a9399720afc",
+    "refill-f7e359f0eb71"
+  ],
+  "check": "Repeat the seven-pass exchange and the five-pass exchange with the failed return. Require exact matches to the earlier geometries, loads, solver records, release records and grades after replacing only the plan digest.",
+  "experiment": {
+    "torque_pN_nm": 1070,
+    "band_mdeg": [
+      20,
+      40
+    ],
+    "max_mass_mDa_exclusive": 121900000,
+    "fields": "Same boundary, minimization, validity, return checks and eight signed loads as Two Atoms.",
+    "jobs": 208,
+    "visits": 3536,
+    "traversals": 2
+  },
+  "order": "Sort by drawing name in the first traversal. Reverse the wheel, diameter and sign orders in the second. Each traversal starts unloaded, then loads and releases every sign independently. Require identical retained results and state digests.",
+  "primary": "Count new exchanges passing every check and report success only for at least one distinct complete pass. Invalid states cannot qualify. Use the same static decision as Two Atoms. Report any missing minimizations.",
+  "diagnostics": [
+    "Count signed outcomes, passes on both signs across contacts 2 and 6, causes, valid and returned states by group. Show the first failure if 26+ is tested first, then 26-, then the other tests in their original order.",
+    "Across all 212 exchanges report rank by original predicted worst margin within group and rank by measured outcome. Break forecast ties by carbon hash. Count the best attainable pass total for the first 1, 2, 4, 8, 12, 24 and all candidates per group.",
+    "Compare the number of complete passes, seven-pass wheels and any 26+ successes among the 206 unseen and six original exchange entries. Count each carbon drawing once even if earlier players tied."
+  ],
+  "selection": "One new drawing gets a motor test if any passed all eight. Lowest pair mass in mDa wins, then largest minimum measured signed twist margin, then lexicographically smallest full carbon hash. No substitutions or diagnostic run on failure.",
+  "motion": "If selected, apply the Two Atoms motor comparison unchanged. The new wheel and split-e5fe5d9e31f1 face the same 32 starts, 5 and 1.25 fs settings and release rule. Repeat in reverse order. Claim a smaller candidate satisfying both tests only if all required starts hold and the original checks pass. No claim of better efficiency from a pass."
+}

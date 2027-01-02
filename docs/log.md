@@ -7647,3 +7647,7 @@ The best [Two Atoms repair](two-atoms.md#did-a-two-carbon-repair-work) reached 4
 ## 2027-01-02 · Rebuild the finalist one site at a time
 
 The [Six Teeth viewer](../site/README.md#which-teeth-matter) derives the joint work score from the five brake masks and energy sums at each step. Both browser renderers reproduced 69 drawings, 726 orders and four independent geometry exports. Select any opening to see which start was gained or lost.
+
+## 2027-01-02 · Give every exchange the full eight-test comparison
+
+The [remaining exchanges](remaining-exchanges.md) complete a population of 212 on the same parent. The original six were picked before their static tests and all failed at least one load. We freeze all remaining entries, two exact controls and a single possible motor selection separately.
