@@ -251,3 +251,5 @@ On the 1,920 practice drawings, changing the cuts could change pass or fail on 7
 [Compare your own choices](../site/README.md#compare-your-cuts) with the frozen model, trained teams and rules. The viewer uses the same measured outcomes and lets you check each opening.
 
 [Reversing the cuts](marker-order.md#does-it-follow-the-cut) cost self-play 403 successful starts with all five loads. Only 3 of the 480 physical answers stayed the same. This uses the original drawings and changes just the order of part of the input.
+
+[Separate the two motors](drive-modes.md#which-drive-accounted-for-the-change). Torque accounted for 96 of the 103 extra successful starts at 20 fs. The difference on that motor fell to two at the finer settings.

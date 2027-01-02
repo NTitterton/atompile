@@ -54,3 +54,31 @@ Once both reports are available, use the SHA-256 digests of `reports/brake-resul
 ```sh
 python scripts/workshop/drive_modes.py test --results "$RESULTS" --refinement "$REFINEMENT"
 ```
+
+## Which drive accounted for the change?
+
+**The torque motor accounted for 96 of the original 103 extra successful starts.** That contribution fell to two when a start had to pass at both fine steps. Under prescribed speed the difference was seven at both resolutions. The [full breakdown](../reports/drive-modes.json) keeps all four players, including their shared passes and joint failures.
+
+In the table, a gain means self-play passed where supervision failed. A loss means the reverse. Keep all 30,720 starts of each motor in the mean credit, including the final column of counts where neither answer passed.
+
+| Simulation and motor | Self-play passes | Supervised passes | Gained | Lost | Both | Neither | Gap in mean credit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 20 fs, speed | 30,149 | 30,142 | 30 | 23 | 30,119 | 548 | +0.000452 |
+| 20 fs, torque | 4,688 | 4,592 | 1,449 | 1,353 | 3,239 | 24,679 | +0.002872 |
+| Both finer steps, speed | 30,156 | 30,149 | 30 | 23 | 30,126 | 541 | +0.000452 |
+| Both finer steps, torque | 2,512 | 2,510 | 820 | 818 | 1,692 | 27,390 | +0.000058 |
+
+Each motor contributes half of the pooled mean. At the two finer steps, the torque motor gained 26 starts going forward and lost 24 in reverse. The two-start difference hides 1,638 changes of grade between designers.
+
+| Drive | Start | Extra passes at 20 fs | Extra passes at both finer steps | Credit gap at 20 fs | Credit gap at both finer steps |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Speed | Rolling forward | +1 | +1 | +0.000399 | +0.000405 |
+| Speed | Rolling in reverse | 0 | 0 | +0.000380 | +0.000386 |
+| Speed | From rest, forward | −2 | −2 | +0.000154 | +0.000157 |
+| Speed | From rest, reverse | +8 | +8 | +0.000874 | +0.000861 |
+| Torque | Rolling forward | +46 | +14 | +0.005648 | +0.001672 |
+| Torque | Rolling in reverse | +5 | −8 | +0.000583 | −0.000960 |
+| Torque | From rest, forward | +28 | +12 | +0.003265 | +0.001367 |
+| Torque | From rest, reverse | +17 | −16 | +0.001993 | −0.001847 |
+
+Each row covers 7,680 matched starts. With prescribed speed, rolling in reverse, both designers passed all 7,680 at either resolution. The small difference comes entirely from work on shared passes. At the other extreme, torque from rest in reverse went from a 17-start advantage to a 16-start deficit. These categories describe the [same two simulation tests](fine-cuts.md#does-the-advantage-survive). Changing the grid and requiring agreement across integrations both affect the joint score.

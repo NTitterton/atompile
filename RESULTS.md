@@ -190,6 +190,8 @@ On the [first four repair questions](docs/neighbor-repairs.md#did-direct-forces-
 
 ## Motion, mounting and load
 
+**On torque starts, self-play’s lead over supervision fell from 96 to two.** Under prescribed speed it held at seven. The [eight starting conditions](docs/drive-modes.md#which-drive-accounted-for-the-change) show how a gain of 26 torque starts going forward and a loss of 24 in reverse nearly canceled at the finer steps.
+
 [Opposite teeth](docs/opposite-teeth.md#no-switch-in-64-drawings) never exchanged roles in 64 new backgrounds. At opening 0, editing tooth 9 helped 14 at the nominal brake, four after a 0.1% increase and none after 0.5%. Opening 8 passed throughout. A three-tooth pattern fits the observed grades retrospectively.
 
 [Requiring 15 passes per start](docs/brake-steps.md#uniform-kept-its-three-start-lead) left Uniform at 79 and Cold at 76. All four additional losses were under torque at the lightest brake. Among 195 earlier disagreements on eight wheels, 53 changed grade twice over four time steps.

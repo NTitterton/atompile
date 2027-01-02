@@ -7339,3 +7339,7 @@ The [joint test](fine-cuts.md#does-the-advantage-survive) found a difference of 
 ## 2027-01-02 · Check the original advantage before any new training
 
 The original mean advantage over supervision was 0.001661985. With the same answers at both finer settings it was 0.000255084. This meets the predeclared condition for training both views. The absolute change in the numerator was 172,880,035 against an allowance strictly below 204,224,726 on a common denominator.
+
+## 2027-01-02 · Separate forward and reverse motion
+
+For the [same 480 drawings](drive-modes.md#which-drive-accounted-for-the-change), self-play gained 96 torque starts at 20 fs and two under the joint test. The prescribed-speed lead held at seven. Rebuilt all 22 groups of matched starts and their work contributions from the underlying masks. All 44 tests passed.
