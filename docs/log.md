@@ -7475,3 +7475,7 @@ Checked a constant game, a known gain, both reversal types and the resampling in
 ## 2027-01-02 · Replay the live example under load
 
 The [worked example](brake-players.md#how-the-two-players-did) has one winner at both settings, pair 00. The designer chose 11, tenth at 20 fs and third across 5 fs and 1.25 fs. The inspector identified the largest opportunity on the first screen. It moved from opening 11 to 9 when we required both finer steps. The Spark repeated all 30,720 launches and a separate reconstruction from the energy and pass records agreed on every opening. This is a demonstration outside the two evaluation panels. The targeted suite passed 174 tests and skipped one optional local snapshot check.
+
+## 2027-01-02 · A lighter gear kept the starts but lost static margin
+
+The [closest Second Split miss](second-split.md#did-it-keep-the-32-starts) kept all 32 starts on both grids, with a minimum late speed of 90.5121% of target. It passed six of eight static checks. A 122.126 Da saving left work per unit mass down 0.0066%. The Spark reran 64,512,000 steps and the independent calculation agreed with all 384 intervals across the two wheels. All 60 targeted tests passed. The separate [two-carbon study](two-atoms.md) keeps its original acceptance rule.

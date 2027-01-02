@@ -171,6 +171,24 @@ python "$drive" check --source "$FORCES" --reference "$REFERENCE" --sha256 "$DRI
 
 On published data run the last command alone with the SHA-256 of `reports/second-drive.json` as `DRIVE`. To record a fresh result, use empty output paths and run `record` before `verify`.
 
+### Did it keep the 32 starts?
+
+**Yes.** The 121,861.998 Da candidate and the 121,984.124 Da parent each passed all 32 starts on both grids. The lighter wheel still exceeded the static limit in two directions. The rigid drive test holds its shape fixed. It cannot reveal the same bending measured in the atomistic load test.
+
+| Quantity | Split Paths parent | Second Split candidate |
+| --- | ---: | ---: |
+| Signed loads passed | 8 / 8 | 6 / 8 |
+| Forward and reverse starts | 32 / 32 | 32 / 32 |
+| Mean brake work per interval, eV | 38.200983 | 38.160210 |
+| Mean work per interval divided by pair mass, eV/kDa | 0.313164 | 0.313143 |
+| Mean torque, pN nm | 984.046 | 983.004 |
+
+The light gear delivered more brake work on 13 of 32 starts. Its lowest late speed came in [the same start that the parent had repaired](split-paths.md#the-repaired-start), forward from rest at position 1. During the second half of interval three it reached 90.5121% of target at 5 fs and 90.6700% at 1.25 fs. The parent reached about 92.62% at both steps. The required minimum was 90%.
+
+This candidate saved 122.126 Da, or 0.1001% of the mass. It delivered 0.1067% less work per interval. The mass saving almost cancels the work loss. Dividing work by mass gives a change of −0.0066% in this particular test. We saw no performance gain here.
+
+The Spark ran 64,512,000 steps and repeated them in reverse trial order. A separate calculation checked each of the 192 intervals in the [new trajectories](../reports/second-drive.json.gz) and 192 in the [parent’s trajectories](../reports/split-drive.json.gz). It reproduced [the comparison](../reports/second-drive.json). The digest for `DRIVE` is `0e9c816d43eaf76d5c798225ec6b2b4852baebd2683599a057f60a49025d1662`.
+
 ## Recover a second split
 
 The [reader](../src/atompile/second_gears.py) is available now. The download examples below depend on the forthcoming Second Gears tables.

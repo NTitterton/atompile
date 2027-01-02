@@ -304,3 +304,5 @@ With the native [drive kernel](../AGENTS.md#checks) installed, `nanollm.workshop
 [Second Split](second-split.md) takes the only eight-pass wheel below 121,900 Da in three different ways. Can the same descendant preserve its static response and keep all 32 starts?
 
 In the [second split](second-split.md#what-stopped-the-lighter-gears), all 13 lighter finalists bent beyond 40 millidegrees across contacts 2 and 6 in both directions. The original wheel remains the lightest complete pass in this family.
+
+The [closest lighter wheel on the same motor](second-split.md#did-it-keep-the-32-starts) kept all 32 starts. It saved 122.126 Da at a cost of 0.04077 eV per interval. At position 1 going forward, its third interval ended closer to the 90% speed floor than the parent’s.

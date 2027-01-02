@@ -70,6 +70,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Two ways to improve a gear
 
+**The lighter gear kept all 32 starts but bent too far under two loads.** In [Second Split](docs/second-split.md#did-it-keep-the-32-starts), saving 122.126 Da cost 0.04077 eV of delivered work per interval. That left work per unit mass almost unchanged at 0.31314 versus 0.31316 eV/kDa. The original split gear still leads this family on the combined requirements.
+
 **Uniform kept 81 of 128 starts in the [direct five-brake test](docs/five-brake-design.md#did-either-finalist-beat-uniform).** The search winner managed 80 and the first learned choice managed 73. Both used slightly more input per unit of uniform work on starts shared with the reference. The search winner had led by four starts in the finer interpolated field.
 
 **The best gear at one load lost to a uniform pattern across five.** Cold passed 120 starts at 925 pN nm and kept [78 of the same 128 starts across all five loads](docs/cold-loads.md#which-starts-survived-all-five-loads). Previous kept 71. Uniform started at only 111 of the middle-load settings but kept 81 across all five. The extra four starts under torque control more than covered one missing speed start.
