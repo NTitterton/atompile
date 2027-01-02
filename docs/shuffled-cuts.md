@@ -48,3 +48,18 @@ For example, the first shuffled test marker offers cuts `31` and opening 15. In 
 The Spark reproduced the [token inventory](../reports/shuffled-inputs.json) in reverse group order. Across 1,920 training contexts and 1,440 test contexts it contains 1,263,360 nonpadding tokens and 53,760 markers. Use `TOKENS=c3654164d763169ea6f62e168db72f4b84c0eb1b0f3a0f6cafdca2990e5c51cc`.
 
 Shuffling changed the value stored at 489,507 of the 491,520 displayed cells in the training games. Restoring physical order recovers all 491,520 values. Both groups have the same best achievable rewards.
+
+## Run the shuffled training
+
+Use the [Spark training environment](../AGENTS.md#checks). Choose an empty output directory, `MIXED`. The [trainer](../src/nanollm/workshop/shuffled_fit.py) first rebuilds the original plan and the new token groups. It trains with both payoff axes in display order. The second audit moves both sets of predictions, the base scores, supervised anchors and gradients into physical order, then uses the original practice tables. Run `record` only on fresh report paths.
+
+```sh
+for phase in preflight train record verify
+do
+    python scripts/workshop/shuffled_fit.py "$phase" \
+        --tokens "$TOKENS" --questions "$PLAN" \
+        --checkpoints "$CHECKPOINTS" --output "$MIXED" || exit 1
+done
+```
+
+The designer and inspector use different permutations. Even if they read the same base logits at displayed position 3, that position can represent a different cut and opening. Restore the positions separately before subtracting the base score from either player's digit margin.

@@ -7311,3 +7311,7 @@ The [prompt builder](shuffled-cuts.md#recover-the-questions-and-tokens) moves ea
 ## 2027-01-02 · Same work for each physical cut and opening
 
 The Spark reproduced [1,263,360 tokens](shuffled-cuts.md#recover-the-questions-and-tokens) including all three test views. Independently checked 491,520 rewards in the shuffled practice games. Although most displayed cells now point at a different score, the physical tables were unchanged. All 45 available checks passed.
+
+## 2027-01-02 · Two ways to check each optimizer step
+
+[The shuffled trainer](shuffled-cuts.md#run-the-shuffled-training) reproduced the original training plan and checked all 1,920 new lists on the Spark. For each of the three objectives, CPU tests matched PyTorch gradients both before and after undoing the permutations. Swapping the roles’ permutations failed the check as expected. The suite passed 177 tests with five then pending.
