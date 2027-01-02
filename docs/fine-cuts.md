@@ -64,3 +64,9 @@ PYTHONPATH=src python scripts/workshop/fine_cuts.py check --choices "$CHOICES" -
 ```
 
 The paired difference is an exact integer numerator over 128,000,000 per drawing at a single step. The joint comparison uses 256,000,000 because both scores contribute. In each transition table the rows are the results for self-play at 20 fs and the columns are the results at the indicated resolution. Use the order loss, tie, win on both axes. The diagonal includes cases where both teams submitted exactly the same wheel.
+
+## Which submissions overlap?
+
+The four methods submitted 1,920 answers. The [locked list](../reports/fine-cuts-choices.json) has **1,092 distinct submitted wheels** and the separate Uniform control. All four designers chose the same answer on 52 drawings. On 257 drawings they chose two different answers between them. They chose three on 158 drawings and four on 13. Each gear is measured once per traversal at each step. This gives 1,399,040 launches per traversal including the control.
+
+The decisions come from the [public vote file](../reports/brake-players.json). We reconstructed every completed drawing and checked the order before starting either the main test or this finer comparison.

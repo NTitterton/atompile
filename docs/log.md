@@ -7007,3 +7007,7 @@ The offline camera accepts the exercise name when exporting PNG files. Both rend
 ## 2027-01-02 · Two Cuts predictions locked
 
 Both Spark traversals agreed on 364,800 held-out scores. A separate calculation recovered every model decision and training-only control. The [proposals](brake-players.md#which-answers-changed) from self-play and supervised GPT-OSS differ on 234 of 480 random drawings. Compared with fixed opponents the difference is 51. The learned entry on the repeating wheel changes teeth 0 and 11. There are no new motion results for these choices yet.
+
+## 2027-01-02 · A common fine grid for the four teams
+
+[The complete schedule](fine-cuts.md#which-submissions-overlap) preserves all 1,920 submissions. The teams proposed 1,092 distinct wheels. On 52 of 480 drawings they all submitted the same pair. The two traversals will each measure 1,399,040 launches including the control. No test outcomes were used to select the designs.
