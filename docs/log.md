@@ -7803,3 +7803,7 @@ The [Shaft Windows](https://huggingface.co/datasets/nicktitterton/atompile/tree/
 ## 2027-01-02 · Will putting back one tooth help under load?
 
 The screening calculation gained eight starts and lost six after restoring site 4. [Five Edits](five-edits.md) commits the drawing and the rule for comparing it with its six-edit parent and Uniform. The direct test will reuse those controls. It will record every new launch twice. This is a follow-up to design search on the original fixtures.
+
+## 2027-01-02 · Two Uniform starts reproduced in the five-edit runner
+
+The [direct test](five-edits.md#reproduce-the-comparison) reproduced earlier prescribed-speed and torque launches. Tests checked the edit, the original screen and the decision rule, including a synthetic case that gains two starts and loses one. The completed comparison still needs both the proposed wheel and the full 1 fs archive.

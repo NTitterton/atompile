@@ -25,3 +25,31 @@ Use 128 starts, both drive modes and five brake loads from 650 to 1,200 pN nm. A
 Also report every gained and lost start. An overall improvement can be a poor replacement if one of the losses matters for an installation. Track which gains and losses in the screen carry through to ten direct tests and which survive all fifteen.
 
 Recheck the earlier controls against their measured trajectories. Integrate the 1,920 new launches twice in opposite orders, keeping every failure and requiring identical records. These use atom contacts between rigid bodies. The three integration steps test sensitivity to timing. They cannot establish how a flexible gear will behave.
+
+## Reproduce the comparison
+
+Build [the contact kernels](../AGENTS.md#checks) and use an isolated work directory on a Linux host. The [selection check](../src/atompile/five_edits.py) rebuilds the subset trade from the original results. The [runner](../src/nanollm/workshop/five_edits.py) checks all three geometries and the engine before integrating the new wheel. Its control reproduced a 5 fs start under speed control and a 1.25 fs start under torque on Uniform.
+
+```sh
+export PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+tool=scripts/workshop/five_edits.py
+python "$tool" control
+python "$tool" review
+plan=$(sha256sum reports/five-edits-plan.json | cut -d' ' -f1)
+```
+
+Use `plan` before `review` for a fresh plan. With `TRIALS` set to a fresh work directory, run the two orders below. Both use the same hardware. Each start has its own immutable record for each step and load.
+
+```sh
+for phase in measure repeat
+do
+    python "$tool" "$phase" --root "$TRIALS" --workers 10 --plan "$plan" || exit 1
+done
+```
+
+Grading needs the [Third Grid archive](third-grid.md). For a new result, use `record` once and then `verify` with `--root "$TRIALS"` and both digests. Use `check` alone with the published files to recount the launches without integrating them again.
+
+```sh
+third=$(sha256sum reports/third-grid.json | cut -d' ' -f1)
+python "$tool" check --plan "$plan" --third "$third"
+```
