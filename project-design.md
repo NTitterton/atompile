@@ -298,6 +298,8 @@ In [Two Bridges](docs/two-bridges.md), let GPT-OSS score pairs of edits once, th
 
 In [Five Brake Design](docs/five-brake-design.md), require the same start to work at all five brakes. Ask the designer to choose two tooth shapes on a fixed-mass rim. Hold out all completions of a question together, including rotations. Compare a single learned choice with exhaustive search in a separate repeating-wheel challenge and verify both with direct measurements.
 
+In [Outer Pairs](docs/outer-pairs.md), ask whether displaying the complete neighborhood around each edit improves a learned designer. Check the original advantage on both finer grids first. If it changes by as much as the gain itself, pause this training comparison. Otherwise keep the rewards, optimizer, action set and input lengths matched while changing which neighboring teeth are explicit.
+
 In [Cold Ring](docs/cold-ring.md), treat a completed and published evaluation as training history for a new design search. Exclude all previous orientations, preserve every resulting decision and verify the selected drawings in direct contact calculations. Never score that fit as a new blind entry on its own source panels.
 
 In [Evolving Paths](docs/evolving-paths.md), recompute the editable surface after each chain exchange and insist on changing at least one carbon beyond every original edit. Test whether this freedom improves the worst load at fixed composition. Separate the search that creates the candidates from the GPT-OSS forecasts that choose a finalist. Give every ticket a full load test.

@@ -67,3 +67,5 @@ In **19,165 of 20,000** random assignments the self-play responses scored worse 
 The self-play inspector exposed 0.145181 avoidable loss on the intended drawings against its own designer and 0.137865 after exchanging openings. The gain was 0.007317. The fixed inspector gained 0.009137 and supervision gained 0.003463 against the same self-play designs.
 
 A second calculation checked all 88,320 entries in the [pairwise tables](../reports/matched-cuts.json.gz) and the shuffled sums in the [full results](../reports/matched-cuts.json). These are the same 20 fs launches used in the [original test](brake-players.md#did-the-players-improve-on-new-wheels).
+
+[Outer Pairs](outer-pairs.md) proposes a direct test of the neighborhood information in the prompt. It uses a fresh set of drawings and depends on the [numerical check](fine-cuts.md) of the original advantage.

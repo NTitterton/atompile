@@ -1,0 +1,99 @@
+{
+  "version": "outer-pairs-1",
+  "sources": {
+    "reports/brake-drawings.json": "61abe7ecb644efef9c8f6e20e9394f69a83baaeb1a47bfbc1ad191f671ee479d",
+    "reports/brake-training.json": "3b6e8597d2339e006ec1104253ed0cd4243d638f2ba065ba2f5d5100f32b1cfa",
+    "reports/brake-tasks.json": "9bcfc7ed62c7d9a0a2623472c4d3366e166bf4cb1ccb2a4fbf8b1a312a91aaa2",
+    "reports/brake-fit.json": "ac22eb27b355a307169628a169f46e6661bba2da02b1f35b9ba5d9ff72fd2020",
+    "reports/brake-tokens.json": "442c53ef8c808aadc10b3b1de63ded66dd03b9ff20b535bc312fb375780d3b0d",
+    "configs/brake-players.json": "6ecd36b4a764da495a3e9661b96f4df727051590e43d3d14d4b6e9eb058886c1",
+    "configs/reward-steps.json": "e81483c9faa3f4ae75437efafb43b7eb1353d94f4ba1645cc05d91607a542195",
+    "configs/fine-cuts.json": "e85e80ef472e7c7f720433264e1ac1cbbbe30ed1c32aab1e8310071784f2456c",
+    "reports/fine-cuts-choices.json": "25c66ee51b23a93cfc2286d294a93a966017ddd8e7ab403ac85f9f9f2c830168",
+    "reports/brake-results.json": "80e65f4f0e545a10277a365c8f1e3ce146531bba194b618bf78b4a7a3be8c163",
+    "reports/matched-cuts.json": "f04ecd6d1b4848ef00791f3a10cbaa1dca97e095699d37213655e8d3c8f80fdb"
+  },
+  "question": "Does showing the two outer neighbors of each proposed cut improve the self-play designer on new wheels?",
+  "gate": "The original joint fine advantage of self-play over supervision stays positive, and its absolute change from the original 20 fs advantage is smaller than the original advantage. Otherwise stop this comparison before training.",
+  "contexts": [
+    "masked",
+    "visible"
+  ],
+  "encoding": {
+    "question": "16-tooth gear {rim}. Choose X at {x:02d}, Y at {y:02d}. Maximize uniform work per input across 128 starts. Failing any of five brakes scores zero. Each XY shows two triples, each followed by its outer pair (99 hidden). Rival tests opening @. Rate 1 to select, 0 to skip.",
+    "marker": " {code}:{left}{outer_x}/{right}{outer_y}@{j:02d}:{open}=",
+    "outer": [
+      -2,
+      2
+    ],
+    "missing": "99",
+    "prefix": 168,
+    "option": 13,
+    "used": 376,
+    "width": 384
+  },
+  "fit": {
+    "tasks": "all 1,920 Two Cuts training tables at 20 fs",
+    "seeds": [
+      27010171,
+      27010172,
+      27010173
+    ],
+    "roles": [
+      "designer",
+      "inspector"
+    ],
+    "stages": [
+      "supervised",
+      "fixed",
+      "league"
+    ],
+    "epochs": [
+      6,
+      4,
+      4
+    ],
+    "batch": 16,
+    "groups": 5,
+    "turns": 5040,
+    "parameters": 331776,
+    "checkpoint": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+    "method": "Reuse the frozen GPT-OSS-120B prefix, random initialization scheme, supervised targets, batches, optimizer, penalties, fixed opponents and self-play schedule from Brake Players within each presentation."
+  },
+  "test": {
+    "source": "Reward Steps 480 blind questions",
+    "groups": 2,
+    "seeds": [
+      27010171,
+      27010172,
+      27010173
+    ],
+    "blind": "File both sets of decisions and the independent Reward Steps decisions before simulating any test answer.",
+    "policies": [
+      "masked_supervised",
+      "masked_fixed",
+      "masked_league",
+      "visible_supervised",
+      "visible_fixed",
+      "visible_league"
+    ],
+    "references": [
+      "league",
+      "local",
+      "zero"
+    ],
+    "primary": [
+      "visible_league",
+      "masked_league"
+    ],
+    "score": "mean joint five-brake credit on 128 starts at both 5 and 1.25 fs, including failures",
+    "resample": 270102401,
+    "draws": 20000,
+    "ranks": [
+      500,
+      19501
+    ],
+    "rule": "Require positive mean and positive lower endpoint for the primary comparison.",
+    "reuse": "Reuse exact oriented wheels on the identical fine grids. Verify a repeating calibration on both new traversals. Ignore all outcomes until both sets of choices are public."
+  }
+}

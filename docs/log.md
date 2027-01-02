@@ -7163,3 +7163,7 @@ On the 480 random drawings the self-play assignment gained 0.001414 over the oth
 ## 2027-01-02 · Play first and then inspect the scores
 
 [Which cuts hold up?](../site/README.md#compare-your-cuts) accepts both kinds of completed answer files. Pick two players and one inspector. See the 16 cut pairs, the eight ways to start at each opening and the five brakes per start. The two offline browser paths checked the 1,127,552 distinct starts against the public archives, matched all 432 pairings with the Python scorer and recovered the geometry and scores from downloads. These results use 20 fs field estimates.
+
+## 2027-01-02 · Can the players use all three affected triples?
+
+[Outer Pairs](outer-pairs.md) compares the same GPT-OSS training with two extra neighbors per cut displayed or masked. The comparison proceeds only if the earlier self-play gain remains positive and shifts by less than its size at finer steps. This is a proposal. No new fit or test verdict has been used to define it.
