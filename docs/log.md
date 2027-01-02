@@ -7879,3 +7879,7 @@ The [scorer](partners.md#compare-work-at-each-budget) averages every block at ea
 ## 2027-01-02 · When does the eighth pair separate again?
 
 For [Release the load](released-rims.md) we chose three matched locations after reviewing the pair counts. All six wheels had the rare eighth pair at 157-m, the more frequent one at 000-m and just the seven recurring pairs at 029-m. Compare the ending coordinates and energies with each gear relaxed on its own.
+
+## 2027-01-02 · The eighteen hub fits recovered the original anchors
+
+The [release reader](released-rims.md#repeat-the-release) kept every mobile atom at its measured position in the recovered frame. All 18 measurements had the expected pair identities. The Spark passed 152 tests with one pending the new calculations. The largest anchor correction was below 1.64 × 10⁻¹⁴ Å.

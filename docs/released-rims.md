@@ -24,3 +24,26 @@ Relax the gear in isolation using the same optimizer and open boundaries as in [
 * Their potential energies differ by at most 0.0001 eV.
 
 Keep all eighteen trials in the denominator. A small change at a cutoff can change the pair list independently of these tolerances. Repeating the solves in reverse order checks numerical repeatability on one host. The comparison concerns stationary states under one potential. It cannot measure the time required to unload, heating, wear or a barrier between states.
+
+## Repeat the release
+
+Use the [same two public archives](close-carbons.md#reproduce-the-comparison). The [reader](../src/atompile/released_rims.py) matches each state to the earlier measurement and resolves its own local atom numbering and axial angle. It requires the same seven recurring pairs and any selected additional pair before and after undoing the rotation. The largest hub adjustment before reclamping was 1.64 × 10⁻¹⁴ Å or less on the Spark.
+
+```sh
+export PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+tool=scripts/workshop/released_rims.py
+python "$tool" seats
+python "$tool" check
+```
+
+The first command checks the 18 starting conditions. The second uses the recorded release coordinates. To repeat the optimization use the [same LAMMPS setup](bevel-flex.md#reproduce-the-comparison) as for the isolated controls on the same platform. Give the [solver](../src/nanollm/workshop/released_rims.py) an unused directory.
+
+```sh
+for stage in measure repeat verify
+do
+    python "$tool" "$stage" --library .local/build/force/liblammps.so \
+        --root runs/repeat-releases || exit 1
+done
+```
+
+For a new recording in a checkout without result files, run `pack` before `verify`. The solver takes its preconditioner from the original drawing. It takes the initial coordinates for its first energy evaluation from the loaded state. Both isolated calculations have the same fixed hub, zero applied force and torque, and no other gear.
