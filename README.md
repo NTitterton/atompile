@@ -10,48 +10,34 @@
 
 ## Try it
 
-[Download the gallery](https://github.com/NTitterton/atompile/releases/download/v1.0.0/gallery.zip) and open `index.html` after extracting the ZIP. The browser runs it offline. Or open [the project site](site/index.html) from a local copy. Rotate 28 pairs, compare three equal-mass edits, cut through a wheel or [play a recorded launch](site/README.md#read-a-launch). Pause to inspect a failed start. Download the atoms, bonds, motion samples and test results. To share just the site, [build an offline ZIP](site/README.md#build-a-portable-copy).
-
 [**Download the 89-page gallery**](https://github.com/NTitterton/atompile/releases/download/gallery-guide-20270102/gallery.zip) (106.95 MB). Extract the folder and open `index.html`. Open the guide to search the other 88 pages. Try the six changes in any order, compare 13 lighter designs or play the benchmark. [Verify the download](https://github.com/NTitterton/atompile/releases/download/gallery-guide-20270102/SHA256SUMS).
 
-[**Download the December 31 preview**](https://github.com/NTitterton/atompile/releases/download/gallery-cuts-20261231/gallery.zip) and open `cuts.html` to [cut weight from a wheel](docs/gallery-cuts.md). Compare the 11 original nominations under eight loads and export any of the 207 balanced drawings. Open `deflection.html` to [follow a single carbon](site/README.md#follow-a-single-carbon). Open `alignment.html` to change the starting angle and compare 448 launches on two pairs. Try [position 4 on Move 42](site/README.md#try-half-a-degree). The teeth can get too close even when the force on the shafts stays below the limit.
+**Try one edit.** In the [Guide](site/README.md#search-the-lab), choose **Undo six edits**. Turn off site 4 and select **Inspect**. Choose **Torque · rolling · forward**. At opening 4 the new wheel loses a working start. Change just the opening to 7 and the new wheel wins.
 
-[Search the lab](site/README.md#search-the-lab) in a checkout or a fresh gallery build. Open `explore.html` to find a machine or experiment among 88 pages. Try a nanotube bearing, a 4:1 reducer or an atomic transmission on crossed shafts.
+Across the 128 starting conditions in the screening simulation, that edit [gained eight starts and lost six](docs/restore-symmetry.md#which-changes-can-we-undo), all under torque. The [direct contact test](docs/five-edits.md) follows the same gear into a more detailed simulation.
 
-In a checkout or a fresh build, [find the only cut that passed all eight loads](docs/gallery-cuts.md#find-the-wheel-that-passed). You can compare all 207 balanced wheels and save all 1,656 tests as a CSV. The lightest group still misses both signs on one diameter.
+| Try next | What to look for |
+| --- | --- |
+| [Watch a wheel evolve](site/README.md#a-wheel-evolves) | Trace how branching supports change as the search moves carbon between them. Save the geometry of any generation. |
+| [Cut weight from a gear](site/README.md#cut-the-weight) | Compare 207 wheels under eight loads. [Follow one atom](site/README.md#follow-a-single-carbon) as the rim bends. |
+| [Design two teeth](site/README.md#two-cuts-five-brakes) | Compare your cuts with GPT-OSS under five loads. Then [replay eight moves](site/README.md#replay-eight-moves) for a complete rim. |
+| [Compare model answers](site/README.md#try-an-atombench-exercise) | Inspect the 12 drafts that decided the [main repair comparison](docs/direct-events.md#what-did-the-public-questions-measure) between frozen GPT-OSS and self-play. |
 
-[Repair a gear in 128 tests](site/README.md#one-more-start) or watch how eleven teams tackle the same 2,048 drawings. Save your play log, an image or the atoms of the edited wheel.
+The gallery works without a server or model download. The [1.0.0 gallery](https://github.com/NTitterton/atompile/releases/download/v1.0.0/gallery.zip) preserves the release version. For a local checkout, [open the site](site/README.md) or [build a portable copy](site/README.md#build-a-portable-copy).
 
-[Change the brake on four wheels](site/README.md#under-load) and see which starts survive. Compare the tooth tips atom by atom and download all 5,120 measurements.
+### Score a player with Python
 
-[Play Two Cuts](site/README.md#two-cuts-five-brakes) in a local checkout or a fresh gallery build. Choose the tip atoms on two teeth, compare 16 openings and export your answers for the [Two Cuts validator](examples/benchmark/README.md#two-cuts). The editor is a later addition to the 1.0 gallery. Then [compare your answers](site/README.md#compare-your-cuts) with GPT-OSS under all five loads. [Inspect one worked example](site/README.md#which-cut-wins) or open your own simulation in the gallery. [Replay eight moves](site/README.md#replay-eight-moves) to see how the same designers handle a whole gear.
-
-[Download AtomBench](https://github.com/NTitterton/atompile/releases/download/v1.0.0/atombench.pyz) or build it with the first command below. With Python 3.11–3.13 and the standard library you can read a question, score a recorded player and verify the archive.
+[Download AtomBench](https://github.com/NTitterton/atompile/releases/download/v1.0.0/atombench.pyz) and run these commands with Python 3.11–3.13. They use only the standard library. You can also [build it from source](docs/atombench.md#start-offline).
 
 ```sh
-python scripts/build_atombench.py atombench.pyz
 python atombench.pyz show output.000
 python atombench.pyz replay base
 python atombench.pyz verify
 ```
 
-[Two cuts, one bridge](site/README.md#two-cuts-one-bridge) follows 4,760 carbon edits in four gears. Try an edit, inspect both cuts and see which proposals survived the loads. You can save the complete route, atoms and measurements in one file. [How light can it go?](site/README.md#how-light-can-it-go) follows another 3,395 proposals at three lower masses and compares the model choices with the measurements.
+[Try the questions](examples/benchmark/README.md#try-it-yourself) or [submit your own model](docs/atombench.md#run-your-model). The 384 practice questions cover seven events, including torque under a mass limit, the lightest compliant pair and repair. Two [transfer tests](docs/atombench-transfer.md) bring the total to [608 answer-free problems](docs/atombench-data.md). Each event keeps its own units. The research checkout adds [512 launch repairs](docs/neighbor-repairs.md#play-the-512-follow-up-questions) and [2,048 challenges where every previous success must survive](docs/protected-starts.md#try-the-preserve-questions).
 
-[A wheel evolves](site/README.md#a-wheel-evolves) traces 3,072 carbon exchanges. Select a route to see how the supports changed through successive generations. Each visit has an image and coordinate export in `site/lineages.html`.
-
-[Six cuts, two bridges](site/README.md#six-cuts-two-bridges) shows the 30 gear proposals across three mass budgets. Compare elastic estimates with force tests and download the drawings or images in `site/bridges.html`.
-
-[Where should the carbon go?](site/README.md#where-should-the-carbon-go) Try 80 pairs of equal-mass repairs in `site/repairs.html`. Compare your picks with GPT-OSS, light up the carbons carrying the load and save any of the 640 assemblies.
-
-[Compare four gears on the same shafts](site/README.md#compare-four-gears-on-the-same-shafts). Open `site/mounts.html` from the checkout. Try 39 placements, swap the driven gear, inspect a failed start and save the atoms at release.
-
-In a local checkout, [follow one tooth after release](site/README.md#follow-one-tooth-after-release). Rotate the wheel, select an atom and trace its bonds. Five load paths share the same starting coordinates.
-
-The [current gallery](site/README.md#try-an-atombench-exercise) also includes AtomBench practice and measured replays. Compare GPT-OSS and Inkling on nine events, choose the first load to test, trade carbon paths at fixed mass or inspect how reordering answers affects GPT-OSS.
-
-Try the [browser questions](examples/benchmark/README.md#try-it-yourself) or [run your own model](docs/atombench.md#run-your-model). Open the HTML examples from a local copy. The public practice track has **384 questions across seven events**, including torque under a mass limit, the lightest compliant pair, sizing, startup and repair. The two [transfer studies](docs/atombench-transfer.md) add 96 changes to the interior and 128 launch repairs. All **608 problems** have [question files without answers](docs/atombench-data.md). Each event keeps its own units and baselines.
-
-Two follow-ups run from the current checkout. Try [512 new launch repairs](docs/neighbor-repairs.md#play-the-512-follow-up-questions) or [2,048 Preserve questions](docs/protected-starts.md#try-the-preserve-questions). In Preserve, improving one start only earns a point if every previous success still works. Both offer a local grader and answer-free prompts.
+### Choose a starting point
 
 | Product | What you get | Start here |
 | --- | --- | --- |
@@ -61,6 +47,10 @@ Two follow-ups run from the current checkout. Try [512 new launch repairs](docs/
 | **AtomBench** | Offline questions, graders, human practice and model comparisons | [CLI and scoring](docs/atombench.md) · [Only the prompts](docs/atombench-data.md) · [Recorded scores](docs/machine-practice.md#what-did-the-models-get-right) |
 
 ## What worked
+
+**The edits interact.** [Small changes to the rim](docs/restore-symmetry.md#which-changes-can-we-undo) behaved differently together and alone. Adding the effects of six individual edits would predict 13 fewer passing starts. The wheel carrying all six gained two. An optimizer that required every single edit to improve both coverage and work would have missed it.
+
+**The benefit of self-play depends on the test.** On 480 two-tooth design questions, self-play gained 103 successful starts over supervised training in a quick simulation. [At smaller timesteps](docs/fine-cuts.md#does-the-advantage-survive) that fell to nine out of 61,440. The interval for the work difference included zero. A [local rule using three neighboring teeth](docs/separate-cuts.md#does-separating-the-answers-help) remains a strong baseline.
 
 **The shape at startup matters.** [Move 42](docs/prepared-launch.md#did-the-launches-survive) passed all 32 starts from rest under torque at one alignment when we used the original atomic coordinates. Letting the rotors settle in isolation first took that to **0 of 32** at the same spacing. The gears were rigid once moving in both tests. Treat results on the drawings as specific to those shapes.
 

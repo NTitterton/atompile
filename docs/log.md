@@ -7811,3 +7811,7 @@ The [direct test](five-edits.md#reproduce-the-comparison) reproduced earlier pre
 ## 2027-01-02 · Five Edits has a complete schedule
 
 Two builds produced the same [plan](../reports/five-edits-plan.json). An independent check recovered 2,981 earlier control launches and all 1,920 new launch keys. The remaining 859 control launches belong to the ongoing Third Grid measurements.
+
+## 2027-01-02 · Two openings tell different stories
+
+Following the [quick start](../README.md#try-it) in the public gallery ZIP reproduced the loss at opening 4 and the gain at opening 7 under the same forward rolling torque drive. All fourteen trades in the original site 4 screen occurred under torque. The three AtomBench commands ran in an isolated interpreter against the tagged archive and verified all 33 files.
