@@ -54,3 +54,23 @@ Each trial begins with an unloaded reference and runs every load before releasin
 A separate calculation on the [published plan](../reports/remaining-exchanges-plan.json) started with the parent’s removed carbons, applied the deletions and restorations, and checked all 212 carbon hashes, masses and spring ranks. Removing exactly the six previous exchanges left 39, 121 and 46 untested geometries respectively. The Spark also reconstructed all 208 trial assemblies and checked their outer surfaces, balance, force fixtures and stiffnesses before the new loads.
 
 Use `544968c75a9f1e55bb71aca3af7efcc1bc2776b0c191b5b65131f92a8aea782a` as the plan digest. The two controls are the measured seven- and five-pass exchanges. The actual work is scheduled in drawing order and its reverse.
+
+## Motor trial if a wheel qualifies
+
+The [motor runner](../scripts/workshop/remaining_drive.py) rebuilds the static report from the raw states and checks [who qualified](../src/atompile/remaining_drive.py). It rejects a replacement winner or a changed driver, box, diameter or carbon layout. If no new drawing passes all eight tests, there is no drive report.
+
+For one qualifying drawing, compare it with `split-e5fe5d9e31f1` using the [Two Atoms motor test](../scripts/workshop/refill_drive.py). The reference already has 64 recorded runs. The new wheel must complete all three intervals at both timesteps for each of the same 32 starts. A miss at either timestep gives that start zero work. Otherwise use the smaller mean work of the two. Report both the mean over all starts and the work per unit mass, including zeros.
+
+Choose a fresh `MOTOR` folder. To measure a new result, run `record` once before `verify` with unused output paths. To audit a published result, use just `check` with the published files.
+
+```sh
+tool=scripts/workshop/remaining_drive.py
+result=$(sha256sum reports/remaining-exchanges.json | cut -d' ' -f1)
+ref=5a768e13af1a00bdf08626dac6db5ca571251a9ebc299b06b4051c265f75f182
+for stage in inputs measure repeat verify
+do
+    python "$tool" "$stage" --source "$result" --reference "$ref" --root "$MOTOR" || exit 1
+done
+drive=$(sha256sum reports/remaining-drive.json | cut -d' ' -f1)
+python "$tool" check --source "$result" --reference "$ref" --sha256 "$drive"
+```

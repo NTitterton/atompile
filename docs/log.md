@@ -7791,3 +7791,7 @@ The Shaft Windows reader recovered all 1,344 launches from the two assemblies, i
 ## 2027-01-02 · Trace a complete option through each decoder layer
 
 The compact attention calculation matched individual continuations in the CPU decoder, including gradients. We also tested the observer on reordered inputs and checked that it does not alter the outputs. Thirty-two tests passed and one awaits the GPU record.
+
+## 2027-01-02 · The drive test is ready if an exchange qualifies
+
+The runner rebuilds the force response from the static archive, accepts only the registered eight-pass winner and checks the unchanged fixture. The original reference can be audited without another simulation. The tests covered selection, rejection and reference checks. The new wheel still needs its static measurements.
