@@ -170,7 +170,11 @@ The [table replay](../src/atompile/permutation_replay.py) on CPU reconstructs bo
 
 ## Try the shuffled players
 
-The Shuffled Players download depends on the completed model and replay checks.
+Download [Shuffled Players](https://huggingface.co/nicktitterton/nanollm/tree/shuffled-players) to compare both roles over three lists or try a new drawing. The manifest SHA-256 is [`4e145d2c0446ca69e7d089fab70d7ec89897944a11cc2fe8eacfb8fbd5e15592`](https://huggingface.co/nicktitterton/nanollm/blob/1fa3cfb1cdf8f2cc7aad546e432566785a7f604e/manifest.json).
+
+```sh
+python scripts/download_experiments.py shuffled-players
+```
 
 Keep the drawing fixed. First change how the team was trained. Then reverse the cut list. The [command](../scripts/workshop/try_shuffled_players.py) can recover either role from the saved digit scores on a CPU.
 

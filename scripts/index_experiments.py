@@ -1286,6 +1286,10 @@ def adapter(folder, name, reports, machines, robust):
         from atompile import brake_release
 
         return brake_release.adapter(folder, reports)
+    if name == "shuffled-players":
+        from atompile import permutation_release
+
+        return permutation_release.adapter(folder, reports)
     if name == "centered-players":
         from atompile import centered_release
 

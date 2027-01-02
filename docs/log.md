@@ -7843,3 +7843,7 @@ The masked run reproduced the earlier scores. Moving intact options changed 60 s
 ## 2027-01-02 · The flexible comparison recovered the reference measurements
 
 The [runner](loaded-edit.md#how-to-reproduce-it) recovered the original 29 usable positions on the six-edit parent and 32 on Uniform. Tests rejected a different geometry, missing seats, reversed records, changed signs and credit on unresolved poses. The original LAMMPS integrations and unit checks passed. The new 64 cases still need measurements.
+
+## 2027-01-02 · Both treatments are public in Shuffled Players
+
+The anonymous [Shuffled Players](https://huggingface.co/nicktitterton/nanollm/tree/shuffled-players) download matched all 92 experiment files, 54,979,820 bytes. It contains the 18 shuffled adapters and their 18 fixed-order counterparts. The registered commands and the comparisons on the original frozen checkpoint passed. The publication check now counts paired weight and configuration files against the export before describing a model on the Hub.
