@@ -44,3 +44,21 @@ done
 ```
 
 With the published reports, use `python "$survey" review` and `python "$survey" check --plan "$PLAN"` to repeat the selection and [grading](../src/atompile/rim_survey.py) without integrating again.
+
+## Check the nominations against direct forces
+
+Supply the digest of `reports/rim-survey.json` in `FINALISTS` and the digest of the original `reports/brake-finals.json` in `PRIOR`. The [second runner](../scripts/workshop/survey_contact.py) measures only new choices, once per distinct wheel and traversal. If the two routes select the same wheel they share every physical observation. An absent matched nomination has no decision. The verified results from the first search remain in their original report.
+
+```sh
+test_rims=scripts/workshop/survey_contact.py
+for phase in measure repeat
+do
+    python "$test_rims" "$phase" --finalists "$FINALISTS" --workers 8 || exit 1
+done
+for phase in record verify check
+do
+    python "$test_rims" "$phase" --finalists "$FINALISTS" --prior "$PRIOR" || exit 1
+done
+```
+
+For a published result, use just the last `check` command. It recomputes the earlier and newly proposed [direct comparisons](../src/atompile/survey_contact.py) from their archived launches. Repetition on one host tests reproducibility on that machine. It does not establish accuracy under other contact laws.

@@ -7051,3 +7051,7 @@ Rebuilt all 3,840 control launches in both orders on the Spark. The earlier sear
 ## 2027-01-02 · Registered all missing double changes and all 48 single changes
 
 A second calculation on the Spark recovered both coarse orders, all 73 rotation classes, the 26 archived drawings and all 1,104 fine field requests including the one repeated control. The extra simulations have a separate selection and scoring rule.
+
+## 2027-01-02 · Keep shared nominations tied to the same physical measurements
+
+Filed the direct comparison for the two survey routes. It includes empty nominations, exact reuse of earlier responses and distinct new entries. On the Spark 92 tests passed, including a replay with previously measured bands. Four checks still require new measurements.
