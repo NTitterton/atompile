@@ -57,3 +57,5 @@ python "$tool" check --plan "$plan" --third "$third"
 ## Fixed inputs
 
 The two builds of the [plan](../reports/five-edits-plan.json) had SHA-256 `43bc80d8e265de7a30531de3a7971c2403f5a0c73475aed7dea90ef8b3b2e38a`. A separate calculation checked the 1,920 launch keys, verified the single change at site 4 and recovered the eight gains and six losses in the earlier screen. Of 3,840 control launches, 2,981 were available when we filed the plan. Third Grid supplies the other 859.
+
+The [flexible test](loaded-edit.md) keeps the same three gears and lets the teeth bend under positive and negative loads at 32 fixed angles. We will report the held positions and the moving starts separately.

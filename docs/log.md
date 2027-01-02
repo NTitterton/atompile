@@ -7827,3 +7827,7 @@ The [runner](compact-cuts.md#reproduce-the-inference-comparison) keeps the input
 ## 2027-01-02 · A control for comparing the two inference methods
 
 Running the [paired calculation](compact-cuts.md#recount-the-existing-launches) with the same earlier answers on both sides recovered the original Separate Cuts result, zero changes in all 480 work scores and a zero-width interval at zero. A second test introduced known gains and losses. These checks use no new GPT-OSS decisions.
+
+## 2027-01-02 · The simpler wheel also faces 64 flexible load cases
+
+The [loaded edit](loaded-edit.md) uses exactly the same three gears as [Five Edits](five-edits.md). We will compare the signed poses held after relaxation and the torque errors on shared poses. We set these comparisons before running the new wheel under direct motion or flexible loading.
