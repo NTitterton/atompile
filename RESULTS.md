@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**The self-play designers missed 560 of 1,152 pass/fail questions about unseen combinations.** [Scoring the sealed forecasts](docs/tooth-grades.md#did-the-designer-recognize-a-working-launch) gave 592 correct after self-play, 599 for the original GPT-OSS and 656 for always answering pass. Adding the explicit rule helped both model entries, though neither reached the constant baseline.
+
 **Three neighboring teeth predicted all 3,072 launch grades in a controlled test.** On [16 fresh backgrounds](docs/three-neighbors.md#how-often-did-the-rule-miss), switching just one tooth from 0 to 2 in the triple `001` restored clearance at 925.925 pN nm. The same edit did nothing to the grade at the lighter or heavier setting. This result applies to a single opening and drive.
 
 **Self-play improved 114 of 120 complete rims. The local rule still won 76 of their 120 matchups.** In [Eight Moves](docs/eight-moves.md#can-self-play-beat-the-local-rule), the local designs passed 144 more starts on both finer grids. Seeing its own previous edits helped the model gain 119 starts over choosing all eight pairs on the original rim. Against a fixed opponent the self-play gain was just one start.

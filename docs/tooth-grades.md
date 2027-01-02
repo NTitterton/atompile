@@ -121,3 +121,21 @@ Use `THRESHOLDS=36839b8e0610b435a762729110493d2efda28c4976f32e66fc08c73ab0f298a0
 ```sh
 python scripts/workshop/tooth_thresholds.py check --choices "$THRESHOLDS" --reference "$REFERENCE"
 ```
+
+## Did the designer recognize a working launch?
+
+**It missed a pattern the three-tooth rule got right every time.** The [primary comparison](../reports/tooth-grades.json) scores 24 combinations absent from the examples at each of three loads on 16 new backgrounds. The self-play team corrected 97 errors the original GPT-OSS made, introduced 104 more and tied on the remaining 951 questions. Its net change was −7 out of 1,152. Always predicting a pass would have outscored all four model entries.
+
+| Predictor | Correct with examples / 1,152 | False passes | Missed passes | Correct with rule also / 1,152 | Correct on shown triples with examples / 384 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Always pass | 656 | 496 | 0 | 656 | — |
+| Always fail | 496 | 0 | 656 | 496 | — |
+| GPT-OSS-120B | 599 | 204 | 349 | 645 | 295 |
+| Supervised | 583 | 210 | 359 | 627 | 300 |
+| Fixed opponents | 589 | 235 | 328 | 613 | 297 |
+| Self-play | 592 | 235 | 325 | 620 | 299 |
+| Evaluate the three cuts directly | 1,152 | 0 | 0 | 1,152 | 384 |
+
+The two error columns refer to the examples-only condition. With the rule supplied in words, the original model gained 46 correct answers and the self-play team gained 28. Even on the 384 questions whose triple and answer appeared together in the prompt, the self-play team missed 85 with examples alone.
+
+The benchmark reads the next digits for 16 options at a time. It tests transfer from a five-load design game to a particular pass/fail judgment. The result tells us little about how an unrestricted chat model would do with a scratchpad or a tool for evaluating the rule. The study used the same 16 backgrounds throughout. We preserved the [original forecasts](../reports/tooth-forecasts.json) and reconstructed every score from both grids and both classes separately.

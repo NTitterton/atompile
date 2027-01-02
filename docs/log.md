@@ -7599,3 +7599,7 @@ We predicted [all switches and outcomes](three-neighbors.md#how-often-did-the-ru
 ## 2027-01-02 · Reversing intact markers still changed the frozen scores
 
 [The full checkpoint](separate-cuts.md#how-close-was-the-full-model-probe) reproduced its two runs exactly. On the same eight training drawings in a different layout, three top markers changed. We recorded both digit scores, the independent continuations and the discrepancy before training.
+
+## 2027-01-02 · The local rule transferred to the new wheels more reliably
+
+Across [1,152 unshown cases](tooth-grades.md#did-the-designer-recognize-a-working-launch), self-play got 592 right, the original model 599 and a constant pass guess 656. We replayed the sealed forecasts and both direct traversals. The scoring suite passed 53 tests on the Spark.

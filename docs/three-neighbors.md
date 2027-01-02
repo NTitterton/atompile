@@ -111,3 +111,7 @@ The clearest test is the difference between `001` and `201`. At the middle setti
 The [direct contact measurements](../reports/three-neighbors.json) include 1,696 successes and 1,376 failures. All failures violated clearance. The closest approach to the margin missed by about 0.000102 times the pair contact length, on `0322202200113222` at 5 fs. Both traversals of 1,064,448,000 steps agreed. A separate recount from the [launch records](../reports/three-neighbors.json.gz) recovered every grade.
 
 This checks a rule about **one particular launch**, in reverse from rest, at opening 0 and prescribed speed. The other sites could matter under a different mounting, a different opening, a torque drive or a change in the pass threshold. The 3,072 measurements share only 16 backgrounds. A test of another setting needs its own predictions.
+
+## Did the model follow the pattern?
+
+On 1,152 unshown combinations, [the GPT-OSS designers](tooth-grades.md#did-the-designer-recognize-a-working-launch) scored below the constant pass prediction. The exact three-site rule was the only entry to get every launch right.
