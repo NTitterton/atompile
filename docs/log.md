@@ -7271,3 +7271,7 @@ The original split gear reproduced its 32 successful starts from both archived s
 ## 2027-01-02 · Read the proposals without reading their grades
 
 The Second Gears reader applied all 2,243 first moves without opening the new force panel. Six sampled wheels matched the original builder. Its score calculation recovered published Evolving Paths predictions for all 43 proposals from 19 player readouts and four prompt orders. A Parquet test covers angles wider than a signed 16-bit field and eleven-place probabilities. The Spark passed 112 tests with ten checks pending new reports.
+
+## 2027-01-02 · Check the shared viewer before adding the lighter gears
+
+Both offline renderers verified all 4,760 Split Paths visits, 3,072 Evolving Paths visits and 704 shaft launches after the change. A separate layout test exercised 48 real first-round shapes with synthetic scores, 18 nominations, mobile widths and downloads. The lighter wheels will join the gallery after their measurements are complete.

@@ -2,9 +2,10 @@
 (() => {
   "use strict";
   const $=k=>document.getElementById(k);
-  const board=window.nanoSplits, grades=window.nanoSplitGrades, data=window.nanoSupports, scene=window.nanoView;
+  const second=window.nanoSecondDesign;
+  const board=second?.board??window.nanoSplits, grades=second?.grades??window.nanoSplitGrades, data=window.nanoSupports, scene=window.nanoView;
   const home=[81.5,0,-5.75], viewIds=["whole","first","second","last"];
-  const methods={initial:"First split",parent:"Parent",reference:"Reference"};
+  const methods=second?.methods??{initial:"First split",parent:"Parent",reference:"Reference"};
   const settings={low:1065,middle:1070,high:1075};
   const el=(t,x,cls="")=>{const n=document.createElement(t);n.textContent=x;n.className=cls;return n;};
   const tell=(k,x)=>{$(k).textContent=x;};
@@ -25,7 +26,7 @@
   const node=i=>rows[i];
   const metric=r=>r.margin;
   const torque=()=>settings[level];
-  const calibration=()=>source==="parent"?{angles:parent().angles,k:board.shapes[parent().index][4]}:board.reference;
+  const calibration=()=>second||source==="parent"?{angles:parent().angles,k:board.shapes[parent().index][4]}:board.reference;
   function forecast(k,t) {
     if(!k)return null;
     const f=calibration(),j=t>>1;
@@ -43,7 +44,7 @@
     const out=[{shape:parent().index,parent:-1,depth:0,cuts:[],fill:[],margin:Math.round(lead*board.scale)}];
     for (const [i,[before,shape,cuts,fill,a,b]] of group.rows.entries()) {
       if(group.starts[generation+1]===i+1)generation++;
-      out.push({parent:before,shape,cuts,fill,depth:generation+1,turn:i+1-group.starts[generation],margin:source==="parent"?a:b});
+      out.push({parent:before,shape,cuts,fill,depth:generation+1,turn:i+1-group.starts[generation],margin:second||source==="parent"?a:b});
     }
     return out;
   }
@@ -114,7 +115,7 @@
     if(marks)ctx.drawImage(overlay,0,0,w,h);
     ctx.fillStyle=styles.getPropertyValue("--ink");
     ctx.font="bold "+size+"px sans-serif";
-    ctx.fillText("Split Paths   /   "+key+"   /   "+fmt(formula[3]/1000)+" Da",margin,h+1.45*size,w-2*margin);
+    ctx.fillText((second?"Second Split":"Split Paths")+"   /   "+key+"   /   "+fmt(formula[3]/1000)+" Da",margin,h+1.45*size,w-2*margin);
     ctx.font=size+"px sans-serif";
     ctx.fillText($("where").textContent+"   /   "+$("delta").textContent+"   /   "+$("pass").textContent,margin,h+2.95*size,w-2*margin);
     ctx.font=(.78*size)+"px sans-serif";
@@ -151,7 +152,8 @@
         return {generation:x.depth-1,turn:x.turn,visit:i,carbon_sha256:board.shapes[x.shape][0],
           remove:x.cuts,fill:x.fill};
       }),
-      model:{calibration:source,margin_mdeg:row.margin==null?null:row.margin/board.scale,
+      ...(second?second.extra(model.id):{}),
+      model:{calibration:second?"parent":source,margin_mdeg:row.margin==null?null:row.margin/board.scale,
         torque_pN_nm:board.torque_pN_nm,signed_loads:board.tags,
         estimates_mdeg:board.tags.map((_,j)=>forecast(model.k,j)),k_A2:model.k},
       measured_name:names.get(model.id)??null,loads:measured?.levels??null,launches:measured?.motion??null,
@@ -179,7 +181,7 @@
       ctx.fillStyle=color(v?"rule":"ink");ctx.fillRect(X,z,U-X,1);
     }
     ctx.textAlign="center";ctx.fillStyle=color("soft");
-    for(let j=0;j<=n;j++) if(j===0 || j===n || w>=370 || (!(j%2)&&n-j>1))ctx.fillText(j?"G"+(j-1):"S",X+j*(U-X)/n,h-13);
+    for(let j=0;j<=n;j++) if(j===0 || j===n || (second ? j%Math.ceil(34*n/(U-X))===0 && n-j>=Math.ceil(34*n/(U-X)) : w>=370 || (!(j%2)&&n-j>1)))ctx.fillText(j?"G"+(j-1):"S",X+j*(U-X)/n,h-13);
     ctx.fillStyle=color("soft");ctx.globalAlpha=.40;
     targets=[];
     for(let i=0;i<list.length;i++){
@@ -208,13 +210,13 @@
     const name=names.get(model.id);
     if(!measured?.levels[level])level="middle";
     const v=measured?.levels[level];
-    for(const k of Object.keys(settings)){
+    if(!second)for(const k of Object.keys(settings)){
       $(k).disabled=k!=="middle"&&!measured?.levels[k];
       pressed($(k),k===level);
     }
     tell("identified",name?name+" · Simulated":model.id.slice(0,12)+" · Spring estimate");
     tell("pass",v?count(v)+"/8 at "+fmt(torque(),0)+" pN nm":"No force test");
-    tell("estimator",methods[source]);
+    tell("estimator",second?"Spring":methods[source]);
     tell("observation",v?count(v)+" of 8 loads passed on this wheel. "+(v[4].passed&&v[5].passed?
       "Both directions across 2–6 passed.":"The weak diameter missed at least one direction.") :
       "This wheel was only evaluated with springs. Choose a nomination for the separate force test.");
@@ -234,9 +236,10 @@
     }
     tell("limits",(level==="middle"?"Spring estimates use the chosen calibration.":"Spring estimates are only shown at 1,070 pN nm.")+
       " The buttons show the requested load. Grades use unrounded values. The export includes actual torques.");
+    if(second)second.details(model.id,methodsHere,v,branchData,route,step);
     const m=measured?.motion;
     $("dynamic").hidden=!m;
-    $("shaftMap").hidden=!m;
+    if(!second)$("shaftMap").hidden=!m;
     if(!m)return;
     tell("running",m.passing+" of 32 starts passed every interval on both grids. "+m.two_way+" of 16 openings passed in both directions.");
     tell("work","Brake work averaged "+fmt(m.mean_eV_per_kDa,6)+" eV per kDa per interval, counting zero for a failed start.");
@@ -259,6 +262,10 @@
   }
 
   function choices() {
+    if(second) {
+      second.compare(model.id,source,branch);
+      return;
+    }
     const chosen=$("method").value;
     const table=$("players");
     if(table.dataset.method!==chosen){
@@ -304,7 +311,7 @@
     row=node(route[step]);
     model=attributes(row.shape);
     if(model.loss!==(step?arm:-1))throw Error("Changed composition");
-    formula=board.formulas[model.loss+1];
+    formula=board.formulas[second?board.losses.indexOf(model.loss)+1:model.loss+1];
     const initial=new Set(parent().absent),absent=new Set(initial);
     for(const i of route.slice(1,step+1)){
       const r=node(i);
@@ -315,22 +322,22 @@
       }
     }
     gone=Array.from(absent).sort((a,b)=>a-b);
-    part=step?stock.split(gone,row.cuts,row.fill,arm):stock.lineage(gone,[],[]);
+    part=second?stock.descendant(gone,row.cuts,row.fill,model.loss):step?stock.split(gone,row.cuts,row.fill,arm):stock.lineage(gone,[],[]);
     if(part.z.length!==formula[0]+formula[1]||part.bonds.length!==2*(formula[1]+formula[2]))
       throw Error("Inconsistent carbon wheel");
     accumulated={removed:gone.filter(k=>!initial.has(k)),restored:Array.from(initial).filter(k=>!absent.has(k))};
     measured=grades.wheels[names.get(model.id)];
-    key=step?"split-"+model.id.slice(0,12):root;
+    key=step?(second?"second-":"split-")+model.id.slice(0,12):root;
     marks=$("marks").value!=="none"&&Boolean(step);
     $("seek").value=step;
     $("seek").setAttribute("aria-valuetext","Step "+step+" of "+(route.length-1));
     $("back").disabled=!step;$("next").disabled=step===route.length-1;
     tell("where","Step "+step+" of "+(route.length-1));
-    tell("wheelName",step?"G"+(row.depth-1)+" · #"+(row.turn+1)+" · "+fmt(formula[3]/1000)+" Da":"Start "+root.slice(-3)+" · "+fmt(formula[3]/1000)+" Da");
+    tell("wheelName",step?"G"+(row.depth-1)+" · #"+(row.turn+1)+" · "+fmt(formula[3]/1000)+" Da":(second?"Parent":"Start "+root.slice(-3))+" · "+fmt(formula[3]/1000)+" Da");
     const moved=row.cuts.map(c=>c.length).join(" + ");
     tell("edit",step?(step===1?"Cut "+moved+" carbon sites and fill "+row.fill.length+".":"Swap two chains of "+moved+" carbons each.")+
       " "+(accumulated.removed.length+accumulated.restored.length)+" sites differ from the start." :
-      "Begin with gear "+root.slice(-3)+". Step forward to split the chains and fill one opening.");
+      (second?"Begin with the qualified wheel":"Begin with gear "+root.slice(-3))+". Step forward to split the chains and fill one opening.");
     const saved=(board.formulas[0][3]-formula[3])/1000;
     tell("delta",step?fmt(saved)+" Da lighter":"Starting mass");
     tell("recipe",step?"Cut "+row.cuts.map(c=>c.join(", ")).join(" and ")+". Fill "+row.fill.join(", ")+".":"Original "+root+" wheel with the unchanged 8-tooth driver.");
@@ -360,7 +367,7 @@
     const table=$("velocities");
     table.replaceChildren();
     const work=[];
-    for(const [i,key] of ["grown-032",grades.selected].entries()){
+    for(const [i,key] of [second?root:"grown-032",grades.selected].entries()){
       const s=grades.wheels[key].motion,r=s.intervals[sign][p];
       const line=el("tr",""),head=el("th",i?"Split":"Parent");
       head.scope="row";line.append(head);
@@ -379,12 +386,13 @@
     for(const cell of $("runs").querySelectorAll("td"))cell.dataset.active=String(Number(cell.dataset.index)===16*sign+p);
     const [parent,child]=work,duo=(j)=>fmt(parent[j],4)+" and "+fmt(child[j],4)+" eV";
     tell("workReadout","Mean brake work for parent and split at this step was "+duo(0)+" per interval. With a zero for a missed start, the two-grid scores are "+duo(1)+".");
-    $("recovered").hidden=p===1&&sign===0;
+    if(second)second.match(p,sign,grid);
+    else $("recovered").hidden=p===1&&sign===0;
   }
 
   function branch(start,which,to,at) {
     root=start;arm=which;source=$("source").value;
-    $("root").value=root;
+    if(!second)$("root").value=root;
     $("arm").value=arm;
     branchData=board.branches.find(r=>r.root===root&&r.loss===arm);
     rows=decode(branchData);
@@ -405,7 +413,8 @@
     endpoint(to??pick,at);
   }
   function start() {
-    if(board.version!=="gallery-splits-1"||board.torque_pN_nm!==1070||
+    if(second)second.validate(data.driver_sha256);
+    else if(board.version!=="gallery-splits-1"||board.torque_pN_nm!==1070||
       board.driver!==data.driver_sha256||board.formulas[0][3]!==data.mass_mDa||
       board.tags.join()!=="04+,04-,15+,15-,26+,26-,37+,37-"||
       board.visits!==4760||board.distinct!==3864||board.branches.length!==12||
@@ -415,7 +424,7 @@
     stock=window.nanoCarbon(data,scene,board.extra);
     viewer=new scene.Viewer($("wheel"),project);
     viewer.view="face";viewer.reset();
-    for(const name of Object.keys(board.parents))option($("root"),name.slice(-3),name);
+    if(!second)for(const name of Object.keys(board.parents))option($("root"),name.slice(-3),name);
     for(const [name,w] of Object.entries(grades.wheels)){
       if(names.has(w.carbon_sha256)||w.levels.middle.length!==8)throw Error("Incomplete test series");
       names.set(w.carbon_sha256,name);
@@ -430,19 +439,19 @@
         if(name===grades.selected&&(!focus||method==="parent"&&focus[3]!=="parent"))focus=[group.root,group.loss,visit,method];
       }
     }
-    if(!focus||names.size!==21||tickets.size!==17)throw Error("Incomplete test panel");
+    if(!focus||(second?names.size!==tickets.size+1:names.size!==21||tickets.size!==17))throw Error("Incomplete test panel");
     for(let i=0;i<16;i++)option($("launchPosition"),String(i),i);
     $("launchPosition").value="1";
     for(const k of ["launchPosition","launchSign","launchGrid"])$(k).onchange=matchedStart;
-    $("recovered").onclick=()=>{
+    if(!second)$("recovered").onclick=()=>{
       $("launchPosition").value="1";$("launchSign").value="0";matchedStart();
       $("launchPosition").focus({preventScroll:true});
     };
-    $("root").onchange=()=>branch($("root").value,arm);
+    if(!second)$("root").onchange=()=>branch($("root").value,arm);
     $("arm").onchange=()=>branch(root,Number($("arm").value));
-    $("source").onchange=()=>branch(root,arm,route.at(-1),step);
-    $("method").onchange=()=>choices();
-    for(const k of Object.keys(settings))$(k).onclick=()=>{level=k;trials();};
+    $("source").onchange=()=>second?branch(root,arm):branch(root,arm,route.at(-1),step);
+    if(!second)$("method").onchange=()=>choices();
+    if(!second)for(const k of Object.keys(settings))$(k).onclick=()=>{level=k;trials();};
     $("target").onchange=()=>endpoint(Number($("target").value));
     $("seek").oninput=()=>show(Number($("seek").value));
     $("back").onclick=()=>show(step-1);
@@ -467,7 +476,8 @@
     $("lab").hidden=false;
     const match=location.hash.match(/^#(019|032|033|040)-([012])-(\d{1,3})$/);
     const linked=match&&board.branches.find(b=>b.root==="grown-"+match[1]&&b.loss===+match[2]);
-    if(linked&&+match[3]<=linked.rows.length){
+    if(second)second.begin(branch,focus);
+    else if(linked&&+match[3]<=linked.rows.length){
       const n=Number(match[3]);
       branch(linked.root,linked.loss,n||undefined,n?undefined:0);
     } else {

@@ -66,6 +66,24 @@ window.nanoCarbon = function(data, scene, extraCaps=[]) {
       throw Error("Changed split composition");
     return assemble(gone, removed, restored, data.atoms-2-loss);
   }
+  // The first split adds one missing carbon site to the 24 already cut.
+  // It also removes two H. The second split removes another two H.
+  function descendant(absent,cuts,restored,loss) {
+    const start=loss===-1;
+    if(!Array.isArray(absent)||!Array.isArray(cuts)||!Array.isArray(restored)||
+       (start ? cuts.length!==0||restored.length!==0 :
+         ![7,10,14].includes(loss)||![1,2].includes(cuts.length))||
+       (!start&&[...cuts,restored].some(path=>!Array.isArray(path)||path.length<2||path.length>10)))
+      throw Error("Unexpected support exchange");
+    const gone=new Set(absent),removed=cuts.flat();
+    if(gone.size!==absent.length||gone.size!==data.old.length+25+(start?0:loss)||
+       removed.length-restored.length!==(cuts.length===2?loss:0)||
+       new Set(removed).size!==removed.length||new Set(restored).size!==restored.length||
+       [...absent,...restored].some(k=>!Number.isInteger(k)||stock.z[k]!==6)||
+       removed.some(k=>!Number.isInteger(k)||!gone.has(k))||restored.some(k=>gone.has(k)))
+      throw Error("Changed lighter wheel");
+    return assemble(gone,removed,restored,data.atoms-(start?3:5+loss));
+  }
   function assemble(gone, removed, restored, count) {
     const remap = new Int32Array(stock.z.length).fill(-1);
     const e = stock.bonds, open=[], edges=[];
@@ -136,5 +154,5 @@ window.nanoCarbon = function(data, scene, extraCaps=[]) {
   const stock={z:unpack(data.stock.z,Uint8Array), xyz:unpack(data.stock.xyz,Float64Array), bonds:unpack(data.stock.bonds,Uint16Array)};
   const caps=new Map([...data.caps,...extraCaps].map(([a,b,x])=>[a*65536+b,x]));
   const driver=original();
-  return {position, centre, reconstruct, lineage, split, save, driver};
+  return {position, centre, reconstruct, lineage, split, descendant, save, driver};
 };
