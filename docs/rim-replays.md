@@ -2,7 +2,7 @@
 
 [Eight Moves](eight-moves.md) asks a trained policy to design a 16-tooth carbon wheel by filling two covered sites at a time. The wheel’s mass stays fixed. What changes when the designer can see its own earlier decisions? This AtomPile edition lets you play the 120 schedules, reconstruct the paths of eight players and inspect the evidence behind the scores.
 
-The [reader](../src/atompile/rim_replays.py) is available. The commands below require the archive, which will follow the blind decisions, motion trials and direct contact tests.
+[Download Rim Replays](https://huggingface.co/datasets/nicktitterton/atompile/tree/rim-replays) to play all 120 starting wheels and audit the comparison. The verified archive manifest SHA-256 is [`65c82e1ba9fe01c68d4fbb270994ba2808cb99f00410d79a8a9bcd4994a3d0f8`](https://huggingface.co/datasets/nicktitterton/atompile/blob/da5a5f30f3b5a7a3a73fca39f0614e9ab087b7a3/manifest.json).
 
 ## Replay a wheel
 

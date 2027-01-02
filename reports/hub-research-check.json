@@ -1,5 +1,5 @@
 {
-  "registry": "8e2ab1326eb530083721c546addc54299c33dad68e05c46bb2f4a514eb48cba6",
+  "registry": "8a3bb8e8c4f1af7df49700163c3a01addacbcbd1665503c53ec6bfa4154d4697",
   "script": "d4d57dc7ee5b8ac02f70111a7a6fc53bfa4d475bb7517421c0e869a44aa65f37",
   "checks": {
     "robust": {
@@ -1260,6 +1260,16 @@
       "git": 15,
       "lfs": 8,
       "manifest": "c486e141c41a1835d51e38abc9c12ea1c6c297d108025deea9a31493040c6815",
+      "license_file": "LICENSE.md"
+    },
+    "rim-replays": {
+      "archive": "da5a5f30f3b5a7a3a73fca39f0614e9ab087b7a3",
+      "public": "cba87b0aba55cff1e6e17d9f649df9235a930956",
+      "files": 35,
+      "bytes": 24257984,
+      "git": 22,
+      "lfs": 13,
+      "manifest": "65c82e1ba9fe01c68d4fbb270994ba2808cb99f00410d79a8a9bcd4994a3d0f8",
       "license_file": "LICENSE.md"
     }
   }

@@ -49,6 +49,7 @@ SUPPLEMENTS = (
     "cut-permutations",
     "triple-starts",
     "tooth-subsets",
+    "rim-replays",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",

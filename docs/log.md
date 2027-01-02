@@ -7763,3 +7763,7 @@ The Rim Replays archive includes 960 paths and the 7,680 decisions behind them. 
 ## 2027-01-02 · One launch list for six submitted designs per question
 
 The six methods shared the same answer on 11 drawings. We reconstructed every physical choice and all 2,880 coarse scores, including all matched 20 fs differences. Each traversal of the two fine grids will take 1,800,960 launches.
+
+## 2027-01-02 · Rim Replays is public
+
+[Rim Replays](https://huggingface.co/datasets/nicktitterton/atompile/tree/rim-replays) traces every action on 120 starting wheels. We checked the two public revisions without credentials and recovered the full 7,680 turns and all 1,382,400 raw digit scores from the tables.

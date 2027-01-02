@@ -9182,6 +9182,125 @@ def tooth_subsets(folder, reports, record, receipt):
         raise ValueError("Changed Tooth Subsets results or schedules")
 
 
+def rim_replays(folder, reports, record, receipt):
+    files = [
+        "brake-drawings.json",
+        "brake-fit.json",
+        "brake-tasks.json",
+        "cut-loads.json",
+        "eight-coarse.json",
+        "eight-drawings.json",
+        "eight-fields.json",
+        "eight-finals.json",
+        "eight-moves.json",
+        "eight-results.json",
+        "rules-brake-players.json",
+        "rules-cut-loads.json",
+        "rules-eight-moves.json",
+        "rules-five-brake-design.json",
+        "rules-five-loads.json",
+        "tooth-motion.json",
+        "tooth-recipe.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k: digest(reports / k)
+        for k in [
+            "cut-loads.json.gz",
+            "eight-coarse.json.gz",
+            "eight-fields.json.gz",
+            "eight-finals.json.gz",
+            "eight-moves.json.gz",
+            "tooth-motion.json.gz",
+        ]
+    }
+    scripts = rebuild_digests("""
+        atompile.brake_choices
+        atompile.brake_design
+        atompile.brake_finals
+        atompile.brake_players
+        atompile.brake_replay
+        atompile.brake_results
+        atompile.brake_scores
+        atompile.brake_tasks
+        atompile.brake_transfer
+        atompile.cut_loads
+        atompile.cut_prompt
+        atompile.eight_choices
+        atompile.eight_fields
+        atompile.eight_finals
+        atompile.eight_moves
+        atompile.eight_results
+        atompile.five_brakes
+        atompile.five_loads
+        atompile.load_tables
+        atompile.rim_replays
+        atompile.tooth_recipe
+        nanollm.rival.package
+        nanollm.workshop.body_archive
+        nanollm.workshop.brake_archive
+        nanollm.workshop.indexed_archive
+        nanollm.workshop.inspection_archive
+        nanollm.workshop.limit_rows
+    """)
+    proof = read(reports / "rim-replays-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/rim_replay_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/rim-replays.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong rim-replays sources or run identity")
+
+    from atompile import rim_replays as study
+
+    documents = {k: read(paths[v + ".json"]) for k, v in study.PLANS.items()}
+    ids = {k: sources[v + ".json"] for k, v in study.PLANS.items()}
+    study.require(documents, ids)
+    for k in study.RAW:
+        label = "raw" if k == "answers" else "archive"
+        if raw[study.PLANS[k] + ".json.gz"] != documents[k][label]:
+            raise ValueError("Different replay source")
+    trial = documents["results"]
+    if (
+        trial["success"]
+        != study.grade.decision(trial["contrasts"]["local"], trial["contrasts"]["initial"])
+        or any(
+            trial["calls"][m]["launches"] != documents[m]["summary"]["launches"]
+            for m in study.STAGES
+        )
+        or documents["contact"]["recorded"] != 1280 * len(trial["direct"])
+        or documents["contact"]["repeated"] != documents["contact"]["recorded"]
+        or documents["contact"]["reused"] != 1280
+    ):
+        raise ValueError("Different engineering or gameplay budget")
+    if proof != dict(
+        **base, dataset=receipt["sha256"], counts=study.sizes(documents), **study.summary(documents)
+    ):
+        raise ValueError("Different scores or counts")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -9219,6 +9338,7 @@ def index(root, reports):
         "cut-permutations": read(reports / "cut-permutations-dataset.json"),
         "triple-starts": read(reports / "triple-starts-dataset.json"),
         "tooth-subsets": read(reports / "tooth-subsets-dataset.json"),
+        "rim-replays": read(reports / "rim-replays-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -9426,6 +9546,7 @@ def index(root, reports):
     )
     triple_starts(root / "triple-starts", reports, records["triple-starts"], out["triple-starts"])
     tooth_subsets(root / "tooth-subsets", reports, records["tooth-subsets"], out["tooth-subsets"])
+    rim_replays(root / "rim-replays", reports, records["rim-replays"], out["rim-replays"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}
