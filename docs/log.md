@@ -7471,3 +7471,7 @@ Recovered 15,360 decisions from a synthetic four-view ledger in memory. Tests di
 ## 2027-01-02 · Separate Cuts paired scoring
 
 Checked a constant game, a known gain, both reversal types and the resampling interval. The CPU suite passed 59 checks, with seven pending model or simulation results.
+
+## 2027-01-02 · Replay the live example under load
+
+The [worked example](brake-players.md#how-the-two-players-did) has one winner at both settings, pair 00. The designer chose 11, tenth at 20 fs and third across 5 fs and 1.25 fs. The inspector identified the largest opportunity on the first screen. It moved from opening 11 to 9 when we required both finer steps. The Spark repeated all 30,720 launches and a separate reconstruction from the energy and pass records agreed on every opening. This is a demonstration outside the two evaluation panels. The targeted suite passed 174 tests and skipped one optional local snapshot check.

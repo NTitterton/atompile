@@ -264,6 +264,23 @@ We ran the public example above on the Spark and [saved the response](../reports
 
 For this worked example, compare all 16 completions. Test each on the same 128 starts and all five brakes. Rank them twice, first with 20 fs steps, then by mean work credit at 5 fs and 1.25 fs on the intersection of their successful starts. Keep the zero scores for failures. At opening 11 check how much extra credit a different pair could have earned. Show the largest such opportunity over all openings as well. We chose the prompt to demonstrate the reader. This single drawing does not enter the held-out comparison.
 
+### How the two players did
+
+**Pair 00 won at both resolutions.** The team's pair, 11, moved from tenth to third out of 16 even though its own work credit fell. Five of its previous successes dropped out and three other starts came in. A competitor like 32 lost 13 and gained two. A higher rank can reflect what happened to the other gears.
+
+| Grading rule | Starts for 11 out of 128 | Credit for 11 | Rank | Starts for 00 | Credit for 00 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 20 fs | 71 | 0.334395 | 10 | 78 | 0.384761 |
+| Both 5 fs and 1.25 fs | 69 | 0.319615 | 3 | 75 | 0.362813 |
+
+The inspector found the largest opportunity on the 20 fs screen. At opening 11, changing from 11 to 00 raised mean credit there by **0.344471**. With both finer checks the best cut at that opening became 20, worth an extra **0.228717**. Opening 9 had more room to improve, **0.341644** with 00. A cut that works well at the opening the inspector picked can still do worse overall. Pair 20 averaged just 0.297898 across all starts in the fine comparison.
+
+The Spark [recorded all 16 alternatives](../reports/brake-example.json) and repeated the 30,720 launches in reverse order. An independent calculation from the masks and energy sums agreed on every opening. To see the scores without running a model or simulator, use the saved example in a checkout.
+
+```sh
+PYTHONPATH=src python scripts/workshop/play_brakes.py --check reports/brake-example.json --table
+```
+
 ### Try your own two missing teeth
 
 Run the [CPU comparison](../scripts/workshop/play_brakes.py) in the checkout with `PYTHONPATH=src`. For a new simulation, prepare the [indexed fields](indexed-motion.md) once in `runs/indexed-motion` or supply `--fields`. Use `--prediction` for a saved result from `try_brakes.py`. A dash accepts a single JSON response on standard input. Without a model, enter your own cut pair and, optionally, an opening. Each example below is independent.

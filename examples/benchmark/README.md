@@ -366,6 +366,17 @@ PYTHONPATH=src python examples/benchmark/matched_cuts.py designer.jsonl --inspec
 
 Read the [exchange tests](../../docs/matched-cuts.md#check-your-own-submission) for the difference between the other three responses and a random assignment. Leave off `--inspector` to check only the design choices.
 
+### Grade a single drawing
+
+In a checkout with NumPy installed, inspect all 16 choices on the [worked example](../../docs/brake-players.md#how-the-two-players-did). These commands read the saved simulation. Omit `--table` for just the proposal and its grade.
+
+```sh
+export PYTHONPATH=src
+python scripts/workshop/play_brakes.py --check reports/brake-example.json --table
+```
+
+To [run your own wheel](../../docs/brake-players.md#try-your-own-two-missing-teeth), supply a drawing and answer or the response from the [public players](https://huggingface.co/nicktitterton/nanollm/tree/brake-players). Keep custom results separate from the two benchmark panels.
+
 ## Three Neighbors
 
 Predict whether a gear will start without a clearance failure. [The study](../../docs/tooth-grades.md) uses three brake ratings, 16 different backgrounds and 32 adjacent triples. The [example](three_neighbors.py) works with the Python standard library in a research checkout.
