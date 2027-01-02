@@ -127,3 +127,20 @@ The [Rim Replays reader](rim-replays.md#replay-a-wheel) separates the blind sche
 ## Bring another designer
 
 [Submit eight batches](score-rims.md) from a separate player. Use the same starting wheels, answer budget and fine settings as the public comparisons. The new player can submit before the comparison archive is available. Repeated wheels and failed proposals retain their place in the score.
+
+## What did the players build?
+
+The [complete paths](../reports/eight-moves.json) and [raw model scores](../reports/eight-moves.json.gz) were fixed before the new motion tests. The self-play designer changed **1,428 of 1,920 teeth** and produced 120 different wheels, even counting rotations as the same wheel. Letting it see earlier edits changed the final wheel on all 120 drawings compared with selecting the cuts simultaneously. That tells us the two procedures lead to different designs. The motion test determines which are useful.
+
+| Method | Teeth changed | Distinct final wheels | Distinct up to rotation |
+| --- | ---: | ---: | ---: |
+| Self-play | 1,428 | 120 | 120 |
+| Fixed opponent | 1,433 | 120 | 120 |
+| Supervised | 1,436 | 120 | 120 |
+| Frozen GPT-OSS | 1,428 | 120 | 120 |
+| Simultaneous | 1,463 | 120 | 120 |
+| Local | 1,342 | 117 | 107 |
+| Position | 1,461 | 15 | 15 |
+| Constant | 1,448 | 1 | 1 |
+
+The fixed and self-play players agreed on 14 terminal wheels. Across players there were 716 distinct oriented outputs and 6,227 distinct wheels including the initial and intermediate steps. The two GPU traversals matched on all 1,382,400 digit scores for 4,320 inputs. That includes 3,825 distinct prompts. A separate calculation recovered all 7,680 choices and every intermediate wheel.

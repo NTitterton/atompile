@@ -7183,3 +7183,7 @@ A control through the [two-view decoder](outer-pairs.md#freeze-the-designers-ans
 ## 2027-01-02 · Share the same physical trials when two players agree
 
 The [trial selector](outer-pairs.md#measure-shared-gears-once) unions the two sets of submissions and measures only the additional wheels plus a separate control. Tests include agreement of the repeated control, mismatched wheels and a full synthetic replay. The Spark passed 157 checks with eight pending.
+
+## 2027-01-02 · Eight Moves produced 716 distinct final wheels
+
+The [paths and scores](eight-moves.md#what-did-the-players-build) fix all 7,680 decisions. Two GPU passes agreed on 1,382,400 digit scores, and a separate calculation recovered all the edits. The Spark passed 105 checks. The sequential and simultaneous self-play procedures disagreed on all 120 final wheels. Motion grading comes next.
