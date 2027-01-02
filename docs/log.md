@@ -7447,3 +7447,7 @@ Published [Brake Players](https://huggingface.co/nicktitterton/nanollm/tree/brak
 ## 2027-01-02 · Test the attention change on separate sequences
 
 Matched hidden states, selected readouts and gradients to independent sequences with native GPT-OSS attention on CPU. The first 55 checks passed. Kept the shuffles, all 1,920 training examples and the original payoffs unchanged.
+
+## 2027-01-02 · A worked example for the live reader
+
+The published custom prompt returned cuts 11 and opening 11. Bound the exact drawing, both probability vectors and the model manifest before evaluating the 16 options with the indexed contact fields.

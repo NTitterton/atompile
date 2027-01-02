@@ -257,3 +257,9 @@ On the 1,920 practice drawings, changing the cuts could change pass or fail on 7
 [Reversing the cuts](marker-order.md#does-it-follow-the-cut) cost self-play 403 successful starts with all five loads. Only 3 of the 480 physical answers stayed the same. This uses the original drawings and changes just the order of part of the input.
 
 [Separate the two motors](drive-modes.md#which-drive-accounted-for-the-change). Torque accounted for 96 of the 103 extra successful starts at 20 fs. The difference on that motor fell to two at the finer settings.
+
+## Follow one live answer into the simulator
+
+We ran the public example above on the Spark and [saved the response](../reports/brake-example-answer.json) before looking at the physics for this example. The self-play ensemble filled both blanks with 1, giving `1001002311200000`. The inspector selected opening 11 out of the 16 possible openings, numbered 0 to 15. The model assigned the chosen pair 36.01% of its design probability. This is a preference over the 16 alternatives. It does not estimate the chance the gear works.
+
+For this worked example, compare all 16 completions. Test each on the same 128 starts and all five brakes. Rank them twice, first with 20 fs steps, then by mean work credit at 5 fs and 1.25 fs on the intersection of their successful starts. Keep the zero scores for failures. At opening 11 check how much extra credit a different pair could have earned. Show the largest such opportunity over all openings as well. We chose the prompt to demonstrate the reader. This single drawing does not enter the held-out comparison.
