@@ -7159,3 +7159,7 @@ The Spark replayed the published designer and inspector matchups and scored exam
 ## 2027-01-02 · Two policies varied on 118 site pairs and used that context differently
 
 On the 480 random drawings the self-play assignment gained 0.001414 over the other three assignments and stayed within the middle 95% of shuffles. Local triples gained 0.003258. A separate calculation confirmed all 88,320 matrix entries and the 20,000 shuffled totals. The Spark passed 41 checks.
+
+## 2027-01-02 · Play first and then inspect the scores
+
+[Which cuts hold up?](../site/README.md#compare-your-cuts) accepts both kinds of completed answer files. Pick two players and one inspector. See the 16 cut pairs, the eight ways to start at each opening and the five brakes per start. The two offline browser paths checked the 1,127,552 distinct starts against the public archives, matched all 432 pairings with the Python scorer and recovered the geometry and scores from downloads. These results use 20 fs field estimates.

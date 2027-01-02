@@ -91,6 +91,24 @@ python scripts/check_two_cuts_geometry.py --verify
 python scripts/check_gallery_two_cuts.py
 ```
 
+## Compare your cuts
+
+After saving your JSONL, open [Which cuts hold up?](cut-results.html) in a checkout or new gallery build. **This reveals the scores.** Pick the same panel and choose **My cuts** or **My openings**. Files stay in the tab. The results page has no server, and the [blind editor](two-cuts.html) has no access to the scores.
+
+- **Which designer tends to win?** Set A and B to two players. Try self-play against supervised GPT-OSS, or the position rule against the fitted local rule. Each team averages three policies before deciding. The other menu entries let you try a single seed. The short bar counts wins, ties and losses by drawing. Choose **Panel CSV** to save both players' decisions. The file always covers the entire selected panel.
+- **Where do they disagree?** Choose **Different cuts** or sort by the biggest gain on either side. On the random panel, **Same blanks** opens the other three drawings with that pair of tooth positions. Pick any of the 16 tiles to see the atoms, the rank and the successful starts. Exploring a tile leaves the two players’ recorded choices alone.
+- **What went wrong?** Each column in the second grid is one opening. The dot marks the inspector’s choice. Select any column and then one of the eight starts. A cross means the gear missed at least one motion or energy requirement for that brake. The surviving five-load runs have three energy sums. Compare the best cut at this opening with the highest-scoring cut overall.
+- **Recompute a score.** In **128 starts CSV**, sum `credit` and divide by 128,000,000. Each start earns zero or a fraction scaled by one million. In **Panel CSV**, divide each total by `score_divisor`. The opening credit and both losses use `opening_divisor`. The individual load flags come from the [20 fs field estimates](../docs/five-brake-design.md). They do not imply a successful direct contact trial.
+
+The [scored file](../reports/gallery-two-cuts-scores.json) preserves all five pass masks for 8,809 distinct wheels and the three rounded sums for every start passing all five brakes. Repeated drawings reuse the corresponding measurements. The [browser check](../scripts/check_gallery_two_cuts_scores.py) compares all 1,127,552 starts to the raw archives and all 432 player matchups to the public Python scorer.
+
+```sh
+export PYTHONPATH=src
+python -m scripts.workshop.gallery_two_cuts_scores --verify
+python -m pytest -q tests/test_gallery_two_cuts_scores.py
+python -m scripts.check_gallery_two_cuts_scores
+```
+
 ## Choose original files
 
 From **AtomPile** open [Choose original files](../examples/data/inputs.html) in the checkout. Set free space to 2000 GB. All of v1's original files would exceed that budget, even though the 42.85 GB main edition fits easily. Choose **Small sample** to keep the four inputs of the [first local build](../docs/data.md#build-and-verify). Open any source to see individual files and its citation. Save the selection for the command line or download the credits and hashes separately. The guide works offline. [Fetching the originals](../docs/data.md#choose-original-files-by-size) needs access to the relevant upstream hosts.
@@ -273,7 +291,7 @@ python scripts/workshop/gallery_repairs.py validate
 python scripts/gallery_returns.py verify
 python scripts/gallery_mounts.py verify
 python -m pytest -q tests/test_gallery.py tests/test_build_gallery.py \
-    tests/test_gallery_sweep.py tests/test_gallery_two_cuts.py tests/test_gallery_motion.py tests/test_gallery_repairs.py tests/test_gallery_alignment.py tests/test_gallery_deflection.py tests/test_gallery_cuts.py \
+    tests/test_gallery_sweep.py tests/test_gallery_two_cuts.py tests/test_gallery_two_cuts_scores.py tests/test_gallery_motion.py tests/test_gallery_repairs.py tests/test_gallery_alignment.py tests/test_gallery_deflection.py tests/test_gallery_cuts.py \
     tests/test_gallery_returns.py tests/test_gallery_mounts.py tests/test_gallery_pairs.py tests/test_gallery_bridges.py tests/test_gallery_lineages.py tests/test_gallery_splits.py
 ```
 

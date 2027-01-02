@@ -56,6 +56,10 @@ ASSETS = (
     "site/renderer.js",
     "site/teeth.css",
     "site/tooth-camera.js",
+    "site/cut-results.css",
+    "site/cut-results.js",
+    "site/cut-credit.js",
+    "site/cut-trials.js",
     "site/teeth.js",
     "site/carve.js",
     "site/braking.js",
@@ -76,6 +80,7 @@ PAGES = (
     "site/returns.html",
     "site/mounts.html",
     "site/two-cuts.html",
+    "site/cut-results.html",
     "site/cold-loads.html",
     "site/one-sweep.html",
     "site/repairs.html",
@@ -159,6 +164,8 @@ and save the positions, bonds or all 5,120 measurements.
 From AtomBench, open two-cuts.html. Keep one carbon pair on each of two
 teeth or choose an opening to inspect. Save answers before closing. The
 command-line scorer takes full JSONL submissions for one role at a time.
+Once you have played, cut-results.html compares your answer sheet against
+GPT-OSS. Inspect five passes or failures for each start and export the panel.
 Open the other AtomBench exercises under examples/benchmark/.
 models.html compares the original and trained models on nine additional events.
 Go to the draft picker to inspect a repair or download all 2,048 answers for a comparison.

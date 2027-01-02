@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Which cuts hold up? · nanoLLM</title>
+  <meta name="description" content="Compare two gear designers, challenge a starting position and inspect five measured brake tests for each start.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="alignment.css">
+  <link rel="stylesheet" href="teeth.css">
+  <link rel="stylesheet" href="cut-results.css">
+  <script defer src="machines.js"></script>
+  <script defer src="repairs.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="blanks.js"></script>
+  <script defer src="carve.js"></script>
+  <script defer src="tooth-camera.js"></script>
+  <script defer src="cut-trials.js"></script>
+  <script defer src="cut-credit.js"></script>
+  <script defer src="cut-results.js"></script>
+</head>
+<body>
+  <a class="skip" href="#experiment">Skip to results</a>
+  <div hidden>
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="resetIcon" viewBox="0 0 24 24"><path d="m8 10-5 0V5m.3 5A9 9 0 1 1 4 16"/></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 16c-4-.7-6-2-6-4 0-2.6 4.5-5 10-5s10 2.4 10 5-4.5 5-10 5m3-3-3 3 3 3"/><circle cx="12" cy="7" r="2.4" fill="currentColor"/></symbol>
+      <symbol id="mark" viewBox="0 0 36 36">
+        <g fill="currentColor" stroke="none">
+          <circle cx="18" cy="18" r="5.6"/>
+          <circle cx="18" cy="4.8" r="4.1"/><circle cx="18" cy="31.2" r="4.1"/>
+          <circle cx="6.57" cy="11.4" r="4.1"/><circle cx="29.43" cy="11.4" r="4.1"/>
+          <circle cx="6.57" cy="24.6" r="4.1"/><circle cx="29.43" cy="24.6" r="4.1"/>
+        </g>
+        <path d="M18 5v26M6.57 11.4l22.86 13.2M6.57 24.6l22.86-13.2" stroke-width="2.6"/>
+      </symbol>
+    </svg>
+  </div>
+  <header class="page cap">
+    <a href="index.html" class="brand" aria-label="nanoLLM home"><svg aria-hidden="true"><use href="#mark"/></svg>nanoLLM</a>
+    <a href="two-cuts.html" class="return"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg>Blind editor</a>
+  </header>
+  <main class="page" id="experiment">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><i></i>AtomBench · Two Cuts results</p>
+        <h1>Which cuts <em>hold up?</em></h1>
+      </div>
+      <p>Compare two designers on the same gears. This page reveals scores. To play first, <a href="two-cuts.html">pick your cuts in the blind editor</a>.</p>
+    </div>
+    <noscript>This viewer needs JavaScript. <a href="../docs/brake-players.md">Read the results.</a></noscript>
+    <p id="problem" role="alert" hidden></p>
+    <div id="results" hidden>
+      <div class="scoreBar">
+        <div class="switch" role="group" aria-label="Panel">
+          <button id="test" aria-pressed="true">480 random</button>
+          <button id="repeat" aria-pressed="false">120 repeating</button>
+        </div>
+        <div class="imports">
+          <span>Load JSONL</span>
+          <button class="outline" id="readDesign">My cuts</button>
+          <button class="outline" id="readChallenge">My openings</button>
+          <input type="file" hidden id="upload" accept=".jsonl,application/x-ndjson,text/plain">
+          <button id="forget" hidden>Clear mine</button>
+        </div>
+        <button id="scoresCsv" class="outline">Panel CSV <svg aria-hidden="true"><use href="#save"/></svg></button>
+      </div>
+      <p id="message" role="status"></p>
+      <section class="matchup" aria-label="Panel results">
+        <div class="standings">
+          <div class="scoreLine headers" aria-hidden="true">
+            <span>Designer</span><span>Score</span><span>Starts / 128</span><span>Best cuts</span><span>Loss found</span>
+          </div>
+          <div class="scoreLine lineA">
+            <label><span class="badge A">A</span><select id="playerA" aria-label="Designer A"></select></label>
+            <span><small>Score</small><strong id="AScore"></strong></span>
+            <span><small>Starts</small><strong id="AStarts"></strong></span>
+            <span><small>Best</small><strong id="ABest"></strong></span>
+            <span><small>Loss</small><strong id="ALoss"></strong></span>
+          </div>
+          <div class="scoreLine lineB">
+            <label><span class="badge B">B</span><select id="playerB" aria-label="Designer B"></select></label>
+            <span><small>Score</small><strong id="BScore"></strong></span>
+            <span><small>Starts</small><strong id="BStarts"></strong></span>
+            <span><small>Best</small><strong id="BBest"></strong></span>
+            <span><small>Loss</small><strong id="BLoss"></strong></span>
+          </div>
+        </div>
+        <div class="contrast">
+          <div class="gapLine"><span>A minus B</span> <strong id="difference"></strong></div>
+          <div class="balance" aria-hidden="true"><div id="wins"></div><div id="draws"></div><div id="losses"></div></div>
+          <p id="matchVerdict"></p>
+        </div>
+      </section>
+      <div class="referee">
+        <label>Inspector <select id="opponent"></select></label>
+        <p>Score averages useful work per unit of input across 128 starts. The starts column counts those that pass all five brakes. Loss found is how much better another cut could do at the inspector’s opening. <a href="#reading">How scoring works</a></p>
+      </div>
+      <section id="bench" aria-label="Compare one drawing">
+        <div class="scoreBar benchBar">
+          <div class="drawing-jump">
+            <button id="prev" aria-label="Previous drawing"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <select id="jump" aria-label="Drawing"></select>
+            <button id="next" aria-label="Next drawing"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <select id="filter" aria-label="Sort or filter drawings">
+            <option value="all">All drawings</option>
+            <option value="plus">Biggest A gains</option>
+            <option value="minus">Biggest B gains</option>
+            <option value="risk">Largest loss found for A</option>
+            <option value="different">Different cuts</option>
+            <option value="same">Same cuts</option>
+            <option value="better">A wins</option>
+            <option value="worse">B wins</option>
+          </select>
+          <span id="showing"></span>
+          <div id="siblings" aria-label="Other drawings with these two blanks" role="group"></div>
+        </div>
+        <p id="none" hidden>There are no matches here. <button id="restore">Show all drawings</button></p>
+        <div id="worktop">
+          <div class="twins">
+            <div class="physical">
+              <div class="serial"><strong id="drawingId"></strong><span id="carving"></span></div>
+              <figure>
+          <div class="studio">
+            <div id="wheel" class="frame" tabindex="0" role="group" aria-label="3D carbon gear" aria-describedby="help"></div>
+            <div id="sight" aria-hidden="true"><span class="pin x">X</span><span class="pin y">Y</span></div>
+            <div class="row presets">
+              <div class="switch" role="group" aria-label="Camera preset">
+                <button id="face" aria-pressed="true">Wheel</button>
+                <button id="focusX" aria-pressed="false">Tip X</button>
+                <button id="focusY" aria-pressed="false">Tip Y</button>
+                <button id="both" aria-pressed="false">Pair</button>
+                <button id="mesh" aria-pressed="false">Mesh</button>
+              </div>
+            </div>
+            <div class="metric" id="toothScale"></div>
+            <div class="zoomControls row">
+              <button id="out" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+              <button id="in" aria-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              <button id="reset" aria-label="Reset camera"><svg aria-hidden="true"><use href="#resetIcon"/></svg></button>
+            </div>
+          </div>
+          <figcaption>
+            <span id="help"><svg aria-hidden="true"><use href="#orbit"/></svg> Drag or use arrow keys to turn</span>
+            <span id="caption">Nominal mesh before seating</span>
+          </figcaption>
+        </figure>
+              <div class="take">
+                <div class="row downloads">
+          <button id="png"><svg aria-hidden="true"><use href="#save"/></svg> Image</button>
+          <button id="xyz">XYZ</button>
+          <button id="json">JSON</button>
+        </div>
+                <span>Nominal assembly · 13,880 atoms</span>
+              </div>
+              <span class="screenReader" id="notice" role="status"></span>
+            </div>
+            <div class="gridSide">
+              <div class="pickHeading"><h2>Sixteen ways to cut</h2>
+                <select id="metric" aria-label="Measure inside each square">
+                  <option value="score">Mean score</option>
+                  <option value="success">Starts / 128</option>
+                  <option value="open">At this opening</option>
+                </select>
+              </div>
+              <div id="cuts" aria-label="Cut X down the rows and Y across the columns" role="group"></div>
+              <div class="takes">
+                <button id="pickA"><span class="badge A">A</span><span id="valueA"></span></button>
+                <button id="pickB"><span class="badge B">B</span><span id="valueB"></span></button>
+                <button id="best"></button>
+              </div>
+              <p class="selected" aria-live="polite" id="chosen"></p>
+              <p class="aside" id="gridKey">Select any square to preview those cuts. Deeper blue means a higher value in this drawing. The selected cell is black.</p>
+            </div>
+          </div>
+          <div class="detailHead">
+            <h2>Which starts worked?</h2>
+            <button id="trialsCsv" class="outline">128 starts CSV <svg aria-hidden="true"><use href="#save"/></svg></button>
+          </div>
+          <p class="aside">Select an opening. Each square counts passes out of five. A check means all five passed. An arrow shows the driver’s direction. The first four rows use commanded speed, the next four use constant torque.</p>
+          <div id="starts" role="group" aria-label="Sixteen openings. Each has eight starts."></div>
+          <div class="inspectBar">
+            <button id="inspect" class="outline"></button>
+            <button id="expose" class="outline"></button>
+            <span id="lossHere"></span>
+          </div>
+          <section class="loads" aria-labelledby="selectedOpening">
+            <div>
+              <h3 id="selectedOpening"></h3>
+              <p id="poseLabel"></p>
+              <p id="loadText"></p>
+              <button id="rerun" class="outline"></button>
+              <p class="aside">Brake headings give nominal torque in pN nm at target speed. Pick a start to see the energy sums over all five loads.</p>
+            </div>
+            <div class="signals">
+              <div id="loads" role="group" aria-label="Pick a start to inspect the five brake results"></div>
+              <p id="energy" role="status"></p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="reading">
+        <div>
+          <h2>Reading the scores</h2>
+          <p>The two missing tooth tips are <b class="x">X</b> and <b class="y">Y</b>. Answer 12 keeps pair 1 on X and pair 2 on Y. Every answer has the same mass. The wheel image shows the atoms before settling.</p>
+          <p><a href="../examples/benchmark/README.md#two-cuts">Play or score from the command line</a> · <a href="../docs/brake-players.md">Player study</a> · <a href="../docs/five-brake-design.md">Simulation protocol</a></p>
+        </div>
+        <div>
+          <p><strong>One score per drawing.</strong> Each of 128 starts gets zero unless the gear passes motion and energy checks at all five brakes. If it passes, divide uniform-speed work by charged input energy, each summed over the five brakes. Cap the fraction at one. The 128 starts count equally, including failures.</p>
+          <p><strong>One decision per player.</strong> The designer chooses the two cuts. An independent inspector picks one of 16 openings using the unfinished drawing. Compare the designer’s average over that opening’s eight starts to the highest such average of the 16 cuts. That gap is the loss the inspector found.</p>
+          <p><strong>Panel averages.</strong> Higher scores and more successful starts favor the designer. Higher losses favor the inspector. Best cuts counts drawings where a designer matched the best overall score, ties included. Hindsight picks with access to every result.</p>
+        </div>
+        <div>
+          <p><strong>Two questions.</strong> The random panel has four distinct drawing contexts per pair of blank sites. The second tests whether the player can improve a rim with repeating teeth. It has one drawing per pair. Some answers there produce the same wheel.</p>
+          <p><strong>Scope.</strong> The models are GPT-OSS-120B with frozen weights or trained adapters. Each team averages probabilities across three seeds before choosing. Controls also include simple rules. All scores use simulated rigid gears and precomputed torque fields at a 20 fs step. Closer checks can change the result.</p>
+          <p><strong>Bring your answers.</strong> Use a final JSONL file from the blind editor. Your answers stay on this device until you clear them or reload. Once you see these results, future attempts on this panel count as practice.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="page">
+    <a href="index.html">nanoLLM</a>
+    <a href="two-cuts.html">Try Two Cuts <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <p>Adapted from Tom Moore’s <a href="../NOTICE.md">Diamond Machine Parts</a>. Edits © Nick Titterton, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </footer>
+</body>
+</html>

@@ -58,7 +58,7 @@ def test_release(tmp_path, monkeypatch):
         assert z.read("repairs.js") == site.source("site/repairs.js")
         assert b'src="repairs.js"' in z.read("index.html")
         assert b"blob/v1.0.0/docs/trim-exchange.md" in z.read("index.html")
-        assert len(site.PAGES) == 37
+        assert len(site.PAGES) == 38
         assert b'href="returns.html"' in landing and b"released.js" not in landing
         assert b'href="mounts.html"' in landing and b"fixtures.js" not in landing
         assert b"mounts.html" in z.read("START.txt")
@@ -159,6 +159,23 @@ def test_release(tmp_path, monkeypatch):
         assert b"blob/v1.0.0/examples/benchmark/README.md#two-cuts" in exercise
         assert z.read("blanks.js") == site.source("site/blanks.js")
         assert b"carbon.js" not in exercise
+        assert b'href="cut-results.html"' in landing
+        assert b"cut-results.html" in z.read("START.txt")
+        scored = z.read("cut-results.html")
+        assert b'href="two-cuts.html"' in scored
+        assert (
+            scored.index(b"blanks.js")
+            < scored.index(b"carve.js")
+            < scored.index(b"tooth-camera.js")
+            < scored.index(b"cut-trials.js")
+            < scored.index(b"cut-credit.js")
+            < scored.index(b"cut-results.js")
+        )
+        assert b"teeth.js" not in scored
+        assert b"blob/v1.0.0/docs/brake-players.md" in scored
+        for dependency in ("cut-trials.js", "cut-credit.js", "cut-results.js"):
+            assert dependency.encode() not in landing + exercise
+            assert z.read(dependency) == site.source("site/" + dependency)
         assert b"returns.html" in z.read("START.txt")
         returned = z.read("returns.html")
         assert b'src="released.js"' in returned and b'src="returns.js"' in returned
