@@ -32,6 +32,34 @@ Start the driver from rest in reverse at a fixed 81.5 Å spacing and −5.75 Å 
 
 Record the closest approach in each seated run and find the nearest pair by species from the two rotor angles. The follower index in the combined atom list includes the driver atoms. The optional tooth number identifies atoms in the variable part of the tooth decomposition. An atom shared by every cut can still lie at the tip of a tooth. The nearest pair is a diagnostic and cannot by itself establish causation. The rigid model omits heat, flexure and fabrication error.
 
+## No switch in 64 drawings
+
+**None of the 64 backgrounds showed the predicted switch.** At opening 8 every choice already passed. At opening 0 the edit at tooth 9 rescued 14 of the 30 failing backgrounds at 925 pN nm. Editing tooth 1 alone changed no grades. Neither step size changed a grade on any of these comparisons.
+
+| Brake rating in pN nm | At opening 0 both single edits passed | Only the tooth 9 edit passed | Both failed | At opening 8 both passed |
+| ---: | ---: | ---: | ---: | ---: |
+| 920.375 | 34 | 14 | 16 | 64 |
+| 924.075 | 34 | 14 | 16 | 64 |
+| 925 | 34 | 14 | 16 | 64 |
+| 925.925 | 34 | 4 | 26 | 64 |
+| 929.625 | 34 | 0 | 30 | 64 |
+
+The same 14 backgrounds benefited at the first three loads. For them, after the edit the minimum separation ratio at 925 ranged from 0.680462 to 0.680838 across both steps. Raising the brake by 0.1% put ten of the 14 below the 0.68 floor. Only backgrounds 14, 30, 38 and 43 still benefited, using zero-based positions in the [drawing list](../reports/opposite-teeth-plan.json). A 0.5% increase removed every gain.
+
+The closest encounter also moved. Across all 2,560 new launches at opening 0 the nearest follower atom belonged to the variable part of tooth 9 in 1,200 cases and tooth 10 in 1,288. At opening 8, 2,158 of 2,560 nearest follower atoms were shared across all cuts. None belonged to the variable part of tooth 1. At the nominal load every opening 8 clearance ratio was at least 0.69247.
+
+### A pattern in the neighboring cuts
+
+At opening 0, tooth 10 separated the 16 backgrounds where neither single edit worked (cut 0), the 14 where editing tooth 9 helped (cut 1), and the 34 that already passed (cuts 2 and 3). In the middle group at +0.1%, every surviving repair had cut 2 at tooth 8. The following rule reconstructs all 5,120 launch grades on the 64 backgrounds, including the unchanged and double edits.
+
+- At opening 8 predict a pass.
+- At opening 0 predict a pass for cuts 2 and 3 at tooth 10. Predict a failure for cut 0 there.
+- For cut 1 at tooth 10 require cut 0 at tooth 9. Then allow the first three brake settings, and allow 925.925 only with cut 2 at tooth 8.
+
+This is a retrospective observation. Tooth 10 happened to take one value per background, so the data cannot separate the effect of that cut from the other 13 fixed positions. The same limitation applies to tooth 8. Varying all three neighbors within each new background can test the explanation.
+
+[Read the report](../reports/opposite-teeth.json) or [download the closest pairs and motion records](../reports/opposite-teeth.json.gz). The 5,120 new launches and 80 control launches matched their second traversal on the Spark. Each traversal used 1,801,800,000 integration steps. Clearance accounted for all 1,044 failures. All 16 previously measured nominal controls matched exactly. A second calculation checked the signed loads, atom distances, grades, switch counts and all five loads from the raw records.
+
 ## Reproduce the comparison
 
 Use the [research environment](../AGENTS.md#checks) with the checked native kernels. The two passes reverse the submission order and the order within each wheel. Each pass has 5,200 launches. The archived check only needs one set of results.

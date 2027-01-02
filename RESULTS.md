@@ -182,6 +182,8 @@ On the [first four repair questions](docs/neighbor-repairs.md#did-direct-forces-
 
 ## Motion, mounting and load
 
+[Opposite teeth](docs/opposite-teeth.md#no-switch-in-64-drawings) never exchanged roles in 64 new backgrounds. At opening 0, editing tooth 9 helped 14 at the nominal brake, four after a 0.1% increase and none after 0.5%. Opening 8 passed throughout. A three-tooth pattern fits the observed grades retrospectively.
+
 [Requiring 15 passes per start](docs/brake-steps.md#uniform-kept-its-three-start-lead) left Uniform at 79 and Cold at 76. All four additional losses were under torque at the lightest brake. Among 195 earlier disagreements on eight wheels, 53 changed grade twice over four time steps.
 
 [Three steps at three shaft spacings](docs/finer-mount.md#two-more-starts-across-all-nine-settings) gave the split wheel 30 of 32 starts and its parent 28, with 3.29% more credited work per mass. At 0.625 fs alone it led 31 to 30. Two reverse starts on the parent passed, failed and passed again as the step decreased.

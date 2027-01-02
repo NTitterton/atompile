@@ -7083,3 +7083,7 @@ An independent reconstruction on the Spark selected the same 240 games, counted 
 ## 2027-01-02 · Checked the teaching signal down to half a unit of credit
 
 Verified the original training recipe, 18 adapter files, 1,920 tokenized questions and the 240 selected practice rows on the Spark. The synthetic controls reproduced both role gradients, all four branches and saved model reloads. The 44 focused tests passed and three await the measurements. No new fit results yet.
+
+## 2027-01-02 · The predicted switch failed on all 64 drawings
+
+Editing tooth 9 worked on 14 new drawings at opening 0. Every variant passed at opening 8. The Spark replayed all 5,200 direct launches and matched the 16 historical controls. A second calculation checked clearance and individual grades. All 59 tests passed. Three neighboring cuts accounted for every new grade after seeing the outcomes.
