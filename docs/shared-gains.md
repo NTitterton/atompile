@@ -37,6 +37,23 @@ The [runner](../scripts/workshop/shared_gains.py) takes the union of these 11 dr
 
 The [primary score](../src/atompile/shared_gains.py) is the number of edits with zero losses at every setting and at least one common gain across all five. Also report how many improved at both direct steps with or without a common gain. This is a rigid contact test of one simulation setup. Repetition on one host and variation of numerical parameters cannot establish physical reliability.
 
+## Which gains held up?
+
+**None of the 1,536 edits** saved the same launch at all five settings while keeping every previous pass. One improved the count without losses at each setting. The distinction matters when the designer promises a fix for a specific failure.
+
+| Draft | Edit | Passes at 5 fs | Gains / losses | Passes at 1.25 fs | Gains / losses | Gains common to all five |
+| ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 1 | 36 | 105 → 114 | 9 / 0 | 106 → 113 | 8 / 1 | 4, 87, 93, 118 |
+| 2 | 21 | 109 → 109 | 0 / 0 | 109 → 109 | 2 / 2 | None |
+| 24 | 12 | 110 → 113 | 3 / 0 | 111 → 112 | 3 / 2 | 45, 125 |
+| 26 | 39 | 112 → 114 | 2 / 0 | 113 → 113 | 1 / 1 | 63 |
+| 26 | 45 | 112 → 113 | 1 / 0 | 113 → 113 | 1 / 1 | 63 |
+| 28 | 12 | 109 → 112 | 3 / 0 | 109 → 112 | 3 / 0 | None |
+
+Draft 28, edit 12 kept every passing launch and saved 78, 84 and 101 at **both direct steps**. Its three field tests had no common gain. Conversely, draft 1, edit 36 saved launches 4, 87, 93 and 118 in all five tests. Its apparent improvement from 106 to 113 at 1.25 fs hides the loss of launch 116. This edit would be attractive under some other objectives.
+
+The [report](../reports/shared-gains.json) contains the exact gain and loss indices for both direct tests. Both orders of the [raw integrations](../reports/shared-gains.json.gz) agreed on the Spark, with 953,568,000 integration steps per traversal. The 23 overlapping wheel and launch pairs matched the earlier direct checks at both step sizes. An independent count from the original field masks and direct records recovered the same outcome. This is the full search on these 32 drafts under the rule above. It does not rule out improvements on other gears.
+
 ## Reproduce the comparison
 
 Use the [native contact build](../AGENTS.md#checks) and the One Inspection reports. Starting with published files, the following commands regrade the evidence. No GPU is required.

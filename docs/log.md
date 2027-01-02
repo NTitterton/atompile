@@ -7011,3 +7011,7 @@ Both Spark traversals agreed on 364,800 held-out scores. A separate calculation 
 ## 2027-01-02 · A common fine grid for the four teams
 
 [The complete schedule](fine-cuts.md#which-submissions-overlap) preserves all 1,920 submissions. The teams proposed 1,092 distinct wheels. On 52 of 480 drawings they all submitted the same pair. The two traversals will each measure 1,399,040 launches including the control. No test outcomes were used to select the designs.
+
+## 2027-01-02 · One repair preserved every pass at five settings
+
+Of 1,536 edits on the 32 measured drafts, one preserved all working starts and gained at least one everywhere. No edit recovered a common start with this guarantee. Both traversals of the 2,816 direct integrations on the Spark agreed, including 23 prior controls at each step. A separate count from the raw evidence gave the same answer. The 61 focused tests passed.
