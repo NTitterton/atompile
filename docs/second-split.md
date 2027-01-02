@@ -149,6 +149,8 @@ The middle-mass spring winner after evolution, `second-73a70b35822a`, missed rec
 
 The Spark repeated all 221 states, including 13 unloaded references, in the opposite order. An independent check of the [force records](../reports/second-split.json.gz) reproduced the grades, mass and choice. The digest for `FORCES` is `0a8fc7a87b74c0c1d29ee1b1a43854056795bb0439a0df4c116973241e49576c`.
 
+[Two Atoms](two-atoms.md) takes the closest miss into a new repair study and tests all 31 ways to restore a two-carbon connection.
+
 ## Drive one candidate
 
 The [drive test](../scripts/workshop/second_drive.py) checks the force archive, reconstructs the parent’s measurements from [Split Drive](../reports/split-drive.json.gz) and changes only the follower. It keeps the shaft spacing of 80.5 Å, axial offset of −5.75 Å and the same 535 pN nm motor and 1,070 pN nm brake. Feedback acts every 2 ps during the first 84 ps, with a supply limit of 80 eV per interval. It tests 16 positions in both directions. At each start it runs three 672 ps intervals, with 5 fs steps and separately with 1.25 fs steps. Repeat the simulations in reverse order.

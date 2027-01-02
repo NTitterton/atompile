@@ -1,0 +1,30 @@
+# Can two carbons repair the weakest diameter?
+
+Every [Second Split nominee](second-split.md#what-stopped-the-lighter-gears) twisted too far across contacts 2 and 6. The closest wheel, `second-09572b9533b3`, recovered under all eight signed loads. It failed by just 0.087 and 0.063 millidegrees on the two remaining angles. Its pair mass leaves 38.002 Da below our 121,900 Da limit.
+
+Can we use that small allowance to restore a connection inside this one gear? We chose the parent by the published static rule. Its diagnostic motor test was in progress. We counted gaps, checked masses, balance and reverse edits, and froze the [protocol](../configs/two-atoms.json) before computing any new spring estimates, model forecasts or loaded angles.
+
+## Restore a gap or exchange a chain
+
+The **primary test** fills one entire two-carbon gap on the parent’s exposed surface. This adds two carbon atoms and two capping hydrogens, a total of 26.038 Da. There are **31** such gaps. Test all 31. We will count how many of the resulting gears pass every signed load, including recovery, and whether even one can do so.
+
+Three secondary groups each remove one carbon chain and restore a longer one elsewhere. The changes have to be separate, reversible on the new surface, and leave the follower center within 0.05 Å. Exclude wheels measured in Second Split. Keep the teeth, hub and driver unchanged.
+
+| Repair | C added, net | H added, net | Pair mass in Da | Proposed | Accepted |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Restore one gap | 2 | 2 | 121,888.036 | 31 | 31 |
+| Exchange, one extra | 1 | 0 | 121,874.009 | 62 | 41 |
+| Exchange, two extra | 2 | 0 | 121,886.020 | 163 | 123 |
+| Exchange, three extra | 3 | 0 | 121,898.031 | 62 | 48 |
+
+The two ways of adding two carbons differ by one carbon bond and two hydrogens. We also counted exchanges at the original mass during feasibility checks. The registered comparisons use only repairs that add material. A previous spring prediction on a drawing is possible. We keep track of any overlap separately.
+
+## Who chooses a repair?
+
+For each diameter multiply both measured twists of the parent by its stiffness divided by the new stiffness. Rank by the smallest predicted distance from a limit of 20 to 40 millidegrees. Use the best 12 eligible drawings at each mass for the [Eight Signs players](eight-signs.md). The frozen model and the supervised, fixed-opponent and self-play adapters each choose the drawing with the largest minimum forecast, then the largest sum, then the better spring rank. The installation, 1,070 pN nm load and [rules for recovery](split-paths.md#recheck-the-signed-loads) stay fixed.
+
+Freeze all 20 tickets before signed tests. Measure every nominated drawing and the complete set of 31 direct restorations. Different methods can pick the same drawing. For the three exchange groups, a failure by every nominee would leave other possible repairs unresolved.
+
+## What would count as a lighter working pair?
+
+The lightest eight-pass drawing gets one chance at the [Split Drive trial](second-split.md#drive-one-candidate). Break mass ties by largest measured worst margin, then smaller carbon hash. Keep all 32 original starts, three intervals per start, both step sizes and the 80.5 Å spacing. With no eight-pass drawing, there is no motor trial. A working candidate has to pass both tests. The static assay permits atomic relaxation. The separate transmission test uses rigid parts.

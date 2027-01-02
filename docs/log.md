@@ -7403,3 +7403,7 @@ The [Fine Brakes reader](fine-cuts.md#compare-an-individual-start) joins all 1,9
 ## 2027-01-02 · All lighter nominees missed the same two angles
 
 [Second Split](second-split.md#what-stopped-the-lighter-gears) repeated all 221 LAMMPS states in reverse order on the Spark. An independent pass recovered 74 successful signs, 25 misses for excessive angle and five missed returns. Across contacts 2 and 6 every lighter wheel exceeded 40 millidegrees under each sign. All methods missed the eight-load target. The rule sends `second-09572b9533b3` to the motor for a diagnostic of motion alone.
+
+## 2027-01-02 · Thirty-one ways to fill a gap
+
+The closest [Second Split](second-split.md#what-stopped-the-lighter-gears) failure can gain 26.038 Da and remain under the mass target. The [repair study](two-atoms.md) will test all 31 two-carbon restorations and nominees from three groups of uneven exchanges. We know the geometry counts, balance and mass. The original diagnostic drive is in progress. No new stiffness or signed test was used to choose a repair.
