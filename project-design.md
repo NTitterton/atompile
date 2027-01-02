@@ -302,6 +302,8 @@ In [Shuffled Cuts](docs/shuffled-cuts.md), test whether training on independentl
 
 In [Outer Pairs](docs/outer-pairs.md), ask whether displaying the complete neighborhood around each edit improves a learned designer. Check the original advantage on both finer grids first. If it changes by as much as the gain itself, pause this training comparison. Otherwise keep the rewards, optimizer, action set and input lengths matched while changing which neighboring teeth are explicit.
 
+[Decision on the original models](docs/outer-pairs.md#decision-before-training) · The original mean advantage over supervision was 0.001661985. With the same answers at both finer settings it was 0.000255084. This meets the predeclared condition for training both views.
+
 In [Cold Ring](docs/cold-ring.md), treat a completed and published evaluation as training history for a new design search. Exclude all previous orientations, preserve every resulting decision and verify the selected drawings in direct contact calculations. Never score that fit as a new blind entry on its own source panels.
 
 In [Evolving Paths](docs/evolving-paths.md), recompute the editable surface after each chain exchange and insist on changing at least one carbon beyond every original edit. Test whether this freedom improves the worst load at fixed composition. Separate the search that creates the candidates from the GPT-OSS forecasts that choose a finalist. Give every ticket a full load test.

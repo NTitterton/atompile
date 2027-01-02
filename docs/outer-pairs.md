@@ -112,3 +112,9 @@ Use `check --plan "$PLAN" --reference "$REFERENCE" --sha256 "$RESULT"` with the 
 A second implementation constructed [all 4,800 prompts](../reports/outer-inputs.json) from the rim strings and checked the whole text, token sequence and answer positions against the first encoder. Each pair of presentations differed in exactly 32 tokens, from positions 172 and 175 for `00` to 367 and 370 for `33`. Over all 2,400 drawings the changes cover 76,800 positions. Both views retain all 16 action labels, openings and original triples. This check uses no new training or test measurements.
 
 Use `TOKENS=c8ac5d2b82d528ae0aa228bdce508506d38bf4b26d9a469cf753511b663fac15` with [the 480 new drawings](reward-steps.md#which-drawings-are-new).
+
+## Decision before training
+
+The original mean advantage over supervision was 0.001661985. With the same answers at both finer settings it was 0.000255084. This meets the predeclared condition for training both views.
+
+Use the [published secondary test](../reports/fine-cuts.json) with SHA-256 `7adb738c3a446ab77e0ebe1247c85bc720976392865b7ee600e5c53777dff930`. On a shared denominator of 122,880,000,000, the original numerator is 2 × 102,112,363 and the new numerator is 31,344,691. The absolute movement is 172,880,035. The allowed range for the new numerator is strictly between zero and 408,449,452. This rule controls which experiment to run. It cannot establish a gain for either new presentation.

@@ -7335,3 +7335,7 @@ The Spark reproduced [1,263,360 tokens](shuffled-cuts.md#recover-the-questions-a
 ## 2027-01-02 · Most of the original advantage disappeared on the same answers
 
 The [joint test](fine-cuts.md#does-the-advantage-survive) found a difference of nine successful starts and +0.000255 in work credit. Of 234 different answers, 107 switched winners. Both 1,399,040-launch traversals matched. Independently verified scores, start changes and all 20,000 draws for each comparison. All 60 tests passed.
+
+## 2027-01-02 · Check the original advantage before any new training
+
+The original mean advantage over supervision was 0.001661985. With the same answers at both finer settings it was 0.000255084. This meets the predeclared condition for training both views. The absolute change in the numerator was 172,880,035 against an allowance strictly below 204,224,726 on a common denominator.
