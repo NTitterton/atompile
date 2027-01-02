@@ -239,6 +239,8 @@ Use one JSON object per drawing in any order. For Inspect Design give `id` such 
 
 ## Eight Moves
 
+[Replay all eight moves](../../site/README.md#replay-eight-moves) to inspect answers and grades. Finish your blind attempts before opening the viewer.
+
 Design a complete rim in [eight rounds](../../docs/eight-moves.md). Use a fresh terminal in the checkout. This [Python example](eight_moves.py) needs the standard library and the project source. The only report it opens is the starting set.
 
 ```sh

@@ -58,7 +58,7 @@ def test_release(tmp_path, monkeypatch):
         assert z.read("repairs.js") == site.source("site/repairs.js")
         assert b'src="repairs.js"' in z.read("index.html")
         assert b"blob/v1.0.0/docs/trim-exchange.md" in z.read("index.html")
-        assert len(site.PAGES) == 39
+        assert len(site.PAGES) == 40
         assert b'href="returns.html"' in landing and b"released.js" not in landing
         assert b'href="mounts.html"' in landing and b"fixtures.js" not in landing
         assert b"mounts.html" in z.read("START.txt")
@@ -176,6 +176,29 @@ def test_release(tmp_path, monkeypatch):
             < scored.index(b"cut-results.js")
         )
         assert b"teeth.js" not in scored
+        assert b'href="eight-moves.html"' in landing
+        assert b'href="eight-moves.html"' in scored
+        assert b"eight-moves.html" in z.read("START.txt")
+        whole = z.read("eight-moves.html")
+        assert b'href="cut-results.html"' in whole
+        assert (
+            whole.index(b"blanks.js")
+            < whole.index(b"carve.js")
+            < whole.index(b"tooth-camera.js")
+            < whole.index(b"eight-records.js")
+            < whole.index(b"eight-frames.js")
+            < whole.index(b"eight-moves.js")
+        )
+        assert b"teeth.js" not in whole and b"cut-trials.js" not in whole
+        assert b"blob/v1.0.0/docs/eight-moves.md" in whole
+        for component in (
+            "eight-records.js",
+            "eight-frames.js",
+            "eight-moves.js",
+            "eight-moves.css",
+        ):
+            assert component.encode() not in landing + exercise + scored
+            assert z.read(component) == site.source("site/" + component)
         assert b'href="brake-example.html"' in landing
         assert b'href="brake-example.html"' in scored
         assert b"brake-example.html" in z.read("START.txt")

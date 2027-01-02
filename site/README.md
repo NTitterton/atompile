@@ -157,6 +157,25 @@ python -m pytest -q tests/test_gallery_rim_order.py
 python -m scripts.check_gallery_rim_order
 ```
 
+## Replay eight moves
+
+Open [Eight Moves](eight-moves.html) in a checkout or a recent gallery build. Start on wheel 000. **Self-play** and **Independent moves** use the very same trained designers. The first pair of cuts should match. Then follow what changes when you let the model see its own edits.
+
+1. Use **A** and **B** to select those two players. Step through the eight pairs. The independent player always sees the initial shape with the current pair of teeth covered. Both players install their choices on the evolving gear. Neither gets to see a simulator score between turns.
+2. Select a move to see the two cuts, the visible drawing and the gear at that step. Switch among A, B and Start. **Tip X** and **Tip Y** zoom in on the current teeth. The line chart shows a quick 20 fs estimate at each stage. A step can be unchanged if the player keeps the original pair.
+3. Check the finish on two finer time grids. Each of 128 starting states must pass five brakes on both grids to earn any credit. Select a column to inspect an opening. The 3D gear and XYZ file show the nominal geometry at that opening before seating. Each colored tile reports the outcome of ten simulations.
+4. Select a player in the table to compare it against B. The map shows all 120 paired differences. Each row starts on a different pair in each column’s schedule. A single drawing can be a win even when the average is lower.
+5. **Wheel CSV** gives all nine frames for eight designers. Divide `coarse_credit` by `coarse_divisor`. The finer score is saved only for the initial and final frames. **All scores** gives 1,080 rows with the original and eight final outcomes for every starting rim. Divide `joint_credit` by `divisor`. The `mask-` prefix preserves leading zeros. The least significant bit represents start 0. A rejected wheel has `balanced=0` and zero credit.
+
+The [export receipt](../reports/gallery-eight-moves.json) links each score to the [study](../docs/eight-moves.md). The [offline check](../scripts/check_gallery_eight_moves.py) reconstructs the questions from [the standard Python example](../examples/benchmark/eight_moves.py) and checks every frame in two renderers. In a source checkout with browser tests installed, run
+
+```sh
+export PYTHONPATH=src
+python -m scripts.workshop.gallery_eight_moves --verify --result 1bab70de98041ee2fab99215cc6cc8f27f03acf5edb77424a4ac3bf3b9e51689
+python -m pytest -q tests/test_gallery_eight_moves.py
+python -m scripts.check_gallery_eight_moves
+```
+
 ## Choose original files
 
 From **AtomPile** open [Choose original files](../examples/data/inputs.html) in the checkout. Set free space to 2000 GB. All of v1's original files would exceed that budget, even though the 42.85 GB main edition fits easily. Choose **Small sample** to keep the four inputs of the [first local build](../docs/data.md#build-and-verify). Open any source to see individual files and its citation. Save the selection for the command line or download the credits and hashes separately. The guide works offline. [Fetching the originals](../docs/data.md#choose-original-files-by-size) needs access to the relevant upstream hosts.
@@ -339,7 +358,7 @@ python scripts/workshop/gallery_repairs.py validate
 python scripts/gallery_returns.py verify
 python scripts/gallery_mounts.py verify
 python -m pytest -q tests/test_gallery.py tests/test_build_gallery.py \
-    tests/test_gallery_sweep.py tests/test_gallery_two_cuts.py tests/test_gallery_two_cuts_scores.py tests/test_gallery_motion.py tests/test_gallery_repairs.py tests/test_gallery_alignment.py tests/test_gallery_deflection.py tests/test_gallery_cuts.py \
+    tests/test_gallery_sweep.py tests/test_gallery_two_cuts.py tests/test_gallery_two_cuts_scores.py tests/test_gallery_eight_moves.py tests/test_gallery_motion.py tests/test_gallery_repairs.py tests/test_gallery_alignment.py tests/test_gallery_deflection.py tests/test_gallery_cuts.py \
     tests/test_gallery_returns.py tests/test_gallery_mounts.py tests/test_gallery_pairs.py tests/test_gallery_bridges.py tests/test_gallery_lineages.py tests/test_gallery_splits.py
 ```
 

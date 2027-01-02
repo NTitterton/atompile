@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Eight Moves · nanoLLM</title>
+  <meta name="description" content="Replay eight blind edits to a carbon gear, compare designers and inspect the same 128 starting conditions on two finer time grids.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="alignment.css">
+  <link rel="stylesheet" href="teeth.css">
+  <link rel="stylesheet" href="eight-moves.css">
+  <script defer src="machines.js"></script>
+  <script defer src="repairs.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="blanks.js"></script>
+  <script defer src="carve.js"></script>
+  <script defer src="tooth-camera.js"></script>
+  <script defer src="eight-records.js"></script>
+  <script defer src="eight-frames.js"></script>
+  <script defer src="eight-moves.js"></script>
+</head>
+<body>
+  <a class="skip" href="#experiment">Skip to results</a>
+  <div hidden>
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="resetIcon" viewBox="0 0 24 24"><path d="m8 10-5 0V5m.3 5A9 9 0 1 1 4 16"/></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24"><path d="M8 16c-4-.7-6-2-6-4 0-2.6 4.5-5 10-5s10 2.4 10 5-4.5 5-10 5m3-3-3 3 3 3"/><circle cx="12" cy="7" r="2.4" fill="currentColor"/></symbol>
+      <symbol id="mark" viewBox="0 0 36 36">
+        <g fill="currentColor" stroke="none">
+          <circle cx="18" cy="18" r="5.6"/>
+          <circle cx="18" cy="4.8" r="4.1"/><circle cx="18" cy="31.2" r="4.1"/>
+          <circle cx="6.57" cy="11.4" r="4.1"/><circle cx="29.43" cy="11.4" r="4.1"/>
+          <circle cx="6.57" cy="24.6" r="4.1"/><circle cx="29.43" cy="24.6" r="4.1"/>
+        </g>
+        <path d="M18 5v26M6.57 11.4l22.86 13.2M6.57 24.6l22.86-13.2" stroke-width="2.6"/>
+      </symbol>
+    </svg>
+  </div>
+  <header class="page cap">
+    <a href="index.html" class="brand" aria-label="nanoLLM home"><svg aria-hidden="true"><use href="#mark"/></svg>nanoLLM</a>
+    <a href="two-cuts.html" class="return"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg>Blind editor</a>
+  </header>
+  <main class="page" id="experiment">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><i></i>AtomBench · Gear design</p>
+        <h1>Eight <em>moves</em></h1>
+      </div>
+      <p>Two teeth at a time, design an entire carbon rim. Each player gets the same eight pairs of sites. Nobody sees a score until the wheel is complete.</p>
+    </div>
+    <noscript>Enable JavaScript to replay the edits. <a href="../docs/eight-moves.md">Read the protocol</a>.</noscript>
+    <p id="problem" role="alert" hidden></p>
+    <div id="workshop" hidden>
+      <div class="controlStrip">
+        <div class="drawing-jump">
+          <button id="back" aria-label="Previous starting wheel"><svg aria-hidden="true" class="prev"><use href="#arrow"/></svg></button>
+          <select id="jump" aria-label="Starting wheel"></select>
+          <button id="forward" aria-label="Next starting wheel"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <label class="player"><span class="badge a">A</span><select id="a" aria-label="Designer A"></select></label>
+        <label class="player"><span class="badge b">B</span><select id="b" aria-label="Designer B"></select></label>
+        <a class="allLink" href="#all">All 120 wheels <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <section class="work" id="moves" aria-label="Recorded edit sequence">
+        <div class="physical">
+          <figure>
+          <div class="studio">
+            <div id="wheel" class="frame" tabindex="0" role="group" aria-label="3D carbon gear at this move" aria-describedby="help"></div>
+            <div id="sight" aria-hidden="true"><span class="pin x">X</span><span class="pin y">Y</span></div>
+            <div class="row presets">
+              <div class="switch" role="group" aria-label="Camera preset">
+                <button id="face" aria-pressed="true">Wheel</button>
+                <button id="focusX" aria-pressed="false">Tip X</button>
+                <button id="focusY" aria-pressed="false">Tip Y</button>
+                <button id="both" aria-pressed="false">Pair</button>
+                <button id="mesh" aria-pressed="false">Mesh</button>
+              </div>
+            </div>
+            <div class="metric" id="toothScale"></div>
+            <div class="zoomControls row">
+              <button id="out" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+              <button id="in" aria-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+              <button id="reset" aria-label="Reset camera"><svg aria-hidden="true"><use href="#resetIcon"/></svg></button>
+            </div>
+          </div>
+          <figcaption>
+            <span id="help"><svg aria-hidden="true"><use href="#orbit"/></svg> Drag or use arrow keys to turn</span>
+            <span id="caption">Nominal mesh before seating</span>
+          </figcaption>
+        </figure>
+          <div class="toolLine">
+            <div class="switch" role="group" aria-label="Which gear to show">
+              <button id="showA" aria-pressed="true">A</button>
+              <button id="showB" aria-pressed="false">B</button>
+              <button id="showBefore" aria-pressed="false">Start</button>
+            </div>
+            <div class="row downloads">
+              <button id="png"><svg aria-hidden="true"><use href="#save"/></svg> Image</button>
+              <button id="xyz">XYZ</button>
+              <button id="json">JSON</button>
+            </div>
+          </div>
+          <p class="small" id="notice"></p>
+        </div>
+        <div class="history">
+          <div class="heading">
+            <h2 id="move"></h2>
+            <div class="stepper">
+              <button id="prev" aria-label="Previous move"><svg class="prev" aria-hidden="true"><use href="#arrow"/></svg></button>
+              <button id="next" aria-label="Next move"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            </div>
+          </div>
+          <div id="timeline" role="group" aria-label="Move number"></div>
+          <p id="explain" aria-live="polite"></p>
+          <div id="rims">
+            <div id="numbers" class="band"></div>
+            <button class="band" id="beltA"></button>
+            <button class="band" id="beltB"></button>
+          </div>
+          <div class="key"><span><i class="toothX"></i>Site X</span><span><i class="toothY"></i>Site Y</span><span><i class="altered"></i>Changed from start</span></div>
+          <div class="plotTitle"><h3>Score along the path</h3><span>20 fs screen</span></div>
+          <div id="readout" class="scores"></div>
+          <div id="plot" aria-hidden="true"></div>
+          <div id="graphSteps" class="graphAxis" aria-label="Move on graph"></div>
+          <p class="small">This quick test is approximate. A failed start earns zero. <a href="#final">Check the finish on two finer grids.</a></p>
+        </div>
+      </section>
+      <section id="final" class="break">
+        <div class="sectionLead">
+          <div>
+            <p class="eyebrow"><i></i>5 fs and 1.25 fs · Same 128 starts</p>
+            <h2>How did they finish?</h2>
+          </div>
+          <div class="side">
+            <p id="outcome"></p>
+            <button class="save" id="trace">Wheel CSV <svg aria-hidden="true"><use href="#save"/></svg></button>
+          </div>
+        </div>
+        <div class="finish">
+          <div id="board"></div>
+          <div class="starts">
+            <div id="openings" role="group" aria-label="Choose an opening to view in 3D"></div>
+            <div class="key" id="legend"></div>
+            <p id="selected" aria-live="polite"></p><button id="toGear">View this opening on the gear <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <p class="small" id="finishHelp">Each tile represents one start. All five loads must pass at both time steps. The upper four rows use prescribed speed and the lower four use torque. Each group starts rolling forward, rolling in reverse, at rest forward and at rest in reverse. Edits count teeth that differ from the original.</p>
+      </section>
+      <section id="all" class="break">
+        <div class="sectionLead">
+          <div>
+            <p class="eyebrow"><i></i>Paired comparison</p>
+            <h2>All 120 starting wheels</h2>
+          </div>
+          <div class="side">
+            <p id="summary" aria-live="polite"></p>
+            <button class="save" id="sheet">All scores <svg aria-hidden="true"><use href="#save"/></svg></button>
+          </div>
+        </div>
+        <div class="whole">
+          <div class="tableHolder" id="ranking"></div>
+          <div class="chart">
+            <div class="plotTitle"><h3 id="gap"></h3><span>Final score · A minus B</span></div>
+            <div id="map" role="group" aria-label="Pick a starting wheel by edit schedule"></div>
+            <p class="small" id="mapCaption"></p>
+            <div class="key" id="colorLegend">
+              <span><i class="kind a"></i>A higher</span><span><i class="kind b"></i>B higher</span><span><i class="kind none"></i>Same score</span>
+            </div>
+            <div id="shortcuts"></div>
+          </div>
+        </div>
+        <p class="small">The table gives mean score, mean passing starts and number of distinct final rims. Select a row to change player A. In the map, each column groups the 16 sites into eight pairs. Each row starts on a different pair with a fresh wheel. Darker colors mean larger gaps.</p>
+      </section>
+      <section id="method" class="break">
+        <div><h2>Reading the scores</h2><p id="primary"></p><p id="shortlist"></p></div>
+        <div><p>The score measures useful work per unit of input, averaged over all starts. Higher is better. The chart above uses a 20 fs time step. The final scores use the same 128 starts at 5 and 1.25 fs and count only starts passing all ten tests. A failed balance check gives zero credit.</p>
+          <p id="definitions"></p>
+          <p>Views and exported atoms show the original placement before seating. Each pair has mass 115,570.736 Da. These results come from simulations of rigid parts. <a href="../docs/eight-moves.md">Read the method</a> or <a href="cut-results.html">compare single edits</a>.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="page">
+    <a href="index.html">nanoLLM</a>
+    <a href="cut-results.html">Two Cuts results <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <p>Adapted from Tom Moore’s <a href="../NOTICE.md">Diamond Machine Parts</a>. Edits © Nick Titterton, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </footer>
+</body>
+</html>

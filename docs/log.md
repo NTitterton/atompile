@@ -7523,3 +7523,7 @@ We fixed [all 384 poses](flexible-finals.md#which-teeth-enter-this-test) before 
 ## 2027-01-02 · Run a benchmark from answer files to a checked score
 
 [The two example entries](score-rims.md#check-against-two-known-submissions) cover both measurement reuse and a fresh simulation. The Spark repeated all 2,560 required launches. Both three-file handoffs verified in clean directories and a changed copy failed. The independent count matched all 18 paired intervals.
+
+## 2027-01-02 · Eight Moves in the gallery
+
+[Replay the eight moves](../site/README.md#replay-eight-moves) on any of 120 wheels. Compare the design that sees its previous choices with the one that sees the initial wheel on every turn. Both offline renderers checked 8,640 frames against the Python example, including the starting wheels. The archive keeps 20 fs motion estimates separate from the results at 5 and 1.25 fs.
