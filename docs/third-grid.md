@@ -30,3 +30,33 @@ Record the eight possible pass patterns from 000 to 111 in order of decreasing s
 4. Restrict the comparison to starts passing all fifteen trials on both wheels. At each step size, divide total useful work at uniform speed by total charged supply across these starts and all five brakes. Improve this ratio at all three step sizes, using unrounded direct measurements. With no starts in common the drawing cannot qualify.
 
 Report the gains and losses of individual starts and the work breakdown by drive and brake. The three calculations use the same contact law and rigid gears. Agreement can strengthen a choice under this model. It cannot establish convergence or flexible operation.
+
+## Reproduce the comparison
+
+Set up the original contact kernels from [the checkout](../AGENTS.md#checks). The [control](../src/nanollm/workshop/third_grid.py) traced all 1,280 original Uniform launches, including failures. It reproduced the raw results for a prescribed-speed start at 5 fs and a torque start at 1.25 fs in separate new integrations. These checks run before selecting any candidate.
+
+```sh
+export PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+tool=scripts/workshop/third_grid.py
+python "$tool" control
+```
+
+For a fresh plan, supply the SHA-256 digests of `reports/brake-finals.json`, `reports/eight-finals.json` and `reports/brake-steps.json` as `TWO`, `EIGHT` and `STEPS` respectively. Save the plan before starting any new launch.
+
+```sh
+for phase in plan review
+do
+    python "$tool" "$phase" --two "$TWO" --eight "$EIGHT" --steps "$STEPS" || exit 1
+done
+```
+
+Set `PLAN` to the digest of `reports/third-grid-plan.json`. For a new run start with empty output paths and the following commands. A repeat on the same Spark checks order and reproducibility on that machine.
+
+```sh
+for phase in measure repeat record verify
+do
+    python "$tool" "$phase" --plan "$PLAN" --workers 10 || exit 1
+done
+```
+
+With a published result, use `python "$tool" check --plan "$PLAN"` to recalculate the grades from the saved observations. In each new row the key contains the drawing, start index, load index and step. The prior launches remain in their original files. The [scorer](../src/atompile/third_grid.py) rejects a missing cell or a duplicated launch.

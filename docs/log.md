@@ -6999,3 +6999,7 @@ The offline camera accepts the exercise name when exporting PNG files. Both rend
 ## 2027-01-01 · A third grid before evaluating the designs
 
 [Third Grid](third-grid.md) will retain all engineering nominations from the two five-brake exercises. Check all 128 starts, use existing direct trials once and fill the entire 1 fs panel. The primary comparison is the single learned proposal against Uniform. The acceptance rule requires work and coverage gains on top of the original direct test. The rule is fixed before the held-out responses have been simulated.
+
+## 2027-01-02 · Check the control before considering any new finalist
+
+[Third Grid](third-grid.md#reproduce-the-comparison) recovered the 1,280 Uniform records under the original protocol. Two additional Spark integrations reproduced both drive types exactly. Of 41 focused tests, 39 passed and two still need earlier studies to finish. The final 1 fs plan must wait for the direct nominations.
