@@ -43,3 +43,9 @@ done
 For a fresh run with empty report paths, use `plan` before `confirm` and `record` before `verify`. The simulation can resume after `--limit` new wheels. Finish the first traversal before starting the second.
 
 To replay the comparison from the public reports, set `RESULT` to the SHA-256 of `reports/marker-refinement.json` and run `python "$tool" check --plan "$PLAN" --sha256 "$RESULT"`. This needs neither a model nor the simulation directories. Read the rows of `against.ordinary.transitions` as the old outcomes and the columns as the new outcomes. Both axes count losses, ties and wins for Separate in that order.
+
+## How much work do the decisions share?
+
+The [frozen roster](../reports/marker-refinement-plan.json) contains 1,406 distinct answers for 2,880 decisions. All six chose the same wheel on 11 drawings. There were two distinct choices on 143 drawings, three on 211, four on 99 and five on 16. Adding the control yields 1,800,960 launches per traversal.
+
+Separate agreed with Ordinary 83 times, with Fixed 419 times, with Supervised 312 times, with its Reversed version 330 times and with Local 121 times. We checked these counts from the original submissions and rebuilt the coarse scores of all six methods from the recorded per-start work.

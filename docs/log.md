@@ -7759,3 +7759,7 @@ The planner recovered the same 480 coarse differences. Tests check marker identi
 ## 2027-01-02 · Eight moves per rim with every change recorded
 
 The Rim Replays archive includes 960 paths and the 7,680 decisions behind them. We checked all 1,382,400 digit scores and replayed the scores from the physical records. All 83 checks passed on the Spark.
+
+## 2027-01-02 · One launch list for six submitted designs per question
+
+The six methods shared the same answer on 11 drawings. We reconstructed every physical choice and all 2,880 coarse scores, including all matched 20 fs differences. Each traversal of the two fine grids will take 1,800,960 launches.
