@@ -23,3 +23,38 @@ To pool several lists, line up the **physical** answers and add the rounded prob
 The primary comparison is the self-play designer at sixteen looks against the mean performance of the sixteen individual choices. Use mean work credit at 20 fs on the [existing 480 drawings](shuffled-cuts.md). Every failed start still earns zero. Compare the two methods on each drawing. For a sensitivity interval take 20,000 paired resamples of four drawings within each of 120 pairs of sites. Require a positive mean and positive lower endpoint. We will also measure the inspector against one common design per drawing, the sixteen-look self-play answer.
 
 **The pooled method costs sixteen times as many prompts.** It may be worthwhile for selecting a gear before expensive direct tests. This test cannot establish improved training, performance on new gears or robustness at shorter steps. The sixteen assignments are balanced over individual pairs. They cover only a tiny fraction of all complete lists.
+
+## Check the prompts and the scores
+
+Use the [compact inference setup](compact-cuts.md#reproduce-the-inference-comparison) and the same checkpoint and player directories. The [encoder](../src/nanollm/workshop/partner_choices.py) separately checks every prefix, both possible next digits and each marker as the first option. A second path moves only the three fields specifying the cut and its neighborhoods in the original shuffled tokens. Reconstruct the lists from the text in both directions. The two endpoints of the assignment schedule must reproduce the existing token records exactly.
+
+```sh
+export PYTHONPATH=src
+tool=scripts/workshop/partner_choices.py
+python "$tool" rebuild --checkpoints "$CHECKPOINTS"
+```
+
+For a fresh run, use `tokens` before `rebuild` in a checkout with no pairing receipt. The token check can run before the compact readout. The [choice reader](../src/atompile/partner_choices.py) requires the complete, successful reversal check before starting inference.
+
+The four new groups hold assignments 1–4, 5–8, 9–12 and 13–14. Each prompt contains 16 offers. Reuse the same 240-drawing halves, microbatches of four and final batches of sixteen. Use an unused directory for `NEW`. A new recording needs `record` before `verify` with unused report paths.
+
+```sh
+inputs=$(sha256sum reports/partner-inputs.json | cut -d' ' -f1)
+ref=$(sha256sum reports/compact-choices.json | cut -d' ' -f1)
+read_partners() {
+    python "$tool" "$@" --inputs "$inputs" --reference "$ref" \
+        --checkpoints "$CHECKPOINTS" --models "$PLAYERS" --output "$NEW"
+}
+read_partners preflight || exit 1
+for n in 0 1 2 3
+do
+    read_partners predict --band "$n" || exit 1
+done
+for n in 3 2 1 0
+do
+    read_partners repeat --band "$n" || exit 1
+done
+read_partners verify
+```
+
+After recording, `python scripts/workshop/partner_choices.py check --sha256 "$DECISIONS"` checks the two traversals, the previous two assignments, and the pooled answers on a CPU. Use the SHA-256 of `reports/partner-choices.json` as `DECISIONS`.

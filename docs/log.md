@@ -7863,3 +7863,7 @@ The [Close Carbons reader](close-carbons.md#reproduce-the-comparison) checked th
 ## 2027-01-02 · Two offers share one line of the prompt
 
 We will [change the opening beside each cut](partners.md) if Compact Cuts reproduces every score and both hidden state digests under reversal. The sixteen assignments cover every cut and opening pairing. Pooling the decisions spends sixteen prompts for each one used by the single-list designer. No training is planned for this comparison.
+
+## 2027-01-02 · Both earlier partner assignments matched the tokenizer
+
+[The new reader](partners.md#check-the-prompts-and-the-scores) matched the first and last presentations on all 480 drawings. The pilot changed the three fields describing the cut and kept every other token fixed. The Spark passed 70 tests with three awaiting future results. The readout still depends on the full reversal check.
