@@ -106,3 +106,5 @@ The [Rim Survey extension](rim-survey.md#which-search-results-earn-a-third-time-
 ## Which launches remain?
 
 Five distinct drawings made the [final list](../reports/third-grid-plan.json). The two earlier panels agreed on 81 passing starts for Uniform, 73 for Learned, 80 for Search, 80 for whole-rim self-play and 75 for the local rule. We recovered 421 matching 1 fs launches on Uniform. The remaining 2,779 launches complete all five loads on all 128 starts for all five candidates. We will run each missing launch twice in opposite orders and require the same trajectory summary.
+
+In the [separate load test](flexible-finals.md#could-the-flexible-model-hold-the-same-poses), Search retained all 32 usable Uniform poses, while the learned two-cut wheel retained 30 and the complete self-play rim retained 29.

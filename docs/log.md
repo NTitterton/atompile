@@ -7735,3 +7735,7 @@ We recovered all nine public configurations of [Triple Starts](https://huggingfa
 ## 2027-01-02 · A complete archive for six simultaneous edits
 
 The reader replays every order for the four finalists across both fine fields. It recovers gains and losses separately, including the removal that gains eight starts and drops six. The package passed its local archive checks on the Spark.
+
+## 2027-01-02 · A small torque gain cost two usable poses
+
+The learned two-cut wheel lost two positions and lowered its matched error by 1.35 pN nm. The four new LAMMPS comparisons replayed exactly, including the one missing endpoint. The tests and independent reconstruction kept failed and unresolved cases visible.

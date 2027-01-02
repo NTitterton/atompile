@@ -150,3 +150,5 @@ The [measurement report](../reports/mesh-contact.json) and [case records](../rep
 The [scores](../reports/loaded-mesh.json) keep each unusable case, including overlapping flags, and provide the common-pose comparison by direction, pitch and position within a pitch. The raw records preserve the original rigid seats even where relaxation failed.
 
 The [finalist study](flexible-finals.md) reuses a balanced subset of 128 requests. [Held Shapes](held-shapes.md#follow-an-older-pose) shows how to match each measurement back to its original state in this archive.
+
+The [four additional finalists](flexible-finals.md#could-the-flexible-model-hold-the-same-poses) shared 29 usable signed positions with the original two wheels on the smaller panel. The learned two-cut drawing lost two of Uniform’s 32 usable positions.

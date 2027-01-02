@@ -216,6 +216,8 @@ On the [first four repair questions](docs/neighbor-repairs.md#did-direct-forces-
 
 ## Motion, mounting and load
 
+**The learned two-cut gear held 30 of Uniform’s 32 usable stationary poses.** [Allowing the atoms to move](docs/flexible-finals.md#could-the-flexible-model-hold-the-same-poses) reduced its matched RMS torque error to 133.18 pN nm against Uniform’s 134.53. The search wheel retained all 32 and gained two. No candidate covered all 64 signed poses.
+
 **On torque starts, self-play’s lead over supervision fell from 96 to two.** Under prescribed speed it held at seven. The [eight starting conditions](docs/drive-modes.md#which-drive-accounted-for-the-change) show how a gain of 26 torque starts going forward and a loss of 24 in reverse nearly canceled at the finer steps.
 
 [Opposite teeth](docs/opposite-teeth.md#no-switch-in-64-drawings) never exchanged roles in 64 new backgrounds. At opening 0, editing tooth 9 helped 14 at the nominal brake, four after a 0.1% increase and none after 0.5%. Opening 8 passed throughout. A three-tooth pattern fits the observed grades retrospectively.

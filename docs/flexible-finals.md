@@ -65,3 +65,22 @@ The [frozen set of signed poses](../reports/flexible-finals-plan.json) has six d
 | Indexed, historical | `3010100233132320` | 64 |
 
 Both seat calculations on the Spark produced the same plan. Regrading the old requests gave 32 usable poses for Uniform, 13 failures and 19 unresolved cases. Indexed kept the 32 and gained five. On the 32 shared poses its relaxed RMS torque error was 160.02 pN nm, above Uniform's 131.31 pN nm. Those are reference values for the four new comparisons.
+
+## Could the flexible model hold the same poses?
+
+**The learned two-cut gear lost two of Uniform’s 32 usable poses.** Its relaxed torque error on the 30 shared poses decreased from 134.53 to 133.18 pN nm, but the lost cases at `243-m` and `251-p` rule out a win. The [full report](../reports/flexible-finals.json) includes both directions and every unresolved attempt.
+
+| Wheel | Usable | Failed | Unresolved | Gained / lost vs Uniform | Common rigid RMS | Common relaxed RMS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Uniform | 32 | 13 | 19 | 0 / 0 | 166.46 | 136.64 |
+| Learned two cuts | 30 | 15 | 19 | 0 / 2 | 166.55 | 135.27 |
+| Search two cuts | 34 | 14 | 16 | 2 / 0 | 166.49 | 136.44 |
+| Whole rim, self-play | 29 | 16 | 19 | 0 / 3 | 166.56 | 135.60 |
+| Whole rim, local | 32 | 13 | 19 | 0 / 0 | 166.45 | 136.99 |
+| Indexed | 37 | 15 | 12 | 5 / 0 | 187.92 | 166.74 |
+
+The last two columns compare torque errors in pN nm at the **29 signed positions shared by all six wheels**. The pairwise comparisons use more positions when possible. Search kept all 32 of Uniform’s positions, gained two negative loads and reduced the matched RMS by just 0.08 pN nm. Splitting the load signs shows a decrease of 0.32 for negative and an increase of 0.31 for positive. This small difference comes from a secondary comparison.
+
+No wheel covered all 64 signed poses. The extra carbon-neighbor screen excluded **every usable pose**, including Uniform’s. We cannot estimate the torque change on an unaffected subset. A close pair within the outer cutoff alone does not demonstrate a new bond.
+
+The Spark repeated the 256 new requests. Of those, 255 returned atom states. We audited each twice. With the 128 earlier requests there were 382 endpoints containing 5,302,160 atom records. The largest discrepancy between force and energy torque checks on the new states was 0.00202 pN nm. A numerical check of the forces leaves the underlying equilibrium and material assumptions open.
