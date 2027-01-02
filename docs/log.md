@@ -7015,3 +7015,7 @@ Both Spark traversals agreed on 364,800 held-out scores. A separate calculation 
 ## 2027-01-02 · One repair preserved every pass at five settings
 
 Of 1,536 edits on the 32 measured drafts, one preserved all working starts and gained at least one everywhere. No edit recovered a common start with this guarantee. Both traversals of the 2,816 direct integrations on the Spark agreed, including 23 prior controls at each step. A separate count from the raw evidence gave the same answer. The 61 focused tests passed.
+
+## 2027-01-02 · A flexibility test for the model proposal
+
+Specified two angles per pitch and both load signs before relaxing any newly nominated drawing. Check retention of the historical Uniform cases and the RMS input torque error after relaxation. Reproduced the known positive-load Uniform solution at index 0 including positions and forces with the original LAMMPS setup. A separate control at index 2 reproduced the recorded solver stop. This is independent of the five-brake motion score.

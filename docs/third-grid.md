@@ -60,3 +60,5 @@ done
 ```
 
 With a published result, use `python "$tool" check --plan "$PLAN"` to recalculate the grades from the saved observations. In each new row the key contains the drawing, start index, load index and step. The prior launches remain in their original files. The [scorer](../src/atompile/third_grid.py) rejects a missing cell or a duplicated launch.
+
+[Flexible Finals](flexible-finals.md) takes the same nominations through a separate test of the deformed gears under load. Its stationary torque checks remain separate from the motion scores.

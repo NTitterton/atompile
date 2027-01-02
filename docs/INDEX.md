@@ -144,6 +144,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | [Does the extra cold start survive five brake settings?](cold-loads.md) | Compare both Cold Ring wheels at four more loads and check delivered work on the same starts. |
 | [Does the lead survive a third time step?](brake-steps.md) | Repeat the complete starts at 1 fs. Revisit all 195 disagreements at 2.5 and 1 fs. |
 | [A third grid for every finalist](third-grid.md) | Measure every five-brake start at 1 fs and compare the chosen rims with Uniform across all fifteen trials. |
+| [Bending under load](flexible-finals.md) | Compare the four nomination rules at the same signed poses, allowing both gears to deform. |
 | [Contact Checks](contact-checks.md) | Group 4,998 cases by time step, rebuild the wheels and check the closest atom pairs. |
 | [Can another tooth pattern recover a cold start?](cold-ring.md) | Try to beat 119 out of 128 by combining patterns and testing the offspring. |
 | [Where should we check a repair?](tooth-context.md) | Compare inspection choices using the two teeth beside the change or two farther away. |
