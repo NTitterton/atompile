@@ -131,3 +131,9 @@ The [direct report](../reports/survey-contact.json) checks both traversals of 2,
 ## How much does another edit depend on the first?
 
 We used the earlier measurements to [reconstruct all orders of six edits](restore-symmetry.md#do-the-edits-help-one-at-a-time). Adding the change at site 11 first cost three starts. Adding it last gained seven.
+
+## Does either search result advance?
+
+**Neither.** The [third-step decision](../reports/survey-grid-plan.json) calls for zero more launches. Full search lost five starts against Uniform at 1.25 fs and two on the intersection. Its matched work also fell at 5 fs. The matched-work entry gained 11 starts at 5 fs and three on the intersection, but gained zero at 1.25 fs. Adding a 1 fs measurement cannot turn that tie into a strict win on the earlier grid.
+
+We recomputed both decisions from the recorded loads. This closes the registered comparison for these entries. It does not predict the number of starts either wheel would pass at 1 fs.

@@ -7619,3 +7619,7 @@ Using the [four examples](tooth-grades.md#can-a-new-threshold-fix-the-forecasts)
 ## 2027-01-02 · Try your own three-tooth predictions
 
 The [Three Neighbors exercise](../examples/benchmark/README.md#three-neighbors) accepts 96 panels and separates the 1,152 unseen combinations from the 384 shown cases. Both modes verified using Python without third-party dependencies. The Spark passed 57 tests, including a scored submission compared with stored predictions.
+
+## 2027-01-02 · No survey nominee earned an additional time step
+
+The two entries [missed different requirements](rim-survey.md#does-either-search-result-advance). Their count changes at 1.25 fs were −5 and zero. Replaying the raw measurements reproduced the two decisions and an empty job list. The Spark passed 66 checks.
