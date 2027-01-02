@@ -7871,3 +7871,7 @@ We will [change the opening beside each cut](partners.md) if Compact Cuts reprod
 ## 2027-01-02 · All six unloaded followers reproduced the seven recurring carbon pairs
 
 The [isolated controls](close-carbons.md#which-pairs-also-appeared-in-isolation) account for 1,358 of the 1,436 close pair observations over 194 usable poses. Independent counts on the public coordinates matched. All 382 available endpoints had a pair below 1.999 Å and none below 1.995 Å. The original grades stand. The Spark repeated all seven solves with identical files. Independent rechecks using the original atom IDs kept force changes below 1.30 × 10⁻¹⁴ eV/Å.
+
+## 2027-01-02 · Scoring one look through sixteen looks
+
+The [scorer](partners.md#compare-work-at-each-budget) averages every block at each cost. All inspectors face the same pooled self-play answer. A synthetic case with one good individual list and a successful pooled design returned exactly the expected credit gain of 15/16. The Spark passed 89 checks and skipped five requiring future measurements.

@@ -58,3 +58,18 @@ read_partners verify
 ```
 
 After recording, `python scripts/workshop/partner_choices.py check --sha256 "$DECISIONS"` checks the two traversals, the previous two assignments, and the pooled answers on a CPU. Use the SHA-256 of `reports/partner-choices.json` as `DECISIONS`.
+
+## Compare work at each budget
+
+The [scorer](../src/atompile/partner_scores.py) reuses the complete 16 by 16 game for each drawing and verifies the two previously measured lists. Use the published decisions and Compact Cuts score digests. For a fresh measurement with no existing report run `record` before `verify`.
+
+```sh
+export PYTHONPATH=src
+python scripts/workshop/partner_scores.py verify \
+    --picks "$(sha256sum reports/partner-choices.json | cut -d' ' -f1)" \
+    --reference "$(sha256sum reports/compact-scores.json | cut -d' ' -f1)"
+```
+
+At each budget we average work and passing starts across its non-overlapping groups of lists. A passing start clears every brake. Report the number of looks per decision separately from the number of starts. The inspector score is the gap between the best cut at its chosen opening and the work of the sixteen-look self-play design at that opening. Larger gaps expose larger mistakes. Holding that one design fixed lets different inspectors challenge the same target.
+
+The primary difference is sixteen times the pooled credit minus the sum of the sixteen individual credits, divided by sixteen. All intermediate sums use integer units. The paired interval uses ranks 500 and 19,501, counting from one. Its randomness comes from resampling the drawings, with all sixteen assignments and both sets of decisions attached.
