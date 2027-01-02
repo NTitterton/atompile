@@ -403,3 +403,21 @@ Try the other three finalists. They have two changes each, so there are only two
 **All wheels** exports one row for each of the 76 family memberships. **Starts CSV** records the two wheels, both steps and all five pass bits. Blank energies indicate that the five loads did not all pass at that step. **Orders CSV** gives every transition in the selected family. A `rim-` prefix keeps the leading zeros in spreadsheets. Divide summed joint credit by 256,000,000 for the score.
 
 To rebuild, pass the SHA-256 of [the report](../reports/restore-symmetry.json) to `python -m scripts.workshop.gallery_six_teeth --verify --result "$SHA"` with the package installed. Run `python -m scripts.check_gallery_six_teeth` with Playwright and Chromium available to test the gallery archive with both renderers.
+
+## Search the lab
+
+Open **Guide** at the top of the [main gallery](index.html) or open [explore.html](explore.html) directly. In a checkout or a new gallery build, it links to 88 other pages across eight topics. Type a few words or select a topic. On a small screen the list of topics becomes a menu. Enter focuses the first result. Press Enter again to open it. To save a search, bookmark the filtered page. The words and topic stay in its URL fragment.
+
+- Try [bevel gears](explore.html#topic=drives&q=bevel) to see how power turns a corner, including the effect of flexible shafts.
+- Try [a bearing](explore.html#q=bearing) or [a reducer](explore.html#q=reducer) to see other machine types.
+- Search for [self-play](explore.html#q=self-play) to follow the training games. Or go straight to [Six Teeth](six-teeth.html) and remove a cut from a model’s design.
+
+The three portraits show the carbon atoms and bonds of the Spring ring, Free 92 and Fork followers in their stored reference poses. They use the same coordinates as the gallery. Select a portrait to open the complete machine, including the hydrogen atoms. The links also work without scripts. The filters and interactive machines need JavaScript.
+
+The [build script](../scripts/build_gallery.py) includes all 70 HTML examples from the research checkout. It checks all local dependencies and rewrites paths for the ZIP. The [browser test](../scripts/check_gallery_explore.py) exercises the search, topic changes, saved filters, keyboard access, page history and all three 3D links in an extracted copy.
+
+```sh
+python -m scripts.check_gallery_explore
+```
+
+Run this check from the root of the research checkout with Playwright and Chromium available.

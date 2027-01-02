@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Browse nanoLLM’s atomic machines, load tests, model proposals and AtomPile data by subject.">
+  <meta name="color-scheme" content="light">
+  <title>Lab guide · nanoLLM</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="explore.css">
+  <script defer src="machines.js"></script>
+  <script defer src="explore.js"></script>
+</head>
+<body>
+  <a class="skip" href="#results">Skip to the pages</a>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="mag" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  </svg>
+  <header class="page cap">
+    <a href="index.html" class="brand"><svg aria-hidden="true"><use href="#left"/></svg>nanoLLM</a>
+    <a class="external" href="https://github.com/NTitterton/atompile">Source code <svg aria-hidden="true"><use href="#out"/></svg></a>
+  </header>
+  <main class="page">
+    <div class="front">
+      <div class="intro">
+        <p class="eyebrow"><i></i> Lab guide</p>
+        <h1>Explore the <em>lab.</em></h1>
+        <p class="note">Try a gear under load, challenge a designer or find the atoms behind a measurement.</p>
+      </div>
+      <div class="portraits" role="group" aria-label="Three carbon structures to open in the 3D viewer">
+        <a class="portrait" href="index.html#gear-spring-ring" data-part="spring-ring" style="--tint:#167367">
+          <canvas height="408" width="408" aria-hidden="true"></canvas>
+          <span>Spring ring <svg aria-hidden="true"><use href="#out"/></svg></span>
+          <small></small>
+        </a>
+        <a class="portrait" href="index.html#gear-free-92" data-part="free-92" style="--tint:#2544c9">
+          <canvas height="408" width="408" aria-hidden="true"></canvas>
+          <span>Free 92 <svg aria-hidden="true"><use href="#out"/></svg></span>
+          <small></small>
+        </a>
+        <a class="portrait" href="index.html#gear-fork.000" data-part="fork.000" style="--tint:#b6421f">
+          <canvas height="408" width="408" aria-hidden="true"></canvas>
+          <span>Fork <svg aria-hidden="true"><use href="#out"/></svg></span>
+          <small></small>
+        </a>
+      </div>
+    </div>
+    <div class="lookup" hidden>
+      <label class="find" for="search">
+        <svg aria-hidden="true"><use href="#mag"/></svg>
+        <input id="search" type="search" maxlength="128" aria-label="Search the lab guide" autocomplete="off" spellcheck="false" placeholder="Search by machine, task or measurement">
+      </label>
+      <div class="topic-picker">
+        <label for="choose">Topic</label>
+        <select id="choose">
+          <option value="all">All topics</option>
+          <option value="start">Start here</option>
+          <option value="shapes">Lighter wheels</option>
+          <option value="teeth">Tooth design</option>
+          <option value="response">Forces &amp; bending</option>
+          <option value="drives">Transmissions</option>
+          <option value="starts">Starting &amp; repair</option>
+          <option value="benchmark">AtomBench</option>
+          <option value="data">AtomPile</option>
+        </select>
+      </div>
+      <output id="count" for="search choose" aria-live="polite"></output>
+      <button id="resetSearch" type="button" hidden>Clear filters</button>
+    </div>
+    <div class="body-grid">
+      <aside>
+        <div class="stick">
+          <div id="topics" role="group" aria-label="Filter by topic" hidden>
+            <button type="button" data-id="all" aria-pressed="true">All topics<span>88</span></button>
+            <button type="button" data-id="start" aria-pressed="false">Start here<span>8</span></button>
+            <button type="button" data-id="shapes" aria-pressed="false">Lighter wheels<span>12</span></button>
+            <button type="button" data-id="teeth" aria-pressed="false">Tooth design<span>12</span></button>
+            <button type="button" data-id="response" aria-pressed="false">Forces &amp; bending<span>11</span></button>
+            <button type="button" data-id="drives" aria-pressed="false">Transmissions<span>14</span></button>
+            <button type="button" data-id="starts" aria-pressed="false">Starting &amp; repair<span>15</span></button>
+            <button type="button" data-id="benchmark" aria-pressed="false">AtomBench<span>9</span></button>
+            <button type="button" data-id="data" aria-pressed="false">AtomPile<span>7</span></button>
+          </div>
+          <p class="links-note">The examples open locally. Follow the links to GitHub and Hugging Face for code, data and model downloads.</p>
+        </div>
+      </aside>
+      <div id="results" tabindex="-1">
+        <div class="no-results" hidden>
+          <h2>No matching pages</h2>
+          <p>Try a shorter term, search another topic or clear the filters.</p>
+        </div>
+        <section data-topic="start" aria-labelledby="topic-start">
+          <h2 id="topic-start">Start here</h2>
+          <ul>
+            <li data-terms="xyz json 3d nanoLLM GPT-OSS-120B"><a href="index.html">
+              <strong>Open the machine gallery</strong>
+              <span>Orbit a gear pair, stop a launch and save the atoms or bonds.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="flex static catalogue size weight"><a href="../examples/assembly/limits.html">
+              <strong>Choose a gear on a budget</strong>
+              <span>Set a mass limit and a motor, then see which designs fit.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="self play reward local training"><a href="eight-moves.html">
+              <strong>Watch a designer at work</strong>
+              <span>Follow GPT-OSS as it shapes a complete rim in eight moves.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="bushing hydrogen"><a href="../examples/armchair-8/bearing.html">
+              <strong>Inside a nanotube bearing</strong>
+              <span>Slice through the carbon sleeve and inspect the shaft end on.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="4:1 reducer transfer"><a href="../examples/large/reducer.html">
+              <strong>Slow a drive to a quarter speed</strong>
+              <span>Try tooth cuts on an eight-tooth input and a 32-tooth output.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="GPT-OSS Inkling leaderboard self play"><a href="../examples/benchmark/models.html">
+              <strong>Compare models</strong>
+              <span>See which proposed repairs passed across nine AtomBench events.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="v1 dataset structures tables"><a href="../examples/data/breakdown.html">
+              <strong>Inside AtomPile</strong>
+              <span>Find the original sources, training tasks and measured labels.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="RL placement"><a href="../examples/drive/lab.html">
+              <strong>Try the drive environment</strong>
+              <span>Choose a gear placement and follow its performance under load.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+          </ul>
+        </section>
+        <section data-topic="shapes" aria-labelledby="topic-shapes">
+          <h2 id="topic-shapes">Lighter wheels</h2>
+          <ul>
+            <li data-terms="organic topology free 92 ring 94 static"><a href="../examples/assembly/paths.html">
+              <strong>Where can a wheel lose weight?</strong>
+              <span>Compare regular holes to the branching supports that emerged in a search.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="evolution repair search"><a href="lineages.html">
+              <strong>A wheel evolves</strong>
+              <span>Trace the edits that carried a candidate from one generation to the next.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="mass solid"><a href="../examples/assembly/body.html">
+              <strong>Keep the same teeth</strong>
+              <span>Inspect three interiors and isolate the material removed from the disk.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="body topology organic"><a href="../examples/assembly/evolution.html">
+              <strong>Cut by cut</strong>
+              <span>Follow the search for a lighter gear with the same hub and teeth.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="207 balance static"><a href="cuts.html">
+              <strong>Cut the weight</strong>
+              <span>Try balanced edits and check the eight signed load tests.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="load bending"><a href="../examples/assembly/chains.html">
+              <strong>Five carbon chains</strong>
+              <span>Find the short chains that keep a hollow gear within its twist limit.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="exchange carbon map"><a href="../examples/assembly/carbon-map.html">
+              <strong>Move eight carbons</strong>
+              <span>Repair a displaced rim by moving material without adding mass.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="exchange static"><a href="repairs.html">
+              <strong>Where should the carbon go?</strong>
+              <span>Compare repairs at the same mass on a trimmed wheel.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="repair support"><a href="bridges.html">
+              <strong>Six cuts, two bridges</strong>
+              <span>See where restoring connections can strengthen a lighter gear.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="mount spacing tolerance static"><a href="splits.html">
+              <strong>Two cuts, one bridge</strong>
+              <span>Compare a split wheel to its parent across shaft spacings and time steps.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="weight split static"><a href="second-split.html">
+              <strong>How light can it go?</strong>
+              <span>Explore 3,395 lighter designs and see which load stopped each finalist.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="GPT-OSS synthesis controls"><a href="../examples/assembly/learned.html">
+              <strong>Six proposals for one machine</strong>
+              <span>Compare what the designer built on the same brief.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+          </ul>
+        </section>
+        <section data-topic="teeth" aria-labelledby="topic-teeth">
+          <h2 id="topic-teeth">Tooth design</h2>
+          <ul>
+            <li data-terms="five brakes AtomBench inspector submit"><a href="two-cuts.html">
+              <strong>Draw two teeth</strong>
+              <span>Replace two missing tips or pick an opening to test. Save your choices.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="five brakes self play 395 search"><a href="cut-results.html">
+              <strong>Compare your cuts</strong>
+              <span>Score a submission and see what a shortlist of 24 designs missed.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="GPT-OSS two cuts import"><a href="brake-example.html">
+              <strong>Which cut wins?</strong>
+              <span>Test every pair of tips on one drawing or open your own simulation.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="self play subset uniform shapley"><a href="six-teeth.html">
+              <strong>Undo six edits</strong>
+              <span>Toggle a finalist’s edits and compare all 64 combinations under five brakes.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="uniform transmission"><a href="cold-loads.html">
+              <strong>One load or five?</strong>
+              <span>See which of the same 128 starts keep working as the brake changes.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="H16 RMS pattern"><a href="../examples/assembly/patterns.html">
+              <strong>Which teeth matter?</strong>
+              <span>Change one tooth on a hollow wheel and check torque error.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="mixed"><a href="../examples/assembly/five-teeth.html">
+              <strong>Break the pattern</strong>
+              <span>Switch five teeth on and off to try all 32 combinations.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="contact teeth work"><a href="../examples/assembly/teeth.html">
+              <strong>Make a manual edit</strong>
+              <span>Compare a hand-picked profile to alternatives at the mesh.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="policy"><a href="../examples/assembly/search.html">
+              <strong>Learned tooth cuts</strong>
+              <span>Inspect the cuts proposed in self-play and compare transmitted work.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="crossover"><a href="../examples/assembly/crossover.html">
+              <strong>Change the mount</strong>
+              <span>Separate the effect of the tips from the effect of the installation.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="qualification"><a href="../examples/assembly/qualification.html">
+              <strong>Check a complete proposal</strong>
+              <span>Compare the short screen with the full qualification test.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="GPT-OSS assembly"><a href="../examples/library/lookup.html">
+              <strong>Look up a model proposal</strong>
+              <span>See what happens when the language model picks parts from a library.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+          </ul>
+        </section>
+        <section data-topic="response" aria-labelledby="topic-response">
+          <h2 id="topic-response">Forces &amp; bending</h2>
+          <ul>
+            <li data-terms="448 alignment launch shaft"><a href="alignment.html">
+              <strong>Try half a degree</strong>
+              <span>Change the mounting and jump to the highest force on the supports.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="flexible bending LAMMPS"><a href="deflection.html">
+              <strong>Find the largest shift</strong>
+              <span>Slice a gear and compare the motion of held and isolated atoms.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="springback recovery return"><a href="returns.html">
+              <strong>Release a tooth</strong>
+              <span>Watch the rim after the load comes off.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="flexible LAMMPS displacement"><a href="../examples/assembly/flex.html">
+              <strong>Inside a lighter body</strong>
+              <span>Trace how the rim bends while the hub stays in place.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="settled hysteresis"><a href="../examples/assembly/settling.html">
+              <strong>Push twice</strong>
+              <span>Compare the first release with a second attempt from the new shape.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="recovery bending springback"><a href="../examples/assembly/return.html">
+              <strong>Does the wheel spring back?</strong>
+              <span>Inspect what remains displaced after a push.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="compliance stiffness"><a href="../examples/assembly/sharing.html">
+              <strong>Share the load</strong>
+              <span>Move the applied force around the rim and check the bend.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="clearance motion"><a href="../examples/assembly/contact.html">
+              <strong>Closest approach</strong>
+              <span>Find the atoms that come closest under steady torque.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="bearing"><a href="../examples/contacts/forces.html">
+              <strong>Forces at the bushing</strong>
+              <span>Inspect the contact between a rim hydrogen and a nearby carbon.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="force atoms"><a href="../examples/contacts/moving.html">
+              <strong>Move a hydrogen</strong>
+              <span>Look for a better placement for a hydrogen at a moving contact.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="axial alignment"><a href="../examples/placement/drift.html">
+              <strong>How far does a shaft drift?</strong>
+              <span>Compare sleeves on a carbon nanotube bearing.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+          </ul>
+        </section>
+        <section data-topic="drives" aria-labelledby="topic-drives">
+          <h2 id="topic-drives">Transmissions</h2>
+          <ul>
+            <li data-terms="transmission"><a href="../examples/idler/train.html">
+              <strong>Add a third gear</strong>
+              <span>Inspect both contacts in an idler train one atom at a time.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="nanotubes rigid crossed"><a href="../examples/bevel/drive.html">
+              <strong>Power around a corner</strong>
+              <span>Turn a pair of bevel gears on nearly perpendicular shafts.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="placement"><a href="../examples/bevel/selected.html">
+              <strong>Move the crossed shafts</strong>
+              <span>Check two selected installations of the same bevel gears.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="torque"><a href="../examples/bevel/motor.html">
+              <strong>Drive the bevel pair</strong>
+              <span>Compare the motor and load as power turns the corner.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="pitch speed"><a href="../examples/bevel/shaft.html">
+              <strong>Watch the shaft speed</strong>
+              <span>Follow instantaneous motion through a flexible bevel gear.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="flexible bevel"><a href="../examples/bevel/pitch.html">
+              <strong>Average over a pitch</strong>
+              <span>Read input and output speeds over a longer window.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="S8 S16"><a href="../examples/beam/gears.html">
+              <strong>Eight into sixteen</strong>
+              <span>Change the mount and watch a 15,824-atom transmission lose contact.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="reverse power"><a href="../examples/backdrive/assembly.html">
+              <strong>Swap the shafts</strong>
+              <span>Inspect the staggered gear pair under backdrive.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="S16 S32 big"><a href="../examples/large/assembly.html">
+              <strong>Inspect the larger pair</strong>
+              <span>Compare compact cuts on larger gears at the mesh.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="S16 S32 torque"><a href="../examples/large/motor.html">
+              <strong>Four designs under load</strong>
+              <span>Track the larger driven gear when both wheels start at speed.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="reducer governor"><a href="../examples/large/governor.html">
+              <strong>When do the teeth slip?</strong>
+              <span>Compare the phase of the two wheels on a 4:1 drive.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="GPT-OSS torque"><a href="../examples/library/motor.html">
+              <strong>Run a model proposal</strong>
+              <span>Play the S8–S16 designs selected from a parts library.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="retrofit"><a href="../examples/retrofit/s8-h16/comparison.html">
+              <strong>Replace the driven wheel</strong>
+              <span>Compare follower 59 with the intact S8–H16 assembly.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="retrofit"><a href="../examples/retrofit/h16-s16/comparison.html">
+              <strong>Remount an installed pair</strong>
+              <span>Try follower 60 on H16–S16 and compare a revised installation.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+          </ul>
+        </section>
+        <section data-topic="starts" aria-labelledby="topic-starts">
+          <h2 id="topic-starts">Starting &amp; repair</h2>
+          <ul>
+            <li data-terms="shaft spacing mount"><a href="mounts.html">
+              <strong>Four gears, one fixture</strong>
+              <span>Change the driven gear and watch how it starts on the same shafts.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="model GPT-OSS drive"><a href="../examples/assembly/choices.html">
+              <strong>One choice for four installations</strong>
+              <span>Compare what the trained players proposed before testing motion.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="contact torque"><a href="../examples/assembly/drives.html">
+              <strong>Change the drive</strong>
+              <span>Compare two motors and inspect a reverse launch from rest.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="assembly"><a href="../examples/assembly/installations.html">
+              <strong>Keep the gears fixed</strong>
+              <span>Compare two mountings under load.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="placement"><a href="../examples/assembly/shims.html">
+              <strong>Eight starts, one mounting</strong>
+              <span>Choose a shaft setting and see which shims help.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="S8 S16 pitch"><a href="../examples/assembly/speed.html">
+              <strong>How fast can they turn?</strong>
+              <span>Give two designs the same alignment errors and starting angles.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="925 load"><a href="../examples/assembly/repairs.html">
+              <strong>Make a manual repair</strong>
+              <span>Compare a cut at fixed shaft positions with the original pair.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="925"><a href="../examples/assembly/retry.html">
+              <strong>Try the repair again</strong>
+              <span>Follow the second manual attempt under the same load.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="925 retry"><a href="../examples/assembly/live-gear.html">
+              <strong>A model repairs a gear</strong>
+              <span>Inspect a saved proposal from a live model run.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="925 mounting"><a href="../examples/assembly/permanent.html">
+              <strong>Keep the cut, move the shafts</strong>
+              <span>Track the delivered work over all four starts.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="designer edit"><a href="../examples/assembly/rebuild.html">
+              <strong>One retry under load</strong>
+              <span>See what changes when the draft fails a start.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="drive cycles"><a href="../examples/drive/practice.html">
+              <strong>Choose a placement</strong>
+              <span>Try a practice request with five possible installations.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="drive"><a href="../examples/drive/cycles.html">
+              <strong>Four full cycles</strong>
+              <span>Test a single placement under four conditions.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="drive mounting"><a href="../examples/drive/turns-validation.html">
+              <strong>Practice full turns</strong>
+              <span>Compare the reference and challenger on validation requests.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="drive mounting"><a href="../examples/drive/turns.html">
+              <strong>Score full turns</strong>
+              <span>Trace the work that reaches the load over a complete turn.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+          </ul>
+        </section>
+        <section data-topic="benchmark" aria-labelledby="topic-benchmark">
+          <h2 id="topic-benchmark">AtomBench</h2>
+          <ul>
+            <li data-terms="design task benchmark"><a href="../examples/benchmark/practice.html">
+              <strong>Try a machine problem</strong>
+              <span>Answer the practice questions and compare your choices.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="evaluation score"><a href="../examples/benchmark/review.html">
+              <strong>Review the decisions</strong>
+              <span>Compare a submission with GPT-OSS and a simple rule.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="128 repair budget eleven teams"><a href="one-sweep.html">
+              <strong>One more start</strong>
+              <span>Try to recover a failed launch without losing an earlier pass.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="ranking position prompt"><a href="../examples/benchmark/six-orders.html">
+              <strong>Reorder the options</strong>
+              <span>Follow one answer through the six different orderings.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="prediction"><a href="../examples/benchmark/guess-torque.html">
+              <strong>Which way was the push?</strong>
+              <span>Guess the direction of the applied torque on a moving gear.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="test ordering challenge"><a href="../examples/benchmark/first-miss.html">
+              <strong>Find the first miss</strong>
+              <span>Choose which of eight tests to run first.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="first miss results"><a href="../examples/benchmark/first-miss-measured.html">
+              <strong>Replay the tests</strong>
+              <span>Check the measurements behind the load-ordering challenge.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="spring stiffness benchmark"><a href="../examples/benchmark/cut-walk.html">
+              <strong>Try three swaps</strong>
+              <span>Give a wheel three chances to improve at the same mass.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="repair replay"><a href="../examples/benchmark/cut-walk-measured.html">
+              <strong>Review a Cut Walk</strong>
+              <span>Compare the spring estimates with the measured results.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+          </ul>
+        </section>
+        <section data-topic="data" aria-labelledby="topic-data">
+          <h2 id="topic-data">AtomPile</h2>
+          <ul>
+            <li data-terms="dataset catalog 2.27 TB"><a href="../examples/data/inputs.html">
+              <strong>Choose source files</strong>
+              <span>Find the original scientific data and check the download sizes.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="parquet dataset"><a href="../examples/data/tables.html">
+              <strong>Search the tables</strong>
+              <span>Choose a field and split, then estimate the bytes to download.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="chemical species"><a href="../examples/data/elements.html">
+              <strong>Find an element</strong>
+              <span>Explore which elements appear in the v1 collection.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="chemistry dataset"><a href="../examples/data/formulas.html">
+              <strong>Look up a formula</strong>
+              <span>Compare atomic ratios and check their presence in training.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="neighbor distances"><a href="../examples/data/pairs.html">
+              <strong>Which atoms are close?</strong>
+              <span>Find pairs across frames and machine questions.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="matched chemistry"><a href="../examples/data/matched.html">
+              <strong>Same symbols, different answers</strong>
+              <span>Explore science questions where the elements alone are ambiguous.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+            <li data-terms="training example RL"><a href="../examples/data/self-play.html">
+              <strong>Four attempts at a better gear</strong>
+              <span>Follow an installation from the tester’s first choice to proposed edits.</span>
+              <svg aria-hidden="true"><use href="#out"/></svg>
+            </a></li>
+          </ul>
+        </section>
+        <a class="textlink to-top" href="#search">Back to search ↑</a>
+      </div>
+    </div>
+  </main>
+  <footer class="page credits">
+    <p>The three portraits show projections of carbon atoms in the driven gears. Select one to see its full assembly. All performance tests are simulations.</p>
+    <a href="https://github.com/NTitterton/atompile/blob/main/NOTICE.md">Sources and credits <svg aria-hidden="true"><use href="#out"/></svg></a>
+  </footer>
+</body>
+</html>

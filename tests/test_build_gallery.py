@@ -58,7 +58,20 @@ def test_release(tmp_path, monkeypatch):
         assert z.read("repairs.js") == site.source("site/repairs.js")
         assert b'src="repairs.js"' in z.read("index.html")
         assert b"blob/v1.0.0/docs/trim-exchange.md" in z.read("index.html")
-        assert len(site.PAGES) == 42
+        assert len(site.PAGES) == 89
+        assert b'href="explore.html"' in landing and b"explore.js" not in landing
+        assert b"explore.html" in z.read("START.txt")
+        guide = z.read("explore.html")
+        assert b"../examples/" not in guide and guide.count(b"<li ") == 88
+        assert (
+            b'href="six-teeth.html"' in guide
+            and b'href="examples/armchair-8/bearing.html"' in guide
+        )
+        assert b'src="explore.js"' in guide and b'href="explore.css"' in guide
+        assert b'href="flex.png"' in z.read("examples/assembly/flex.html")
+        assert z.read("examples/assembly/flex.png") == site.source("examples/assembly/flex.png")
+        for part in ("explore.js", "explore.css"):
+            assert z.read(part) == site.source("site/" + part)
         assert b'href="returns.html"' in landing and b"released.js" not in landing
         assert b'href="mounts.html"' in landing and b"fixtures.js" not in landing
         assert b"mounts.html" in z.read("START.txt")

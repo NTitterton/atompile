@@ -7659,3 +7659,7 @@ The [remaining exchanges](remaining-exchanges.md) complete a population of 212 o
 ## 2027-01-02 · Keep the physical answers with the reordered choices
 
 [Cut Permutations](shuffled-cuts.md#play-a-shuffled-game) stores the marker maps, 1,920 practice games, 480 held-out drawings and repeated work credits. We verified the sealed decisions and recovered all 20,000 resampled differences. The Spark passed 93 checks with one model release pending.
+
+## 2027-01-02 · Explore the 88 pages in the lab
+
+The [lab guide](../site/README.md#search-the-lab) includes every HTML example plus the main gallery and its interactive studies. The Spark checked 46 additional pages at desktop and phone widths and opened the full set offline. Search, saved topics, keyboard controls and portrait links passed in the extracted ZIP.

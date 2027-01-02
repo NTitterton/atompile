@@ -16,6 +16,8 @@
 
 [**Download the December 31 preview**](https://github.com/NTitterton/atompile/releases/download/gallery-cuts-20261231/gallery.zip) and open `cuts.html` to [cut weight from a wheel](docs/gallery-cuts.md). Compare the 11 original nominations under eight loads and export any of the 207 balanced drawings. Open `deflection.html` to [follow a single carbon](site/README.md#follow-a-single-carbon). Open `alignment.html` to change the starting angle and compare 448 launches on two pairs. Try [position 4 on Move 42](site/README.md#try-half-a-degree). The teeth can get too close even when the force on the shafts stays below the limit.
 
+[Search the lab](site/README.md#search-the-lab) in a checkout or a fresh gallery build. Open `explore.html` to find a machine or experiment among 88 pages. Try a nanotube bearing, a 4:1 reducer or an atomic transmission on crossed shafts.
+
 In a checkout or a fresh build, [find the only cut that passed all eight loads](docs/gallery-cuts.md#find-the-wheel-that-passed). You can compare all 207 balanced wheels and save all 1,656 tests as a CSV. The lightest group still misses both signs on one diameter.
 
 [Repair a gear in 128 tests](site/README.md#one-more-start) or watch how eleven teams tackle the same 2,048 drawings. Save your play log, an image or the atoms of the edited wheel.

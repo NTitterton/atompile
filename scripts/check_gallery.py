@@ -527,6 +527,7 @@ def test_offline(browser, root, data, film, software):
         assert page.locator('a[href="cut-results.html"]').count() == 1
         assert page.locator('a[href="eight-moves.html"]').count() == 1
         assert page.locator('a[href="six-teeth.html"]').count() == 1
+        assert page.locator('a[href="explore.html"]').count() == 1
         assert page.locator('a[href="brake-example.html"]').count() == 1
         assert page.locator('a[href="one-sweep.html"]').count() == 1
         assert page.locator('a[href="repairs.html"]').count() == 1
