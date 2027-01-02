@@ -7551,3 +7551,7 @@ A separate enumeration recovered all four subsets, including 29 existing measure
 ## 2027-01-02 · Read all 726 ways to build the four shortlisted rims
 
 The [Tooth Subsets reader](restore-symmetry.md#trace-an-edit-in-atompile) lets a reader inspect a wheel, an individual start or a complete order separately. The Spark round-tripped 29 earlier histories and 40 temporary test records through Parquet. A schema check caught a 32-bit field in the draft. The final tables use 64 bits for energy and credit. All 57 focused checks passed and two await measurements or release files. Publication requires every actual measurement.
+
+## 2027-01-02 · Match the three integration steps by physical start
+
+The [Finalist Starts reader](third-grid.md#inspect-a-finalist-in-atompile) keeps earlier and additional launches in separate tables. A Spark rehearsal recovered all 1,280 reference measurements, 2,560 Two Cuts measurements and 421 earlier refinements through Parquet. Those 421 entries all belong to Uniform. The 1 fs panel needs 2,779 more launches. The full archive waits for the Eight Moves and Third Grid studies.

@@ -62,3 +62,39 @@ done
 With a published result, use `python "$tool" check --plan "$PLAN"` to recalculate the grades from the saved observations. In each new row the key contains the drawing, start index, load index and step. The prior launches remain in their original files. The [scorer](../src/atompile/third_grid.py) rejects a missing cell or a duplicated launch.
 
 [Flexible Finals](flexible-finals.md) takes the same nominations through a separate test of the deformed gears under load. Its stationary torque checks remain separate from the motion scores.
+
+## Inspect a finalist in AtomPile
+
+The [Finalist Starts reader](../src/atompile/finalist_starts.py) is ready. The archive follows the complete 1 fs measurements.
+
+To compare starts without downloading the raw trajectories, use the [table downloader](data.md) from a checkout with the hub dependencies installed.
+
+```sh
+python scripts/download_tables.py finalist-starts --table coverage recorded --limit-mb 5
+```
+
+```python
+from collections import Counter
+from atompile import finalist_starts as fs
+
+db = fs.evidence()
+for role in fs.NAMES:
+    rows = list(fs.matched(db, role))
+    print(role, sum(r["before"] for r in rows), sum(r["passed"] for r in rows))
+    print(Counter(r["pattern"] for r in rows))
+```
+
+The string `110` means a start passed all five brakes at 5 and 1.25 fs, then failed at one or more brakes at 1 fs. Each of the three integers in `masks` gives one bit per load, beginning with the lowest bit for 650 pN nm. The integer `prior_mask` identifies the 1 fs records reused from Brake Steps.
+
+After downloading the complete [experiment](data.md) with `python scripts/download_experiments.py finalist-starts`, try an individual launch and rebuild the comparison on CPU.
+
+```python
+from atompile import finalist_starts as fs
+
+db = fs.evidence()
+for t in fs.inspect(db, "league", 127):
+    print(t["step_fs"], t["brake_pN_nm"], t["status"], t["passed"], t["source"])
+print(fs.replay(db))
+```
+
+The three time steps probe sensitivity to the numerical method. Five brake settings on one start are related observations. Count the start once for a given design. In a combined archive, the first 6,400 launches and 421 prior refinements already appear in earlier studies.
