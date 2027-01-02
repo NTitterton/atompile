@@ -7119,3 +7119,7 @@ All 44 passes and 52 failures in the control replay matched the earlier contact 
 ## 2027-01-02 · One answer per designer before any new launch
 
 The readout checks both evaluation orders and keeps all 291,840 scores from the base model and 18 designers. A control recovered the two original prompt groups byte for byte and a replay recovered all original designer probabilities. The new 480 questions remain pending.
+
+## 2027-01-02 · Set the joint scoring rule before collecting the test fields
+
+The paired replay can account for every credit on all 61,440 starts per method. An independent test reproduced the integer sums for 20,000 resamples and both interval ranks. The Spark ran 82 checks successfully. Seven checks await measurements or model outputs.

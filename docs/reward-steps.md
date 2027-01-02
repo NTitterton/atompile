@@ -90,3 +90,25 @@ do
         --tokens "$TOKENS" --fit "$FIT" || exit 1
 done
 ```
+
+## Run the held-out panel
+
+Use the published digest of `reports/reward-choices.json` for `CHOICES`. The [runner](../scripts/workshop/reward_results.py) reopens the original readouts before it queues any test work. It compares all five pass masks, energy sums and trace digests between orders, including a control checked against the original calibration.
+
+```sh
+script=scripts/workshop/reward_results.py
+for phase in measure repeat record verify
+do
+    python "$script" "$phase" --choices "$CHOICES" --workers 2 || exit 1
+done
+```
+
+After publication, use `python "$script" check --choices "$CHOICES" --sha256 "$RESULTS"` with the digest of `reports/reward-results.json`. This checks the public archive without the two local traversal directories.
+
+The [analysis](../src/atompile/reward_results.py) keeps 122,880,000,000 as the denominator for 480 questions, 128 starts, two grids and a million units per grid. For each comparison the numerator has three parts.
+
+- On starts that pass with both designs, subtract the reference credit from the fine self-play credit.
+- On newly passing starts, add the fine self-play credit.
+- On lost starts, subtract the reference credit.
+
+These terms show how much of a difference comes from the starts the two methods share. They do not isolate a causal effect on efficiency since changing a design can change which starts pass. The seven comparisons use the same resampled question indices. Only the registered comparison against coarse self-play can trigger a positive finding.
