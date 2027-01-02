@@ -7687,3 +7687,7 @@ An independent reconstruction checked all [212 carbon sets](remaining-exchanges.
 ## 2027-01-02 · The two rewards favor different cuts
 
 The 5 and 1.25 fs training fields reproduced all 4,916,480 launches. Only 30 of the 240 coarse winners kept first place. We checked the two 61,440-entry reward tables before continuing either team on these games.
+
+## 2027-01-02 · Check duplicate nominees at every load
+
+The first attempt to form the 1 fs plan stopped before writing a plan. JSON object keys cannot represent the physical start tuples. Compare sorted pairs of starts and records and test that reorderings pass while a changed or missing reading fails. All 42 checks passed.

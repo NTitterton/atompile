@@ -25,6 +25,18 @@ def check_equal(first, second):
         raise ValueError("Candidate, provenance or prior record changed")
 
 
+def check_bands(first, second):
+    """Keep tuple launch IDs as data, never as JSON object keys."""
+
+    def ordered(band):
+        loads.robust(band)
+        return [
+            {step: sorted(records.items()) for step, records in panel.items()} for panel in band
+        ]
+
+    check_equal(ordered(first), ordered(second))
+
+
 def launch(key, spec, drawings, saved=None):
     name, j, drive, state, tooth, _ = g.address(*key)
     case = next(c for a, b, c in cfg.cases(key[2], tooth) if (a, b) == (drive, state))
@@ -93,7 +105,7 @@ def prepare(pins, simulate):
         check_equal(doc["kernels"], kernels)
         for w, item in doc["drawings"].items():
             check_equal(drawings.setdefault(w, item), item)
-            check_equal(bands.setdefault(w, readings[w]), readings[w])
+            check_bands(bands.setdefault(w, readings[w]), readings[w])
     if sorted(drawings) != words or sorted(bands) != words:
         raise ValueError("Wrong nominees")
     reused = g.reuse(words, records)

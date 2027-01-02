@@ -28,6 +28,24 @@ def test_an_extra_measurement_or_link_is_rejected(tmp_path):
             panel.run(phase, root, "0" * 64, workers, 9)
 
 
+def test_repeated_nominee_must_match_every_start_across_both_archives():
+    reference = panel.two.verify_controls()
+    reordered = [
+        {step: dict(reversed(tuple(records.items()))) for step, records in row.items()}
+        for row in reference
+    ]
+    panel.check_bands(reference, reordered)
+    records = reordered[-1][g.loads.PANELS[-1]]
+    key = g.loads.CODE[-1]
+    original = records[key]
+    records[key] = dict(original, changed=True)
+    with pytest.raises(ValueError):
+        panel.check_bands(reference, reordered)
+    del records[key]
+    with pytest.raises(ValueError):
+        panel.check_bands(reference, reordered)
+
+
 def test_equal_to_uniform_is_never_a_win():
     reference = panel.two.verify_controls()
     roles = {k: dict(drawing=g.REF, original=False) for k in g.ROLES}
