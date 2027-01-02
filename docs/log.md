@@ -7351,3 +7351,7 @@ For the [same 480 drawings](drive-modes.md#which-drive-accounted-for-the-change)
 ## 2027-01-02 · Keep the two halves of every option separate
 
 The [Cut Permutations reader](shuffled-cuts.md#play-a-shuffled-game) recovered all 983,040 practice payoffs across both presentations after an Arrow round trip. Checked the full test path in memory with dummy model scores and prior practice measurements. The Spark passed 53 checks with five waiting for model choices, physics or exports. No new test measurements enter the practice tables.
+
+## 2027-01-02 · Rebuild Five Brakes from portable rows
+
+The 64,476,169 byte archive [covers 2,520 drawings](five-brake-design.md#try-a-two-cut-game), 39,529 completed wheels, 25,298,560 launches at 20 fs and both direct finalists. The CPU replay verified all 1,532,160 digit scores and 17,400 decisions. PettingZoo recovered the 1,920 practice games. The Spark passed 173 tests with one waiting for the separate model bundle.
