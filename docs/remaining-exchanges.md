@@ -48,3 +48,9 @@ python "$tool" check --previous "$old" --plan "$plan"
 ```
 
 Each trial begins with an unloaded reference and runs every load before releasing it. We preserve the same state hashes and compare the signed responses against both original controls. The analysis puts 26+ and 26− first to calculate the cost of stopping on a first miss. We collect every load regardless.
+
+## The recorded population
+
+A separate calculation on the [published plan](../reports/remaining-exchanges-plan.json) started with the parent’s removed carbons, applied the deletions and restorations, and checked all 212 carbon hashes, masses and spring ranks. Removing exactly the six previous exchanges left 39, 121 and 46 untested geometries respectively. The Spark also reconstructed all 208 trial assemblies and checked their outer surfaces, balance, force fixtures and stiffnesses before the new loads.
+
+Use `544968c75a9f1e55bb71aca3af7efcc1bc2776b0c191b5b65131f92a8aea782a` as the plan digest. The two controls are the measured seven- and five-pass exchanges. The actual work is scheduled in drawing order and its reverse.

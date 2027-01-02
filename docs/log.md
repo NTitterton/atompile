@@ -7675,3 +7675,7 @@ The [direct test](eight-moves.md#which-finalist-worked-under-direct-contact) gav
 ## 2027-01-02 · Check both earlier control wheels and all remaining geometries
 
 The [runner](remaining-exchanges.md#how-to-reproduce-the-measurements) rebuilt 208 assemblies and their force fixtures on the Spark before launching any new signed loads. A recorded test log recovered after an SSH disconnect showed 27 checks passed and two conditional checks skipped.
+
+## 2027-01-02 · The exchange roster is complete
+
+An independent reconstruction checked all [212 carbon sets](remaining-exchanges.md#the-recorded-population), their mass budgets and the spring ranks. Rebuilding the 208 geometries with the original force code verified both controls and the remaining population before the signed tests.
