@@ -7411,3 +7411,7 @@ The closest [Second Split](second-split.md#what-stopped-the-lighter-gears) failu
 ## 2027-01-02 · Two Atoms search
 
 Added the reversible geometry and matched spring runners. The first 87 checks passed on the Spark. The release tests for geometry and measured results await their ledgers.
+
+## 2027-01-02 · Two Atoms drawings
+
+Independent reconstruction confirmed 31 direct restorations, 212 reversible exchanges and three overlaps with previously screened drawings. The two traversals of all 318 proposals agreed exactly.

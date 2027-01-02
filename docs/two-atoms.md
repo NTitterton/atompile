@@ -31,6 +31,10 @@ The lightest eight-pass drawing gets one chance at the [Split Drive trial](secon
 
 ## Rebuild the search
 
-Use the [Second Split environment](second-split.md) and run from the root with `PYTHONPATH=src`. Work in a new checkout for the first write of each report. For the geometry pass use `python scripts/workshop/two_atoms.py menus`. On a checkout containing the menu file `reports/two-atoms-menus.json`, recover its digest with `sha256sum` and run `confirm --menus "$MENU"` on the same script. This rebuilds the gaps and exchanges in reverse order, including all skipped proposals.
+Use the [Second Split environment](second-split.md) and run from the root with `PYTHONPATH=src`. Work in a new checkout for the first write of each report. For the geometry pass use `python scripts/workshop/two_atoms.py menus`. On a checkout containing the [menu](../reports/two-atoms-menus.json), recover its digest with `sha256sum` and run `confirm --menus "$MENU"` on the same script. This rebuilds the gaps and exchanges in reverse order, including all skipped proposals.
 
 Run `measure` then `repeat` with that menu digest and an empty working directory passed as `--root`. A completed group may be resumed while the same pass is in progress. Both traversals must agree before `record` can publish a new archive. Use `verify` with both sets of working files or `check --menus "$MENU" --search "$SEARCH"` with the published ledgers alone. The final check recomputes forecasts and shortlists from the saved stiffnesses.
+
+## Geometry check
+
+We recovered the same 318 edits in both orders. **243** gave distinct new test cases. The other 75 were 74 center offsets beyond 0.05 Å and one return to an already tested drawing. An independent check reapplied the sets of removals and fills, recomputed each carbon hash and inverted each change. Three accepted exchanges revisited a geometry whose spring response was already in [Second Split](second-split.md). None of the 243 had a load measurement in that round.
