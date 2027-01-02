@@ -98,3 +98,7 @@ print(fs.replay(db))
 ```
 
 The three time steps probe sensitivity to the numerical method. Five brake settings on one start are related observations. Count the start once for a given design. In a combined archive, the first 6,400 launches and 421 prior refinements already appear in earlier studies.
+
+## Two later search nominations
+
+The [Rim Survey extension](rim-survey.md#which-search-results-earn-a-third-time-step) uses the same test for a different pair of search results. It requires each nomination to pass its original joint rule before spending compute on the extra 640 launches. This leaves the five entries above unchanged.

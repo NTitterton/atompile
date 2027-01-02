@@ -1,0 +1,40 @@
+{
+  "version": "survey-grid-1",
+  "question": "Can either of the two selected survey wheels improve on Uniform after requiring every sampled brake at three direct time steps?",
+  "scope": "Registered during the repeat traversal of Survey Contact, after the field survey and before reviewing its direct outcomes. Keep Third Grid unchanged. Use only qualifying new survey entries.",
+  "sources": {
+    "configs/third-grid.json": "a324e665baaa1b6471d52424a5474585109167a4df9401c93d977c0d3921f5c5",
+    "configs/rim-survey.json": "a75907ba9407b404780a9042d7505ba43301d0259d62b54bf6122a1253f99d4e",
+    "reports/brake-finals.json": "b247bcc9451f0c43c192d4f54f09a9cbf6bd2fa1fa92144886d3307c559d6ee8",
+    "reports/brake-steps.json": "8b3698c0f338b1cf5fa433010f81593580b0df421122d9a5edc80090a3648fb2",
+    "reports/rim-survey.json": "05c17d7d922c795b2164af18ca26508b4938378bb62532885561106ddc9656a2",
+    "src/atompile/third_grid.py": "ae630df70e6d499663fced03eb9fac36903cfa71139885a82e77049c29331f9e",
+    "src/nanollm/workshop/third_grid.py": "47e459b239c725d29a47371ee494864bd7a6cdb465fc0e116b0ba9469605fb9c",
+    "src/atompile/survey_contact.py": "ecefa0b32020740d9d0e332eaa2517aa8a042c43bdd674225e653055a8e6b89e",
+    "src/nanollm/workshop/survey_contact.py": "4e9ab7b1eb533248bc5d49faee98b8e579a451de98484dd3130e2edcf51efda6",
+    "src/atompile/rim_survey.py": "3f952f5051a373e750f3bb73e6eee24b3dd5d7f6d82bf38c6373fa02435a899e"
+  },
+  "entries": {
+    "full": "0000000000001001",
+    "matched": "0000000100001000"
+  },
+  "reference": "0000000000000000",
+  "order": [
+    "5fs",
+    "1.25fs",
+    "1fs"
+  ],
+  "step_ps": 0.001,
+  "loads_pN_nm": [
+    650,
+    787.5,
+    925,
+    1062.5,
+    1200
+  ],
+  "starts": 128,
+  "advance": "For each entry require joint.both under the original Survey Contact rule on the two earlier direct grids. A miss counts as a failure on the three-step question without further simulation. No substitute or extra search. Publish the gate even when neither entry advances.",
+  "measurement": "For each qualifying oriented drawing run the 640 signed 1 fs launches twice, in opposite traversal orders. Use the same kernel and service as Third Grid. No previous 1 fs launch is available on either new rim. Reuse all 640 individual Uniform records from Brake Steps and Third Grid, exactly once each.",
+  "rule": "Use the previously registered Third Grid comparison. Require the earlier joint verdict and more all-brake starts than Uniform at 1 fs and on all fifteen settings together. On the nonempty intersection of complete starts require a strictly higher total uniform work divided by total charged supply at every step size. Show per-load and per-drive work changes. Count ties as misses.",
+  "primary": "Does at least one of these two search nominations qualify? This is a selection exercise on a single gear geometry. No claim about the model or other wheels."
+}

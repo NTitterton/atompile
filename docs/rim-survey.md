@@ -97,3 +97,11 @@ The [gallery receipt](../reports/gallery-rim-order.json) covers 1,445,120 field 
 ## Find a wheel in Fine Brakes
 
 Use the [Fine Brakes example](fine-cuts.md#compare-an-individual-start) to look up the winner under any shortlist budget and see how many of the same starts survived direct contact. The `ranking/repeat` table has one row per change and no control row. The two ranks are within the same number of edits. For each fine setting the candidate and reference share a set of successful starts. The order of the two integer sums in each `*_micro_eV` pair is uniform work followed by charged input. Use 64-bit integers for these sums and arbitrary-precision integers for their cross products.
+
+## Which search results earn a third time step?
+
+A [third 1 fs calculation](third-grid.md) can change the verdict on a start that passed at both earlier steps. We [fixed this follow-up](../configs/survey-grid.json) during the repeat traversal, before scoring the direct tests on either search result.
+
+A nomination must first pass the original joint comparison against Uniform using direct contact at 5 and 1.25 fs. This includes the matched efficiency check. A wheel that misses has already failed the three-step rule. Publish both decisions. For each wheel that passes, repeat the 640 launches at 1 fs twice, reversing their order. Reuse Uniform’s 640 launches from Brake Steps and Third Grid.
+
+To qualify, a wheel must also keep more starts than Uniform at 1 fs, keep more starts across all fifteen settings together and improve efficiency on the shared fifteen-setting passes at every time step. The same start must work at **all five brakes**. An empty intersection or a tie fails. The question is whether at least one of these two previously selected search results qualifies. There are no replacement nominations. This test of the search leaves the model comparisons separate.

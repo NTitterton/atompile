@@ -7571,3 +7571,7 @@ The [scorer](cross-inspection.md#reproduce-the-comparison) crosses 13 designers 
 ## 2027-01-02 · Release the open drawings for both roles
 
 The [question exporter](../examples/benchmark/README.md#try-cross-inspection) reads only incomplete wheels. Standard Python on the Spark produced 480 inspector prompts and 480 designer prompts and validated both example files independently. It rejects swapped roles and duplicate or missing IDs. Scoring waits for the complete measurements and policies.
+
+## 2027-01-02 · Require a direct win before the next refinement
+
+Both [search nominations](rim-survey.md#which-search-results-earn-a-third-time-step) have to beat Uniform on the two direct grids before we add a third. We froze the rules for each nomination separately during the second traversal, before reviewing either result. Every miss still counts in the two-entry comparison.
