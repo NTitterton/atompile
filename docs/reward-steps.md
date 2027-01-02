@@ -209,3 +209,17 @@ The [practice measurements](../reports/reward-fields.json) cover 240 drawings, 1
 **Only 30 of 240 drawings have the same best answer.** Every winner is unique. The coarse winner finishes in the bottom half on 82 drawings when rescored with fine credit. On average it misses 0.021776 of the best possible fine score. Moving from the coarse test to agreement on both finer grids removes 26,787 passing starts across the 3,840 completions and adds 10,269. The two tests share 248,758 passing starts.
 
 That is room for training to help. The 480 new questions remain separate, and the player comparison still depends on those answers.
+
+## Did the players learn the new signal?
+
+The [four continuations](../reports/reward-fit.json) took 2,083 seconds on the Spark. Across three seeds that amounts to 24 new adapters, 1,440 updates per role and 23,040 presentations per role. We independently checked both players’ gradients and recovered the final practice choices on both grids.
+
+| Designer | Coarse credit | Fine credit | Best fine answer / 240 |
+| --- | ---: | ---: | ---: |
+| Supervised parent | 0.340478 | 0.307146 | 23 |
+| Coarse, fixed opponent | 0.344280 | 0.307241 | 24 |
+| Coarse, self-play | 0.344607 | 0.307087 | 20 |
+| Fine, fixed opponent | 0.340908 | 0.310894 | 37 |
+| Fine, self-play | 0.342031 | 0.311102 | 37 |
+
+The two self-play ensembles chose different cuts on 134 of the 240 practice drawings. The two fine ensembles differed on 29. The model adapted to the reward during training. These numbers cannot establish that it learned a transferable rule or that it needed a changing opponent.

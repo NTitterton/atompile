@@ -7703,3 +7703,7 @@ The two earlier five-load panels supplied five distinct wheels. We independently
 ## 2027-01-02 · From three cuts to a clearance forecast
 
 The new reader joins 3,072 starts on 512 wheels to 1,536 forecast prompts. We verified all launch labels, both GPT-OSS readouts and the benchmark example before preparing the public Triple Starts archive.
+
+## 2027-01-02 · New feedback changes the practice designs
+
+We checked the 1,440 paired updates and audited both players. Changing the reward changed 134 of 240 self-play practice answers. With the finer reward, holding the opponent fixed changed 29. The next comparison uses the 480 unseen drawings.
