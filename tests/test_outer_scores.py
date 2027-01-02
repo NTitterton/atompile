@@ -107,6 +107,34 @@ def test_overlap_requires_identical_wheel_and_reference():
         g.partition(questions, {**a, g.PRIMARY: ["00"] * 479}, b)
 
 
+def test_complete_schedule_separates_the_ballot_from_the_answers(tmp_path, monkeypatch):
+    rows = prompts()
+    outer = {k: ["01"] * 480 for k in g.o.POLICIES}
+    original = {k: ["00"] * 480 for k in r.METHODS}
+    questions, votes, rewards = ("a" * 64, "b" * 64, "c" * 64)
+    new = dict(questions=questions, choices=outer)
+    reference = dict(
+        job=dict(questions=questions),
+        choices=original,
+        measurement=g.earlier.ballot.measurement(rows, original),
+    )
+    monkeypatch.setattr(g.ballot, "locked", {votes: new}.__getitem__)
+    monkeypatch.setattr(g.earlier.ballot, "locked", {rewards: reference}.__getitem__)
+    monkeypatch.setattr(r, "fresh", {questions: rows}.__getitem__)
+    monkeypatch.setattr(g, "PLAN", tmp_path / "plan.json")
+    plan = g.schedule(votes, rewards)
+    assert plan["votes"] == votes and plan["rewards"] == rewards and plan["questions"] == questions
+    assert plan["choices"] == outer | {k: original[k] for k in g.o.REFERENCES}
+    assert len(plan["measure"]) == 481 and len(plan["reuse"]) == 480
+    g.PLAN.write_bytes(d.encode(plan))
+    reloaded = g.locked(digest(g.PLAN))
+    assert reloaded == plan
+    reloaded["choices"]["local"][0] = "22"
+    g.PLAN.write_bytes(d.encode(reloaded))
+    with pytest.raises(ValueError, match="Changed union"):
+        g.locked(digest(g.PLAN))
+
+
 def test_published_schedule():
     if not g.PLAN.exists():
         pytest.skip("Awaiting both sets of decisions")

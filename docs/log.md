@@ -7375,3 +7375,7 @@ The offline results viewer compares four teams on 480 random drawings, isolates 
 ## 2027-01-02 · Independent shuffles for designer and inspector
 
 The second set of 18 GPT-OSS-120B adapters completed 5,040 paired steps in 53.3 minutes on the Spark. Reordering each player's gradients to physical moves reproduced every epoch. A separate pass verified the weights and the scores on the 1,920 practice drawings. The 480 test cases are still ungraded. 180 tests passed with two later fits pending. No paid compute.
+
+## 2027-01-02 · Check the whole schedule before the new fits
+
+The portable replay rehearsal found that the schedule builder tried to name both its source digest and its answer table choices. The digest now lives under votes. The test constructs and checks the complete schedule, then changes an answer to verify rejection. Selection, scoring, inputs and budgets stay fixed. The Spark passed 160 tests, with six waiting for real trials.

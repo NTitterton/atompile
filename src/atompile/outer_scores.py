@@ -68,7 +68,7 @@ def schedule(choices, rewards):
         version=o.VERSION,
         protocol=o.PIN,
         scoring=digest(Path(__file__)),
-        choices=choices,
+        votes=choices,
         rewards=rewards,
         questions=new["questions"],
         **partition(rows, new["choices"], previous["choices"]),
@@ -77,7 +77,7 @@ def schedule(choices, rewards):
 
 def locked(pin):
     plan = d.read(PLAN, pin)
-    if d.encode(plan) != d.encode(schedule(plan["choices"], plan["rewards"])):
+    if d.encode(plan) != d.encode(schedule(plan["votes"], plan["rewards"])):
         raise ValueError("Changed union of test wheels")
     return plan
 
