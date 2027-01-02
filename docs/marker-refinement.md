@@ -24,3 +24,22 @@ Use the full indexed contact field, 128 starts and five brakes from 650 through 
 Subtract Ordinary from Separate for each drawing and average the 480 differences. Use 20,000 paired resamples with NumPy default_rng and seed 270102811. For each draw, take four drawings with replacement within each of the 120 site pairs in order. Keep the scores of all six methods together. Report sorted ranks 500 and 19,501, counting from one. A lead survives if both the mean and the lower endpoint are positive.
 
 Report work on common starts separately from gains and losses of starts. Also check which of the original head-to-head decisions change direction. Keep all secondary contrasts descriptive. Two smaller steps can expose a sensitivity to the integrator. They still use the same rigid contact approximation.
+
+## Reproduce the calculation
+
+Use the same indexed contact fields as [Reward Steps](reward-steps.md#recover-the-training-measurements). The [planner](../src/atompile/marker_refinement.py) links each physical decision to its 20 fs work, then recovers the original 480 paired differences. The [runner](../scripts/workshop/marker_refinement.py) takes one list and a separate work directory.
+
+```sh
+export PYTHONPATH=src
+tool=scripts/workshop/marker_refinement.py
+python "$tool" confirm
+PLAN=$(python -c 'from pathlib import Path; from atompile.fetch import digest; print(digest(Path("reports/marker-refinement-plan.json")))')
+for phase in measure repeat verify
+do
+    python "$tool" "$phase" --plan "$PLAN" --fields "$FIELDS" --root "$WORK" --workers 3 || exit 1
+done
+```
+
+For a fresh run with empty report paths, use `plan` before `confirm` and `record` before `verify`. The simulation can resume after `--limit` new wheels. Finish the first traversal before starting the second.
+
+To replay the comparison from the public reports, set `RESULT` to the SHA-256 of `reports/marker-refinement.json` and run `python "$tool" check --plan "$PLAN" --sha256 "$RESULT"`. This needs neither a model nor the simulation directories. Read the rows of `against.ordinary.transitions` as the old outcomes and the columns as the new outcomes. Both axes count losses, ties and wins for Separate in that order.

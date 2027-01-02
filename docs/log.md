@@ -7751,3 +7751,7 @@ The proposed center passed all 32 starts on the split wheel but only 17 survived
 ## 2027-01-02 · Tooth Subsets is public
 
 [Tooth Subsets](https://huggingface.co/datasets/nicktitterton/atompile/tree/tooth-subsets) covers the 69 oriented designs and the order of every change. Both revisions passed anonymous download checks, including all 726 paths and the two fine grids. The Spark passed all 98 checks.
+
+## 2027-01-02 · Carry physical decisions from the fast screen to both finer grids
+
+The planner recovered the same 480 coarse differences. Tests check marker identities, paired resampling, verdict reversals, fine work, coverage and ties. On the Spark 93 checks passed and two await the final measurement reports.
