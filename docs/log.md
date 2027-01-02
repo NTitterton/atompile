@@ -7371,3 +7371,7 @@ The Spark completed 1,413,120 launches twice, including the unchanged gear. Four
 ## 2027-01-02 · Replay the 107 changes of winner
 
 The offline results viewer compares four teams on 480 random drawings, isolates speed and torque and follows each of 128 starts down to five individual brake outcomes. The Spark checked both renderers against 279,552 fine test records, nine CSV comparisons and all earlier two cut results. All 36 focused tests passed. Only the results page loads the new data. The blind game stays separate.
+
+## 2027-01-02 · Independent shuffles for designer and inspector
+
+The second set of 18 GPT-OSS-120B adapters completed 5,040 paired steps in 53.3 minutes on the Spark. Reordering each player's gradients to physical moves reproduced every epoch. A separate pass verified the weights and the scores on the 1,920 practice drawings. The 480 test cases are still ungraded. 180 tests passed with two later fits pending. No paid compute.

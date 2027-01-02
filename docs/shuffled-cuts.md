@@ -64,6 +64,20 @@ done
 
 The designer and inspector use different permutations. Even if they read the same base logits at displayed position 3, that position can represent a different cut and opening. Restore the positions separately before subtracting the base score from either player's digit margin.
 
+### Did both players train on the intended moves?
+
+The Spark completed 5,040 paired updates in 53.3 minutes. The [training report](../reports/shuffled-fit.json) covers all 42 epochs and all 18 new adapters. Reversing the shuffles recovered every logged loss to within 7.2 × 10⁻¹⁵ and reproduced the gradients exactly. Each adapter contains 331,776 trainable parameters. Across both roles and three seeds, the 18 weight files total 23,906,880 bytes.
+
+On the **1,920 practice drawings**, averaging the three designers’ probabilities and translating the winning markers back into cuts gave these results. The best cut column includes ties. Repeated use of the same drawings and permutations makes these training checks unsuitable for estimating transfer.
+
+| Training | Mean credit | Chose a best cut |
+| --- | ---: | ---: |
+| Supervised | 0.342192 | 337 |
+| Fixed opponent | 0.344138 | 366 |
+| Self-play | 0.343992 | 356 |
+
+For the following test use `FIT=caed1f91b341a22a9618121a62b19bb3df9b97371f4d6cdfe5b51e2d5d37d350`.
+
 ## Compare both sets of adapters
 
 Set `FIT` to the SHA-256 of `reports/shuffled-fit.json`, `ORIGINAL` to the original Brake Players directory, `MIXED` to the new training directory and `SCORES` to a fresh directory. All 36 adapters and the base checkpoint share the same frozen activations for a group. Score batches of 16 and keep each batch intact when reversing the order.
