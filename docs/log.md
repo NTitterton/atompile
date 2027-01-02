@@ -7423,3 +7423,7 @@ All 243 spring solutions matched under reverse traversal. Independent recovery f
 ## 2027-01-02 · Two Atoms model inputs
 
 Added the original control comparison and the five nominations per mass. The rehearsal with existing scores passed, including ties on the worst predicted sign and the total.
+
+## 2027-01-02 · Two Atoms prompt resolution
+
+Twelve restoration drawings give seven prompts at the registered resolution. All 36 exchanges have distinct inputs. Confirmed the 65,280 tokens, control indices, finalist assignments and exact rounded estimates before scoring.

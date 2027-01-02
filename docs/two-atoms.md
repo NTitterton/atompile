@@ -71,3 +71,9 @@ python "$tool" check --plan "$PLAN" --picks "$PICKS"
 ```
 
 The last command uses the public reports alone. It recomputes the signed forecasts, the nomination order at each mass and the comparison between the two control groups.
+
+### Which options can a player distinguish?
+
+The [recorded prompts](../reports/refill-ballot-prompts.json) give the players seven distinct inputs for the 12 direct restoration finalists. Three pairs and one group of three become identical after rounding the predicted twists to microdegrees. These drawings share all model scores. In a tie we use the original spring ranking, which retains additional precision. The 36 exchange finalists have distinct inputs. Two of the 48 finalists were screened in Second Split, without a signed test.
+
+There are 43 new inputs, 21 old controls, four orders per input and 65,280 tokens before padding. We checked the mass and all eight estimates on every drawing against the spring report and recovered the 43 distinct inputs separately.
