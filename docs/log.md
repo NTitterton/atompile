@@ -7123,3 +7123,7 @@ The readout checks both evaluation orders and keeps all 291,840 scores from the 
 ## 2027-01-02 · Set the joint scoring rule before collecting the test fields
 
 The paired replay can account for every credit on all 61,440 starts per method. An independent test reproduced the integer sums for 20,000 resamples and both interval ranks. The Spark ran 82 checks successfully. Seven checks await measurements or model outputs.
+
+## 2027-01-02 · When the option moves, does the designer move with it?
+
+We registered a secondary test during the second traversal of the original random wheels. It keeps the two halves of the prompt marker movable independently. The self-play designer gets credit for retaining the physical choice when only the cuts reverse and loses credit for staying at the same marker. Original labels and endpoints stay fixed.

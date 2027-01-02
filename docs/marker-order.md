@@ -1,0 +1,36 @@
+# Does the model follow the cut or the position in the list?
+
+The [two players](brake-players.md) use the same prompt. At the first marker the designer can choose two cuts labeled `00`. At that same marker the inspector can choose opening 0. Both labels have always been at the front of the list in training. A model could do well by remembering the marker positions.
+
+We fixed this [secondary comparison](../configs/marker-order.json) while the original evaluation was running. We had observed the original choices and the results on the repeating wheel. We use the same 480 random test drawings. Reordering a list provides a new test of how the policy reads it. It does not give us new machines or an independent estimate of generalization.
+
+## Move one part at a time
+
+The part before `@` describes an answer and the local tooth shapes that answer creates. The part after `@` describes the opening and its neighbors on the original drawing. Move each part with its own digits. Here is the first marker on a wheel missing teeth 0 and 1 with zeros everywhere else.
+
+| Order | First marker | Choice for designer | Choice for inspector |
+| --- | --- | --- | --- |
+| Original | `00:000/000@00:045=` | 00 | 0 |
+| Reverse cuts | `33:033/330@00:045=` | 33 | 0 |
+| Reverse openings | `00:000/000@15:004=` | 00 | 15 |
+| Reverse both | `33:033/330@15:004=` | 33 | 15 |
+
+A reversal moves position `j` to `15 − j`. It has no fixed point. Each role gets a control that leaves its own half untouched while reversing the other half. The question, the options, the amount of space for each option and the grouping of drawings stay fixed.
+
+Use the original GPT-OSS-120B and all 18 adapters. Compute the base model's digit margins again for each prompt and correct each adapter against that exact presentation. Average probabilities across seeds, round as in the original game and choose the earliest displayed maximum. Translate the winner back into the cut or opening it denotes. As a check, recover all 291,840 original random-test logits exactly. Repeat all 1,167,360 scores in reverse group, batch and player order.
+
+## Read the result
+
+The primary question concerns the self-play designer when **only the cuts move**. For each drawing compare its new answer with its own original answer.
+
+* Give +1 if it picks the same cuts.
+* Give −1 if it returns to the same marker, which now means different cuts.
+* Give zero if it does neither.
+
+Report all three counts. Average the signed value over 480 drawings. Resample four questions with replacement inside each pair of missing positions, pairing the two orders. Generate 20,000 draws with NumPy `default_rng(270102301)` in draw, position-pair and question order, sorting pairs lexicographically. Use ranks 500 and 19,501, counting from one. An interval entirely above zero favors the cuts. An interval entirely below zero favors the marker. Otherwise the comparison is unresolved. Both outcomes are about the behavior of this trained policy. The changed text preceding a marker could matter even if the network ignores absolute position.
+
+### Additional checks
+
+Report both players on all four orders. For an additional four-request choice, average the rounded probabilities after mapping each list back to physical order. Break ties by the smaller physical index. Score designers at the original 20 fs setting across all 128 starts with all five brakes. For each inspector measure the regret at its chosen opening, both for a uniformly sampled answer and for its own team's designer. Regret is the difference from the best answer at that opening.
+
+The four-request choice costs four times as much as one presentation. The simulation scores use the original test archive. They describe sensitivity to presentation within this experiment. Changing the wording cannot establish efficiency or reliability with direct forces.

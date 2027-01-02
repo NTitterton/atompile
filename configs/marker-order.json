@@ -1,0 +1,54 @@
+{
+  "version": "marker-order-1",
+  "sources": {
+    "reports/brake-drawings.json": "61abe7ecb644efef9c8f6e20e9394f69a83baaeb1a47bfbc1ad191f671ee479d",
+    "reports/brake-training.json": "3b6e8597d2339e006ec1104253ed0cd4243d638f2ba065ba2f5d5100f32b1cfa",
+    "reports/brake-tasks.json": "9bcfc7ed62c7d9a0a2623472c4d3366e166bf4cb1ccb2a4fbf8b1a312a91aaa2",
+    "reports/brake-fit.json": "ac22eb27b355a307169628a169f46e6661bba2da02b1f35b9ba5d9ff72fd2020",
+    "reports/brake-tokens.json": "442c53ef8c808aadc10b3b1de63ded66dd03b9ff20b535bc312fb375780d3b0d",
+    "configs/brake-players.json": "6ecd36b4a764da495a3e9661b96f4df727051590e43d3d14d4b6e9eb058886c1",
+    "reports/brake-players.json": "954a92be442b81e804bd49c01774dfdd88cd82371687886675954d2636936caa",
+    "reports/brake-players.json.gz": "1962599b7f18012b090ed6b065ddeab70639dfae6df981c30389fa47ba0871bb"
+  },
+  "split": "test",
+  "rows": 480,
+  "group": 240,
+  "presentations": [
+    "original",
+    "cuts",
+    "openings",
+    "both"
+  ],
+  "order": "Move the indicated halves of each marker from index j to 15-j. Keep each code and its neighbor digits together. Keep the other halves in place.",
+  "policies": [
+    "base",
+    "supervised",
+    "fixed",
+    "league"
+  ],
+  "roles": [
+    "designer",
+    "inspector"
+  ],
+  "seeds": [
+    27010171,
+    27010172,
+    27010173
+  ],
+  "choice": "Recompute the original corrected margins on each presentation with that presentation's base logits. Preserve the raw base policy as a separate control. Average before rounding. Keep the earliest displayed marker for a tie, then map its index to the physical option for that role.",
+  "primary": {
+    "role": "designer",
+    "policy": "league",
+    "change": "cuts",
+    "statistic": "number retaining the physical action minus number retaining the marker position, divided by 480",
+    "resample": 270102301,
+    "draws": 20000,
+    "ranks": [
+      500,
+      19501
+    ],
+    "interpretation": "A positive interval favors retaining the physical choice, a negative one favors the position. Report all other cases as unresolved."
+  },
+  "additional": "Compare both players on all presentations to their own original choices. Include the four-setting vote, the average of the rounded probabilities in physical order with ties going to the lowest physical index. Compare designer scores on the full original 20 fs grid, and compare inspector regret against uniform actions and the corresponding designer.",
+  "verification": "Re-evaluate all four presentations in both orders. Original scores must match every recorded float32 logit. Never train or choose another model on this comparison."
+}
