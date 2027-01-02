@@ -7135,3 +7135,7 @@ The Spark checked the eight groups on the CPU. Only three token fields moved wit
 ## 2027-01-02 · Matching positions for 30,720 markers
 
 The Spark checked each answer digit on every marker twice. The two unchanged groups have the original token hashes. In each of the six altered groups, the input IDs matched the corresponding permutation of those original tokens.
+
+## 2027-01-02 · Measure what a change of order would cost
+
+The scoring code separates the marker chosen, the underlying physical alternative and its simulated performance. It also checks each inspector against the same uniform mixture of designs. A separate resampling test recovered both ranks over 20,000 draws.
