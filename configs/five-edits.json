@@ -1,0 +1,37 @@
+{
+  "version": "five-edits-1",
+  "sources": {
+    "configs/third-grid.json": "a324e665baaa1b6471d52424a5474585109167a4df9401c93d977c0d3921f5c5",
+    "src/atompile/third_grid.py": "ae630df70e6d499663fced03eb9fac36903cfa71139885a82e77049c29331f9e",
+    "src/nanollm/workshop/third_grid.py": "7fc0c7dfab8185971aabe28bbbbc8ea8e6b4e604bfb1b7825efcfcda1b2d15b9",
+    "reports/third-grid-plan.json": "6c7abc85c122b6054375836ffd31adefba9281ed4c0e42905a64b20c541f1b68",
+    "configs/restore-symmetry.json": "4a015609d5c871e6a2e0beb7a14648781c8fd764461a398aa4f294341fa0bbbe",
+    "src/atompile/restore_symmetry.py": "7a36a99a1741be68f7c86f6b7ca9201c17d8cd626fea771962cce92ad8efbabb",
+    "reports/restore-symmetry-plan.json": "51b0d429713a4670a265c763706bb845a130725ab62b32200169d75358bf13eb",
+    "reports/restore-symmetry.json": "325a3d92583b9fd90d3b3304205f1a4c55bc960053e2dd9e3085f68955f778d5",
+    "reports/restore-symmetry.json.gz": "69e9ba5225e95d658c3318372825aefb2fbb26f998cd1042a165d9954702c090"
+  },
+  "proposal": "1010000000010101",
+  "parent": "1010100000010101",
+  "uniform": "0000000000000000",
+  "restored_site": 4,
+  "order": [
+    "5fs",
+    "1.25fs",
+    "1fs"
+  ],
+  "loads_pN_nm": [
+    650,
+    787.5,
+    925,
+    1062.5,
+    1200
+  ],
+  "starts": 128,
+  "launches_per_order": 1920,
+  "source": "One exploratory proposal chosen after the Six Teeth screen. The only proper subset matching the complete league wheel in number of passes and credit gained eight starts and lost six. It is ineligible to replace the original nomination.",
+  "question": "With direct atom contacts, does the wheel with five edits improve coverage and delivered work per charged input over the six-edit wheel? Compare the same wheel with Uniform separately.",
+  "reuse": "Verify the full Third Grid report against its plan and inputs. Reuse the two specified controls including every failed start. Measure all 1920 launches for the proposal at all three steps in both orders. Require identical records and the same fixture. Never retune, rotate or replace a wheel.",
+  "primary": "Against the six-edit parent, require the original joint rule on 5 and 1.25 fs, more all-five starts at 1 fs and more starts passing all fifteen trials. Require strictly higher fractions of uniform work to charged supply on shared fifteen-trial starts at every step. An empty intersection fails.",
+  "secondary": "Apply the same test against Uniform. Also report how many gains and losses persist from the screening field to direct five-load starts passing at both earlier steps and then to passing all fifteen trials. Track retention of every parent pass separately. This is a follow-up to search on the same fixtures."
+}

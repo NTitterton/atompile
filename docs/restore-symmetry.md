@@ -133,3 +133,5 @@ There was **no order** from Uniform to this finalist that avoided a drop in work
 ## Explore each combination
 
 The [Six Teeth viewer](../site/README.md#which-teeth-matter) replays the integer credit and pass masks from the 69 drawings. Compare a particular start, examine how the value of a site depends on earlier edits and export the geometry. The offline browser checks cover all 726 orders across the four finalists.
+
+The [direct test of five edits](five-edits.md) follows the single alternative that traded six starts for eight in screening. It preserves the original model comparison and checks the identities of the starts gained or lost.
