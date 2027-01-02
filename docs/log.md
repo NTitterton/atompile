@@ -7303,3 +7303,7 @@ The first full geometry check called a loader missing from the motion module. Sw
 ## 2027-01-02 · Move both axes of the training game
 
 The [prompt builder](shuffled-cuts.md#recover-the-questions-and-tokens) moves each label with its neighbors. Check that each payoff returns to the right physical cut and opening. All 43 available focused checks passed on the Spark. Four require input or motion reports.
+
+## 2027-01-02 · Seven old rotations rejected
+
+[Shuffled Cuts](shuffled-cuts.md#recover-the-questions-and-tokens) keeps 7,680 new wheel completions after screening against 345,638 earlier rotations. An independent check rebuilt the history, population and all 4,800 practice and test permutations. All 44 available checks passed on the Spark.

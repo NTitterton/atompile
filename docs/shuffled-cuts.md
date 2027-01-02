@@ -40,3 +40,7 @@ python "$script" rebuild --plan "$PLAN" --checkpoints "$CHECKPOINTS"
 ```
 
 The [input check](../src/nanollm/workshop/shuffled_cuts.py) sets aside complete rotations, then matches every rendered token to its position on the original list. Within the 11 tokens of each marker, offsets 1, 3 and 5 move with the cuts. Offsets 7 and 9 move with the openings. The question, separators, rating positions and padding are unchanged. Rebuilding checks the boundaries for both possible next digits on every marker.
+
+The [new questions](../reports/shuffled-cuts.json) exclude 345,638 earlier rotations and check 17,619 unbalanced wheels. Seven proposals overlapped the earlier set. The 7,680 accepted completions are unique up to rotation. Use `PLAN=841de8a1ce2e580d13ada02ae0b9c481eb6578ec2d5135170d5f200323d7620a`.
+
+For example, the first shuffled test marker offers cuts `31` and opening 15. In the mirrored list it offers cuts `01` and the same opening. The first 16 shuffled cuts in order are `31 00 22 21 30 32 02 20 23 10 13 12 11 03 33 01`.
