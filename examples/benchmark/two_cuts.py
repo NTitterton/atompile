@@ -24,6 +24,12 @@ PIN = "88e38c32909588462cb477232395b84e634227105076731ef29aa8575a393a27"
 PINS = {
     "brake-drawings.json": "61abe7ecb644efef9c8f6e20e9394f69a83baaeb1a47bfbc1ad191f671ee479d",
     "brake-tasks.json": "9bcfc7ed62c7d9a0a2623472c4d3366e166bf4cb1ccb2a4fbf8b1a312a91aaa2",
+    "brake-players.json": "954a92be442b81e804bd49c01774dfdd88cd82371687886675954d2636936caa",
+    "brake-test.json": "debe4d9a2edfbacc4c4a3efbf95cc2d8cbd6c70ca46fd75c1f8217f5561ba004",
+    "brake-test.json.gz": "6599f8f0e309e74f2cd821b45af091c280b02f9b079b1b1c7396976c9d95abd6",
+    "brake-rims.json": "91806afdd368a3e5bba3ab821509654ebc3c5169e9de48161e4bd898d3adeab0",
+    "brake-rims.json.gz": "40af926ea1bc91544809b2d2f2f7f7289c6d0f2e67f027d93afa03aa46b7bbc6",
+    "brake-results.json": "80e65f4f0e545a10277a365c8f1e3ce146531bba194b618bf78b4a7a3be8c163",
 }
 SPLITS = ("test", "repeat")
 SCALE = 1_000_000

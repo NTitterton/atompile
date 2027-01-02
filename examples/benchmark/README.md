@@ -300,6 +300,18 @@ Each question file contains one JSON object per line. Send the `prompt` to a mod
 
 For a prospective comparison, save both question and answer digests before seeing any results. [How the models play](../../docs/brake-players.md) describes the difference between choosing good cuts and inspecting for an avoidable loss.
 
+### Score a pair and check the built-in competitors
+
+```sh
+python "$game" score test designer.jsonl --challenge inspector.jsonl
+python "$game" replay test league --against fixed
+python "$game" verify
+```
+
+For the designer, `mean` gives the mean credit per start including failures, `starts` counts starts per wheel surviving all five brakes and `shortfall` measures the gap to the best completion on each drawing. For the inspector, `regret` is the mean avoidable loss it found, `worst` is the highest it could have found and `positive` counts the drawings on which a better cut existed at its chosen opening.
+
+Use `--against supervised`, `--against fixed` or `--against league` to compare the inspectors. Omit the option to see only the designer. The same three names work for the designer, alongside `base`, `zero`, `position`, `constant` and `local`. The `verify` command reconstructs the scores from five launch masks and measured energies, then checks all 17 designers and 36 matchups per panel. The scores are reproducible on open examples. The direct contact tests concern only shortlisted wheels.
+
 ### Fit your own rule
 
 ```sh

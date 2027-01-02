@@ -7151,3 +7151,7 @@ The two Spark runs agreed over 4,915,200 launches each. The test archive has 552
 ## 2027-01-02 · A gain over supervision and a near tie between opponents
 
 At 20 fs the 120B self-play ensemble gains 0.001662 over supervision, with a paired range +0.000360 to +0.002995. The fixed-opponent control trails by just 0.000011. Local triples lead the submitted ensembles. A separate Spark calculation recovered each score, inspector matchup and all 20,000 resamples. All 88 checks passed.
+
+## 2027-01-02 · The Two Cuts scorer can read a new answer sheet
+
+The Spark replayed the published designer and inspector matchups and scored example answers on both panels with site packages disabled. All 37 related tests passed. The blind exporter and validator still run without the outcomes.

@@ -239,3 +239,5 @@ On the 1,920 practice drawings, changing the cuts could change pass or fail on 7
 ## Do the training rewards matter?
 
 [Compare self-play at two resolutions](reward-steps.md) by starting at the same supervised checkpoints. The paired study will change how 240 practice games are scored and take the resulting policies to 480 new drawings.
+
+[Replay or grade a submission](../examples/benchmark/README.md#score-a-pair-and-check-the-built-in-competitors) with standard Python. The scorer works from the masks and energy records on both panels. Use the random questions for the primary comparison.
