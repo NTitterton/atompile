@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**The best whole-rim self-play entry passed 80 of 128 starts under direct contact.** That put it [five ahead of the local entry and one behind Uniform](docs/eight-moves.md#which-finalist-worked-under-direct-contact). It improved matched work by 0.021 and 0.012 percentage points at the two steps, falling short on reliability.
+
 **Shuffling the training options changed the answers more clearly than the work scores.** Under reversal the [new self-play team](docs/shuffled-cuts.md#did-training-on-shuffled-lists-help) kept the same physical edit 71 times out of 480, compared with five originally. Its mean gain on shuffled questions was +0.000834 with a paired range from −0.001225 to +0.002874.
 
 **Six edits that looked like a loss of 13 starts in isolation gained two together.** None of the [720 orders](docs/restore-symmetry.md#do-the-edits-help-one-at-a-time) kept work and passes from falling at some point. Removing the edit at site 4 took the model’s wheel from 80 to 82 passing starts, but traded away six of the original successes.

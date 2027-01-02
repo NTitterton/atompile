@@ -7667,3 +7667,7 @@ The [lab guide](../site/README.md#search-the-lab) includes every HTML example pl
 ## 2027-01-02 · Same practice games with separate attention
 
 The [independent-marker fit](separate-cuts.md#training-on-independent-markers) completed 5,040 updates on the Spark in 3,088 seconds. A separate calculation reconstructed all three training ensembles and checked both players’ weights and the original option permutations.
+
+## 2027-01-02 · The whole-rim finalist gained on work but missed the reliability target
+
+The [direct test](eight-moves.md#which-finalist-worked-under-direct-contact) gave 80 starts to self-play, 75 to the local rule and 81 to Uniform. We verified all 2,560 new trajectories in both orders and the matched fractions. The Spark passed 47 checks.

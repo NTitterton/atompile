@@ -221,3 +221,17 @@ We [tested every subset](restore-symmetry.md#which-changes-can-we-undo) of the s
 ## What did each tooth buy?
 
 [Restore one tooth at a time](../site/README.md#which-teeth-matter) on the selected wheel. [The study](restore-symmetry.md) checks all 64 combinations against the same 128 starting states.
+
+## Which finalist worked under direct contact?
+
+**The self-play drawing passed 80 starts, the local drawing 75 and Uniform 81.** The relative order of the two edited finalists reversed on this calculation. The self-play gear kept the same count it had on the fine fields, but five starting states changed from success to failure and five others changed back. The local gear lost eight successes and gained none.
+
+| Gear | 5 fs | 1.25 fs | Both / 128 | Gained / lost vs Uniform | Matched work at 5 fs | At 1.25 fs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Uniform | 82 | 89 | 81 | 0 / 0 | — | — |
+| Self-play | 85 | 84 | 80 | 12 / 13 | +0.02119 pp | +0.01237 pp |
+| Local rule | 79 | 84 | 75 | 4 / 10 | −0.00575 pp | +0.00862 pp |
+
+The last columns are changes in the share of input converted to uniform work, in percentage points. The self-play comparison uses 68 shared starts and the local comparison uses 71. The self-play gear improved this fraction at both step sizes but lost five starts against Uniform at 1.25 fs. Neither wheel met the full criterion. These two individual results leave the scores across all 120 original drawings unchanged.
+
+The [direct report](../reports/eight-finals.json) checks 2,560 launches and their reverse traversal, each covering 866,880,000 integration steps. We reconstructed the matched fractions and all pass counts separately from the [recorded observations](../reports/eight-finals.json.gz). A lost monitoring connection did not interrupt the two completed traversals on the Spark.
