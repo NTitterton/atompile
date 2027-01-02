@@ -195,3 +195,17 @@ python "$tool" --live --checkpoints "$CHECKPOINTS" --index 479
 ```
 
 The last command replays the original batch against the saved scores. Fresh drawings and inspector suggestions have no filed test verdict. The [full replay](../scripts/workshop/replay_reward_players.py) checks 291,840 digit scores from the unmodified checkpoint and the 18 designers. The [adapter audit](../scripts/workshop/export_reward_players.py) also checks the projections for all 12 inspectors.
+
+## How often does the reward change the answer?
+
+The [practice measurements](../reports/reward-fields.json) cover 240 drawings, 16 completions per drawing and 16 openings per completion. The 5 and 1.25 fs tables required 4,915,200 launches, plus 1,280 on Uniform. A second traversal reproduced all of them. We checked all 61,440 opening rewards independently from the stored energy sums.
+
+| Practice measure | Coarse | Fine |
+| --- | ---: | ---: |
+| Average over all 16 completions | 0.333147 | 0.302234 |
+| Always answer `00` | 0.339778 | 0.305373 |
+| Best answer for each drawing | 0.367576 | 0.330368 |
+
+**Only 30 of 240 drawings have the same best answer.** Every winner is unique. The coarse winner finishes in the bottom half on 82 drawings when rescored with fine credit. On average it misses 0.021776 of the best possible fine score. Moving from the coarse test to agreement on both finer grids removes 26,787 passing starts across the 3,840 completions and adds 10,269. The two tests share 248,758 passing starts.
+
+That is room for training to help. The 480 new questions remain separate, and the player comparison still depends on those answers.
