@@ -7323,3 +7323,7 @@ The Spark reproduced [1,263,360 tokens](shuffled-cuts.md#recover-the-questions-a
 ## 2027-01-02 · Replay the scoring rule on earlier data
 
 [The new scorer](shuffled-cuts.md#measure-and-score-the-test-drawings) reproduced the earlier 7,680 wheels’ total of 552,146 successful starts. Independently recovered the scores, inspector regrets, retention and paired draws from test choices on that old panel. Six controls repeated 3,840 launches in both orders. The focused suite passed 47 cases with three waiting on predictions and simulations.
+
+## 2027-01-02 · Thirteen wheels for eight signed tests
+
+[Self-play and fixed opponents chose the same drawing](second-split.md#what-did-the-model-choose) at every mass. They selected the spring leader at one of three masses. The 77,824 mixed scores and 116,736 historical scores repeated on the Spark. None of the 19,456 shared control values changed. Independently recovered all 15 complete rankings. All 173 focused checks passed.

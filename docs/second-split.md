@@ -99,6 +99,20 @@ The last command uses the public reports alone. It recomputes the signed forecas
 
 The [prompt record](../reports/second-ballot-prompts.json) retains 48 distinct rounded inputs and adds 16 historical controls. All 256 contexts and 65,280 nonpadding tokens repeated on the Spark. Use `PLAN=4e3cd279ebd294500ff33513bbd02bee9220266f0e3c0e4b69e5a573fb28a221`. The historical batch of 96 is a separate replay.
 
+### What did the model choose?
+
+The [six methods](../reports/second-ballot.json) nominated 13 distinct wheels for 104 signed tests. **Self-play and the fixed opponent agreed on all three.** At two of the three masses they chose a different structure from the spring calculation. The model sees the predicted twists and mass, so its choice can depend on how the angles vary across the entire wheel.
+
+| Fewer carbons | Self-play choice | Spring rank of this choice | Lowest self-play forecast | Lowest forecast for the spring leader |
+| ---: | --- | ---: | ---: | ---: |
+| 7 | `second-bd966c50cfc4` | 5 of 16 | 57.80% | 53.90% |
+| 10 | `second-73a70b35822a` | 1 of 16 | 46.82% | 46.82% |
+| 14 | `second-262714959e6f` | 2 of 16 | 35.47% | 34.07% |
+
+The smallest forecast in each column was for direction `26+`. The percentages refer to that one signed test. They do not give the probability that an entire wheel will pass.
+
+On the Spark, both traversals agreed on all 77,824 mixed-group logits. The [control check](../reports/second-ballot-controls.json) also reproduced all 116,736 logits in the original group. All 19,456 scores for the 16 shared controls agreed when grouped with the finalists. Use `PICKS=232754698d955ba68325d775363414ed7957c30d06cc85f72698715d26b2138d`.
+
 ## Test each signed load and release
 
 The [static runner](../scripts/workshop/second_loads.py) replays the shortlist and ballots, rebuilds every nominated specimen and checks its atom counts, exterior, surface, spring constants and center. For each distinct wheel it starts from a state with no load. Apply each signed torque separately, then release it. A complete traversal has 17 states per wheel. Repeat in reverse order. Repeated nominations count in the method comparisons. The prediction error counts each resolved angle once.
