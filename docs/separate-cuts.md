@@ -156,3 +156,18 @@ The Spark finished the [18 adapters](../reports/separate-fit.json) in 3,088 seco
 | Self-play | 0.344583 | 342 |
 
 These numbers use the drawings the model saw during training. The registered comparison concerns the shuffled view of the other 480 questions. The two training groups use the same practice and test partitions.
+
+## Reversing the list
+
+The [decisions](../reports/separate-choices.json) reproduce all 1,167,360 digit scores when we evaluate the models in the opposite order with the inputs fixed. We independently decoded 15,360 decisions across the four presentations. None required breaking a tie for first place.
+
+Reversing the **intact markers** changed 291,838 of 291,840 raw digit scores after putting them back in order. For the self-play designer it changed 150 decisions out of 480. For the self-play inspector it changed 178. This is different from the mirrored view, where we change the associations inside the markers.
+
+| Designer | Same physical cuts on reversal | Same physical cuts on mirroring |
+| --- | ---: | ---: |
+| Frozen | 255 | 59 |
+| Supervised | 318 | 175 |
+| Fixed opponents | 317 | 160 |
+| Self-play | 330 | 163 |
+
+All counts are out of 480. Each marker has a separate attention history, yet moving a complete marker within the computation can still affect the output. These measurements alone do not identify which numerical operation causes the change.
