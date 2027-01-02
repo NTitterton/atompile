@@ -109,6 +109,21 @@ python -m pytest -q tests/test_gallery_two_cuts_scores.py
 python -m scripts.check_gallery_two_cuts_scores
 ```
 
+### Why did the winner change?
+
+In [Which cuts hold up?](cut-results.html) open **Do the winners change at finer steps?** on the random panel. Choose two of Self-play, Supervised, Fixed opponent and Local rule. **See switches** keeps only drawings where the lead in score reversed. The selector lets you isolate speed and torque. The grid of all 16 completions always uses the original screen.
+
+Try Self-play against Supervised with both motors. On **drawing 4**, cuts 01 win by about 0.00708 in the screen. Cuts 00 lead by about 0.01451 with both fine tests. The table below the grid shows the two entries regardless of the tile you inspect. Choose 00 and start 85, the reverse rolling torque start at opening 10. The lowest brake setting changes from pass to fail at both finer steps. **Next changed start** cycles through every start that gained or lost a pass on the selected gear.
+
+The [measurements](../reports/gallery-fine-cuts.json) cover only the 1,092 wheels the four teams submitted. No finer score appears for an unmeasured drawing. **480 drawings CSV** exports all submitted pairs for the chosen motor setting, including ties and the unfiltered drawings. Read wheel codes as text to preserve leading zeros. For each score divide the integer credit by the divisor in the next column. Two million units per start preserve half-millionths when taking the mean of two successful runs. The [browser checks](../scripts/check_gallery_fine_cuts.py) compare every measured pass and credit to the raw physics archive.
+
+```sh
+export PYTHONPATH=src
+python -m scripts.workshop.gallery_fine_cuts --verify
+python -m pytest -q tests/test_gallery_fine_cuts.py
+python -m scripts.check_gallery_fine_cuts
+```
+
 ## Choose original files
 
 From **AtomPile** open [Choose original files](../examples/data/inputs.html) in the checkout. Set free space to 2000 GB. All of v1's original files would exceed that budget, even though the 42.85 GB main edition fits easily. Choose **Small sample** to keep the four inputs of the [first local build](../docs/data.md#build-and-verify). Open any source to see individual files and its citation. Save the selection for the command line or download the credits and hashes separately. The guide works offline. [Fetching the originals](../docs/data.md#choose-original-files-by-size) needs access to the relevant upstream hosts.

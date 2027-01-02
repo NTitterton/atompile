@@ -120,6 +120,125 @@
     status("Removed your entries from both panels.");
   }
 
+
+  const F=window.cutSteps;
+  const stepName={"20fs":"20 fs","5fs":"5 fs","1.25fs":"1.25 fs",joint:"Both fine"};
+  let refinement=null,pair=null;
+  const stepRow=(root,values)=>{
+    const tr=document.createElement("tr");
+    values.forEach((value,i)=>{
+      const cell=make(i?"td":"th",String(value));
+      if(!i)cell.scope="row";
+      tr.append(cell);
+    });
+    $(root).append(tr);
+    return tr;
+  };
+  function finer(){
+    const ok=panel.key==="test";
+    $("refinement").hidden=!ok;
+    if(ok)refinement??=F.load(panel,window.fineTrials);
+    pair=ok?F.match(refinement,$("playerA").value,$("playerB").value,$("driveCheck").value):null;
+    $("stepMatch").hidden=!pair;$("noPair").hidden=!!pair;
+    const option=$("switched"),n=pair?.switched.length??0;
+    option.hidden=option.disabled=!pair;
+    if(!pair&&$("filter").value==="flip")$("filter").value="all";
+    if(!pair){tell("flipCount","Four designers tested");return;}
+    const {a,b,motor,different,rows}=pair;
+    tell("flipCount",n+(n===1?" switch":" switches")+" · "+$("driveCheck").selectedOptions[0].textContent);
+    tell("stepCaption","A  "+titles[a]+"   /   B  "+titles[b]);
+    $("stepTotals").replaceChildren();
+    for(const r of rows){
+      const delta=r.A.good-r.B.good;
+      stepRow("stepTotals",[stepName[r.step],num(r.A.mean),num(r.B.mean),signed(r.gap),(delta>0?"+":"")+delta]);
+    }
+    const sign=r=>r.A.good-r.B.good;
+    const gap=v=>v===0?"A and B tie":v>0?"A leads by "+v:"B leads by "+(-v);
+    const explanation=different?n+" of "+different+" drawings with different cuts switch winners by score.":"Both designers chose the same cuts on every drawing.";
+    tell("stepVerdict",explanation+" Across "+rows[0].A.n.toLocaleString("en-US")+" starts, "+gap(sign(rows[0]))+" at 20 fs. With both finer checks, "+gap(sign(rows[3]))+".");
+    $("flips").disabled=!n;
+    option.textContent="Switched · "+(motor==="all"?"both drives":motor);
+  }
+  function stepExport(){
+    if(!pair)return;
+    const {a,b,motor,left,right,rows,switched}=pair;
+    csv("two-cuts-refinement-"+a+"-"+b+"-"+motor,[
+      ["id","drive","designer_a","designer_b","wheel_a","wheel_b","switched",
+       ...rows.flatMap(r=>["a","b"].flatMap(k=>["passes","credit","divisor"].map(v=>r.step+"_"+k+"_"+v)))],
+      ...left.map((gear,i)=>[panel.drafts[i].id,motor,a,b,gear.word,right[i].word,Number(switched.includes(i)),
+        ...rows.flatMap(r=>[gear,right[i]].flatMap(g=>{
+          const v=g.stats[r.step][motor];return [v.good,v.units,v.n*2000000];
+        }))])
+    ]);
+  }
+  function drawingCheck(){
+    const show=!!pair&&($("refinement").open||$("filter").value==="flip");
+    $("stepDrawing").hidden=!show;
+    if(!show)return;
+    const win=v=>v>0?"A":v<0?"B":"Tie";
+    const {rows,motor,left,right}=pair;
+    const a=A.rows[index].code,b=B.rows[index].code;
+    const before=rows[0].delta[index],after=rows[3].delta[index];
+    const drive=$("driveCheck").selectedOptions[0].textContent;
+    tell("stepDrawTitle","Drawing "+(index+1)+" · "+drive);
+    tell("stepTeamA","A · "+a);tell("stepTeamB","B · "+b);
+    $("stepDrawRows").replaceChildren();
+    for(const r of [rows[0],rows[3]]){
+      const v=r.delta[index],n=r.A.n/panel.n;
+      const result=g=>num(g.stats[r.step][motor].units/(2000000*n),6);
+      const tr=stepRow("stepDrawRows",[stepName[r.step],result(left[index]),result(right[index]),win(v)]);
+      if(v)tr.children[3].className=v>0?"aheadA":"aheadB";
+    }
+    const summary=a===b?"Same cuts":win(before)===win(after)?"Same winner":before*after<0?"Winner switched":"Tie at one setting";
+    tell("stepShift",before===0&&after===0?"Both scores tied":summary);
+  }
+  function selectedCheck(){
+    const allowed=panel.key==="test",g=current.gear;
+    $("stepStart").hidden=!allowed;
+    if(!allowed)return;
+    const rec=refinement.wheels.get(g.word),j=opening*8+mode;
+    $("nextChange").hidden=$("stepDetail").hidden=!rec;
+    tell("stepChosen","Finer steps · cuts "+code);
+    $("startRows").replaceChildren();
+    tell("startDifference","");
+    if(!rec){
+      tell("stepScope","These cuts have no finer measurements. We retested only the gears submitted by the four teams.");
+      return;
+    }
+    const {short:x,fine:y,stats}=rec;
+    tell("stepScope","Start "+j+" · "+describe(mode)+". Each column of marks follows the brake order above.");
+    const both=i=>x.pass[i]===31&&y.pass[i]===31;
+    const changed=i=>(g.pass[i]===31)!==both(i);
+    const changes=Array.from({length:128},(_,i)=>i).filter(changed);
+    const gain=changes.filter(both).length;
+    for(const step of F.steps){
+      const row=({"20fs":g,"5fs":x,"1.25fs":y})[step];
+      const mask=row?row.pass[j]:x.pass[j]&y.pass[j];
+      const credit=row?row.credit[j]:both(j)?(x.credit[j]+y.credit[j])/2:0;
+      const marks=C.loads.map((_,k)=>mask&(1<<k)?"✓":"×").join(" ");
+      const tr=stepRow("startRows",[stepName[step],marks,num(credit/C.scale),stats[step].all.good]);
+      label(tr.children[1],C.loads.map((load,k)=>load+(mask&(1<<k)?" pass":" fail")).join(", "));
+    }
+    const note=changed(j)?(both(j)?"Gained this start. ":"Lost this start. "):"Same pass result here. ";
+    tell("startDifference",note+"Across all 128 starts, "+gain+" gained and "+(changes.length-gain)+" lost compared with 20 fs.");
+    const next=changes.find(i=>i>j)??changes[0];
+    $("nextChange").disabled=!changes.length||next===j;
+    $("nextChange").onclick=()=>{if(next!==undefined){mode=next%8;orient(next>>3);}};
+  }
+  function stepControls(){
+    $("refinement").ontoggle=drawingCheck;
+    $("driveCheck").onchange=()=>{finer();if($("filter").value==="flip")filter(true);else drawingCheck();};
+    $("defaultCheck").onclick=()=>{
+      $("playerA").value="league";$("playerB").value="supervised";
+      $("driveCheck").value="all";$("filter").value="all";compare();
+    };
+    $("stepsCsv").onclick=stepExport;
+    $("flips").onclick=()=>{
+      $("filter").value="flip";filter(true);
+      $("jump").focus({preventScroll:true});$("bench").scrollIntoView({block:"start"});
+    };
+  }
+
   function compare(home=false){
     const play=id=>C.match(panel.groups,panel.players[$(id).value],lookup());
     A=play("playerA");B=play("playerB");plot(A,"A");plot(B,"B");
@@ -128,12 +247,13 @@
     tell("difference",signed((A.credit-B.credit)/(panel.n*C.unit)));
     tell("matchVerdict","A wins "+w+"  ·  "+d+" tied  ·  B wins "+l);
     ["wins","draws","losses"].forEach((id,j)=>{$(id).style.width=[w,d,l][j]*100/panel.n+"%";});
+    finer();
     filter(false,home);
   }
   function filter(first,home=false){
     const kind=$("filter").value;
     const different=i=>A.rows[i].code!==B.rows[i].code;
-    const pick=({same:i=>!different(i),different,better:i=>gaps[i]>0,worse:i=>gaps[i]<0})[kind]??(()=>true);
+    const pick=({same:i=>!different(i),different,better:i=>gaps[i]>0,worse:i=>gaps[i]<0,flip:i=>pair?.switched.includes(i)})[kind]??(()=>true);
     selection=gaps.map((_,i)=>i).filter(pick);
     if(kind==="plus")selection.sort((i,j)=>gaps[j]-gaps[i]);
     if(kind==="minus")selection.sort((i,j)=>gaps[i]-gaps[j]);
@@ -290,6 +410,7 @@
   }
 
   function chooseStart(){
+    selectedCheck();
     for(let m=0;m<8;m++)press($("launch"+m),mode===m);
     const i=8*opening+mode,gear=current.gear,values=gear.energy(i);
     const desc="Start "+i+" · "+describe(mode)+". ";
@@ -310,7 +431,7 @@
     });
     $("carving").replaceChildren(...symbols);
     label($("carving"),"Completed wheel "+current.gear.word);
-    renderCells();renderStarts();
+    renderCells();renderStarts();drawingCheck();
   }
   function select(v){code=v;render();}
   function orient(j){opening=j;render();}
@@ -335,6 +456,7 @@
     $("metric").onchange=renderCells;
     $("inspect").onclick=()=>orient(lookup()[index]);
     $("scoresCsv").onclick=panelExport;$("trialsCsv").onclick=startExport;
+    stepControls();
     course("test");
   }
   try{init();}

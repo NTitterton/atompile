@@ -60,6 +60,8 @@ ASSETS = (
     "site/cut-results.js",
     "site/cut-credit.js",
     "site/cut-trials.js",
+    "site/cut-steps.js",
+    "site/fine-trials.js",
     "site/teeth.js",
     "site/carve.js",
     "site/braking.js",
@@ -166,6 +168,8 @@ teeth or choose an opening to inspect. Save answers before closing. The
 command-line scorer takes full JSONL submissions for one role at a time.
 Once you have played, cut-results.html compares your answer sheet against
 GPT-OSS. Inspect five passes or failures for each start and export the panel.
+Open the finer steps comparison to see where the winner switches on a drawing.
+Check both motors together or each on its own. Export all 480 comparisons.
 Open the other AtomBench exercises under examples/benchmark/.
 models.html compares the original and trained models on nine additional events.
 Go to the draft picker to inspect a repair or download all 2,048 answers for a comparison.

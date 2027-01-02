@@ -18,6 +18,8 @@
   <script defer src="tooth-camera.js"></script>
   <script defer src="cut-trials.js"></script>
   <script defer src="cut-credit.js"></script>
+  <script defer src="fine-trials.js"></script>
+  <script defer src="cut-steps.js"></script>
   <script defer src="cut-results.js"></script>
 </head>
 <body>
@@ -100,8 +102,37 @@
       </section>
       <div class="referee">
         <label>Inspector <select id="opponent"></select></label>
-        <p>Score averages useful work per unit of input across 128 starts. The starts column counts those that pass all five brakes. Loss found is how much better another cut could do at the inspector’s opening. <a href="#reading">How scoring works</a></p>
+        <p>The 20 fs score averages useful work per unit of input across 128 starts. The starts column counts those that pass all five brakes. Loss found is how much better another cut could do at the inspector’s opening. <a href="#reading">How scoring works</a></p>
       </div>
+      <details id="refinement" class="refinement">
+        <summary><span>Do the winners change at finer steps?</span> <strong id="flipCount"></strong></summary>
+        <div id="noPair" hidden>
+          <p>We repeated all 480 drawings for Self-play, Supervised, Fixed opponent and Local rule. Choose two of those designers above.</p>
+          <button id="defaultCheck" class="outline">Compare Self-play and Supervised</button>
+        </div>
+        <div id="stepMatch">
+          <div class="stepTop">
+            <label>Drive <select id="driveCheck">
+              <option value="all">Both motors</option>
+              <option value="speed">Prescribed speed</option>
+              <option value="torque">Torque</option>
+            </select></label>
+            <button id="stepsCsv" class="outline">480 drawings CSV <svg aria-hidden="true"><use href="#save"/></svg></button>
+          </div>
+          <div class="stepColumns">
+            <table id="stepSummary">
+              <caption id="stepCaption"></caption>
+              <thead><tr><th scope="col">Step</th><th scope="col">A</th><th scope="col">B</th><th scope="col">A − B</th><th scope="col">Starts Δ</th></tr></thead>
+              <tbody id="stepTotals"></tbody>
+            </table>
+            <div class="stepRead">
+              <p id="stepVerdict" aria-live="polite"></p>
+              <button id="flips" class="outline">See switches <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            </div>
+          </div>
+          <p class="aside">The last row requires each start to pass at 5 and 1.25 fs. Each failure earns zero. Starts Δ gives the difference in passes. The drive selector applies to this comparison, the switch filter and the score table under the cuts. The 16 squares always show results from 20 fs for both drives.</p>
+        </div>
+      </details>
       <section id="bench" aria-label="Compare one drawing">
         <div class="scoreBar benchBar">
           <div class="drawing-jump">
@@ -118,6 +149,7 @@
             <option value="same">Same cuts</option>
             <option value="better">A wins</option>
             <option value="worse">B wins</option>
+            <option id="switched" value="flip" hidden>Switched winners</option>
           </select>
           <span id="showing"></span>
           <div id="siblings" aria-label="Other drawings with these two blanks" role="group"></div>
@@ -178,6 +210,13 @@
               </div>
               <p class="selected" aria-live="polite" id="chosen"></p>
               <p class="aside" id="gridKey">Select any square to preview those cuts. Deeper blue means a higher value in this drawing. The selected cell is black.</p>
+              <div id="stepDrawing" class="singleRefine" hidden>
+                <div class="stepTop"><strong id="stepDrawTitle"></strong><span id="stepShift"></span></div>
+                <table aria-labelledby="stepDrawTitle">
+                  <thead><tr><th scope="col">Score</th><th scope="col" id="stepTeamA"></th><th scope="col" id="stepTeamB"></th><th scope="col">Lead</th></tr></thead>
+                  <tbody id="stepDrawRows"></tbody>
+                </table>
+              </div>
             </div>
           </div>
           <div class="detailHead">
@@ -204,6 +243,18 @@
               <p id="energy" role="status"></p>
             </div>
           </section>
+          <div class="singleRefine" id="stepStart" hidden>
+            <div class="stepTop">
+              <strong id="stepChosen">Selected start</strong>
+              <button id="nextChange" class="outline">Next changed start</button>
+            </div>
+            <p class="aside" id="stepScope"></p>
+            <table id="stepDetail">
+              <thead><tr><th scope="col">Check</th><th scope="col">Five brakes</th><th scope="col">Credit</th><th scope="col">Pass / 128</th></tr></thead>
+              <tbody id="startRows"></tbody>
+            </table>
+            <p id="startDifference" role="status"></p>
+          </div>
         </div>
       </section>
       <section id="reading">
@@ -219,7 +270,7 @@
         </div>
         <div>
           <p><strong>Two questions.</strong> The random panel has four distinct drawing contexts per pair of blank sites. The second tests whether the player can improve a rim with repeating teeth. It has one drawing per pair. Some answers there produce the same wheel.</p>
-          <p><strong>Scope.</strong> The models are GPT-OSS-120B with frozen weights or trained adapters. Each team averages probabilities across three seeds before choosing. Controls also include simple rules. All scores use simulated rigid gears and precomputed torque fields at a 20 fs step. Closer checks can change the result.</p>
+          <p><strong>Scope.</strong> The models are GPT-OSS-120B with frozen weights or trained adapters. Each team averages probabilities across three seeds before choosing. Controls also include simple rules. The main panel uses rigid gears, precomputed fields and a 20 fs step. The <a href="../docs/fine-cuts.md#does-the-advantage-survive">finer checks</a> use a denser field. Each start must pass all five loads at both steps to count in the last row. It earns the mean of the two credits.</p>
           <p><strong>Bring your answers.</strong> Use a final JSONL file from the blind editor. Your answers stay on this device until you clear them or reload. Once you see these results, future attempts on this panel count as practice.</p>
         </div>
       </section>

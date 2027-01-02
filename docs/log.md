@@ -7367,3 +7367,7 @@ The [Shuffled Players reader](shuffled-cuts.md#try-the-shuffled-players) checks 
 ## 2027-01-02 · The 395th wheel led the finer survey
 
 The Spark completed 1,413,120 launches twice, including the unchanged gear. Four omitted double changes beat the prior best of 82 joint passes. Only two of the first 24 stayed in that group. The winners on coverage and matched work differ. A separate grading pass confirmed both nominations before direct contact testing. The first report writer collided on a metadata key. The fix retained both original traversals and validated the archived measurements against every record. All 68 focused tests passed. No paid compute.
+
+## 2027-01-02 · Replay the 107 changes of winner
+
+The offline results viewer compares four teams on 480 random drawings, isolates speed and torque and follows each of 128 starts down to five individual brake outcomes. The Spark checked both renderers against 279,552 fine test records, nine CSV comparisons and all earlier two cut results. All 36 focused tests passed. Only the results page loads the new data. The blind game stays separate.

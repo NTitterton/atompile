@@ -249,3 +249,58 @@ button.loadRow[aria-pressed=true] {background:var(--ink);color:var(--paper);bord
   #scoresCsv svg {display:none;}
   .intro h1 {font-size:2.8rem;}
 }
+
+/* Re-evaluate submitted wheels at two finer grids. */
+.refinement {border-block:1px solid var(--rule);margin:0 0 1rem;}
+.refinement summary {cursor:pointer;list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .9rem;padding:1rem 0;font-size:1.02rem;font-weight:580;}
+.refinement summary::-webkit-details-marker {display:none;}
+.refinement summary::after {content:"+";color:var(--a);font-size:1.42rem;line-height:.9;margin-left:auto;}
+.refinement[open] summary::after {content:"−";}
+.refinement summary strong {font-weight:520;color:var(--a);font-size:.91rem;}
+.refinement summary:focus-visible {outline:2px solid var(--a);outline-offset:2px;}
+.refinement[open] {padding-bottom:1.25rem;}
+.stepTop,.stepTop label {display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;font-size:.9rem;}
+.stepTop {justify-content:space-between;}
+.stepColumns {display:grid;grid-template-columns:minmax(30rem,1.45fr) minmax(15rem,1fr);gap:clamp(1.5rem,4vw,5rem);align-items:center;margin:1rem 0;}
+.refinement table,.singleRefine table {width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right;line-height:1.45;font-size:.91rem;}
+.refinement caption {text-align:left;font-weight:550;padding-bottom:.6rem;}
+.refinement th,.refinement td,.singleRefine th,.singleRefine td {padding:.37rem .5rem;border-top:1px solid var(--rule);font-weight:430;}
+.refinement th:first-child,.singleRefine th:first-child {text-align:left;}
+.refinement thead th,.singleRefine thead th {font-size:.79rem;}
+.refinement tbody td:nth-child(2) {color:var(--a);}
+.refinement tbody td:nth-child(3) {color:var(--b);}
+.refinement tbody tr:last-child>*,.singleRefine tbody tr:last-child>* {font-weight:650;background:var(--pale);}
+#stepVerdict {font-size:clamp(1.07rem,1.7vw,1.5rem);line-height:1.34;letter-spacing:-.024em;margin:0 0 .85rem;}
+#noPair p {margin:0 0 .75rem;}
+.singleRefine {padding-block:1.3rem 0;margin-top:1.4rem;border-top:1px solid var(--rule);}
+.singleRefine table {margin-block:.65rem;}
+.singleRefine td:nth-child(2) {letter-spacing:.06em;white-space:nowrap;}
+#startDifference {font-size:.88rem;line-height:1.45;margin-bottom:0;}
+#flips:not(:disabled) {background:var(--a);color:white;border-color:var(--a);}
+#flips svg {width:1rem;}
+@media(max-width:900px){
+ .stepColumns {grid-template-columns:minmax(0,1fr);gap:1rem;}
+ .stepRead {display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem;}
+ #stepVerdict {margin:0;flex:auto;}
+}
+@media(max-width:620px){
+ .refinement summary {font-size:.95rem;padding-right:1.6rem;position:relative;}
+ .refinement summary::after {position:absolute;right:0;top:1.05rem;}
+ .refinement th,.refinement td,.singleRefine th,.singleRefine td {padding:.45rem .12rem;}
+ .refinement table,.singleRefine table {font-size:clamp(.74rem,3.1vw,.89rem);}
+ .refinement thead th,.singleRefine thead th {font-size:.72rem;line-height:1.1;}
+ .singleRefine td:nth-child(2){letter-spacing:0;}
+}
+
+.refinement thead th:not(:first-child),.singleRefine thead th:not(:first-child){text-align:right;}
+#stepDrawing td {letter-spacing:normal;}
+#stepDrawing {padding-top:.8rem;margin-top:.8rem;}
+#stepDrawing table {margin-bottom:0;}
+#stepDrawTitle {color:var(--ink);}
+#stepShift {font-weight:500;}
+#stepTeamA,.aheadA {color:var(--a);}
+#stepTeamB,.aheadB {color:var(--b);}
+#stepScope {margin-top:.6rem;}
+@media(max-width:620px){
+  #stepDrawing table {font-size:clamp(.71rem,3.2vw,.88rem);}
+}

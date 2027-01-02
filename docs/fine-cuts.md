@@ -100,3 +100,7 @@ On the same drawings the two learned methods shared 31,818 successful starts. Se
 Each of the two traversals ran 1,399,040 launches including the control. A separate implementation recovered all scores, start transitions and 20,000 paired draws from the [two sets of masks and work records](../reports/fine-cuts.json.gz). All four methods saw the same starting conditions. The intervals describe variation with the sampled drawings under this simulation protocol. They do not estimate the uncertainty of a physical experiment.
 
 [Compare the two motors and all eight starting conditions](drive-modes.md#which-drive-accounted-for-the-change). On the torque motor the two designers traded 1,638 passing starts at the finer settings and finished two apart.
+
+### Inspect the 107 reversals
+
+Open [Which cuts hold up?](../site/cut-results.html) from a checkout or a gallery built with the [finer results](../reports/gallery-fine-cuts.json). Expand the finer steps comparison and choose **See switches**. [Try drawing 4](../site/README.md#why-did-the-winner-change) to trace the shift from the score to one of its affected starting conditions. Select speed or torque to inspect the [motor breakdown](drive-modes.md). The score on each tile still describes the original 20 fs trial. The table below it compares only the two teams’ actual submissions.

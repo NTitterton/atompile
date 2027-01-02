@@ -169,11 +169,20 @@ def test_release(tmp_path, monkeypatch):
             < scored.index(b"tooth-camera.js")
             < scored.index(b"cut-trials.js")
             < scored.index(b"cut-credit.js")
+            < scored.index(b"fine-trials.js")
+            < scored.index(b"cut-steps.js")
             < scored.index(b"cut-results.js")
         )
         assert b"teeth.js" not in scored
         assert b"blob/v1.0.0/docs/brake-players.md" in scored
-        for dependency in ("cut-trials.js", "cut-credit.js", "cut-results.js"):
+        assert b"blob/v1.0.0/docs/fine-cuts.md#does-the-advantage-survive" in scored
+        for dependency in (
+            "cut-trials.js",
+            "cut-credit.js",
+            "cut-results.js",
+            "cut-steps.js",
+            "fine-trials.js",
+        ):
             assert dependency.encode() not in landing + exercise
             assert z.read(dependency) == site.source("site/" + dependency)
         assert b"returns.html" in z.read("START.txt")
