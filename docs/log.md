@@ -7547,3 +7547,7 @@ A separate enumeration recovered all four subsets, including 29 existing measure
 ## 2027-01-02 · Follow the lighter wheels, choose cuts and compare eight edits
 
 [Download the complete gallery](https://github.com/NTitterton/atompile/releases/download/gallery-designs-20270102/gallery.zip) from the [checked revision](https://github.com/NTitterton/atompile/tree/2d508c2d7cda89c176cd0cd3a31a313a23c1b2ef). Both builds matched. The Spark opened the same bytes in an offline browser and checked both renderers before publication. The anonymous downloads matched the ZIP SHA-256 `83d369e98212afeae14d5a27b7acc920282c5458068d230226458898c11f5e2a` and checksum file. Version 1.0.0 remains the stable release.
+
+## 2027-01-02 · Read all 726 ways to build the four shortlisted rims
+
+The [Tooth Subsets reader](restore-symmetry.md#trace-an-edit-in-atompile) lets a reader inspect a wheel, an individual start or a complete order separately. The Spark round-tripped 29 earlier histories and 40 temporary test records through Parquet. A schema check caught a 32-bit field in the draft. The final tables use 64 bits for energy and credit. All 57 focused checks passed and two await measurements or release files. Publication requires every actual measurement.

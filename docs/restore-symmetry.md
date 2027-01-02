@@ -63,3 +63,41 @@ Within a family the first nonzero site corresponds to the lowest bit of the subs
 ## Which drawings are new?
 
 The [sealed list](../reports/restore-symmetry-plan.json) contains 76 entries across the four families and 69 distinct oriented wheels. All six shared measurements agreed byte for byte. The two controls go first in the 42-wheel queue on the first traversal. We also recreated the 69 drawings by expanding the nonzero digits of the four finalists independently. No drawing or rotation of it appeared among the 7,680 [Reward Steps](reward-steps.md) answers, 7,680 [Shuffled Cuts](shuffled-cuts.md) answers or 512 [Three Neighbors](three-neighbors.md) drawings.
+
+## Trace an edit in AtomPile
+
+The Tooth Subsets tables will follow the two simulation traversals. The [reader](../src/atompile/tooth_subsets.py) and [builder](../src/nanollm/workshop/tooth_subset_archive.py) are available now.
+
+Use the [data tools](data.md) from a checkout with the hub dependencies installed. Download all tables once with `python scripts/download_experiments.py tooth-subsets`. Then these examples run on a CPU without a model or simulator.
+
+```python
+from atompile import tooth_subsets as p
+
+db = p.evidence()
+full = p.load(db)
+part = p.load(db, keep=[0, 11])
+assert part["drawing"] == p.load(db, "learned")["drawing"]
+print(part["passes"], part["credit"] / 256_000_000)
+
+# Compare the same initial state in two different mechanisms.
+for gear in (part, full):
+    one = p.start(db, gear["drawing"], 127)
+    print(one["drive"], one["condition"], one["robust"])
+    for step, obs in one["steps"].items():
+        print(step, obs["passed"], obs["micro_eV"])
+```
+
+The `members/recorded` table suffices for `load`. Omit `keep` to get the finalist, or pass an empty list for Uniform. The two-edit design at sites 0 and 11 appears in more than one family. Group by the oriented drawing if you need distinct wheels. The `drawings/recorded` table suffices for `start`. The ten pass bits always exist. Energy sums exist only when a start passed all five loads at that time step.
+
+```python
+path, edits = p.follow(db, "league", [15, 13, 11, 4, 2, 0])
+for e in edits:
+    print(e["site"], e["gain"], e["loss"], e["credit"] / 256_000_000)
+assert sum(e["robust"] for e in edits) == 2
+print(path["matched"], path["first_loss_or_score"])
+
+# Reconstruct all four families, all 69 atomic drawings and the published grades.
+print(p.replay(db))
+```
+
+Use `edges/recorded` and `orders/recorded` together for `follow`. Every order begins at zero changes. The first count or score drop and first lost start or score drop are reported as one-based move numbers. A missing value means there was no such move. For each site, multiply each edge's contribution by its `orders` entry, the number of paths through that edge. Sum these products and divide by the number of paths in the family to get the site's Shapley value. Use 64-bit integers for sums over paths.
