@@ -8868,6 +8868,127 @@ def gap_repairs(folder, reports, record, receipt):
         raise ValueError("Different repair outcomes or incomplete gap tests")
 
 
+def cut_permutations(folder, reports, record, receipt):
+    files = [
+        "brake-controls.json",
+        "brake-drawings.json",
+        "brake-fit.json",
+        "brake-tasks.json",
+        "brake-tokens.json",
+        "brake-training.json",
+        "reward-questions.json",
+        "rules-brake-players.json",
+        "rules-cut-loads.json",
+        "rules-five-brake-design.json",
+        "rules-five-loads.json",
+        "rules-reward-steps.json",
+        "rules-shuffled-cuts.json",
+        "rules-three-neighbors.json",
+        "shuffled-choices.json",
+        "shuffled-cuts.json",
+        "shuffled-fit.json",
+        "shuffled-gears.json",
+        "shuffled-inputs.json",
+        "shuffled-scores.json",
+        "three-neighbors-plan.json",
+        "tooth-recipe.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k: digest(reports / k)
+        for k in ["brake-training.json.gz", "shuffled-choices.json.gz", "shuffled-gears.json.gz"]
+    }
+    scripts = rebuild_digests("""
+        atompile.brake_choices
+        atompile.brake_design
+        atompile.brake_finals
+        atompile.brake_players
+        atompile.brake_replay
+        atompile.brake_results
+        atompile.brake_scores
+        atompile.brake_tasks
+        atompile.brake_transfer
+        atompile.cut_loads
+        atompile.cut_permutations
+        atompile.cut_prompt
+        atompile.eight_fields
+        atompile.five_brakes
+        atompile.five_loads
+        atompile.load_tables
+        atompile.marker_scores
+        atompile.paired_queries
+        atompile.permutation_replay
+        atompile.reward_steps
+        atompile.shuffled_choices
+        atompile.shuffled_cuts
+        atompile.shuffled_scores
+        atompile.tooth_recipe
+        nanollm.rival.package
+        nanollm.workshop.body_archive
+        nanollm.workshop.brake_archive
+        nanollm.workshop.indexed_archive
+        nanollm.workshop.inspection_archive
+        nanollm.workshop.limit_rows
+    """)
+    proof = read(reports / "cut-permutations-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/permutation_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt,
+            **base,
+            counts=proof["counts"],
+            card=digest(Path("cards/cut-permutations.md")),
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong cut-permutations sources or run identity")
+
+    from atompile import permutation_replay as study
+
+    d = {k: read(paths[v + ".json"]) for k, v in study.m.PLANS.items()}
+    pins = {k: sources[v + ".json"] for k, v in study.m.PLANS.items()}
+    study.require(d, pins)
+    for k in ("training", "fields", "answers"):
+        if raw[study.m.PLANS[k] + ".json.gz"] != d[k]["raw" if k == "answers" else "archive"]:
+            raise ValueError("Changed permutation inputs")
+    score = d["results"]["primary"]
+    total = dict(
+        questions=2400,
+        tests=480,
+        training=1920,
+        prompts=5280,
+        games=614400,
+        readouts=1704960,
+        ballots=20160,
+        launches=4915200,
+        gap=score["mean"],
+        benefit=score["benefit"],
+        draws=score["sha256"],
+    )
+    if proof != dict(**base, dataset=receipt["sha256"], counts=study.m.sizes(), **total):
+        raise ValueError("Different Cut Permutations replay")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -8902,6 +9023,7 @@ def index(root, reports):
         "second-gears": read(reports / "second-gears-dataset.json"),
         "fine-brakes": read(reports / "fine-brakes-dataset.json"),
         "gap-repairs": read(reports / "gap-repairs-dataset.json"),
+        "cut-permutations": read(reports / "cut-permutations-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -9104,6 +9226,9 @@ def index(root, reports):
     second_gears(root / "second-gears", reports, records["second-gears"], out["second-gears"])
     fine_brakes(root / "fine-brakes", reports, records["fine-brakes"], out["fine-brakes"])
     gap_repairs(root / "gap-repairs", reports, records["gap-repairs"], out["gap-repairs"])
+    cut_permutations(
+        root / "cut-permutations", reports, records["cut-permutations"], out["cut-permutations"]
+    )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

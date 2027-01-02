@@ -46,6 +46,7 @@ SUPPLEMENTS = (
     "second-gears",
     "fine-brakes",
     "gap-repairs",
+    "cut-permutations",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",

@@ -136,7 +136,7 @@ The [scorer](../src/atompile/shuffled_scores.py) checks both the displayed posit
 
 ## Play a shuffled game
 
-The public archive needs both fitted teams, their decisions and the repeated test simulations. You can use the [reader and game code](../src/atompile/cut_permutations.py) separately.
+Download [Cut Permutations on Hugging Face](https://huggingface.co/datasets/nicktitterton/atompile/tree/cut-permutations) to compare the two training lists and three test lists. The manifest SHA-256 is [`45da5e1493c21a11314edb584e7bd5e818b2ff8835e357450b01fc6a50cfad68`](https://huggingface.co/datasets/nicktitterton/atompile/blob/7d1ad31a78201aea07ddcd32d2b88bc2659f54e2/manifest.json). See the [reader and game code](../src/atompile/cut_permutations.py).
 
 Each row of `games` is a physical gear problem. A row in `questions` gives one way of displaying it. Match by `id` within a split. The `cuts` and `openings` arrays translate a displayed marker into its physical meaning. They can give different numbers at the same position.
 

@@ -7679,3 +7679,7 @@ The [runner](remaining-exchanges.md#how-to-reproduce-the-measurements) rebuilt 2
 ## 2027-01-02 · The exchange roster is complete
 
 An independent reconstruction checked all [212 carbon sets](remaining-exchanges.md#the-recorded-population), their mass budgets and the spring ranks. Rebuilding the 208 geometries with the original force code verified both controls and the remaining population before the signed tests.
+
+## 2027-01-02 · Cut Permutations is public
+
+[Cut Permutations](https://huggingface.co/datasets/nicktitterton/atompile/tree/cut-permutations) contains the same games in multiple orders. We verified both revisions and all 480 mirrored pairs using the public tables. All 123 checks passed on the Spark.

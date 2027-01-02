@@ -170,6 +170,12 @@
       "files": 35,
       "bytes": 5466112
     },
+    "cut-permutations": {
+      "kind": "dataset",
+      "sha256": "45da5e1493c21a11314edb584e7bd5e818b2ff8835e357450b01fc6a50cfad68",
+      "files": 38,
+      "bytes": 25179097
+    },
     "startup-readings": {
       "kind": "dataset",
       "sha256": "f9890b63b827dce25eaee15d93a295456d71735aba4a92fd48cf67a4ebcc5d39",
@@ -773,6 +779,6 @@
       "experiment": "full-turns-output-v1"
     }
   },
-  "files": 6950,
-  "bytes": 21560328166
+  "files": 6988,
+  "bytes": 21585507263
 }
