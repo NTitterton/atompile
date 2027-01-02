@@ -40,3 +40,23 @@ done
 ```
 
 The [encoder](../src/nanollm/workshop/outer_pairs.py) checks the entire prefix up to each answer and both possible next digits against the tokenizer. Each pair of views must differ at exactly 32 positions, one per displayed outer pair. The first two are zero-based positions 172 and 175. The 16 answer markers and all the padding positions have to match. The two passes reverse the order of views, splits and groups while keeping the membership of each group fixed.
+
+## How to train and audit both teams
+
+The [training code](../src/nanollm/workshop/outer_training.py) checks the [numerical rule](#when-to-run-this-test) against the digest of `reports/fine-cuts.json` before loading a model. Use that digest for `FINE`, the digest of `reports/outer-inputs.json` for `TOKENS` and the same `QUESTIONS` as above. Supply a fresh output directory with space for both teams. Use the CUDA training environment and run each presentation in its own process.
+
+```sh
+export PYTHONPATH=src
+outer_run() {
+    python scripts/workshop/outer_training.py "$@" --fine "$FINE" \
+        --tokens "$TOKENS" --questions "$QUESTIONS" --output "$OUT" \
+        --checkpoints "$CHECKPOINTS"
+}
+outer_run preflight &&
+outer_run train --view masked &&
+outer_run train --view visible &&
+outer_run record &&
+outer_run verify
+```
+
+Both teams start with the same model revision and use the original seed-specific initialization. Each uses its own input activations, reference scores and model files. Reconstruct the losses and their derivatives with respect to the digit scores from the saved traces on the CPU. Require identical training settings and distinct checkpoints across the two presentations. To check an existing report against retained local weight and trace files, run `verify` alone.

@@ -7171,3 +7171,7 @@ On the 480 random drawings the self-play assignment gained 0.001414 over the oth
 ## 2027-01-02 · Matched views pass a tokenizer check on 120 hole pairs
 
 For each possible site pair on one calibration rim, the pinned tokenizer changed exactly 32 input positions between [views](outer-pairs.md#recreate-the-prompts). They follow the same pattern in all cases. The Spark passed 148 CPU checks with four pending study results. The full input audit still needs the new drawings.
+
+## 2027-01-02 · Check the training condition before loading GPT-OSS
+
+The [trainer](outer-pairs.md#how-to-train-and-audit-both-teams) compares integer sums from the original coarse and joint fine tests before opening any checkpoint. The CPU tests passed 160 cases with five skips for pending inputs or measurements. Neither variant has been trained.
