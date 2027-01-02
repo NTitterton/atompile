@@ -7383,3 +7383,7 @@ The portable replay rehearsal found that the schedule builder tried to name both
 ## 2027-01-02 · One physical game for both descriptions
 
 The Spark recovered all 491,520 practice payoffs and both descriptions of all 2,400 drawings from Parquet. A separate in-memory rehearsal used artificial logits and previous launches to test complete scoring before observing the new answers. It round-tripped 307,200 scores and 4,320 decisions. It contributes no measurements. The focused suite passed 208 tests with eight awaiting outputs. The archive will require both real training and test records.
+
+## 2027-01-02 · Keep the masked and visible projections separate
+
+The CPU reader, live CUDA path and package checks cover all 36 per-role projection folders and both views of the test set. Before the fits, an isolated rehearsal on the Spark used synthetic weights and scores with the actual GPT-OSS tokenizer. The four test groups and 1,024 digit boundaries matched. The focused tests passed 285 with 15 awaiting results. Model release requires the real predictions and a separate GPU replay.

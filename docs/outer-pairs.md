@@ -159,3 +159,28 @@ OPENBLAS_NUM_THREADS=1 python -c 'from atompile import cut_contexts as c; print(
 ```
 
 The [standalone replay](../src/atompile/context_replay.py) reconstructs both descriptions, checks every practice payoff and recomputes the held-out choices and scores. Each test gear has two fine trials per start and load. Some gears also appear in [Reward Pairs](reward-steps.md) and use those exact measurements. There is no test score for an untried completion. The six new ensembles submit one design each, and the remaining three entries are shared controls. Group by drawing ID across views and releases before splitting.
+
+## Use the context players
+
+The public model package requires both training runs and replay of the submitted designs.
+
+Keep the test drawing fixed and change the presentation. The [command](../scripts/workshop/try_context_players.py) uses the matching weights and prompts together. The recorded path needs only the model package and CPU dependencies.
+
+```sh
+export PYTHONPATH=src
+tool=scripts/workshop/try_context_players.py
+python "$tool" --index 479 --view masked
+python "$tool" --index 479 --view visible
+python "$tool" --index 479 --view visible --policy fixed --seed 27010172
+```
+
+Indices start at zero. The default policy uses the three self-play designers in the selected view. `--policy supervised` stops after six passes, `--policy fixed` selects the continuation against fixed distributions, and `--policy league` uses changing opponents. For `--policy base`, the original checkpoint scores that same prompt. Each entry in `probabilities` gives one cut’s share in trillionths, in order from 00 through 33. These are relative preferences among the 16 choices.
+
+Only designers submitted decisions on the test set. To query an inspector or supply another wheel, use the training environment and the same base checkpoint.
+
+```sh
+python "$tool" --live --checkpoints "$CHECKPOINTS" --role inspector --index 479 --view masked
+python "$tool" --live --checkpoints "$CHECKPOINTS" --drawing X00Y002311200000 --view visible
+```
+
+For a new question the tool builds one batch of 16 with 15 other drawings from practice. On a test question it keeps the original batch intact. The [full replay](../scripts/workshop/replay_context_players.py) recomputes both sets of test prompts and all 307,200 filed digit scores. Each view uses its own base scores. Inspectors choose an opening from 0 through 15. A proposal still needs a separate simulation to measure its performance.
