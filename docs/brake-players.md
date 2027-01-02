@@ -122,6 +122,25 @@ python "$vote" check --tasks "$TASKS" --picks "$CHOICES"
 
 Use the digests of `reports/brake-fit.json` and `reports/brake-players.json` for `FIT` and `CHOICES`. For fresh outputs, run `record` before `verify`. The last command reads the released scores without loading the model. Files ending in `.json.gz` contain gzip-compressed JSON. Each value under a group and player in the predictions archive is a base64 array of little-endian binary32 values in drawing, marker and digit order.
 
+### Which answers changed?
+
+The [filed choices](../reports/brake-players.json) cover all 480 random and 120 repeating questions. A second traversal on the Spark reversed group and model order. The [raw scores](../reports/brake-players.json.gz) matched exactly across all 364,800 held-out values. The training check also recovered 1,167,360 scores from the original fit. Reconstructing the softmax and ensemble decisions separately reproduced all 15,000 neural decisions and 2,400 controls.
+
+The table counts how often a second designer gave the **same answer as self-play**. These agreements require no motion measurements.
+
+| Comparison | Random, out of 480 | Repeating, out of 120 |
+| --- | ---: | ---: |
+| Supervised | 246 | 53 |
+| Fixed opponent | 429 | 108 |
+| Frozen GPT-OSS | 46 | 5 |
+| Local rule | 107 | 31 |
+| Position rule | 61 | 14 |
+| Always 00 | 82 | 31 |
+
+On the random questions the self-play designer used 11 of 16 possible answers. Its most common choice was `01` on 127 drawings. The self-play inspector challenged 11 of the 16 openings and agreed with the supervised inspector on 246 questions.
+
+Of the 120 repeating questions, 89 give a nonzero winning answer. The [filed rule](#commit-the-proposed-machines-before-testing) selects drawing `1000000000010000` from question 10 (counting from zero), answer `11` and recorded probability 0.565119907. It changes tooth 0 and tooth 11, counting around the rim from zero. The probability records the policy's preference. Testing the wheel requires a separate direct calculation.
+
 ## Read the test result
 
 Compare the policies by question. Rank 1 means no allowed answer earns more credit. If multiple answers share the highest credit, each has rank 1. The result separates unique wins from ties for best. It also reports total robust starts, the gap to the best possible answer and how often two policies give identical answers. The uniform reference uses the mean of all 16 actions, including ties. The hindsight reference chooses the earliest of the highest-scoring actions.

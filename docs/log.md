@@ -7003,3 +7003,7 @@ The offline camera accepts the exercise name when exporting PNG files. Both rend
 ## 2027-01-02 · Check the control before considering any new finalist
 
 [Third Grid](third-grid.md#reproduce-the-comparison) recovered the 1,280 Uniform records under the original protocol. Two additional Spark integrations reproduced both drive types exactly. Of 41 focused tests, 39 passed and two still need earlier studies to finish. The final 1 fs plan must wait for the direct nominations.
+
+## 2027-01-02 · Two Cuts predictions locked
+
+Both Spark traversals agreed on 364,800 held-out scores. A separate calculation recovered every model decision and training-only control. The [proposals](brake-players.md#which-answers-changed) from self-play and supervised GPT-OSS differ on 234 of 480 random drawings. Compared with fixed opponents the difference is 51. The learned entry on the repeating wheel changes teeth 0 and 11. There are no new motion results for these choices yet.
