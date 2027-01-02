@@ -7047,3 +7047,7 @@ The first and eighteenth coarse drawings changed order under the finer tests. Su
 ## 2027-01-02 · Three controls for the two-resolution survey
 
 Rebuilt all 3,840 control launches in both orders on the Spark. The earlier search entry improved coverage but the matched delivery change had opposite signs at 5 and 1.25 fs in the field estimates. Neither earlier nomination clears the new matched-work rule on those estimates. The 65 focused tests passed, three await motion results.
+
+## 2027-01-02 · Registered all missing double changes and all 48 single changes
+
+A second calculation on the Spark recovered both coarse orders, all 73 rotation classes, the 26 archived drawings and all 1,104 fine field requests including the one repeated control. The extra simulations have a separate selection and scoring rule.

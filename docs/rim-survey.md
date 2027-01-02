@@ -33,7 +33,7 @@ python "$survey" plan
 python "$survey" review
 ```
 
-Use `plan` only in a new run. Set `PLAN` to the SHA-256 of `reports/rim-survey-plan.json`. Supply an unused working directory for `WORK`. Each block belongs to the exact drawing, methods and study. A repeat checks the first observation before accepting any saved result.
+Use `plan` only in a new run. For the [published roster](../reports/rim-survey-plan.json), set `PLAN` to `977b41a00f0f513fdcf8295d9af03e30722e147fd2078e155960541ff3898048`. Supply an unused working directory for `WORK`. Each block belongs to the exact drawing, methods and study. A repeat checks the first observation before accepting any saved result.
 
 ```sh
 for phase in measure repeat record verify
