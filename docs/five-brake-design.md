@@ -346,3 +346,7 @@ The [direct report](../reports/brake-finals.json) includes the individual misses
 A [follow-up on every omitted edit](rim-survey.md#what-did-the-shortlist-miss) found four drawings beyond the first 24 with more than 82 joint passes on the fine fields. It keeps the original submissions fixed.
 
 [Follow one prediction through every cut and opening](brake-players.md#how-the-two-players-did). This worked example uses a separate drawing. It shows why a gear can climb seven places while its own work score falls.
+
+## Design the whole rim
+
+[Eight Moves](eight-moves.md#can-self-play-beat-the-local-rule) lets each policy replace every tooth. Each designer made 960 paired edits without seeing the simulator’s grades. Always repeating the same cut was a strong baseline on the two finer grids.

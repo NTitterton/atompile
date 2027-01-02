@@ -177,3 +177,35 @@ Across 107,008 distinct starts the totals look similar. All five brakes passed 6
 | Passed | 4,297 | 60,003 |
 
 These counts give each oriented wheel one vote for each start. The designer comparison below counts every proposal, including repeats.
+
+## Can self-play beat the local rule?
+
+**No.** On the two fine grids self-play improved 114 of 120 starting wheels, but the local rule beat it on 76. Self-play delivered **0.348877** mean work credit against **0.356568** for the local rule. Their difference was −0.007691, with a paired 95% range from −0.012297 to −0.002884. The [registered test](../configs/eight-moves.json) failed. We kept the same choices at both resolutions. Refining the step reversed the winner on 36 of the 120 comparisons.
+
+| Method | Mean work credit | Passing starts out of 15,360 | Improved wheels out of 120 | Distinct final drawings |
+| --- | ---: | ---: | ---: | ---: |
+| Starting wheels | 0.303274 | 8,102 | — | 120 |
+| Self-play | 0.348877 | 8,794 | 114 | 120 |
+| Local | 0.356568 | 8,938 | 116 | 117 |
+| Supervised | 0.346920 | 8,776 | 112 | 120 |
+| Fixed | 0.348822 | 8,793 | 115 | 120 |
+| Frozen GPT-OSS | 0.310701 | 8,229 | 69 | 120 |
+| Simultaneous | 0.340822 | 8,675 | 111 | 120 |
+| Position | 0.343217 | 8,784 | 112 | 15 |
+| Constant | 0.383059 | 9,360 | 120 | 1 |
+
+**Most of the gap came from which starts worked.** Both the self-play and local designs passed 7,876 starts. Self-play alone passed 918, and the local rule alone passed 1,062. The net effect of those exclusive starts accounts for 0.007578 of the local rule's advantage. The difference on the shared starts contributes the other 0.000113.
+
+Seeing the earlier edits helped the designer. It gained 119 starts and 0.008056 in mean credit over choosing on the original wheel each time. The paired range was +0.003671 to +0.012464. But changing opponents gave little advantage over a fixed opponent, just one start and +0.000056, with a range of −0.004154 to +0.004259. These are different questions. The constant answer yielded the highest mean by returning the repeating wheel every time.
+
+### Which individual designs go to direct contact?
+
+The [full results](../reports/eight-results.json) include all 7,680 decisions by reference to the published paths. The model saw 4,320 inputs, of which 3,825 were distinct. Each traversal of the scoring panel used 3,985,280 coarse and 1,070,080 fine launches. For the separate engineering search we inspect the 120 final proposals per player, including repeats.
+
+| Method | Starting index | Chosen wheel | Passing starts out of 128 | Work credit |
+| --- | ---: | --- | ---: | ---: |
+| Self-play | 84 | `1010100000010101` | 80 | 0.398148 |
+| Local | 117 | `0010000001000000` | 83 | 0.419587 |
+| Reference | — | `0000000000000000` | 78 | 0.383059 |
+
+These scores use interpolated fields. The direct contact test recomputes forces on the individual atoms throughout each trajectory.
