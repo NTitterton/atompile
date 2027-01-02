@@ -7039,3 +7039,7 @@ The reader reconstructs paired torque scores from small records and resolves ato
 ## 2027-01-02 · The first screen changed the order of the gears
 
 At both finer field resolutions the search entry retained 82 starts, Uniform 78 and the model proposal 73. The first 20 fs drawing fell to 74 and the 18th became the search entry. Replayed all 33,280 launches and independently checked the ranking and both nominations on the Spark. The 93 focused tests passed, one awaits the remaining random drawings.
+
+## 2027-01-02 · Check the cost of selecting just 24 double changes
+
+The first and eighteenth coarse drawings changed order under the finer tests. Survey the 1,103 remaining orientations with an exact Uniform replay. File the full double-change leader and a second selection that requires better delivery on shared starts. This retrospective optimization gets a separate budget and can never replace the original model choice or search comparison.

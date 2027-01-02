@@ -199,6 +199,8 @@ The 82 joint passes for the search gear include twelve gains and eight losses re
 
 Both traversals agreed on the Spark. The [nominations](../reports/brake-refined.json) preserve the model’s first choice and fix the search entry before the direct comparison. The [raw records](../reports/brake-refined.json.gz) give all ten masks per wheel and the corresponding supply and work sums. A separate reconstruction from these numbers reproduced all 24 ranks. The baseline of 78 here uses interpolated fields. The direct solver has its own reference below.
 
+[Rim Survey](rim-survey.md) tests how much the 24-place shortlist may have cost. This follow-up keeps its additional searches and nominations separate.
+
 ## Test motion directly
 
 A direct entry uses the original [speed and torque kernels](indexed-motion.md#test-the-six-drawings-in-motion). Recompute contact from atomic positions instead of looking it up in the interpolated field. Keep the same masses, moments from the full assemblies, mount, launch schedules and motion limits.

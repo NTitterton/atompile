@@ -1,0 +1,68 @@
+{
+  "version": "rim-survey-1",
+  "sources": {
+    "configs/five-brake-design.json": "88e38c32909588462cb477232395b84e634227105076731ef29aa8575a393a27",
+    "reports/brake-controls.json": "c4edb795d9f3fe1cae18224a96552e5f0e81873b2189280c541db7658cae0936",
+    "reports/brake-controls.json.gz": "186bc9c7090096505f5541ffbeb445c3ee3747ed5422c10031c3d4c6768d059d",
+    "reports/brake-drawings.json": "61abe7ecb644efef9c8f6e20e9394f69a83baaeb1a47bfbc1ad191f671ee479d",
+    "reports/brake-players.json": "954a92be442b81e804bd49c01774dfdd88cd82371687886675954d2636936caa",
+    "reports/brake-rims.json": "91806afdd368a3e5bba3ab821509654ebc3c5169e9de48161e4bd898d3adeab0",
+    "reports/brake-rims.json.gz": "40af926ea1bc91544809b2d2f2f7f7289c6d0f2e67f027d93afa03aa46b7bbc6",
+    "reports/brake-selection.json": "aaa4fd70a4b5c548549995ea3dfed030c961a11fc87c8d4553de2049fd27df45",
+    "reports/brake-refined.json": "f673520ba47deedb7740276dd8bd09928446d25f369e7c200ac41eb5d55108d1",
+    "reports/brake-refined.json.gz": "2ffe09d369a8fc19017e542d64caa4568c87fd0ed82edebbefe9fbad54ec6e45",
+    "src/atompile/brake_scores.py": "0a1a0ce6aa9d4abb413fd6e4c02f3f05917a352cdaf90c8e28a19e3b5a2f5ab2",
+    "src/atompile/brake_transfer.py": "f04eb701be241daede725300a3fea78212e4389f5734b0ab939e950d251c23fc",
+    "src/nanollm/workshop/brake_transfer.py": "a04f5ddec0aadf8791ba1e0e75750c5420b9d1ea525c49fbe8351305b3e23fd2",
+    "src/atompile/brake_finals.py": "ab4edb3696728c9917fa6de587beb53d333355189c0da3ce8404cab507d71f4d",
+    "src/nanollm/workshop/brake_finals.py": "be1aaf0156ede96f95200c4e01bf9db5b9981f8cb6f43cdf10cf435dcf7f031f",
+    "src/atompile/brake_design.py": "c451446024d4fd4c6acb532fc01e72f29cb040e6cd8c8f3b83d85c2ed2998976",
+    "src/nanollm/workshop/brake_fields.py": "a76591feaf10d35aacb91d67b2b4267650a438d83b037e00b9cf58c485fb2fb0",
+    "src/nanollm/workshop/fine_cuts.py": "fb77b01ccc831968fb1b26666800b527b057b454c621a26c55fbbabb6a315d75",
+    "src/atompile/cut_loads.py": "50e9a7acfc12e2c9c1bc0ea738cd9f6cdd34b59ef4bf955da47c390070c4985c",
+    "src/nanollm/workshop/indexed_motion.py": "43cfd2a6e469aecf6f9ad803661ff43930b923c2c944aca161e5267519fd2be2",
+    "src/nanollm/workshop/indexed_motion.c": "bd120433e2efc87cc1039d17f1e38bf54dd9a032afbb0e7df6db559c61578a72",
+    "src/atompile/eight_finals.py": "87c0662ab2e5aa449db207d8a2d7f55d0f9bb6266564209338f9aa64a3444c37"
+  },
+  "uniform": "0000000000000000",
+  "previous": {
+    "learned": "1000000000010000",
+    "search": "0000000103000000"
+  },
+  "known": 26,
+  "orientations": 1129,
+  "single": 48,
+  "double": 1080,
+  "baseline": 78,
+  "threshold": 82,
+  "starts": 128,
+  "brakes_pN_nm": [
+    650,
+    787.5,
+    925,
+    1062.5,
+    1200
+  ],
+  "steps_fs": [
+    5,
+    1.25
+  ],
+  "stages": [
+    1,
+    8,
+    24,
+    48,
+    96,
+    192,
+    384,
+    768,
+    1080
+  ],
+  "question": "Did the earlier shortlist exclude a two-tooth change that passes more than 82 starts at both fine settings? Keep this retrospective experiment separate from the original model and search results.",
+  "acquisition": "Use every oriented outcome of the repeating-rim questions. Keep rotations separate. Reuse the 26 known pairs of fine field records. Evaluate the other 1,103 with the original indexed fields at both limits twice in opposite orders. Include Uniform as a repeated control and require exact agreement with history. Reconstruct all scores from the stored load masks and energy sums.",
+  "covered": "For each orientation intersect the two sets of five load pass masks on the same starts. Count all 128 including failures. Break a tie on this count by the sum of the two rounded-credit totals restricted to the intersection, then lexicographically smaller drawing. Report the retained starts as a function of the number of top coarse double changes allowed. Report the same rank statistics on all 48 single changes separately.",
+  "full": "Nominate the highest ranked double change under the same rule as the original shortlist, now allowing all 1,080. A strict count improvement over the published search nomination is the primary field result. Report any change of winner on a tie separately.",
+  "matched": "For a second engineering entry compare every changed wheel, single or double, with Uniform. Require strictly more starts at 5 fs, at 1.25 fs and jointly. Require shared joint starts and a larger aggregate uniform work to supply ratio at each step on these exact same starts. Use stored integer micro-eV sums. Choose the eligible wheel with fewest lost joint starts, then most joint passes, then greatest credit on the joint passes and then smaller word. If no wheel qualifies leave the entry empty.",
+  "direct": "Freeze both nominations before direct scoring. Reuse either of the two original direct finalists if nominated, and existing Uniform controls. For every other nominee integrate the original 1,280 direct trials twice in opposite group orders with the original solver, checking earlier matches. Judge each entry by the original joint criterion against Uniform. Always retain the earlier model and search outcomes separately.",
+  "limits": "Known at registration were all coarse results, both fine settings on 26 drawings, the original reference and some other historical motion results. The first direct comparison of the two original submissions had started. The new selection never uses direct results. Seventy-three rotation classes make this a local optimization study. Agreement at two step limits cannot establish convergence or flexible performance."
+}
