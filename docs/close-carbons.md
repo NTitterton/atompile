@@ -13,3 +13,26 @@ Compare pairs in three configurations on each rotor. Use the unrotated drawing, 
 Use all 384 requests in [Held Shapes](held-shapes.md), including the two without atom arrays and the 127 historical endpoints in [Loaded Mesh](loaded-mesh.md). Count the signed requests with any close pair at each of six strict distance cutoffs. Keep failed and unresolved requests separate from usable ones.
 
 A pair present on the isolated gear can arise without a mating tooth or an external load in this simulation. A pair seen only at the loaded endpoint does not isolate the cause. Contact, torque, rotation of the hub and the numerical path to a stationary point can all differ. These are comparisons of stationary configurations. We retain the original torque and geometry verdicts throughout.
+
+## Reproduce the comparison
+
+Use the public [Held Shapes](held-shapes.md) and [Loaded Mesh](loaded-mesh.md#read-an-atomic-state) downloads. The [reader](../src/atompile/close_carbons.py) matches historical requests by their original IDs. It checks the ordering of the atoms, bonds and central clamps on all three shared drawings, then checks each position and force array against its own recorded digest. The check uses one atom array at a time.
+
+```sh
+python scripts/download_experiments.py held-shapes
+python scripts/download_experiments.py loaded-mesh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python scripts/workshop/close_carbons.py check
+```
+
+To reproduce the seven new controls from the starting coordinates, use the [pinned LAMMPS build](bevel-flex.md#reproduce-the-comparison) on the same platform. Replace the library path if needed. Use an empty run directory for a fresh solve. The [runner](../src/nanollm/workshop/close_carbons.py) stores the full positions and forces in drawing order, even though the engine receives the central atoms first. The group labels in that input determine the ordering. All atoms interact within one rotor.
+
+```sh
+for stage in measure repeat verify
+do
+    python scripts/workshop/close_carbons.py "$stage" \
+        --root runs/check-isolated --library .local/build/force/liblammps.so
+done
+```
+
+The optimizer works at zero applied load. Use the existing two-stage [free rim solve](../src/nanollm/workshop/sector_forces.py), the metric from [Loaded Mesh](../src/nanollm/workshop/loaded_mesh.py) and a final target of 10⁻⁶ eV/Å for the norm over all free components. The metric scales the optimizer's steps. Only AIREBO contributes energy. The repeated measurement checks reproducibility on the same hardware.

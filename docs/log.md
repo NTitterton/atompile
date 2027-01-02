@@ -7855,3 +7855,7 @@ Both seating orders produced the same [plan](../reports/loaded-edit-plan.json). 
 ## 2027-01-02 · The extra carbon pairs occur on the larger wheel
 
 None of the seven starting drawings had an extra carbon pair closer than 2 Å. The existing endpoint counts show six to nine on each follower and zero on each driver. [Close Carbons](close-carbons.md) will match site identities to isolated controls. Keep the original grades, even when the distance is close to the cutoff.
+
+## 2027-01-02 · The paired atom reader recovers all 127 earlier links
+
+The [Close Carbons reader](close-carbons.md#reproduce-the-comparison) checked the two public releases, found the same drawing order and resolved the first loaded array from each source. All 140 focused tests passed on the Spark. The control on each rotor removes the other wheel and applies zero torque.
