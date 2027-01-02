@@ -7883,3 +7883,7 @@ For [Release the load](released-rims.md) we chose three matched locations after 
 ## 2027-01-02 · The eighteen hub fits recovered the original anchors
 
 The [release reader](released-rims.md#repeat-the-release) kept every mobile atom at its measured position in the recovered frame. All 18 measurements had the expected pair identities. The Spark passed 152 tests with one pending the new calculations. The largest anchor correction was below 1.64 × 10⁻¹⁴ Å.
+
+## 2027-01-02 · Each pairing appears once per drawing
+
+Two traversals reproduced the exact [partner inputs](partners.md#do-the-lists-cover-every-pair) on the Spark. A second implementation recovered the assigned slots and reproduced the two existing prompt orders. There were 71 successful tests and two conditional skips. The preflight and live decisions await Compact Cuts.

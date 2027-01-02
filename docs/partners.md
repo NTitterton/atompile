@@ -73,3 +73,9 @@ python scripts/workshop/partner_scores.py verify \
 At each budget we average work and passing starts across its non-overlapping groups of lists. A passing start clears every brake. Report the number of looks per decision separately from the number of starts. The inspector score is the gap between the best cut at its chosen opening and the work of the sixteen-look self-play design at that opening. Larger gaps expose larger mistakes. Holding that one design fixed lets different inspectors challenge the same target.
 
 The primary difference is sixteen times the pooled credit minus the sum of the sixteen individual credits, divided by sixteen. All intermediate sums use integer units. The paired interval uses ranks 500 and 19,501, counting from one. Its randomness comes from resampling the drawings, with all sixteen assignments and both sets of decisions attached.
+
+## Do the lists cover every pair?
+
+The [token receipt](../reports/partner-inputs.json) contains 32 different input groups. Both tokenization passes agreed on 7,680 contexts and 2,887,680 non-padding tokens. We also reconstructed the schedule by scattering cuts from each original slot into its partner slot. Each of the 480 drawings covered all 256 distinct pairings once. The two endpoint assignments matched the original prompts in both halves.
+
+This establishes the inputs. Inference remains conditional on the full compact reversal test.
