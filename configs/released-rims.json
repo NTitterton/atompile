@@ -1,0 +1,33 @@
+{
+  "version": "released-rims-v1",
+  "sources": {
+    "configs/close-carbons.json": "c8a79e526681638a75240c46bd3ec69c848aa9dfb19e74b12b7b10759e7d8493",
+    "reports/close-carbons.json": "7e85452d8c38c3728496bf5ecd11e94d0f9f848af165cc43374557cb0700f7a8",
+    "reports/close-carbons.json.gz": "f81ea63154c3c647bb9f9f8b3690e203ed4de8e29b2a1db7cd831ffb281d327d",
+    "src/atompile/close_carbons.py": "fbd757f58095e826e602fbe53055e4ebc9c66173c388c8a1c84478d9246d1fad",
+    "src/nanollm/workshop/close_carbons.py": "62959faf3ac4a70444d014692b14b4691b076a472cc25f4e444e8e14e09aee22"
+  },
+  "question": "When the driver and load are removed, does the flexible output gear return to the same isolated state as a relaxation from the drawing?",
+  "selection": "Choose three common usable endpoints under negative load with the seven recurring pairs alone, the most frequent addition or the rarer addition. Selected after seeing the signed endpoints and before relaxing any release.",
+  "poses": {
+    "000-m": [
+      3437,
+      4072
+    ],
+    "029-m": null,
+    "157-m": [
+      1585,
+      4124
+    ]
+  },
+  "initial": "Translate the endpoint to the output axis. Undo the final rigid hub angle on every output atom, verify the angle against the signed measurement, then enforce the original central coordinates exactly within roundoff. Remove the driver and load. Keep every other coordinate.",
+  "solver": "Use the isolated control's AIREBO model, original sparse metric, mobile atoms, hub, optimizer, limit and fresh checks. Start from the aligned loaded geometry. Repeat in reversed order, preserve atom positions, energy, forces and every available failure. Compare to the control relaxed from the drawing for this same rotor.",
+  "tolerance": {
+    "hub_A": 4e-11,
+    "angle_rad": 2e-12,
+    "displacement_A": 0.01,
+    "energy_eV": 0.0001
+  },
+  "primary": "For each of the eighteen attempts, require the solver and geometry checks, then count a return only if every displacement is at most 0.01 Å and the absolute potential difference is at most 0.0001 eV compared to that rotor relaxed in isolation. Compare like site IDs directly. Keep failures and unresolved trials in the denominator.",
+  "secondary": "Record the signed energy change, both diagnostic distances, the site with greatest displacement and the full close-pair list. A return to within tolerance can fall on the other side of the proximity screen. These observations are static and exploratory. They do not measure reversibility in motion or at finite temperature."
+}

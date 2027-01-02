@@ -7875,3 +7875,7 @@ The [isolated controls](close-carbons.md#which-pairs-also-appeared-in-isolation)
 ## 2027-01-02 · Scoring one look through sixteen looks
 
 The [scorer](partners.md#compare-work-at-each-budget) averages every block at each cost. All inspectors face the same pooled self-play answer. A synthetic case with one good individual list and a successful pooled design returned exactly the expected credit gain of 15/16. The Spark passed 89 checks and skipped five requiring future measurements.
+
+## 2027-01-02 · When does the eighth pair separate again?
+
+For [Release the load](released-rims.md) we chose three matched locations after reviewing the pair counts. All six wheels had the rare eighth pair at 157-m, the more frequent one at 000-m and just the seven recurring pairs at 029-m. Compare the ending coordinates and energies with each gear relaxed on its own.

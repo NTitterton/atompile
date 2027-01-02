@@ -165,6 +165,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | [A third grid for every finalist](third-grid.md) | Measure every five-brake start at 1 fs and compare the chosen rims with Uniform across all fifteen trials. |
 | [Bending under load](flexible-finals.md) | Compare the four nomination rules at the same signed poses, allowing both gears to deform. |
 | [Close carbons](close-carbons.md) | Locate the atom pairs flagged on every usable pose and compare with each gear relaxed on its own. |
+| [Release the load](released-rims.md) | Remove the driver and brake from three loaded positions. Compare each relaxed shape to its isolated control. |
 | [Which wheels did the shortlist miss?](rim-survey.md) | Measure every oriented one- and two-tooth change at both finer settings. |
 | [Contact Checks](contact-checks.md) | Group 4,998 cases by time step, rebuild the wheels and check the closest atom pairs. |
 | [Can another tooth pattern recover a cold start?](cold-ring.md) | Try to beat 119 out of 128 by combining patterns and testing the offspring. |
