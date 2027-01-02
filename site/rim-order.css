@@ -1,0 +1,81 @@
+/* Coarse rank and joint passes. The chart uses the actual horizontal pixel span. */
+#shortlist {scroll-margin-top:.75rem;}
+.rimLayout {display:grid;grid-template-columns:minmax(0,1.9fr) minmax(19.8rem,1fr);gap:clamp(1.4rem,3.5vw,3.8rem);margin:1.15rem 0 1.25rem;}
+.rimTop,.rimHead,.rimAxis,.rimInput,.rimLeadRow,.rimOptions,.rimBrowse,.rimButtons,.rimKey {
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.38rem .9rem;
+}
+.rimTop p {max-width:72ch;line-height:1.43;}
+.rimOptions,.rimBrowse {font-size:.86rem;}
+.rimButtons,.rimInput {gap:.25rem;justify-content:flex-start;}
+.rimBrowse {gap:.7rem;}
+.rimButtons button {color:var(--a);padding:.4rem .49rem;border-radius:.26rem;min-width:2.05rem;min-height:2.12rem;font-size:.82rem;font-weight:550;}
+.rimButtons button:hover {background:var(--pale);}
+.rimButtons button[aria-pressed=true] {background:var(--ink);color:white;}
+.rimOptions label {font-weight:550;}
+#rimSize {color:var(--a);font-size:1.06rem;}
+#rimLimit {width:calc(100% - 32px);margin:.1rem 0 .2rem 23px;accent-color:var(--a);height:1.75rem;}
+.rimLeadRow {justify-content:flex-start;font-size:.87rem;min-height:2.1rem;}
+#rimRecord {font-size:1.2rem;color:var(--sea);margin-left:.24rem;letter-spacing:-.03em;}
+#rimLeader {margin-left:auto;}
+.rimKey,.rimAxis {font-size:.78rem;color:var(--soft);}
+.rimKey {margin-top:1rem;justify-content:flex-start;gap:.18rem 1rem;}
+.rimKey span:first-child,.rimAxis span:first-child {color:var(--ink);font-weight:550;margin-right:auto;}
+.rimKey span::before {display:inline-block;margin-right:.34rem;vertical-align:middle;}
+.rimKey .rimLselected::before {content:"";border:2px solid var(--b);border-radius:50%;width:.6em;height:.6em;}
+.rimKey .rimLuniform::before {content:"";width:1.4em;border-top:1.5px dashed var(--soft);}
+.rimKey .rimLrecord::before {content:"";width:.62em;height:.62em;transform:rotate(45deg);background:var(--sea);}
+#rimPlot {height:clamp(237px,22vw,320px);width:100%;display:block;stroke-linejoin:miter;cursor:crosshair;}
+#rimPlot text {fill:var(--soft);stroke:none;font-size:12px;cursor:default;}
+.rimZone {fill:var(--pale);stroke:none;}
+.rimGrid {stroke:var(--rule);stroke-width:1px;}
+.rimRef {stroke:var(--soft);stroke-width:1.15px;stroke-dasharray:6 5;}
+.rimBoundary {stroke:var(--a);stroke-width:1px;}
+.rimCloud,.rimKept {stroke-linecap:round;stroke-width:3.5px;}
+.rimCloud {stroke:#536887;opacity:.5;}
+.rimKept {stroke:var(--a);opacity:.9;}
+.rimRecord {stroke:var(--sea);stroke-width:2px;}
+.rimLead {stroke:var(--paper);stroke-width:1px;fill:var(--sea);}
+.rimHover {stroke:white;stroke-width:1.4px;fill:var(--ink);}
+.rimFocus {stroke:var(--b);stroke-width:2.5px;}
+.rimAxis {margin:.4rem 0 1rem;}
+#rimRank {background:transparent;border:1px solid #aeb8b9;border-radius:4px;padding:0 .3rem;min-height:2.12rem;width:4.4rem;cursor:text;}
+.rimInput label {margin-right:.14rem;}
+#shortlist .outline {padding:.38rem .7rem;min-height:2.12rem;}
+.rimCard {display:flex;flex-flow:column;justify-content:space-between;gap:1.3rem;background:var(--paper2);padding:clamp(.92rem,1.6vw,1.4rem);border-top:3px solid var(--b);}
+.rimHead {margin-bottom:1.8rem;}
+#rimName {font-size:1.02rem;letter-spacing:-.01em;font-weight:580;}
+#rimWord {font:500 .88rem/1.5 var(--mono);color:var(--b);}
+#rimRanks {font:normal clamp(2.1rem,3.3vw,3.55rem)/1.25 var(--serif);letter-spacing:-.035em;display:block;margin:.2rem 0 .1rem;}
+#shortlist .rimCard table {margin-top:1.65rem;}
+#shortlist .rimCard th {color:var(--soft);font-weight:500;font-size:.82rem;border-top:1px solid var(--rule);white-space:nowrap;}
+#shortlist .rimCard td {font-size:1.14rem;font-weight:540;color:var(--ink);background:var(--paper);}
+#shortlist .rimCard td:last-child {color:var(--sea);font-weight:650;}
+#shortlist .rimCard th,#shortlist .rimCard td {padding:.38rem 0;text-align:center;}
+#rimGain {font-size:.94rem;margin-top:1.08rem;font-weight:550;}
+#rimEffect {margin-top:.4rem;font-size:.88rem;line-height:1.48;}
+#shortlist #rimInspect {color:white;background:var(--ink);border-color:var(--ink);min-height:2.55rem;}
+#shortlist #rimInspect:hover {background:var(--a);}
+@media(max-width:1080px){
+  .rimTop p {max-width:58ch;}
+  .rimLayout {grid-template-columns:minmax(0,1fr) minmax(18rem,.63fr);gap:1.25rem;}
+  .rimKey span:first-child {width:100%;}
+  #rimLegend {order:3;width:100%;}
+}
+@media(max-width:850px){
+  .rimLayout {grid-template-columns:100%;gap:1rem;}
+  #rimPlot {height:252px;}
+  .rimHead {margin-bottom:.85rem;}
+  #shortlist .rimCard table {margin-top:.85rem;}
+  #rimGain {margin-top:.85rem;}
+}
+@media(max-width:524px){
+  .rimButtons button {min-height:2.35rem;}
+  .rimBrowse .rimButtons {display:grid;grid-template-columns:1fr 1fr;width:100%;}
+  .rimOptions .rimButtons {width:100%;justify-content:space-between;}
+  .rimKey {gap:.24rem .63rem;}
+  .rimCard {padding:.92rem .72rem;}
+  #rimPointer {font-size:.74rem;}
+  .rimTop {gap:.75rem;}
+  .rimLeadRow {gap:.4rem;}
+  #shortlist #rimLeader {padding:.4rem;}
+}

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="alignment.css">
   <link rel="stylesheet" href="teeth.css">
   <link rel="stylesheet" href="cut-results.css">
+  <link rel="stylesheet" href="rim-order.css">
   <script defer src="machines.js"></script>
   <script defer src="repairs.js"></script>
   <script defer src="renderer.js"></script>
@@ -20,6 +21,8 @@
   <script defer src="cut-credit.js"></script>
   <script defer src="fine-trials.js"></script>
   <script defer src="cut-steps.js"></script>
+  <script defer src="rim-fields.js"></script>
+  <script defer src="rim-order.js"></script>
   <script defer src="cut-results.js"></script>
 </head>
 <body>
@@ -102,7 +105,7 @@
       </section>
       <div class="referee">
         <label>Inspector <select id="opponent"></select></label>
-        <p>The 20 fs score averages useful work per unit of input across 128 starts. The starts column counts those that pass all five brakes. Loss found is how much better another cut could do at the inspector’s opening. <a href="#reading">How scoring works</a></p>
+        <p>The 20 fs score averages useful work per unit of input across 128 starts. The starts column counts those that pass all five brakes. Loss found is how much better another cut could do at the inspector’s opening. <a href="#reading">How scoring works</a> · <a id="rimLink" href="#rim-395">Find the gear ranked 395th</a></p>
       </div>
       <details id="refinement" class="refinement">
         <summary><span>Do the winners change at finer steps?</span> <strong id="flipCount"></strong></summary>
@@ -132,6 +135,67 @@
           </div>
           <p class="aside">The last row requires each start to pass at 5 and 1.25 fs. Each failure earns zero. Starts Δ gives the difference in passes. The drive selector applies to this comparison, the switch filter and the score table under the cuts. The 16 squares always show results from 20 fs for both drives.</p>
         </div>
+      </details>
+      <details id="shortlist" class="refinement" hidden>
+        <summary><span>How far down the shortlist?</span><strong>1,080 double changes</strong></summary>
+        <div class="rimTop">
+          <p>The leader at 20 fs passed 91 starts. Only 74 passed at both finer settings. How many gears would you have to retest to find the winner?</p>
+          <button id="rimCsv" class="outline">1,129 wheels CSV <svg aria-hidden="true"><use href="#save"/></svg></button>
+        </div>
+        <div class="rimLayout">
+          <div class="rimChart">
+            <div class="rimOptions">
+              <label for="rimLimit">Keep the first <output id="rimSize" for="rimLimit">24</output></label>
+              <div class="rimButtons" role="group" aria-label="Shortlist sizes">
+                <button data-rim-size="1">1</button><button data-rim-size="24">24</button><button data-rim-size="96">96</button><button data-rim-size="192">192</button><button data-rim-size="384">384</button><button data-rim-size="1080">All</button>
+              </div>
+            </div>
+            <input id="rimLimit" type="range" min="1" max="1080" step="1" value="24">
+            <div class="rimLeadRow" aria-live="polite">
+              <span>Best so far <strong id="rimRecord"></strong></span>
+              <span class="aside" id="rimLegend"></span>
+              <button id="rimLeader" class="outline">Inspect</button>
+            </div>
+            <div class="rimKey">
+              <span>Passes at both finer settings</span>
+              <span class="rimLrecord">Best so far</span><span class="rimLselected">Selected</span><span class="rimLuniform">Uniform</span>
+            </div>
+            <svg id="rimPlot" role="img" aria-labelledby="rimTitle rimDesc">
+              <title id="rimTitle">All 1,080 double changes, ranked at 20 fs</title>
+              <desc id="rimDesc">One point per gear. Joint successes range from 65 to 85. The first 24 reach 82, and rank 395 reaches 85. Use the rank input to examine any gear.</desc>
+            </svg>
+            <div class="rimAxis"><span>Rank at 20 fs</span><span id="rimPointer"></span></div>
+            <div class="rimBrowse">
+              <div class="rimInput">
+                <label for="rimRank">Rank</label>
+                <input id="rimRank" type="number" min="1" max="1080" step="1" inputmode="numeric" required>
+                <button id="rimGo" class="outline">Go</button>
+              </div>
+              <div class="rimButtons" role="group" aria-label="Nominated double changes">
+                <button data-rim-entry="learned">Learned</button>
+                <button data-rim-entry="search">Original search</button>
+                <button data-rim-entry="matched">Matched work</button>
+                <button data-rim-entry="full">Full search</button>
+              </div>
+            </div>
+          </div>
+          <div class="rimCard">
+            <div aria-live="polite">
+              <div class="rimHead"><strong id="rimName"></strong><code id="rimWord"></code></div>
+              <p class="aside">Rank at 20 fs → rank at both finer settings</p>
+              <strong id="rimRanks"></strong>
+              <p id="rimClass" class="aside"></p>
+              <table>
+                <caption class="screenReader">Starts that pass all five loads, out of 128</caption>
+                <thead><tr><th scope="col">20 fs</th><th scope="col">5 fs</th><th scope="col">1.25 fs</th><th scope="col">Both fine</th></tr></thead>
+                <tbody><tr><td id="rimBefore"></td><td id="rimFive"></td><td id="rimFine"></td><td id="rimAfter"></td></tr></tbody>
+              </table>
+              <p id="rimGain"></p><p id="rimEffect"></p>
+            </div>
+            <button class="outline" id="rimInspect">View gear and starts <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <p class="aside">Each dot is one oriented gear with two changes. A start counts if it passes all five brakes at both 5 and 1.25 fs. Rank uses the number of passes, then credit, then the drawing code. Only two of the first 24 stayed in the top 24. These results use precomputed fields. <a href="../docs/rim-survey.md#what-did-the-shortlist-miss">Read the survey</a>.</p>
       </details>
       <section id="bench" aria-label="Compare one drawing">
         <div class="scoreBar benchBar">

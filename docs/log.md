@@ -7387,3 +7387,7 @@ The Spark recovered all 491,520 practice payoffs and both descriptions of all 2,
 ## 2027-01-02 · Keep the masked and visible projections separate
 
 The CPU reader, live CUDA path and package checks cover all 36 per-role projection folders and both views of the test set. Before the fits, an isolated rehearsal on the Spark used synthetic weights and scores with the actual GPT-OSS tokenizer. The four test groups and 1,024 digit boundaries matched. The focused tests passed 285 with 15 awaiting results. Model release requires the real predictions and a separate GPU replay.
+
+## 2027-01-02 · What falls outside the first 24 gears?
+
+The [Two Cuts review](../site/README.md#how-far-down-the-shortlist) now plots every orientation with two edits against its 20 fs rank. Explore the shortlist size, jump to a candidate, inspect starts at both finer settings and export the matched work sums for all 1,129 wheels. Only two designs appear in both top 24 lists. All comparisons here use fields. On the Spark, 45 focused tests passed. In the offline ZIP, both the WebGL and canvas views reproduced every budget, the CSV and 289,024 fine start records. The earlier 1,092-wheel fine checks and 432 player matchups also passed in each renderer.

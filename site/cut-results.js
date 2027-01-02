@@ -123,7 +123,18 @@
 
   const F=window.cutSteps;
   const stepName={"20fs":"20 fs","5fs":"5 fs","1.25fs":"1.25 fs",joint:"Both fine"};
-  let refinement=null,pair=null;
+  let refinement=null,pair=null,survey=null,shortlist=null;
+  function pickRim(r){
+    if(panel.key!=="repeat"||uploading)return;
+    index=r.i;$("filter").value="all";filter(false,false,r.code);
+  }
+  function rimLink(){
+    if(uploading)return;
+    const matched=location.hash.match(/^#rim-([1-9][0-9]{0,3})$/);
+    if(!matched||Number(matched[1])>1080)return;
+    course("repeat");
+    shortlist.open(Number(matched[1]));
+  }
   const stepRow=(root,values)=>{
     const tr=document.createElement("tr");
     values.forEach((value,i)=>{
@@ -137,7 +148,12 @@
   function finer(){
     const ok=panel.key==="test";
     $("refinement").hidden=!ok;
+    $("shortlist").hidden=ok;
     if(ok)refinement??=F.load(panel,window.fineTrials);
+    else if(!survey){
+      survey=window.rimOrder.load(panel,window.rimFields);
+      shortlist=window.rimOrder.mount(survey,pickRim,csv);
+    }
     pair=ok?F.match(refinement,$("playerA").value,$("playerB").value,$("driveCheck").value):null;
     $("stepMatch").hidden=!pair;$("noPair").hidden=!!pair;
     const option=$("switched"),n=pair?.switched.length??0;
@@ -193,10 +209,9 @@
     tell("stepShift",before===0&&after===0?"Both scores tied":summary);
   }
   function selectedCheck(){
-    const allowed=panel.key==="test",g=current.gear;
-    $("stepStart").hidden=!allowed;
-    if(!allowed)return;
-    const rec=refinement.wheels.get(g.word),j=opening*8+mode;
+    const g=current.gear;
+    $("stepStart").hidden=false;
+    const rec=(panel.key==="test"?refinement:survey).wheels.get(g.word),j=opening*8+mode;
     $("nextChange").hidden=$("stepDetail").hidden=!rec;
     tell("stepChosen","Finer steps · cuts "+code);
     $("startRows").replaceChildren();
@@ -250,7 +265,7 @@
     finer();
     filter(false,home);
   }
-  function filter(first,home=false){
+  function filter(first,home=false,preferred){
     const kind=$("filter").value;
     const different=i=>A.rows[i].code!==B.rows[i].code;
     const pick=({same:i=>!different(i),different,better:i=>gaps[i]>0,worse:i=>gaps[i]<0,flip:i=>pair?.switched.includes(i)})[kind]??(()=>true);
@@ -263,10 +278,10 @@
     $("prev").disabled=$("next").disabled=!n;
     const now=first||!selection.includes(index)?selection[0]:index;
     read("jump",selection.map(j=>[j,"Drawing "+(j+1)]),now);
-    if(n)visit(now,home);
+    if(n)visit(now,home,preferred);
     else{$("siblings").replaceChildren();tell("showing","0 matches");}
   }
-  function visit(i,home=false){
+  function visit(i,home=false,preferred){
     const pos=selection.indexOf(i);
     if(pos<0)return;
     index=i;$("jump").value=i;
@@ -282,7 +297,7 @@
         $("siblings").append(n);
       }
     }
-    code=A.rows[i].code;opening=lookup()[i];render(home);
+    code=preferred??A.rows[i].code;opening=lookup()[i];render(home);
   }
 
   const count=mask=>C.loads.reduce((n,_,k)=>n+((mask>>k)&1),0);
@@ -431,6 +446,7 @@
     });
     $("carving").replaceChildren(...symbols);
     label($("carving"),"Completed wheel "+current.gear.word);
+    if(panel.key==="repeat")shortlist.select(survey.wheels.get(current.gear.word));
     renderCells();renderStarts();drawingCheck();
   }
   function select(v){code=v;render();}
@@ -458,6 +474,12 @@
     $("scoresCsv").onclick=panelExport;$("trialsCsv").onclick=startExport;
     stepControls();
     course("test");
+    window.addEventListener("hashchange",rimLink);
+    $("rimLink").onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      if(location.hash==="#rim-395"){e.preventDefault();rimLink();}
+    };
+    rimLink();
   }
   try{init();}
   catch(error){

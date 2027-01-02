@@ -124,6 +124,23 @@ python -m pytest -q tests/test_gallery_fine_cuts.py
 python -m scripts.check_gallery_fine_cuts
 ```
 
+### How far down the shortlist?
+
+The [repeat panel](cut-results.html#rim-395) starts with 16 identical teeth. Each drawing leaves two blank. Across the 120 possible pairs there are 1,080 ways to change both teeth, 48 ways to change just one, and Uniform itself. These include rotations. They show what happens at these starting angles on one gear.
+
+Try **24** above the plot. The diamond marks the best gear among the first 24 in the coarse ranking. Select **Inspect #18**, then **View gear and starts**. Now try **All**. The winner moves from 82 passes to 85. The winner of the full survey started in 395th place. A start must pass all five brakes at both 5 and 1.25 fs. The [survey](../docs/rim-survey.md#what-did-the-shortlist-miss) describes why the gear with the most passes and the one meeting the matched work criteria differ.
+
+- The slider changes the search budget. Pick a dot or enter a rank from 1 to 1,080 and press Enter to inspect a particular wheel. The ring marks that selection. It can sit outside the shortlist. A link ending in `#rim-18` opens the 18th coarse choice. The edit grid stays at 20 fs. Pick any tile below the plot to update the comparison. For a single edit, the ranks are among the 48 single edits.
+- **1,129 wheels CSV** exports every unique orientation. Strip the `w` prefix to recover the 16-digit drawing. The prefix protects leading zeros in spreadsheets. Divide `credit_20fs` by 128,000,000 and `credit_joint_twice` by 256,000,000 for mean scores. The final eight columns give microelectronvolt sums on starts shared with Uniform. At each fine step, divide uniform work by charged input for each design. Compare the two fractions on that row. A different candidate can have a different set of shared starts.
+- The table uses precomputed fields at all three steps. Direct contact runs have their own [protocol](../docs/five-brake-design.md#test-motion-directly). This page includes no direct contact scores.
+
+```sh
+export PYTHONPATH=src
+python -m scripts.workshop.gallery_rim_order --verify
+python -m pytest -q tests/test_gallery_rim_order.py
+python -m scripts.check_gallery_rim_order
+```
+
 ## Choose original files
 
 From **AtomPile** open [Choose original files](../examples/data/inputs.html) in the checkout. Set free space to 2000 GB. All of v1's original files would exceed that budget, even though the 42.85 GB main edition fits easily. Choose **Small sample** to keep the four inputs of the [first local build](../docs/data.md#build-and-verify). Open any source to see individual files and its citation. Save the selection for the command line or download the credits and hashes separately. The guide works offline. [Fetching the originals](../docs/data.md#choose-original-files-by-size) needs access to the relevant upstream hosts.
