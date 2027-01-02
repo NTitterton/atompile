@@ -7611,3 +7611,7 @@ Across [1,152 unshown cases](tooth-grades.md#did-the-designer-recognize-a-workin
 ## 2027-01-02 · Replay the shortlist from the release tables
 
 The [Fine Brakes reader](fine-cuts.md#compare-an-individual-start) recovers all 4,264,320 field trials and 6,400 direct launches. We verified the 47 files on transfer, including both rank orders. The archive tests passed 112 checks on the Spark.
+
+## 2027-01-02 · Changing the decision threshold fixed ten more answers than it broke
+
+Using the [four examples](tooth-grades.md#can-a-new-threshold-fix-the-forecasts) changed 394 self-play calls. It gained ten correct answers under the primary comparison. In pairs from the same question the model ranked passes above failures 55% of the time. A second count recovered all 3,280 pairs.

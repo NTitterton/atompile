@@ -139,3 +139,16 @@ python scripts/workshop/tooth_thresholds.py check --choices "$THRESHOLDS" --refe
 The two error columns refer to the examples-only condition. With the rule supplied in words, the original model gained 46 correct answers and the self-play team gained 28. Even on the 384 questions whose triple and answer appeared together in the prompt, the self-play team missed 85 with examples alone.
 
 The benchmark reads the next digits for 16 options at a time. It tests transfer from a five-load design game to a particular pass/fail judgment. The result tells us little about how an unrestricted chat model would do with a scratchpad or a tool for evaluating the rule. The study used the same 16 backgrounds throughout. We preserved the [original forecasts](../reports/tooth-forecasts.json) and reconstructed every score from both grids and both classes separately.
+
+## Can a new threshold fix the forecasts?
+
+**Only a small part of the error.** The threshold from four examples raised self-play accuracy from 592 to 602 correct answers out of 1,152. It repaired 202 wrong forecasts and spoiled 192 correct ones. All 394 changes used the same recorded scores. Setting the threshold by the midpoint or choosing the closer of the two means gave identical answers.
+
+| Player | Examples only | Adjusted | Examples with the rule | Adjusted |
+| --- | ---: | ---: | ---: | ---: |
+| Original GPT-OSS | 599 | 602 | 645 | 611 |
+| Supervised | 583 | 596 | 627 | 618 |
+| Fixed opponents | 589 | 599 | 613 | 607 |
+| Self-play | 592 | 602 | 620 | 614 |
+
+All four adjustments helped with examples alone, and all four hurt when given the rule. The self-play scores ranked a measured pass above a measured failure in 1,805 of 3,280 within-group comparisons (55.0%) with examples alone. Adding the rule raised that to 1,811 (55.2%). A threshold can move the boundary, but it cannot fix incorrectly ordered pairs. There were no empty groups or ties. The [full breakdown](../reports/tooth-threshold-grades.json) keeps the original scores for comparison.
