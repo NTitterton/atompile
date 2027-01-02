@@ -7891,3 +7891,7 @@ Two traversals reproduced the exact [partner inputs](partners.md#do-the-lists-co
 ## 2027-01-02 · Released Shapes keeps the same site numbers across all four configurations
 
 The [reader and packer](released-shapes.md) preserve the isolated states, aligned starting coordinates and released forces. The new tests checked the seven original controls, all 384 signed rows and both missing endpoints. The Spark passed 167 checks with three pending the finished measurements or publication.
+
+## 2027-01-02 · A wheel can settle into another shape after release
+
+On the Spark the [18 releases](released-rims.md#which-gears-came-back) and reverse-order repeat matched exactly. Six returned within both tolerances. At 157-m all six relaxed by at least 0.103 eV below the isolated control. Five of twelve different shapes had identical close-carbon lists. A separate endpoint check in drawing order recovered all energies within 4.3 × 10⁻¹⁰ eV and forces within 1.2 × 10⁻¹⁴ eV/Å. The focused tests passed 153 cases. These are local AIREBO calculations. No new service or cloud charges.

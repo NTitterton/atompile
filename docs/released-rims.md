@@ -49,3 +49,21 @@ done
 For a new recording in a checkout without result files, run `pack` before `verify`. The solver takes its preconditioner from the original drawing. It takes the initial coordinates for its first energy evaluation from the loaded state. Both isolated calculations have the same fixed hub, zero applied force and torque, and no other gear.
 
 [Released Shapes](released-shapes.md) describes how to look up a site in all four configurations and recover the measurements without a force engine.
+
+## Which gears came back?
+
+**Six of the 18 releases matched the isolated control within both tolerances.** Every optimization passed the numerical checks. The [results for all 18](../reports/released-rims.json) include site IDs, energy differences and distances. These positions were selected from earlier measurements. Their return counts need not reflect the rest of the rotation.
+
+| Starting pose | Returned | Largest change at any atom | Change in potential energy for cases outside tolerance |
+| --- | ---: | ---: | ---: |
+| `029-m`, no extra pair | 5 of 6 | 0.276 Å | +0.0129 eV |
+| `000-m`, common extra pair | 1 of 6 | 0.829 Å | −0.0075 to +0.0492 eV |
+| `157-m`, rarer extra pair | 0 of 6 | 0.422 Å | −0.1050 to −0.1031 eV |
+
+At `029-m` the exception was the Eight Moves designer. At `000-m` only Indexed returned. The biggest change was on the Two Cuts designer’s wheel at `000-m`. A hydrogen moved 0.829 Å between the two isolated endpoints. The movement extended through the carbon structure too. The largest carbon displacement was 0.646 Å, at site 3699.
+
+At `157-m` **all six reached a lower potential energy** than when relaxed from the drawing. In each case at least 4,401 atoms differed by more than 0.01 Å. Sites 1585 and 4124 remained within 2 Å of each other. On Uniform they were 2.41296 Å apart in the original isolated control, 1.99969 Å under load and 1.99989 Å after release. Such a small margin at a distance cutoff makes the actual coordinates important. It cannot establish that a bond formed.
+
+A change in the list of close pairs would have missed **five of the twelve** differences. In those five releases the two isolated results had exactly the same list. In the other seven cases the list grew by one pair, six times at `157-m` and once at `000-m`.
+
+The two runs on the Spark gave identical positions, forces, energies and decisions even when we reversed the order of the 18 solves. Recomputing the forces and energies with a different ordering of atoms in LAMMPS also passed the endpoint tolerances. These are repeats on the same host using the same potential. The lower energies show that a direct relaxation from a drawing can miss other stationary states. They leave open whether a moving wheel would reach those states.

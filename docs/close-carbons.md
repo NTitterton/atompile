@@ -83,3 +83,5 @@ for i, j, loaded in row["pairs"]["follower"]:
 ```
 
 Each new control in `data["controls"][wheel]["control"]["atoms"]` uses drawing order with three coordinates in Å followed by three forces in eV/Å. The two Spark solves reproduced all seven arrays. The largest isolated free-force norm was below 10⁻⁶ eV/Å. A separate check changed the LAMMPS ordering back to the original site order and recomputed energies and forces. The largest changes were below 3.13 × 10⁻¹⁰ eV and 1.30 × 10⁻¹⁴ eV/Å. A second neighbor calculation on the two public archives recovered the same pair identities and counts.
+
+After [removing the driver and the applied torque](released-rims.md#which-gears-came-back), the follower matched its isolated control within tolerance in only six of 18 tests. In five other cases the same pairs passed the distance screen even though the coordinates differed.
