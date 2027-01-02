@@ -7707,3 +7707,7 @@ The new reader joins 3,072 starts on 512 wheels to 1,536 forecast prompts. We ve
 ## 2027-01-02 · New feedback changes the practice designs
 
 We checked the 1,440 paired updates and audited both players. Changing the reward changed 134 of 240 self-play practice answers. With the finer reward, holding the opponent fixed changed 29. The next comparison uses the 480 unseen drawings.
+
+## 2027-01-02 · The two rewards produce different designs
+
+The 480 test drawings have 1,593 distinct submissions. The two self-play ensembles agreed 145 times. We independently checked all digit scores and the two rules before sending the designs through both fine grids.

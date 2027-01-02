@@ -223,3 +223,9 @@ The [four continuations](../reports/reward-fit.json) took 2,083 seconds on the S
 | Fine, self-play | 0.342031 | 0.311102 | 37 |
 
 The two self-play ensembles chose different cuts on 134 of the 240 practice drawings. The two fine ensembles differed on 29. The model adapted to the reward during training. These numbers cannot establish that it learned a transferable rule or that it needed a changing opponent.
+
+## Which drawings went to the simulator?
+
+The [eight submissions](../reports/reward-choices.json) cover 480 questions. Both model traversals reproduced all 291,840 digit scores. We recovered the answers independently before simulating any of the new choices. The fine self-play team picked `11` on 246 drawings. Coarse self-play picked it on 89. The two self-play teams agreed on 145 of 480 drawings.
+
+The eight methods together submitted 1,593 distinct completions, with one to six answers per question. Six drawings had a unanimous answer. Keeping one control adds a 1,594th wheel, for 2,040,320 launches per traversal.
