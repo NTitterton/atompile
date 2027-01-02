@@ -82,3 +82,20 @@ python "$tool" check --plan "$PLAN" --picks "$PICKS"
 ```
 
 The last command uses the public reports alone. It recomputes the signed forecasts, the nomination order at each mass and the comparison between the two control groups.
+
+## Test each signed load and release
+
+The [static runner](../scripts/workshop/second_loads.py) replays the shortlist and ballots, rebuilds every nominated specimen and checks its atom counts, exterior, surface, spring constants and center. For each distinct wheel it starts from a state with no load. Apply each signed torque separately, then release it. A complete traversal has 17 states per wheel. Repeat in reverse order. Repeated nominations count in the method comparisons. The prediction error counts each resolved angle once.
+
+Use the [Split Paths force environment](split-paths.md#recheck-the-signed-loads), the same shared LAMMPS library and an empty `TRIALS` folder. The final `check` reconstructs all static grades from the published records without running the force calculations again.
+
+```sh
+tool=scripts/workshop/second_loads.py
+for phase in inputs measure repeat verify
+do
+    python "$tool" "$phase" --root "$TRIALS" --questions "$PLAN" --picks "$PICKS" --library "$LIBRARY" --workers 4 || exit 1
+done
+python "$tool" check --questions "$PLAN" --picks "$PICKS"
+```
+
+For a new study, run `record` before `verify` in a checkout without the two output files. Keep the original reports for comparison. The static digest is the SHA-256 of `reports/second-split.json`. The [grader](../src/atompile/second_loads.py) records a separate pass count per method and mass, including any nominations that coincide.

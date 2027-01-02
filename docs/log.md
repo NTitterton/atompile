@@ -7259,3 +7259,7 @@ Both enumeration orders on the Spark agreed. An independent reconstruction check
 ## 2027-01-02 · Exercise the sign ballot on prior gears
 
 On the Spark we used 48 familiar queries and 16 historical controls to rehearse all three mass groups. The test checked 65,280 unpadded tokens with the GPT-OSS tokenizer, 18 weight identities, 77,824 stored digit scores and the complete 96-input control group. These are earlier wheels with artificial group assignments. The new finalists are still being sought. The focused suite passed 169 tests and deferred four.
+
+## 2027-01-02 · Separate a self-play pass from a success by a different method
+
+The Second Split grader follows the public spring choices and frozen sign forecasts into the same force field. It counts reused drawings separately for each method and holds invalid loads and failed recoveries against the score. The motion selector uses all nominations. The Spark passed 206 checks and skipped five awaiting measurements or earlier reports.
