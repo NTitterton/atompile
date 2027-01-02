@@ -7563,3 +7563,7 @@ The [cross-inspection study](cross-inspection.md) fixes six opponent pairings an
 ## 2027-01-02 · Follow one opening through a change of spacing
 
 The [Shaft Windows reader](mount-window.md#inspect-an-opening-across-spacings) keeps the seven sampled spacings separate from the three overlapping tolerance windows. The Parquet replay recovered every prior grade. Of 384 launches at the first two time steps, 373 passed. At 0.625 fs, 188 of 192 passed. A separate synthetic test of unsuccessful seating covered the 768 rows reserved for new spacings. The measured archive follows the experiment. The Spark ran 67 tests successfully and skipped the check that needs those new data.
+
+## 2027-01-02 · Keep all six challenges on each drawing paired
+
+The [scorer](cross-inspection.md#reproduce-the-comparison) crosses 13 designers with 11 inspectors on each of three presentations. A synthetic test gave every inspector a perfect gain against its own designer and zero against the others. The pooled transfer score stayed at zero. A separate test cancelled two opposing effects before resampling. The Spark passed 64 tests with seven checks awaiting fitted players or measurements.
