@@ -80,3 +80,7 @@ Use `draw` to create the initial plan in an empty destination. Use `record` in p
 The [Contact Checks reader](contact-checks.md) groups measurements for the same wheel, start and brake across time steps. It preserves the selection rules for all three studies.
 
 [Three Neighbors](three-neighbors.md) crosses the three suspected sites in a new panel to test the pattern directly.
+
+## Test the pattern on new wheels
+
+The [three-site intervention](three-neighbors.md#how-often-did-the-rule-miss) varied all three proposed sites together. It recovered the expected pattern on 16 new backgrounds, including every predicted switch at 925.925 pN nm. The three settings all used opening 0.

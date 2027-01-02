@@ -95,3 +95,19 @@ for method in ("prediction", "examples_base", "examples_league", "rule_league"):
 Here `prediction` is the three-site rule. `examples_league` and `rule_league` are the self-play designers with the historical examples alone and with the explicit rule added. For each of the 1,152 held cases, `passed` requires a pass at both step sizes. Use `trial.decisions(db, "shown")` for the 384 other cases. They have new machines, but their triple already appears in the prompt.
 
 A full `trial.replay(db)` checks the 245,760 raw digit scores against both traversals, rebuilds each capped gear and verifies the [closest atom pair](contact-checks.md) at the recorded instant for every seated launch. It then recomputes both comparisons. It uses the packaged measurements and runs on CPU. A complete repeat of the motion requires the simulator.
+
+## How often did the rule miss?
+
+**Zero times on 512 new gears.** Every one of the 16 backgrounds gave exactly the predicted pattern across all three brake settings. The two time steps agreed on all 1,536 gear and brake combinations.
+
+| Brake (pN nm) | Passes at 5 fs | Passes at 1.25 fs | Predicted per step | Wrong predictions |
+| ---: | ---: | ---: | ---: | ---: |
+| 925 | 320 | 320 | 320 | 0 |
+| 925.925 | 272 | 272 | 272 | 0 |
+| 929.625 | 256 | 256 | 256 | 0 |
+
+The clearest test is the difference between `001` and `201`. At the middle setting the first failed and the second passed on every background, even though only site 8 changed. At the lightest setting both worked and at the heaviest both failed. This is a repeatable way of changing the grade with one edit in this setup.
+
+The [direct contact measurements](../reports/three-neighbors.json) include 1,696 successes and 1,376 failures. All failures violated clearance. The closest approach to the margin missed by about 0.000102 times the pair contact length, on `0322202200113222` at 5 fs. Both traversals of 1,064,448,000 steps agreed. A separate recount from the [launch records](../reports/three-neighbors.json.gz) recovered every grade.
+
+This checks a rule about **one particular launch**, in reverse from rest, at opening 0 and prescribed speed. The other sites could matter under a different mounting, a different opening, a torque drive or a change in the pass threshold. The 3,072 measurements share only 16 backgrounds. A test of another setting needs its own predictions.

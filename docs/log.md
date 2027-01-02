@@ -7591,3 +7591,7 @@ Both traversals of 4,915,200 loaded launches finished on the Spark, plus Uniform
 ## 2027-01-02 · The two survey wheels switched places under direct contact
 
 [Direct contact](rim-survey.md#did-direct-contact-preserve-the-ranking) reduced the field winner from 85 passing starts to 79. The matched-work gear kept 84 and improved efficiency, but tied Uniform’s 89 at the finer step. The check requires a strict gain. Both 2,560-launch traversals agreed and the Spark passed 96 tests.
+
+## 2027-01-02 · The three-tooth rule got all 3,072 launches right
+
+We predicted [all switches and outcomes](three-neighbors.md#how-often-did-the-rule-miss) in this one reverse launch across 16 new backgrounds and both grids. Clearance accounted for every failure. The Spark repeated both traversals and passed 73 tests with one unrelated trial pending.
