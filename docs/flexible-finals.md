@@ -50,3 +50,18 @@ To regrade a published set of records, use `python "$test_script" check --plan "
 The first three digits of a pose key give the input index. `p` and `m` indicate positive and negative load. The drawing follows in its original orientation. Historical states keep their original keys in `source_key`. The new compressed file contains only newly measured requests. Each endpoint hash covers six little-endian 64-bit floats per atom, with position in Å followed by force in eV/Å. An endpoint can exist even if the pose did not qualify for the torque comparison.
 
 [Held Shapes](held-shapes.md) describes the reusable tables of poses, forces, failed attempts and linked reference states. Its small measurement table supports scoring without an optimizer.
+
+## Which teeth enter this test?
+
+The [frozen set of signed poses](../reports/flexible-finals-plan.json) has six distinct wheels. The two selection reports fix four new ones. All six use the same angle schedule and the same driver.
+
+| Source | Oriented follower | Signed poses |
+| --- | --- | ---: |
+| [Two Cuts designer](brake-players.md) | `1000000000010000` | 64 |
+| Two Cuts search | `0000000103000000` | 64 |
+| [Eight Moves designer](eight-moves.md#which-individual-designs-go-to-direct-contact) | `1010100000010101` | 64 |
+| Eight Moves local rule | `0010000001000000` | 64 |
+| Uniform, historical | `0000000000000000` | 64 |
+| Indexed, historical | `3010100233132320` | 64 |
+
+Both seat calculations on the Spark produced the same plan. Regrading the old requests gave 32 usable poses for Uniform, 13 failures and 19 unresolved cases. Indexed kept the 32 and gained five. On the 32 shared poses its relaxed RMS torque error was 160.02 pN nm, above Uniform's 131.31 pN nm. Those are reference values for the four new comparisons.

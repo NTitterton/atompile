@@ -7515,3 +7515,7 @@ The [two step sizes](eight-moves.md#how-many-starts-depend-on-the-step-size) dif
 ## 2027-01-02 · Seeing earlier cuts helped but a local rule won
 
 [Eight Moves](eight-moves.md#can-self-play-beat-the-local-rule) improved 114 of the 120 self-play drawings. Seeing earlier edits gained 119 starts over the simultaneous control. The local rule passed 144 more starts than self-play, taking the main comparison. We checked all raw work totals and the eight paired intervals independently, passed 58 tests and fixed the two individual designs for direct contact.
+
+## 2027-01-02 · Eight Moves completes the static comparison panel
+
+We fixed [all 384 poses](flexible-finals.md#which-teeth-enter-this-test) before any new relaxation. The two reference wheels supply 128 earlier trials. A separate count confirmed all 32 of Uniform's usable cases and five more on Indexed. The two rigid seat calculations matched.
