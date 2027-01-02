@@ -194,3 +194,5 @@ We chose a [follow-up with finer steps](marker-refinement.md) after seeing this 
 In [cross-inspection](cross-inspection.md#what-carried-over-to-a-new-opponent), the changing opponent gave no clear improvement over a frozen designer when challenging players from another training run.
 
 A [layer-by-layer check](marker-arithmetic.md) traces the discrepancy in the frozen checkpoint on the original eight practice examples. It also tests a change in how the visible keys are laid out in memory.
+
+The [frozen-model trace](marker-arithmetic.md#where-did-the-first-change-appear) found 60 changed scalar values inside first-layer attention under whole-option reversal. The compact calculation matched all eight practice drawings in both permutations, while switching calculations changed four of the eight top choices in the original order.

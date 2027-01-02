@@ -7835,3 +7835,7 @@ The [loaded edit](loaded-edit.md) uses exactly the same three gears as [Five Edi
 ## 2027-01-02 · Shuffled Players recovered both training conditions
 
 The Spark loaded the export of 36 adapters twice with the base GPT-OSS-120B checkpoint. Both traversals reproduced all 1,704,960 raw digit scores across 53,280 predictions. The live example selected the same opening as the stored inspector, and the designer filled a new pair of missing teeth.
+
+## 2027-01-02 · A change in the first attention calculation reached the final answers
+
+The masked run reproduced the earlier scores. Moving intact options changed 60 scalar values in the first layer’s attention mixture and three top choices on eight practice drawings. In the [compact runs](marker-arithmetic.md#what-changed-with-the-compact-calculation) every recorded stage agreed after reversal and after a different shuffle per drawing. Four top choices also changed when switching the calculation at fixed order. The same Spark reproduced the full trace in another process. An independent recount agreed on the order effects.

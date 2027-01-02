@@ -34,3 +34,32 @@ python "$tool" check --sha256 "$DIGEST"
 The [reader](../src/atompile/marker_arithmetic.py) rechecks the controls, restores the physical order and compares the two layouts without a GPU. It needs Python and NumPy to inspect the recorded arrays. The command above additionally checks the versions and files used by the Spark.
 
 If the compact treatment passes on the eight practice drawings, the [trained-player check](compact-cuts.md) will repeat the original evaluation on 480 gear drawings with all 18 adapters held fixed.
+
+## Where did the first change appear?
+
+**In layer 0, the first of 36 layers.** All query, key and value projections agreed after matching the same option in the two orders. The first observed difference was in the mixture of values entering the output projection. Of 1,408 option tokens, 29 differed there. That amounted to 60 scalar values, with a largest absolute difference of 0.0078125. The [layer trace](../reports/marker-arithmetic.json) does not distinguish which operation inside attention first rounded differently.
+
+The table counts option tokens with any change in a given quantity under the original masked calculation. Expert counts compare sets of selected IDs and ignore their order and weights.
+
+| Layer, starting at zero | Queries | Mixed values | After projection | Expert sets | Layer output |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 29 | 19 | 0 | 16 |
+| 1 | 16 | 107 | 102 | 0 | 98 |
+| 2 | 98 | 223 | 207 | 2 | 205 |
+| 18 | 1,210 | 1,408 | 1,408 | 82 | 1,408 |
+| 34 | 1,408 | 1,408 | 1,408 | 353 | 1,408 |
+| 35, terminal queries only | 128 | 128 | 128 | 53 | 128 |
+
+There were also differences outside the 16 options. The first appeared at 20 question tokens in the output of layer 5. The inputs to that layer’s attention, its observed attention outputs and the selected expert sets agreed on those question tokens. The question cannot read any of the options. Comparing those intermediate arrays helps distinguish numerical behavior of the batch from the information a token is allowed to read. The first difference on padding appeared at layer 28.
+
+## What changed with the compact calculation?
+
+| Same options, different order | Changed digit scores / 256 | Mean absolute change in the digit gap | Same top option / 8 |
+| --- | ---: | ---: | ---: |
+| Original mask, reversed | 256 | 0.084957 | 5 |
+| Compact keys, reversed | 0 | 0 | 8 |
+| Compact keys, separate shuffle per drawing | 0 | 0 | 8 |
+
+The two compact runs agreed at every recorded stage after alignment, including the question and padding. The unchanged halves also agreed across both batches. A second process reproduced the entire report on the same Spark. The [trained-player test](compact-cuts.md) can proceed.
+
+**Changing the calculation changed the predictor.** With the original order held fixed, switching from masked to compact keys changed all 256 digit scores and four of eight top options. The compact result on the first drawing also picked a different winner from evaluating each option in isolation. The result establishes order consistency on this small probe. It leaves open which output is more useful.

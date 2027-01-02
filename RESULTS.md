@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**The first arithmetic difference preceded the first change in expert choice.** On [eight practice drawings](docs/marker-arithmetic.md#where-did-the-first-change-appear), a reversal changed 60 values inside the first attention layer and three final choices. Computing each option with a compact list of keys matched all eight top choices under reversal and shuffling. Switching calculation also changed four choices in the original order.
+
 **Inspectors found repair opportunities against unfamiliar opponents.** Across [six pairings](docs/cross-inspection.md#what-carried-over-to-a-new-opponent) the fixed-opponent inspector earned 0.138184, self-play 0.137123 and a uniformly sampled opening 0.129861. Both trained variants chose the same challenge in 2,564 of 2,880 matches.
 
 **Separate answer markers helped the shuffled model on 480 drawings.** In [the 20 fs screen](docs/separate-cuts.md#does-separating-the-answers-help) the self-play team gained 158 starts and 0.002263 credit over ordinary attention with the same shuffling. The paired interval ran from +0.000407 to +0.004123. It finished six starts behind its fixed opponent and 70 behind the local triples rule.
