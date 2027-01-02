@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**The best of 1,080 double changes on the fine fields ranked 395th in the first screen.** It passed 85 of 128 starts, three more than the best of the original 24. The [full survey](docs/rim-survey.md#what-did-the-shortlist-miss) nominated this gear and one other for direct testing.
+
 **The self-play advantage fell from 103 successful starts to nine on the same designs.** Requiring success at [both finer steps](docs/fine-cuts.md#does-the-advantage-survive) left a gap of +0.000255 in work credit over supervision. Its 95% paired range ran from −0.000686 to +0.001179. The winner changed on 107 of the 234 drawings where they chose different cuts.
 
 **Self-play lost 403 successful starts when the same cuts appeared in reverse order.** On 480 [redrawn lists](docs/marker-order.md#does-it-follow-the-cut), it chose the same cuts 3 times and the same marker 152 times. Its mean credit fell from 0.339223 to 0.332441 in the same 20 fs simulation.

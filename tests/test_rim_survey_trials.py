@@ -75,7 +75,14 @@ def test_inventory_reversal_resume_and_archive(tmp_path, monkeypatch):
     monkeypatch.setattr(
         s, "locked", lambda pin: {"measure": words, "known": [REF], "launches": len(words) * 1280}
     )
-    monkeypatch.setattr(tool, "source", lambda pin: dict(plan=pin, study="f" * 64, protocol=s.PIN))
+    probe = dict(
+        plan=dummy,
+        study="f" * 64,
+        protocol=s.PIN,
+        runner=tool.FIRST_RUNNER,
+        prior={"selection": dummy},
+    )
+    monkeypatch.setattr(tool, "source", lambda pin: probe.copy())
     monkeypatch.setattr(tool.search.x, "reduce_fields", lambda *a: None)
     monkeypatch.setattr(tool.search.x, "params", lambda w, rebuild: w)
     monkeypatch.setattr(runner.f, "fields", lambda x: None)
@@ -97,8 +104,24 @@ def test_inventory_reversal_resume_and_archive(tmp_path, monkeypatch):
         s, "rebuild", lambda plan, data: dict(nominations={}, excess=0, prior=cfg["previous"])
     )
     monkeypatch.setattr(s, "read", lambda *a, **kwargs: None)
+    probe["runner"] = "c" * 64
+    tool.archive("record", dummy, root, 2)
+    doc = s.d.read(s.REPORT, tool.digest(s.REPORT))
+    assert doc["prior"] == cfg["previous"] and doc["transfer"] == probe["prior"]
+    assert doc["runner"] == tool.FIRST_RUNNER and doc["writer"] == probe["runner"]
+    s.REPORT.unlink()
+    before = s.RAW.stat().st_mtime_ns
     for phase in ("record", "verify", "check"):
         tool.archive(phase, dummy, root, 2)
+    assert s.RAW.stat().st_mtime_ns == before
+    with pytest.raises(ValueError):
+        tool.archive("record", dummy, root, 2)
+    s.REPORT.unlink()
+    s.RAW.write_bytes(tool.gzip.compress(b"{}"))
+    with pytest.raises(ValueError, match="Changed archive"):
+        tool.archive("record", dummy, root, 2)
+    probe["runner"] = "e" * 64
+    monkeypatch.setattr(tool, "FIRST_RUNNER", "b" * 64)
     with pytest.raises(ValueError):
         tool.archive("record", dummy, root, 2)
     (root / "measure" / "extra.json").write_text("{}")

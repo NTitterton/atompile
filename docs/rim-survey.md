@@ -62,3 +62,28 @@ done
 ```
 
 For a published result, use just the last `check` command. It recomputes the earlier and newly proposed [direct comparisons](../src/atompile/survey_contact.py) from their archived launches. Repetition on one host tests reproducibility on that machine. It does not establish accuracy under other contact laws.
+
+## What did the shortlist miss?
+
+**Four of the omitted double changes beat 82.** Just two of the original top 24 were still in the top 24 on the finer fields. The original coarse leader fell to 426th. The best on the finer fields had ranked **395th**. This explains why repeating only the first few entries is risky even for a small change to a single drawing.
+
+| Double changes kept in coarse order | Best drawing at both finer steps | Coarse rank | Joint passes / 128 |
+| ---: | --- | ---: | ---: |
+| 1 | `0000010100000000` | 1 | 74 |
+| 8 | `0000000001000100` | 4 | 80 |
+| 24, 48 or 96 | `0000000103000000` | 18 | 82 |
+| 192 | `0000000003000010` | 118 | 83 |
+| 384 | `0000000100001000` | 215 | 84 |
+| 768 or 1,080 | `0000000000001001` | 395 | 85 |
+
+Among 1,128 edits, 70 beat Uniform on joint passes. Three also beat both separate counts. Only one of those three improved the fraction of input converted to uniform work on the same successful starts at both steps. It also ranked second by joint passes alone.
+
+| Entry | 5 fs | 1.25 fs | Both | Gained / lost vs Uniform | Matched change at 5 fs | At 1.25 fs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Uniform | 82 | 89 | 78 | 0 / 0 | — | — |
+| Full search `0000000000001001` | 89 | 88 | 85 | 11 / 4 | +0.00824 pp | +0.01025 pp |
+| Matched work `0000000100001000` | 90 | 90 | 84 | 11 / 5 | +0.00245 pp | +0.01585 pp |
+
+These are the two nominations for direct testing. The changes are in percentage points on 74 shared starts for full search and 73 for matched work. The original [engineering and model entries](five-brake-design.md#test-motion-directly) keep their original scores. All four entries use the same mass budget. The two new drawings come from exhaustive search.
+
+The [report](../reports/rim-survey.json) and [launch archive](../reports/rim-survey.json.gz) cover 1,413,120 new integrations per traversal including the Uniform control. Both traversals on the Spark agreed. A separate calculation from the masks and integer energies recovered both nominations. The initial report writer used `prior` twice and stopped after writing the compressed measurements. The revised writer checked that file against both traversals without replacing it. The report stores the original `runner` and the corrected `writer` digests separately. The earlier simulation settings are under `transfer` and the earlier nominees under `prior`.

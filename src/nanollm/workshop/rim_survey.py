@@ -111,25 +111,44 @@ def run(phase, pin, root, fields, workers, reserve):
     runner.inventory(root, phase, words)
 
 
+# The original two traversals finished before a duplicate report key stopped
+# packing. Keep the hash of the measuring code separate from the packer.
+FIRST_RUNNER = "7df8490c2ce49f6705aefbbf68538b046a10c49844ac63d7b82ef01f44f20c81"
+
+
 def archive(phase, pin, root, reserve):
     fresh = phase == "record"
-    if phase not in ("record", "verify", "check") or any(
-        p.is_symlink() or p.exists() == fresh for p in (f.REPORT, f.RAW)
+    if (
+        phase not in ("record", "verify", "check")
+        or f.RAW.is_symlink()
+        or f.REPORT.is_symlink()
+        or f.REPORT.exists() == fresh
+        or (not fresh and not f.RAW.is_file())
     ):
         raise ValueError("Use fresh output paths or a matched pair of files")
     plan = f.locked(pin)
     stamp = source(pin)
     if phase == "check":
         meta = d.read(f.REPORT, digest(f.REPORT))
+        measured = meta["runner"]
+    else:
+        first = runner.path(root, "measure", d.REFERENCE)
+        measured = d.read(first, digest(first), 50_000)["study"]["runner"]
+    if measured not in (stamp["runner"], FIRST_RUNNER):
+        raise ValueError("Unknown survey runner")
+    writer = stamp["runner"]
+    stamp["runner"] = measured
+    if phase == "check":
         data = d.read(f.RAW, meta["archive"], f.LIMIT, packed=True)
     else:
         data = fine.collect(root, plan["measure"], stamp)
+    stamp["transfer"] = stamp.pop("prior")
     runner.control(d.REFERENCE, data[d.REFERENCE])
     summary = f.rebuild(plan, data)
     raw = d.encode(data)
     if len(raw) > f.LIMIT:
         raise ValueError("Unexpected source size")
-    if fresh:
+    if fresh and not f.RAW.exists():
         search.m.f.budget(f.REPORT.parent, reserve, 2 * f.LIMIT)
         search.src.write_once(f.RAW, gzip.compress(raw, compresslevel=6, mtime=0), False)
     sha = digest(f.RAW)
@@ -137,6 +156,7 @@ def archive(phase, pin, root, reserve):
         raise ValueError("Changed archive")
     note = dict(
         version="rim-survey-1",
+        writer=writer,
         **stamp,
         **summary,
         recorded=plan["launches"],

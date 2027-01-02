@@ -342,3 +342,5 @@ The joint work score counts all starts and gives failures zero. To compare effic
 | Search vs Uniform | 70 | 1.25 fs | 0.579425 | 0.579345 | −0.000080 |
 
 The [direct report](../reports/brake-finals.json) includes the individual misses and all five brake settings. The [trajectory records](../reports/brake-finals.json.gz) cover 2,560 new launches per traversal, or 866,880,000 integration steps, with 1,280 archived launches for Uniform. The Spark repeated all 2,560. A separate reconstruction recovered both pass counts and each shared-start ratio from the records. This comparison uses rigid bodies, a fixed mount and finite trials. A one-start difference here gives little reason to expect a reliable advantage at other settings.
+
+A [follow-up on every omitted edit](rim-survey.md#what-did-the-shortlist-miss) found four drawings beyond the first 24 with more than 82 joint passes on the fine fields. It keeps the original submissions fixed.
