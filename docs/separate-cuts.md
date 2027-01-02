@@ -47,3 +47,7 @@ python "$tool" inspect --tokens "$TOKENS" --probe "$PROBE"
 ```
 
 The full-model check uses the first eight training drawings and their complete reversals. For the first drawing it also runs all 16 continuations individually through ordinary causal attention. It records both digit scores for every marker, including any numerical differences. The last command recomputes the differences on CPU without the weights.
+
+### Check all 61,440 boundaries
+
+Both passes gave the same [input receipt](../reports/separate-tokens.json). The 1,920 practice rows and 480 test rows in four presentations used 1,443,840 unpadded tokens. All 11 groups from Shuffled Cuts retained their exact token IDs, marker mappings and query positions. The other two groups reverse all 16 intact markers. Every marker could follow the question on its own, with either digit as a one-token continuation.

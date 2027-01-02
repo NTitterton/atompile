@@ -7451,3 +7451,7 @@ Matched hidden states, selected readouts and gradients to independent sequences 
 ## 2027-01-02 · A worked example for the live reader
 
 The published custom prompt returned cuts 11 and opening 11. Bound the exact drawing, both probability vectors and the model manifest before evaluating the 16 options with the indexed contact fields.
+
+## 2027-01-02 · Separate Cuts contexts
+
+Both traversals reproduced the first eleven groups and the 1,920 unchanged practice payoffs. Each of the 61,440 options forms an independent continuation of its own question in the same tokenizer. The two new groups move both halves of each option together.
