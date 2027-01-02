@@ -184,6 +184,21 @@ The model ranked 508th among 1,080 double changes. Of these, 363 retained more s
 
 We bring **26 wheels** to the finer screen. The model and reference each have their own place outside the 24. Each traversal uses 33,280 launches across the two time steps.
 
+### Does the leader stay ahead?
+
+**The 20 fs leader fell behind Uniform** when we required each start to pass every load on both finer steps. The drawing ranked 18th in the first screen became the engineering entry. It changes teeth 7 and 9. Eight of the 24 promoted drawings beat the reference on this joint count and two tied.
+
+| Method | Oriented rim | 20 fs | 5 fs | 1.25 fs | Both finer steps | Joint score |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Uniform | `0000000000000000` | 79 | 82 | 89 | 78 | 0.383059 |
+| Learned | `1000000000010000` | 78 | 79 | 76 | 73 | 0.347532 |
+| Search | `0000000103000000` | 87 | 86 | 92 | 82 | 0.409399 |
+| First at 20 fs | `0000010100000000` | 91 | 80 | 83 | 74 | 0.354204 |
+
+The 82 joint passes for the search gear include twelve gains and eight losses relative to Uniform. The learned gear gained seven and lost twelve. Moving from 20 fs to the finer runs also changes the contact field resolution. The joint column requires the same start on both finer steps. Summing the two columns or taking the smaller count would give different answers.
+
+Both traversals agreed on the Spark. The [nominations](../reports/brake-refined.json) preserve the model’s first choice and fix the search entry before the direct comparison. The [raw records](../reports/brake-refined.json.gz) give all ten masks per wheel and the corresponding supply and work sums. A separate reconstruction from these numbers reproduced all 24 ranks. The baseline of 78 here uses interpolated fields. The direct solver has its own reference below.
+
 ## Test motion directly
 
 A direct entry uses the original [speed and torque kernels](indexed-motion.md#test-the-six-drawings-in-motion). Recompute contact from atomic positions instead of looking it up in the interpolated field. Keep the same masses, moments from the full assemblies, mount, launch schedules and motion limits.

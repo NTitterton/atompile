@@ -7035,3 +7035,7 @@ Positions 24 and 25 kept 86 starts each. The score broke the tie. The model prop
 ## 2027-01-02 · Held Shapes links each reference to its original atoms
 
 The reader reconstructs paired torque scores from small records and resolves atom arrays through a separate table. The 128 reference requests link to the existing Loaded Mesh archive. In a Spark trial using two historical endpoints, both arrays restored all 13,880 sites, reaction torques, energies and forces through ASE. The 95 focused tests passed and two await the new finalists.
+
+## 2027-01-02 · The first screen changed the order of the gears
+
+At both finer field resolutions the search entry retained 82 starts, Uniform 78 and the model proposal 73. The first 20 fs drawing fell to 74 and the 18th became the search entry. Replayed all 33,280 launches and independently checked the ranking and both nominations on the Spark. The 93 focused tests passed, one awaits the remaining random drawings.
