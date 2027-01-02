@@ -1,0 +1,82 @@
+{
+  "kind": "dataset",
+  "sha256": "c486e141c41a1835d51e38abc9c12ea1c6c297d108025deea9a31493040c6815",
+  "files": 23,
+  "bytes": 2043167,
+  "counts": {
+    "rotors": {
+      "geometry": 2
+    },
+    "cuts": {
+      "geometry": 1
+    },
+    "starts": {
+      "settings": 128
+    },
+    "drawings": {
+      "recorded": 69
+    },
+    "members": {
+      "recorded": 76
+    },
+    "edges": {
+      "recorded": 204
+    },
+    "orders": {
+      "recorded": 726
+    },
+    "plans": {
+      "settings": 10
+    }
+  },
+  "card": "b76454017307e1507dcde46742b0a34f71bc54e498c646065da7372588b281be",
+  "package": "4ea678632f1156e3817da7405b29da055d693ffa8ee41c5847c0b39be4f5e867",
+  "sources": {
+    "rules-five-brake-design.json": "88e38c32909588462cb477232395b84e634227105076731ef29aa8575a393a27",
+    "rules-five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "rules-cut-loads.json": "27f7225b2f3b30504bf4b575692a5f533ec477ab06c2159ca595da02d8181f55",
+    "rules-restore-symmetry.json": "4a015609d5c871e6a2e0beb7a14648781c8fd764461a398aa4f294341fa0bbbe",
+    "tooth-recipe.json": "459ea1f4ce91238e63c66e24e1d3de9f46efc355d7fee7361b5bb1740169f395",
+    "brake-refined.json": "f673520ba47deedb7740276dd8bd09928446d25f369e7c200ac41eb5d55108d1",
+    "eight-results.json": "1bab70de98041ee2fab99215cc6cc8f27f03acf5edb77424a4ac3bf3b9e51689",
+    "flexible-finals-plan.json": "c4893ad08ffd6c0989ad0602cdccb03cbd9d5ca617001f8a1586388ea039668c",
+    "restore-symmetry-plan.json": "51b0d429713a4670a265c763706bb845a130725ab62b32200169d75358bf13eb",
+    "restore-symmetry.json": "325a3d92583b9fd90d3b3304205f1a4c55bc960053e2dd9e3085f68955f778d5",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.five_brakes": "e22fa82e8bb06a09aa994189624ad459feacafd49e2955545c5831054d1ec9f9",
+    "atompile.brake_replay": "0827ef92612efb6a0c1b2a7eec2548c77b9a3da203667f1332e28e0ce5bfc34e",
+    "atompile.brake_design": "c451446024d4fd4c6acb532fc01e72f29cb040e6cd8c8f3b83d85c2ed2998976",
+    "atompile.brake_players": "6acbf7cb61d4d96c0066344ea51b1b585fa0f193aeb486ac7cf7803aa82ae3c3",
+    "atompile.cut_prompt": "24d1ca902389d0a30df2a344332b10807fefa1ff393c510de4f43efce4566e05",
+    "atompile.brake_scores": "0a1a0ce6aa9d4abb413fd6e4c02f3f05917a352cdaf90c8e28a19e3b5a2f5ab2",
+    "atompile.brake_choices": "122d4b9c01001fcf73f7f05d899f884dea05ed61543a7c7333dede07e9e69649",
+    "atompile.brake_results": "9ed9980eabf06407b3e0c612806668990183aff11e02c5e24f8affddcd1ccfdc",
+    "atompile.brake_finals": "ab4edb3696728c9917fa6de587beb53d333355189c0da3ce8404cab507d71f4d",
+    "atompile.brake_transfer": "f04eb701be241daede725300a3fea78212e4389f5734b0ab939e950d251c23fc",
+    "atompile.brake_tasks": "fcca08b77aed477217cf32c95ca80f20e28c58827b47af64a576dc3227dbeeae",
+    "atompile.cut_loads": "50e9a7acfc12e2c9c1bc0ea738cd9f6cdd34b59ef4bf955da47c390070c4985c",
+    "atompile.five_loads": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "atompile.tooth_recipe": "e5a918bf41cf6d9118b5295f8c65db0f9a95a88ad7b077ea8f930fe863168064",
+    "atompile.load_tables": "04fa083cc8ce41459402b1adc192628011d5d82b99b06e040a8301f0ea6f4028",
+    "nanollm.workshop.inspection_archive": "6a31ea5148a8e9258bdcba05bfa30a585ff47d4a958238d82ce8bfa5ade560c1",
+    "nanollm.workshop.indexed_archive": "dc9b320c22ab87d009a2fee27e99fbf20fa4258015dbf9c1ccb85ad0149e1103",
+    "nanollm.workshop.limit_rows": "9c381999ec5398c18ae0224949def2afa19f7e3dcfe39a1ad473a60f2d4ba831",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.workshop.brake_archive": "04b1831d9466ec71245a5a374360f37f50223a5285fbd22b6c611bef02f87936",
+    "atompile.tooth_subsets": "4e59f8d68bac720e965e421716b53e9ff60f1abf4df0a2fe9ed8e7eb8b3af948",
+    "atompile.fine_brakes": "58614f48648dcf77f19906106415f65ba70e3596d791adc486855ccb86370fb2",
+    "atompile.restore_symmetry": "7a36a99a1741be68f7c86f6b7ca9201c17d8cd626fea771962cce92ad8efbabb",
+    "atompile.flexible_finals": "4cbe8ad952fec7ffed1bcdf19bc70eed306acdf16aa396a5a970a0b7723d1b63",
+    "atompile.eight_results": "78360c2fad3f8dd568f3028986fb843282c8fa4343b2a4a60cf07faa6d06ebf9",
+    "atompile.eight_fields": "b6bbfa697a38d710e4f80f0b8ad60d8fefe597f9fd5b417d7981813aa2a66825",
+    "atompile.rim_survey": "3f952f5051a373e750f3bb73e6eee24b3dd5d7f6d82bf38c6373fa02435a899e"
+  },
+  "raw": {
+    "restore-symmetry.json.gz": "69e9ba5225e95d658c3318372825aefb2fbb26f998cd1042a165d9954702c090"
+  }
+}

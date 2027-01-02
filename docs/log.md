@@ -7731,3 +7731,7 @@ We recovered all 429 pairings across three presentations and repeated 20,000 gro
 ## 2027-01-02 · Triple Starts is public
 
 We recovered all nine public configurations of [Triple Starts](https://huggingface.co/datasets/nicktitterton/atompile/tree/triple-starts). The independent replay reproduced both held scores, 592 and 599. All 70 Spark checks passed.
+
+## 2027-01-02 · A complete archive for six simultaneous edits
+
+The reader replays every order for the four finalists across both fine fields. It recovers gains and losses separately, including the removal that gains eight starts and drops six. The package passed its local archive checks on the Spark.
