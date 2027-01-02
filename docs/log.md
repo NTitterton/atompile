@@ -7587,3 +7587,7 @@ The masked and visible self-play ensembles agreed on 670 of the 1,920 practice w
 ## 2027-01-02 · Score every edit before comparing the players
 
 Both traversals of 4,915,200 loaded launches finished on the Spark, plus Uniform. A separate recount recovered 550,277 passing starts. The archive covers every choice for each of 480 questions, so the independent-marker comparison can reuse it without further simulations.
+
+## 2027-01-02 · The two survey wheels switched places under direct contact
+
+[Direct contact](rim-survey.md#did-direct-contact-preserve-the-ranking) reduced the field winner from 85 passing starts to 79. The matched-work gear kept 84 and improved efficiency, but tied Uniform’s 89 at the finer step. The check requires a strict gain. Both 2,560-launch traversals agreed and the Spark passed 96 tests.

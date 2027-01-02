@@ -8,7 +8,7 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 **Self-play improved 114 of 120 complete rims. The local rule still won 76 of their 120 matchups.** In [Eight Moves](docs/eight-moves.md#can-self-play-beat-the-local-rule), the local designs passed 144 more starts on both finer grids. Seeing its own previous edits helped the model gain 119 starts over choosing all eight pairs on the original rim. Against a fixed opponent the self-play gain was just one start.
 
-**The best of 1,080 double changes on the fine fields ranked 395th in the first screen.** It passed 85 of 128 starts, three more than the best of the original 24. The [full survey](docs/rim-survey.md#what-did-the-shortlist-miss) nominated this gear and one other for direct testing.
+**The best of 1,080 double changes on the fine fields ranked 395th in the first screen.** It passed 85 of 128 starts, three more than the best of the original 24. In the [full survey](docs/rim-survey.md#what-did-the-shortlist-miss) it reached 85, then dropped to 79 in direct contact. The other finalist passed 84 of 128 direct starts against Uniform’s 81. It improved matched efficiency at both steps but tied the finer count, 89 to 89. [The two finalists switched places](docs/rim-survey.md#did-direct-contact-preserve-the-ranking) when forces were evaluated directly.
 
 **The self-play advantage fell from 103 successful starts to nine on the same designs.** Requiring success at [both finer steps](docs/fine-cuts.md#does-the-advantage-survive) left a gap of +0.000255 in work credit over supervision. Its 95% paired range ran from −0.000686 to +0.001179. The winner changed on 107 of the 234 drawings where they chose different cuts.
 

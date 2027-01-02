@@ -113,3 +113,17 @@ PYTHONPATH=src python scripts/workshop/survey_grid.py review --survey "$CONTACT"
 ```
 
 The check recalculates the earlier fine field selection and the two-step direct verdicts. The plan preserves the two count changes, the change in their intersection and the two changes in matched work for **each** entry. In `qualified`, false means the earlier test ruled the candidate out. A null means the 1 fs result is needed.
+
+## Did direct contact preserve the ranking?
+
+**No.** The drawing with 85 starts on the fine fields fell to 79 when we computed contact forces directly. The matched-work choice kept a count of 84 but exchanged five successes for five different ones. There were 71 starts that worked for both that gear and Uniform on both direct grids.
+
+| Drawing by original coarse rank | 5 fs | 1.25 fs | Both | Gained / lost vs Uniform | Matched change at 5 fs | At 1.25 fs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Uniform | 82 | 89 | 81 | 0 / 0 | — | — |
+| Full search #395 | 88 | 84 | 79 | 6 / 8 | −0.00148 pp | +0.01367 pp |
+| Matched work #215 | 93 | 89 | 84 | 13 / 10 | +0.01525 pp | +0.03346 pp |
+
+The second gear is interesting for a specific reason. It increased the fraction of input converted to uniform work on the shared starts at **both** steps. Its intersection grew by three starts. Yet it only tied Uniform at 1.25 fs. It gained 12 starts there and lost 12, so equal counts hide 24 changed outcomes. The original comparison requires a strict count increase at each step as well as in their intersection. Neither nomination passed.
+
+The [direct report](../reports/survey-contact.json) checks both traversals of 2,560 new launches, or 866,880,000 integration steps per traversal, against the original 1,280 Uniform launches. We separately recomputed both comparisons from the [recorded trajectories](../reports/survey-contact.json.gz). The changes in the last two columns use 73 and 71 shared starts respectively. They are percentage points.
