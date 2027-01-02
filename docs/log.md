@@ -7179,3 +7179,7 @@ The [trainer](outer-pairs.md#how-to-train-and-audit-both-teams) compares integer
 ## 2027-01-02 · Recover the original votes before changing what players see
 
 A control through the [two-view decoder](outer-pairs.md#freeze-the-designers-answers) recovered every saved probability for all three original ensembles on the earlier 480 drawings. The Spark passed 170 checks with ten skipped for pending work. The new questions remain unscored.
+
+## 2027-01-02 · Share the same physical trials when two players agree
+
+The [trial selector](outer-pairs.md#measure-shared-gears-once) unions the two sets of submissions and measures only the additional wheels plus a separate control. Tests include agreement of the repeated control, mismatched wheels and a full synthetic replay. The Spark passed 157 checks with eight pending.

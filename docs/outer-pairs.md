@@ -83,3 +83,26 @@ outer_choices verify
 ```
 
 After publication, `PYTHONPATH=src python scripts/workshop/outer_choices.py check --sha256 "$CHOICES"` will reconstruct the six ensembles from the stored logits using the digest of `reports/outer-choices.json`. This step requires neither live inference nor test simulations.
+
+## Measure shared gears once
+
+The [trial selector](../src/atompile/outer_scores.py) takes both published sets of choices and reconstructs the exact 16-digit wheels. A wheel already scheduled for Reward Steps contributes its full observations to both studies. A rotation cannot substitute for the same initial orientation. Run both traversals for the remaining wheels, including an extra repeating control. Require identical control measurements and check all three shared policies against the published Reward Steps scores.
+
+Use the [native build](../AGENTS.md#checks) and full indexed fields. Set `REWARDS` to the digest of `reports/reward-choices.json` and `PLAN` to the digest of `reports/outer-trials.json` after making the schedule. The schedule and traversals require only the choices. Supply `REFERENCE`, the digest of `reports/reward-results.json`, for the final scoring steps.
+
+```sh
+export PYTHONPATH=src
+tool=scripts/workshop/outer_scores.py
+python "$tool" plan --choices "$CHOICES" --rewards "$REWARDS"
+python "$tool" confirm --choices "$CHOICES" --rewards "$REWARDS"
+for stage in measure repeat
+do
+    python "$tool" "$stage" --plan "$PLAN" --workers 2 || exit 1
+done
+for stage in record verify
+do
+    python "$tool" "$stage" --plan "$PLAN" --reference "$REFERENCE" || exit 1
+done
+```
+
+Use `check --plan "$PLAN" --reference "$REFERENCE" --sha256 "$RESULT"` with the digest of `reports/outer-scores.json` to replay the published report. The paired comparison records work on shared passing starts and the separate credit for starts gained and lost.
