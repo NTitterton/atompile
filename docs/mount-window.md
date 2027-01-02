@@ -54,3 +54,42 @@ do
 done
 python "$run" verify --manifest "$manifest" --root runs/window --previous "$PREVIOUS"
 ```
+## Inspect an opening across spacings
+
+The [Shaft Windows reader](../src/atompile/shaft_windows.py) is ready. The archive follows the repeated trial.
+
+To count working starts at all three centers, use the [table downloader](data.md) from a checkout with the hub dependencies installed.
+
+```sh
+python scripts/download_tables.py shaft-windows --table coverage recorded --limit-mb 5
+```
+
+```python
+from atompile import shaft_windows as sw
+
+db = sw.evidence()
+for wheel in sw.test.WHEELS:
+    for center in sw.test.CENTERS:
+        starts = sw.matched(db, wheel, center)
+        print(wheel, center, sum(s["passed"] for s in starts), "of", len(starts))
+        for start in starts:
+            if not start["passed"]:
+                print(start["position"], start["direction"], start["patterns"])
+```
+
+The five strings run from the near edge to the far edge. Within each string the digits mean pass (1) or fail (0) at **5, 1.25 and 0.625 fs**, in order. At a given spacing the same signed launch can appear in three window summaries. Use `coverage` for distinct spacing cases and `windows` to compare nominal settings.
+
+For the underlying movement, download the full [experiment](data.md) with `python scripts/download_experiments.py shaft-windows`. This example shows how to look up the reverse launch at opening zero and replay the grades using only the released data.
+
+```python
+from atompile import shaft_windows as sw
+
+db = sw.evidence()
+for spacing in sw.test.SPANS:
+    key = (sw.test.CHILD, spacing, 0, "cold_reverse", "0.625fs")
+    trial = sw.inspect(db, key)
+    print(spacing, trial["source"], trial["score"]["failed"], trial["score"]["work_eV"])
+print(sw.replay(db))
+```
+
+For a fresh simulation use the original launch commands above. The controller settings, earlier trials, atom geometry and measurement history travel with the archive. Each of the 576 earlier launches appears once in this comparison. The 384 starts from [Split Tolerance](split-mount.md) also appear in that earlier archive.

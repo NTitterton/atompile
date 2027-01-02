@@ -7559,3 +7559,7 @@ The [Finalist Starts reader](third-grid.md#inspect-a-finalist-in-atompile) keeps
 ## 2027-01-02 · Test the other side of self-play
 
 The [cross-inspection study](cross-inspection.md) fixes six opponent pairings and a single decision rule. Compare self-play with fixed-opponent inspectors on 480 common drawings. We saw the ordinary order choices, including reversal counts, before registration. The simulations were running. We had yet to score these drawings or collect the separate-attention decisions.
+
+## 2027-01-02 · Follow one opening through a change of spacing
+
+The [Shaft Windows reader](mount-window.md#inspect-an-opening-across-spacings) keeps the seven sampled spacings separate from the three overlapping tolerance windows. The Parquet replay recovered every prior grade. Of 384 launches at the first two time steps, 373 passed. At 0.625 fs, 188 of 192 passed. A separate synthetic test of unsuccessful seating covered the 768 rows reserved for new spacings. The measured archive follows the experiment. The Spark ran 67 tests successfully and skipped the check that needs those new data.
