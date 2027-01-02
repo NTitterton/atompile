@@ -63,3 +63,18 @@ done
 ```
 
 The designer and inspector use different permutations. Even if they read the same base logits at displayed position 3, that position can represent a different cut and opening. Restore the positions separately before subtracting the base score from either player's digit margin.
+
+## Compare both sets of adapters
+
+Set `FIT` to the SHA-256 of `reports/shuffled-fit.json`, `ORIGINAL` to the original Brake Players directory, `MIXED` to the new training directory and `SCORES` to a fresh directory. All 36 adapters and the base checkpoint share the same frozen activations for a group. Score batches of 16 and keep each batch intact when reversing the order.
+
+```sh
+tool=scripts/workshop/shuffled_choices.py
+for phase in preflight predict repeat record verify
+do
+    python "$tool" "$phase" --checkpoints "$CHECKPOINTS" --fit "$FIT" \
+        --models "$ORIGINAL" --mixed "$MIXED/players" --output "$SCORES" || exit 1
+done
+```
+
+The [choice reader](../src/atompile/shuffled_choices.py) also works from the portable reports, without the weights. Use `python "$tool" check --sha256 "$PICKS"` with the SHA-256 of `reports/shuffled-choices.json`. It checks all 1,704,960 scores and reconstructs both roles' decisions on every presentation.

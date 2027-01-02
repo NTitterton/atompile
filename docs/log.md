@@ -7315,3 +7315,7 @@ The Spark reproduced [1,263,360 tokens](shuffled-cuts.md#recover-the-questions-a
 ## 2027-01-02 · Two ways to check each optimizer step
 
 [The shuffled trainer](shuffled-cuts.md#run-the-shuffled-training) reproduced the original training plan and checked all 1,920 new lists on the Spark. For each of the three objectives, CPU tests matched PyTorch gradients both before and after undoing the permutations. Swapping the roles’ permutations failed the check as expected. The suite passed 177 tests with five then pending.
+
+## 2027-01-02 · Keep the evaluation batches paired
+
+[The readout check](shuffled-cuts.md#compare-both-sets-of-adapters) used the actual token receipts and synthetic scores in memory. Independently recovered 20,160 answers after applying each role’s mapping. No evaluation scores were generated with the model. The Spark suite passed 39 tests and skipped two pending training or predictions.
