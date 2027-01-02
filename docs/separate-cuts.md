@@ -144,3 +144,15 @@ On the first eight training drawings, the [frozen GPT-OSS run](../reports/separa
 | Run 16 continuations individually on the first drawing | 32 | 0.439516 | 1.547176 | 1 / 1 |
 
 All single digit scores changed. Subtracting the 0 logit from the 1 logit reduced the mean absolute change to 0.084957 under reversal and 0.116793 in the individual runs. The comparisons above use the original frozen scores before correction. The eight practice drawings are a diagnostic. We preserve the registered calculation and will report the measured sensitivity of the trained models. An attention mask alone does not establish numerical invariance for this implementation.
+
+## Training on independent markers
+
+The Spark finished the [18 adapters](../reports/separate-fit.json) in 3,088 seconds, using 5,040 updates and 80,640 presentations per role. We verified each adapter, checked the training mappings against Shuffled Cuts, and recovered practice selections independently in physical order. No adapter had the same file digest as an earlier shuffled player.
+
+| Stage | Mean practice credit | Optimal answers / 1,920 |
+| --- | ---: | ---: |
+| Supervised | 0.343002 | 309 |
+| Fixed opponents | 0.344770 | 346 |
+| Self-play | 0.344583 | 342 |
+
+These numbers use the drawings the model saw during training. The registered comparison concerns the shuffled view of the other 480 questions. The two training groups use the same practice and test partitions.

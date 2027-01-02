@@ -7663,3 +7663,7 @@ The [remaining exchanges](remaining-exchanges.md) complete a population of 212 o
 ## 2027-01-02 · Explore the 88 pages in the lab
 
 The [lab guide](../site/README.md#search-the-lab) includes every HTML example plus the main gallery and its interactive studies. The Spark checked 46 additional pages at desktop and phone widths and opened the full set offline. Search, saved topics, keyboard controls and portrait links passed in the extracted ZIP.
+
+## 2027-01-02 · Same practice games with separate attention
+
+The [independent-marker fit](separate-cuts.md#training-on-independent-markers) completed 5,040 updates on the Spark in 3,088 seconds. A separate calculation reconstructed all three training ensembles and checked both players’ weights and the original option permutations.
