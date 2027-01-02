@@ -53,3 +53,14 @@ Once recorded, the compact decisions can be verified on a CPU with the checkout 
 answers=$(sha256sum reports/compact-choices.json | cut -d' ' -f1)
 python scripts/workshop/compact_choices.py check --sha256 "$answers"
 ```
+
+## Recount the existing launches
+
+The [physical comparison](../src/atompile/compact_scores.py) reconstructs the complete Separate Cuts score report, including its per-question differences from the ordinary designer. It requires the new and earlier decisions to use the same prompts, weights and games. The compact minus masked difference for each question must also equal the difference of their separate comparisons against the ordinary designer.
+
+With the published records, use `verify`. A new design ledger needs `record` first with an unused result path.
+
+```sh
+answers=$(sha256sum reports/compact-choices.json | cut -d' ' -f1)
+python scripts/workshop/compact_scores.py verify --picks "$answers"
+```

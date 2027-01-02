@@ -7823,3 +7823,7 @@ Following the [quick start](../README.md#try-it) in the public gallery ZIP repro
 ## 2027-01-02 · The trained-player test checks exact reversals
 
 The [runner](compact-cuts.md#reproduce-the-inference-comparison) keeps the input order intact and compares restored states before the final layer. Tests include a reversed score with a sign change on a zero, exact ties and a failed probe. New predictions still require a successful practice check.
+
+## 2027-01-02 · A control for comparing the two inference methods
+
+Running the [paired calculation](compact-cuts.md#recount-the-existing-launches) with the same earlier answers on both sides recovered the original Separate Cuts result, zero changes in all 480 work scores and a zero-width interval at zero. A second test introduced known gains and losses. These checks use no new GPT-OSS decisions.
