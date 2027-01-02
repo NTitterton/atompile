@@ -7507,3 +7507,7 @@ The [Separate Players reader](separate-cuts.md#try-the-separate-players) rebuilt
 ## 2027-01-02 · Four different nominations for the two-carbon gap
 
 The [20 tickets](two-atoms.md#ten-nominations-before-the-load-tests) cover four direct restorations and six exchanges. All trained players agree with the spring choice on the one- and two-carbon exchanges. The repeated GPU runs matched, and each of the 525 first choices on control cases survived regrouping. A second reader rebuilt all 20 rankings from their digit forecasts. The 183 Spark tests passed.
+
+## 2027-01-02 · One start in twelve changed its five-brake result
+
+The [two step sizes](eight-moves.md#how-many-starts-depend-on-the-step-size) differed by 73 passes overall. Checking both masks for each start found 4,297 passing at 5 fs only and 4,370 at 1.25 fs only. We repeated 1,070,080 launches on the Spark, checked the raw work sums separately and passed all 52 tests.

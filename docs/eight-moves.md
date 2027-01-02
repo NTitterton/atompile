@@ -164,3 +164,16 @@ From each starting wheel to the last, the self-play score improved on **114 of 1
 Credit averages over 15,360 starts, with failures worth zero. Each successful start must pass five loads. Seeing previous edits gave self-play 124 more successful starts than choosing on the original drawing each time. Always writing `00` improved all 120 wheels and ended 20 starts ahead of self-play. That method produces just one wheel, counted once for each starting drawing. The separate comparison of the finished designs uses two finer simulations.
 
 The [screen](../reports/eight-coarse.json) covers 7,800 requests. All 6,227 distinct oriented wheels were balanced. They represent 6,123 shapes up to rotation. For 141 oriented wheels, including two self-play finishes, a rotation had already occurred in the earlier inventory. We kept them all. Both traversals repeated 3,985,280 launches each. Of 797,056 starts on distinct wheels, 467,634 passed every load. The [compressed records](../reports/eight-coarse.json.gz) contain the five masks and work measurements for each wheel.
+
+## How many starts depend on the step size?
+
+The [fine trials](../reports/eight-fields.json) cover 1,080 requests, including the 120 starting wheels. We measured 836 distinct oriented wheels, or 822 shapes up to rotation. Twelve oriented wheels matched earlier shapes. All were balanced. Each traversal ran 1,070,080 launches and the two traversals agreed. The [measurements](../reports/eight-fields.json.gz) include the individual pass masks for all five brakes.
+
+Across 107,008 distinct starts the totals look similar. All five brakes passed 64,300 times at 5 fs and 64,373 times at 1.25 fs. But **8,667 starts changed outcome**, about 8.1%. Only starts in the bottom right cell contribute work credit.
+
+| Five brakes at 5 fs | Failed at 1.25 fs | Passed at 1.25 fs |
+| --- | ---: | ---: |
+| Failed | 38,338 | 4,370 |
+| Passed | 4,297 | 60,003 |
+
+These counts give each oriented wheel one vote for each start. The designer comparison below counts every proposal, including repeats.
