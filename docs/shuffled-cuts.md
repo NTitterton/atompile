@@ -101,3 +101,36 @@ python scripts/workshop/shuffled_scores.py verify --picks "$PICKS" --gears "$GEA
 ```
 
 The [scorer](../src/atompile/shuffled_scores.py) checks both the displayed position and the physical index. The inspector's opening never moves between the shuffled and mirrored lists, so it cannot distinguish the two kinds of retention. The designer’s cut always moves.
+
+## Play a shuffled game
+
+The public archive needs both fitted teams, their decisions and the repeated test simulations. You can use the [reader and game code](../src/atompile/cut_permutations.py) separately.
+
+Each row of `games` is a physical gear problem. A row in `questions` gives one way of displaying it. Match by `id` within a split. The `cuts` and `openings` arrays translate a displayed marker into its physical meaning. They can give different numbers at the same position.
+
+For example, suppose a designer chooses the third displayed cut. The inspector chooses the eighth displayed opening. Play the two picks, then find the same physical actions on the mirrored list.
+
+```python
+from atompile import cut_permutations as study
+
+db = study.evidence("artifacts/experiments/cut-permutations")
+game = next(study.games(db, "test"))
+original = next(study.questions(db, view="shuffled"))
+mirror = next(study.questions(db, view="mirrored"))
+
+a = study.play(game, original, 2, 7)
+b = study.play(game, mirror, 13, 7)
+assert a == b
+print(a["word"], a["robust"], a["score"], a["opening"], a["regret"])
+```
+
+All indices start at zero. The physical cut at index `j` fills X and Y with the digits given by `divmod(j, 4)`. A designer earns the average work credit across its 128 starts. The inspector earns the gap to the best choice for that opening. `robust` counts starts passing all five loads. The paired test compares the means of all 480 questions.
+
+For one blind attempt, give the participant just one presentation from `questions`. Open the other tables after recording a submission. The two training views share their entire set of physical outcomes, which is also the training split from [Five Brakes](five-brake-design.md#try-a-two-cut-game). Never move another presentation of a training question to a test split.
+
+```sh
+python scripts/download_experiments.py cut-permutations
+python -c 'from atompile import cut_permutations as study; print(study.replay(study.evidence("artifacts/experiments/cut-permutations")))'
+```
+
+The [table replay](../src/atompile/permutation_replay.py) on CPU reconstructs both practice orders, all digit readouts, decisions, test scores and paired intervals. It uses the registration and measurements included with the tables.

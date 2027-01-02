@@ -7347,3 +7347,7 @@ For the [same 480 drawings](drive-modes.md#which-drive-accounted-for-the-change)
 ## 2027-01-02 · The search lead reversed with direct contact
 
 [Neither finalist beat Uniform](five-brake-design.md#did-either-finalist-beat-uniform). Both direct traversals matched across 2,560 launches and 866,880,000 integration steps each. The original 1,280 reference launches were reused. A separate reconstruction checked all 128 starts and the unrounded work ratios in both comparisons. The Spark passed 119 tests.
+
+## 2027-01-02 · Keep the two halves of every option separate
+
+The [Cut Permutations reader](shuffled-cuts.md#play-a-shuffled-game) recovered all 983,040 practice payoffs across both presentations after an Arrow round trip. Checked the full test path in memory with dummy model scores and prior practice measurements. The Spark passed 53 checks with five waiting for model choices, physics or exports. No new test measurements enter the practice tables.
