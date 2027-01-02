@@ -59,3 +59,5 @@ python scripts/workshop/score_teeth.py verify \
 The [input receipt](../reports/tooth-prompts.json) contains 230,272 nonpadding tokens and 12,288 binary queries. There are 96 panels in each mode. Showing each panel with two label mappings and two cut orders gives 768 prompts. A second implementation checked the displayed triples, answer positions, historical examples and identity of each drawing.
 
 Use `TOKENS=7c0504ed83970efa072c8d48aedaed0b029ef0d0d82996c1a412220859bd83ac` with the [published drawings](three-neighbors.md#the-proposed-pass-pattern).
+
+[Try both forecast tasks](../examples/benchmark/README.md#three-neighbors) with a standard-library script. Its 96 human-readable panels each contain 16 cuts in a single order. The model comparison above uses four presentations of each panel. Keep the number of requests in mind when comparing methods.

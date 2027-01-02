@@ -7203,3 +7203,7 @@ The [paired test](reward-steps.md#which-drawings-are-new) uses 180,480 input tok
 ## 2027-01-02 · Lock the 768 pass or fail prompts
 
 The [neighborhood inputs](tooth-grades.md#which-questions-went-to-the-model) contain 12,288 query positions per model. Both token traversals agreed and a separate calculation checked their mapping to the 512 wheels and three brakes. The Spark passed 38 checks with two pending forecast or launch results.
+
+## 2027-01-02 · An offline forecast exercise with and without the proposed rule
+
+The [standard-library example](../examples/benchmark/README.md#three-neighbors) exports a separate answer template for each condition. The Spark constructed both packets with Python site packages disabled and passed 52 checks with four waiting on the forecasts or simulations.

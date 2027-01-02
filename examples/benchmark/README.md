@@ -365,3 +365,24 @@ PYTHONPATH=src python examples/benchmark/matched_cuts.py designer.jsonl --inspec
 ```
 
 Read the [exchange tests](../../docs/matched-cuts.md#check-your-own-submission) for the difference between the other three responses and a random assignment. Leave off `--inspector` to check only the design choices.
+
+## Three Neighbors
+
+Predict whether a gear will start without a clearance failure. [The study](../../docs/tooth-grades.md) uses three brake ratings, 16 different backgrounds and 32 adjacent triples. The [example](three_neighbors.py) works with the Python standard library in a research checkout.
+
+```sh
+export PYTHONPATH=src
+tool=examples/benchmark/three_neighbors.py
+python "$tool" show 0
+python "$tool" export forecasts
+python "$tool" export stated-rule --mode rule
+```
+
+Give the player only `instructions.txt` and `questions.jsonl` from one of the two directories. The first version shows eight previous examples. The second also states the proposed rule. Use a fresh context for each mode and keep the responses separate. Replace the 16 question marks in each row of `answers.jsonl` with a string of zeroes and ones in the displayed cut order. A one predicts a pass at **both** step sizes. Keep the original IDs and row order.
+
+```sh
+python "$tool" check forecasts/answers.jsonl
+python "$tool" check stated-rule/answers.jsonl
+```
+
+The check validates all 1,536 responses per file. The primary comparison covers the 1,152 cases whose triples were absent from the examples. There are 384 further cases with triples seen in the examples.
