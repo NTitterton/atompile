@@ -7543,3 +7543,7 @@ The [symmetry comparison](restore-symmetry.md) will test whether a simpler patte
 ## 2027-01-02 · Keep the same starting conditions when restoring each tooth
 
 A separate enumeration recovered all four subsets, including 29 existing measurements. No rotation overlaps the 15,872 held-out completions in the other three panels. The two control histories must match before we score the 40 new combinations.
+
+## 2027-01-02 · Follow the lighter wheels, choose cuts and compare eight edits
+
+[Download the complete gallery](https://github.com/NTitterton/atompile/releases/download/gallery-designs-20270102/gallery.zip) from the [checked revision](https://github.com/NTitterton/atompile/tree/2d508c2d7cda89c176cd0cd3a31a313a23c1b2ef). Both builds matched. The Spark opened the same bytes in an offline browser and checked both renderers before publication. The anonymous downloads matched the ZIP SHA-256 `83d369e98212afeae14d5a27b7acc920282c5458068d230226458898c11f5e2a` and checksum file. Version 1.0.0 remains the stable release.

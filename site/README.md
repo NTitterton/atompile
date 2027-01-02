@@ -1,8 +1,8 @@
 # nanoLLM offline gallery
 
-[**Download the 37-page gallery**](https://github.com/NTitterton/atompile/releases/download/gallery-machines-20270101/gallery.zip) (43.29 MB). Extract the whole folder and open `index.html`. Compare the edited gears, replay measured starts and see how the trained models performed. [Verify the download](https://github.com/NTitterton/atompile/releases/download/gallery-machines-20270101/SHA256SUMS).
+[**Download the 41-page gallery**](https://github.com/NTitterton/atompile/releases/download/gallery-designs-20270102/gallery.zip) (53.33 MB). Extract the folder and open `index.html`. Inspect a complete simulation, watch a whole wheel evolve over eight moves or follow the load tests on 13 lighter designs. [Verify the download](https://github.com/NTitterton/atompile/releases/download/gallery-designs-20270102/SHA256SUMS).
 
-For exact reproducibility, the preview uses [this source revision](https://github.com/NTitterton/atompile/tree/b681cc0e7393511316bb44123f050bcb664b9875). The [1.0.0 archive](https://github.com/NTitterton/atompile/releases/download/v1.0.0/gallery.zip) contains the original smaller collection.
+Build the same ZIP from [this source revision](https://github.com/NTitterton/atompile/tree/2d508c2d7cda89c176cd0cd3a31a313a23c1b2ef). The [January 1 preview](https://github.com/NTitterton/atompile/releases/download/gallery-machines-20270101/gallery.zip) and [1.0.0 archive](https://github.com/NTitterton/atompile/releases/download/v1.0.0/gallery.zip) preserve earlier versions.
 
 Open [index.html](index.html) in a browser **from a local copy**. GitHub’s code viewer displays HTML source. Use the latest preview above or build the portable site below. It runs without an account, model download or local server.
 
