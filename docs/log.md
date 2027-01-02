@@ -7711,3 +7711,7 @@ We checked the 1,440 paired updates and audited both players. Changing the rewar
 ## 2027-01-02 · The two rewards produce different designs
 
 The 480 test drawings have 1,593 distinct submissions. The two self-play ensembles agreed on 233 drawings. The earlier count of 145 referred to agreement among the three coarse seeds. We independently checked all digit scores and the two rules before sending the designs through both fine grids.
+
+## 2027-01-02 · Separating answers improves the fast screen
+
+On 480 shuffled questions, self-play with separate markers gained 0.002263 mean credit over ordinary attention. The interval across drawings was positive. Its fixed-opponent counterpart finished six starts higher. All 66 checks passed, and an independent calculation recovered all 20,000 resamples.

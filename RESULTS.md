@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**Separate answer markers helped the shuffled model on 480 drawings.** In [the 20 fs screen](docs/separate-cuts.md#does-separating-the-answers-help) the self-play team gained 158 starts and 0.002263 credit over ordinary attention with the same shuffling. The paired interval ran from +0.000407 to +0.004123. It finished six starts behind its fixed opponent and 70 behind the local triples rule.
+
 **The best whole-rim self-play entry passed 80 of 128 starts under direct contact.** That put it [five ahead of the local entry and one behind Uniform](docs/eight-moves.md#which-finalist-worked-under-direct-contact). It improved matched work by 0.021 and 0.012 percentage points at the two steps, falling short on reliability.
 
 **Shuffling the training options changed the answers more clearly than the work scores.** Under reversal the [new self-play team](docs/shuffled-cuts.md#did-training-on-shuffled-lists-help) kept the same physical edit 71 times out of 480, compared with five originally. Its mean gain on shuffled questions was +0.000834 with a paired range from −0.001225 to +0.002874.

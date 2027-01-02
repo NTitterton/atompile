@@ -223,3 +223,5 @@ Shuffling did change the behavior under reversal. The shuffled self-play team ke
 On the shuffled view, self-play inspectors trained with shuffling earned 0.140335 mean regret against uniform choices and 0.135983 against their own designer. The original inspectors earned 0.131480 and 0.131421. More regret means a better challenge. The two newly paired games include different designers, so this is only a descriptive comparison. The [cross-inspection test](cross-inspection.md) holds the designers fixed.
 
 The [full results](../reports/shuffled-scores.json) include all three presentations. A separate calculation from the launch records verified the physical rewards and all 20,000 resampled differences. The scores apply to the 20 fs contact fields.
+
+The [separate attention comparison](separate-cuts.md#does-separating-the-answers-help) uses the same training permutations, questions and simulated answers. Separating the markers gained 158 passing starts for the self-play designer on the shuffled view.

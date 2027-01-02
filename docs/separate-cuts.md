@@ -171,3 +171,20 @@ Reversing the **intact markers** changed 291,838 of 291,840 raw digit scores aft
 | Self-play | 330 | 163 |
 
 All counts are out of 480. Each marker has a separate attention history, yet moving a complete marker within the computation can still affect the output. These measurements alone do not identify which numerical operation causes the change.
+
+## Does separating the answers help?
+
+**Yes on the registered shuffled test at 20 fs.** The [self-play comparison](../reports/separate-scores.json) gained 0.002263 mean credit. The central interval across 20,000 paired resamples was +0.000407 to +0.004123. The independent markers did better on 219 drawings and worse on 178. The other 83 drew the same wheel. There were 158 more starts that survived all five brakes, across 61,440 opportunities.
+
+| Designer on the shuffled questions | Mean credit | Passing starts | Best design / 480 |
+| --- | ---: | ---: | ---: |
+| Ordinary attention, shuffled training, self-play | 0.336005 | 34,605 | 37 |
+| Separate, supervised | 0.338125 | 34,754 | 51 |
+| Separate, fixed opponent | 0.338348 | 34,769 | 51 |
+| Separate, self-play | 0.338268 | 34,763 | 55 |
+| Local triples | 0.339387 | 34,833 | 49 |
+| Best measured answer per question | 0.367485 | 36,742 | 480 |
+
+**The result supports separating the markers in this implementation.** Self-play itself finished six passing starts behind the fixed opponent, with a difference of −0.000080 in credit. The local model still led both. The independent self-play designer picked the best possible answer more often than the local model, but its other answers were costly.
+
+This interval concerns variation across drawings on the one panel. It leaves open the effect of choosing other training seeds, the dependence on marker layout and whether the lead survives shorter integration steps.
