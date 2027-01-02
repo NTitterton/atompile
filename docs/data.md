@@ -510,7 +510,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 92 additional datasets and 32 experimental model releases. The Spark verified all 6,988 files, 21,585,507,263 bytes. These folders live under `artifacts/experiments`. The datasets occupy 19,133,318,064 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 93 additional datasets and 32 experimental model releases. The Spark verified all 7,017 files, 21,589,805,891 bytes. These folders live under `artifacts/experiments`. The datasets occupy 19,137,616,692 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -599,6 +599,7 @@ The [research index](../reports/experiments.json) covers 92 additional datasets 
 | [fine-brakes](fine-cuts.md#compare-an-individual-start) | Compare three field estimates on 2,221 wheels and trace 6,400 direct contact launches to their starting positions | [Inspect a start and replay a shortlist](fine-cuts.md#compare-an-individual-start) |
 | [gap-repairs](two-atoms.md#inspect-a-repaired-gear) | Rebuild 243 repairs and compare signed tests for every two-carbon restoration and the selected exchanges | [Inspect one repair](two-atoms.md#inspect-a-repaired-gear) |
 | [cut-permutations](shuffled-cuts.md#play-a-shuffled-game) | Replay 1,920 practice games and 480 new gear problems with the edits and openings rearranged | [Play a shuffled game](shuffled-cuts.md#play-a-shuffled-game) |
+| [triple-starts](three-neighbors.md#read-the-forecast-tables) | Forecast a start, replay direct contacts and compare the results at two time steps on 512 new gears | [Read the forecast tables](three-neighbors.md#read-the-forecast-tables) |
 | [startup-readings](sparse-feedback.md#follow-a-command-from-speed-to-work) | Read the speeds and replay the startup motor | [Follow one command](sparse-feedback.md#follow-a-command-from-speed-to-work) from shaft speeds to work |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |

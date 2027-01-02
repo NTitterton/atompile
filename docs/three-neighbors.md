@@ -67,7 +67,7 @@ These are forecasts. The 1,536 wheel and brake combinations require 3,072 launch
 
 ## Read the forecast tables
 
-The [reader](../src/atompile/triple_starts.py) is ready. The download commands below depend on the forthcoming Triple Starts release.
+[Download Triple Starts](https://huggingface.co/datasets/nicktitterton/atompile/tree/triple-starts) to get the prompts, binary digit scores, original machines and direct launch records. The archive manifest SHA-256 is [`f0bc6694f306c98491372d2e0be55b5e4a5a6035712914df69e906a6a517754f`](https://huggingface.co/datasets/nicktitterton/atompile/blob/60230d41a757e59bcfd78219121c6723983cb9a4/manifest.json).
 
 To try the task without the answers, request only the examples prompts. Every row describes 16 possible cuts in context. Index `j` of `options` refers to the same drawing as index `j` of `drawings`. The last character of each option is the marker where the model read the two digit scores.
 

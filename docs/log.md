@@ -7727,3 +7727,7 @@ After seeing the lead at 20 fs, we registered the six existing submissions for t
 ## 2027-01-02 · Changing the opponent gave no clear inspector advantage
 
 We recovered all 429 pairings across three presentations and repeated 20,000 grouped draws. Self-play inspectors earned 0.001061 less than their fixed-opponent peers on six crosses, with an interval spanning zero. All 71 checks passed.
+
+## 2027-01-02 · Triple Starts is public
+
+We recovered all nine public configurations of [Triple Starts](https://huggingface.co/datasets/nicktitterton/atompile/tree/triple-starts). The independent replay reproduced both held scores, 592 and 599. All 70 Spark checks passed.

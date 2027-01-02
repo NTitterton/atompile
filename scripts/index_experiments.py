@@ -8989,6 +8989,100 @@ def cut_permutations(folder, reports, record, receipt):
         raise ValueError("Different Cut Permutations replay")
 
 
+def triple_starts(folder, reports, record, receipt):
+    files = [
+        "brake-fit.json",
+        "opposite-teeth.json",
+        "rules-five-loads.json",
+        "rules-three-neighbors.json",
+        "rules-tooth-grades.json",
+        "three-neighbors-plan.json",
+        "three-neighbors.json",
+        "tooth-forecasts.json",
+        "tooth-grades.json",
+        "tooth-prompts.json",
+        "tooth-recipe.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k: digest(reports / k)
+        for k in ["opposite-teeth.json.gz", "three-neighbors.json.gz", "tooth-forecasts.json.gz"]
+    }
+    scripts = rebuild_digests("""
+        atompile.brake_design
+        atompile.brake_replay
+        atompile.brake_steps
+        atompile.brake_tolerance
+        atompile.cold_loads
+        atompile.contact_checks
+        atompile.cut_loads
+        atompile.five_brakes
+        atompile.five_loads
+        atompile.load_tables
+        atompile.opposite_teeth
+        atompile.paired_queries
+        atompile.shared_gains
+        atompile.three_neighbors
+        atompile.tooth_forecasts
+        atompile.tooth_grades
+        atompile.tooth_recipe
+        atompile.triple_starts
+        nanollm.rival.package
+        nanollm.workshop.body_archive
+        nanollm.workshop.brake_archive
+        nanollm.workshop.contact_archive
+        nanollm.workshop.cut_loads
+        nanollm.workshop.indexed_archive
+        nanollm.workshop.inspection_archive
+        nanollm.workshop.limit_rows
+        nanollm.workshop.opposite_teeth
+        nanollm.workshop.tolerance_archive
+    """)
+    proof = read(reports / "triple-starts-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/triple_start_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/triple-starts.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong triple-starts sources or run identity")
+
+    from atompile import triple_starts as study
+
+    docs = {k: read(paths[v + ".json"]) for k, v in study.PLANS.items()}
+    pins = {k: sources[v + ".json"] for k, v in study.PLANS.items()}
+    study.require(docs, pins)
+    if (
+        raw["three-neighbors.json.gz"] != docs["trials"]["archive"]
+        or raw["opposite-teeth.json.gz"] != docs["earlier"]["archive"]
+        or raw["tooth-forecasts.json.gz"] != docs["choices"]["raw"]
+    ):
+        raise ValueError("Changed forecast or launch archive")
+    if proof != dict(**base, dataset=receipt["sha256"], counts=study.COUNT, **study.overview(docs)):
+        raise ValueError("Different triple forecast results")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -9024,6 +9118,7 @@ def index(root, reports):
         "fine-brakes": read(reports / "fine-brakes-dataset.json"),
         "gap-repairs": read(reports / "gap-repairs-dataset.json"),
         "cut-permutations": read(reports / "cut-permutations-dataset.json"),
+        "triple-starts": read(reports / "triple-starts-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -9229,6 +9324,7 @@ def index(root, reports):
     cut_permutations(
         root / "cut-permutations", reports, records["cut-permutations"], out["cut-permutations"]
     )
+    triple_starts(root / "triple-starts", reports, records["triple-starts"], out["triple-starts"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}
