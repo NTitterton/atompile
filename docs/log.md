@@ -7167,3 +7167,7 @@ On the 480 random drawings the self-play assignment gained 0.001414 over the oth
 ## 2027-01-02 · Can the players use all three affected triples?
 
 [Outer Pairs](outer-pairs.md) compares the same GPT-OSS training with two extra neighbors per cut displayed or masked. The comparison proceeds only if the earlier self-play gain remains positive and shifts by less than its size at finer steps. This is a proposal. No new fit or test verdict has been used to define it.
+
+## 2027-01-02 · Matched views pass a tokenizer check on 120 hole pairs
+
+For each possible site pair on one calibration rim, the pinned tokenizer changed exactly 32 input positions between [views](outer-pairs.md#recreate-the-prompts). They follow the same pattern in all cases. The Spark passed 148 CPU checks with four pending study results. The full input audit still needs the new drawings.

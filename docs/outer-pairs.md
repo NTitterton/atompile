@@ -25,3 +25,18 @@ Use the [Reward Steps](reward-steps.md) test of four new drawings at each of 120
 The primary comparison is **visible self-play minus masked self-play**. Give each drawing the mean work credit over all 128 starts. Require the same start to pass all five loads at both 5 and 1.25 fs. Keep failures at zero and average the two integer credits for each pass. The denominator of the pooled difference is 122,880,000,000.
 
 For each of 20,000 draws with NumPy `default_rng(270102401)`, take four paired samples with replacement within each site pair in lexicographic order. Require both a positive mean and a positive lower endpoint at one-based rank 500. Report the interval through rank 19,501. Compare with supervision, fixed opponents, the original self-play model, the local rule and `00` as secondary checks. The uncertainty describes sensitivity to the particular drawings under this mounting and set of loads. Keep the [reward experiment](reward-steps.md#decision-rule) separate.
+
+## Recreate the prompts
+
+Use the [training environment](../AGENTS.md#checks) with the original tokenizer. Set `QUESTIONS` to the SHA-256 of `reports/reward-questions.json`. Make the input record in a checkout without it, or run `rebuild` alone with the published file present.
+
+```sh
+export PYTHONPATH=src
+script=scripts/workshop/outer_pairs.py
+for stage in tokens rebuild
+do
+    python "$script" "$stage" --questions "$QUESTIONS" --checkpoints "$CHECKPOINTS" || exit 1
+done
+```
+
+The [encoder](../src/nanollm/workshop/outer_pairs.py) checks the entire prefix up to each answer and both possible next digits against the tokenizer. Each pair of views must differ at exactly 32 positions, one per displayed outer pair. The first two are zero-based positions 172 and 175. The 16 answer markers and all the padding positions have to match. The two passes reverse the order of views, splits and groups while keeping the membership of each group fixed.
