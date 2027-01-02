@@ -7487,3 +7487,7 @@ The [closest Second Split miss](second-split.md#did-it-keep-the-32-starts) kept 
 ## 2027-01-02 · Inspect all alternatives to a live prediction
 
 [Which cut wins?](../site/README.md#which-cut-wins) compares a complete GPT-OSS example and reads custom records from the Python simulator. The browser reconstructed the work grades from pass flags and five-load energy sums. Both renderers checked 6,144 exported measurements across the two grading rules, the two gear exports, an image and a file with only the coarse simulation. Invalid inputs left the previous example available.
+
+## 2027-01-02 · Open both split gears from Hugging Face
+
+[Second Gears](https://huggingface.co/datasets/nicktitterton/atompile/tree/second-gears) is public as a work in progress. We downloaded the tables anonymously, checked both public revisions and replayed the nominations, load tests and drive grades. The Spark suite passed 133 checks. The [table guide](../examples/data/tables.html) and the experiment index now include 89 datasets and 32 experimental model releases.

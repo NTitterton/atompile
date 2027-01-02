@@ -191,7 +191,7 @@ The Spark ran 64,512,000 steps and repeated them in reverse trial order. A separ
 
 ## Recover a second split
 
-The [reader](../src/atompile/second_gears.py) is available now. The download examples below depend on the forthcoming Second Gears tables.
+Use [Second Gears on Hugging Face](https://huggingface.co/datasets/nicktitterton/atompile/tree/second-gears) with the [reader](../src/atompile/second_gears.py). The checked manifest SHA-256 is [`edc22a03e17419da485115105cd5a8161d45750753b511009a223a4352b0d8f2`](https://huggingface.co/datasets/nicktitterton/atompile/blob/297a2d2892ea97f1eb9f18353cbfb382b4223e24/manifest.json).
 
 The [geometry audit](../reports/second-gears-geometry.json) compared all 3,395 distinct wheels with the original simulator builder, once in each order. Atomic numbers, coordinates, bonds, cap counts, center shifts and fingerprints agreed. Across the follower drawings this covers 34,218,668 atom records and 50,603,401 bonds. To repeat the audit in a source checkout, use `python scripts/workshop/pack_second_gears.py geometry --search "$SEARCH" --verify`.
 

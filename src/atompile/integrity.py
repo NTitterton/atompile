@@ -43,6 +43,7 @@ SUPPLEMENTS = (
     "split-tolerance",
     "contact-checks",
     "five-brakes",
+    "second-gears",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",
