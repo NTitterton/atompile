@@ -64,3 +64,34 @@ All 512 wheels are distinct up to rotation. A separate draw recovered the same 1
 | 929.625 | 256 | 256 |
 
 These are forecasts. The 1,536 wheel and brake combinations require 3,072 launches per traversal. Use `PLAN=c5b1aaf1c7504b42abcade89e64a846ffd8824204703f799a2958ab5349f3517`.
+
+## Read the forecast tables
+
+The [reader](../src/atompile/triple_starts.py) is ready. The download commands below depend on the forthcoming Triple Starts release.
+
+To try the task without the answers, request only the examples prompts. Every row describes 16 possible cuts in context. Index `j` of `options` refers to the same drawing as index `j` of `drawings`. The last character of each option is the marker where the model read the two digit scores.
+
+```sh
+python scripts/download_tables.py triple-starts --table questions examples --limit-mb 5
+```
+
+Use the full snapshot for the example below.
+
+```sh
+python scripts/download_experiments.py triple-starts
+```
+
+```python
+from atompile import triple_starts as trial
+
+db = trial.evidence("artifacts/experiments/triple-starts")
+prompt = next(trial.questions(db))
+print(prompt["context"], prompt["options"][0], prompt["pass_digit"])
+held = list(trial.decisions(db))
+for method in ("prediction", "examples_base", "examples_league", "rule_league"):
+    print(method, sum(r[method] == r["passed"] for r in held), len(held))
+```
+
+Here `prediction` is the three-site rule. `examples_league` and `rule_league` are the self-play designers with the historical examples alone and with the explicit rule added. For each of the 1,152 held cases, `passed` requires a pass at both step sizes. Use `trial.decisions(db, "shown")` for the 384 other cases. They have new machines, but their triple already appears in the prompt.
+
+A full `trial.replay(db)` checks the 245,760 raw digit scores against both traversals, rebuilds each capped gear and verifies the [closest atom pair](contact-checks.md) at the recorded instant for every seated launch. It then recomputes both comparisons. It uses the packaged measurements and runs on CPU. A complete repeat of the motion requires the simulator.

@@ -7223,3 +7223,7 @@ A Spark rehearsal used the six parent designers, test doubles for the 24 planned
 ## 2027-01-02 · Lock the forecasts and check both label mappings
 
 The Spark reproduced 245,760 GPT-OSS digit scores in reverse order. A separate calculation checked 122,880 pairs of scores, all 12,288 pooled decisions and the changes under label and order reversal. With historical examples the self-play team forecast 1,493 passes if digit 0 meant pass and 28 if digit 1 meant pass. The registered four-presentation vote predicted 793 passes out of 1,536. The direct test can now begin.
+
+## 2027-01-02 · Link each type of forecast to the launch evidence
+
+The [Triple Starts reader](three-neighbors.md#read-the-forecast-tables) recovered the full set of 245,760 filed scores from Parquet and replayed every forecast on the Spark. We also reconstructed the 512 proposed wheels and tested the launch columns on 1,560 prior controls. The reader and related tests passed 108 checks before filing, then 58 on the smaller set after filing. Three checks await direct outcomes.
