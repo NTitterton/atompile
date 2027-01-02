@@ -6,6 +6,8 @@ A static screen asks if the gear bends and returns. A launch measures a short pe
 
 ## Machine choices
 
+**Shuffling the training options changed the answers more clearly than the work scores.** Under reversal the [new self-play team](docs/shuffled-cuts.md#did-training-on-shuffled-lists-help) kept the same physical edit 71 times out of 480, compared with five originally. Its mean gain on shuffled questions was +0.000834 with a paired range from −0.001225 to +0.002874.
+
 **Six edits that looked like a loss of 13 starts in isolation gained two together.** None of the [720 orders](docs/restore-symmetry.md#do-the-edits-help-one-at-a-time) kept work and passes from falling at some point. Removing the edit at site 4 took the model’s wheel from 80 to 82 passing starts, but traded away six of the original successes.
 
 **The self-play designers missed 560 of 1,152 pass/fail questions about unseen combinations.** [Scoring the sealed forecasts](docs/tooth-grades.md#did-the-designer-recognize-a-working-launch) gave 592 correct after self-play, 599 for the original GPT-OSS and 656 for always answering pass. Adding the explicit rule helped both model entries, though neither reached the constant baseline.

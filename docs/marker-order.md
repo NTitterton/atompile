@@ -100,3 +100,7 @@ The self-play inspector kept the same physical opening 28 times and the same mar
 These results demonstrate a dependence on how we present the choices. We trained on a fixed list in which each cut was always next to the same opening index. Reversals change the pairing of those fields and the text visible before a marker. This study cannot isolate which feature of the text the players learned.
 
 [Shuffled Cuts](shuffled-cuts.md) changes the practice lists for both roles, then tests the resulting models on separate drawings.
+
+## Did shuffling during training help?
+
+[Training on shuffled lists](shuffled-cuts.md#did-training-on-shuffled-lists-help) improved retention of the same cuts under reversal on new examples. The difference in measured work on the shuffled questions remained uncertain. The original 480 drawings did not enter this comparison.

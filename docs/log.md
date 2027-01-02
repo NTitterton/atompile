@@ -7631,3 +7631,7 @@ The two entries [missed different requirements](rim-survey.md#does-either-search
 ## 2027-01-02 · Exchanging a chain recovered one of the two missing passes
 
 The best [Two Atoms repair](two-atoms.md#did-a-two-carbon-repair-work) reached 40.03235 millidegrees across contacts 2 and 6. All 37 wheels missed at least one requirement. No motor run qualified. Both passes through 629 states agreed and 226 tests passed on the Spark.
+
+## 2027-01-02 · Shuffled practice changed choices more than work
+
+[The shuffled team](shuffled-cuts.md#did-training-on-shuffled-lists-help) retained more edits across a reversal and gained 53 starts on new shuffles. Its interval still crossed zero. The Spark passed all 50 scoring tests and an independent reconstruction verified the 20,000 paired differences.

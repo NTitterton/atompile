@@ -201,3 +201,25 @@ python "$tool" --live --checkpoints "$CHECKPOINTS" --drawing X00Y002311200000
 At 20 fs, 550,277 of 983,040 starting states passed all five brakes. The 7,680 wheels averaged 0.332536 work credit. Uniform passed its usual 79 of 128 starts. Both orders agreed on every observation, including the control. The monitoring connection dropped, but both traversals had completed on the Spark. We checked all saved batches and separately recovered the pass totals and scores from the [compressed measurements](../reports/shuffled-gears.json.gz).
 
 Use `GEARS=158db4860d9bcc9b2a1b40b416861d815ca166751aceea0cacb612b5e38caaf6` for the [panel](../reports/shuffled-gears.json). We will reuse it for the [independent markers](separate-cuts.md) because every possible completion was tested, irrespective of any policy’s choices.
+
+## Did training on shuffled lists help?
+
+**The gain was too small to separate from variation across drawings.** On new shuffles, the self-play team trained with shuffling earned 0.336005 mean work credit against the original team’s 0.335171. It gained 53 passing starts over 61,440. Higher scores on 231 drawings and lower scores on 208 left 41 ties. The paired 95% interval for the gain of +0.000834 ran from −0.001225 to +0.002874, missing the [registered criterion](#measure-the-effect-on-new-drawings).
+
+| Designer | Standard | Shuffled | Mirrored | Passing starts on shuffled |
+| --- | ---: | ---: | ---: | ---: |
+| Original GPT-OSS | 0.333343 | 0.333561 | 0.335399 | 34,453 |
+| Ordered training, supervised | 0.337464 | 0.333614 | 0.333205 | 34,453 |
+| Ordered training, fixed | 0.337311 | 0.335395 | 0.333560 | 34,568 |
+| Ordered training, self-play | 0.337151 | 0.335171 | 0.333861 | 34,552 |
+| Shuffled training, supervised | 0.337760 | 0.335754 | 0.337426 | 34,591 |
+| Shuffled training, fixed | 0.337718 | 0.336129 | 0.337534 | 34,612 |
+| Shuffled training, self-play | 0.337262 | 0.336005 | 0.337655 | 34,605 |
+
+The constant `00` action scored 0.337271. The local triples rule scored 0.339387 and passed 34,833 starts. Choosing the best measured answer after the fact would have earned 0.367485. On shuffled lists the self-play designers found a maximum on 35 and 37 of the 480 drawings, respectively.
+
+Shuffling did change the behavior under reversal. The shuffled self-play team kept the same cuts on 71 drawings, up from five for the ordered team. It still changed the answer on 409. The inspector’s opening paired with each cut also changed. The [separate-marker study](separate-cuts.md) includes a reversal that keeps those pairs intact.
+
+On the shuffled view, self-play inspectors trained with shuffling earned 0.140335 mean regret against uniform choices and 0.135983 against their own designer. The original inspectors earned 0.131480 and 0.131421. More regret means a better challenge. The two newly paired games include different designers, so this is only a descriptive comparison. The [cross-inspection test](cross-inspection.md) holds the designers fixed.
+
+The [full results](../reports/shuffled-scores.json) include all three presentations. A separate calculation from the launch records verified the physical rewards and all 20,000 resampled differences. The scores apply to the 20 fs contact fields.
