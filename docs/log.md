@@ -7847,3 +7847,7 @@ The [runner](loaded-edit.md#how-to-reproduce-it) recovered the original 29 usabl
 ## 2027-01-02 · Both treatments are public in Shuffled Players
 
 The anonymous [Shuffled Players](https://huggingface.co/nicktitterton/nanollm/tree/shuffled-players) download matched all 92 experiment files, 54,979,820 bytes. It contains the 18 shuffled adapters and their 18 fixed-order counterparts. The registered commands and the comparisons on the original frozen checkpoint passed. The publication check now counts paired weight and configuration files against the export before describing a model on the Hub.
+
+## 2027-01-02 · All 64 five-edit poses have an initial rigid seat
+
+Both seating orders produced the same [plan](../reports/loaded-edit-plan.json). They reproduced the original 128 control seats. An independent count confirmed 19 unresolved requests on each control. The 64 new rigid seats provide starting coordinates for the LAMMPS calculation.

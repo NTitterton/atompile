@@ -40,3 +40,9 @@ To check a recorded comparison without running LAMMPS, use the same contact kern
 ```sh
 python "$tool" check --plan "$plan"
 ```
+
+## Initial poses
+
+The [recorded plan](../reports/loaded-edit-plan.json) matched when the solver rebuilt the rigid seats in reverse. It matched the earlier records for all 128 signed control positions. All 64 requests for the five-edit wheel found a rigid seat and can proceed to relaxation. An independent count recovered the 29 and 32 usable positions on the original controls, including 19 unresolved requests on each. Neither control had a usable pose free of extra carbon neighbors.
+
+Use `fc96fc80c507c843a7d39e7d44e919dc83bb8cb7cbc6106f49d50d616ac9beaa` for the initial plan digest.
