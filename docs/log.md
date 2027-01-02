@@ -7839,3 +7839,7 @@ The Spark loaded the export of 36 adapters twice with the base GPT-OSS-120B chec
 ## 2027-01-02 · A change in the first attention calculation reached the final answers
 
 The masked run reproduced the earlier scores. Moving intact options changed 60 scalar values in the first layer’s attention mixture and three top choices on eight practice drawings. In the [compact runs](marker-arithmetic.md#what-changed-with-the-compact-calculation) every recorded stage agreed after reversal and after a different shuffle per drawing. Four top choices also changed when switching the calculation at fixed order. The same Spark reproduced the full trace in another process. An independent recount agreed on the order effects.
+
+## 2027-01-02 · The flexible comparison recovered the reference measurements
+
+The [runner](loaded-edit.md#how-to-reproduce-it) recovered the original 29 usable positions on the six-edit parent and 32 on Uniform. Tests rejected a different geometry, missing seats, reversed records, changed signs and credit on unresolved poses. The original LAMMPS integrations and unit checks passed. The new 64 cases still need measurements.

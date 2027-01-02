@@ -17,3 +17,26 @@ Rebuild the seats in reverse order. Require a second process to reproduce each m
 3. Apply the same test to Uniform as a secondary comparison. Also show the rigid and relaxed errors by load direction and the results after excluding extra carbon neighbors.
 
 The parent had 29 usable positions and Uniform had 32 in the [earlier test](flexible-finals.md#could-the-flexible-model-hold-the-same-poses). We will report full coverage separately. All usable positions in that earlier test had extra carbon neighbors within the outer cutoff. That stricter comparison may have no shared measurements. A stationary pose cannot establish that the gear will start or keep moving.
+
+## How to reproduce it
+
+Use the calibrated [flexible finalist environment](flexible-finals.md#reproduce-the-calculation) with the same shared library and potential. The [runner](../src/nanollm/workshop/loaded_edit.py) reconstructs the earlier report before reusing its controls. It looks up the five-edit wheel in the motion plan and checks the driver and follower atom identities and masses. The [comparison](../src/atompile/loaded_edit.py) pairs records by angle and sign, preserving the original classifications.
+
+For a fresh seat plan, run `plan` once before `review`. Choose a new `WORK` directory and set `LIB` to the calibrated `liblammps.so`. To save new results, insert `pack` immediately before `verify` in this loop with unused report paths.
+
+```sh
+export PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+tool=scripts/workshop/loaded_edit.py
+python "$tool" review
+plan=$(sha256sum reports/loaded-edit-plan.json | cut -d' ' -f1)
+for stage in measure repeat audit recheck verify
+do
+    python "$tool" "$stage" --library "$LIB" --root "$WORK" --plan "$plan" || exit 1
+done
+```
+
+To check a recorded comparison without running LAMMPS, use the same contact kernels to rebuild the seats and read the recorded solves and checks.
+
+```sh
+python "$tool" check --plan "$plan"
+```
