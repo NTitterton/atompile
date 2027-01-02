@@ -7139,3 +7139,7 @@ The Spark checked each answer digit on every marker twice. The two unchanged gro
 ## 2027-01-02 · Measure what a change of order would cost
 
 The scoring code separates the marker chosen, the underlying physical alternative and its simulated performance. It also checks each inspector against the same uniform mixture of designs. A separate resampling test recovered both ranks over 20,000 draws.
+
+## 2027-01-02 · From a completed drawing to a score for a new policy
+
+Two trial entries reconstructed all 960 decisions each from public prompts without reading the held-out scores. The scorer checks eligible terminal wheels against the public roster and reuses only exact orientations. It still needs the official fine measurements to grade an entry. The Spark passed 53 checks, with two downstream results pending.

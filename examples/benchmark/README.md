@@ -273,7 +273,7 @@ Run this example in a directory where the output names are free. It uses a const
 
 Each question has an `id`, a `drawing` and a `prompt`. Each reply must contain just `id` and `answer`. Copy the complete ID and use a string like `"01"` for the answer. The order of replies within a batch does not matter. The program checks the drawing behind each ID, detects missing and duplicate answers, and installs all eight moves. To test independent choices on the original rim, add `--simultaneous` after every `round`.
 
-This is a blind design exercise. A file of completed drawings does not say how the gears move. The public simulations will cover the filed trajectories. A new wheel requires a new measurement.
+Next, [submit the eight batches for scoring](../../docs/score-rims.md). The scorer checks the question behind every ID. It can reuse a recorded measurement for an identical final wheel and queue the remaining designs for both fine grids. Grading requires the public Eight Moves measurements.
 
 ## Two Cuts
 
