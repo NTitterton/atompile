@@ -50,6 +50,7 @@ SUPPLEMENTS = (
     "triple-starts",
     "tooth-subsets",
     "rim-replays",
+    "held-shapes",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",

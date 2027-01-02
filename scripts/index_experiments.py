@@ -9301,6 +9301,127 @@ def rim_replays(folder, reports, record, receipt):
         raise ValueError("Different scores or counts")
 
 
+def held_shapes(folder, reports, record, receipt):
+    files = [
+        "brake-refined.json",
+        "eight-results.json",
+        "flexible-finals-plan.json",
+        "flexible-finals.json",
+        "loaded-mesh-dataset.json",
+        "mesh-audit.json",
+        "mesh-contact.json",
+        "mesh-plan.json",
+        "rules-flexible-finals.json",
+        "rules-loaded-mesh.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {k: digest(reports / k) for k in ["flexible-finals.json.gz", "mesh-contact.json.gz"]}
+    scripts = rebuild_digests("""
+        atompile.brake_transfer
+        atompile.eight_results
+        atompile.flexible_finals
+        atompile.gear_states
+        atompile.held_shapes
+        atompile.loaded_gears
+        atompile.mesh_results
+        atompile.mesh_state
+        nanollm.gears.turn_live
+        nanollm.rival.package
+        nanollm.workshop.body_archive
+        nanollm.workshop.flexible_finals
+        nanollm.workshop.flexible_forces
+        nanollm.workshop.loaded_mesh
+        nanollm.workshop.loaded_pair
+        nanollm.workshop.mesh_archive
+        nanollm.workshop.mesh_trials
+        nanollm.workshop.mixed_teeth
+        nanollm.workshop.rim_archive
+        nanollm.workshop.tooth_loading
+        nanollm.workshop.tooth_patterns
+        nanollm.workshop.tooth_scan
+    """)
+    proof = read(reports / "held-shapes-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/held_shapes_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/held-shapes.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong held-shapes sources or run identity")
+
+    from atompile import held_shapes as study
+
+    q = study.q
+    plan = read(paths[q.PLAN.name])
+    report = read(paths[q.REPORT.name])
+    loaded = read(paths["loaded-mesh-dataset.json"])
+    nominal = read(paths["mesh-contact.json"])
+    prior = read(paths["mesh-audit.json"])
+    calibrated = read(paths["rules-loaded-mesh.json"])
+    two = read(paths["brake-refined.json"])
+    eight = read(paths["eight-results.json"])
+    if (
+        plan["roles"] != q.nominations(two["nominations"], eight["nominations"])
+        or plan["two"] != sources["brake-refined.json"]
+        or plan["eight"] != sources["eight-results.json"]
+        or report["inputs"]["plan"] != sources[q.PLAN.name]
+        or report["inputs"]["protocol"] != q.PIN
+        or plan["protocol"] != q.PIN
+        or sources["rules-flexible-finals.json"] != q.PIN
+        or raw["mesh-contact.json.gz"] != nominal["archive"]
+        or raw[q.RAW.name] != report["archive"]
+        or prior["state_hash"] != nominal["states_sha256"]
+        or loaded["sha256"] != study.PRIOR
+    ):
+        raise ValueError("Incorrect nominations or force controls")
+    cfg = q.settings()
+    _, ref = q.historical(cfg)
+    new = q.d.read(reports / q.RAW.name, report["archive"], q.LIMIT, packed=True)
+    result = q.summarize(plan, new, ref, calibrated)
+    checked = report["measured"]["states"]
+    if (
+        q.d.stamp(new) != report["payload"]
+        or any(report[k] != v for k, v in result.items())
+        or checked != report["audited"]
+        or checked != report["rechecked"]
+        or report["replayed"] != len(new)
+        or checked * q.SITES != report["measured"]["atom_records"]
+    ):
+        raise ValueError("Mismatched signed measurement or endpoint total")
+    required = study.counts(len(plan["drawings"]), checked)
+    if proof != dict(
+        **base,
+        dataset=receipt["sha256"],
+        counts=required,
+        **result,
+        checked=checked,
+        new_atom_records=checked * q.SITES,
+        linked_reference=study.PRIOR,
+    ):
+        raise ValueError("Different signed poses or torque grades")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -9339,6 +9460,7 @@ def index(root, reports):
         "triple-starts": read(reports / "triple-starts-dataset.json"),
         "tooth-subsets": read(reports / "tooth-subsets-dataset.json"),
         "rim-replays": read(reports / "rim-replays-dataset.json"),
+        "held-shapes": read(reports / "held-shapes-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -9547,6 +9669,7 @@ def index(root, reports):
     triple_starts(root / "triple-starts", reports, records["triple-starts"], out["triple-starts"])
     tooth_subsets(root / "tooth-subsets", reports, records["tooth-subsets"], out["tooth-subsets"])
     rim_replays(root / "rim-replays", reports, records["rim-replays"], out["rim-replays"])
+    held_shapes(root / "held-shapes", reports, records["held-shapes"], out["held-shapes"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

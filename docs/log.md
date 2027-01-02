@@ -7779,3 +7779,7 @@ We registered two attention layouts and a second permutation after observing the
 ## 2027-01-02 · Search the offline gallery and try all six edits
 
 [Download the complete gallery](https://github.com/NTitterton/atompile/releases/download/gallery-guide-20270102/gallery.zip) from the [checked revision](https://github.com/NTitterton/atompile/tree/3d22d0a7bf6bc5f5b7824f9a77a7e2f4c8431a5d). Both builds matched. The Spark opened the same bytes in an offline browser and checked both renderers before publication. The anonymous downloads matched the ZIP SHA-256 `54b099e5ca176ae51b979c9e62a2b4fad413850d55119c93f839bd8367c00c4a` and checksum file. Version 1.0.0 remains the stable release.
+
+## 2027-01-02 · Held Shapes is public
+
+[Held Shapes](https://huggingface.co/datasets/nicktitterton/atompile/tree/held-shapes) has 384 signed measurements. We checked the forces on the new atom arrays and reproduced all grades from the anonymous download. The verification script initially called the wrong reader method after checking the endpoints. Repeating with `grade` recovered the full comparison. All 126 checks passed.

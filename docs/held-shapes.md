@@ -2,7 +2,7 @@
 
 How much does the input torque change when a gear can bend? Start with the [nominal and relaxed comparison](flexible-finals.md). These are independent stationary solves at zero temperature. A row represents the two gears at one input angle under one signed load.
 
-The [reader](../src/atompile/held_shapes.py) is ready. The download commands below apply once the new measurements are public.
+[Download Held Shapes](https://huggingface.co/datasets/nicktitterton/atompile/tree/held-shapes) for the signed measurements and new endpoints. The verified manifest SHA-256 is [`75c52f848b295c2a92479a4174ea517906f1f18550aa65082af2c03de5d13f60`](https://huggingface.co/datasets/nicktitterton/atompile/blob/5d754b4afdc27830ca654556b366a965b8b985db/manifest.json).
 
 ## Read a loaded gear
 
