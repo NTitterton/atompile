@@ -106,3 +106,9 @@ done
 ```
 
 Use `check --plan "$PLAN" --reference "$REFERENCE" --sha256 "$RESULT"` with the digest of `reports/outer-scores.json` to replay the published report. The paired comparison records work on shared passing starts and the separate credit for starts gained and lost.
+
+## Did the prompts match?
+
+A second implementation constructed [all 4,800 prompts](../reports/outer-inputs.json) from the rim strings and checked the whole text, token sequence and answer positions against the first encoder. Each pair of presentations differed in exactly 32 tokens, from positions 172 and 175 for `00` to 367 and 370 for `33`. Over all 2,400 drawings the changes cover 76,800 positions. Both views retain all 16 action labels, openings and original triples. This check uses no new training or test measurements.
+
+Use `TOKENS=c8ac5d2b82d528ae0aa228bdce508506d38bf4b26d9a469cf753511b663fac15` with [the 480 new drawings](reward-steps.md#which-drawings-are-new).

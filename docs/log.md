@@ -7207,3 +7207,7 @@ The [neighborhood inputs](tooth-grades.md#which-questions-went-to-the-model) con
 ## 2027-01-02 · An offline forecast exercise with and without the proposed rule
 
 The [standard-library example](../examples/benchmark/README.md#three-neighbors) exports a separate answer template for each condition. The Spark constructed both packets with Python site packages disabled and passed 52 checks with four waiting on the forecasts or simulations.
+
+## 2027-01-02 · The two presentations differ only at the outer pairs
+
+The Spark prepared both views in both orders. Another implementation recovered all 4,800 [text and token digests](outer-pairs.md#did-the-prompts-match) and the same 32 changed positions for every pair. The Spark passed 150 checks with two awaiting measurements. The training decision still depends on the original numerical check.
