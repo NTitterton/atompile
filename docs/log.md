@@ -7887,3 +7887,7 @@ The [release reader](released-rims.md#repeat-the-release) kept every mobile atom
 ## 2027-01-02 · Each pairing appears once per drawing
 
 Two traversals reproduced the exact [partner inputs](partners.md#do-the-lists-cover-every-pair) on the Spark. A second implementation recovered the assigned slots and reproduced the two existing prompt orders. There were 71 successful tests and two conditional skips. The preflight and live decisions await Compact Cuts.
+
+## 2027-01-02 · Released Shapes keeps the same site numbers across all four configurations
+
+The [reader and packer](released-shapes.md) preserve the isolated states, aligned starting coordinates and released forces. The new tests checked the seven original controls, all 384 signed rows and both missing endpoints. The Spark passed 167 checks with three pending the finished measurements or publication.

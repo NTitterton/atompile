@@ -47,3 +47,5 @@ done
 ```
 
 For a new recording in a checkout without result files, run `pack` before `verify`. The solver takes its preconditioner from the original drawing. It takes the initial coordinates for its first energy evaluation from the loaded state. Both isolated calculations have the same fixed hub, zero applied force and torque, and no other gear.
+
+[Released Shapes](released-shapes.md) describes how to look up a site in all four configurations and recover the measurements without a force engine.
