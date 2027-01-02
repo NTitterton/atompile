@@ -510,7 +510,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 96 additional datasets and 32 experimental model releases. The Spark verified all 7,125 files, 21,787,442,907 bytes. These folders live under `artifacts/experiments`. The datasets occupy 19,335,253,708 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 97 additional datasets and 32 experimental model releases. The Spark verified all 7,146 files, 21,798,931,493 bytes. These folders live under `artifacts/experiments`. The datasets occupy 19,346,742,294 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -603,6 +603,7 @@ The [research index](../reports/experiments.json) covers 96 additional datasets 
 | [tooth-subsets](restore-symmetry.md#trace-an-edit-in-atompile) | Trace 69 wheel shapes through 204 single additions and all 726 orders, with both time steps and the original start masks | [Look up a tooth or start](restore-symmetry.md#trace-an-edit-in-atompile) |
 | [rim-replays](rim-replays.md#replay-a-wheel) | Read 120 unsolved drawings on their own, replay all 7,680 decisions and rebuild the field scores and direct tests | [Replay a wheel](rim-replays.md#replay-a-wheel) |
 | [held-shapes](held-shapes.md#read-a-loaded-gear) | Reconstruct the 64 signed requests on each selected gear and compare the whole-pair positions and forces after relaxation | [Read a loaded gear](held-shapes.md#read-a-loaded-gear) |
+| [shaft-windows](mount-window.md#inspect-an-opening-across-spacings) | Compare three shaft placements using 1,344 launches on seven spacings, with geometry, motor histories and matched start outcomes | [Inspect one opening](mount-window.md#inspect-an-opening-across-spacings) |
 | [startup-readings](sparse-feedback.md#follow-a-command-from-speed-to-work) | Read the speeds and replay the startup motor | [Follow one command](sparse-feedback.md#follow-a-command-from-speed-to-work) from shaft speeds to work |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |

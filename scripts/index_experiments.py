@@ -9422,6 +9422,103 @@ def held_shapes(folder, reports, record, receipt):
         raise ValueError("Different signed poses or torque grades")
 
 
+def shaft_windows(folder, reports, record, receipt):
+    files = [
+        "finer-mount.json",
+        "light-drive-evolved.json",
+        "mount-window.json",
+        "rules-finer-mount.json",
+        "rules-mount-window.json",
+        "rules-split-mount.json",
+        "split-drive.json",
+        "split-mount.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {k: digest(reports / k) for k in ["finer-mount.json.gz", "mount-window.json.gz"]}
+    scripts = rebuild_digests("""
+        atompile.angle_tolerance
+        atompile.brake
+        atompile.brake_design
+        atompile.common_drive
+        atompile.drive_balance
+        atompile.finer_mount
+        atompile.light_drive
+        atompile.load_tables
+        atompile.loaded_gears
+        atompile.mount_window
+        atompile.prepared_feedback
+        atompile.shaft_spacing
+        atompile.shaft_trials
+        atompile.shaft_windows
+        atompile.split_drive
+        atompile.split_mount
+        atompile.split_tolerance
+        atompile.start_angle
+        atompile.startup_readings
+        atompile.tooth_launches
+        nanollm.gears.beam
+        nanollm.gears.dynamics
+        nanollm.gears.parts
+        nanollm.workshop.common_drive
+        nanollm.workshop.elastic_archive
+        nanollm.workshop.finer_mount
+        nanollm.workshop.indexed_archive
+        nanollm.workshop.light_archive
+        nanollm.workshop.limit_rows
+        nanollm.workshop.mount_archive
+        nanollm.workshop.mount_window
+        nanollm.workshop.prepared_feedback
+        nanollm.workshop.reading_archive
+        nanollm.workshop.shaft_archive
+    """)
+    proof = read(reports / "shaft-windows-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/window_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/shaft-windows.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong shaft-windows sources or run identity")
+
+    from atompile import shaft_windows as study
+
+    docs = {k: read(paths[v + ".json"]) for k, v in study.PLANS.items()}
+    pins = {k: sources[v + ".json"] for k, v in study.PLANS.items()}
+    study.require(docs, pins)
+    totals = study.summary(docs)
+    if (
+        raw != {study.PLANS[k] + ".json.gz": docs[k]["archive"] for k in study.RAW}
+        or proof != dict(**base, dataset=receipt["sha256"], counts=study.COUNT, **totals)
+        or totals["launches"] != 1344
+        or totals["moved"] != 768
+        or totals["reference"] != 576
+        or any(sum(p.values()) != 224 for p in totals["patterns"].values())
+        or any(not 0 <= n <= 32 for table in totals["complete"].values() for n in table.values())
+    ):
+        raise ValueError("Different shaft spacing measurements or windows")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -9461,6 +9558,7 @@ def index(root, reports):
         "tooth-subsets": read(reports / "tooth-subsets-dataset.json"),
         "rim-replays": read(reports / "rim-replays-dataset.json"),
         "held-shapes": read(reports / "held-shapes-dataset.json"),
+        "shaft-windows": read(reports / "shaft-windows-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -9670,6 +9768,7 @@ def index(root, reports):
     tooth_subsets(root / "tooth-subsets", reports, records["tooth-subsets"], out["tooth-subsets"])
     rim_replays(root / "rim-replays", reports, records["rim-replays"], out["rim-replays"])
     held_shapes(root / "held-shapes", reports, records["held-shapes"], out["held-shapes"])
+    shaft_windows(root / "shaft-windows", reports, records["shaft-windows"], out["shaft-windows"])
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
         records["cycle-inputs"] != {**out["cycle-inputs"], **observed}

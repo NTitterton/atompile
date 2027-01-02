@@ -7795,3 +7795,7 @@ The compact attention calculation matched individual continuations in the CPU de
 ## 2027-01-02 · The drive test is ready if an exchange qualifies
 
 The runner rebuilds the force response from the static archive, accepts only the registered eight-pass winner and checks the unchanged fixture. The original reference can be audited without another simulation. The tests covered selection, rejection and reference checks. The new wheel still needs its static measurements.
+
+## 2027-01-02 · Shaft Windows is public
+
+The [Shaft Windows](https://huggingface.co/datasets/nicktitterton/atompile/tree/shaft-windows) download reproduced all 1,344 launches without credentials. The reader confirmed coverage at all three centers for both wheels and the work per unit mass on the shared fixtures.

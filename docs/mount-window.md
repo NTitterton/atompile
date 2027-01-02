@@ -56,7 +56,7 @@ python "$run" verify --manifest "$manifest" --root runs/window --previous "$PREV
 ```
 ## Inspect an opening across spacings
 
-The [Shaft Windows reader](../src/atompile/shaft_windows.py) is ready. The archive follows the repeated trial.
+[Download Shaft Windows](https://huggingface.co/datasets/nicktitterton/atompile/tree/shaft-windows) to replay the complete comparison with the [reader](../src/atompile/shaft_windows.py). The verified manifest SHA-256 is [`feec9d7c279c62e2fc2679e3501126f83b8c65744f4efb6e678348a9155e2129`](https://huggingface.co/datasets/nicktitterton/atompile/blob/3af93b471c8a242a4ffc3e39d8608f48ad7ce79c/manifest.json).
 
 To count working starts at all three centers, use the [table downloader](data.md) from a checkout with the hub dependencies installed.
 

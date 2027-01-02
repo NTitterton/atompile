@@ -51,6 +51,7 @@ SUPPLEMENTS = (
     "tooth-subsets",
     "rim-replays",
     "held-shapes",
+    "shaft-windows",
     "startup-readings",
     "prepared-contacts",
     "repair-paths",
