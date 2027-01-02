@@ -7359,3 +7359,7 @@ The 64,476,169 byte archive [covers 2,520 drawings](five-brake-design.md#try-a-t
 ## 2027-01-02 · Play Five Brakes from the public tables
 
 Published [Five Brakes](https://huggingface.co/datasets/nicktitterton/atompile/tree/five-brakes) as a separate work in progress. An anonymous download verified the prompt-only sample, full tables and CPU replay. The practice games alone used 2,519,069 bytes with metadata. PettingZoo reproduced the first and last games. The updated table guide covers 1,236 tables. The Spark passed 202 checks, with one waiting for the adapters.
+
+## 2027-01-02 · Test the marker maps before reading new model choices
+
+The [Shuffled Players reader](shuffled-cuts.md#try-the-shuffled-players) checks both roles. A temporary fixture with 18 original projections and 18 test doubles verified all six tokenizer groups and 1,536 digit boundaries. The synthetic weights and scores stayed in Spark memory. The focused suite passed 103 cases with seven waiting for results or model releases.

@@ -134,3 +134,32 @@ python -c 'from atompile import cut_permutations as study; print(study.replay(st
 ```
 
 The [table replay](../src/atompile/permutation_replay.py) on CPU reconstructs both practice orders, all digit readouts, decisions, test scores and paired intervals. It uses the registration and measurements included with the tables.
+
+
+## Try the shuffled players
+
+The Shuffled Players download depends on the completed model and replay checks.
+
+Keep the drawing fixed. First change how the team was trained. Then reverse the cut list. The [command](../scripts/workshop/try_shuffled_players.py) can recover either role from the saved digit scores on a CPU.
+
+```sh
+export PYTHONPATH=src
+tool=scripts/workshop/try_shuffled_players.py
+python "$tool" --index 479 --policy original-league --view shuffled
+python "$tool" --index 479 --policy mixed-league --view shuffled
+python "$tool" --index 479 --policy mixed-league --view mirrored
+python "$tool" --index 479 --role inspector --view mirrored
+```
+
+The `policy` names combine the training lists (`original` or `mixed`) with the stopping point (`supervised`, `fixed` or `league`). `base` reads the unmodified checkpoint. Choose one of the three seeds with `--seed` or omit it for the ensemble. The `view` controls the displayed list at inference. For an ordered list, use `--view standard`.
+
+`marker` and `probabilities` use display order. `physical` and `physical_probabilities` refer to the actual cut or opening. Each probability is an integer in trillionths. For a tie use the first highest marker on the displayed list, even when another option has a smaller physical index. These probabilities express the policy's preferences.
+
+For live inference use the CUDA environment and the same unmodified checkpoint. A new drawing uses the option maps from test row zero. The other 15 rows in that batch come from practice. For a recorded drawing the live path requires an exact match to the saved logits for all requested models in its entire batch.
+
+```sh
+python "$tool" --live --checkpoints "$CHECKPOINTS" --index 479 --role inspector --view mirrored
+python "$tool" --live --checkpoints "$CHECKPOINTS" --drawing X00Y002311200000
+```
+
+[Replaying all six groups](../scripts/workshop/replay_shuffled_players.py) uses the original 480 drawings in each of the three presentations. It checks 1,704,960 digit scores across the original checkpoint and all 36 adapters. The [table reader](#play-a-shuffled-game) checks the corresponding physical outcomes.
