@@ -7607,3 +7607,7 @@ Across [1,152 unshown cases](tooth-grades.md#did-the-designer-recognize-a-workin
 ## 2027-01-02 · The six cuts work differently together
 
 [Removing one cut](restore-symmetry.md#which-changes-can-we-undo) raised the pass count to 82 but cost six starts that worked before. All 720 orders dropped in work or passes somewhere on the way to the full design. A separate recount on the Spark recovered every path and score.
+
+## 2027-01-02 · Replay the shortlist from the release tables
+
+The [Fine Brakes reader](fine-cuts.md#compare-an-individual-start) recovers all 4,264,320 field trials and 6,400 direct launches. We verified the 47 files on transfer, including both rank orders. The archive tests passed 112 checks on the Spark.
