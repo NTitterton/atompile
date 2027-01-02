@@ -60,3 +60,26 @@ outer_run verify
 ```
 
 Both teams start with the same model revision and use the original seed-specific initialization. Each uses its own input activations, reference scores and model files. Reconstruct the losses and their derivatives with respect to the digit scores from the saved traces on the CPU. Require identical training settings and distinct checkpoints across the two presentations. To check an existing report against retained local weight and trace files, run `verify` alone.
+
+## Freeze the designers’ answers
+
+Use the [original pooling rule](brake-players.md). Recompute the unmodified checkpoint’s score for each presentation of each drawing. Subtract that margin from each adapter’s margin before taking a softmax. Average the three resulting 16-way distributions, round to 12 decimal places and break any tie by the earliest marker. Keep the two views separate.
+
+Set `TRAINING` to the digest of `reports/outer-training.json` and `VOTES` to a separate empty directory. The repeated pass reverses presentation, group, model and final batch order. The script checks raw digit scores and prefix digests before it will record the choices.
+
+```sh
+export PYTHONPATH=src
+outer_choices() {
+    python scripts/workshop/outer_choices.py "$@" --fit "$TRAINING" \
+        --checkpoints "$CHECKPOINTS" --models "$OUT" --output "$VOTES"
+}
+outer_choices preflight &&
+outer_choices predict --view masked &&
+outer_choices predict --view visible &&
+outer_choices repeat --view visible &&
+outer_choices repeat --view masked &&
+outer_choices record &&
+outer_choices verify
+```
+
+After publication, `PYTHONPATH=src python scripts/workshop/outer_choices.py check --sha256 "$CHOICES"` will reconstruct the six ensembles from the stored logits using the digest of `reports/outer-choices.json`. This step requires neither live inference nor test simulations.

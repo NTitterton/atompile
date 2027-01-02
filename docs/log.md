@@ -7175,3 +7175,7 @@ For each possible site pair on one calibration rim, the pinned tokenizer changed
 ## 2027-01-02 · Check the training condition before loading GPT-OSS
 
 The [trainer](outer-pairs.md#how-to-train-and-audit-both-teams) compares integer sums from the original coarse and joint fine tests before opening any checkpoint. The CPU tests passed 160 cases with five skips for pending inputs or measurements. Neither variant has been trained.
+
+## 2027-01-02 · Recover the original votes before changing what players see
+
+A control through the [two-view decoder](outer-pairs.md#freeze-the-designers-answers) recovered every saved probability for all three original ensembles on the earlier 480 drawings. The Spark passed 170 checks with ten skipped for pending work. The new questions remain unscored.
