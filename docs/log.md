@@ -7111,3 +7111,7 @@ Checked the historical examples and exercised all 24,576 response boundaries twi
 ## 2027-01-02 · Checked joint pass criteria on all 1536 forecast cases
 
 The evaluator keeps 384 example cases and 1,152 unseen combinations separate. It reports gains and losses on the same backgrounds and checks both fixed answers. All 49 focused tests passed on the Spark. Four checks await real predictions or direct motion.
+
+## 2027-01-02 · Reproduced all 96 earlier control launches before choosing new backgrounds
+
+All 44 passes and 52 failures in the control replay matched the earlier contact records. Verified individual step failures, ordered predictions and selection exclusions on the Spark. The focused tests passed 70 checks and skipped four awaiting new drawings or trajectories.

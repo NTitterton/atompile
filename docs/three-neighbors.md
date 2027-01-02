@@ -27,3 +27,26 @@ Draw 32 bits at a time with Python's Random seeded at 270102201. Interpret the r
 Use the original direct contacts, fixed shafts, 81.5 Å spacing, −5.75 Å axial offset, half-pitch ramp and 16 pitches at 42 ps per pitch. Preserve the 0.68 separation threshold in units of pair contact length, 80 eV supply limit and every other [launch test](five-loads.md). Repeat in reverse order. Four historical backgrounds, indices 0, 14, 15 and 30, supply controls across the three brakes, two integration steps and all four earlier assignments at opening 0. Controls never enter the score.
 
 The [pass or fail forecast](tooth-grades.md) will compare the trained designers and original model on these interventions. We will publish all forecasts before the new simulations.
+
+## Reproduce the controls and comparisons
+
+With the [native contact build](../AGENTS.md#checks), run the first two commands to check the archived controls and rerun the same simulations. On the Spark the 96 new control launches reproduced all 44 passes and 52 failures, including the archived closest pairs. The command `check-controls` works from saved measurements alone.
+
+```sh
+export PYTHONPATH=src
+script=scripts/workshop/three_neighbors.py
+python "$script" check-controls --workers 2
+python "$script" control --workers 2
+```
+
+Use the SHA-256 of `reports/reward-questions.json` as `PREVIOUS` to regenerate the panel with `redraw`. For a fresh plan use `draw` first. Publish the drawings and [forecast responses](tooth-grades.md) before trying a direct launch on the new backgrounds. Set `PLAN` to the SHA-256 of `reports/three-neighbors-plan.json`.
+
+```sh
+python "$script" redraw --previous "$PREVIOUS"
+for phase in measure repeat record verify
+do
+    python "$script" "$phase" --plan "$PLAN" --workers 4 || exit 1
+done
+```
+
+Use `record` only with new output paths. To check an existing release use `python "$script" check --plan "$PLAN"`. The [implementation](../src/nanollm/workshop/three_neighbors.py) verifies all six records per wheel and reconstructs the location and atom identities at each closest approach. The [rule scorer](../src/atompile/three_neighbors.py) records every disagreement and its background. A false pass means the rule predicted success and the launch failed.
