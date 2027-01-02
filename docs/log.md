@@ -7071,3 +7071,7 @@ Select 240 practice games and remeasure all 3,840 answers at both finer settings
 ## 2027-01-02 · Compare both wheels and export every interval
 
 The new view in Split Paths covers 704 launches and 2,112 intervals. Checked every measurement in WebGL and Canvas on the Spark. Both paths also replayed all 4,760 visits and the offline gallery passed its browser checks. All 36 focused tests passed.
+
+## 2027-01-02 · Verified both steps on six reference gears before rescoring practice
+
+Reproduced all 7,680 reference launches in each direction of traversal on the Spark. Checked exact integer credit on intersecting starts, disjoint practice drawings and partial recovery with reversed order. The 45 checks passed, four await new tables.

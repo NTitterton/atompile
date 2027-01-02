@@ -22,3 +22,25 @@ The four new methods supply an answer to every question. Include the original su
 **Compare self-play with fine rewards against self-play with coarse rewards** on the new 480 questions. The test score is always the joint fine credit over all 128 starts. Keep zeroes in the denominator. Take the paired mean difference. Resample the four questions within each site pair with replacement and keep all methods attached to each sampled question. Use 20,000 draws, NumPy default_rng with seed 270102103, 120 pairs in order and four indices per pair per draw. Require a positive mean difference and a positive 500th sorted value. Report the central range from rank 500 through rank 19,501, both one-based. The interval describes sensitivity to the sampled drawings at this mounting and these loads.
 
 Separately compare fine self-play against the fine fixed opponent and all reference designers. Count wins, ties, losses, coverage, distinct decisions and the effect of changing supervision on practice rankings. The primary score measures the combination of delivered work and coverage. It cannot identify an improvement in efficiency at matched starts by itself. Finer interpolation and integration also leave uncertainty about direct contact and flexible atoms.
+
+## Recover the training measurements
+
+Use the [native contact build](../AGENTS.md#checks) and the same full indexed fields as in [Fine Cuts](fine-cuts.md). The [runner](../scripts/workshop/reward_steps.py) checks six known pairs on both grids, in both orders. Each full traversal starts or ends with the repeating wheel as a separate control. It is excluded from the 3,840 training answers.
+
+```sh
+export PYTHONPATH=src
+script=scripts/workshop/reward_steps.py
+python "$script" control --workers 2
+python "$script" confirm
+```
+
+Use `plan` once on a fresh output path before `confirm`. Set `PRACTICE` to the SHA-256 of `reports/reward-practice.json`. To regenerate the fields report in a checkout without it, run the following commands.
+
+```sh
+for phase in measure repeat record verify
+do
+    python "$script" "$phase" --practice "$PRACTICE" --workers 2 || exit 1
+done
+```
+
+Use `--limit` to pause after a fixed number of newly computed wheels in a traversal. Restart the same phase against its existing output folder. The [reader](../src/atompile/reward_steps.py) gives each opening an integer numerator over 16,000,000 for both rewards. The coarse table doubles the original eight-start sum. The fine table keeps the sum over both grids on their intersection. This avoids rounding away half units.
