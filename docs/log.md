@@ -7295,3 +7295,7 @@ Both offline renderers verified all 4,760 Split Paths visits, 3,072 Evolving Pat
 ## 2027-01-02 · The 48 finalists stay distinct
 
 [The 48 finalist inputs](second-split.md#check-the-model-choices) remained distinct after rounding to integer microdegrees. Reconstructed each input from the four stiffness ratios. The mixed batch contains 16 historical inputs as well, giving 256 contexts in four orders. The focused tests passed 172 cases with one waiting for model output.
+
+## 2027-01-02 · Read back 3,395 wheels
+
+The first full geometry check called a loader missing from the motion module. Switched to the locked spring report reader and added a regression test at all three masses. [Both traversals](second-split.md#recover-a-second-split) matched all 34,218,668 follower atoms and 50,603,401 bonds. Verified the totals separately from the carbon and hydrogen counts. The reader tests passed 17 cases with four waiting for later measurements.

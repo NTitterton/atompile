@@ -140,6 +140,8 @@ On published data run the last command alone with the SHA-256 of `reports/second
 
 The [reader](../src/atompile/second_gears.py) is available now. The download examples below depend on the forthcoming Second Gears tables.
 
+The [geometry audit](../reports/second-gears-geometry.json) compared all 3,395 distinct wheels with the original simulator builder, once in each order. Atomic numbers, coordinates, bonds, cap counts, center shifts and fingerprints agreed. Across the follower drawings this covers 34,218,668 atom records and 50,603,401 bonds. To repeat the audit in a source checkout, use `python scripts/workshop/pack_second_gears.py geometry --search "$SEARCH" --verify`.
+
 The first five geometry tables recover all the atoms and bonds. The wheels index gives a fingerprint for each rebuilt follower. You can use these tables without reading any load results.
 
 Read the geometry tables with NumPy and PyArrow. Use the project environment in a source checkout.

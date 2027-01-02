@@ -169,7 +169,7 @@ def verify_geometry(pin, reverse=False):
     cfg = m.s.settings()
     report = m.s.locked(pin)
     raw = e.read(m.s.RAW, report["archive"], m.s.LIMIT, True)
-    old = m.light.read(m.s.s.RESULT, cfg["sources"][str(m.s.s.RESULT)])
+    old = m.s.read(m.s.s.RESULT, cfg["sources"][str(m.s.s.RESULT)], m.s.SIZE)
     stock, _, _ = reference.stock(dict(recipe=m.recipe.load()))
     paths = list(m.prior.repairs.paths(e.stock().features))
     lab = m.factory(stock, paths, m.parents(old), m.edits(raw))

@@ -33,6 +33,27 @@ def test_sources():
     assert a.sources()["second-ballot-controls.json"] == m.contest.CONTROL
 
 
+def test_geometry_entry_point(monkeypatch):
+    """Run the public geometry audit with one physical check at each mass."""
+    if not m.s.SEARCH.exists():
+        pytest.skip("Awaiting the spring search")
+    every = m.index
+
+    def sample(lab):
+        branches = {}
+        for key, history in lab.histories.items():
+            start = next(iter(history))
+            assert history[start]["generation"] == 0
+            branches[key] = {start: history[start]}
+        return every(m.Library(lab.stock, lab.starts, branches))
+
+    monkeypatch.setattr(m, "index", sample)
+    verified = a.verify_geometry(digest(m.s.SEARCH))
+    assert verified["unique"] == verified["visits"] == 3
+    assert verified["atoms"] == sum(sum(m.s.formula(n)[:2]) for n in (7, 10, 14))
+    assert verified["per_mass"] == {str(m.s.formula(n)[-1]): 1 for n in (7, 10, 14)}
+
+
 def test_wide_and_precise():
     """A viable angle can exceed signed 16-bit microdegrees."""
     row = dict(
