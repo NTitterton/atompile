@@ -94,3 +94,11 @@ For example, if the mean on earlier passes is âˆ’4 and the mean on failures is â
 Compare the self-play team's new answers with its original answers using only the examples prompt and the 12 remaining options per group. Also test what happens if the higher mean itself belongs to the failures. In a separate column choose the nearer mean, calling exact ties failures. A simple control predicts the majority result of the four examples, with failures winning ties.
 
 Finally ask whether passes generally receive a higher score than failures in their own group. Compare each measured pass with each measured failure among the 12 held options. Count a tie as half a correct ordering, pool the counts and report how many groups have no such pair. This checks the ranking even if the decision threshold is poor.
+
+The [calculation](../src/atompile/tooth_thresholds.py) uses integer margins and exact ratios. In each group, `numerator` divided by `denominator` is the historical midpoint in the same units as the pooled margin. A negative `direction` means the earlier failures had a higher mean score. Only the nearest-mean comparison uses this direction. The 1,152 answers per method omit all eight example triples and retain the original order of background, triple and then brake.
+
+To repeat the calculation on published forecasts, run the following in the research checkout. Use `record` only to create a new file.
+
+```sh
+python scripts/workshop/tooth_thresholds.py verify
+```

@@ -7231,3 +7231,7 @@ The [Triple Starts reader](three-neighbors.md#read-the-forecast-tables) recovere
 ## 2027-01-02 · Fix an adjustment using the examples from earlier gears
 
 We have seen the pooled model scores and their response to changing the digits. The new direct runs are in progress and we have not read their outcomes. A secondary analysis will compare the fixed zero threshold with a threshold estimated from the four same-center examples in each prompt. The original forecast metric remains unchanged.
+
+## 2027-01-02 · Use only the familiar triples when setting each threshold
+
+The Spark passed 25 checks including rational midpoint comparisons, ties, unequal class sizes and isolation across panels. Five checks await forecast or launch records. The threshold calculation takes the four earlier example labels and the already published scores. It cannot read the new measurements.
