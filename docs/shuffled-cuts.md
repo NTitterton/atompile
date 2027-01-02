@@ -44,3 +44,7 @@ The [input check](../src/nanollm/workshop/shuffled_cuts.py) sets aside complete 
 The [new questions](../reports/shuffled-cuts.json) exclude 345,638 earlier rotations and check 17,619 unbalanced wheels. Seven proposals overlapped the earlier set. The 7,680 accepted completions are unique up to rotation. Use `PLAN=841de8a1ce2e580d13ada02ae0b9c481eb6578ec2d5135170d5f200323d7620a`.
 
 For example, the first shuffled test marker offers cuts `31` and opening 15. In the mirrored list it offers cuts `01` and the same opening. The first 16 shuffled cuts in order are `31 00 22 21 30 32 02 20 23 10 13 12 11 03 33 01`.
+
+The Spark reproduced the [token inventory](../reports/shuffled-inputs.json) in reverse group order. Across 1,920 training contexts and 1,440 test contexts it contains 1,263,360 nonpadding tokens and 53,760 markers. Use `TOKENS=c3654164d763169ea6f62e168db72f4b84c0eb1b0f3a0f6cafdca2990e5c51cc`.
+
+Shuffling changed the value stored at 489,507 of the 491,520 displayed cells in the training games. Restoring physical order recovers all 491,520 values. Both groups have the same best achievable rewards.

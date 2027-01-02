@@ -7307,3 +7307,7 @@ The [prompt builder](shuffled-cuts.md#recover-the-questions-and-tokens) moves ea
 ## 2027-01-02 · Seven old rotations rejected
 
 [Shuffled Cuts](shuffled-cuts.md#recover-the-questions-and-tokens) keeps 7,680 new wheel completions after screening against 345,638 earlier rotations. An independent check rebuilt the history, population and all 4,800 practice and test permutations. All 44 available checks passed on the Spark.
+
+## 2027-01-02 · Same work for each physical cut and opening
+
+The Spark reproduced [1,263,360 tokens](shuffled-cuts.md#recover-the-questions-and-tokens) including all three test views. Independently checked 491,520 rewards in the shuffled practice games. Although most displayed cells now point at a different score, the physical tables were unchanged. All 45 available checks passed.
