@@ -84,3 +84,5 @@ The last two columns compare torque errors in pN nm at the **29 signed positions
 No wheel covered all 64 signed poses. The extra carbon-neighbor screen excluded **every usable pose**, including Uniform’s. We cannot estimate the torque change on an unaffected subset. A close pair within the outer cutoff alone does not demonstrate a new bond.
 
 The Spark repeated the 256 new requests. Of those, 255 returned atom states. We audited each twice. With the 128 earlier requests there were 382 endpoints containing 5,302,160 atom records. The largest discrepancy between force and energy torque checks on the new states was 0.00202 pN nm. A numerical check of the forces leaves the underlying equilibrium and material assumptions open.
+
+[Remove the driver and the external torque](close-carbons.md#which-pairs-also-appeared-in-isolation) and the same seven close pairs still occur on each follower. All seven occurred together in each of the 194 usable poses above. Another pair appeared in 78 of those poses.

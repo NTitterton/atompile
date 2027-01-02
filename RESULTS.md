@@ -190,6 +190,8 @@ On the [first four repair questions](docs/neighbor-repairs.md#did-direct-forces-
 
 ## Teeth and interiors
 
+All 194 usable poses of the six followers had an extra carbon neighbor inside 2 Å. [Remove the driver and load](docs/close-carbons.md#which-pairs-also-appeared-in-isolation) and the same seven pairs still approach within 2 Å on every follower. No endpoint had an extra pair below 1.995 Å. This sensitivity check does not decide which sites form bonds.
+
 **Can one check catch a bad edit?** On [98,304 proposed tooth edits](docs/one-inspection.md#did-self-play-catch-more-failures), ridge regression caught a regression on **53.69%** of proposals. GPT-OSS after self-play caught one on 49.78%, a deficit of 3.91 percentage points. The paired 95% interval spans 3.63 to 4.19 points. The self-play designer improved 193 of 2,048 gears without breaking a start. The history rule with margin improved 203.
 
 **Can the model choose internal supports?** With a [pairwise spring estimate](docs/two-bridges.md#which-choices-survive-a-full-spring-calculation), GPT-OSS self-play picked the best of four designs **728 times in 768**. The fixed-opponent control made the same choices. Ridge regression got 736. None of the 3,164 simultaneous spring calculations cleared the full twist band.

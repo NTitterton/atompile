@@ -36,3 +36,50 @@ done
 ```
 
 The optimizer works at zero applied load. Use the existing two-stage [free rim solve](../src/nanollm/workshop/sector_forces.py), the metric from [Loaded Mesh](../src/nanollm/workshop/loaded_mesh.py) and a final target of 10⁻⁶ eV/Å for the norm over all free components. The metric scales the optimizer's steps. Only AIREBO contributes energy. The repeated measurement checks reproducibility on the same hardware.
+
+## Which pairs also appeared in isolation?
+
+**The seven pairs on each isolated follower appeared in every usable pose of that wheel.** No load, driver or tooth contact was necessary for the seven to approach within 2 Å. The smaller driver had zero such pairs in isolation and at all 382 loaded endpoints.
+
+| Follower | Usable poses | Same seven pairs | Seven plus one more |
+| --- | ---: | ---: | ---: |
+| Uniform | 32 | 18 | 14 |
+| Two cuts, learned | 30 | 17 | 13 |
+| Two cuts, search | 34 | 20 | 14 |
+| Whole rim, self-play | 29 | 17 | 12 |
+| Whole rim, local | 32 | 18 | 14 |
+| Indexed | 37 | 26 | 11 |
+| **All** | **194** | **116** | **78** |
+
+The seven pairs accounted for 1,358 of the 1,436 observations of a close pair in a usable pose. In 72 poses, sites 3437 and 4072 also came within 2 Å. In six others, sites 1585 and 4124 did. All six came from the **same input angle and negative load** (`157-m`), once per drawing. Each pair spans the diagonal of a four-carbon cycle in its drawing. Both sites can move. They share two bonded carbon neighbors, and there is no direct edge between the sites.
+
+**A change of 0.004 Å in the diagnostic cutoff changes what we see.** All 382 endpoints with an atom array had a pair closer than 1.999 Å. None had one closer than 1.995 Å. The shortest distance was 1.99532 Å. This explains why the outer screen alone gave no way to rank these designs. We keep every original verdict. The observation cannot establish either the formation or the absence of a bond.
+
+Among the 86 failed poses, all kept the seven pairs and 37 had an additional one. Of 104 unresolved cases, 102 had atom arrays. Six of those lacked a member of the isolated set and 36 had at least one additional pair. The two missing endpoints are listed by key in the [report](../reports/close-carbons.json).
+
+## Look up a pair
+
+For example, Uniform’s sites **607 and 1405** are 2.18656 Å apart in the drawing, 1.99783 Å apart after relaxing the follower alone and 1.99808 Å apart at input zero under positive load. Sites 606 and 1406 complete their ring. Compare this with sites **1585 and 4124**, which sit 2.41296 Å apart after the isolated relaxation and 1.99969 Å apart in the usable loaded pose `157-m`. The two observations ask different questions about a local geometry change.
+
+The following uses only Python and the [compressed record](../reports/close-carbons.json.gz) with the [summary](../reports/close-carbons.json).
+
+```python
+import gzip
+import hashlib
+import json
+from pathlib import Path
+
+p = Path("reports/close-carbons.json")
+report = json.loads(p.read_bytes())
+blob = Path(str(p) + ".gz").read_bytes()
+assert hashlib.sha256(blob).hexdigest() == report["archive_sha256"]
+data = json.loads(gzip.decompress(blob))
+wheel = "0" * 16
+by_pair = {tuple(a["sites"]): a for a in report["rotors"][wheel]["identities"]}
+row = next(r for r in data["poses"] if r["key"] == "157-m-" + wheel)
+for i, j, loaded in row["pairs"]["follower"]:
+    pair = by_pair[i, j]
+    print(i, j, pair["original_A"], pair["isolated_A"], loaded)
+```
+
+Each new control in `data["controls"][wheel]["control"]["atoms"]` uses drawing order with three coordinates in Å followed by three forces in eV/Å. The two Spark solves reproduced all seven arrays. The largest isolated free-force norm was below 10⁻⁶ eV/Å. A separate check changed the LAMMPS ordering back to the original site order and recomputed energies and forces. The largest changes were below 3.13 × 10⁻¹⁰ eV and 1.30 × 10⁻¹⁴ eV/Å. A second neighbor calculation on the two public archives recovered the same pair identities and counts.

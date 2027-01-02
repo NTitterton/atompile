@@ -7867,3 +7867,7 @@ We will [change the opening beside each cut](partners.md) if Compact Cuts reprod
 ## 2027-01-02 · Both earlier partner assignments matched the tokenizer
 
 [The new reader](partners.md#check-the-prompts-and-the-scores) matched the first and last presentations on all 480 drawings. The pilot changed the three fields describing the cut and kept every other token fixed. The Spark passed 70 tests with three awaiting future results. The readout still depends on the full reversal check.
+
+## 2027-01-02 · All six unloaded followers reproduced the seven recurring carbon pairs
+
+The [isolated controls](close-carbons.md#which-pairs-also-appeared-in-isolation) account for 1,358 of the 1,436 close pair observations over 194 usable poses. Independent counts on the public coordinates matched. All 382 available endpoints had a pair below 1.999 Å and none below 1.995 Å. The original grades stand. The Spark repeated all seven solves with identical files. Independent rechecks using the original atom IDs kept force changes below 1.30 × 10⁻¹⁴ eV/Å.

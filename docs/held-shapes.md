@@ -68,3 +68,5 @@ print(state.row["key"], state.analysis["driver"]["total_pN_nm"])
 ```
 
 The last value for the archived Uniform control is approximately 604.574 pN nm. The reader checks the earlier release digest and the signed record. `held.check_endpoints(db)` verifies every new state and recomputes endpoint geometry, contact and force moments. The paired [solver runs](flexible-finals.md#reproduce-the-calculation) separately checked energies and their derivatives in LAMMPS.
+
+[Follow the same carbon pair across configurations](close-carbons.md#look-up-a-pair) using the drawing, a new isolated relaxation and the signed endpoint. The example reads local atom indices and distances from a small report with Python alone.
