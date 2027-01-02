@@ -7503,3 +7503,7 @@ The [Gap Repairs reader](two-atoms.md#inspect-a-repaired-gear) reproduced all 2,
 ## 2027-01-02 · Check the attention layout before training
 
 The [Separate Players reader](separate-cuts.md#try-the-separate-players) rebuilt batches from both ends of all eight prompt groups and checked 2,048 digit boundaries on the Spark. A temporary package with synthetic projections and scores recovered 36,480 player readouts and a custom drawing. The CPU suite passed 95 tests and skipped nine waiting for training or publication. Those checks leave the question of measured performance open.
+
+## 2027-01-02 · Four different nominations for the two-carbon gap
+
+The [20 tickets](two-atoms.md#ten-nominations-before-the-load-tests) cover four direct restorations and six exchanges. All trained players agree with the spring choice on the one- and two-carbon exchanges. The repeated GPU runs matched, and each of the 525 first choices on control cases survived regrouping. A second reader rebuilt all 20 rankings from their digit forecasts. The 183 Spark tests passed.

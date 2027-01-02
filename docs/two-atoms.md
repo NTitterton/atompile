@@ -78,6 +78,21 @@ The [recorded prompts](../reports/refill-ballot-prompts.json) give the players s
 
 There are 43 new inputs, 21 old controls, four orders per input and 65,280 tokens before padding. We checked the mass and all eight estimates on every drawing against the spring report and recovered the 43 distinct inputs separately.
 
+### Ten nominations before the load tests
+
+The [ballot](../reports/refill-ballot.json) picked ten distinct gears for 20 tickets. Read each cell as the start of a carbon hash. All four groups offered 12 drawings. On the one- and two-carbon exchanges, every trained designer picked the spring favorite. Self-play chose a different three-carbon exchange, the same one as frozen GPT-OSS.
+
+| Repair | Spring | Frozen | Supervised | Fixed | Self-play |
+| --- | --- | --- | --- | --- | --- |
+| Restore | abbaa9 | a14abb | f6bf3a | a3a58f | a3a58f |
+| Add one | 689a3a | 5d7ed1 | 689a3a | 689a3a | 689a3a |
+| Add two | 5a9399 | 744361 | 5a9399 | 5a9399 | 5a9399 |
+| Add three | f7e359 | 226de8 | f7e359 | f7e359 | 226de8 |
+
+The two Spark runs matched on all 52,288 new digit scores. Replaying the original groups also recovered all 116,736 earlier scores exactly. In the [mixed group](../reports/refill-ballot-controls.json), 4,019 of 25,536 control scores changed bits. The largest absolute difference was about 0.03252. Two lower rankings changed across 525 comparisons of first choices and complete orders. All 525 first choices held.
+
+This leaves 37 distinct wheels to measure. We take the six nominated exchanges and all 31 direct restorations, including the four in this table.
+
 ## Test each signed load and release
 
 The [static runner](../scripts/workshop/refill_loads.py) replays the shortlist and ballots, rebuilds every nomination plus every direct restoration and checks its atom counts, exterior, surface, spring constants and center. For each distinct wheel it starts from a state with no load. Apply each signed torque separately, then release it. A complete traversal has 17 states per wheel. Repeat in reverse order. Repeated nominations count in the method comparisons. The prediction error counts each resolved angle once. The sign of a residual is measured twist minus predicted twist. We give every distinct restoration equal weight for the primary question, even when none of the players selects it.
