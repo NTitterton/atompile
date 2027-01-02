@@ -7391,3 +7391,7 @@ The CPU reader, live CUDA path and package checks cover all 36 per-role projecti
 ## 2027-01-02 · What falls outside the first 24 gears?
 
 The [Two Cuts review](../site/README.md#how-far-down-the-shortlist) now plots every orientation with two edits against its 20 fs rank. Explore the shortlist size, jump to a candidate, inspect starts at both finer settings and export the matched work sums for all 1,129 wheels. Only two designs appear in both top 24 lists. All comparisons here use fields. On the Spark, 45 focused tests passed. In the offline ZIP, both the WebGL and canvas views reproduced every budget, the CSV and 289,024 fine start records. The earlier 1,092-wheel fine checks and 432 player matchups also passed in each renderer.
+
+## 2027-01-02 · Check the same starts at three field settings
+
+The [Fine Brakes reader](fine-cuts.md#compare-an-individual-start) joins all 1,920 random choices to 1,092 measured wheels and ranks all 1,128 edits of Uniform. The Spark replayed the 2,221 orientations through Parquet, including 20,000 paired draws, the two drive modes and 64-bit shared energy sums. A 32-bit trial export stopped before publication at the first large sum. The corrected reader recovered the exact integer values. The first 3,840 direct launches replayed. The learned wheel passed 73 starts under each method with just 69 in common. The focused suite passed 117 tests and skipped two pending final contact and release files.

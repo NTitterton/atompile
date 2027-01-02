@@ -104,3 +104,42 @@ Each of the two traversals ran 1,399,040 launches including the control. A separ
 ### Inspect the 107 reversals
 
 Open [Which cuts hold up?](../site/cut-results.html) from a checkout or a gallery built with the [finer results](../reports/gallery-fine-cuts.json). Expand the finer steps comparison and choose **See switches**. [Try drawing 4](../site/README.md#why-did-the-winner-change) to trace the shift from the score to one of its affected starting conditions. Select speed or torque to inspect the [motor breakdown](drive-modes.md). The score on each tile still describes the original 20 fs trial. The table below it compares only the two teams’ actual submissions.
+
+## Compare an individual start
+
+The Fine Brakes archive needs the final direct contact tests. The Python reader and survey code are available separately.
+
+From a checkout with the [data tools](data.md) installed, run `python scripts/download_experiments.py fine-brakes`. The first exercise selects the same physical start on one wheel under all three field settings.
+
+```python
+from atompile import fine_brakes as f
+
+db = f.evidence()
+gear = next(f.pairs(db))
+assert gear.drawing == "0000021121210123"
+launch = gear.start(0)
+print(launch["fields"]["5fs"])
+print(launch["numerator"] / launch["divisor"])  # 0.5573555
+print(gear.joint["robust"])  # 69 out of 128
+```
+
+The motor runs forward from a moving start at opening zero. Its 5 fs credit is 557,304 millionths. At 1.25 fs it earns 557,407. Both runs pass all five brakes, so the joint score keeps half of the odd numerator 1,114,711. Try other starts between 0 and 127. A single miss in either fine setting makes the joint numerator zero. The five load flags are always present. Only starts with five passes have an energy triple, in microelectronvolts.
+
+The 1,092 test wheels appear in drawing order. The `moves/test` table links all 1,920 player decisions on 480 questions to these wheels. Many decisions share one measurement. An unchosen wheel can have a 20 fs score in [Five Brakes](five-brake-design.md#try-a-two-cut-game) without a matching fine test here. Treat that result as missing.
+
+The second exercise [replays the repeating panel](rim-survey.md#what-did-the-shortlist-miss). Use a small download of just `ranking/repeat` for `shortlist`, or the full archive for all checks.
+
+```python
+for budget in (1, 24, 215, 395, 1080):
+    r = f.shortlist(db, budget)
+    print(r["drawing"], r["coarse_rank"], r["passes"][-1])
+
+for role, row in f.transfer(db).items():
+    print(role, row["field"], row["direct"], row["shared"])
+    print("Gained", row["gained"], "Lost", row["lost"])
+report = f.replay(db)
+```
+
+The 1,129 repeating wheels are oriented variations of one gear, including 48 single changes and the control. The shortlist only ranks the 1,080 double changes. `transfer` compares the joint field passes with the joint direct passes on the four nominated gears and the unchanged one. For the learned choice both counts are 73, but only 69 are the same starts. Four gains offset four losses. Gear selection preceded direct testing.
+
+The [reader](../src/atompile/fine_brakes.py) uses the packaged tables. The [replay](../src/atompile/fine_brake_replay.py) recovers the random-panel scores, 20,000 paired draws, [motor splits](drive-modes.md), the [rankings](rim-survey.md), and both rounds of direct comparisons from the raw start records. It needs no model or simulator. To repeat the calculations with forces, use the separate simulation protocols. These tests cover rigid wheels with fixed mounting and one model of the contact forces.
