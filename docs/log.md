@@ -7467,3 +7467,7 @@ Rebuilt the same 491,520 shuffled payoffs from the original games. Checked both 
 ## 2027-01-02 · Separate Cuts decision checks
 
 Recovered 15,360 decisions from a synthetic four-view ledger in memory. Tests distinguish exact rounded ties, genuine score changes and signed zero. The full-model predictions are still ahead.
+
+## 2027-01-02 · Separate Cuts paired scoring
+
+Checked a constant game, a known gain, both reversal types and the resampling interval. The CPU suite passed 59 checks, with seven pending model or simulation results.

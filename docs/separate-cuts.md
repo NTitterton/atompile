@@ -88,3 +88,16 @@ python "$vote" check --sha256 "$CHOICES"
 ```
 
 For a fresh example insert `record` before `verify` and set `CHOICES` to the digest of `reports/separate-choices.json`. The [prediction runner](../src/nanollm/workshop/separate_choices.py) reads no test rewards. Each of 19 weight sets must produce the same scores in two traversal orders.
+
+## Score both teams on identical launches
+
+The [grader](../src/atompile/separate_scores.py) reads all 7,680 completed gears from Shuffled Cuts. It recovers the totals and control launch record, recomputes the ordinary players’ choices from their digit scores and checks both simulations and players against the same list of questions. It then grades each new answer on the recorded measurements. These two experiments share all 4,915,200 five-brake trajectories per traversal.
+
+Set `REFERENCE` to the SHA-256 of `reports/shuffled-choices.json` and `GEARS` to the SHA-256 of `reports/shuffled-gears.json`. For new results replace `verify` with `record` on the first run.
+
+```sh
+python scripts/workshop/separate_scores.py verify \
+  --picks "$CHOICES" --reference "$REFERENCE" --gears "$GEARS"
+```
+
+The report separates how often the design passes all five brakes from how much work it delivers. It measures the inspector’s gains against its own designer and against a uniform distribution over the 16 possible answers. The latter holds the distribution of completed designs fixed across inspectors.
