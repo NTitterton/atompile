@@ -28,3 +28,22 @@ The mirrored view gives each cut a different opening. The reversed view keeps th
 The primary comparison is **self-play with separate markers minus self-play with ordinary causal attention**, both trained with shuffling and tested on the shuffled view. Give each drawing its mean credit across the 128 starts in the 20 fs screen. A start that fails any brake earns zero. For a positive result require both a positive mean gain and a positive lower endpoint in 20,000 paired resamples within site pairs. Draw four questions with replacement in each of 120 site pairs. Report sorted ranks 500 and 19,501, counting from one.
 
 Also compare with a fixed opponent, with supervision, and with the [local triples rule](brake-players.md). Report inspectors separately. Even perfect consistency when the whole list is reversed would leave open whether the choices work at smaller steps or with directly evaluated forces.
+
+## Check what each marker can see
+
+The [mask and projection](../src/nanollm/workshop/separate_cuts.py) use a different physical address for every token. The position for the rotary embedding is independent of that address. The final block evaluates only the 16 required queries. It keeps all keys and values and the model’s learned attention sinks. Padding can only attend to itself.
+
+On CPU we compared the packed calculation with 16 separate copies of the original question, each followed by one marker. The [numerical test](../tests/test_separate_attention.py) uses native GPT-OSS attention with small synthetic weights, two consecutive decoder blocks and a tokenwise test MLP. We compared every real state in both blocks, all final readouts, input gradients and all eight query, key, value and output projection gradients. A change in the first marker or the padding left every other continuation unchanged.
+
+Use the [CUDA environment](../AGENTS.md#checks) and the same checkpoint directory as [Shuffled Cuts](shuffled-cuts.md). Run from the repository root with `PYTHONPATH=src`. For the initial recording use `tokens` with `--checkpoints` and no token digest, then `probe` with the token digest and checkpoint folder. Use unused output paths for both commands. On an existing checkout the following commands replay the calculations.
+
+```sh
+tool=scripts/workshop/separate_cuts.py
+TOKENS=$(sha256sum reports/separate-tokens.json | cut -d' ' -f1)
+PROBE=$(sha256sum reports/separate-probe.json | cut -d' ' -f1)
+python "$tool" reverse --tokens "$TOKENS" --checkpoints "$CHECKPOINTS"
+python "$tool" repeat --tokens "$TOKENS" --probe "$PROBE" --checkpoints "$CHECKPOINTS"
+python "$tool" inspect --tokens "$TOKENS" --probe "$PROBE"
+```
+
+The full-model check uses the first eight training drawings and their complete reversals. For the first drawing it also runs all 16 continuations individually through ordinary causal attention. It records both digit scores for every marker, including any numerical differences. The last command recomputes the differences on CPU without the weights.

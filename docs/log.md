@@ -7443,3 +7443,7 @@ Loaded 18 adapters and the original frozen GPT-OSS-120B on the Spark. Replayed a
 ## 2027-01-02 · Brake Players on Hugging Face
 
 Published [Brake Players](https://huggingface.co/nicktitterton/nanollm/tree/brake-players) as work in progress. Verified the public revision, read back the complete 35,863,536 byte reproducibility snapshot without credentials and ran 203 tests. The live supervised example reproduced both roles for `00000000000000XY`. A new drawing `X00Y002311200000` returned `1001002311200000` and opening 11. We did not score that example as a physics result.
+
+## 2027-01-02 · Test the attention change on separate sequences
+
+Matched hidden states, selected readouts and gradients to independent sequences with native GPT-OSS attention on CPU. The first 55 checks passed. Kept the shuffles, all 1,920 training examples and the original payoffs unchanged.
