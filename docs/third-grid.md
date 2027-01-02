@@ -102,3 +102,7 @@ The three time steps probe sensitivity to the numerical method. Five brake setti
 ## Two later search nominations
 
 The [Rim Survey extension](rim-survey.md#which-search-results-earn-a-third-time-step) uses the same test for a different pair of search results. It requires each nomination to pass its original joint rule before spending compute on the extra 640 launches. This leaves the five entries above unchanged.
+
+## Which launches remain?
+
+Five distinct drawings made the [final list](../reports/third-grid-plan.json). The two earlier panels agreed on 81 passing starts for Uniform, 73 for Learned, 80 for Search, 80 for whole-rim self-play and 75 for the local rule. We recovered 421 matching 1 fs launches on Uniform. The remaining 2,779 launches complete all five loads on all 128 starts for all five candidates. We will run each missing launch twice in opposite orders and require the same trajectory summary.
