@@ -112,3 +112,18 @@ The [analysis](../src/atompile/reward_results.py) keeps 122,880,000,000 as the d
 - On lost starts, subtract the reference credit.
 
 These terms show how much of a difference comes from the starts the two methods share. They do not isolate a causal effect on efficiency since changing a design can change which starts pass. The seven comparisons use the same resampled question indices. Only the registered comparison against coarse self-play can trigger a positive finding.
+
+## Which drawings are new?
+
+The [480 test questions](../reports/reward-questions.json) cover all 120 pairs of sites. The first is `XY30200132020230`, with the first two teeth left open. Exclude an entire question if any of its 16 possible completions collides with an earlier wheel or another accepted drawing, even after rotation.
+
+| Source of exclusions | Additional rotation classes |
+| --- | ---: |
+| History before Eight Moves | 317,521 |
+| Starting neighborhoods | 14,520 |
+| Intermediate and final wheels on the [submitted paths](eight-moves.md#what-did-the-players-build) | 5,405 |
+| **Combined** | **337,446** |
+
+Nine candidates had a historical match. A separate reconstruction checked all 7,680 accepted completions against the exclusion set and the balance filter. The [neighborhood comparison](outer-pairs.md) uses the same questions if its training condition holds. Both studies freeze their answers before any new test simulations.
+
+Use `QUESTIONS=35dbe35c93fd9bf56f1c0a31a447c4be7d028d17ce13cc362025bb996e6a9fee`.

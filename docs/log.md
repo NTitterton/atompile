@@ -7187,3 +7187,7 @@ The [trial selector](outer-pairs.md#measure-shared-gears-once) unions the two se
 ## 2027-01-02 · Eight Moves produced 716 distinct final wheels
 
 The [paths and scores](eight-moves.md#what-did-the-players-build) fix all 7,680 decisions. Two GPU passes agreed on 1,382,400 digit scores, and a separate calculation recovered all the edits. The Spark passed 105 checks. The sequential and simultaneous self-play procedures disagreed on all 120 final wheels. Motion grading comes next.
+
+## 2027-01-02 · A fresh test panel for two training comparisons
+
+The [new questions](reward-steps.md#which-drawings-are-new) exclude 337,446 prior rotation classes. Nine candidates collided with earlier wheels. A second calculation verified all 7,680 completions and the balance exclusions. The Spark passed 47 checks with two awaiting measurements. We have not simulated these test choices.
