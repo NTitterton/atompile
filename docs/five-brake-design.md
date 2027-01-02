@@ -164,6 +164,12 @@ done
 
 Set `CHOICES`, `RIMS` and `SELECTION` to the digests of `brake-players.json`, `brake-rims.json` and `brake-selection.json` under `reports/`. The first two commands only need a checkout with published receipts. The loop uses the indexed fields. Use `select` before `confirm` and `record` before `verify` for fresh outputs.
 
+### What happened on the repeated rim?
+
+The [20 fs run](../reports/brake-rims.json) covered 1,129 distinct wheels. Of 144,512 possible starts, 88,313 passed all five settings. A typical wheel kept 78 of 128 starts, with a range of 68 to 91. The [second traversal](../reports/brake-rims.json.gz) reproduced the full set of masks, energy sums and trace digests on the Spark.
+
+The [model’s filed answer](../reports/brake-players.json) saved eight starts relative to Uniform and lost nine. It kept **78 against 79**. The screen's strongest answer, `0000010100000000`, changed sites 5 and 7. It saved 16 starts, lost four and kept 91. Both will be measured again. Numerical resolution has changed the order of prior designs, so we keep the selection rules and the direct test intact.
+
 ## Test motion directly
 
 A direct entry uses the original [speed and torque kernels](indexed-motion.md#test-the-six-drawings-in-motion). Recompute contact from atomic positions instead of looking it up in the interpolated field. Keep the same masses, moments from the full assemblies, mount, launch schedules and motion limits.

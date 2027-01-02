@@ -7023,3 +7023,7 @@ Specified two angles per pitch and both load signs before relaxing any newly nom
 ## 2027-01-02 · Checked the new force and scoring paths against Loaded Mesh
 
 Both orders reproduced every field in all 128 signed reference seats. The solver and audit recovered the known Uniform endpoint including the state hash, and also reproduced the failed solve at index 2. The Spark passed 106 focused tests including LAMMPS dynamics and a synthetic archive round trip. Two tests await the new selection and measurements. A test originally treated an absent optional nomination as invalid. It now checks a required role instead.
+
+## 2027-01-02 · An eight-start gain and a nine-start loss
+
+The model proposal retained 78 of the 128 starts across five loads at 20 fs against 79 for Uniform. The strongest screened drawing retained 91. Both traversals of 722,560 trajectories agreed on the Spark. Independently reconstructed all pass counts and credits from the masks and energy sums. All 46 focused tests passed.
