@@ -7907,3 +7907,7 @@ The Spark built and reread all 18 files of Released Shapes, 15,140,139 bytes. Th
 ## 2027-01-02 · Keep the two preparations in the same fixture
 
 [Reloaded Rims](reloaded-rims.md) uses the original load solver, service checks and drawing-based preconditioner. Each recorded reaction gets an energy derivative check after reinitializing LAMMPS. The initial Spark suite passed 176 tests with two result-dependent checks pending.
+
+## 2027-01-02 · Check both preparations and their applied moments
+
+The Spark reproduced [every start](reloaded-rims.md#reproduce-the-comparison) from the two tables and independently from the earlier coordinate logs. Scaled gaps range from 0.68925 to 1.06775. Energy differences on the two isolated rotors brought together recovered both initial moments to within 0.000007 pN nm. These initial poses are deliberately unbalanced. The focused suite passed 177 tests with one pending.

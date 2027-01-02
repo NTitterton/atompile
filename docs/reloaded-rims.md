@@ -20,3 +20,29 @@ Use the [original numerical and service checks](loaded-mesh.md#read-a-score) for
 Compare each result to the ideal input reaction of −462.5 pN nm. Keep the signed changes, since a larger reaction may reduce or increase the error. Calculate both RMS errors on exactly the same trials. Report how many remain when the stricter close-carbon screen is applied.
 
 Each assembly starts from scratch. The same wheel contributes several observations. These comparisons describe the sensitivity of a stationary calculation on three selected poses. They cannot show what path a turning gear follows or how long a released shape persists.
+
+## Reproduce the comparison
+
+The [starting plan](../reports/reload-starts.json) identifies each prepared array, its two input digests and its measured opening gap. To recalculate those starts, download the two AtomPile archives and run the [checker](../scripts/workshop/reloaded_rims.py). The complete driver has 4,518 atoms and the follower adds 9,362.
+
+```sh
+export PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python scripts/download_experiments.py held-shapes
+python scripts/download_experiments.py released-shapes
+tool=scripts/workshop/reloaded_rims.py
+plan=11bbda8fc4d03c2431b3009490d76f8b6e92bd71eb22399c437d535c54b725bb
+python "$tool" confirm --plan "$plan"
+```
+
+Use the [original LAMMPS build and potential](bevel-flex.md#reproduce-the-comparison) on a compatible host for new solves. The [solver](../src/nanollm/workshop/reloaded_rims.py) initializes only the coordinates from the two prepared states. Its hub assignments and sparse preconditioner come from the original drawing. It checks the reaction on each gear by rotating each endpoint through positive and negative angles of 0.0001 and 0.00005 radians in a fresh engine.
+
+```sh
+for stage in measure repeat verify
+do
+    python "$tool" "$stage" --plan "$plan" --root runs/reload-check \
+        --library .local/build/force/liblammps.so || exit 1
+done
+python "$tool" check
+```
+
+The repeat runs through the same preparations in reverse order. A complete result includes both sets of 13,880 rows in the run directory. Each row contains three coordinates in Å followed by three force components in eV/Å, all little-endian binary64, with the driver first. The [reader](../src/atompile/reloaded_rims.py) checks each array against the recorded digest. The final `check` command uses the published measurements alone. For a fresh recording without results in the checkout use `pack` before `verify`.

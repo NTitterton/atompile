@@ -67,3 +67,5 @@ At `157-m` **all six reached a lower potential energy** than when relaxed from t
 A change in the list of close pairs would have missed **five of the twelve** differences. In those five releases the two isolated results had exactly the same list. In the other seven cases the list grew by one pair, six times at `157-m` and once at `000-m`.
 
 The two runs on the Spark gave identical positions, forces, energies and decisions even when we reversed the order of the 18 solves. Recomputing the forces and energies with a different ordering of atoms in LAMMPS also passed the endpoint tolerances. These are repeats on the same host using the same potential. The lower energies show that a direct relaxation from a drawing can miss other stationary states. They leave open whether a moving wheel would reach those states.
+
+[Load both shapes again](reloaded-rims.md) with exactly the same driver and shaft angles to test whether preparation changes the torque measurement.
