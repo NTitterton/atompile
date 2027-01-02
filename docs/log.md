@@ -7710,4 +7710,4 @@ We checked the 1,440 paired updates and audited both players. Changing the rewar
 
 ## 2027-01-02 · The two rewards produce different designs
 
-The 480 test drawings have 1,593 distinct submissions. The two self-play ensembles agreed 145 times. We independently checked all digit scores and the two rules before sending the designs through both fine grids.
+The 480 test drawings have 1,593 distinct submissions. The two self-play ensembles agreed on 233 drawings. The earlier count of 145 referred to agreement among the three coarse seeds. We independently checked all digit scores and the two rules before sending the designs through both fine grids.
