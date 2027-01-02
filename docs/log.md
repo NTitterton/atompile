@@ -7755,3 +7755,7 @@ The proposed center passed all 32 starts on the split wheel but only 17 survived
 ## 2027-01-02 · Carry physical decisions from the fast screen to both finer grids
 
 The planner recovered the same 480 coarse differences. Tests check marker identities, paired resampling, verdict reversals, fine work, coverage and ties. On the Spark 93 checks passed and two await the final measurement reports.
+
+## 2027-01-02 · Eight moves per rim with every change recorded
+
+The Rim Replays archive includes 960 paths and the 7,680 decisions behind them. We checked all 1,382,400 digit scores and replayed the scores from the physical records. All 83 checks passed on the Spark.

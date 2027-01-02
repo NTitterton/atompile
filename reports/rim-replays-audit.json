@@ -1,0 +1,205 @@
+{
+  "dataset": "65c82e1ba9fe01c68d4fbb270994ba2808cb99f00410d79a8a9bcd4994a3d0f8",
+  "counts": {
+    "plans": {
+      "settings": 17
+    },
+    "rotors": {
+      "geometry": 2
+    },
+    "cuts": {
+      "geometry": 1
+    },
+    "starts": {
+      "settings": 128
+    },
+    "problems": {
+      "blind": 120
+    },
+    "turns": {
+      "paths": 7680
+    },
+    "prompts": {
+      "model": 4320
+    },
+    "logits": {
+      "model": 43200
+    },
+    "fields": {
+      "coarse": 6227,
+      "fine": 1672
+    },
+    "scores": {
+      "terminal": 1080
+    },
+    "launches": {
+      "reference": 1280,
+      "final": 2560
+    }
+  },
+  "package": "a7e2b4f8db327ca8d3bd674cebde262063216b41b7761445f1ed97855c7c19dd",
+  "sources": {
+    "rules-five-brake-design.json": "88e38c32909588462cb477232395b84e634227105076731ef29aa8575a393a27",
+    "rules-brake-players.json": "6ecd36b4a764da495a3e9661b96f4df727051590e43d3d14d4b6e9eb058886c1",
+    "rules-five-loads.json": "86b167865f25ca2d06ca787eac56a0ff659bea396195b2cd57f7ce97497a4ed4",
+    "rules-cut-loads.json": "27f7225b2f3b30504bf4b575692a5f533ec477ab06c2159ca595da02d8181f55",
+    "rules-eight-moves.json": "441e15faa8e47c70b5fc18de8f2fa156d4f6569ee6c37495c81f1d18bb17ee8d",
+    "tooth-recipe.json": "459ea1f4ce91238e63c66e24e1d3de9f46efc355d7fee7361b5bb1740169f395",
+    "cut-loads.json": "6b663267c927019f574429c6e4e3c7cce6d680012733a4cf0343688fe97a9094",
+    "tooth-motion.json": "8743ee007f2768696f2f1f7386367be680f76a664072063df3f435377c75540f",
+    "brake-drawings.json": "61abe7ecb644efef9c8f6e20e9394f69a83baaeb1a47bfbc1ad191f671ee479d",
+    "brake-tasks.json": "9bcfc7ed62c7d9a0a2623472c4d3366e166bf4cb1ccb2a4fbf8b1a312a91aaa2",
+    "brake-fit.json": "ac22eb27b355a307169628a169f46e6661bba2da02b1f35b9ba5d9ff72fd2020",
+    "eight-drawings.json": "09f32de2b39c577c28a35f71fc387b677452b10e1cfa6c6ccd46b43bf2ba6051",
+    "eight-moves.json": "f797c44094b8e5e4c646e6e1972fa37b218cff5e4232c391fd072a84e924bd65",
+    "eight-coarse.json": "b846ce15ff216c21451126312db0f6c25f095a46628e28a9b1d657803288e125",
+    "eight-fields.json": "457f7637d2919095760fed3e9db270470f3457c53f3e978f17746b5f45681f9f",
+    "eight-results.json": "1bab70de98041ee2fab99215cc6cc8f27f03acf5edb77424a4ac3bf3b9e51689",
+    "eight-finals.json": "0b066d0cad2b7e36bd445a75af765d314a08786c9ff5b45f6562e45c47ea00c8",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.five_brakes": "e22fa82e8bb06a09aa994189624ad459feacafd49e2955545c5831054d1ec9f9",
+    "atompile.brake_replay": "0827ef92612efb6a0c1b2a7eec2548c77b9a3da203667f1332e28e0ce5bfc34e",
+    "atompile.brake_design": "c451446024d4fd4c6acb532fc01e72f29cb040e6cd8c8f3b83d85c2ed2998976",
+    "atompile.brake_players": "6acbf7cb61d4d96c0066344ea51b1b585fa0f193aeb486ac7cf7803aa82ae3c3",
+    "atompile.cut_prompt": "24d1ca902389d0a30df2a344332b10807fefa1ff393c510de4f43efce4566e05",
+    "atompile.brake_scores": "0a1a0ce6aa9d4abb413fd6e4c02f3f05917a352cdaf90c8e28a19e3b5a2f5ab2",
+    "atompile.brake_choices": "122d4b9c01001fcf73f7f05d899f884dea05ed61543a7c7333dede07e9e69649",
+    "atompile.brake_results": "9ed9980eabf06407b3e0c612806668990183aff11e02c5e24f8affddcd1ccfdc",
+    "atompile.brake_finals": "ab4edb3696728c9917fa6de587beb53d333355189c0da3ce8404cab507d71f4d",
+    "atompile.brake_transfer": "f04eb701be241daede725300a3fea78212e4389f5734b0ab939e950d251c23fc",
+    "atompile.brake_tasks": "fcca08b77aed477217cf32c95ca80f20e28c58827b47af64a576dc3227dbeeae",
+    "atompile.cut_loads": "50e9a7acfc12e2c9c1bc0ea738cd9f6cdd34b59ef4bf955da47c390070c4985c",
+    "atompile.five_loads": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909",
+    "atompile.tooth_recipe": "e5a918bf41cf6d9118b5295f8c65db0f9a95a88ad7b077ea8f930fe863168064",
+    "atompile.load_tables": "04fa083cc8ce41459402b1adc192628011d5d82b99b06e040a8301f0ea6f4028",
+    "nanollm.workshop.inspection_archive": "6a31ea5148a8e9258bdcba05bfa30a585ff47d4a958238d82ce8bfa5ade560c1",
+    "nanollm.workshop.indexed_archive": "dc9b320c22ab87d009a2fee27e99fbf20fa4258015dbf9c1ccb85ad0149e1103",
+    "nanollm.workshop.limit_rows": "9c381999ec5398c18ae0224949def2afa19f7e3dcfe39a1ad473a60f2d4ba831",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834",
+    "nanollm.workshop.brake_archive": "04b1831d9466ec71245a5a374360f37f50223a5285fbd22b6c611bef02f87936",
+    "atompile.rim_replays": "a3f82873f4844f92800753820ed619ec3e2e4bc7b03a57f122c1b752635d8cf1",
+    "atompile.eight_moves": "6fc533f664e93959ab84f419ac3bea14b959938732189b217e119ebbf3c9b402",
+    "atompile.eight_fields": "b6bbfa697a38d710e4f80f0b8ad60d8fefe597f9fd5b417d7981813aa2a66825",
+    "atompile.eight_choices": "211ef51d51da626fdc267692a9f81aa72dae76f58aab50c2347020387d8852b5",
+    "atompile.eight_results": "78360c2fad3f8dd568f3028986fb843282c8fa4343b2a4a60cf07faa6d06ebf9",
+    "atompile.eight_finals": "87c0662ab2e5aa449db207d8a2d7f55d0f9bb6266564209338f9aa64a3444c37"
+  },
+  "raw": {
+    "cut-loads.json.gz": "d8cdbfc7c5af6ddcd9023c035d12c16507282c42924508c32f207f1635a11bb0",
+    "tooth-motion.json.gz": "c5b4a72eb0207a00c360c32ec9d8ab0c6128c84363cd0f5c5247a80f8a54dd93",
+    "eight-moves.json.gz": "5c7165d270e1c935d7589fd3df91b800881f2ed08fd107527be74aeee7bf642a",
+    "eight-coarse.json.gz": "406f701ecdf2b92a5f25df47d2dd10d3559e5e973343d526a155c116f6be56d0",
+    "eight-fields.json.gz": "33e3479f3b443f5839f69cb739e427d8deb38340918966040a8c1e7c132f5619",
+    "eight-finals.json.gz": "8887e98fc4f8317141b4f3336ce71d791d46045a6a787191422912ae6259679e"
+  },
+  "decisions": 7680,
+  "players": [
+    "base",
+    "supervised",
+    "fixed",
+    "league",
+    "simultaneous",
+    "local",
+    "position",
+    "constant"
+  ],
+  "model_questions": 4320,
+  "readouts": 1382400,
+  "distinct_prompts": 3825,
+  "simulated": {
+    "coarse": {
+      "launches": 3985280,
+      "orders": 2,
+      "positions": 7800,
+      "unique": 6227
+    },
+    "fine": {
+      "launches": 1070080,
+      "orders": 2,
+      "positions": 1080,
+      "unique": 836
+    }
+  },
+  "success": false,
+  "terminal": {
+    "base": {
+      "credit": 9544749865,
+      "robust": 8229,
+      "distinct": 120,
+      "invalid": 0
+    },
+    "constant": {
+      "credit": 11767563840,
+      "robust": 9360,
+      "distinct": 1,
+      "invalid": 0
+    },
+    "fixed": {
+      "credit": 10715803885,
+      "robust": 8793,
+      "distinct": 120,
+      "invalid": 0
+    },
+    "initial": {
+      "credit": 9316562437,
+      "robust": 8102,
+      "distinct": 120,
+      "invalid": 0
+    },
+    "league": {
+      "credit": 10717510045,
+      "robust": 8794,
+      "distinct": 120,
+      "invalid": 0
+    },
+    "local": {
+      "credit": 10953770432,
+      "robust": 8938,
+      "distinct": 117,
+      "invalid": 0
+    },
+    "position": {
+      "credit": 10543635928,
+      "robust": 8784,
+      "distinct": 15,
+      "invalid": 0
+    },
+    "simultaneous": {
+      "credit": 10470039265,
+      "robust": 8675,
+      "distinct": 120,
+      "invalid": 0
+    },
+    "supervised": {
+      "credit": 10657377799,
+      "robust": 8776,
+      "distinct": 120,
+      "invalid": 0
+    }
+  },
+  "self_play_minus_local": {
+    "wins": 44,
+    "ties": 0,
+    "losses": 76,
+    "credit": -236260387,
+    "integer_limits": [
+      -377750560,
+      -88598208
+    ]
+  },
+  "nominees": [
+    "0010000001000000",
+    "1010100000010101"
+  ],
+  "joint": {
+    "league": false,
+    "local": false
+  },
+  "new": 2560,
+  "reused": 1280
+}
