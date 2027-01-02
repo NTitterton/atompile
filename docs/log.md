@@ -7767,3 +7767,7 @@ The six methods shared the same answer on 11 drawings. We reconstructed every ph
 ## 2027-01-02 · Rim Replays is public
 
 [Rim Replays](https://huggingface.co/datasets/nicktitterton/atompile/tree/rim-replays) traces every action on 120 starting wheels. We checked the two public revisions without credentials and recovered the full 7,680 turns and all 1,382,400 raw digit scores from the tables.
+
+## 2027-01-02 · A portable record of the signed load test
+
+The Held Shapes reader joins four new finalists to historical states on two reference wheels. We verified 255 new sets of atom positions and forces and accounted for every failed and unresolved attempt. All 97 checks passed on the Spark.

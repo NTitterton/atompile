@@ -1,0 +1,65 @@
+{
+  "kind": "dataset",
+  "sha256": "75c52f848b295c2a92479a4174ea517906f1f18550aa65082af2c03de5d13f60",
+  "files": 50,
+  "bytes": 171335865,
+  "counts": {
+    "rotors": {
+      "geometry": 7
+    },
+    "measurements": {
+      "signed": 384
+    },
+    "task": {
+      "signed": 1
+    },
+    "states": {
+      "signed": 255
+    }
+  },
+  "card": "11f5027ae0f9475c85836be89f45f1209f9081787e86c9659135081c6ccb842a",
+  "package": "06125dbca22f214ec89361e7da149b13024f93d823e1e51bba03814b1ad77265",
+  "sources": {
+    "rules-flexible-finals.json": "28564f90b28e6580b4fab522074920d2da00751db4702fdc705475f601c615ae",
+    "rules-loaded-mesh.json": "d976678757db5f8cd77002b846b2019ce512297ba4b960d3e312e49c8096b794",
+    "flexible-finals-plan.json": "c4893ad08ffd6c0989ad0602cdccb03cbd9d5ca617001f8a1586388ea039668c",
+    "flexible-finals.json": "46cb4a122b3d89e8bef8a0deee69cca2fbf2bca6e586e71d1eb2bb74f0366a94",
+    "mesh-plan.json": "f633fd4dd96356fc0609dd6b2db8581751513b544510117294a5a6102369381d",
+    "mesh-contact.json": "fa528fbfa3580be4cbcebe8b57926a5f8129ea95a5c7d9e16b333884292b2722",
+    "mesh-audit.json": "14bd252d35594683b5a0d3daf57a23e9fe3124bee1ec2cd4ff9e7de2c6799e2f",
+    "loaded-mesh-dataset.json": "f2d0db89780f0e1c272b1b3a19e6ec7be3d578b10b27961c3549bc715af0a1e1",
+    "brake-refined.json": "f673520ba47deedb7740276dd8bd09928446d25f369e7c200ac41eb5d55108d1",
+    "eight-results.json": "1bab70de98041ee2fab99215cc6cc8f27f03acf5edb77424a4ac3bf3b9e51689",
+    "catalog.json": "550bdf225c37d4f915aa712ee4604507de2c8948a4659457973e0a46db0e61ea",
+    "objects.csv": "efacc67cb16d6a1207a309f9b6163c3ac752a48b54ca6cfff5a56a57f2830968",
+    "Diamond_Machine_Parts.LICENSE": "43ff979cc21be8d41bd92072ef0e5b81b44432f9cd932869659436d6e643c5af"
+  },
+  "scripts": {
+    "atompile.held_shapes": "bd21721e61e2f14f8b440c6240bdff407dda3429be4b2da314497aa1f1ebc0f8",
+    "atompile.flexible_finals": "4cbe8ad952fec7ffed1bcdf19bc70eed306acdf16aa396a5a970a0b7723d1b63",
+    "atompile.mesh_results": "91e16a71f97a87582065cfea7e2d9f85b13762734c0c2d040c373f4b3fb239fc",
+    "nanollm.workshop.flexible_finals": "c9eee246a8eb486a24e4954616e148f60cd7e72a09d54ee9ac2f657beb1d1b3a",
+    "nanollm.workshop.flexible_forces": "9c4ef943e255f492b83061830cad01a1efeed65620f84338b5b55f99ae86bf14",
+    "nanollm.workshop.mesh_trials": "081e94795f0e0f6782bce5ae6b38b6b776cae7236711f71162191a2532600eb0",
+    "nanollm.workshop.loaded_pair": "846c1843e7a8c4ce65f25dd1a8ee6ec00a49994891cd05b0804a7b19b5ae71a9",
+    "nanollm.workshop.loaded_mesh": "63b6f16f0bed36857b44f5daead366590f0c739a2eb7d6f12603ce16bf8622f4",
+    "nanollm.workshop.tooth_scan": "b5ab755eb3bd3b4e1c18adbbe9aa01066db85ed6f603be98ee6719c477f0d8ba",
+    "nanollm.workshop.tooth_patterns": "c42f353c0e5d2d3381f613b9dcaa9fc5ea1e1f90be998edc3ccceb6229aa1b2f",
+    "nanollm.workshop.tooth_loading": "1d0b94b81947e01231ebc7c01783518967e151617485f79533b26379bc2f5a06",
+    "nanollm.workshop.mixed_teeth": "e2759e24c25d5284fdda31a53a14c17d22be26dc1acbd917309ca06263b24f39",
+    "atompile.brake_transfer": "f04eb701be241daede725300a3fea78212e4389f5734b0ab939e950d251c23fc",
+    "atompile.eight_results": "78360c2fad3f8dd568f3028986fb843282c8fa4343b2a4a60cf07faa6d06ebf9",
+    "atompile.loaded_gears": "a9f81001f450f3bc8f2c0dbd4032f2389aabf760e86b51a43260bd74093b8359",
+    "atompile.mesh_state": "5715c199d16743f7cc30147d17792e2555cf9d2ba415bcbc52804307f07c236c",
+    "atompile.gear_states": "17034b77ba7a91d92b0678e21b0a867cc83d2a0b0fe758d7b02a96725d0a4ccd",
+    "nanollm.workshop.mesh_archive": "7127a20faf26572efd58938d605a02930e536f4d6108ec396e672ac567b7bcaa",
+    "nanollm.workshop.rim_archive": "2707a19760f310e28e7f9400e64eec4318c75f5f01ef8df7bf9c5a5f07992d7e",
+    "nanollm.workshop.body_archive": "91552c9959cbb6414dd9d6375b13fd204d9754f8989f577dc938bce715ba8fc9",
+    "nanollm.gears.turn_live": "036544e7ce5b74f91bc5e50d3f1dc13fe16d1df2ef9b9f00996cd8ea5171712b",
+    "nanollm.rival.package": "75af0449cefd3ba5ae19eddd8faa51e73e22303c61e550246eea05b389513834"
+  },
+  "raw": {
+    "flexible-finals.json.gz": "96a2d14e943524aed9a008a8dfd9ff4edca02d601b990d8b52518378e40a237c",
+    "mesh-contact.json.gz": "23aea981ef35970f18b2e39892c0bf18ffefad4b98fb547b71041a750062d9c2"
+  }
+}
