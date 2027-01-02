@@ -7251,3 +7251,7 @@ A geometry-only check on the Spark found 2,243 reversible changes to the interna
 ## 2027-01-02 · Reconstruct the parent before changing the supports
 
 The Spark reproduced all four spring stiffnesses and the eight signed reference angles of the registered parent. The second search preserves the first-round source of every descendant. The focused suite passed 76 tests. The two pending checks require a published menu and completed search.
+
+## 2027-01-02 · Keep the starting carbon identities before elastic ranking
+
+Both enumeration orders on the Spark agreed. An independent reconstruction checked every carbon identity and reversal. All 940 designs at 121,813.954 Da remove two eight-carbon chains and fill one two-carbon gap. The menus are public before the search for the strongest individual layout.

@@ -55,3 +55,9 @@ done
 ```
 
 Use `check --menus "$MENUS" --search "$SEARCH"` on the published search report, with its SHA-256 as `SEARCH`. The [reader](../src/atompile/second_split.py) recovers the carbon sets, ancestry, spring rankings and finalist nominations without repeating the full spring calculations.
+
+### What survived the balance check?
+
+Both traversals reproduced the [same menus](../reports/second-split-menus.json). A separate reconstruction of all 2,243 accepted layouts found 2,243 distinct sets of retained carbons. Undoing each edit recovered the original gear exactly. At the lightest mass every surviving edit removes two chains of eight carbons each and fills a two-carbon gap. There are 940 ways to make that change.
+
+Use `MENUS=a1314d64539f944c2052bdf7d4846abad4cd13f4a61b5acd682d3ffce18f32b0` for this set.
