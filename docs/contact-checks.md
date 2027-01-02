@@ -2,7 +2,7 @@
 
 Does a wheel still pass if you shorten the integration step? Which two atoms came closest, and were they on a tooth that changed? This companion to three direct contact studies keeps their sampling rules separate. The same tools reconstruct the parts and read the motor records for all three.
 
-The [reader](../src/atompile/contact_checks.py) is ready. The download commands below will work once all three repeats are complete and the tables are published.
+[Download Contact Checks](https://huggingface.co/datasets/nicktitterton/atompile/tree/contact-checks) to recover the raw measurements and reconstruct the closest atom pairs. The verified archive manifest SHA-256 is [`e030644a75c21db65698d22be256972fca2e4c2606775cf56ade1d2606506db8`](https://huggingface.co/datasets/nicktitterton/atompile/blob/7b216fda23d9ea96ffff349f81262651590bf77f/manifest.json).
 
 ## Choose a comparison
 

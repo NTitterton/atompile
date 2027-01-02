@@ -510,7 +510,7 @@ python scripts/describe_tables.py artifacts/snapshots/v1 --index reports/snapsho
 
 Use the same [Hub setup](../RELEASE.md#recover-the-exact-v1-files) and [download guide](../RELEASE.md#download-the-follow-up-experiments) for these public research folders. Run `python scripts/download_experiments.py --all`, or give a list of folder names. Existing copies are checked before use.
 
-The [research index](../reports/experiments.json) covers 86 additional datasets and 31 experimental model releases. The Spark verified all 6,687 files, 21,418,481,712 bytes. These folders live under `artifacts/experiments`. The datasets occupy 19,002,156,049 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
+The [research index](../reports/experiments.json) covers 87 additional datasets and 31 experimental model releases. The Spark verified all 6,724 files, 21,424,096,288 bytes. These folders live under `artifacts/experiments`. The datasets occupy 19,007,770,625 bytes in total. They reuse v1 inputs and add new measurements and labels. Their counts overlap the main release.
 
 | Dataset folder | Contents | Intended use |
 | --- | --- | --- |
@@ -593,6 +593,7 @@ The [research index](../reports/experiments.json) covers 86 additional datasets 
 | [brake-tolerance](cold-loads.md#replay-all-eight-wheels) | Read both time steps for 5,120 starts across eight equal-mass wheels. Each gear has 128 starts at five brake settings | [Compare two wheels](cold-loads.md#replay-all-eight-wheels) |
 | [event-results](direct-events.md#compare-single-answers) | 126,336 constrained replies, 126 score rows and the launch masks for comparing edits on the same drafts | [Compare launch repairs](direct-events.md#compare-single-answers) |
 | [split-tolerance](split-mount.md#replay-a-drive-at-three-spacings) | Compare three shaft spacings and two startup profiles for the split wheel and its parent, with both time steps and the original input rotors | [Replay a signed launch](split-mount.md#replay-a-drive-at-three-spacings) |
+| [contact-checks](contact-checks.md#read-a-matched-launch) | Recover the motor records behind 4,998 matched cases, reconstruct 279 wheels and verify the closest atom pair at the saved instants | [Read a matched launch](contact-checks.md#read-a-matched-launch) |
 | [startup-readings](sparse-feedback.md#follow-a-command-from-speed-to-work) | Read the speeds and replay the startup motor | [Follow one command](sparse-feedback.md#follow-a-command-from-speed-to-work) from shaft speeds to work |
 | [screens](#inspect-a-mounting) | 9,750 stationary contact summaries, 151,800 approximate motions | Compare candidate mountings before direct simulation |
 | [cold-starts](bidirectional.md#play-from-the-paired-launches) | 2,491 pairs of starts in opposite directions on a 198,230-site drive | Train on orientation and tooth alignment, then measure the weaker direction |

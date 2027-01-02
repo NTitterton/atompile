@@ -7095,3 +7095,7 @@ Registered all 32 variants of sites 8, 9 and 10 for each of 16 fresh backgrounds
 ## 2027-01-02 · Checked 11181 direct launches on 279 distinct drawings
 
 Contact Checks contains 9,201 new measurements and 1,980 earlier references. Audited 4,998 matched cases and every contact record on the Spark. The verified package contains 37 files and 5,614,576 bytes. The 52 focused checks passed.
+
+## 2027-01-02 · Published paired contacts and the times at which the gears came closest
+
+[Contact Checks](https://huggingface.co/datasets/nicktitterton/atompile/tree/contact-checks) is public. Verified access without credentials at both revisions and reconstructed the complete table of 11,181 launches, including 1,980 references to earlier measurements. The 81 integration checks passed on the Spark.

@@ -8090,6 +8090,141 @@ def split_tolerance(folder, reports, record, receipt):
         raise ValueError("Changed steps, start keys or shaft decision")
 
 
+def contact_checks(folder, reports, record, receipt):
+    files = [
+        "brake-steps.json",
+        "cold-loads.json",
+        "cold-ring.json",
+        "cut-finals.json",
+        "cut-loads.json",
+        "motion-trials.json",
+        "opposite-teeth-plan.json",
+        "opposite-teeth.json",
+        "rules-brake-steps.json",
+        "rules-cold-loads.json",
+        "rules-cut-loads.json",
+        "rules-five-loads.json",
+        "rules-opposite-teeth.json",
+        "rules-shared-gains.json",
+        "shared-gains-plan.json",
+        "shared-gains.json",
+        "tooth-motion.json",
+        "tooth-recipe.json",
+    ]
+    paths = {
+        name: (Path("configs") / name[6:] if name.startswith("rules-") else reports / name)
+        for name in files
+    }
+    paths.update(
+        {
+            "catalog.json": Path("sources/catalog.json"),
+            "objects.csv": Path("sources/objects.csv"),
+            "Diamond_Machine_Parts.LICENSE": Path("third_party/Diamond_Machine_Parts.LICENSE"),
+        }
+    )
+    sources = {k: digest(p) for k, p in paths.items()}
+    raw = {
+        k: digest(reports / k)
+        for k in [
+            "brake-steps.json.gz",
+            "cold-loads.json.gz",
+            "cold-ring.json.gz",
+            "cut-finals.json.gz",
+            "cut-loads.json.gz",
+            "motion-trials.json.gz",
+            "opposite-teeth.json.gz",
+            "shared-gains.json.gz",
+            "tooth-motion.json.gz",
+        ]
+    }
+    scripts = rebuild_digests("""
+        atompile.brake_design
+        atompile.brake_replay
+        atompile.brake_steps
+        atompile.brake_tolerance
+        atompile.cold_loads
+        atompile.contact_checks
+        atompile.cut_loads
+        atompile.five_brakes
+        atompile.five_loads
+        atompile.load_tables
+        atompile.opposite_teeth
+        atompile.shared_gains
+        atompile.tooth_recipe
+        nanollm.rival.package
+        nanollm.workshop.body_archive
+        nanollm.workshop.brake_archive
+        nanollm.workshop.cut_loads
+        nanollm.workshop.indexed_archive
+        nanollm.workshop.inspection_archive
+        nanollm.workshop.limit_rows
+        nanollm.workshop.opposite_teeth
+        nanollm.workshop.tolerance_archive
+    """)
+    proof = read(reports / "contact-checks-audit.json")
+    base = dict(
+        package=digest(Path("src/nanollm/workshop/contact_archive.py")),
+        scripts=scripts,
+        sources=sources,
+        raw=raw,
+    )
+    if (
+        record
+        != dict(
+            **receipt, **base, counts=proof["counts"], card=digest(Path("cards/contact-checks.md"))
+        )
+        or read(folder / "manifest.json")["counts"] != proof["counts"]
+        or proof["dataset"] != receipt["sha256"]
+        or any(proof[key] != v for key, v in base.items())
+        or any(digest(folder / "provenance" / k) != v for k, v in sources.items())
+    ):
+        raise ValueError("Wrong contact-checks sources or run identity")
+
+    from atompile import contact_checks as study
+
+    d = {k: read(paths[v + ".json"]) for k, v in study.PLANS.items()}
+    pins = {k: sources[v + ".json"] for k, v in study.PLANS.items()}
+    study.require(d, pins)
+    for k in (*study.bt.RAW, "opposite", "steps"):
+        if raw[study.PLANS[k] + ".json.gz"] != d[k]["archive"]:
+            raise ValueError("Changed raw contact record")
+    shared = "shared-gains.json.gz"
+    saved = study.d.read(reports / shared, raw[shared], 16_000_000, packed=True)
+    if study.gains.p.game.stamp(saved) != d["shared"]["payload"]:
+        raise ValueError("Changed shared gains payload")
+    patterns = proof["patterns_by_group"]
+    if (
+        patterns["disputed"] != d["steps"]["patterns"]
+        or {k: sum(v.values()) for k, v in patterns.items()} != study.COUNT["matched"]
+        or set(proof["passed"]) != set(study.PARTS)
+        or any(
+            type(v) is not int or not 0 <= v <= study.COUNT["launches"][k]
+            for k, v in proof["passed"].items()
+        )
+        or sum(proof["passed"].values())
+        != sum(z.count("1") * n for seq in patterns.values() for z, n in seq.items())
+        or any(
+            proof["passed"][k] != sum(z.count("1") * n for z, n in patterns[k].items())
+            for k in ("shared", "opposite")
+        )
+        or proof["passed"]["reference"] != 195 + 2 * 795
+    ):
+        raise ValueError("Changed time-step groups or coverage masks")
+    if proof != dict(
+        **base,
+        dataset=receipt["sha256"],
+        counts=study.COUNT,
+        wheels=279,
+        launches=11181,
+        new=9201,
+        passed=proof["passed"],
+        patterns_by_group=patterns,
+        nearest_by_tooth=d["opposite"]["nearest_by_tooth"],
+        results=study.overview(d),
+    ):
+        raise ValueError("Changed registered outcomes or contact frames")
+
+
 def index(root, reports):
     v1 = reports / "snapshots.json"
     base = read(v1)["snapshots"]
@@ -8119,6 +8254,7 @@ def index(root, reports):
         "brake-tolerance": read(reports / "brake-tolerance-dataset.json"),
         "event-results": read(reports / "event-results-dataset.json"),
         "split-tolerance": read(reports / "split-tolerance-dataset.json"),
+        "contact-checks": read(reports / "contact-checks-dataset.json"),
         "startup-readings": read(reports / "startup-readings-dataset.json"),
         "prepared-contacts": read(reports / "prepared-contacts-dataset.json"),
         "repair-paths": read(reports / "repair-paths-dataset.json"),
@@ -8313,6 +8449,9 @@ def index(root, reports):
     event_results(root / "event-results", reports, records["event-results"], out["event-results"])
     split_tolerance(
         root / "split-tolerance", reports, records["split-tolerance"], out["split-tolerance"]
+    )
+    contact_checks(
+        root / "contact-checks", reports, records["contact-checks"], out["contact-checks"]
     )
     observed = read(root / "cycle-inputs/provenance/observations.json")
     if (
