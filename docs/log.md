@@ -7415,3 +7415,7 @@ Added the reversible geometry and matched spring runners. The first 87 checks pa
 ## 2027-01-02 · Two Atoms drawings
 
 Independent reconstruction confirmed 31 direct restorations, 212 reversible exchanges and three overlaps with previously screened drawings. The two traversals of all 318 proposals agreed exactly.
+
+## 2027-01-02 · Two Atoms estimates
+
+All 243 spring solutions matched under reverse traversal. Independent recovery found two predicted passes, both exchanges with net two carbons added. All 31 direct restorations remain in the registered test.

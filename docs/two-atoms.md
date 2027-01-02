@@ -38,3 +38,16 @@ Run `measure` then `repeat` with that menu digest and an empty working directory
 ## Geometry check
 
 We recovered the same 318 edits in both orders. **243** gave distinct new test cases. The other 75 were 74 center offsets beyond 0.05 Å and one return to an already tested drawing. An independent check reapplied the sets of removals and fills, recomputed each carbon hash and inverted each change. Three accepted exchanges revisited a geometry whose spring response was already in [Second Split](second-split.md). None of the 243 had a load measurement in that round.
+
+## What does the spring calculation predict?
+
+The [two traversals](../reports/two-atoms-search.json) agreed on all 243 solutions. We recomputed every margin and ranking from the [four stiffnesses](../reports/two-atoms-search.json.gz) per drawing. Positive margin means the predicted twists fit the required band on every diameter and sign.
+
+| Repair | Solved | Predicted inside | Best margin in millidegrees | Best spring drawing |
+| --- | ---: | ---: | ---: | --- |
+| Restore one gap | 31 | 0 | −0.05038 | `refill-abbaa9e578c5` |
+| Exchange, one extra | 41 | 0 | −0.21216 | `refill-689a3ae3dd56` |
+| Exchange, two extra | 123 | 2 | +0.19419 | `refill-5a9399720afc` |
+| Exchange, three extra | 48 | 0 | −0.03042 | `refill-f7e359f0eb71` |
+
+The two positive forecasts are both exchanges with two more carbons. The best direct restoration is predicted to miss by only 0.05038 millidegrees. A spring estimate cannot tell us whether the surface will return to its original configuration on release. We keep all 31 restorations in the signed test, independent of the ranking. The 48 model candidates plus the other 19 restorations make 67 distinct records in the search report.
