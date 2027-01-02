@@ -7459,3 +7459,7 @@ Both traversals reproduced the first eleven groups and the 1,920 unchanged pract
 ## 2027-01-02 · Connect live decisions to physical scores
 
 Added a CPU command for model responses and hand-entered designs. It checks the Uniform control, repeats all launches and recomputes options, ties and opening gains from saved masks and energy sums. The first 173 tests passed.
+
+## 2027-01-02 · Separate Cuts training checks
+
+Rebuilt the same 491,520 shuffled payoffs from the original games. Checked both branch resets, the three seeds, unchanged training examples and physical ordering in a suite with 194 passes. The full-model probe is still required before training.

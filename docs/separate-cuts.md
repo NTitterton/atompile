@@ -51,3 +51,20 @@ The full-model check uses the first eight training drawings and their complete r
 ### Check all 61,440 boundaries
 
 Both passes gave the same [input receipt](../reports/separate-tokens.json). The 1,920 practice rows and 480 test rows in four presentations used 1,443,840 unpadded tokens. All 11 groups from Shuffled Cuts retained their exact token IDs, marker mappings and query positions. The other two groups reverse all 16 intact markers. Every marker could follow the question on its own, with either digit as a one-token continuation.
+
+## Train from the same examples
+
+The [trainer](../src/nanollm/workshop/separate_fit.py) copies the original optimizer, training examples, payoffs, shuffle and seed schedule from the [Shuffled Cuts plan](../reports/shuffled-fit.json). It starts with the same frozen GPT-OSS weights. Each seed gets a new designer and inspector. The fixed and self-play phases each restart from the supervised pair. An audit rebuilds the losses and gradients in display order and independently in physical order.
+
+Run `preflight` without `--probe` to check the training inputs alone. The two GPU checks on practice questions must be complete before training. Select an unused `OUTPUT` directory. Repeating the training command can resume a partially completed run at the last completed phase. Keep both the `players` and `readouts` subdirectories for verification.
+
+```sh
+trainer=scripts/workshop/separate_fit.py
+for phase in preflight train verify
+do
+    python "$trainer" "$phase" --tokens "$TOKENS" --probe "$PROBE" \
+      --checkpoints "$CHECKPOINTS" --output "$OUTPUT" || exit 1
+done
+```
+
+When recording new results in a fresh checkout, run `record` before `verify` with an unused report path. Verification checks that local training run against its own receipt, including its measured times.
