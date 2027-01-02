@@ -1,0 +1,76 @@
+{
+  "version": "reward-steps-1",
+  "sources": {
+    "reports/brake-drawings.json": "61abe7ecb644efef9c8f6e20e9394f69a83baaeb1a47bfbc1ad191f671ee479d",
+    "reports/brake-training.json": "3b6e8597d2339e006ec1104253ed0cd4243d638f2ba065ba2f5d5100f32b1cfa",
+    "reports/brake-tasks.json": "9bcfc7ed62c7d9a0a2623472c4d3366e166bf4cb1ccb2a4fbf8b1a312a91aaa2",
+    "reports/brake-fit.json": "ac22eb27b355a307169628a169f46e6661bba2da02b1f35b9ba5d9ff72fd2020",
+    "reports/brake-tokens.json": "442c53ef8c808aadc10b3b1de63ded66dd03b9ff20b535bc312fb375780d3b0d",
+    "configs/brake-players.json": "6ecd36b4a764da495a3e9661b96f4df727051590e43d3d14d4b6e9eb058886c1",
+    "reports/eight-drawings.json": "09f32de2b39c577c28a35f71fc387b677452b10e1cfa6c6ccd46b43bf2ba6051"
+  },
+  "practice": {
+    "random": 270102101,
+    "per_pair": 2,
+    "count": 240,
+    "completions": 3840,
+    "sort": "source index",
+    "fields": [
+      "5fs",
+      "1.25fs"
+    ],
+    "launches": 4915200
+  },
+  "evaluation": {
+    "random": 270102102,
+    "per_pair": 4,
+    "count": 480,
+    "completions": 7680,
+    "exclude": "preceding history, Eight Moves neighborhoods and every step in the sealed paths under all rotations",
+    "fields": [
+      "5fs",
+      "1.25fs"
+    ],
+    "group": 240
+  },
+  "fit": {
+    "parent": "supervised",
+    "seeds": [
+      27010171,
+      27010172,
+      27010173
+    ],
+    "epochs": 8,
+    "batch": 16,
+    "stages": [
+      "coarse_fixed",
+      "coarse_league",
+      "fine_fixed",
+      "fine_league"
+    ],
+    "order": "reward-steps-{seed}-{epoch}",
+    "optimizer": "same as brake-players game stage, fresh optimizers",
+    "payoff": "opening mean of joint per-start work credit. Both finer steps must pass all brakes. Coarse uses the previous single-step credit."
+  },
+  "baselines": [
+    "supervised",
+    "league",
+    "local",
+    "zero"
+  ],
+  "test": {
+    "primary": [
+      "fine_league",
+      "coarse_league"
+    ],
+    "secondary": [
+      "fine_league",
+      "fine_fixed"
+    ],
+    "unit": "joint work credit over 128 starts",
+    "resample": 270102103,
+    "draws": 20000,
+    "rule": "positive mean and positive lower endpoint of paired within-pair 95% interval on primary only",
+    "freeze": "Seal all choices before test. No intermediate scores or simulation feedback."
+  }
+}

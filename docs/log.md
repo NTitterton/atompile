@@ -7063,3 +7063,7 @@ The new grid at 0.625 fs leaves the joint score at 30 to 28. On its own it gives
 ## 2027-01-02 · The extra 1 fs launches removed two starts per wheel
 
 Uniform kept 79 starts and Cold 76. The lightest brake accounted for all four new misses. Reconstructed the selection from 10,240 earlier launches, repeated all 1,185 new launches on the Spark, and independently recovered every score and grade change. The focused checks gave 45 passes and two skips for separate releases.
+
+## 2027-01-02 · Vary the simulation reward while holding the players and schedule fixed
+
+Select 240 practice games and remeasure all 3,840 answers at both finer settings. Compare four matched training branches on 480 fresh questions. The preregistered comparison uses the same joint score for both self-play branches and seals their answers before starting test simulations.

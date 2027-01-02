@@ -45,6 +45,7 @@ Several studies are in progress. Check the [release list](../RELEASE.md#download
 | [Eight Moves](eight-moves.md) | Put each of the 16 teeth under the same designer’s control. Does it help to see its own earlier edits? |
 | [Rim Replays](rim-replays.md) | Get the starting wheels separately, then trace all eight decisions to the prompts and five-brake scores. |
 | [Does the answer fit this wheel?](matched-cuts.md) | Hold the two missing positions fixed and swap the designer’s choices between four different rims. |
+| [Training on finer rewards](reward-steps.md) | Does the same self-play schedule help more on 480 new drawings if both fine grids have to agree during training? |
 | [Which choices survive smaller steps?](fine-cuts.md) | Take the same four designers’ answers on all 480 random drawings into two finer fields. |
 | [Which motor benefits?](drive-modes.md) | Separate the work gained on shared starts from gains and losses in coverage for each motor and direction. |
 | [First Miss](first-miss.md) | Which direction should you test first if a single failed load rules out the gear? Compare 35 schedules against complete scans. |

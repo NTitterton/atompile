@@ -208,3 +208,7 @@ On the 1,920 practice drawings, changing the cuts could change pass or fail on 7
 ## Let the designer choose every tooth
 
 [Eight Moves](eight-moves.md) uses the same policies on 120 new starting drawings. After each choice, cover two different sites. Compare the completed rims with the local rule and a version in which the designer makes all eight decisions independently on the original wheel.
+
+## Do the training rewards matter?
+
+[Compare self-play at two resolutions](reward-steps.md) by starting at the same supervised checkpoints. The paired study will change how 240 practice games are scored and take the resulting policies to 480 new drawings.
