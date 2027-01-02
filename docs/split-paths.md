@@ -302,3 +302,5 @@ With the native [drive kernel](../AGENTS.md#checks) installed, `nanollm.workshop
 [Explore the signed starts offline](../site/README.md#inspect-a-shaft-tolerance). Choose a position on the Split Paths start map, compare the interval readings at each spacing or download the measurements as CSV.
 
 [Second Split](second-split.md) takes the only eight-pass wheel below 121,900 Da in three different ways. Can the same descendant preserve its static response and keep all 32 starts?
+
+In the [second split](second-split.md#what-stopped-the-lighter-gears), all 13 lighter finalists bent beyond 40 millidegrees across contacts 2 and 6 in both directions. The original wheel remains the lightest complete pass in this family.

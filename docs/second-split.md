@@ -130,6 +130,25 @@ python "$tool" check --questions "$PLAN" --picks "$PICKS"
 
 For a new study, run `record` before `verify` in a checkout without the two output files. Keep the original reports for comparison. The static digest is the SHA-256 of `reports/second-split.json`. The [grader](../src/atompile/second_loads.py) records a separate pass count per method and mass, including any nominations that coincide.
 
+### What stopped the lighter gears?
+
+**All 13 wheels bent too far across contacts 2 and 6 in both directions.** The smallest angles on that diameter were 40.08718 and 40.06280 millidegrees. Both exceed the 40 millidegree limit. None of the three self-play choices or ten other nominees met all eight static requirements.
+
+| Method | Minus 7 C | Minus 10 C | Minus 14 C | Signed passes / 24 |
+| --- | ---: | ---: | ---: | ---: |
+| Best initial spring | 6 | 6 | 6 | 18 |
+| Best evolved spring | 6 | 3 | 6 | 15 |
+| GPT-OSS frozen | 6 | 6 | 5 | 17 |
+| Supervised | 6 | 6 | 6 | 18 |
+| Fixed opponent | 6 | 3 | 6 | 15 |
+| Self-play | 6 | 3 | 6 | 15 |
+
+Each cell counts passing signs out of eight. The methods shared some wheels. The spring winner and self-play matched on the middle mass and chose different drawings at the other two. They earned exactly the same pass counts at each mass. The [104 unique signed trials](../reports/second-split.json) produced 74 passes, 25 excessive angles with successful return, and five failed returns. One of those five also exceeded the limit on diameter 26. We count it once, as a return failure. The mean absolute error of the spring estimates was 0.882 millidegrees.
+
+The middle-mass spring winner after evolution, `second-73a70b35822a`, missed recovery for all four positive loads. The best *initial* spring choice at that mass, `second-09572b9533b3`, returned on every release and missed only the two angle limits above. It weighs 121,861.998 Da with the driving gear and is closest to the angle target among those tied on pass, return and convergence counts. The rule sends it to the motor as a **diagnostic**. Even a perfect drive result would leave it outside the original specification.
+
+The Spark repeated all 221 states, including 13 unloaded references, in the opposite order. An independent check of the [force records](../reports/second-split.json.gz) reproduced the grades, mass and choice. The digest for `FORCES` is `0a8fc7a87b74c0c1d29ee1b1a43854056795bb0439a0df4c116973241e49576c`.
+
 ## Drive one candidate
 
 The [drive test](../scripts/workshop/second_drive.py) checks the force archive, reconstructs the parent’s measurements from [Split Drive](../reports/split-drive.json.gz) and changes only the follower. It keeps the shaft spacing of 80.5 Å, axial offset of −5.75 Å and the same 535 pN nm motor and 1,070 pN nm brake. Feedback acts every 2 ps during the first 84 ps, with a supply limit of 80 eV per interval. It tests 16 positions in both directions. At each start it runs three 672 ps intervals, with 5 fs steps and separately with 1.25 fs steps. Repeat the simulations in reverse order.

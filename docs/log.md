@@ -7399,3 +7399,7 @@ The [Fine Brakes reader](fine-cuts.md#compare-an-individual-start) joins all 1,9
 ## 2027-01-02 · Does the first position have an advantage?
 
 [Separate Cuts](separate-cuts.md) will repeat the shuffled self-play fit with one change. Each marker can read the question and its own tokens, at the same positions as the first marker. The primary comparison uses the same 480 shuffled questions. Reversing intact options provides a second check. The original shuffled fit has finished. No test readouts or launches on these 480 drawings have been collected.
+
+## 2027-01-02 · All lighter nominees missed the same two angles
+
+[Second Split](second-split.md#what-stopped-the-lighter-gears) repeated all 221 LAMMPS states in reverse order on the Spark. An independent pass recovered 74 successful signs, 25 misses for excessive angle and five missed returns. Across contacts 2 and 6 every lighter wheel exceeded 40 millidegrees under each sign. All methods missed the eight-load target. The rule sends `second-09572b9533b3` to the motor for a diagnostic of motion alone.
