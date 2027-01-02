@@ -1,0 +1,36 @@
+# Does the gear need all six changes?
+
+The [self-play finalist](eight-moves.md#which-individual-designs-go-to-direct-contact) has cut 1 at sites 0, 2, 4, 11, 13 and 15. Put cut 0 back in all six places and we have the repeating wheel, Uniform. It passed 78 starts on the two fine contact fields. The model's wheel passed 80. We want to know whether a simpler pattern can do everything those six changes achieved.
+
+## Try every subset
+
+The [protocol](../configs/restore-symmetry.json) fixes all four designs from the [flexible test plan](flexible-finals.md#which-teeth-enter-this-test) before measuring any new subsets. Each changed site has just two settings, its final cut or 0. The two-cut model’s answer happens to be one of the subsets of the whole-rim self-play answer.
+
+| Starting from Uniform, apply | Changed sites | Subsets |
+| --- | --- | ---: |
+| Eight Moves self-play | 0, 2, 4, 11, 13, 15 | 64 |
+| Eight Moves local rule | 2, 9 | 4 |
+| Two Cuts designer | 0, 11 | 4 |
+| Two Cuts search | 7, 9 | 4 |
+
+All 69 distinct oriented drawings are balanced. Each gear pair has mass 115,570.736 Da. The number of changes measures how many sites depart from Uniform. An intermediate arrangement with fewer edits can have less rotational symmetry. The order here is a way to analyze the geometry. The model actually filled eight pairs on a different initial rim.
+
+## What must a simpler wheel keep?
+
+For the six-site gear, a strict subset qualifies if it keeps **every start that passed on the complete design** and delivers at least as much mean work credit. We will count all such subsets. Prefer fewer changes, then more passes, then higher credit and finally the smaller drawing in digit order. The empty subset counts. The full design cannot qualify as a simplification of itself.
+
+A second, weaker comparison only asks for at least as many passing starts and at least as much credit. A design can pass this test by trading an old start for a new one. Report both tests on the other three families as well. They describe individual designs found by different searches. None is a fresh evaluation of the policies.
+
+## What does an edit contribute?
+
+For a single site we can compare two wheels that differ only there. The answer may depend on the other five choices. Try adding all six edits to Uniform in every possible order. A site is first in 120 orders, last in 120 and somewhere in the middle in 480. Its **Shapley value** is its average contribution across all 720 orders. Compute it separately for passing starts and credit, keeping integer sums until the end. The six values together must reproduce the total change from Uniform.
+
+Also compare the full change with the sum of the six edits made separately. Count the paths where neither credit nor pass count ever falls. Then make the test stricter by requiring every previously successful start to keep working at every step.
+
+## What needs a new simulation?
+
+[Rim Survey](rim-survey.md) already has 27 of these wheels. [Eight Moves](eight-moves.md) has eight, six of which are in both. Compare all six overlaps exactly, including the trajectory digests. Reuse the 29 distinct measurements. Recompute Uniform and the six-edit wheel as controls along with the other 40 new wheels. Each traversal calls for 53,760 launches. Repeat the calculation with the work scheduled in reverse.
+
+Every wheel faces the [original five brakes](five-brake-design.md) at 5 and 1.25 fs. A start has to pass all ten launches to count. Use the mean credit at both steps on joint passes and zero on the rest. Divide the integer total by 256,000,000 for the score. We preserve the shaft positions and the orientation of each drawing, even when two drawings are rotations of each other.
+
+The fields interpolate rigid contact forces. An improvement here still needs independent direct contact and flexibility checks.

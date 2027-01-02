@@ -211,3 +211,5 @@ The [full results](../reports/eight-results.json) include all 7,680 decisions by
 These scores use interpolated fields. The direct contact test recomputes forces on the individual atoms throughout each trajectory.
 
 [Replay the full paths](../site/README.md#replay-eight-moves) side by side, inspect the atoms and export the choices and scores for every drawing.
+
+[Does the self-play finalist need all six changes?](restore-symmetry.md) We will compare it with every way of restoring one or more sites to cut zero.

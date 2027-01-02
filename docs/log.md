@@ -7527,3 +7527,7 @@ We fixed [all 384 poses](flexible-finals.md#which-teeth-enter-this-test) before 
 ## 2027-01-02 · Eight Moves in the gallery
 
 [Replay the eight moves](../site/README.md#replay-eight-moves) on any of 120 wheels. Compare the design that sees its previous choices with the one that sees the initial wheel on every turn. Both offline renderers checked 8,640 frames against the Python example, including the starting wheels. The archive keeps 20 fs motion estimates separate from the results at 5 and 1.25 fs.
+
+## 2027-01-02 · Which of the six changes are necessary?
+
+The [symmetry comparison](restore-symmetry.md) will test whether a simpler pattern can keep every working start of the model's finalist. The four published drawings lead to 69 distinct wheels, all balanced. The inventory has 29 known wheels and 40 new combinations. We fixed the tests and edit accounting before running any new combinations.

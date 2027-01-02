@@ -1,0 +1,73 @@
+{
+  "version": "restore-symmetry-1",
+  "sources": {
+    "configs/rim-survey.json": "a75907ba9407b404780a9042d7505ba43301d0259d62b54bf6122a1253f99d4e",
+    "configs/eight-moves.json": "441e15faa8e47c70b5fc18de8f2fa156d4f6569ee6c37495c81f1d18bb17ee8d",
+    "configs/flexible-finals.json": "28564f90b28e6580b4fab522074920d2da00751db4702fdc705475f601c615ae",
+    "reports/rim-survey-plan.json": "977b41a00f0f513fdcf8295d9af03e30722e147fd2078e155960541ff3898048",
+    "reports/rim-survey.json": "05c17d7d922c795b2164af18ca26508b4938378bb62532885561106ddc9656a2",
+    "reports/eight-results.json": "1bab70de98041ee2fab99215cc6cc8f27f03acf5edb77424a4ac3bf3b9e51689",
+    "reports/brake-refined.json": "f673520ba47deedb7740276dd8bd09928446d25f369e7c200ac41eb5d55108d1",
+    "reports/eight-moves.json": "f797c44094b8e5e4c646e6e1972fa37b218cff5e4232c391fd072a84e924bd65",
+    "reports/eight-fields.json": "457f7637d2919095760fed3e9db270470f3457c53f3e978f17746b5f45681f9f",
+    "reports/flexible-finals-plan.json": "c4893ad08ffd6c0989ad0602cdccb03cbd9d5ca617001f8a1586388ea039668c",
+    "reports/rim-survey.json.gz": "aa8aa84b7b14db7ecc0a83ce2cbdd4ec8ef163db1405bf4ab98f70da1706c04c",
+    "reports/eight-fields.json.gz": "33e3479f3b443f5839f69cb739e427d8deb38340918966040a8c1e7c132f5619",
+    "src/atompile/eight_fields.py": "b6bbfa697a38d710e4f80f0b8ad60d8fefe597f9fd5b417d7981813aa2a66825",
+    "src/nanollm/workshop/reward_steps.py": "0141839c81d14b2abe13ffcb456bdff4e6e5d8a13f22044a35627050e8b755bd",
+    "src/nanollm/workshop/fine_cuts.py": "fb77b01ccc831968fb1b26666800b527b057b454c621a26c55fbbabb6a315d75",
+    "src/atompile/rim_survey.py": "3f952f5051a373e750f3bb73e6eee24b3dd5d7f6d82bf38c6373fa02435a899e",
+    "src/atompile/eight_results.py": "78360c2fad3f8dd568f3028986fb843282c8fa4343b2a4a60cf07faa6d06ebf9",
+    "src/atompile/brake_design.py": "c451446024d4fd4c6acb532fc01e72f29cb040e6cd8c8f3b83d85c2ed2998976",
+    "src/atompile/brake_scores.py": "0a1a0ce6aa9d4abb413fd6e4c02f3f05917a352cdaf90c8e28a19e3b5a2f5ab2",
+    "src/atompile/brake_transfer.py": "f04eb701be241daede725300a3fea78212e4389f5734b0ab939e950d251c23fc",
+    "src/nanollm/workshop/rim_survey.py": "dba15541e1bffe45dc4b10efa7ff26159cfaa4fb1c6fbc22a4d1d261f35082b1",
+    "src/atompile/flexible_finals.py": "4cbe8ad952fec7ffed1bcdf19bc70eed306acdf16aa396a5a970a0b7723d1b63",
+    "src/nanollm/workshop/eight_drawings.py": "b94172cf487267e42896ea5eb2b6198ccc811888eccb21a59191f40042ffb4c2",
+    "src/nanollm/workshop/eight_fields.py": "14d8151b3867018b298dcb6dbd3d32ce91ab7bdc7613950a93031770e8c97eb8",
+    "src/nanollm/workshop/brake_transfer.py": "a04f5ddec0aadf8791ba1e0e75750c5420b9d1ea525c49fbe8351305b3e23fd2",
+    "src/nanollm/workshop/indexed_motion.c": "bd120433e2efc87cc1039d17f1e38bf54dd9a032afbb0e7df6db559c61578a72",
+    "src/nanollm/workshop/indexed_fields.py": "5379c9bd9670b71878d9c3dbe8e94cf4194750108b56b23ff942745f8fd5dac9",
+    "src/nanollm/workshop/indexed_candidates.py": "df118e444d865ab124af378e17ca00b42b1132bc378a06539b2de4b699afc3f1",
+    "src/atompile/eight_moves.py": "6fc533f664e93959ab84f419ac3bea14b959938732189b217e119ebbf3c9b402",
+    "src/atompile/eight_choices.py": "211ef51d51da626fdc267692a9f81aa72dae76f58aab50c2347020387d8852b5",
+    "src/atompile/five_loads.py": "2cfbc28abd6d8249dd91096d917794be44776ec2d6b4b64be6aa51b5b7132909"
+  },
+  "origin": "0000000000000000",
+  "roles": {
+    "learned": "1000000000010000",
+    "search": "0000000103000000",
+    "league": "1010100000010101",
+    "local": "0010000001000000"
+  },
+  "selection": "Use every nonzero site on the four published flexible finalist nominations. Generate every subset of these edits starting from Uniform. Preserve orientation, exact site and cut digit. Leave all other teeth alone. Use no motor or static result to choose a family.",
+  "primary": "For the Eight Moves self-play finalist, does any strict subset retain every joint successful start of the full drawing and give at least as much joint work credit? Include the empty subset. Exact integer comparisons. Show how many qualify and their identities. Select the fewest changes, then most joint starts, greatest credit and finally smaller oriented drawing.",
+  "comparison": "Keep the other three families descriptive. Report the weaker criterion of at least as many starts and at least as much credit without matching the starting states. Report the most starts with ties by higher credit, fewer changes then smaller drawing. Report each removal separately.",
+  "counts": {
+    "roles": 4,
+    "members": 76,
+    "wheels": 69,
+    "survey": 27,
+    "rims": 8,
+    "shared": 6,
+    "reused": 29,
+    "fresh": 40,
+    "controls": 2,
+    "launches_per_order": 53760
+  },
+  "control": [
+    "0000000000000000",
+    "1010100000010101"
+  ],
+  "steps": [
+    "5fs",
+    "1.25fs"
+  ],
+  "starts": 128,
+  "brakes": 5,
+  "credit_unit": 256000000,
+  "measurement": "Recover every exact match to an oriented drawing from Rim Survey and Eight Moves, verifying both records on overlaps. Run the missing forty and the two controls with indexed contact fields at both steps. Recompute all of them in a second traversal with reversed scheduling. Require matching masks, energies and traces. Preserve all attempts.",
+  "attribution": "At each addition compare starts on the joint mask and work credit over all 128 starts. Report paired gains and losses. For every site sum its marginal contribution over every order of adding the changes. The denominator is the factorial of the number of changes. Sum numerators and check against the full difference. Also report full minus Uniform minus the sum of isolated gains.",
+  "paths": "Count the edit orders in which joint pass count and joint credit never decrease at any step. Separately count those that never lose a previously passing start and never decrease credit. Give one example of each when possible, choosing the earliest list of site indices in lexicographic order.",
+  "prior": "These are counterfactuals for selected drawings. Both endpoints and some intermediate wheels are public. Uniform passed 78 starts and the six-edit wheel passed 80. This is an explanation of these specific designs, outside the blind comparison. It makes no direct contact, flexibility, thermal or fabrication claim."
+}
